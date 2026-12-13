@@ -1,14 +1,23 @@
 # StatVille
 
-Situs edukasi statistika dan AI bergaya coretan pensil.
-
-Halaman pertama: **Kenapa Feed-mu Terasa Tahu Segalanya?** Statistika dan machine learning di balik algoritma media sosial.
+Situs edukasi statistika dan AI bergaya coretan pensil. Setiap topik membongkar satu fenomena sehari-hari lewat satu konsep statistika atau machine learning.
 
 ## Menjalankan
-Situs statis tanpa build. Buka `index.html` di browser, atau aktifkan GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
+Situs statis tanpa build. Buka `index.html` di browser, atau lewat GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
 
-## Isi folder
-- `index.html` · struktur halaman (Hook → Konteks → Isi → Demo → Kesimpulan → Aplikasi)
-- `style.css` · warna dan gaya StatVille
-- `app.js` · demo interaktif (statistika deskriptif, Bayes, cosine similarity, sigmoid, embedding, uji A/B, feed)
-- `assets/` · logo dan favicon
+## Struktur
+- `index.html` · beranda dengan 12 kartu topik dan filter
+- `assets/` · `style.css`, `sv-common.js` (utilitas bersama), logo, favicon
+- Satu folder per topik, masing-masing berisi `index.html` (Hook → Konteks → Isi → Demo → Kesimpulan → Aplikasi) dan `app.js` (demo interaktif):
+  1. `feed-media-sosial/` · collaborative filtering
+  2. `spam-naive-bayes/` · Naive Bayes
+  3. `rating-bayes/` · ukuran sampel dan rata-rata Bayes
+  4. `quick-count/` · sampling dan margin of error
+  5. `chatgpt-kata-berikutnya/` · model bahasa
+  6. `pengenalan-wajah/` · CNN dan embedding
+  7. `transaksi-mencurigakan/` · z-score dan deteksi anomali
+  8. `filter-ai-confusion-matrix/` · confusion matrix, precision, recall
+  9. `spotify-kmeans/` · clustering K-means
+  10. `maps-regresi/` · regresi linear
+  11. `uji-ab-tiktok/` · uji A/B dan p-value
+  12. `ai-gambar-difusi/` · model difusi

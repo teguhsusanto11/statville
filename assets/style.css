@@ -287,3 +287,19 @@ textarea.mail{width:100%;min-height:110px;font:15px/1.5 Inter;border:1.5px solid
 .gen .new{color:var(--blue);background:rgba(37,99,235,.10);border-radius:6px;padding:0 3px}
 .picks{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .picks span{font:12.5px "JetBrains Mono";padding:3px 8px;border-radius:6px;background:#fff;border:1px solid var(--line)}
+
+/* ===== bersama: topik 06-12 ===== */
+select.sel{font:inherit;min-height:42px;border-radius:12px;border:1px solid var(--line);padding:6px 10px;background:#fff;color:var(--ink)}
+.kv{display:flex;flex-wrap:wrap;gap:12px 26px;margin:12px 0}
+.kv div{min-width:120px}
+.kv b{display:block;font:800 28px/1.1 "Inter Tight";color:var(--navy)}
+.kv b.bl{color:var(--blue)}.kv b.or{color:#B45309}.kv b.gr{color:#047857}
+.kv span{font-size:13px;color:var(--gray)}
+.pix{display:grid;gap:2px;user-select:none;touch-action:none;max-width:320px}
+.pix i{aspect-ratio:1;border-radius:3px;background:#fff;border:1px solid var(--line);cursor:pointer}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:420px;font-size:13.5px}
+.cm div{padding:12px;border-radius:12px;text-align:center}
+.cm .h{background:none;color:var(--gray);font-size:12.5px;padding:4px}
+.cm .tp{background:rgba(4,120,87,.10);color:#065F46}.cm .tn{background:rgba(19,49,92,.07);color:var(--navy)}
+.cm .fp{background:rgba(245,158,11,.15);color:#92400E}.cm .fn{background:rgba(220,38,38,.10);color:#991B1B}
+.cm b{display:block;font:800 26px "Inter Tight"}

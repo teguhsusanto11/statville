@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bagaimana HP Mengenali Wajahmu? · StatVille</title>
+<meta name="description" content="Convolutional neural network dan embedding wajah di balik Face ID dan filter kamera, dijelaskan dengan coretan pensil dan demo interaktif.">
+<link rel="icon" type="image/svg+xml" href="../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../" class="brand" aria-label="StatVille, ke beranda"><img src="../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../#topik" class="home-link">← Semua topik</a>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#konteks" data-nav>Konteks</a>
+  <a href="#isi" data-nav>Isi</a>
+  <a href="#demo" data-nav>Demo</a>
+  <a href="#kesimpulan" data-nav>Kesimpulan</a>
+  <a href="#aplikasi" data-nav>Aplikasi</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">StatVille · Topik 06 · CNN &amp; embedding</p>
+    <h1>HP-mu tidak melihat wajah. Ia melihat <span class="hl">angka</span>.</h1>
+    <p class="sub">Kamu menatap layar, dan dalam sekejap HP terbuka. Filter Instagram juga langsung menempel di hidungmu. Di balik itu ada neural network yang mengubah wajahmu menjadi deretan angka, lalu mengukur jaraknya.</p>
+    <a class="btn pri" href="#konteks">Bongkar caranya ↓</a>
+  </div>
+  <figure class="hero-fig" aria-label="Sketsa: wajah dipecah menjadi grid piksel, diproses lapisan jaringan, menjadi deretan angka">
+    <svg viewBox="0 0 560 420" class="sk draw"><g class="ink"><circle cx="110" cy="200" r="70"/><path d="M85 185 v4 M135 185 v4"/><path d="M90 230 q20 16 40 0"/><path d="M200 200 h40"/><path d="M230 190 l12 10 l-12 10"/>
+<rect x="260" y="140" width="40" height="120" rx="6"/><rect x="315" y="155" width="34" height="90" rx="6"/><rect x="362" y="170" width="28" height="60" rx="6" class="acc"/><path d="M400 200 h30"/><path d="M420 190 l12 10 l-12 10"/></g>
+<g class="ink thin"><path d="M50 160 h120 M50 180 h120 M50 200 h120 M50 220 h120 M50 240 h120 M70 140 v120 M90 140 v120 M110 130 v140 M130 140 v120 M150 140 v120"/></g>
+<text x="495" y="185" class="hand acc-t" text-anchor="middle">[0,12</text><text x="495" y="210" class="hand acc-t" text-anchor="middle">-0,83</text><text x="495" y="235" class="hand acc-t" text-anchor="middle">0,41 …]</text>
+<text x="110" y="310" class="hand" text-anchor="middle">piksel</text><text x="325" y="300" class="hand" text-anchor="middle">lapisan CNN</text><text x="495" y="300" class="hand" text-anchor="middle">embedding</text></svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Angka kunci">
+  <div class="stat"><div class="n">1 : 1 jt</div><div class="l">peluang orang acak bisa membuka Face ID <b>kurang dari 1 banding 1.000.000</b></div><div class="src">Apple Support, About Face ID advanced technology</div></div>
+  <div class="stat"><div class="n">Ribuan</div><div class="l">titik inframerah tak terlihat yang diproyeksikan kamera TrueDepth ke wajah</div><div class="src">Apple Support, About Face ID advanced technology</div></div>
+  <div class="stat"><div class="n">3×3</div><div class="l">ukuran filter kecil yang digeser di atas gambar, inti dari <b>konvolusi</b></div><div class="src">Prinsip dasar CNN</div></div>
+</section>
+
+<section class="chapter ch2" id="konteks">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Konteks</p>
+  <h2>Bagaimana komputer tahu itu wajahmu?</h2>
+  <p class="lead">Untuk komputer, foto hanyalah tabel angka kecerahan. Tantangannya: wajah yang sama bisa tampak sangat berbeda karena cahaya, sudut, kacamata, atau ekspresi. Komputer harus menemukan ciri yang <b>tetap sama</b> di balik semua perubahan itu.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div><h3>Dua tugas berbeda</h3><p><b>Deteksi wajah</b> menjawab "di mana ada wajah?" (dipakai filter kamera). <b>Pengenalan wajah</b> menjawab "wajah siapa ini?" (dipakai membuka kunci HP). Keduanya memakai <b>convolutional neural network</b> (CNN).</p>
+<p>Konsep yang dibahas di halaman ini hanya satu: bagaimana CNN mengubah gambar wajah menjadi <b>embedding</b>, yaitu deretan angka yang bisa dibandingkan jaraknya.</p>
+<p class="note">Face ID memakai peta kedalaman 3D dari titik inframerah, bukan foto biasa, sehingga tidak bisa dibuka dengan foto. Halaman ini menjelaskan prinsip umumnya.</p></div>
+  <figure class="card paper" aria-label="Sketsa: deteksi wajah menandai kotak, pengenalan wajah mencocokkan identitas"><svg viewBox="0 0 460 300" class="sk draw">
+<g class="ink"><rect x="30" y="40" width="170" height="200" rx="12"/><rect x="260" y="40" width="170" height="200" rx="12"/></g>
+<g class="ink thin"><circle cx="115" cy="130" r="40"/><circle cx="345" cy="130" r="40"/><path d="M100 125 v3 M130 125 v3 M105 148 q10 8 20 0 M330 125 v3 M360 125 v3 M335 148 q10 8 20 0"/></g>
+<g class="acc"><rect x="68" y="82" width="94" height="96" rx="6"/><path d="M300 200 l15 15 l30 -32"/></g>
+<text x="115" y="275" class="hand" text-anchor="middle">deteksi: di mana?</text><text x="345" y="275" class="hand acc-t" text-anchor="middle">pengenalan: siapa?</text></svg></figure>
+</div></section>
+
+<section class="chapter ch3" id="isi">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Isi</p>
+  <h2>Lima langkah dari piksel ke identitas</h2>
+  <p class="lead">Gambar kecil di bawah bisa kamu edit. Semua langkah memakai gambar itu.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg ml-t">Piksel</div><div class="ds">Gambar adalah tabel angka</div></aside>
+    <div>
+      <h3>Setiap gambar adalah grid angka</h3>
+      <p>Foto hitam putih adalah grid <b>piksel</b>. Setiap piksel menyimpan satu angka kecerahan, misalnya 0 (putih) sampai 1 (hitam). Foto berwarna punya tiga grid: merah, hijau, biru. Klik kotak-kotak di bawah untuk menggambar.</p>
+<div class="g2 tight"><div><div class="pix" id="pix"></div><div class="ctrl"><button class="btn" id="pixClear">Kosongkan</button><button class="btn" id="pixFace">Gambar wajah</button></div></div>
+<div><p class="small mute">Potongan angka di pojok kiri atas (6×6):</p><pre class="mono small" id="pixNum" style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto"></pre></div></div>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg ml-t">Konvolusi</div><div class="ds">Filter kecil mencari pola</div></aside>
+    <div>
+      <h3>Filter 3×3 digeser untuk menemukan tepi</h3>
+      <p><b>Konvolusi</b> berarti menggeser filter kecil (misalnya 3×3) ke seluruh gambar. Di setiap posisi, angka piksel dikalikan dengan angka filter lalu dijumlahkan. Filter yang berbeda menyorot pola yang berbeda: tepi tegak, tepi datar, atau sudut.</p>
+<div class="eq">\[ \text{keluaran}(i,j) = \sum_{a=-1}^{1}\sum_{b=-1}^{1} \text{piksel}(i{+}a, j{+}b)\cdot \text{filter}(a,b) \]</div>
+<div class="ctrl"><label class="inl">Filter <select class="sel" id="fSel"><option value="v">Tepi tegak</option><option value="h">Tepi datar</option><option value="b">Blur (rata-rata)</option></select></label><span class="mono small" id="fK"></span></div>
+<canvas id="convC" width="560" height="260" aria-label="Gambar asli dan hasil konvolusi"></canvas>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg ml-t">Lapisan bertingkat</div><div class="ds">Dari tepi ke wajah</div></aside>
+    <div>
+      <h3>Lapisan demi lapisan, polanya makin rumit</h3>
+      <p>CNN menumpuk puluhan lapisan konvolusi. Lapisan awal menemukan <b>tepi</b>, lapisan tengah menggabungkannya menjadi <b>bentuk</b> (lengkung, lingkaran), dan lapisan akhir mengenali <b>bagian wajah</b> seperti mata dan hidung. Angka-angka filternya tidak ditulis manusia, tetapi <b>dipelajari</b> dari jutaan foto wajah.</p>
+<figure class="card paper" aria-label="Sketsa: tepi, bentuk, bagian wajah, wajah"><svg viewBox="0 0 620 150" class="sk draw"><g class="ink thin"><path d="M30 40 v60 M55 40 l30 60 M100 70 h50"/><path d="M190 60 q25 -30 50 0 M200 95 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0"/><path d="M300 60 q15 -10 30 0 q-15 10 -30 0 M350 60 q15 -10 30 0 q-15 10 -30 0 M335 75 v20 h10"/><circle cx="500" cy="75" r="45"/><path d="M482 65 v4 M518 65 v4 M485 95 q15 12 30 0"/></g>
+<g class="ink"><path d="M160 75 h20 M260 75 h25 M395 75 h40"/></g><text x="90" y="140" class="hand sm" text-anchor="middle">tepi</text><text x="215" y="140" class="hand sm" text-anchor="middle">bentuk</text><text x="340" y="140" class="hand sm" text-anchor="middle">mata, hidung</text><text x="500" y="140" class="hand sm acc-t" text-anchor="middle">wajah</text></svg></figure>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg ml-t">Embedding</div><div class="ds">Wajah menjadi deretan angka</div></aside>
+    <div>
+      <h3>Ujung jaringan menghasilkan sidik jari angka</h3>
+      <p>Lapisan terakhir mengeluarkan <b>embedding</b>: deretan angka (misalnya 128 angka) yang merangkum ciri wajah. Jaringan dilatih agar foto-foto orang yang <b>sama</b> menghasilkan embedding yang <b>berdekatan</b>, dan foto orang berbeda saling berjauhan, apa pun cahaya dan sudutnya.</p>
+<div class="eq">\[ \text{wajah} \;\longrightarrow\; \mathbf{e} = (e_1, e_2, \dots, e_{128}) \]</div>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">05</div><div class="tg stat-t">Jarak &amp; ambang</div><div class="ds">Cocok atau tidak</div></aside>
+    <div>
+      <h3>Buka kunci jika jaraknya cukup dekat</h3>
+      <p>Saat mendaftar, HP menyimpan embedding wajahmu. Saat membuka kunci, wajah baru diubah menjadi embedding lalu dihitung <b>jaraknya</b>. Jika jaraknya di bawah <b>ambang batas</b>, kunci terbuka. Ambang terlalu longgar membuat orang lain bisa masuk; terlalu ketat membuat pemiliknya sering ditolak.</p>
+<div class="eq">\[ d(\mathbf{a},\mathbf{b}) = \sqrt{\sum_{k}(a_k-b_k)^2} \qquad \text{buka jika } d < \text{ambang} \]</div>
+    </div>
+  </article>
+</div></section>
+
+<section class="band demo" id="demo"><div class="wrap">
+  <p class="eyebrow">Coba sendiri</p>
+  <h2>Atur ambang buka kunci</h2>
+  <p class="lead">Peta di bawah adalah embedding yang diringkas menjadi 2 dimensi. Titik biru adalah foto-fotomu, titik abu adalah orang lain. Lingkaran adalah batas buka kunci di sekitar wajah yang kamu daftarkan.</p>
+  <div class="g2"><div class="card"><canvas id="embC" width="560" height="420" class="paper-c" aria-label="Peta embedding wajah dengan lingkaran ambang"></canvas></div>
+<div class="card"><div class="ctrl col"><label>Ambang jarak <output id="thO"></output><input type="range" id="th" min="5" max="60" value="22"></label></div>
+<div class="ctrl"><button class="btn" data-add="normal">+ Foto kamu (biasa)</button><button class="btn" data-add="gelap">+ Foto gelap/miring</button><button class="btn" data-add="kembar">+ Saudara kembar</button><button class="btn" id="eReset">Reset</button></div>
+<div class="kv"><div><b class="or" id="far">–</b><span>orang lain yang ikut bisa masuk</span></div><div><b class="bl" id="frr">–</b><span>foto kamu yang ditolak</span></div></div>
+<p class="note" id="eNote"></p></div></div>
+</div></section>
+
+<section class="chapter ch4" id="kesimpulan">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Kesimpulan</p>
+  <h2>Pengenalan wajah adalah mengukur jarak antar-deret angka</h2>
+</section>
+<section class="band"><div class="wrap g3">
+  <div class="card"><h3>Intinya</h3><p>CNN mengubah piksel menjadi embedding. Foto orang yang sama berdekatan, sehingga mengenali wajah cukup dengan mengukur jarak dan membandingkannya dengan ambang.</p></div>
+  <div class="card"><h3>Filter yang dipelajari</h3><p>Tidak ada yang menulis aturan "mata itu bulat". Angka filter ditemukan sendiri oleh jaringan dari jutaan contoh.</p></div>
+  <div class="card"><h3>Selalu ada tarik-ulur</h3><p>Ambang menentukan keseimbangan antara keamanan (orang lain tidak masuk) dan kenyamanan (pemilik tidak ditolak).</p></div>
+  <div class="card warn"><h3>Keterbatasannya</h3><p>Saudara kembar dan anak-anak lebih mudah tertukar. Pengenalan wajah juga bisa <b>bias</b> jika data latihnya tidak beragam, dan memunculkan isu <b>privasi</b> bila dipakai tanpa izin.</p></div>
+</div></section>
+
+<section class="chapter ch5" id="aplikasi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Aplikasi</p>
+  <h2>CNN ada di banyak kamera</h2>
+</section>
+<section class="band"><div class="wrap">
+  <div class="g3">
+    <div class="card"><h3>📱 Buka kunci HP</h3><p>Mencocokkan embedding wajah atau sidik jari dengan yang tersimpan.</p></div>
+    <div class="card"><h3>🤳 Filter kamera</h3><p>Deteksi wajah dan titik-titik wajah agar efek menempel tepat di mata dan hidung.</p></div>
+    <div class="card"><h3>🖼️ Galeri foto</h3><p>Mengelompokkan foto berdasarkan orang yang sama secara otomatis.</p></div>
+    <div class="card"><h3>🩻 Citra medis</h3><p>CNN membantu menandai area mencurigakan pada rontgen atau CT scan.</p></div>
+    <div class="card"><h3>🚗 Mobil pintar</h3><p>Mengenali rambu, marka jalan, dan pejalan kaki dari kamera.</p></div>
+    <div class="card"><h3>🌱 Pertanian</h3><p>Mendeteksi penyakit daun tanaman dari foto HP.</p></div>
+  </div>
+  <h3 class="mt">Tips menjaga data wajahmu</h3>
+  <ol class="tips">
+    <li>Aktifkan fitur yang meminta <b>mata terbuka/perhatian</b> agar HP tidak terbuka saat kamu tidur.</li>
+    <li>Tetap pakai <b>kode sandi</b> yang kuat sebagai cadangan.</li>
+    <li>Waspadai aplikasi yang meminta <b>foto wajah</b> tanpa alasan jelas.</li>
+    <li>Ingat bahwa foto yang kamu unggah ke publik bisa dipakai untuk melatih model orang lain.</li>
+  </ol>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../">← Kembali ke semua topik</a></p>
+      <p class="small">Sumber angka: <a href="https://support.apple.com/102381">Apple Support, About Face ID advanced technology</a>. Peta embedding dan demo adalah ilustrasi untuk pembelajaran.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/sv-common.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

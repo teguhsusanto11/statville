@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bagaimana Bank Tahu Transaksimu Mencurigakan? · StatVille</title>
+<meta name="description" content="Deteksi anomali dengan rata-rata, simpangan baku, dan z-score di balik pemblokiran kartu dan OTP, dijelaskan dengan coretan pensil dan demo interaktif.">
+<link rel="icon" type="image/svg+xml" href="../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../" class="brand" aria-label="StatVille, ke beranda"><img src="../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../#topik" class="home-link">← Semua topik</a>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#konteks" data-nav>Konteks</a>
+  <a href="#isi" data-nav>Isi</a>
+  <a href="#demo" data-nav>Demo</a>
+  <a href="#kesimpulan" data-nav>Kesimpulan</a>
+  <a href="#aplikasi" data-nav>Aplikasi</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">StatVille · Topik 07 · Deteksi anomali (z-score)</p>
+    <h1>Belanja Rp9 juta jam 2 pagi? Bank langsung <span class="hl">curiga</span>.</h1>
+    <p class="sub">Kamu biasa jajan puluhan ribu di siang hari. Tiba-tiba ada transaksi jutaan rupiah tengah malam dari kota lain, dan bank langsung mengirim OTP atau memblokir kartu. Yang menyalakan alarm itu adalah satu angka sederhana: <b>z-score</b>.</p>
+    <a class="btn pri" href="#konteks">Bongkar caranya ↓</a>
+  </div>
+  <figure class="hero-fig" aria-label="Sketsa: deretan transaksi kecil di sekitar garis rata-rata, satu transaksi besar jauh di atas ditandai alarm">
+    <svg viewBox="0 0 560 420" class="sk draw"><g class="ink"><path d="M40 330 H 520"/><path d="M40 330 V 60"/></g>
+<g class="ink thin"><path d="M40 260 H 520" stroke-dasharray="6 6"/><circle cx="80" cy="270" r="6"/><circle cx="120" cy="255" r="6"/><circle cx="160" cy="265" r="6"/><circle cx="200" cy="250" r="6"/><circle cx="240" cy="268" r="6"/><circle cx="280" cy="258" r="6"/><circle cx="320" cy="262" r="6"/><circle cx="360" cy="252" r="6"/><circle cx="400" cy="266" r="6"/></g>
+<g class="acc"><circle cx="460" cy="100" r="12"/><path d="M445 60 l15 -25 l15 25 z"/></g>
+<text x="100" y="245" class="hand">rata-rata</text><text x="470" y="140" class="hand acc-t" text-anchor="middle">z = 7,9!</text><text x="280" y="370" class="hand" text-anchor="middle">transaksimu sebulan</text></svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Angka kunci">
+  <div class="stat"><div class="n">68%</div><div class="l">data berada dalam <b>±1 simpangan baku</b> dari rata-rata (jika sebarannya normal)</div><div class="src">Aturan empiris 68–95–99,7</div></div>
+  <div class="stat"><div class="n">95%</div><div class="l">data berada dalam <b>±2 simpangan baku</b></div><div class="src">Aturan empiris 68–95–99,7</div></div>
+  <div class="stat"><div class="n">99,7%</div><div class="l">data berada dalam <b>±3 simpangan baku</b>; sisanya sangat jarang terjadi</div><div class="src">Aturan empiris 68–95–99,7</div></div>
+</section>
+
+<section class="chapter ch2" id="konteks">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Konteks</p>
+  <h2>Jutaan transaksi, sedikit yang palsu</h2>
+  <p class="lead">Setiap detik ada sangat banyak transaksi. Hampir semuanya wajar. Bank harus menemukan segelintir yang janggal <b>dalam hitungan detik</b>, sebelum uangnya hilang, tanpa terlalu sering mengganggu nasabah yang jujur.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div><h3>Yang dicari: transaksi yang "tidak seperti biasanya"</h3><p>Bank tidak punya daftar semua penipu. Yang dimiliki bank adalah <b>riwayat kebiasaanmu</b>: berapa biasanya kamu belanja, jam berapa, di mana. Transaksi yang menyimpang jauh dari kebiasaan itu disebut <b>anomali</b>.</p>
+<p>Konsep yang dibahas di halaman ini hanya satu: mengukur "seberapa jauh dari biasanya" dengan <b>z-score</b>.</p>
+<p class="note">Sistem bank sungguhan memakai banyak model dan aturan sekaligus. Halaman ini menjelaskan prinsip dasarnya dengan data ilustrasi.</p></div>
+  <figure class="card paper" aria-label="Sketsa: kebiasaan nasabah berupa nominal, jam, dan lokasi"><svg viewBox="0 0 460 300" class="sk draw">
+<g class="ink"><rect x="30" y="50" width="120" height="150" rx="12"/><rect x="170" y="50" width="120" height="150" rx="12"/><rect x="310" y="50" width="120" height="150" rx="12" class="acc"/></g>
+<g class="ink thin"><path d="M55 160 v-30 M80 160 v-50 M105 160 v-25 M130 160 v-40"/><circle cx="230" cy="120" r="40"/><path d="M230 120 v-25 M230 120 l18 10"/><path d="M370 90 c-20 0 -30 15 -30 30 c0 25 30 50 30 50 c0 0 30 -25 30 -50 c0 -15 -10 -30 -30 -30 z"/></g>
+<text x="90" y="235" class="hand" text-anchor="middle">nominal</text><text x="230" y="235" class="hand" text-anchor="middle">jam</text><text x="370" y="235" class="hand acc-t" text-anchor="middle">lokasi</text></svg></figure>
+</div></section>
+
+<section class="chapter ch3" id="isi">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Isi</p>
+  <h2>Lima langkah dari kebiasaan ke alarm</h2>
+  <p class="lead">Semua langkah memakai riwayat 40 transaksi fiktif milik satu nasabah.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Data kebiasaan</div><div class="ds">Riwayat transaksi</div></aside>
+    <div>
+      <h3>Mulai dari riwayat transaksimu sendiri</h3>
+      <p>Setiap transaksi tercatat: nominal, jam, dan lokasi. Untuk sementara kita lihat <b>nominalnya</b> saja. Grafik di bawah adalah 40 transaksi terakhir.</p><canvas id="histC" width="720" height="220" aria-label="Riwayat 40 transaksi"></canvas>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Rata-rata &amp; simpangan baku</div><div class="ds">Pusat dan lebar</div></aside>
+    <div>
+      <h3>Hitung pusat dan seberapa lebar sebarannya</h3>
+      <p><b>Rata-rata</b> menunjukkan nominal "biasa". <b>Simpangan baku</b> menunjukkan seberapa jauh transaksi biasanya menyebar dari rata-rata.</p>
+<div class="eq">\[ \bar{x} = \frac{1}{n}\sum x_i \qquad s = \sqrt{\frac{1}{n-1}\sum (x_i-\bar{x})^2} \]</div><div class="kv" id="msOut"></div>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg stat-t">z-score</div><div class="ds">Jarak dalam satuan baku</div></aside>
+    <div>
+      <h3>Ukur jaraknya dalam satuan simpangan baku</h3>
+      <p><b>z-score</b> menyatakan seberapa jauh sebuah transaksi dari rata-rata, diukur dalam "berapa kali simpangan baku". z = 0 berarti tepat di rata-rata, z = 3 berarti tiga simpangan baku di atasnya.</p>
+<div class="eq">\[ z = \frac{x - \bar{x}}{s} \]</div>
+<div class="ctrl"><label class="inl">Nominal transaksi baru (Rp ribu) <input type="number" id="zIn" value="950" min="0" step="10" style="font:inherit;width:120px;min-height:42px;border-radius:12px;border:1px solid var(--line);padding:6px 10px"></label></div><div class="kv" id="zOut"></div>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg stat-t">Ambang</div><div class="ds">Seberapa langka?</div></aside>
+    <div>
+      <h3>Tetapkan batas: di atas ini dianggap janggal</h3>
+      <p>Jika sebarannya mendekati kurva normal, 99,7% transaksi wajar punya |z| di bawah 3. Jadi transaksi dengan |z| &gt; 3 sangat langka dan pantas dicurigai. Bank bisa memilih ambang yang lebih ketat atau longgar.</p><canvas id="bellC" width="720" height="220" aria-label="Kurva normal dengan ekor di luar ambang diarsir"></canvas>
+<div class="ctrl"><label class="inl">Ambang |z| <output id="bO"></output><input type="range" id="bS" min="10" max="40" value="30"></label></div><p class="small mute" id="bTxt"></p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">05</div><div class="tg ml-t">Gabungkan sinyal</div><div class="ds">Nominal, jam, lokasi</div></aside>
+    <div>
+      <h3>Satu sinyal belum cukup, gabungkan beberapa</h3>
+      <p>Belanja Rp1 juta saat gajian mungkin wajar. Tapi Rp1 juta <b>jam 2 pagi</b> dari <b>luar negeri</b> jauh lebih janggal. Bank menggabungkan beberapa skor menjadi satu skor risiko, lalu memutuskan: lolos, minta verifikasi (OTP), atau blokir. Verifikasi dipakai agar nasabah jujur tidak langsung diblokir.</p>
+<div class="eq">\[ \text{skor risiko} = |z_{\text{nominal}}| + |z_{\text{jam}}| + \text{poin lokasi} \]</div>
+    </div>
+  </article>
+</div></section>
+
+<section class="band demo" id="demo"><div class="wrap">
+  <p class="eyebrow">Coba sendiri</p>
+  <h2>Jadi sistem antipenipuan</h2>
+  <p class="lead">Grafik menampilkan riwayat transaksi nasabah (jam vs nominal). Tambahkan transaksi baru dan lihat keputusan sistem. Atur ambangnya sendiri.</p>
+  <div class="g2"><div class="card"><canvas id="dC" width="560" height="380" aria-label="Riwayat transaksi berdasarkan jam dan nominal"></canvas></div>
+<div class="card"><div class="ctrl col"><label>Nominal (Rp ribu) <output id="dnO"></output><input type="range" id="dn" min="10" max="10000" step="10" value="120"></label><label>Jam transaksi <output id="djO"></output><input type="range" id="dj" min="0" max="23" value="13"></label></div>
+<div class="ctrl"><label class="inl">Lokasi <select class="sel" id="dl"><option value="0">Kota sendiri</option><option value="1.5">Kota lain</option><option value="3">Luar negeri</option></select></label><label class="inl">Ambang verifikasi <output id="dtO"></output><input type="range" id="dt" min="20" max="80" value="40"></label></div>
+<div class="kv"><div><b id="dz1">–</b><span>|z| nominal</span></div><div><b id="dz2">–</b><span>|z| jam</span></div><div><b id="dsc" class="bl">–</b><span>skor risiko</span></div></div>
+<div class="verdict" id="dv"><div class="n" id="dvn">–</div><div id="dvt"></div></div>
+<div class="ctrl"><button class="btn" id="dAdd">+ Simpan ke riwayat</button></div></div></div>
+</div></section>
+
+<section class="chapter ch4" id="kesimpulan">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Kesimpulan</p>
+  <h2>Penipuan ketahuan karena menyimpang dari kebiasaan</h2>
+</section>
+<section class="band"><div class="wrap g3">
+  <div class="card"><h3>Intinya</h3><p>z-score mengubah "seberapa aneh" menjadi angka: jarak dari rata-rata dalam satuan simpangan baku. Transaksi dengan z yang sangat besar memicu alarm.</p></div>
+  <div class="card"><h3>Personal</h3><p>Rp2 juta bisa wajar untuk satu nasabah dan sangat aneh untuk nasabah lain. Rata-rata dan simpangan baku dihitung dari kebiasaanmu sendiri.</p></div>
+  <div class="card"><h3>Bertingkat</h3><p>Skor sedang memicu OTP, skor tinggi memicu blokir. Dengan begitu nasabah jujur tidak terlalu sering terganggu.</p></div>
+  <div class="card warn"><h3>Keterbatasannya</h3><p>z-score mengandaikan sebaran yang cukup "normal", padahal belanja sering miring (banyak kecil, sedikit besar). Penipu yang meniru kebiasaanmu juga sulit terdeteksi. Karena itu bank memakai banyak model sekaligus.</p></div>
+</div></section>
+
+<section class="chapter ch5" id="aplikasi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Aplikasi</p>
+  <h2>Mencari yang janggal di banyak bidang</h2>
+</section>
+<section class="band"><div class="wrap">
+  <div class="g3">
+    <div class="card"><h3>🏦 Kartu &amp; dompet digital</h3><p>OTP mendadak atau kartu diblokir saat transaksi tidak biasa.</p></div>
+    <div class="card"><h3>🏭 Mesin pabrik</h3><p>Getaran atau suhu mesin yang menyimpang memberi peringatan sebelum rusak.</p></div>
+    <div class="card"><h3>🌐 Keamanan siber</h3><p>Login dari lokasi atau jam tak biasa memicu verifikasi tambahan.</p></div>
+    <div class="card"><h3>⚡ Listrik &amp; air</h3><p>Lonjakan pemakaian yang ganjil bisa menandai kebocoran atau pencurian.</p></div>
+    <div class="card"><h3>🩺 Kesehatan</h3><p>Hasil lab di luar rentang normal ditandai untuk diperiksa dokter.</p></div>
+    <div class="card"><h3>📈 Pasar saham</h3><p>Lonjakan volume transaksi yang ekstrem diawasi otoritas.</p></div>
+  </div>
+  <h3 class="mt">Tips aman bertransaksi</h3>
+  <ol class="tips">
+    <li>Jangan pernah membagikan <b>OTP</b> kepada siapa pun, termasuk yang mengaku petugas bank.</li>
+    <li>Aktifkan <b>notifikasi transaksi</b> agar tahu setiap ada pemakaian kartu.</li>
+    <li>Kabari bank sebelum <b>bepergian ke luar negeri</b> jika diperlukan.</li>
+    <li>Segera blokir kartu jika ada transaksi yang tidak kamu kenali.</li>
+  </ol>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../">← Kembali ke semua topik</a></p>
+      <p class="small">Aturan 68–95–99,7 berlaku untuk sebaran normal. Riwayat transaksi, skor, dan ambang di halaman ini adalah ilustrasi untuk pembelajaran, bukan sistem bank mana pun.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/sv-common.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>
