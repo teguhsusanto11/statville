@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenapa Feed-mu Terasa Tahu Segalanya? · StatVille</title>
+<meta name="description" content="Statistika dan machine learning di balik algoritma feed media sosial, dijelaskan dengan coretan pensil dan demo interaktif. Oleh StatVille.">
+<link rel="icon" type="image/svg+xml" href="assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="#hook" class="brand" aria-label="StatVille, ke atas"><img src="assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#konteks" data-nav>Konteks</a>
+  <a href="#isi" data-nav>Isi</a>
+  <a href="#demo" data-nav>Demo</a>
+  <a href="#kesimpulan" data-nav>Kesimpulan</a>
+  <a href="#aplikasi" data-nav>Aplikasi</a>
+</nav>
+
+<!-- ============ 1. HOOK ============ -->
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">StatVille · Seri Statistika &amp; AI #1</p>
+    <h1>Kenapa feed-mu terasa <span class="hl">tahu segalanya</span>?</h1>
+    <p class="sub">Kamu cuma berhenti tiga detik di satu video kucing. Besoknya, feed-mu penuh kucing. Itu bukan sihir, melainkan statistika dan machine learning yang bekerja dalam hitungan milidetik.</p>
+    <a class="btn pri" href="#konteks">Bongkar caranya ↓</a>
+  </div>
+  <figure class="hero-fig" aria-label="Sketsa: hari ini kamu menonton satu video kucing selama 3 detik, besoknya feed penuh video kucing">
+    <svg viewBox="0 0 560 420" class="sk draw">
+      <g class="ink">
+        <!-- phone 1 -->
+        <rect x="40" y="40" width="170" height="320" rx="24"/>
+        <rect x="56" y="78" width="138" height="150" rx="10"/>
+        <path d="M86 190 q 0 -40 30 -50 l 6 -22 l 12 18 h 18 l 12 -18 l 6 22 q 30 10 30 50" class="thin"/>
+        <circle cx="112" cy="160" r="3" class="dot"/><circle cx="148" cy="160" r="3" class="dot"/>
+        <path d="M124 172 q 6 6 12 0" class="thin"/>
+        <path d="M60 250 h 120 M60 270 h 90 M60 290 h 110" class="thin"/>
+        <path d="M110 338 h 30" />
+        <!-- arrow -->
+        <path d="M240 200 C 280 170, 310 170, 340 196" />
+        <path d="M328 184 l 14 13 l -18 6" />
+        <!-- phone 2 -->
+        <rect x="360" y="40" width="170" height="320" rx="24"/>
+        <g class="thin">
+          <rect x="376" y="70" width="64" height="64" rx="8"/><rect x="450" y="70" width="64" height="64" rx="8"/>
+          <rect x="376" y="144" width="64" height="64" rx="8"/><rect x="450" y="144" width="64" height="64" rx="8"/>
+          <rect x="376" y="218" width="64" height="64" rx="8"/><rect x="450" y="218" width="64" height="64" rx="8"/>
+          <path d="M392 120 l 4 -24 l 8 10 h 8 l 8 -10 l 4 24"/><path d="M466 120 l 4 -24 l 8 10 h 8 l 8 -10 l 4 24"/>
+          <path d="M392 194 l 4 -24 l 8 10 h 8 l 8 -10 l 4 24"/><path d="M466 194 l 4 -24 l 8 10 h 8 l 8 -10 l 4 24"/>
+          <path d="M392 268 l 4 -24 l 8 10 h 8 l 8 -10 l 4 24"/><path d="M466 268 l 4 -24 l 8 10 h 8 l 8 -10 l 4 24"/>
+        </g>
+        <path d="M430 338 h 30" />
+      </g>
+      <g class="acc">
+        <circle cx="178" cy="96" r="22"/>
+        <path d="M178 82 v 14 l 9 6" />
+      </g>
+      <text x="125" y="400" class="hand" text-anchor="middle">hari ini: 3 detik</text>
+      <text x="445" y="400" class="hand" text-anchor="middle">besok: semua kucing</text>
+      <text x="290" y="150" class="hand acc-t" text-anchor="middle">algoritma</text>
+    </svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Angka kunci">
+  <div class="stat"><div class="n" data-count="16000">16.000</div><div class="l">video TikTok diunggah <b>setiap menit</b></div><div class="src">Domo, Data Never Sleeps 12.0 (2024)</div></div>
+  <div class="stat"><div class="n" data-count="138.9" data-dec="1" data-suf=" jt">138,9 jt</div><div class="l">Reels Facebook dan Instagram diputar <b>setiap menit</b></div><div class="src">Domo, Data Never Sleeps 12.0 (2024)</div></div>
+  <div class="stat"><div class="n" data-count="143" data-suf=" jt">143 jt</div><div class="l">identitas pengguna media sosial di Indonesia (50,2% penduduk)</div><div class="src">DataReportal, Digital 2025: Indonesia</div></div>
+</section>
+
+<!-- ============ 2. KONTEKS ============ -->
+<section class="chapter ch2" id="konteks">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Konteks</p>
+  <h2>Terlalu banyak konten, terlalu sedikit waktu</h2>
+  <p class="lead">Dalam satu menit saja ada belasan ribu video baru. Kamu mungkin hanya sempat melihat beberapa. Jadi platform harus <b>memilih</b>: dari jutaan kandidat, mana yang paling mungkin membuatmu berhenti menggulir?</p>
+</section>
+
+<section class="band">
+  <div class="wrap g2">
+    <div>
+      <h3>Dulu: kronologis. Sekarang: diperingkat.</h3>
+      <p>Feed awal media sosial hanya mengurutkan postingan dari yang terbaru. Sekarang hampir semua platform memakai <b>sistem rekomendasi</b>: setiap konten diberi skor peluang bahwa <i>kamu</i> akan tertarik, lalu diurutkan dari skor tertinggi.</p>
+      <p>Untuk memberi skor itu, platform mencatat <b>sinyal</b> dari perilakumu:</p>
+      <div class="chips">
+        <span class="chip">⏱ durasi tonton</span><span class="chip">↻ ditonton ulang</span><span class="chip">♥ like</span><span class="chip">💬 komentar</span><span class="chip">↗ share</span><span class="chip">🔖 simpan</span><span class="chip">⏭ skip cepat</span><span class="chip">＋ ikuti akun</span><span class="chip">🕗 jam akses</span><span class="chip">📍 bahasa &amp; lokasi</span>
+      </div>
+      <p class="note">Sinyal paling kuat sering kali bukan like, melainkan <b>berapa lama kamu menonton</b>. Tiga detik tambahan pun tercatat.</p>
+    </div>
+    <figure class="card paper" aria-label="Sketsa corong rekomendasi: jutaan konten, seleksi kandidat, pemeringkatan, penyaringan, lalu feed">
+      <svg viewBox="0 0 460 400" class="sk draw">
+        <g class="ink">
+          <path d="M30 40 H 430 L 360 120 H 100 Z"/>
+          <path d="M100 135 H 360 L 310 205 H 150 Z"/>
+          <path d="M150 220 H 310 L 280 285 H 180 Z"/>
+          <path d="M180 300 H 280 L 262 345 H 198 Z"/>
+          <rect x="205" y="355" width="50" height="34" rx="6" class="acc"/>
+        </g>
+        <g class="thin ink">
+          <circle cx="70" cy="62" r="3"/><circle cx="110" cy="70" r="3"/><circle cx="150" cy="58" r="3"/><circle cx="190" cy="74" r="3"/><circle cx="230" cy="60" r="3"/><circle cx="270" cy="72" r="3"/><circle cx="310" cy="58" r="3"/><circle cx="350" cy="70" r="3"/><circle cx="390" cy="60" r="3"/>
+          <circle cx="160" cy="160" r="3"/><circle cx="200" cy="168" r="3"/><circle cx="240" cy="158" r="3"/><circle cx="280" cy="168" r="3"/><circle cx="310" cy="156" r="3"/>
+          <circle cx="210" cy="246" r="3"/><circle cx="240" cy="252" r="3"/><circle cx="268" cy="244" r="3"/>
+        </g>
+        <text x="230" y="100" class="hand" text-anchor="middle">jutaan konten</text>
+        <text x="230" y="192" class="hand" text-anchor="middle">seleksi kandidat</text>
+        <text x="230" y="275" class="hand sm" text-anchor="middle">skor &amp; peringkat</text>
+        <text x="230" y="332" class="hand sm" text-anchor="middle">saring</text>
+        <text x="290" y="378" class="hand acc-t">feed-mu</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 3. ISI ============ -->
+<section class="chapter ch3" id="isi">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Isi</p>
+  <h2>Enam langkah dari jejakmu ke feed-mu</h2>
+  <p class="lead">Setiap langkah adalah konsep statistika atau machine learning yang bisa kamu pelajari. Geser, klik, dan coba sendiri. Semua angka di demo ini ilustrasi.</p>
+</section>
+
+<section class="band"><div class="wrap">
+
+  <!-- Step 1 -->
+  <article class="step" id="s1">
+    <aside><div class="nm">01</div><div class="tg stat-t">Statistika deskriptif</div><div class="ds">Merangkum perilakumu menjadi angka</div></aside>
+    <div>
+      <h3>Pertama, platform merangkum kebiasaanmu</h3>
+      <p>Setiap video yang kamu lihat tercatat sebagai satu baris data. Dari ratusan baris itu, statistika deskriptif menghitung <b>rata-rata</b> persentase durasi tonton dan <b>proporsi</b> like untuk tiap kategori. Hasilnya adalah profil minatmu.</p>
+      <div class="g2 tight">
+        <div class="scroll"><table id="logTbl"><thead><tr><th>#</th><th>Kategori</th><th class="r">Ditonton</th><th class="r">Like</th></tr></thead><tbody></tbody></table></div>
+        <div>
+          <p class="small mute">Rata-rata % durasi tonton per kategori</p>
+          <div id="descBars"></div>
+          <p class="small mute" id="descNote"></p>
+          <button class="btn" id="logMore">+ Tambah 5 tontonan acak</button>
+        </div>
+      </div>
+      <div class="eq">\[\bar{x}_{k} = \frac{1}{n_k}\sum_{i=1}^{n_k} x_i \qquad \hat{p}_{k} = \frac{\text{jumlah like}_k}{n_k}\]</div>
+    </div>
+  </article>
+
+  <!-- Step 2 -->
+  <article class="step" id="s2">
+    <aside><div class="nm">02</div><div class="tg stat-t">Peluang bersyarat · Bayes</div><div class="ds">Memperbarui keyakinan dari bukti baru</div></aside>
+    <div>
+      <h3>Kamu menonton 3 detik. Seberapa yakin kamu suka kucing?</h3>
+      <p>Teorema Bayes menggabungkan dugaan awal (<i>prior</i>) dengan bukti baru untuk menghasilkan keyakinan yang diperbarui (<i>posterior</i>). Satu tontonan saja bisa menaikkan peluang secara drastis jika perilaku itu jarang dilakukan oleh orang yang tidak suka kucing.</p>
+      <div class="eq">\[P(\text{suka}\mid\text{nonton}) = \frac{P(\text{nonton}\mid\text{suka})\,P(\text{suka})}{P(\text{nonton}\mid\text{suka})\,P(\text{suka}) + P(\text{nonton}\mid\text{tidak suka})\,P(\text{tidak suka})}\]</div>
+      <div class="ctrl col">
+        <label>Prior: P(suka kucing) <output id="bPo"></output><input type="range" id="bP" min="1" max="60" value="10"></label>
+        <label>P(nonton ≥3 detik | suka) <output id="bLo"></output><input type="range" id="bL" min="5" max="99" value="80"></label>
+        <label>P(nonton ≥3 detik | tidak suka) <output id="bFo"></output><input type="range" id="bF" min="1" max="60" value="15"></label>
+      </div>
+      <div class="g2 tight">
+        <div class="bigres"><span class="mute small">Posterior</span><div class="n" id="bRes">–</div><div class="small mute" id="bTxt"></div></div>
+        <div><p class="small mute">Bayangkan 100 pengguna yang menonton video kucing ≥ 3 detik:</p><div id="bGrid" class="dots" aria-hidden="true"></div><p class="small"><span class="sw sw-a"></span> memang suka &nbsp; <span class="sw sw-g"></span> kebetulan saja</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Step 3 -->
+  <article class="step" id="s3">
+    <aside><div class="nm">03</div><div class="tg stat-t">Kemiripan · korelasi</div><div class="ds">Collaborative filtering</div></aside>
+    <div>
+      <h3>"Orang yang mirip denganmu juga menyukai…"</h3>
+      <p>Setiap pengguna bisa ditulis sebagai <b>vektor</b> minat. Kemiripan dua pengguna diukur dengan <b>cosine similarity</b>, sudut di antara dua vektor (mirip dengan korelasi). Konten yang disukai "tetangga" terdekatmu, tetapi belum kamu lihat, menjadi kandidat rekomendasi.</p>
+      <div class="eq">\[\text{sim}(\mathbf{u},\mathbf{v}) = \cos\theta = \frac{\mathbf{u}\cdot\mathbf{v}}{\lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert}\]</div>
+      <p class="small mute">Klik angka di baris <b>Kamu</b> untuk mengubah minatmu (0–5).</p>
+      <div class="scroll"><table id="cfTbl" class="cf"></table></div>
+      <p id="cfRec" class="note"></p>
+    </div>
+  </article>
+
+  <!-- Step 4 -->
+  <article class="step" id="s4">
+    <aside><div class="nm">04</div><div class="tg ml-t">Regresi logistik · sigmoid</div><div class="ds">Mengubah sinyal menjadi peluang klik</div></aside>
+    <div>
+      <h3>Dari banyak sinyal menjadi satu peluang</h3>
+      <p>Setiap kandidat konten punya fitur: seberapa cocok dengan minatmu, seberapa populer, seberapa baru. Model menjumlahkan fitur dengan bobot (<i>w</i>), lalu fungsi <b>sigmoid</b> mengubah hasilnya menjadi peluang 0–100%. Bobotnya dipelajari dari data jutaan klik sebelumnya.</p>
+      <div class="eq">\[P(\text{klik}) = \sigma(z) = \frac{1}{1+e^{-z}}, \qquad z = b + w_1x_1 + w_2x_2 + w_3x_3\]</div>
+      <div class="g2 tight">
+        <div class="ctrl col">
+          <label>x₁ Kecocokan minat <output id="x1o"></output><input type="range" id="x1" min="0" max="100" value="70"></label>
+          <label>x₂ Popularitas <output id="x2o"></output><input type="range" id="x2" min="0" max="100" value="40"></label>
+          <label>x₃ Kebaruan <output id="x3o"></output><input type="range" id="x3" min="0" max="100" value="50"></label>
+          <p class="small mute mono" id="zTxt"></p>
+        </div>
+        <div><canvas id="sigC" width="520" height="300" aria-label="Kurva sigmoid dengan titik peluang klik saat ini"></canvas><div class="bigres inl"><span class="mute small">P(klik)</span> <span class="n" id="pRes">–</span></div></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Step 5 -->
+  <article class="step" id="s5">
+    <aside><div class="nm">05</div><div class="tg ml-t">Neural network · embedding</div><div class="ds">Versi modern di platform besar</div></aside>
+    <div>
+      <h3>Peta rahasia: setiap konten punya koordinat</h3>
+      <p>Platform besar memakai <b>neural network</b> yang mengubah setiap pengguna dan konten menjadi <b>embedding</b>, deretan angka seperti koordinat di peta. Konten yang mirip letaknya berdekatan. Rekomendasi kemudian menjadi soal mencari titik terdekat dari posisimu.</p>
+      <p class="small mute">Klik di mana saja pada peta untuk memindahkan posisimu. Tiga konten terdekat akan direkomendasikan.</p>
+      <div class="g2 tight">
+        <canvas id="embC" width="560" height="400" class="paper-c" aria-label="Peta embedding dua dimensi yang bisa diklik"></canvas>
+        <div><p class="small mute">Rekomendasi untukmu (jarak terdekat):</p><ol id="embList" class="reclist"></ol>
+          <figure class="paper card" aria-label="Sketsa neural network: input sinyal, lapisan tersembunyi, output embedding">
+            <svg viewBox="0 0 380 190" class="sk draw">
+              <g class="ink thin">
+                <circle cx="50" cy="40" r="12"/><circle cx="50" cy="95" r="12"/><circle cx="50" cy="150" r="12"/>
+                <circle cx="170" cy="60" r="12"/><circle cx="170" cy="130" r="12"/>
+                <circle cx="290" cy="95" r="14" class="acc"/>
+                <path d="M62 40 L158 60 M62 40 L158 130 M62 95 L158 60 M62 95 L158 130 M62 150 L158 60 M62 150 L158 130 M182 60 L276 95 M182 130 L276 95"/>
+              </g>
+              <text x="50" y="182" class="hand sm" text-anchor="middle">sinyal</text>
+              <text x="170" y="182" class="hand sm" text-anchor="middle">lapisan tersembunyi</text>
+              <text x="300" y="140" class="hand sm acc-t" text-anchor="middle">embedding</text>
+            </svg>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Step 6 -->
+  <article class="step" id="s6">
+    <aside><div class="nm">06</div><div class="tg stat-t">Uji A/B · uji hipotesis</div><div class="ds">Membuktikan algoritma baru lebih baik</div></aside>
+    <div>
+      <h3>Algoritma baru tidak langsung dipakai. Ia harus lolos uji statistik.</h3>
+      <p>Pengguna dibagi acak: grup A memakai algoritma lama, grup B memakai algoritma baru. Lalu dibandingkan proporsi klik keduanya dengan <b>uji z dua proporsi</b>. Kalau <b>p-value</b> &lt; 0,05, perbedaan dianggap bukan kebetulan.</p>
+      <div class="eq">\[z = \frac{\hat{p}_B - \hat{p}_A}{\sqrt{\hat{p}(1-\hat{p})\left(\frac{1}{n_A}+\frac{1}{n_B}\right)}}\]</div>
+      <div class="ctrl">
+        <label class="inl">Pengguna per grup <output id="abNo"></output><input type="range" id="abN" min="100" max="20000" step="100" value="2000"></label>
+        <label class="inl">Kenaikan sebenarnya <output id="abUo"></output><input type="range" id="abU" min="0" max="30" value="10"></label>
+        <button class="btn pri" id="abRun">▶ Jalankan eksperimen</button>
+      </div>
+      <div class="g3" id="abOut">
+        <div class="card"><span class="mute small">Grup A (lama)</span><div class="n" id="abA">–</div><div class="bar"><i id="abAb"></i></div></div>
+        <div class="card"><span class="mute small">Grup B (baru)</span><div class="n" id="abB">–</div><div class="bar"><i id="abBb" class="b"></i></div></div>
+        <div class="card"><span class="mute small">Hasil uji</span><div class="n sm" id="abP">–</div><div class="small" id="abV"></div></div>
+      </div>
+      <p class="small mute">Coba kecilkan jumlah pengguna: kenaikan yang nyata pun bisa "tidak signifikan" karena sampelnya terlalu sedikit.</p>
+    </div>
+  </article>
+
+</div></section>
+
+<!-- DEMO -->
+<section class="band demo" id="demo"><div class="wrap">
+  <p class="eyebrow">Coba sendiri</p>
+  <h2>Atur minatmu, lihat feed-mu berubah</h2>
+  <p class="lead">Semua langkah tadi digabung: minatmu (langkah 1–3) menjadi fitur, model sigmoid (langkah 4) memberi skor setiap postingan, lalu feed diurutkan dari peluang klik tertinggi.</p>
+  <div class="g2">
+    <div class="card">
+      <div id="intSl" class="ctrl col"></div>
+      <label class="inl"><input type="checkbox" id="explore"> Tambahkan 20% eksplorasi (konten di luar minatmu)</label>
+    </div>
+    <div class="phone"><div class="phone-in"><ul id="feed" class="feed"></ul></div></div>
+  </div>
+</div></section>
+
+<!-- ============ 4. KESIMPULAN ============ -->
+<section class="chapter ch4" id="kesimpulan">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Kesimpulan</p>
+  <h2>Algoritma adalah statistika yang belajar dari jejakmu</h2>
+</section>
+<section class="band"><div class="wrap g3">
+  <div class="card"><h3>📊 Statistika mengukur</h3><p>Rata-rata, proporsi, peluang bersyarat, dan kemiripan mengubah perilakumu menjadi angka yang bisa dibandingkan.</p></div>
+  <div class="card"><h3>🧠 Machine learning memprediksi</h3><p>Regresi logistik dan neural network belajar dari jutaan contoh untuk menebak peluang kamu tertarik pada konten berikutnya.</p></div>
+  <div class="card"><h3>🧪 Uji hipotesis memutuskan</h3><p>Setiap perubahan algoritma diuji A/B. Hanya yang terbukti signifikan yang dipakai untuk semua orang.</p></div>
+  <div class="card warn"><h3>⚠️ Sisi gelapnya</h3><p><b>Filter bubble</b>: makin sering kamu menonton satu jenis konten, makin sempit yang ditampilkan. Model juga bisa mewarisi <b>bias</b> dari data. Karena itu platform menambahkan eksplorasi, dan kamu juga bisa melatih ulang feed-mu.</p></div>
+</div></section>
+
+<!-- ============ 5. APLIKASI ============ -->
+<section class="chapter ch5" id="aplikasi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Aplikasi</p>
+  <h2>Resep yang sama ada di mana-mana</h2>
+</section>
+<section class="band"><div class="wrap">
+  <div class="g3">
+    <div class="card"><h3>▶ Video &amp; streaming</h3><p>Rekomendasi video berikutnya dan baris "karena kamu menonton…" memakai kemiripan dan prediksi peluang tonton.</p></div>
+    <div class="card"><h3>🛒 E-commerce</h3><p>"Produk serupa" dan "sering dibeli bersama" adalah collaborative filtering plus analisis asosiasi.</p></div>
+    <div class="card"><h3>🎵 Musik</h3><p>Playlist mingguan otomatis menggabungkan embedding lagu dengan pola dengar pengguna yang mirip.</p></div>
+    <div class="card"><h3>📣 Iklan tertarget</h3><p>Setiap slot iklan dilelang berdasarkan prediksi peluang klik (CTR), model yang sama dengan langkah 04.</p></div>
+    <div class="card"><h3>📰 Berita &amp; pencarian</h3><p>Urutan hasil pencarian dan berita juga diperingkat oleh model, lalu diuji A/B sebelum dirilis.</p></div>
+    <div class="card"><h3>🤖 Asisten AI</h3><p>Chatbot dilatih dengan umpan balik manusia, memakai prinsip yang sama: belajar dari sinyal suka dan tidak suka.</p></div>
+  </div>
+  <h3 class="mt">Tips mengendalikan feed-mu</h3>
+  <ol class="tips">
+    <li><b>Skip lebih cepat</b> konten yang tidak kamu mau. Durasi tonton adalah sinyal terkuat.</li>
+    <li>Gunakan tombol <b>"Tidak tertarik"</b>. Itu label negatif yang langsung dipakai model.</li>
+    <li><b>Cari dan ikuti</b> topik baru dengan sengaja agar keluar dari filter bubble.</li>
+    <li>Cek dan bersihkan <b>riwayat tontonan/pencarian</b> jika rekomendasimu sudah melenceng.</li>
+  </ol>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil.</p>
+      <p class="small">Sumber angka: <a href="https://www.domo.com/news/press/domo-releases-12th-annual-data-never-sleeps-report">Domo, Data Never Sleeps 12.0</a> · <a href="https://datareportal.com/reports/digital-2025-indonesia">DataReportal, Digital 2025: Indonesia</a>. Data dalam semua demo adalah ilustrasi untuk pembelajaran.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>
