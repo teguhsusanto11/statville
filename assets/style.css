@@ -239,3 +239,34 @@ textarea.mail{width:100%;min-height:110px;font:15px/1.5 Inter;border:1.5px solid
 .tbl-sm td,.tbl-sm th{padding:6px 10px;font-size:13.5px}
 .tbl-sm td.s{color:#B45309;font-weight:600}.tbl-sm td.h{color:var(--navy);font-weight:600}
 .verdict .n{flex:none}
+
+/* ===== halaman rating ===== */
+.prod2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.prod2{grid-template-columns:1fr}}
+.pc h4{margin:0 0 2px;font:700 17px "Inter Tight";color:var(--navy)}
+.pc .big{font:800 40px/1.1 "Inter Tight";color:var(--navy)}
+.pc .big small{font:500 14px Inter;color:var(--gray);margin-left:6px}
+.stars{color:#F59E0B;letter-spacing:2px;font-size:15px}
+.dist{margin-top:10px}
+.dist .row{display:grid;grid-template-columns:2.4em 1fr 3.6em;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.dist .t{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.dist .t i{display:block;height:100%;background:#F59E0B;border-radius:99px}
+.dist .row span:last-child{text-align:right;font-family:"JetBrains Mono";font-size:12px;color:var(--gray)}
+.rank{list-style:none;margin:0;padding:0;position:relative}
+.rank li{display:grid;grid-template-columns:2em 1fr 6.5em 6.5em;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.rank .pos{font:800 20px "Inter Tight";color:var(--sky)}
+.rank li:first-child .pos{color:var(--blue)}
+.rank .nm{font-weight:600;color:var(--navy);line-height:1.3}
+.rank .nm small{display:block;font-weight:400;color:var(--gray);font-size:12.5px}
+.rank .v{text-align:right;font:600 15px "JetBrains Mono"}
+.rank .v small{display:block;font:400 11px Inter;color:var(--gray)}
+.rank .v.act{color:var(--blue)}
+.rank .v.dim{color:var(--gray);font-weight:400}
+.rank li.hd{background:none;border:0;padding:0 14px 2px;font-size:12px;color:var(--gray)}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px;gap:2px}
+.seg button{font:600 14px Inter;border:0;background:transparent;min-height:36px;padding:6px 14px;border-radius:99px;color:var(--gray);cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+.sim-out{display:flex;gap:24px;flex-wrap:wrap;margin-top:8px}
+.sim-out div{min-width:140px}
+.sim-out b{display:block;font:800 30px "Inter Tight";color:var(--navy)}
+.sim-out span{font-size:13px;color:var(--gray)}

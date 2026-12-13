@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenapa Rating 4,9 Belum Tentu Lebih Bagus dari 4,6? · StatVille</title>
+<meta name="description" content="Ukuran sampel, ketidakpastian, dan rata-rata Bayes di balik rating bintang marketplace, dijelaskan dengan coretan pensil dan demo interaktif. Oleh StatVille.">
+<link rel="icon" type="image/svg+xml" href="../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../" class="brand" aria-label="StatVille, ke beranda"><img src="../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../#topik" class="home-link">← Semua topik</a>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#konteks" data-nav>Konteks</a>
+  <a href="#isi" data-nav>Isi</a>
+  <a href="#demo" data-nav>Demo</a>
+  <a href="#kesimpulan" data-nav>Kesimpulan</a>
+  <a href="#aplikasi" data-nav>Aplikasi</a>
+</nav>
+
+<!-- ============ 1. HOOK ============ -->
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">StatVille · Topik 03 · Rata-rata Bayes</p>
+    <h1>Rating 4,9 atau 4,6? <span class="hl">Jangan buru-buru.</span></h1>
+    <p class="sub">Dua earbuds, harga sama. Yang satu bintang 4,9 dari 8 ulasan, yang lain 4,6 dari 3.200 ulasan. Kebanyakan orang memilih 4,9. Statistika bilang: belum tentu itu pilihan yang lebih aman.</p>
+    <a class="btn pri" href="#konteks">Bongkar caranya ↓</a>
+  </div>
+  <figure class="hero-fig" aria-label="Sketsa: dua kartu produk, 4,9 dari 8 ulasan dan 4,6 dari 3.200 ulasan, di atas timbangan yang condong ke produk dengan ulasan lebih banyak">
+    <svg viewBox="0 0 560 420" class="sk draw">
+      <g class="ink">
+        <path d="M280 90 V 330"/><path d="M220 340 h120"/>
+        <path d="M90 140 L 470 100"/>
+        <path d="M90 140 L 60 200 M90 140 L 120 200 M470 100 L 440 160 M470 100 L 500 160"/>
+        <path d="M50 200 h80 M430 160 h80"/>
+        <rect x="40" y="215" width="100" height="70" rx="10"/>
+        <rect x="420" y="175" width="100" height="70" rx="10" class="acc"/>
+      </g>
+      <g class="ink thin">
+        <circle cx="280" cy="90" r="8"/>
+        <path d="M60 238 l4 -8 l4 8 l8 1 l-6 5 l2 8 l-8 -4 l-8 4 l2 -8 l-6 -5 z"/>
+        <path d="M440 198 l4 -8 l4 8 l8 1 l-6 5 l2 8 l-8 -4 l-8 4 l2 -8 l-6 -5 z"/>
+      </g>
+      <text x="108" y="250" class="hand" text-anchor="middle">4,9</text>
+      <text x="90" y="275" class="hand sm" text-anchor="middle">8 ulasan</text>
+      <text x="488" y="210" class="hand acc-t" text-anchor="middle">4,6</text>
+      <text x="470" y="235" class="hand sm acc-t" text-anchor="middle">3.200 ulasan</text>
+      <text x="280" y="390" class="hand" text-anchor="middle">bukti lebih banyak = lebih berat</text>
+    </svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Angka kunci">
+  <div class="stat"><div class="n">270%</div><div class="l">kenaikan peluang dibeli untuk produk dengan <b>5 ulasan</b> dibanding tanpa ulasan</div><div class="src">Spiegel Research Center, Northwestern University</div></div>
+  <div class="stat"><div class="n">4,0–4,7</div><div class="l">rentang rating saat peluang pembelian biasanya <b>paling tinggi</b></div><div class="src">Spiegel Research Center, Northwestern University</div></div>
+  <div class="stat"><div class="n">5,0</div><div class="l">rating sempurna justru sering dianggap <b>"terlalu bagus untuk jadi kenyataan"</b></div><div class="src">Spiegel Research Center, Northwestern University</div></div>
+</section>
+
+<!-- ============ 2. KONTEKS ============ -->
+<section class="chapter ch2" id="konteks">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Konteks</p>
+  <h2>Satu angka rata-rata menyembunyikan banyak hal</h2>
+  <p class="lead">Rating bintang adalah <b>rata-rata</b> dari semua ulasan. Rata-rata dari 8 orang dan rata-rata dari 3.200 orang ditulis dengan cara yang sama, padahal tingkat kepastiannya sangat berbeda. Marketplace harus mengurutkan produk dengan adil, dan pembeli harus memilih dengan bijak.</p>
+</section>
+
+<section class="band"><div class="wrap">
+  <div class="prod2" id="prod2"></div>
+  <p class="note" style="margin-top:20px">Fokus topik ini hanya satu: <b>rata-rata Bayes</b> (<i>Bayesian average</i>), cara menggabungkan rating sebuah produk dengan rata-rata semua produk sejenis, supaya produk dengan sedikit ulasan tidak langsung "menang". Data produk di halaman ini adalah ilustrasi.</p>
+</div></section>
+
+<!-- ============ 3. ISI ============ -->
+<section class="chapter ch3" id="isi">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Isi</p>
+  <h2>Lima langkah menuju rating yang jujur</h2>
+  <p class="lead">Dari "kenapa rata-rata bisa menipu" sampai rumus yang dipakai untuk mengurutkan produk.</p>
+</section>
+
+<section class="band"><div class="wrap">
+
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Rata-rata</div><div class="ds">Satu angka, banyak cerita</div></aside>
+    <div>
+      <h3>Rata-rata dihitung dengan cara yang sama, berapa pun ulasannya</h3>
+      <p>Rating adalah jumlah semua bintang dibagi banyaknya ulasan. Dengan 8 ulasan, satu orang yang memberi bintang 1 bisa menurunkan rating hampir setengah bintang. Dengan 3.200 ulasan, satu orang hampir tidak berpengaruh.</p>
+      <div class="eq">\[\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i\]</div>
+      <p id="oneReview" class="note"></p>
+    </div>
+  </article>
+
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Sampel kecil</div><div class="ds">Rata-rata yang labil</div></aside>
+    <div>
+      <h3>Dengan sedikit ulasan, rating 4,9 bisa muncul karena kebetulan</h3>
+      <p>Bayangkan sebuah produk yang kualitas aslinya <b>4,3</b>. Kita ulangi 300 kali: ambil <i>n</i> pembeli secara acak, lalu hitung rating rata-ratanya. Perhatikan seberapa jauh hasilnya bisa melenceng saat <i>n</i> kecil.</p>
+      <div class="ctrl"><label class="inl">Jumlah ulasan (n) <output id="nO"></output><input type="range" id="nS" min="0" max="100" value="27"></label><button class="btn" id="reSim">↻ Ulangi simulasi</button></div>
+      <canvas id="simC" width="720" height="260" aria-label="Sebaran rating rata-rata dari 300 simulasi"></canvas>
+      <div class="sim-out"><div><b id="sLo">–</b><span>rating terendah yang muncul</span></div><div><b id="sHi">–</b><span>rating tertinggi yang muncul</span></div><div><b id="sP">–</b><span>simulasi yang menghasilkan ≥ 4,8</span></div></div>
+    </div>
+  </article>
+
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg stat-t">Ketidakpastian</div><div class="ds">Mengukur seberapa labil</div></aside>
+    <div>
+      <h3>Seberapa jauh rating bisa meleset? Tergantung √n</h3>
+      <p>Kelabilan rata-rata diukur dengan <b>galat baku</b> (<i>standard error</i>): simpangan baku ulasan dibagi akar jumlah ulasan. Kira-kira 95% waktu, kualitas asli berada dalam ±2 galat baku dari rating yang terlihat.</p>
+      <div class="eq">\[SE = \frac{s}{\sqrt{n}} \qquad \text{rentang wajar} \approx \bar{x} \pm 2\,SE\]</div>
+      <canvas id="ciC" width="720" height="170" aria-label="Rentang wajar rating produk A dan B"></canvas>
+      <p class="small mute" id="ciTxt"></p>
+    </div>
+  </article>
+
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg ml-t">Ide Bayes</div><div class="ds">Mulai dari dugaan awal</div></aside>
+    <div>
+      <h3>Anggap setiap produk sudah punya "ulasan bayangan"</h3>
+      <p>Sebelum ada ulasan, dugaan terbaik kita untuk produk baru adalah <b>rata-rata semua produk sejenis</b> (misalnya 4,2). Ini disebut <b>prior</b>. Rata-rata Bayes menambahkan sejumlah <i>C</i> "ulasan bayangan" bernilai prior itu ke setiap produk. Produk dengan sedikit ulasan akan tertarik ke 4,2. Produk dengan ribuan ulasan hampir tidak terpengaruh.</p>
+      <figure class="card paper" aria-label="Sketsa: rating produk ditarik ke arah rata-rata kategori, makin kuat jika ulasannya sedikit">
+        <svg viewBox="0 0 620 170" class="sk draw">
+          <g class="ink thin"><path d="M30 110 H 590"/><path d="M30 104 v12 M590 104 v12"/><path d="M310 100 v20"/></g>
+          <g class="ink"><path d="M540 70 C 480 50 410 50 350 75"/><path d="M362 66 l-12 9 l15 3"/><path d="M470 130 C 450 120 430 118 412 122"/><path d="M422 114 l-10 8 l12 4"/></g>
+          <g class="acc"><circle cx="310" cy="110" r="8"/></g>
+          <text x="30" y="145" class="hand sm">3,0</text><text x="575" y="145" class="hand sm">5,0</text>
+          <text x="310" y="160" class="hand acc-t" text-anchor="middle">prior 4,2</text>
+          <text x="612" y="50" class="hand sm" text-anchor="end">4,9 dari 8 ulasan: ditarik kuat</text>
+          <text x="612" y="160" class="hand sm" text-anchor="end">4,6 dari 3.200: hampir diam</text>
+        </svg>
+      </figure>
+    </div>
+  </article>
+
+  <article class="step">
+    <aside><div class="nm">05</div><div class="tg ml-t">Rata-rata Bayes</div><div class="ds">Rumus untuk mengurutkan</div></aside>
+    <div>
+      <h3>Rumusnya sederhana</h3>
+      <p>Jumlahkan bintang dari ulasan bayangan dan ulasan asli, lalu bagi dengan jumlah keduanya. Makin banyak ulasan asli (<i>n</i>), makin kecil pengaruh prior.</p>
+      <div class="eq">\[\text{rating Bayes} = \frac{C\cdot m + \sum_{i=1}^{n} x_i}{C + n}\]</div>
+      <p class="small mute"><i>m</i> = rata-rata semua produk sejenis (prior), <i>C</i> = banyaknya ulasan bayangan, <i>n</i> = jumlah ulasan asli, <i>x<sub>i</sub></i> = bintang setiap ulasan.</p>
+      <p id="calcTxt" class="note mono" style="font-size:14px"></p>
+    </div>
+  </article>
+</div></section>
+
+<!-- DEMO -->
+<section class="band demo" id="demo"><div class="wrap">
+  <p class="eyebrow">Coba sendiri</p>
+  <h2>Urutkan ulang toko online-mu</h2>
+  <p class="lead">Enam produk dalam satu kategori. Bandingkan urutan berdasarkan rating biasa dan rating Bayes, lalu coba tambahkan ulasan dan lihat siapa yang paling goyah.</p>
+  <div class="g2">
+    <div class="card">
+      <p class="small mute" style="margin-bottom:8px">Urutkan berdasarkan</p>
+      <div class="seg" role="group" aria-label="Cara mengurutkan"><button class="on" data-m="raw">Rating biasa</button><button data-m="bayes">Rating Bayes</button></div>
+      <div class="ctrl col" style="margin-top:20px">
+        <label>C, jumlah ulasan bayangan <output id="cO"></output><input type="range" id="cS" min="0" max="200" value="30"></label>
+        <label>m, rata-rata kategori (prior) <output id="mO"></output><input type="range" id="mS" min="30" max="48" value="42"></label>
+      </div>
+      <p class="small mute">Tambahkan satu ulasan ke produk pilihan:</p>
+      <div class="ctrl" style="margin-top:6px">
+        <select id="pSel" aria-label="Produk" style="font:inherit;min-height:42px;border-radius:12px;border:1px solid var(--line);padding:6px 10px;background:#fff"></select>
+        <button class="btn" data-add="1">+ ★1</button><button class="btn" data-add="5">+ ★5</button><button class="btn" id="reset">Reset</button>
+      </div>
+      <p class="small" id="demoNote"></p>
+    </div>
+    <div>
+      <ul class="rank" id="rank"></ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 4. KESIMPULAN ============ -->
+<section class="chapter ch4" id="kesimpulan">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Kesimpulan</p>
+  <h2>Rating yang jujur menimbang bukti, bukan hanya rata-rata</h2>
+</section>
+<section class="band"><div class="wrap g3">
+  <div class="card"><h3>Intinya</h3><p>Rata-rata dari sedikit ulasan sangat labil. Rata-rata Bayes menarik rating itu ke arah rata-rata kategori sampai buktinya cukup banyak.</p></div>
+  <div class="card"><h3>Untuk pembeli</h3><p>Lihat rating <b>dan</b> jumlah ulasan bersamaan. 4,6 dari ribuan ulasan biasanya lebih bisa dipercaya daripada 4,9 dari segelintir ulasan.</p></div>
+  <div class="card"><h3>Untuk penjual</h3><p>Ulasan pertama paling berharga. Lima ulasan pertama sudah sangat menaikkan peluang produk dibeli.</p></div>
+  <div class="card warn"><h3>Keterbatasannya</h3><p>Rumus ini tidak bisa mendeteksi <b>ulasan palsu</b>, dan hasilnya bergantung pada pilihan <i>C</i> dan <i>m</i>. Ulasan juga cenderung datang dari orang yang sangat puas atau sangat kecewa, jadi baca isi ulasannya, bukan hanya angkanya.</p></div>
+</div></section>
+
+<!-- ============ 5. APLIKASI ============ -->
+<section class="chapter ch5" id="aplikasi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Aplikasi</p>
+  <h2>Ulasan bayangan ada di mana-mana</h2>
+</section>
+<section class="band"><div class="wrap">
+  <div class="g3">
+    <div class="card"><h3>🛒 Urutan marketplace</h3><p>Fitur "urutkan berdasarkan ulasan" perlu cara agar produk baru dengan dua ulasan bintang 5 tidak langsung di puncak.</p></div>
+    <div class="card"><h3>🎬 Peringkat film</h3><p>Daftar "film terbaik sepanjang masa" lazim memakai rata-rata berbobot dengan jumlah suara minimal, prinsip yang sama.</p></div>
+    <div class="card"><h3>🍜 Aplikasi makanan</h3><p>Resto baru dengan 3 ulasan perlu dibandingkan secara adil dengan resto lama yang punya ribuan ulasan.</p></div>
+    <div class="card"><h3>🚗 Rating pengemudi</h3><p>Pengemudi baru dimulai dari nilai awal, lalu bergeser seiring bertambahnya perjalanan.</p></div>
+    <div class="card"><h3>🎮 Peringkat pemain</h3><p>Pemain baru dianggap "rata-rata" dulu, dan skornya makin pasti setelah banyak pertandingan.</p></div>
+    <div class="card"><h3>📊 Survei kecil</h3><p>Hasil survei dari sedikit responden sebaiknya ditarik ke angka acuan sebelum diambil kesimpulan.</p></div>
+  </div>
+  <h3 class="mt">Tips membaca rating</h3>
+  <ol class="tips">
+    <li>Selalu lihat <b>jumlah ulasan</b> di samping bintangnya.</li>
+    <li>Buka <b>sebaran bintang</b>. Banyak bintang 1 di antara bintang 5 adalah tanda kualitas yang tidak konsisten.</li>
+    <li>Curigai rating sempurna 5,0 dengan ulasan pendek dan serupa.</li>
+    <li>Baca ulasan bintang 3 dan 4. Biasanya paling jujur tentang kekurangan produk.</li>
+  </ol>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../">← Kembali ke semua topik</a></p>
+      <p class="small">Sumber angka: <a href="https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales">Spiegel Research Center, How Online Reviews Influence Sales</a>. Data produk dan simulasi adalah ilustrasi untuk pembelajaran.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>
