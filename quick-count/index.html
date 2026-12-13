@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bagaimana Quick Count Menebak Hasil Pemilu? · StatVille</title>
+<meta name="description" content="Sampling acak, sebaran sampel, dan margin of error di balik quick count, dijelaskan dengan coretan pensil dan demo interaktif. Oleh StatVille.">
+<link rel="icon" type="image/svg+xml" href="../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../" class="brand" aria-label="StatVille, ke beranda"><img src="../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../#topik" class="home-link">← Semua topik</a>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#konteks" data-nav>Konteks</a>
+  <a href="#isi" data-nav>Isi</a>
+  <a href="#demo" data-nav>Demo</a>
+  <a href="#kesimpulan" data-nav>Kesimpulan</a>
+  <a href="#aplikasi" data-nav>Aplikasi</a>
+</nav>
+
+<!-- ============ 1. HOOK ============ -->
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">StatVille · Topik 04 · Sampling &amp; margin of error</p>
+    <h1>Cukup mencicipi <span class="hl">satu sendok</span> untuk tahu rasa sepanci sayur</h1>
+    <p class="sub">Sore hari setelah pencoblosan, quick count sudah bisa memperkirakan hasil pemilu, padahal penghitungan resmi butuh berminggu-minggu. Kok bisa, hanya dari sebagian kecil TPS? Jawabannya ada di satu konsep: <b>sampling acak</b> dan <b>margin of error</b>.</p>
+    <a class="btn pri" href="#konteks">Bongkar caranya ↓</a>
+  </div>
+  <figure class="hero-fig" aria-label="Sketsa: panci berisi banyak titik, satu sendok mengambil sedikit titik secara acak, lalu terbentuk kurva lonceng">
+    <svg viewBox="0 0 560 420" class="sk draw">
+      <g class="ink">
+        <path d="M40 150 h200 v150 q0 30 -30 30 h-140 q-30 0 -30 -30 z"/>
+        <path d="M30 150 h220"/><path d="M40 170 h-18 M240 170 h18"/>
+        <path d="M200 60 q 30 -10 40 30 l -40 80" />
+        <ellipse cx="256" cy="72" rx="22" ry="12"/>
+        <path d="M290 230 C 320 230 330 230 350 230"/><path d="M340 220 l12 10 l-12 10"/>
+        <path d="M370 320 C 410 320 420 170 455 170 C 490 170 500 320 540 320"/>
+        <path d="M370 320 h170" class="thin"/>
+      </g>
+      <g class="ink thin">
+        <circle cx="70" cy="190" r="4"/><circle cx="95" cy="215" r="4"/><circle cx="120" cy="185" r="4"/><circle cx="150" cy="210" r="4"/><circle cx="180" cy="192" r="4"/><circle cx="210" cy="220" r="4"/>
+        <circle cx="75" cy="250" r="4"/><circle cx="105" cy="270" r="4"/><circle cx="135" cy="245" r="4"/><circle cx="165" cy="268" r="4"/><circle cx="195" cy="250" r="4"/><circle cx="220" cy="280" r="4"/>
+        <circle cx="85" cy="300" r="4"/><circle cx="125" cy="305" r="4"/><circle cx="160" cy="300" r="4"/><circle cx="200" cy="308" r="4"/>
+      </g>
+      <g class="acc"><circle cx="250" cy="72" r="4"/><circle cx="262" cy="70" r="4"/><path d="M455 170 V 320"/></g>
+      <text x="140" y="370" class="hand" text-anchor="middle">823 ribu TPS</text>
+      <text x="300" y="45" class="hand acc-t">sedikit, tapi acak</text>
+      <text x="455" y="355" class="hand" text-anchor="middle">perkiraan ± galat</text>
+    </svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Angka kunci">
+  <div class="stat"><div class="n">204,8 jt</div><div class="l">pemilih dalam Daftar Pemilih Tetap <b>Pemilu 2024</b></div><div class="src">KPU, via ANTARA (Juli 2023)</div></div>
+  <div class="stat"><div class="n">823.220</div><div class="l">TPS, TPS luar negeri, kotak suara keliling, dan pos pemungutan suara</div><div class="src">KPU, via ANTARA (Juli 2023)</div></div>
+  <div class="stat"><div class="n">±2,2</div><div class="l">poin persen: margin of error 95% untuk sampel acak <b>2.000 orang</b>, berapa pun besar populasinya</div><div class="src">Hitungan rumus di langkah 04</div></div>
+</section>
+
+<!-- ============ 2. KONTEKS ============ -->
+<section class="chapter ch2" id="konteks">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Konteks</p>
+  <h2>Menunggu semua suara terlalu lama</h2>
+  <p class="lead">Rekapitulasi resmi berjenjang dari TPS sampai tingkat nasional memakan waktu berminggu-minggu. Quick count menjawab pertanyaan yang lebih sederhana: <b>dengan melihat hasil di sebagian kecil TPS yang dipilih secara acak, seberapa dekat perkiraan kita dengan hasil sebenarnya?</b></p>
+</section>
+
+<section class="band">
+  <div class="wrap g2">
+    <div>
+      <h3>Quick count bukan survei, bukan juga hasil resmi</h3>
+      <p><b>Survei</b> menanyakan niat memilih sebelum hari pencoblosan. <b>Quick count</b> mencatat hasil hitung <i>nyata</i> di TPS sampel pada hari pencoblosan. <b>Hasil resmi</b> tetap hanya yang ditetapkan KPU.</p>
+      <p>Konsep yang dibahas di halaman ini hanya satu: bagaimana <b>sampel acak</b> menghasilkan perkiraan beserta <b>margin of error</b>-nya. Contoh di halaman ini memakai pilihan fiktif "A" dan "B", bukan peserta pemilu mana pun.</p>
+      <p class="note">Yang penting bukan banyaknya sampel, melainkan <b>keacakannya</b>. Sampel besar yang dipilih dengan cara bias tetap akan meleset. Kamu bisa membuktikannya di demo.</p>
+    </div>
+    <figure class="card paper" aria-label="Sketsa perbandingan: survei sebelum hari H, quick count pada hari H, dan hasil resmi beberapa minggu kemudian">
+      <svg viewBox="0 0 460 300" class="sk draw">
+        <g class="ink"><path d="M30 150 H 430"/><path d="M420 140 l12 10 l-12 10"/></g>
+        <g class="ink thin"><path d="M90 140 v20 M230 140 v20 M370 140 v20"/>
+          <rect x="45" y="60" width="90" height="56" rx="8"/><rect x="185" y="60" width="90" height="56" rx="8" class="acc"/><rect x="325" y="60" width="90" height="56" rx="8"/>
+          <path d="M70 80 h40 M70 95 h28"/><path d="M200 100 l14 -20 l12 12 l20 -24"/><path d="M345 90 l10 10 l20 -22"/></g>
+        <text x="90" y="190" class="hand" text-anchor="middle">survei</text><text x="90" y="212" class="hand sm" text-anchor="middle">sebelum hari H</text>
+        <text x="230" y="190" class="hand acc-t" text-anchor="middle">quick count</text><text x="230" y="212" class="hand sm" text-anchor="middle">sore hari H</text>
+        <text x="370" y="190" class="hand" text-anchor="middle">hasil resmi</text><text x="370" y="212" class="hand sm" text-anchor="middle">beberapa minggu</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 3. ISI ============ -->
+<section class="chapter ch3" id="isi">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Isi</p>
+  <h2>Lima langkah dari sendok ke perkiraan</h2>
+  <p class="lead">Kita simulasikan negara mini dengan 5.000 TPS. Hasil aslinya disembunyikan, dan kita mencoba menebaknya.</p>
+</section>
+
+<section class="band"><div class="wrap">
+
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Populasi &amp; sampel</div><div class="ds">Memilih TPS secara acak</div></aside>
+    <div>
+      <h3>Setiap TPS harus punya peluang yang sama untuk terpilih</h3>
+      <p><b>Populasi</b> adalah semua TPS. <b>Sampel</b> adalah sebagian kecil TPS yang hasilnya kita catat. Kunci quick count: sampel dipilih <b>secara acak</b>, seperti mengaduk sayur sebelum mencicipi. Dalam praktiknya, pengacakan juga dilakukan per wilayah (<i>stratifikasi</i>) agar setiap daerah terwakili sesuai porsinya.</p>
+      <canvas id="popC" width="720" height="250" aria-label="Peta 5.000 TPS, titik biru menandai TPS sampel"></canvas>
+      <div class="ctrl"><button class="btn" id="popDraw">↻ Ambil 100 TPS acak</button><span class="small mute" id="popTxt"></span></div>
+    </div>
+  </article>
+
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Proporsi sampel</div><div class="ds">Satu perkiraan</div></aside>
+    <div>
+      <h3>Hitung persentase suara di TPS sampel</h3>
+      <p>Jumlahkan suara A di semua TPS sampel, lalu bagi dengan total suara sah di TPS sampel. Hasilnya adalah <b>proporsi sampel</b>, ditulis <i>p̂</i> ("p topi"). Setiap kali sampel diambil ulang, <i>p̂</i> sedikit berbeda.</p>
+      <div class="eq">\[\hat{p} = \frac{\text{suara A di TPS sampel}}{\text{total suara sah di TPS sampel}}\]</div>
+      <div class="bigres inl"><span class="mute small">Perkiraan dari sampel tadi:</span> <span class="n" id="pHat">–</span></div>
+    </div>
+  </article>
+
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg stat-t">Sebaran sampel</div><div class="ds">Teorema limit pusat</div></aside>
+    <div>
+      <h3>Ulangi ratusan kali, muncul kurva lonceng</h3>
+      <p>Jika kita mengambil sampel acak berulang-ulang, nilai <i>p̂</i> akan berkumpul di sekitar hasil asli dan membentuk <b>kurva lonceng</b>. Ini dijamin oleh <b>teorema limit pusat</b>. Makin besar sampelnya, makin ramping kurvanya.</p>
+      <div class="ctrl"><label class="inl">TPS per sampel <output id="nO"></output><input type="range" id="nS" min="10" max="1000" step="10" value="100"></label><button class="btn" id="cltRun">▶ Ambil 500 sampel</button></div>
+      <canvas id="cltC" width="720" height="260" aria-label="Histogram 500 perkiraan dari sampel acak"></canvas>
+      <p class="small mute" id="cltTxt"></p>
+    </div>
+  </article>
+
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg stat-t">Margin of error</div><div class="ds">Seberapa jauh bisa meleset</div></aside>
+    <div>
+      <h3>Lebar kurva itulah margin of error</h3>
+      <p>Kita tidak perlu mengulang ratusan kali di dunia nyata. Lebar kurva bisa dihitung dari satu sampel. Pada tingkat kepercayaan 95%, <b>margin of error</b> kira-kira 1,96 kali galat baku. Perhatikan: yang menentukan adalah <b>ukuran sampel</b>, bukan ukuran populasi. Untuk memperkecil galat menjadi setengahnya, sampelnya harus diperbesar <b>empat kali</b>.</p>
+      <div class="eq">\[MoE = 1{,}96\times\sqrt{\frac{\hat{p}\,(1-\hat{p})}{n}}\]</div>
+      <div class="scroll"><table class="tbl-sm" id="moeTbl"></table></div>
+      <p class="small mute">Untuk sampel acak sederhana individu dengan <i>p̂</i> = 50%. Quick count memilih TPS (kelompok pemilih), sehingga galatnya dihitung dari variasi antar-TPS, seperti di demo.</p>
+    </div>
+  </article>
+
+  <article class="step">
+    <aside><div class="nm">05</div><div class="tg stat-t">Membaca hasil</div><div class="ds">Kapan boleh yakin</div></aside>
+    <div>
+      <h3>Perkiraan selalu datang bersama rentangnya</h3>
+      <p>Hasil quick count yang jujur ditulis sebagai <b>perkiraan ± margin of error</b>, misalnya 53,6% ± 1,0%. Artinya, dengan keyakinan 95%, hasil asli berada di antara 52,6% dan 54,6%. Jika seluruh rentang itu berada di atas 50%, kita cukup yakin A unggul. Jika rentangnya memotong 50%, hasilnya <b>terlalu ketat untuk disimpulkan</b>.</p>
+      <div class="eq">\[\text{rentang 95\%} = \hat{p} \pm MoE\]</div>
+    </div>
+  </article>
+</div></section>
+
+<!-- DEMO -->
+<section class="band demo" id="demo"><div class="wrap">
+  <p class="eyebrow">Coba sendiri</p>
+  <h2>Jalankan quick count-mu sendiri</h2>
+  <p class="lead">Negara mini dengan 5.000 TPS: 40% di kota, 60% di desa, dan preferensi kota-desa sedikit berbeda. Pilih ukuran sampel dan cara memilih TPS, lalu bandingkan perkiraanmu dengan hasil asli.</p>
+  <div class="g2">
+    <div class="card">
+      <div class="ctrl col">
+        <label>Jumlah TPS sampel <output id="dnO"></output><input type="range" id="dn" min="20" max="2000" step="20" value="400"></label>
+      </div>
+      <p class="small mute" style="margin-bottom:6px">Cara memilih TPS</p>
+      <div class="seg" role="group" aria-label="Cara memilih TPS"><button class="on" data-m="acak">Acak (benar)</button><button data-m="kota">Hanya kota (bias)</button></div>
+      <div class="ctrl"><button class="btn pri" id="dRun">▶ Ambil sampel</button><button class="btn" id="dReveal">Buka hasil asli</button><button class="btn" id="dNew">Negara baru</button></div>
+      <canvas id="dMap" width="560" height="200" aria-label="Peta TPS negara mini, sampel ditandai"></canvas>
+      <p class="small mute">Abu tua = TPS kota, abu muda = TPS desa, biru = TPS sampel.</p>
+    </div>
+    <div class="card">
+      <p class="small mute">Perkiraan suara A</p>
+      <div class="bigres"><div class="n" id="dEst">–</div><div class="small" id="dMoe"></div></div>
+      <canvas id="dCI" width="560" height="130" aria-label="Rentang perkiraan dibanding garis 50% dan hasil asli"></canvas>
+      <div id="dVerdict" class="note" style="margin-top:12px">Ambil sampel untuk memulai.</div>
+      <p class="small mute" id="dHist"></p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 4. KESIMPULAN ============ -->
+<section class="chapter ch4" id="kesimpulan">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Kesimpulan</p>
+  <h2>Sedikit tapi acak mengalahkan banyak tapi bias</h2>
+</section>
+<section class="band"><div class="wrap g3">
+  <div class="card"><h3>Intinya</h3><p>Sampel acak menghasilkan perkiraan yang berkumpul di sekitar hasil asli. Margin of error mengukur seberapa jauh perkiraan itu wajar meleset.</p></div>
+  <div class="card"><h3>Ukuran sampel, bukan populasi</h3><p>Galat ditentukan oleh jumlah sampel. Sampel 2.000 orang bekerja hampir sama baiknya untuk kota kecil maupun negara besar, asal acak.</p></div>
+  <div class="card"><h3>Selalu baca rentangnya</h3><p>Angka tanpa margin of error hanya separuh cerita. Selisih yang lebih kecil dari galatnya belum bisa disimpulkan.</p></div>
+  <div class="card warn"><h3>Keterbatasannya</h3><p>Quick count bisa meleset jika sampel <b>tidak acak</b>, data dari TPS terlambat atau salah catat, atau persaingan sangat ketat. Quick count adalah alat kontrol dan perkiraan; <b>hasil resmi tetap ditetapkan KPU</b>.</p></div>
+</div></section>
+
+<!-- ============ 5. APLIKASI ============ -->
+<section class="chapter ch5" id="aplikasi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Aplikasi</p>
+  <h2>Sendok yang sama dipakai di banyak tempat</h2>
+</section>
+<section class="band"><div class="wrap">
+  <div class="g3">
+    <div class="card"><h3>📋 Survei &amp; sensus</h3><p>Survei sosial ekonomi nasional mewawancarai sampel rumah tangga, lalu menyimpulkan kondisi seluruh negeri.</p></div>
+    <div class="card"><h3>🏭 Kontrol kualitas</h3><p>Pabrik menguji sebagian kecil produk dari setiap batch untuk memperkirakan persentase barang cacat.</p></div>
+    <div class="card"><h3>📺 Rating televisi</h3><p>Rating acara diperkirakan dari panel rumah tangga sampel, bukan dari semua penonton.</p></div>
+    <div class="card"><h3>🧪 Uji klinis</h3><p>Efek obat diukur pada sampel pasien yang dipilih acak, lengkap dengan selang kepercayaannya.</p></div>
+    <div class="card"><h3>🤖 Evaluasi AI</h3><p>Akurasi model AI dihitung dari sampel data uji, dan selisih kecil antar-model perlu dicek margin of error-nya.</p></div>
+    <div class="card"><h3>🌾 Perkiraan panen</h3><p>Hasil panen diperkirakan dengan menimbang ubinan di petak sawah sampel.</p></div>
+  </div>
+  <h3 class="mt">Tips membaca angka quick count dan survei</h3>
+  <ol class="tips">
+    <li>Cari <b>margin of error</b> dan <b>jumlah sampel</b>. Hasil tanpa keduanya patut diragukan.</li>
+    <li>Tanyakan <b>bagaimana sampel dipilih</b>. Acak dan berstrata itu baik; jajak pendapat online terbuka tidak acak.</li>
+    <li>Jika selisih lebih kecil dari dua kali margin of error, anggap hasilnya <b>masih ketat</b>.</li>
+    <li>Tunggu dan rujuk <b>hasil resmi</b> untuk keputusan akhir.</li>
+  </ol>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../">← Kembali ke semua topik</a></p>
+      <p class="small">Sumber angka: <a href="https://megapolitan.antaranews.com/berita/249408/kpu-ri-tetapkan-204807222-dpt-baik-dalam-dan-luar-negeri-untuk-pemilu-2024">ANTARA, KPU RI tetapkan 204.807.222 DPT Pemilu 2024</a>. Negara mini, pilihan A/B, dan semua simulasi adalah fiktif untuk pembelajaran dan tidak mewakili peserta pemilu mana pun.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>
