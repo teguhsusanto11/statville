@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bagaimana ChatGPT Menyusun Kalimat? · StatVille</title>
+<meta name="description" content="Model bahasa dan peluang kata berikutnya di balik ChatGPT, dijelaskan dengan coretan pensil dan demo interaktif. Oleh StatVille.">
+<link rel="icon" type="image/svg+xml" href="../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../" class="brand" aria-label="StatVille, ke beranda"><img src="../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../#topik" class="home-link">← Semua topik</a>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#konteks" data-nav>Konteks</a>
+  <a href="#isi" data-nav>Isi</a>
+  <a href="#demo" data-nav>Demo</a>
+  <a href="#kesimpulan" data-nav>Kesimpulan</a>
+  <a href="#aplikasi" data-nav>Aplikasi</a>
+</nav>
+
+<!-- ============ 1. HOOK ============ -->
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">StatVille · Topik 05 · Model bahasa</p>
+    <h1>ChatGPT tidak "berpikir" satu kalimat. Ia menebak <span class="hl">satu kata</span>, berulang-ulang.</h1>
+    <p class="sub">Jawaban panjang ChatGPT muncul sepotong demi sepotong, seperti sedang mengetik. Itu bukan efek dramatis. Setiap potongan memang dipilih satu per satu, berdasarkan <b>peluang kata berikutnya</b>.</p>
+    <a class="btn pri" href="#konteks">Bongkar caranya ↓</a>
+  </div>
+  <figure class="hero-fig" aria-label="Sketsa: kalimat 'Saya suka minum ...' dengan tiga pilihan kata berikutnya dan peluangnya">
+    <svg viewBox="0 0 560 420" class="sk draw">
+      <g class="ink">
+        <rect x="30" y="160" width="250" height="70" rx="14"/>
+        <path d="M290 195 C 320 195 330 120 360 110"/><path d="M290 195 C 320 195 330 195 360 195"/><path d="M290 195 C 320 195 330 270 360 280"/>
+        <rect x="365" y="85" width="150" height="50" rx="10" class="acc"/>
+        <rect x="365" y="170" width="150" height="50" rx="10"/>
+        <rect x="365" y="255" width="150" height="50" rx="10"/>
+      </g>
+      <g class="ink thin"><path d="M250 180 v30"/></g>
+      <text x="140" y="203" class="hand" text-anchor="middle">"Saya suka minum"</text>
+      <text x="440" y="117" class="hand acc-t" text-anchor="middle">kopi 45%</text>
+      <text x="440" y="202" class="hand" text-anchor="middle">teh 31%</text>
+      <text x="440" y="287" class="hand" text-anchor="middle">susu 12%</text>
+      <text x="280" y="370" class="hand" text-anchor="middle">pilih satu, tambahkan, ulangi</text>
+    </svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Angka kunci">
+  <div class="stat"><div class="n">900 jt</div><div class="l">pengguna aktif <b>mingguan</b> ChatGPT, diumumkan Februari 2026</div><div class="src">OpenAI, via TechCrunch (27 Feb 2026)</div></div>
+  <div class="stat"><div class="n">1</div><div class="l">token, kira-kira sepotong kata, yang dipilih model <b>di setiap langkah</b></div><div class="src">Prinsip dasar model bahasa</div></div>
+  <div class="stat"><div class="n">0–100%</div><div class="l">setiap kandidat kata berikutnya punya <b>peluang</b>, dan totalnya selalu 100%</div><div class="src">Prinsip dasar model bahasa</div></div>
+</section>
+
+<!-- ============ 2. KONTEKS ============ -->
+<section class="chapter ch2" id="konteks">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Konteks</p>
+  <h2>Kamu juga melakukannya setiap hari</h2>
+  <p class="lead">Coba lanjutkan: "Selamat pagi, apa ___". Kamu langsung berpikir "kabar", bukan "kulkas". Otakmu sudah tahu kata mana yang <b>paling mungkin</b> muncul. Model bahasa seperti ChatGPT belajar kemampuan yang sama dari miliaran kalimat.</p>
+</section>
+
+<section class="band">
+  <div class="wrap g2">
+    <div>
+      <h3>Satu tugas sederhana, diulang miliaran kali</h3>
+      <p>Saat dilatih, model diberi potongan teks dengan kata terakhir disembunyikan, lalu diminta menebaknya. Tebakannya dibandingkan dengan kata yang benar, dan bobot di dalam model diperbaiki sedikit. Proses ini diulang pada teks dari buku, situs, dan percakapan dalam jumlah yang sangat besar.</p>
+      <p>Konsep yang dibahas di halaman ini hanya satu: <b>prediksi kata berikutnya</b> (<i>next-token prediction</i>). ChatGPT juga melewati tahap pelatihan lanjutan agar jawabannya membantu dan aman, tetapi mesin dasarnya tetap menebak potongan berikutnya.</p>
+      <p class="note">Model bahasa memilih kata yang <b>paling masuk akal</b>, bukan kata yang pasti <b>benar</b>. Itulah sebabnya ia bisa terdengar yakin padahal keliru.</p>
+    </div>
+    <figure class="card paper" aria-label="Sketsa siklus: teks masuk, model menghitung peluang, satu kata dipilih, ditambahkan ke teks, ulangi">
+      <svg viewBox="0 0 460 340" class="sk draw">
+        <g class="ink">
+          <rect x="160" y="20" width="140" height="56" rx="10"/>
+          <rect x="320" y="140" width="120" height="56" rx="10" class="acc"/>
+          <rect x="160" y="260" width="140" height="56" rx="10"/>
+          <rect x="20" y="140" width="120" height="56" rx="10"/>
+          <path d="M300 60 C 350 70 380 100 380 132"/><path d="M372 122 l8 12 l8 -12"/>
+          <path d="M380 200 C 380 240 350 270 308 282"/><path d="M318 274 l-12 8 l14 4"/>
+          <path d="M160 290 C 110 285 80 250 80 204"/><path d="M72 214 l8 -12 l8 12"/>
+          <path d="M80 140 C 80 100 110 70 152 56"/><path d="M142 50 l12 6 l-10 10"/>
+        </g>
+        <text x="230" y="54" class="hand" text-anchor="middle">teks sejauh ini</text>
+        <text x="380" y="174" class="hand acc-t" text-anchor="middle">hitung peluang</text>
+        <text x="230" y="294" class="hand" text-anchor="middle">pilih 1 token</text>
+        <text x="80" y="174" class="hand" text-anchor="middle">tambahkan</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 3. ISI ============ -->
+<section class="chapter ch3" id="isi">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Isi</p>
+  <h2>Lima langkah menyusun satu kata</h2>
+  <p class="lead">Dari teks yang kamu ketik sampai satu kata berikutnya muncul di layar.</p>
+</section>
+
+<section class="band"><div class="wrap">
+
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg ml-t">Tokenisasi</div><div class="ds">Teks dipecah jadi token</div></aside>
+    <div>
+      <h3>Model tidak melihat huruf atau kata, tetapi token</h3>
+      <p>Teks dipecah menjadi <b>token</b>: bisa satu kata utuh, potongan kata seperti imbuhan, atau tanda baca. Setiap token lalu diubah menjadi angka. Kata yang sering muncul biasanya menjadi satu token, kata yang jarang dipecah menjadi beberapa.</p>
+      <label for="tokIn" class="small mute">Ketik kalimat:</label>
+      <textarea id="tokIn" class="mail" style="min-height:70px">Mahasiswa itu mempelajari statistika dengan semangat.</textarea>
+      <div class="toks" id="tokOut"></div>
+      <p class="small mute" id="tokTxt"></p>
+    </div>
+  </article>
+
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Peluang bersyarat</div><div class="ds">Akarnya statistika</div></aside>
+    <div>
+      <h3>Versi paling sederhana: hitung kata apa yang biasanya muncul setelahnya</h3>
+      <p>Model bahasa paling awal hanya menghitung: dari semua kemunculan kata "minum" di data, kata apa yang paling sering mengikutinya? Itu adalah <b>peluang bersyarat</b>, P(kata berikutnya | kata sebelumnya), dan disebut model <b>bigram</b>.</p>
+      <div class="eq">\[P(w_{t}\mid w_{t-1}) = \frac{\text{jumlah}(w_{t-1}\,w_t)}{\text{jumlah}(w_{t-1})}\]</div>
+      <div class="ctrl"><label class="inl">Kata sebelumnya <select id="bgSel" style="font:inherit;min-height:42px;border-radius:12px;border:1px solid var(--line);padding:6px 10px;background:#fff"></select></label></div>
+      <div class="probs" id="bgOut"></div>
+      <p class="small mute" id="bgTxt"></p>
+    </div>
+  </article>
+
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg ml-t">Konteks panjang</div><div class="ds">Neural network (transformer)</div></aside>
+    <div>
+      <h3>Model modern membaca seluruh kalimat, bukan hanya satu kata sebelumnya</h3>
+      <p>Bigram tidak bisa membedakan "bisa" yang berarti <i>racun</i> dan "bisa" yang berarti <i>mampu</i>. Model seperti ChatGPT memakai neural network jenis <b>transformer</b> yang menimbang semua kata sebelumnya sekaligus (mekanisme <i>attention</i>), sehingga peluang kata berikutnya berubah sesuai konteks.</p>
+      <div class="seg" role="group" aria-label="Pilih konteks"><button class="on" data-c="0">"Ular kobra itu punya bisa …"</button><button data-c="1">"Besok saya bisa …"</button></div>
+      <div class="probs" id="ctxOut" style="margin-top:14px"></div>
+      <p class="small mute">Angka peluang ilustrasi.</p>
+    </div>
+  </article>
+
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg stat-t">Softmax</div><div class="ds">Skor diubah jadi peluang</div></aside>
+    <div>
+      <h3>Dari skor mentah menjadi peluang yang totalnya 100%</h3>
+      <p>Di ujung model, setiap token dalam kosakata (puluhan ribu jumlahnya) mendapat <b>skor</b> (<i>logit</i>). Fungsi <b>softmax</b> mengubah skor-skor itu menjadi peluang: skor lebih tinggi berarti peluang lebih besar, dan semuanya dijumlahkan menjadi 100%.</p>
+      <div class="eq">\[P(\text{token}_i) = \frac{e^{z_i/T}}{\sum_j e^{z_j/T}}\]</div>
+      <p class="small mute"><i>z<sub>i</sub></i> = skor token ke-<i>i</i>, <i>T</i> = temperature (langkah 05). Contoh untuk "Saya suka minum …":</p>
+      <div class="scroll"><table class="tbl-sm" id="smTbl"></table></div>
+    </div>
+  </article>
+
+  <article class="step">
+    <aside><div class="nm">05</div><div class="tg stat-t">Sampling · temperature</div><div class="ds">Memilih satu token</div></aside>
+    <div>
+      <h3>Pilih secara acak sesuai peluangnya, dengan "suhu" yang bisa diatur</h3>
+      <p>Model tidak selalu memilih token dengan peluang tertinggi. Ia <b>mengambil sampel</b> sesuai peluangnya, sehingga jawabannya bisa bervariasi. <b>Temperature</b> mengatur seberapa berani pilihannya: rendah berarti hampir selalu memilih yang teratas (aman, monoton), tinggi berarti lebih sering memilih kata yang jarang (kreatif, tapi bisa ngawur).</p>
+      <div class="ctrl"><label class="inl">Temperature <output id="tO"></output><input type="range" id="tS" min="10" max="200" value="100"></label><button class="btn" id="pick20">🎲 Ambil 20 sampel</button></div>
+      <div class="probs" id="tOut"></div>
+      <div class="picks" id="picks"></div>
+    </div>
+  </article>
+</div></section>
+
+<!-- DEMO -->
+<section class="band demo" id="demo"><div class="wrap">
+  <p class="eyebrow">Coba sendiri</p>
+  <h2>Menyusun kalimat bersama AI mini</h2>
+  <p class="lead">AI mini ini adalah model statistik sederhana yang belajar dari sekitar 40 kalimat bahasa Indonesia. Ia melihat dua kata terakhir untuk menebak kata berikutnya. Klik salah satu kata, atau biarkan AI memilih.</p>
+  <div class="g2">
+    <div class="card">
+      <div class="gen" id="gen" aria-live="polite"></div>
+      <div class="ctrl">
+        <button class="btn pri" id="gStep">🎲 Biarkan AI memilih</button>
+        <button class="btn" id="gAuto">⏩ 8 kata otomatis</button>
+        <button class="btn" id="gReset">↺ Mulai ulang</button>
+      </div>
+      <div class="ctrl"><label class="inl">Kata awal <select id="gStart" style="font:inherit;min-height:42px;border-radius:12px;border:1px solid var(--line);padding:6px 10px;background:#fff"></select></label>
+        <label class="inl">Temperature <output id="gtO"></output><input type="range" id="gt" min="10" max="200" value="100"></label></div>
+    </div>
+    <div class="card">
+      <p class="small mute">Peluang kata berikutnya (klik untuk memilih):</p>
+      <div class="probs" id="gProbs"></div>
+      <p class="small mute" id="gCtx"></p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 4. KESIMPULAN ============ -->
+<section class="chapter ch4" id="kesimpulan">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Kesimpulan</p>
+  <h2>Jawaban panjang adalah ribuan tebakan kecil</h2>
+</section>
+<section class="band"><div class="wrap g3">
+  <div class="card"><h3>Intinya</h3><p>ChatGPT menghitung peluang setiap token berikutnya berdasarkan seluruh teks sebelumnya, memilih satu, menambahkannya, lalu mengulang sampai jawaban selesai.</p></div>
+  <div class="card"><h3>Statistika di dalamnya</h3><p>Peluang bersyarat, softmax, dan sampling acak. Neural network hanya membuat perkiraan peluang itu jauh lebih cerdas daripada sekadar menghitung pasangan kata.</p></div>
+  <div class="card"><h3>Kenapa terasa pintar</h3><p>Untuk menebak kata berikutnya dengan tepat dalam miliaran kalimat, model terpaksa menangkap pola tata bahasa, fakta umum, dan gaya bahasa.</p></div>
+  <div class="card warn"><h3>Keterbatasannya</h3><p>Model memilih yang <b>masuk akal</b>, bukan yang <b>benar</b>. Ia bisa mengarang fakta atau sumber (<i>halusinasi</i>), dan pengetahuannya terbatas pada data latihnya. Selalu cek ulang informasi penting.</p></div>
+</div></section>
+
+<!-- ============ 5. APLIKASI ============ -->
+<section class="chapter ch5" id="aplikasi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Aplikasi</p>
+  <h2>Menebak kata berikutnya ada di mana-mana</h2>
+</section>
+<section class="band"><div class="wrap">
+  <div class="g3">
+    <div class="card"><h3>⌨️ Keyboard HP</h3><p>Saran tiga kata di atas keyboard adalah model bahasa kecil yang menebak kata berikutnya.</p></div>
+    <div class="card"><h3>✉️ Lengkapi otomatis</h3><p>Email dan aplikasi chat menawarkan lanjutan kalimat yang bisa diterima dengan satu tombol.</p></div>
+    <div class="card"><h3>🌐 Terjemahan</h3><p>Mesin penerjemah menyusun kalimat tujuan token demi token, dengan kalimat asal sebagai konteks.</p></div>
+    <div class="card"><h3>📝 Ringkasan</h3><p>Merangkum artikel atau rapat adalah menebak token ringkasan dengan seluruh dokumen sebagai konteks.</p></div>
+    <div class="card"><h3>💻 Asisten kode</h3><p>Asisten pemrograman menebak baris kode berikutnya dari kode yang sudah ditulis.</p></div>
+    <div class="card"><h3>🎧 Layanan pelanggan</h3><p>Chatbot toko online menjawab pertanyaan umum dengan model bahasa yang diberi informasi produk.</p></div>
+  </div>
+  <h3 class="mt">Tips memakai ChatGPT dengan cerdas</h3>
+  <ol class="tips">
+    <li>Beri <b>konteks yang jelas</b>. Makin lengkap teks awalnya, makin tepat tebakan berikutnya.</li>
+    <li><b>Cek ulang fakta, angka, dan sumber</b>. Kalimat yang lancar belum tentu benar.</li>
+    <li>Minta contoh atau langkah-langkah. Model bekerja lebih baik saat diarahkan.</li>
+    <li>Jangan memasukkan data pribadi atau rahasia ke layanan AI publik.</li>
+  </ol>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../">← Kembali ke semua topik</a></p>
+      <p class="small">Sumber angka: <a href="https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users">TechCrunch, ChatGPT reaches 900M weekly active users</a>. Tokenizer, peluang, dan AI mini di halaman ini adalah ilustrasi sederhana, bukan model ChatGPT yang sebenarnya.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

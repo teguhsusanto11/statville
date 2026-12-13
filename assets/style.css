@@ -270,3 +270,20 @@ textarea.mail{width:100%;min-height:110px;font:15px/1.5 Inter;border:1.5px solid
 .sim-out div{min-width:140px}
 .sim-out b{display:block;font:800 30px "Inter Tight";color:var(--navy)}
 .sim-out span{font-size:13px;color:var(--gray)}
+
+/* ===== halaman chatgpt ===== */
+.tok.c0{background:rgba(37,99,235,.10);border-color:rgba(37,99,235,.35)}
+.tok.c1{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.45)}
+.tok.c2{background:rgba(19,49,92,.08);border-color:rgba(19,49,92,.3)}
+.probs .pr{display:grid;grid-template-columns:8.5em 1fr 4em;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.probs .pr .w{font-family:"JetBrains Mono"}
+.probs .pr .t{height:16px;border-radius:6px;background:var(--line);overflow:hidden}
+.probs .pr .t i{display:block;height:100%;background:var(--navy);border-radius:6px;transition:width .4s}
+.probs .pr.top .t i{background:var(--blue)}
+.probs .pr span:last-child{text-align:right;font:13px "JetBrains Mono"}
+.probs button.pr{width:100%;background:none;border:0;padding:4px 6px;border-radius:10px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.probs button.pr:hover{background:rgba(37,99,235,.06)}
+.gen{font:500 20px/1.6 "Inter Tight";color:var(--navy);background:var(--paper2);border:1.5px dashed var(--sky);border-radius:14px;padding:14px 16px;min-height:64px}
+.gen .new{color:var(--blue);background:rgba(37,99,235,.10);border-radius:6px;padding:0 3px}
+.picks{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.picks span{font:12.5px "JetBrains Mono";padding:3px 8px;border-radius:6px;background:#fff;border:1px solid var(--line)}
