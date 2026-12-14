@@ -1,0 +1,376 @@
+{
+ "template": "standar",
+ "no": 27,
+ "judul": "Bagaimana aplikasi pengenal lagu tahu judul lagu dalam 5 detik?",
+ "bidang": "Fisika (gelombang dan bunyi)",
+ "konsep": "Transformasi Fourier, spektrogram, sidik jari pasangan puncak",
+ "title": "Bagaimana Aplikasi Pengenal Lagu Tahu Judul Lagu dalam 5 Detik?",
+ "desc": "Kenapa aplikasi pengenal lagu bisa menebak judul lagu di kafe yang ramai? Dijelaskan pelan-pelan lewat frekuensi, transformasi Fourier, dan sidik jari audio.",
+ "sumber": "Wang, A. (2003). An industrial-strength audio search algorithm. ISMIR. Fourier, J. (1822). Théorie analytique de la chaleur. Lagu dan bising di halaman ini disintesis.",
+ "kerja": {
+  "hook": {
+   "h1": "Kafe ramai, musiknya pelan. Lima detik kemudian: <span class=\"hl\">judul lagunya muncul</span>.",
+   "cerita": "<p>Kamu sedang di kafe. Orang-orang mengobrol, mesin kopi berdesis, dan di latar belakang terdengar lagu yang enak tapi kamu tidak tahu judulnya. Kamu membuka aplikasi pengenal lagu, mengarahkan HP ke speaker, dan lima detik kemudian judul serta penyanyinya muncul.</p>\n<p>Padahal suara yang direkam HP-mu penuh bising, dan lagunya hanya terdengar sepotong. Bagaimana aplikasi bisa mengenali satu lagu dari jutaan lagu, secepat itu?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M40 120 q15 -60 30 0 t30 0 t30 0 q15 -30 30 0 t30 0 t30 0\"></path></g>\n<g class=\"ink thin\"><rect height=\"190\" rx=\"8\" width=\"260\" x=\"260\" y=\"180\"></rect><path d=\"M260 230 H520 M260 280 H520 M260 330 H520 M310 180 V370 M360 180 V370 M410 180 V370 M460 180 V370\"></path></g>\n<g class=\"acc\"><path d=\"M285 300 l6 -10 l6 10 l-12 -6 h12 z M335 250 l6 -10 l6 10 l-12 -6 h12 z M385 320 l6 -10 l6 10 l-12 -6 h12 z M435 210 l6 -10 l6 10 l-12 -6 h12 z M485 270 l6 -10 l6 10 l-12 -6 h12 z\"></path><path d=\"M291 296 L341 246 L391 316 L441 206 L491 266\" stroke-dasharray=\"6 5\"></path></g>\n<text class=\"hand\" x=\"130\" y=\"200\">suara</text><text class=\"hand acc-t\" text-anchor=\"middle\" x=\"390\" y=\"165\">sidik jari</text>",
+   "hero_alt": "Sketsa: gelombang suara, spektrogram dengan bintang puncak, dan kaca pembesar",
+   "stats": [
+    [
+     "2003",
+     "tahun algoritma sidik jari audio Shazam dipublikasikan oleh Avery Wang",
+     "Wang, ISMIR 2003"
+    ],
+    [
+     "20-20.000 Hz",
+     "rentang frekuensi yang bisa didengar manusia; Fourier memecah suara ke frekuensi-frekuensi ini",
+     "Fisika bunyi"
+    ],
+    [
+     "411 vs ≤ 69",
+     "sidik jari yang cocok untuk lagu yang benar vs lagu lain di simulasi bagian 2, meski bising lebih keras dari lagunya",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana mengenali lagu dari potongan rekaman yang bising?",
+   "lead": "Membandingkan rekamanmu dengan setiap detik dari jutaan lagu akan sangat lambat, dan bising kafe membuat rekamannya tidak pernah persis sama dengan aslinya.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Aplikasi perlu ciri sebuah lagu yang tetap terlihat walau ada bising, cukup pendek untuk dicari cepat, dan tetap cocok walau rekamanmu dimulai di tengah lagu. Ciri seperti ini disebut <b>sidik jari audio</b>.</p>\n<p>Ilmu fisika tentang gelombang dan bunyi memberi kuncinya: suara apa pun bisa dipecah menjadi nada-nada penyusunnya.</p>\n<p class=\"note\">Secara sederhana: aplikasi sungguhan memakai algoritma yang jauh lebih lengkap. Halaman ini menjelaskan prinsip umumnya saja.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang sebenarnya direkam HP?",
+     "t1"
+    ],
+    [
+     "Bagaimana memisahkan nada lagu dari bising?",
+     "t2"
+    ],
+    [
+     "Bagian mana yang paling tahan bising?",
+     "t3"
+    ],
+    [
+     "Bagaimana membuat ciri yang cepat dicari?",
+     "t4"
+    ],
+    [
+     "Bagaimana yakin lagunya benar, bukan kebetulan?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari telinga dan kunci gitar",
+   "lead": "Kita belum memakai rumus. Bayangkan seorang teman bermain gitar di sebelahmu.",
+   "langkah": [
+    {
+     "label": "Gelombang",
+     "judul": "Suara hanyalah udara yang bergetar",
+     "isi": "<p>Saat senar gitar dipetik, udara di sekitarnya bergetar maju-mundur. Mikrofon di HP mengukur getaran itu ribuan kali per detik. Jadi yang direkam HP sebenarnya hanyalah deretan angka yang naik-turun.</p>\n<p>Kalau deretan angka itu digambar, hasilnya garis bergelombang. Lagu dan bising kafe bercampur di garis yang sama, dan dari gambarnya saja kita tidak bisa melihat lagunya.</p>",
+     "tanya": [
+      "kenapa tidak langsung membandingkan garis gelombangnya?",
+      "Karena bising mengubah bentuk garis sepenuhnya, dan rekamanmu bisa dimulai di detik mana saja. Dua rekaman lagu yang sama bisa terlihat sangat berbeda."
+     ]
+    },
+    {
+     "label": "Pecah jadi nada",
+     "judul": "Telinga terlatih bisa mendengar nada-nada di dalam satu kunci gitar",
+     "isi": "<p>Saat temanmu memainkan kunci C, kamu mendengar satu suara. Tapi pemain musik bisa mendengar bahwa suara itu tersusun dari beberapa nada: do, mi, dan sol. Setiap nada punya <b>frekuensi</b>, yaitu berapa kali udara bergetar per detik. Nada A, misalnya, 440 kali per detik.</p>\n<p><b>Transformasi Fourier</b> melakukan hal yang sama secara matematis: ia membongkar suara campuran menjadi daftar frekuensi dan seberapa kuat masing-masing.</p>",
+     "tanya": [
+      "lalu bising kafe ke mana?",
+      "Bising, seperti desis mesin kopi, tersebar tipis di banyak frekuensi sekaligus. Nada lagu menumpuk di frekuensi tertentu, sehingga terlihat menonjol seperti puncak."
+     ]
+    },
+    {
+     "label": "Puncak",
+     "judul": "Simpan hanya nada terkuat di setiap saat",
+     "isi": "<p>Suara dipotong menjadi potongan-potongan pendek, misalnya sepersepuluh detik. Untuk setiap potongan, Fourier dihitung, dan hanya frekuensi paling kuat yang disimpan. Gambar semua potongan ini disebut <b>spektrogram</b>: waktu ke kanan, frekuensi ke atas.</p>\n<p>Puncak-puncak terkuat paling tahan bising, karena energinya terpusat. Obrolan orang bisa mengubah banyak hal, tapi biasanya tidak menghapus nada paling keras dari lagu.</p>",
+     "tanya": [
+      "bagaimana kalau bisingnya lebih keras dari lagunya?",
+      "Selama bising tersebar di banyak frekuensi, puncak lagu masih bisa menonjol. Di simulasi bagian 07, bising lebih keras dari lagunya dan lagu tetap dikenali."
+     ]
+    },
+    {
+     "label": "Sidik jari",
+     "judul": "Pasangkan dua puncak dengan jarak waktunya",
+     "isi": "<p>Satu puncak saja, misalnya \"ada nada 440\", terlalu umum. Ribuan lagu punya nada itu. Tapi pasangan \"nada 440, lalu 0,3 detik kemudian nada 660\" jauh lebih khas, seperti potongan melodi.</p>\n<p>Setiap pasangan ini dijadikan kode pendek yang disebut <b>hash</b>. Mencari kode pendek di database bisa sangat cepat, seperti mencari kata di indeks buku, bukan membaca bukunya halaman demi halaman.</p>",
+     "tanya": [
+      "kenapa jarak waktunya ikut dicatat, bukan waktu persisnya?",
+      "Karena kamu bisa mulai merekam kapan saja. Jarak antara dua nada tetap sama, di detik mana pun rekamanmu dimulai."
+     ]
+    },
+    {
+     "label": "Cocokkan",
+     "judul": "Lagu yang benar cocok berkali-kali dan berurutan",
+     "isi": "<p>Beberapa hash rekamanmu pasti cocok dengan lagu lain secara kebetulan. Bedanya, kecocokan di lagu yang benar terjadi berurutan: semuanya menunjukkan bahwa rekamanmu dimulai di detik yang sama, misalnya detik ke-8.</p>\n<p>Di simulasi bagian 07, lagu yang benar mendapat 411 kecocokan yang berurutan seperti itu, sedangkan lagu lain hanya 46 sampai 69.</p>",
+     "tanya": [
+      "berapa lama semua ini?",
+      "Sangat cepat. HP hanya menghitung sidik jari rekamanmu, lalu server mencarinya di indeks. Yang paling lama justru merekam beberapa detik suaranya."
+     ]
+    }
+   ],
+   "perlu": "<p>Rekaman bising tidak pernah sama persis dengan lagu aslinya, dan membandingkan detik demi detik dengan jutaan lagu terlalu lambat. Fourier memisahkan nada lagu dari bising, puncak terkuat memberi ciri yang tahan bising, dan pasangan puncak menjadi kode pendek yang bisa dicari dalam sekejap.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita gitar tadi punya nama resmi di fisika dan pengolahan sinyal: frekuensi, transformasi Fourier, spektrogram, dan hash.",
+   "istilah": [
+    [
+     "Getaran udara yang direkam",
+     "sinyal / gelombang",
+     "x(t)"
+    ],
+    [
+     "Berapa kali bergetar per detik",
+     "frekuensi",
+     "f (Hz)"
+    ],
+    [
+     "Berapa kali HP mengukur per detik",
+     "laju sampel (sampling rate)",
+     "sr"
+    ],
+    [
+     "Membongkar suara menjadi frekuensi",
+     "transformasi Fourier",
+     "X(f)"
+    ],
+    [
+     "Gambar frekuensi sepanjang waktu",
+     "spektrogram",
+     "–"
+    ],
+    [
+     "Nada terkuat di satu potongan",
+     "puncak spektral",
+     "–"
+    ],
+    [
+     "Kode pendek dari pasangan puncak",
+     "hash / sidik jari audio",
+     "(f₁, f₂, Δt)"
+    ],
+    [
+     "Perbandingan kerasnya lagu dan bising",
+     "rasio sinyal/bising",
+     "SNR (dB)"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Suara gabungan dibongkar jadi nada",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink\"><path d=\"M30 70 q12 -40 25 0 q8 20 16 0 q12 -40 25 0 q8 20 16 0 q12 -40 25 0 q8 20 16 0 q12 -40 25 0 q8 20 16 0 q12 -40 25 0 q8 20 16 0\"/></g>\n<g class=\"ink thin\"><path d=\"M30 170 q20 -40 41 0 t41 0 t41 0 t41 0 t41 0\"/></g><g class=\"acc\"><path d=\"M30 250 q10 -20 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0\"/></g>\n<text x=\"300\" y=\"75\" class=\"hand sm\">suara gabungan</text><text x=\"300\" y=\"175\" class=\"hand sm\">= nada rendah</text><text x=\"300\" y=\"255\" class=\"hand sm acc-t\">+ nada tinggi</text></svg></div>",
+     "ket": "Gelombang yang terlihat berantakan (atas) sebenarnya jumlah dari nada rendah dan nada tinggi. Fourier menemukan nada-nada penyusun itu."
+    },
+    {
+     "judul": "Lagu yang benar menonjol jauh",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 520 250\" class=\"sk\" role=\"img\" aria-label=\"Batang jumlah sidik jari yang cocok: Lagu 3 sebanyak 411, lagu lain 46 sampai 69\"><text x=\"20\" y=\"50\" class=\"hand sm\">Lagu 3</text><rect x=\"110\" y=\"30\" width=\"349\" height=\"26\" rx=\"4\" fill=\"#2563EB\"/><text x=\"469\" y=\"50\" class=\"hand sm acc-t\">411</text><text x=\"20\" y=\"92\" class=\"hand sm\">Lagu 5</text><rect x=\"110\" y=\"72\" width=\"59\" height=\"26\" rx=\"4\" fill=\"#C9D6E8\"/><text x=\"179\" y=\"92\" class=\"hand sm\">69</text><text x=\"20\" y=\"134\" class=\"hand sm\">Lagu 1</text><rect x=\"110\" y=\"114\" width=\"51\" height=\"26\" rx=\"4\" fill=\"#C9D6E8\"/><text x=\"171\" y=\"134\" class=\"hand sm\">60</text><text x=\"20\" y=\"176\" class=\"hand sm\">Lagu 4</text><rect x=\"110\" y=\"156\" width=\"47\" height=\"26\" rx=\"4\" fill=\"#C9D6E8\"/><text x=\"167\" y=\"176\" class=\"hand sm\">55</text><text x=\"20\" y=\"218\" class=\"hand sm\">Lagu 2</text><rect x=\"110\" y=\"198\" width=\"39\" height=\"26\" rx=\"4\" fill=\"#C9D6E8\"/><text x=\"159\" y=\"218\" class=\"hand sm\">46</text></svg></div>",
+     "ket": "Hasil simulasi bagian 07: jumlah sidik jari yang cocok dengan selisih waktu yang sama. Lagu 3 mendapat 411, lagu lain hanya kecocokan kebetulan."
+    }
+   ],
+   "rumus": [
+    [
+     "Transformasi Fourier (versi diskrit)",
+     "\\[ X(f) = \\sum_{n=0}^{N-1} x_n \\, e^{-2\\pi i f n / sr} \\]",
+     "<p>Untuk setiap frekuensi f, suara dikalikan dengan gelombang uji berfrekuensi f lalu dijumlahkan. Kalau suara mengandung nada f, hasil kali itu searah terus dan jumlahnya besar. Kalau tidak, hasilnya saling meniadakan. Besarnya |X(f)| adalah seberapa kuat nada f di suara itu.</p>"
+    ],
+    [
+     "Sidik jari pasangan puncak",
+     "\\[ \\text{hash} = (f_1,\\; f_2,\\; t_2 - t_1) \\]",
+     "<p>Dua puncak berfrekuensi f₁ dan f₂, yang muncul di waktu t₁ dan t₂. Hanya jaraknya yang dicatat, sehingga kode yang sama muncul di detik mana pun kamu mulai merekam. Di simulasi, setiap puncak dipasangkan dengan 3 puncak berikutnya, dan database berisi 9.330 hash.</p>"
+    ],
+    [
+     "Rasio sinyal/bising",
+     "\\[ \\text{SNR} = 10 \\log_{10} \\frac{\\text{daya lagu}}{\\text{daya bising}} \\ \\text{dB} \\]",
+     "<p>SNR 0 dB berarti lagu dan bising sama keras. Rekaman di simulasi punya SNR −2 dB, artinya bisingnya sedikit lebih keras dari lagunya, dan lagu tetap dikenali.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Puncak lagu lebih kuat dari bising di frekuensinya.",
+     "Kalau orang bernyanyi atau lagu lain diputar bersamaan, bisingnya juga punya puncak, dan pencocokan lebih sulit."
+    ],
+    [
+     "Kecepatan dan nada tidak berubah.",
+     "Versi yang dipercepat, misalnya di video pendek, menggeser frekuensi dan jarak waktu sehingga sidik jarinya berbeda."
+    ],
+    [
+     "Lagunya ada di database.",
+     "Lagu yang belum pernah didaftarkan tidak bisa dikenali, sebagus apa pun rekamannya."
+    ],
+    [
+     "Hanya untuk rekaman asli.",
+     "Versi live, cover, atau senandung punya puncak berbeda dan butuh metode lain."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Lihat Fourier memisahkan nada dari bising",
+   "lead": "Suara di bawah adalah gabungan dua nada (nada 2 sedikit lebih pelan) ditambah bising acak. Grafik atas adalah gelombangnya, grafik bawah adalah hasil Fourier, dengan titik oranye di dua puncak terkuat.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Gelombang suara\" height=\"220\" id=\"wC\" width=\"560\"></canvas><canvas aria-label=\"Spektrum frekuensi\" height=\"240\" id=\"fC\" style=\"margin-top:12px\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Nada 1 (Hz) <output id=\"aO\"></output><input id=\"a\" max=\"900\" min=\"100\" type=\"range\" value=\"440\"/></label>\n<label>Nada 2 (Hz) <output id=\"bO\"></output><input id=\"b\" max=\"900\" min=\"100\" type=\"range\" value=\"660\"/></label>\n<label>Bising kafe <output id=\"nO\"></output><input id=\"n\" max=\"300\" min=\"0\" type=\"range\" value=\"100\"/></label></div>\n<div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Lihat pengaturan awal: 440 Hz, 660 Hz, bising 100%.",
+     "Apakah kamu bisa melihat kedua nada di gelombangnya? Apakah Fourier bisa?",
+     "<p>Gelombangnya terlihat berantakan, sulit melihat pola apa pun. Tapi Fourier menemukan puncak di 441 dan 660 Hz, hampir tepat dengan nada aslinya (selisih 1 Hz karena ketelitian potongannya).</p><p><b>Artinya:</b> yang kacau di gelombang bisa rapi di frekuensi. Itulah kenapa aplikasi bekerja di frekuensi.</p>"
+    ],
+    [
+     "Naikkan bising ke 200%.",
+     "Apakah kedua nada masih ditemukan?",
+     "<p>Ya, hampir selalu: puncak tetap di 441 dan 660 Hz, walau gelombangnya sekarang lebih banyak bising daripada nada. Bising tersebar tipis di semua frekuensi, sedangkan nada menumpuk di satu tempat.</p><p><b>Artinya:</b> inilah alasan puncak frekuensi dipakai sebagai sidik jari. Mereka bertahan walau rekamannya buruk.</p>"
+    ],
+    [
+     "Kembalikan bising ke 0%, lalu geser nada 2 ke 450 Hz.",
+     "Dua nada hanya berbeda 10 Hz. Apakah Fourier bisa memisahkannya?",
+     "<p>Tidak. Puncak pertama di 441 Hz, tapi puncak kedua yang ditemukan sekitar 469 Hz, bukan 450. Kedua nada menyatu menjadi satu bukit lebar, dan titik kedua hanya menandai tepinya. Kalau bising dinaikkan lagi, titik kedua bisa melompat ke angka acak.</p><p><b>Artinya:</b> potongan suara yang pendek (seperempat detik di demo ini) tidak bisa membedakan nada yang terlalu dekat. Untuk memisahkannya perlu potongan lebih panjang, tapi itu membuat waktunya kurang tepat. Ada tarik-ulur antara ketelitian waktu dan frekuensi.</p>"
+    ],
+    [
+     "Kembalikan nada 2 ke 660 Hz, naikkan bising ke 300%, lalu muat ulang halaman beberapa kali (setiap muat ulang memberi bising acak baru).",
+     "Apakah kedua nada selalu ditemukan?",
+     "<p>Tidak selalu. Nada 440 Hz yang lebih keras ditemukan di sekitar 9 dari 10 kali muat ulang. Nada 660 Hz yang lebih pelan hanya sekitar separuhnya. Sisanya digantikan puncak bising di frekuensi acak, misalnya 234 Hz.</p><p><b>Artinya:</b> nada pelan lebih mudah tenggelam. Karena itu aplikasi menyimpan banyak puncak dari banyak potongan waktu, sehingga beberapa puncak yang salah tidak mengubah hasil akhirnya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke kafe yang ramai. HP-mu merekam campuran lagu dan bising, lalu Fourier memisahkannya menjadi nada-nada. Puncak terkuat dipasangkan menjadi kode pendek, dan server mencari lagu yang kodenya cocok berkali-kali dengan urutan waktu yang sama. Bukan sihir, melainkan fisika bunyi ditambah pencarian yang cerdas.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Suara bisa dibongkar jadi nada",
+     "Transformasi Fourier mengubah gelombang yang berantakan menjadi daftar frekuensi dan kekuatannya."
+    ],
+    [
+     "Puncak terkuat tahan bising",
+     "Bising tersebar tipis, nada lagu menumpuk di frekuensi tertentu."
+    ],
+    [
+     "Pasangan puncak jadi kode pendek",
+     "Jarak waktu antarpuncak tetap sama di detik mana pun kamu mulai merekam."
+    ],
+    [
+     "Lagu yang benar cocok berurutan",
+     "Kecocokan kebetulan tersebar acak, kecocokan asli menunjuk ke detik yang sama."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🎚️ Equalizer",
+     "Menaikkan bass atau treble adalah mengatur frekuensi."
+    ],
+    [
+     "🗜️ MP3 dan JPEG",
+     "Kompresi membuang frekuensi yang hampir tidak terdengar atau terlihat."
+    ],
+    [
+     "🩺 Medis",
+     "EKG dan MRI memakai analisis frekuensi."
+    ],
+    [
+     "⌚ Jam pintar",
+     "Frekuensi langkah kaki dicari dengan FFT (topik 22)."
+    ],
+    [
+     "📡 Sinyal HP",
+     "Wi-Fi dan 4G membagi data ke banyak frekuensi."
+    ],
+    [
+     "🌋 Gempa",
+     "Seismograf dianalisis frekuensinya untuk mengenali jenis getaran."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan agar lagu cepat dikenali",
+   "lakukan": [
+    "Dekatkan HP ke sumber suara, jauhkan dari orang yang mengobrol.",
+    "Rekam bagian lagu yang instrumennya jelas, bukan jeda sunyi.",
+    "Jika gagal, coba lagi di bagian lain lagu.",
+    "Ingat bahwa aplikasi mengirim potongan sidik jari rekamanmu ke server."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_27_pengenallagu.py",
+  "h1": "Bangun <span class=\"hl\">pengenal lagu</span> dari sidik jari audio",
+  "sub": "Ubah suara jadi spektrogram dengan transformasi Fourier, ambil puncak-puncaknya sebagai sidik jari, lalu cocokkan rekaman 5 detik yang bising dengan database.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana mengenali lagu dari potongan rekaman yang bising? Sekarang kita buat 5 lagu sintetis, simpan sidik jarinya di database, lalu uji rekaman 5 detik yang bisingnya lebih keras dari lagunya.",
+  "sederhana": "Aplikasi sungguhan menyimpan jutaan lagu dan memakai beberapa puncak per potongan waktu. Lagu kita 5 deretan nada sintetis 20 detik, satu puncak per potongan.",
+  "alat": [
+   [
+    "numpy",
+    "membuat gelombang"
+   ],
+   [
+    "scipy.signal.spectrogram",
+    "Fourier per potongan waktu"
+   ],
+   [
+    "collections.Counter",
+    "menghitung kecocokan"
+   ],
+   [
+    "matplotlib",
+    "spektrogram"
+   ]
+  ],
+  "data": "5 \"lagu\" dari 80 nada acak (masing-masing ¼ detik) dengan nada dasar dan harmoniknya, sampling 8.000 Hz. Rekaman uji: 5 detik dari Lagu 3 mulai detik ke-8, ditambah bising yang lebih keras dari lagunya.",
+  "data_singkat": "5 lagu sintetis 20 detik (80 nada acak), sampling 8.000 Hz, rekaman uji 5 detik dengan bising",
+  "ringkas": "Buat 5 lagu dari deretan nada, hitung spektrogram dan pasangan puncaknya sebagai sidik jari, rekam 5 detik dengan bising, lalu cocokkan berdasarkan selisih waktu yang konsisten.",
+  "alur": [
+   "gelombang",
+   "Fourier",
+   "puncak",
+   "sidik jari",
+   "cocokkan"
+  ],
+  "asumsi": [
+   [
+    "Lagu sintetis sederhana.",
+    "Musik nyata punya banyak instrumen dan vokal; dibutuhkan beberapa puncak per potongan."
+   ],
+   [
+    "Bising acak.",
+    "Orang bernyanyi atau lagu lain yang diputar bersamaan lebih sulit."
+   ],
+   [
+    "Kecepatan sama.",
+    "Lagu yang dipercepat (misalnya versi TikTok) menggeser frekuensi dan selisih waktu."
+   ],
+   [
+    "Prinsip umum.",
+    "Bukan algoritma aplikasi tertentu."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Suara adalah deretan angka: tinggi gelombang setiap 1/8000 detik.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p><b>Spektrogram</b> memecah suara menjadi frekuensi untuk setiap potongan waktu (transformasi Fourier). Ambil frekuensi terkuat per potongan, lalu pasangkan setiap puncak dengan 3 puncak berikutnya: (f1, f2, selisih waktu) = satu sidik jari.</p>",
+    "keluaran": "Jumlah sidik jari di database: 9330",
+    "baca": "<p><b>Cara membacanya.</b> Kelima lagu menghasilkan 9.330 sidik jari. Setiap sidik jari adalah tiga angka: frekuensi puncak pertama, frekuensi puncak kedua, dan jarak waktunya. Inilah \"indeks\" yang nanti dicari, bukan rekaman suaranya.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Rekaman 5 detik ditambah bising sd 1,0. Rasio sinyal/bising −2 dB: bisingnya lebih keras dari lagunya.</p>",
+    "keluaran": "Rasio sinyal/bising: -2.0 dB (bising lebih keras dari lagunya)",
+    "baca": "<p><b>Cara membacanya.</b> Rasio sinyal/bising −2 dB berarti bising di rekaman sedikit lebih keras dari lagunya. Kalau didengarkan, lagunya hampir tertutup, mirip merekam di kafe yang ramai.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Untuk setiap sidik jari rekaman, cari di database dan catat selisih waktunya. Lagu yang benar menumpuk banyak kecocokan di <b>selisih waktu yang sama</b>.</p>",
+    "keluaran": "Lagu 3: 411 sidik jari cocok\nLagu 5: 69 sidik jari cocok\nLagu 1: 60 sidik jari cocok\nLagu 4: 55 sidik jari cocok\nLagu 2: 46 sidik jari cocok\nHasil: Lagu 3, mulai sekitar detik ke-8.0",
+    "baca": "<p><b>Cara membacanya.</b> Lagu 3 mendapat 411 sidik jari yang cocok dengan selisih waktu yang sama. Lagu lain hanya 46 sampai 69, dan itu kecocokan kebetulan. Selisih waktu yang paling sering muncul juga memberi tahu posisinya: rekaman dimulai sekitar detik ke-8,0, persis seperti yang kita potong.</p>"
+   }
+  ],
+  "hasil": "<p>Database berisi 9.330 sidik jari. Meski bising lebih keras dari lagunya, <b>Lagu 3 mendapat 411 kecocokan</b>, sedangkan lagu lain hanya 46-69 (kebetulan). Aplikasi juga tahu posisinya: rekaman dimulai sekitar <b>detik ke-8,0</b>, persis seperti yang kita potong.</p>",
+  "keluaran_penuh": "Jumlah sidik jari di database: 9330\nRasio sinyal/bising: -2.0 dB (bising lebih keras dari lagunya)\nLagu 3: 411 sidik jari cocok\nLagu 5: 69 sidik jari cocok\nLagu 1: 60 sidik jari cocok\nLagu 4: 55 sidik jari cocok\nLagu 2: 46 sidik jari cocok\nHasil: Lagu 3, mulai sekitar detik ke-8.0",
+  "waktu": "1,1",
+  "grafik": "grafik/grafik_27.png"
+ }
+}
