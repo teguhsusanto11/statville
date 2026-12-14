@@ -5,40 +5,65 @@ Situs edukasi statistika dan AI bergaya coretan pensil. Setiap topik membongkar 
 ## Menjalankan
 Situs statis tanpa build. Buka `index.html` di browser, atau lewat GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
 
-## Struktur
-- `index.html` · beranda dengan 30 kartu topik dan filter
-- `assets/` · `style.css`, `sv-common.js` (utilitas bersama), `sv-build.js` (tombol salin kode), logo, favicon
-- Satu folder per topik, dengan dua bagian yang saling bertaut:
-  - Bagian 1, cara kerjanya: `index.html` (Hook → Konteks → Isi → Demo → Kesimpulan → Aplikasi) dan `app.js` (demo interaktif)
-  - Bagian 2, cara membuatnya: `cara-membuatnya/index.html` (Hook → Rencana → Persiapan → Langkah → Hasil → Asumsi → Kode lengkap) dan skrip Python yang bisa diunduh. Kode sudah dijalankan; keluaran di halaman adalah hasil aslinya.
-- Topik:
-  1. `feed-media-sosial/` · collaborative filtering
-  2. `spam-naive-bayes/` · Naive Bayes
-  3. `rating-bayes/` · ukuran sampel dan rata-rata Bayes
-  4. `quick-count/` · sampling dan margin of error
-  5. `chatgpt-kata-berikutnya/` · model bahasa
-  6. `pengenalan-wajah/` · CNN dan embedding
-  7. `transaksi-mencurigakan/` · z-score dan deteksi anomali
-  8. `filter-ai-confusion-matrix/` · confusion matrix, precision, recall
-  9. `spotify-kmeans/` · clustering K-means
-  10. `maps-regresi/` · regresi linear
-  11. `uji-ab-tiktok/` · uji A/B dan p-value
-  12. `ai-gambar-difusi/` · model difusi
-  13. `keranjang-belanja-asosiasi/` · Aturan asosiasi: support, confidence, lift (ilmu pemasaran)
-  14. `tarif-ojol-poisson/` · Distribusi Poisson dan peluang kekurangan driver (riset operasi)
-  15. `gempa-gutenberg-richter/` · Hukum Gutenberg-Richter: log₁₀N = a − bM (geofisika)
-  16. `gps-filter-kalman/` · Filter Kalman: tebak, timbang (Kalman gain), perbarui (fisika dan geodesi)
-  17. `mode-malam-kamera/` · Rata-rata banyak pengukuran: noise turun σ/√n, median tahan pencilan (optik dan fotografi)
-  18. `aplikasi-tidur-hmm/` · Hidden Markov Model + algoritma Viterbi (neurosains (ilmu tidur))
-  19. `peta-banjir-kde/` · Kernel density estimation (KDE) dan bandwidth (geografi)
-  20. `detektor-teks-ai/` · Stilometri, regresi logistik, false positive rate (ilmu sastra (stilometri))
-  21. `autocorrect-keyboard/` · Jarak edit (Levenshtein) + frekuensi kata + letak tombol (linguistik)
-  22. `jam-pintar-pohon-keputusan/` · Ekstraksi fitur + decision tree (indeks Gini) (kesehatan dan fisiologi olahraga)
-  23. `paylater-regresi-logistik/` · Regresi logistik, fungsi sigmoid, rasio odds, AUC (ekonomi dan keuangan)
-  24. `kuis-kepribadian-pca/` · Analisis komponen utama (PCA) dan variansi terjelaskan (psikologi (psikometri))
-  25. `hoaks-model-sir/` · Model SIR dan angka reproduksi R0 (epidemiologi)
-  26. `saran-teman-graf/` · Graf sosial, teman bersama, kemiripan Jaccard (sosiologi (analisis jaringan sosial))
-  27. `pengenal-lagu-fourier/` · Transformasi Fourier, spektrogram, sidik jari pasangan puncak (fisika (gelombang dan bunyi))
-  28. `akun-bot-random-forest/` · Random forest: banyak pohon, suara terbanyak (ilmu komunikasi dan politik)
-  29. `matchmaking-elo/` · Rating Elo: peluang menang dan pembaruan skor (teori permainan dan olahraga (catur))
-  30. `kurva-lupa/` · Kurva lupa R = e^(−t/S) dan pengulangan berjarak (pendidikan dan psikologi kognitif)
+## Struktur: satu template untuk semua topik
+Semua topik memakai **dua halaman yang sama**. Isinya diganti sesuai topik yang dipilih lewat parameter `?t=<slug>`:
+
+- `topik/index.html?t=<slug>` · bagian "cara kerjanya"
+- `buat/index.html?t=<slug>` · bagian "cara membuatnya" (Python)
+
+Kedua halaman memuat `assets/sv-render.js`, yang:
+1. membaca `data/topik/<slug>.json`,
+2. menyusun halaman dengan template di `TEMPLATES` (bawaan: `standar`, bisa diganti lewat kolom `"template"` di file data),
+3. memuat demo interaktif `demo/<slug>.js` (bagian cara kerjanya) atau skrip `kode/<file>.py` (bagian cara membuatnya).
+
+### Susunan halaman cara kerjanya (template `standar`)
+01 Hook · 02 Konteks · 03 Intuisi (tanpa rumus) · 04 Bahasa statistika (istilah, ilustrasi, rumus, asumsi) · 05 Eksperimen (coba, tebak, jawaban, refleksi) · 06 Kesimpulan & aplikasi · 07 Cara membuatnya (tautan ke halaman Python).
+
+### Folder
+- `index.html` · beranda; kartu topik dibuat dari `data/topik.json`
+- `topik/`, `buat/` · dua halaman template
+- `data/topik.json` · daftar topik untuk kartu beranda
+- `data/topik/<slug>.json` · seluruh isi satu topik (bagian `kerja` dan `buat`)
+- `demo/<slug>.js` · demo interaktif per topik
+- `kode/statville_*.py` · skrip Python lengkap; penanda `# %% n Judul` membagi skrip menjadi langkah di halaman
+- `grafik/` · grafik hasil skrip
+- `assets/` · `style.css`, `sv-render.js` (template), `sv-common.js` (utilitas demo), `sv-build.js`, logo, favicon
+- `<slug>/` dan `<slug>/cara-membuatnya/` · halaman pengalih dari alamat lama ke alamat baru, supaya tautan lama tetap berfungsi
+
+### Menambah topik baru
+1. Tulis `data/topik/<slug>.json` (contoh: salin salah satu file yang ada).
+2. Tambahkan `demo/<slug>.js` dan skrip di `kode/`.
+3. Tambahkan satu entri di `data/topik.json`. Kartu di beranda dan kedua halaman langsung tersedia, tanpa file HTML baru.
+4. Jika topik butuh susunan halaman lain, tambahkan fungsi baru di `TEMPLATES.kerja` / `TEMPLATES.buat` di `assets/sv-render.js`, lalu isi `"template": "<nama>"` di file datanya.
+
+## Topik
+1. `feed-media-sosial` · collaborative filtering
+2. `spam-naive-bayes` · Naive Bayes
+3. `rating-bayes` · ukuran sampel dan rata-rata Bayes
+4. `quick-count` · sampling dan margin of error
+5. `chatgpt-kata-berikutnya` · model bahasa
+6. `pengenalan-wajah` · CNN dan embedding
+7. `transaksi-mencurigakan` · z-score dan deteksi anomali
+8. `filter-ai-confusion-matrix` · confusion matrix, precision, recall
+9. `spotify-kmeans` · clustering K-means
+10. `maps-regresi` · regresi linear
+11. `uji-ab-tiktok` · uji A/B dan p-value
+12. `ai-gambar-difusi` · model difusi
+13. `keranjang-belanja-asosiasi` · Aturan asosiasi: support, confidence, lift (ilmu pemasaran)
+14. `tarif-ojol-poisson` · Distribusi Poisson dan peluang kekurangan driver (riset operasi)
+15. `gempa-gutenberg-richter` · Hukum Gutenberg-Richter: log₁₀N = a − bM (geofisika)
+16. `gps-filter-kalman` · Filter Kalman: tebak, timbang (Kalman gain), perbarui (fisika dan geodesi)
+17. `mode-malam-kamera` · Rata-rata banyak pengukuran: noise turun σ/√n, median tahan pencilan (optik dan fotografi)
+18. `aplikasi-tidur-hmm` · Hidden Markov Model + algoritma Viterbi (neurosains (ilmu tidur))
+19. `peta-banjir-kde` · Kernel density estimation (KDE) dan bandwidth (geografi)
+20. `detektor-teks-ai` · Stilometri, regresi logistik, false positive rate (ilmu sastra (stilometri))
+21. `autocorrect-keyboard` · Jarak edit (Levenshtein) + frekuensi kata + letak tombol (linguistik)
+22. `jam-pintar-pohon-keputusan` · Ekstraksi fitur + decision tree (indeks Gini) (kesehatan dan fisiologi olahraga)
+23. `paylater-regresi-logistik` · Regresi logistik, fungsi sigmoid, rasio odds, AUC (ekonomi dan keuangan)
+24. `kuis-kepribadian-pca` · Analisis komponen utama (PCA) dan variansi terjelaskan (psikologi (psikometri))
+25. `hoaks-model-sir` · Model SIR dan angka reproduksi R0 (epidemiologi)
+26. `saran-teman-graf` · Graf sosial, teman bersama, kemiripan Jaccard (sosiologi (analisis jaringan sosial))
+27. `pengenal-lagu-fourier` · Transformasi Fourier, spektrogram, sidik jari pasangan puncak (fisika (gelombang dan bunyi))
+28. `akun-bot-random-forest` · Random forest: banyak pohon, suara terbanyak (ilmu komunikasi dan politik)
+29. `matchmaking-elo` · Rating Elo: peluang menang dan pembaruan skor (teori permainan dan olahraga (catur))
+30. `kurva-lupa` · Kurva lupa R = e^(−t/S) dan pengulangan berjarak (pendidikan dan psikologi kognitif)
