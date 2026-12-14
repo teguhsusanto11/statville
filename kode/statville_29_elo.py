@@ -3,18 +3,18 @@ import numpy as np, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 rng = np.random.default_rng(29)
 
-# --- Langkah 1: Peluang menang menurut Elo ---
+# %% 1 Peluang menang menurut Elo
 def peluang(ra, rb): return 1 / (1 + 10 ** ((rb - ra) / 400))
 for beda in [0, 100, 200, 400]:
     print(f"Selisih rating {beda:3d}: peluang pemain kuat menang {peluang(beda, 0):.0%}")
 
-# --- Langkah 2: 200 pemain dengan kemampuan tersembunyi, semua mulai dari rating 1000 ---
+# %% 2 200 pemain dengan kemampuan tersembunyi, semua mulai dari rating 1000
 n = 200
 skill = rng.normal(1000, 200, n)
 rating = np.full(n, 1000.0)
 K = 32                                             # seberapa cepat rating bergerak
 
-# --- Langkah 3: Main 20.000 pertandingan: lawan dicari yang ratingnya berdekatan ---
+# %% 3 Main 20.000 pertandingan: lawan dicari yang ratingnya berdekatan
 korelasi = []
 for i in range(20000):
     a = rng.integers(n)
@@ -26,7 +26,7 @@ for i in range(20000):
     if (i + 1) % 2000 == 0: korelasi.append(np.corrcoef(skill, rating)[0, 1])
 print("\nKorelasi rating vs kemampuan asli tiap 2.000 laga:", np.round(korelasi, 2))
 
-# --- Langkah 4: Apakah pertandingan jadi seimbang? ---
+# %% 4 Apakah pertandingan jadi seimbang?
 selisih = []
 for _ in range(2000):
     a = rng.integers(n); b = rng.choice(np.argsort(np.abs(rating - rating[a]))[1:11])
