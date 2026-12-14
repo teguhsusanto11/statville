@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cara membuatnya: Kenapa hoaks menyebar secepat virus di grup WhatsApp? · StatVille</title>
-<meta name="description" content="Pakai model SIR dari epidemiologi untuk tiga skenario cek fakta, hitung ambang kawanan, lalu simulasikan di jaringan 2.000 akun.">
+<meta name="description" content="Kita akan menulis ulang model SIR dari bagian 1 menjadi kode, mencoba tiga skenario cek fakta, lalu mengulanginya di jaringan 2.000 akun yang lebih mirip grup percakapan sungguhan. Setiap langkah disertai keluarannya.">
 <link rel="icon" type="image/svg+xml" href="../../assets/statville-icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -35,8 +35,8 @@
 <header class="hero" id="hook">
   <div class="hero-txt">
     <p class="eyebrow">Topik 25 · Bagian 2 · Cara membuatnya · Epidemiologi</p>
-    <h1>Modelkan <span class="hl">penyebaran hoaks</span> seperti wabah</h1>
-    <p class="sub">Pakai model SIR dari epidemiologi untuk tiga skenario cek fakta, hitung ambang kawanan, lalu simulasikan di jaringan 2.000 akun.</p>
+    <h1>Hitung <span class="hl">seberapa jauh hoaks menyebar</span> dengan Python</h1>
+    <p class="sub">Kita akan menulis ulang model SIR dari bagian 1 menjadi kode, mencoba tiga skenario cek fakta, lalu mengulanginya di jaringan 2.000 akun yang lebih mirip grup percakapan sungguhan. Setiap langkah disertai keluarannya.</p>
     <div class="btns"><a class="btn pri" href="#persiapan">Mulai membangun ↓</a><a class="btn" href="../">← Bagian 1: cara kerjanya</a></div>
   </div>
   <figure class="hero-fig">
@@ -60,7 +60,7 @@
   <span class="k" aria-hidden="true">01</span>
   <p class="eyebrow">Rencana</p>
   <h2>Yang akan kita bangun</h2>
-  <p class="lead">Pesan berantai mirip virus: setiap orang yang percaya meneruskannya ke beberapa orang, lalu suatu saat berhenti karena bosan atau tahu itu hoaks. R0 = rata-rata orang baru yang "tertular" dari satu penyebar. Jika R0 di atas 1, pesan meledak.</p>
+  <p class="lead">Di bagian 1 kita bertanya: kenapa hoaks bisa meledak, lalu berhenti sendiri? Sekarang kita buktikan jawabannya dengan angka. Kita akan menghitung berapa persen orang yang akhirnya ikut menyebar kalau setiap penyebar menghasilkan 3 penyebar baru, lalu melihat apa yang berubah kalau angka itu diturunkan menjadi 1,5 atau 0,8.</p>
 </section>
 <section class="band"><div class="wrap g2">
   <div class="card">
@@ -71,7 +71,7 @@
   </div>
   <div class="card paper">
     <h3>Versi sederhana, bukan versi pabrik</h3>
-    <p>Penyebaran nyata dipengaruhi algoritma, admin grup, dan isi pesan. Kita memakai SIR klasik dengan populasi tercampur rata, lalu versi jaringan small-world.</p>
+    <p>Penyebaran nyata dipengaruhi algoritma, admin grup, dan isi pesannya sendiri. Kita mulai dari model SIR klasik yang menganggap semua orang bisa bertemu semua orang. Setelah itu kita coba versi jaringan, di mana setiap akun hanya terhubung dengan sekitar 10 teman.</p>
   </div>
 </div></section>
 
@@ -89,7 +89,7 @@
   </div>
   <div>
     <h3>2. Siapkan data</h3>
-    <p>Tidak perlu data. Setiap penyebar aktif rata-rata 2 hari (γ = 1/2). R0 diubah untuk tiga skenario: tanpa cek fakta (3,0), sedang (1,5), kuat (0,8).</p>
+    <p>Kita tidak perlu data dari luar, karena semuanya dihitung dari aturan model. Kita hanya menentukan dua hal: orang rata-rata ikut meneruskan selama 2 hari, dan R0 (orang baru per penyebar) kita coba 3,0, 1,5, dan 0,8.</p>
     <h3 class="mt-s">3. Impor pustaka</h3>
     <p>Buat file <code>statville_25_hoaks.py</code> dan mulai dengan baris ini:</p>
     <div class="codebox"><div class="cb-bar"><span class="fn">statville_25_hoaks.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib</span><span class="p">;</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
@@ -108,41 +108,49 @@
   <article class="step">
     <aside><div class="nm">01</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 1 dari 4</div></aside>
     <div>
-      <h3>Model SIR: Rentan -&gt; Ikut menyebar -&gt; Berhenti (sudah tahu itu hoaks / bosan)</h3>
+      <h3>Tulis aturan perpindahan tiga kelompok</h3>
+      <p>Ingat tiga kelompok dari bagian 1: belum menerima (S), sedang meneruskan (I), dan sudah berhenti (R). Fungsi <code>sir</code> di bawah ini hanya menuliskan ulang rumus perpindahannya: berapa orang pindah dari S ke I, dan dari I ke R, setiap saat.</p><p>Kita belum menjalankan apa pun di langkah ini, jadi belum ada keluaran.</p>
       <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">sir</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">gamma</span><span class="p">):</span>
     <span class="n">S</span><span class="p">,</span> <span class="n">I</span><span class="p">,</span> <span class="n">R</span> <span class="o">=</span> <span class="n">y</span>
     <span class="k">return</span> <span class="p">[</span><span class="o">-</span><span class="n">beta</span> <span class="o">*</span> <span class="n">S</span> <span class="o">*</span> <span class="n">I</span><span class="p">,</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">S</span> <span class="o">*</span> <span class="n">I</span> <span class="o">-</span> <span class="n">gamma</span> <span class="o">*</span> <span class="n">I</span><span class="p">,</span> <span class="n">gamma</span> <span class="o">*</span> <span class="n">I</span><span class="p">]</span>
 <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">301</span><span class="p">)</span>                       <span class="c1"># 30 hari</span>
 <span class="n">gamma</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">2</span>                                     <span class="c1"># rata-rata orang menyebar selama 2 hari</span></code></pre></div>
-      <p>S = rentan, I = sedang ikut menyebar, R = sudah berhenti. Laju penularan β = R0 × γ.</p>
     </div>
   </article>
   <article class="step">
     <aside><div class="nm">02</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 2 dari 4</div></aside>
     <div>
-      <h3>Tiga skenario: tanpa cek fakta, cek fakta sedang, cek fakta kuat</h3>
+      <h3>Coba tiga skenario cek fakta</h3>
+      <p>Sekarang kita jalankan modelnya selama 30 hari untuk tiga nilai R0. Fungsi <code>odeint</code> dari SciPy menghitung isi ketiga kelompok sedikit demi sedikit, persis seperti menjumlahkan perpindahan harian. Untuk setiap skenario kita catat dua hal: kapan jumlah penyebar paling banyak (puncak), dan berapa persen orang yang pernah ikut menyebar.</p>
       <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="nb">print</span><span class="p">(</span><span class="s2">"Skenario          R0  | puncak hari | % pernah menyebar"</span><span class="p">)</span>
 <span class="n">hasil</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="k">for</span> <span class="n">nama</span><span class="p">,</span> <span class="n">R0</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"tanpa cek fakta"</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"cek fakta sedang"</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">),</span> <span class="p">(</span><span class="s2">"cek fakta kuat"</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">)]:</span>
     <span class="n">S</span><span class="p">,</span> <span class="n">I</span><span class="p">,</span> <span class="n">R</span> <span class="o">=</span> <span class="n">odeint</span><span class="p">(</span><span class="n">sir</span><span class="p">,</span> <span class="p">[</span><span class="mf">.999</span><span class="p">,</span> <span class="mf">.001</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">t</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">R0</span> <span class="o">*</span> <span class="n">gamma</span><span class="p">,</span> <span class="n">gamma</span><span class="p">))</span><span class="o">.</span><span class="n">T</span>
     <span class="n">hasil</span><span class="p">[</span><span class="n">nama</span><span class="p">]</span> <span class="o">=</span> <span class="n">I</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nama</span><span class="si">:</span><span class="s2">17s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">R0</span><span class="si">:</span><span class="s2">4.1f</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">t</span><span class="p">[</span><span class="n">I</span><span class="o">.</span><span class="n">argmax</span><span class="p">()]</span><span class="si">:</span><span class="s2">11.1f</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">R</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">I</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">17.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre></div>
-      <p>Selesaikan persamaan SIR 30 hari untuk tiga nilai R0 dan catat kapan puncaknya serta berapa persen yang pernah menyebar.</p>
+      <div class="codebox"><div class="cb-bar"><span class="fn">keluaran langkah ini</span></div><pre class="out"><code>Skenario          R0  | puncak hari | % pernah menyebar
+tanpa cek fakta    3.0 |         7.7 |             94.1%
+cek fakta sedang   1.5 |        22.8 |             50.2%
+cek fakta kuat     0.8 |         0.0 |              0.5%</code></pre></div>
+      <p><b>Cara membacanya.</b> Tanpa cek fakta, puncaknya datang di hari ke-8 dan 94% orang akhirnya ikut menyebar. Kalau R0 turun ke 1,5, yang ikut menyebar dalam 30 hari tinggal 50% dan puncaknya mundur jauh ke hari ke-23. Itu memberi waktu bagi klarifikasi untuk menyusul. Dengan R0 = 0,8, puncaknya tercatat di hari ke-0 karena jumlah penyebar langsung menurun sejak awal: hoaks padam.</p>
     </div>
   </article>
   <article class="step">
     <aside><div class="nm">03</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 3 dari 4</div></aside>
     <div>
-      <h3>Ambang kawanan: berapa persen orang harus &quot;kebal&quot; agar hoaks berhenti?</h3>
+      <h3>Hitung berapa orang yang perlu kebal</h3>
+      <p>Di bagian 1 kita menemukan bahwa hoaks berhenti tumbuh kalau setiap penyebar menghasilkan kurang dari satu penyebar baru. Satu baris ini menghitung berapa persen orang yang harus sudah kebal supaya hal itu terjadi, memakai rumus 1 − 1/R0.</p>
       <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">R0</span> <span class="o">=</span> <span class="mf">3.0</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Agar R efektif &lt; 1, minimal </span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">R0</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> orang harus sudah kebal (literasi digital)"</span><span class="p">)</span></code></pre></div>
-      <p><b>Ambang kawanan</b> = 1 − 1/R0: porsi orang yang harus sudah "kebal" (paham literasi digital) agar R efektif di bawah 1.</p>
+      <div class="codebox"><div class="cb-bar"><span class="fn">keluaran langkah ini</span></div><pre class="out"><code>Agar R efektif &lt; 1, minimal 67% orang harus sudah kebal (literasi digital)</code></pre></div>
+      <p><b>Cara membacanya.</b> Kalau setiap penyebar menghasilkan 3 penyebar baru, dua dari setiap tiga orang perlu sudah terbiasa cek fakta. Angka ini cocok dengan hitungan cerita di bagian 1.</p>
     </div>
   </article>
   <article class="step">
     <aside><div class="nm">04</div><div class="tg ml-t">Machine learning</div><div class="ds">Langkah 4 dari 4</div></aside>
     <div>
-      <h3>Versi jaringan: 2.000 akun, tiap akun di beberapa grup (small-world)</h3>
+      <h3>Ulangi di jaringan 2.000 akun</h3>
+      <p>Model SIR klasik menganggap siapa saja bisa bertemu siapa saja. Di dunia nyata kamu hanya terhubung dengan teman dan grupmu. Jadi kita buat jaringan 2.000 akun dengan <code>watts_strogatz_graph</code>: setiap akun punya sekitar 10 teman dekat, ditambah sedikit hubungan acak ke akun yang jauh, mirip orang yang ikut grup di luar lingkarannya.</p><p>Lalu kita jalankan penyebaran hari demi hari. Setiap penyebar punya peluang tertentu untuk membuat setiap temannya ikut meneruskan. Kita coba peluang 30%, 10%, dan 4%. Menurunkan peluang ini sama dengan membiasakan orang mengecek dulu sebelum meneruskan.</p>
       <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span>
 <span class="n">G</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">watts_strogatz_graph</span><span class="p">(</span><span class="mi">2000</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">.1</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">sebar</span><span class="p">(</span><span class="n">p_terus</span><span class="p">,</span> <span class="n">hari</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
@@ -162,7 +170,10 @@
 <span class="k">for</span> <span class="n">nama</span><span class="p">,</span> <span class="n">I</span> <span class="ow">in</span> <span class="n">hasil</span><span class="o">.</span><span class="n">items</span><span class="p">():</span> <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">I</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">nama</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"hari"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"</span><span class="si">% o</span><span class="s2">rang sedang menyebar"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"grafik_25.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span></code></pre></div>
-      <p>Ulangi di jaringan small-world 2.000 akun (<code>watts_strogatz_graph</code>): setiap penyebar meneruskan ke tiap teman dengan peluang tertentu.</p>
+      <div class="codebox"><div class="cb-bar"><span class="fn">keluaran langkah ini</span></div><pre class="out"><code>Peluang diteruskan per teman 30%: 100% akun terpapar
+Peluang diteruskan per teman 10%: 52% akun terpapar
+Peluang diteruskan per teman 4%: 0% akun terpapar</code></pre></div>
+      <p><b>Cara membacanya.</b> Perhatikan lompatannya. Dari 30% ke 10%, yang terpapar turun dari semua akun ke separuhnya. Dari 10% ke 4%, hoaks bahkan tidak sempat keluar dari lingkaran pertamanya. Di jaringan pun ada titik batas: di bawahnya, setiap penyebar rata-rata menghasilkan kurang dari satu penyebar baru. Hasil versi jaringan bisa sedikit berbeda setiap kali seed-nya diganti, karena penyebarannya acak.</p>
     </div>
   </article>
 </div></section>
@@ -188,7 +199,7 @@ Peluang diteruskan per teman 4%: 0% akun terpapar</code></pre></div>
   </div>
   <div class="card">
     <h3>Cara membacanya</h3>
-    <p>Tanpa cek fakta (R0 = 3), <b>94%</b> orang pernah ikut menyebar dan puncaknya hari ke-8. Dengan R0 = 1,5, hanya 50% dan puncaknya mundur ke hari ke-23. Dengan R0 = 0,8, hoaks padam (0,5%). Ambang kawanan untuk R0 = 3 adalah <b>67%</b>. Di jaringan, menurunkan peluang diteruskan dari 10% ke 4% mengubah 52% akun terpapar menjadi 0%.</p>
+    <p>Grafik di bawah menunjukkan porsi orang yang <i>sedang</i> meneruskan, hari demi hari, untuk tiga skenario.</p><ul><li><b>Tanpa cek fakta (R0 = 3):</b> kurvanya naik tajam dan memuncak di hari ke-8. Pada puncaknya hampir sepertiga orang sedang meneruskan pesan yang sama.</li><li><b>Cek fakta sedang (R0 = 1,5):</b> kurvanya jauh lebih rendah dan landai. Hoaksnya tetap menyebar, tapi pelan.</li><li><b>Cek fakta kuat (R0 = 0,8):</b> garisnya menempel di nol.</li></ul><p>Pesan utamanya: kita tidak perlu menghentikan semua orang. Cukup menurunkan rata-rata orang baru per penyebar sampai di bawah 1.</p>
   </div>
 </div><div class="wrap"><figure class="card grafik"><img src="grafik.png" alt="Grafik keluaran kode topik 25" loading="lazy"><figcaption class="small mute">Grafik yang disimpan kode sebagai <code>grafik_25.png</code>, dari keluaran yang sama.</figcaption></figure></div></section>
 
@@ -199,10 +210,10 @@ Peluang diteruskan per teman 4%: 0% akun terpapar</code></pre></div>
   <p class="lead">Setiap model berdiri di atas asumsi. Mengetahuinya membuatmu tahu kapan hasilnya boleh dipercaya.</p>
 </section>
 <section class="band"><div class="wrap g2 assume">
-  <div class="card"><span class="an">1</span><h3>Populasi tercampur rata.</h3><p>Model SIR dasar menganggap semua orang bisa bertemu semua orang; jaringan nyata berkelompok.</p></div>
-  <div class="card"><span class="an">2</span><h3>R0 tetap.</h3><p>Di dunia nyata R0 turun saat orang mulai curiga.</p></div>
-  <div class="card"><span class="an">3</span><h3>Sekali kebal tetap kebal.</h3><p>Hoaks versi baru bisa menipu orang yang sama lagi.</p></div>
-  <div class="card"><span class="an">4</span><h3>Angka simulasi.</h3><p>Bukan data sebaran hoaks dari lembaga mana pun.</p></div>
+  <div class="card"><span class="an">1</span><h3>Semua orang bisa bertemu semua orang.</h3><p>Model SIR dasar menganggap populasi tercampur rata. Itu sebabnya kita menambahkan versi jaringan di langkah 4.</p></div>
+  <div class="card"><span class="an">2</span><h3>R0 tetap selama 30 hari.</h3><p>Di dunia nyata R0 biasanya turun begitu orang mulai curiga atau klarifikasi beredar.</p></div>
+  <div class="card"><span class="an">3</span><h3>Sekali berhenti, tidak akan meneruskan lagi.</h3><p>Hoaks versi baru dengan kemasan berbeda bisa menipu orang yang sama lagi.</p></div>
+  <div class="card"><span class="an">4</span><h3>Semua angka hasil simulasi.</h3><p>Ini bukan data sebaran hoaks dari lembaga mana pun.</p></div>
 </div></section>
 
 <section class="band demo" id="kode"><div class="wrap">

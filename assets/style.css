@@ -376,3 +376,25 @@ input.txt{font:500 18px "JetBrains Mono",monospace;min-height:46px;border:1.5px 
 .sk .tree-n.on rect,.sk .tree-n.on{stroke:var(--blue)}
 .sk .tree-n.on text{fill:var(--blue)}
 .topic .bd p .bid{display:block;color:var(--gray,#6B7280);font-size:.85em;margin-top:4px}
+/* v2: pola 5 tahap belajar */
+.hero .sub p{margin:0 0 12px}
+nav.jalur{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:1180px;margin:0 auto;padding:8px 24px 34px}
+nav.jalur a{display:block;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;text-decoration:none;color:var(--ink);transition:border-color .2s}
+nav.jalur a:hover{border-color:var(--blue)}
+nav.jalur .n{font:700 24px/1 Caveat,cursive;color:var(--blue)}
+nav.jalur b{display:block;font:700 15px/1.25 "Inter Tight",sans-serif;color:var(--navy);margin-top:4px}
+nav.jalur small{display:block;color:var(--gray);font-size:12.5px;line-height:1.35;margin-top:2px}
+@media(max-width:820px){nav.jalur{grid-template-columns:1fr 1fr}}
+ul.qlist{list-style:none;padding:0;margin:10px 0 0}
+ul.qlist li{border-top:1px dashed var(--line);padding:9px 0}
+ul.qlist a{color:var(--navy);font-weight:600;text-decoration:none}
+ul.qlist a:after{content:" ↓";color:var(--blue)}
+.tanya{background:#FFFBEB;border:1px dashed #F59E0B;border-radius:14px;padding:12px 16px;margin:16px 0 4px}
+.tanya p{margin:0 0 6px}.tanya p:last-child{margin:0}
+.tanya .q{font-weight:600;color:#92400E}
+table.istilah td:first-child{color:#374151}
+.konsep .step.rumus{margin-top:26px}
+.eksp .card .tb{color:#92400E}
+.eksp details{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.eksp summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.eksp details p{margin:8px 0 0}
