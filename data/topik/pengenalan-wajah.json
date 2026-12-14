@@ -1,0 +1,348 @@
+{
+ "template": "standar",
+ "no": 6,
+ "judul": "Bagaimana HP mengenali wajahmu?",
+ "bidang": "Visi komputer",
+ "konsep": "Embedding CNN + jarak Euclidean + ambang",
+ "title": "Bagaimana HP Mengenali Wajahmu?",
+ "desc": "Bagaimana HP bisa mengenali wajahmu dalam sekejap, bahkan saat kamu memakai kacamata? Dijelaskan pelan-pelan lewat CNN, embedding, jarak, dan ambang.",
+ "sumber": "Sumber angka: <a href=\"https://support.apple.com/102381\">Apple Support, About Face ID advanced technology</a>. Peta embedding dan demo adalah ilustrasi untuk pembelajaran.",
+ "kerja": {
+  "hook": {
+   "h1": "Kamu melirik layar, <span class=\"hl\">HP langsung terbuka</span>.",
+   "cerita": "<p>Bangun tidur, rambut berantakan, mata setengah terbuka. Kamu mengangkat HP, melirik layarnya, dan kuncinya langsung terbuka. Siang harinya kamu memakai kacamata hitam dan masker, dan HP tetap mengenalimu, atau paling tidak minta kode sandi.</p>\n<p>Tapi ketika temanmu iseng mengarahkan HP-mu ke wajahnya, HP itu tetap terkunci. Bagaimana sebuah HP bisa membedakan wajahmu dari jutaan wajah lain, dalam waktu kurang dari satu detik?</p>",
+   "hero_svg": "<g class=\"ink\"><circle cx=\"110\" cy=\"200\" r=\"70\"></circle><path d=\"M85 185 v4 M135 185 v4\"></path><path d=\"M90 230 q20 16 40 0\"></path><path d=\"M200 200 h40\"></path><path d=\"M230 190 l12 10 l-12 10\"></path>\n<rect height=\"120\" rx=\"6\" width=\"40\" x=\"260\" y=\"140\"></rect><rect height=\"90\" rx=\"6\" width=\"34\" x=\"315\" y=\"155\"></rect><rect class=\"acc\" height=\"60\" rx=\"6\" width=\"28\" x=\"362\" y=\"170\"></rect><path d=\"M400 200 h30\"></path><path d=\"M420 190 l12 10 l-12 10\"></path></g>\n<g class=\"ink thin\"><path d=\"M50 160 h120 M50 180 h120 M50 200 h120 M50 220 h120 M50 240 h120 M70 140 v120 M90 140 v120 M110 130 v140 M130 140 v120 M150 140 v120\"></path></g>\n<text class=\"hand acc-t\" text-anchor=\"middle\" x=\"495\" y=\"185\">[0,12</text><text class=\"hand acc-t\" text-anchor=\"middle\" x=\"495\" y=\"210\">-0,83</text><text class=\"hand acc-t\" text-anchor=\"middle\" x=\"495\" y=\"235\">0,41 …]</text>\n<text class=\"hand\" text-anchor=\"middle\" x=\"110\" y=\"310\">piksel</text><text class=\"hand\" text-anchor=\"middle\" x=\"325\" y=\"300\">lapisan CNN</text><text class=\"hand\" text-anchor=\"middle\" x=\"495\" y=\"300\">embedding</text>",
+   "hero_alt": "Sketsa: wajah dipecah menjadi grid piksel, diproses lapisan jaringan, menjadi deretan angka",
+   "stats": [
+    [
+     "1 : 1 jt",
+     "peluang orang acak bisa membuka Face ID <b>kurang dari 1 banding 1.000.000</b>",
+     "Apple Support, About Face ID advanced technology"
+    ],
+    [
+     "Ribuan",
+     "titik inframerah tak terlihat yang diproyeksikan kamera TrueDepth ke wajah",
+     "Apple Support, About Face ID advanced technology"
+    ],
+    [
+     "3×3",
+     "ukuran filter kecil yang digeser di atas gambar, inti dari <b>konvolusi</b>",
+     "Prinsip dasar CNN"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana komputer tahu itu wajahmu, padahal wajahmu tidak pernah terlihat persis sama?",
+   "lead": "Bagi komputer, foto hanyalah tabel angka kecerahan. Wajah yang sama bisa menghasilkan tabel yang sangat berbeda karena cahaya, sudut, kacamata, atau ekspresi. Komputer harus menemukan ciri yang tetap sama di balik semua perubahan itu.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Kalau kita membandingkan dua foto piksel demi piksel, fotomu di ruangan terang dan fotomu di ruangan gelap akan terlihat seperti dua orang berbeda. Sebaliknya, dua orang berbeda yang difoto di ruangan yang sama bisa terlihat mirip.</p>\n<p>Jadi kita butuh cara mengubah foto wajah menjadi semacam \"sidik jari angka\" yang tetap sama untuk orang yang sama, dan berbeda untuk orang lain. Mesin yang belajar membuat sidik jari ini disebut <b>convolutional neural network</b> atau CNN.</p>\n<p class=\"note\">Face ID sungguhan memakai peta kedalaman 3D dari titik inframerah, bukan foto biasa, sehingga tidak bisa dibuka dengan foto. Halaman ini menjelaskan prinsip umumnya secara sederhana.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana sebuah foto terlihat di mata komputer?",
+     "t1"
+    ],
+    [
+     "Bagaimana komputer menemukan mata, hidung, dan bentuk wajah?",
+     "t2"
+    ],
+    [
+     "Apa itu sidik jari angka dari wajah?",
+     "t3"
+    ],
+    [
+     "Bagaimana HP memutuskan cocok atau tidak?",
+     "t4"
+    ],
+    [
+     "Kenapa saudara kembar bisa membuka HP-ku?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari cara kamu mengenali teman lama",
+   "lead": "Kita belum memakai rumus. Pikirkan bagaimana kamu bisa langsung mengenali teman SMA di keramaian, walaupun ia sudah berubah gaya rambut.",
+   "langkah": [
+    {
+     "label": "Foto adalah angka",
+     "judul": "Bagi komputer, foto hanyalah kotak-kotak berisi angka",
+     "isi": "<p>Setiap foto terdiri dari kotak-kotak kecil yang disebut piksel. Setiap piksel menyimpan angka kecerahan, misalnya 0 untuk putih dan 1 untuk hitam. Foto berwarna punya tiga tabel seperti ini: merah, hijau, dan biru. Klik kotak-kotak di bawah untuk menggambar, dan lihat angka-angkanya:</p><div class=\"g2 tight\"><div><div class=\"pix\" id=\"pix\"></div><div class=\"ctrl\"><button class=\"btn\" id=\"pixClear\">Kosongkan</button><button class=\"btn\" id=\"pixFace\">Gambar wajah</button></div></div>\n<div><p class=\"small mute\">Potongan angka di pojok kiri atas (6×6):</p><pre class=\"mono small\" id=\"pixNum\" style=\"background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto\"></pre></div></div>",
+     "tanya": [
+      "kalau foto hanya angka, kenapa membandingkan angka langsung tidak berhasil?",
+      "Karena sedikit perubahan cahaya mengubah hampir semua angka. Geser wajah satu kotak ke kanan, dan semua angka berpindah tempat. Kita butuh ciri yang lebih tahan terhadap perubahan seperti ini."
+     ]
+    },
+    {
+     "label": "Mencari pola kecil",
+     "judul": "Mulai dari pola kecil seperti garis dan tepi",
+     "isi": "<p>Saat melihat wajah, matamu tidak membaca titik demi titik. Kamu menangkap garis, lengkung, dan bentuk. CNN meniru hal ini dengan <b>kaca pembesar kecil</b> berukuran 3×3 kotak yang digeser ke seluruh gambar. Setiap kaca pembesar dirancang untuk menyala ketika melihat satu jenis pola, misalnya tepi tegak atau tepi datar. Pilih jenis kaca pembesar dan lihat bagian mana dari gambar yang menyala:</p><div class=\"ctrl\"><label class=\"inl\">Filter <select class=\"sel\" id=\"fSel\"><option value=\"v\">Tepi tegak</option><option value=\"h\">Tepi datar</option><option value=\"b\">Blur (rata-rata)</option></select></label><span class=\"mono small\" id=\"fK\"></span></div>\n<canvas aria-label=\"Gambar asli dan hasil konvolusi\" height=\"260\" id=\"convC\" width=\"560\"></canvas>",
+     "tanya": [
+      "siapa yang menentukan pola apa yang dicari?",
+      "Tidak ada manusia yang menulis \"mata itu bulat\". Angka di dalam kaca pembesar ditemukan sendiri oleh jaringan saat dilatih dengan jutaan foto wajah."
+     ]
+    },
+    {
+     "label": "Sidik jari angka",
+     "judul": "Lapisan demi lapisan, pola kecil menjadi ciri wajah",
+     "isi": "<p>Pola kecil digabung menjadi pola yang lebih besar. Tepi menjadi lengkung, lengkung menjadi mata dan hidung, lalu mata dan hidung menjadi susunan wajah. Di ujungnya, jaringan mengeluarkan deretan angka, misalnya 128 angka, yang merangkum ciri wajahmu. Deretan inilah <b>sidik jari angka</b> wajahmu.</p>\n<p>Jaringan dilatih dengan satu tujuan: foto-foto orang yang sama harus menghasilkan sidik jari yang <b>berdekatan</b>, sedangkan foto orang yang berbeda harus menghasilkan sidik jari yang <b>berjauhan</b>. Gaya rambut, kacamata, atau cahaya sebisa mungkin tidak boleh mengubahnya.</p>",
+     "tanya": [
+      "apakah HP menyimpan fotoku?",
+      "Pada sistem seperti Face ID, yang disimpan adalah representasi matematis wajahmu di chip khusus di dalam HP, bukan foto biasa. Prinsip sidik jari angka di halaman ini mirip dengan itu."
+     ]
+    },
+    {
+     "label": "Memutuskan",
+     "judul": "Ukur jaraknya, lalu bandingkan dengan garis batas",
+     "isi": "<p>Saat kamu mendaftarkan wajah, HP menyimpan sidik jari angka wajahmu. Saat kamu membuka kunci, HP membuat sidik jari dari wajah di depan kamera, lalu mengukur <b>jaraknya</b> ke sidik jari yang tersimpan. Kalau jaraknya lebih kecil dari garis batas, kunci terbuka. Kalau lebih besar, kunci tetap tertutup.</p>\n<p>Garis batas ini adalah tarik-ulur. Kalau terlalu ketat, kamu sendiri sering ditolak saat cahaya redup. Kalau terlalu longgar, orang yang mirip denganmu bisa ikut masuk.</p>",
+     "tanya": [
+      "kenapa saudara kembar kadang bisa membuka HP?",
+      "Karena wajah mereka memang sangat mirip, sidik jari angkanya juga berdekatan dan bisa jatuh di dalam garis batas. Inilah salah satu keterbatasan yang diakui produsen."
+     ]
+    }
+   ],
+   "perlu": "<p>Kita tidak bisa menulis aturan manual seperti \"kalau ada dua lingkaran di atas segitiga, itu wajah Budi\". Wajah terlalu beragam, dan foto berubah karena cahaya dan sudut. CNN belajar sendiri ciri yang penting dari jutaan contoh, lalu meringkas wajah menjadi deretan angka yang bisa dibandingkan dengan satu ukuran jarak. Dengan begitu, mengenali wajah berubah dari soal \"melihat\" menjadi soal \"mengukur jarak\", sesuatu yang sangat cepat untuk komputer.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Kaca pembesar kecil tadi disebut filter konvolusi, sidik jari angka disebut embedding, dan garis batas disebut ambang. Keseimbangan antara salah terima dan salah tolak diukur dengan dua angka.",
+   "istilah": [
+    [
+     "Kotak-kotak kecil berisi angka kecerahan",
+     "piksel",
+     "–"
+    ],
+    [
+     "Kaca pembesar 3×3 yang digeser",
+     "filter konvolusi",
+     "K"
+    ],
+    [
+     "Mesin yang menumpuk banyak kaca pembesar",
+     "convolutional neural network (CNN)",
+     "–"
+    ],
+    [
+     "Sidik jari angka wajah",
+     "embedding",
+     "e (128 angka)"
+    ],
+    [
+     "Seberapa jauh dua sidik jari",
+     "jarak Euclidean",
+     "d"
+    ],
+    [
+     "Garis batas cocok atau tidak",
+     "ambang",
+     "τ"
+    ],
+    [
+     "Orang lain yang ikut bisa masuk",
+     "false acceptance rate (FAR)",
+     "–"
+    ],
+    [
+     "Pemilik yang ditolak",
+     "false rejection rate (FRR)",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dari piksel ke keputusan",
+     "html": "<svg viewBox=\"0 0 680 200\" class=\"sk\"><g class=\"ink thin\"><rect x=\"10\" y=\"50\" width=\"100\" height=\"100\"/><path d=\"M10 75 H110 M10 100 H110 M10 125 H110 M35 50 V150 M60 50 V150 M85 50 V150\"/>\n<rect x=\"150\" y=\"60\" width=\"80\" height=\"80\" rx=\"8\"/><rect x=\"170\" y=\"80\" width=\"80\" height=\"80\" rx=\"8\"/><rect x=\"190\" y=\"100\" width=\"80\" height=\"80\" rx=\"8\"/>\n<rect x=\"320\" y=\"70\" width=\"120\" height=\"60\" rx=\"10\"/><path d=\"M110 100 H150 M270 130 H320 M440 100 H490\"/></g><g class=\"acc\"><circle cx=\"560\" cy=\"100\" r=\"55\"/><circle cx=\"560\" cy=\"100\" r=\"4\"/></g>\n<text x=\"60\" y=\"175\" class=\"hand sm\" text-anchor=\"middle\">piksel</text><text x=\"210\" y=\"198\" class=\"hand sm\" text-anchor=\"middle\">lapisan CNN</text><text x=\"380\" y=\"105\" class=\"hand sm\" text-anchor=\"middle\">128 angka</text><text x=\"560\" y=\"175\" class=\"hand sm acc-t\" text-anchor=\"middle\">jarak &lt; ambang?</text></svg>",
+     "ket": "Foto diubah menjadi embedding, lalu jaraknya ke embedding yang terdaftar dibandingkan dengan ambang."
+    }
+   ],
+   "rumus": [
+    [
+     "Konvolusi: kalikan lalu jumlahkan",
+     "\\[ \\text{keluaran}(i,j) = \\sum_{a=-1}^{1}\\sum_{b=-1}^{1} \\text{piksel}(i{+}a,\\, j{+}b)\\cdot K(a,b) \\]",
+     "<p>Di setiap posisi, sembilan angka piksel dikalikan dengan sembilan angka filter, lalu dijumlahkan. Hasilnya besar kalau pola di gambar mirip dengan pola filter. Begitulah kaca pembesar \"menyala\".</p>"
+    ],
+    [
+     "Jarak Euclidean antara dua embedding",
+     "\\[ d(\\mathbf{a},\\mathbf{b}) = \\sqrt{(a_1-b_1)^2 + (a_2-b_2)^2 + \\dots + (a_{128}-b_{128})^2} \\]",
+     "<p>Ini rumus jarak garis lurus yang biasa, hanya saja dalam 128 dimensi. Di kode bagian 07, foto baru dari orang yang sama berjarak 0,34 dan foto orang lain 0,85.</p>"
+    ],
+    [
+     "Keputusan dengan ambang",
+     "\\[ \\text{buka kunci jika } d < \\tau \\qquad \\text{FAR} = \\frac{\\text{orang lain yang diterima}}{\\text{semua percobaan orang lain}} \\qquad \\text{FRR} = \\frac{\\text{pemilik yang ditolak}}{\\text{semua percobaan pemilik}} \\]",
+     "<p>Menaikkan τ menurunkan FRR (kamu jarang ditolak) tapi menaikkan FAR (orang lain lebih mudah masuk), dan sebaliknya. Pustaka yang kita pakai di bagian 07 menyarankan τ = 0,6 sebagai titik awal.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Embedding dianggap tahan perubahan.",
+     "Cahaya sangat redup, sudut ekstrem, atau penutup wajah tetap bisa menggeser embedding cukup jauh."
+    ],
+    [
+     "Data latih menentukan keadilan.",
+     "Kalau data latih kurang beragam, ketepatan bisa lebih rendah untuk kelompok tertentu."
+    ],
+    [
+     "Orang yang sangat mirip sulit dibedakan.",
+     "Saudara kembar dan anak-anak lebih mudah tertukar."
+    ],
+    [
+     "Versi 2D bisa ditipu foto.",
+     "Tanpa sensor kedalaman dan cek wajah hidup, foto cetak bisa dipakai untuk menipu sistem. Gunakan pengenalan wajah hanya dengan izin pemilik wajah."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur garis batas Face ID-mu sendiri",
+   "lead": "Setiap titik adalah embedding satu foto, digambar di bidang dua dimensi supaya mudah dilihat. Titik biru adalah foto-fotomu, titik abu adalah orang lain. Lingkaran putus-putus adalah ambang: semua yang ada di dalam lingkaran akan membuka HP-mu.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Peta embedding wajah dengan lingkaran ambang\" class=\"paper-c\" height=\"420\" id=\"embC\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Ambang jarak <output id=\"thO\"></output><input id=\"th\" max=\"60\" min=\"5\" type=\"range\" value=\"22\"/></label></div>\n<div class=\"ctrl\"><button class=\"btn\" data-add=\"normal\">+ Foto kamu (biasa)</button><button class=\"btn\" data-add=\"gelap\">+ Foto gelap/miring</button><button class=\"btn\" data-add=\"kembar\">+ Saudara kembar</button><button class=\"btn\" id=\"eReset\">Reset</button></div>\n<div class=\"kv\"><div><b class=\"or\" id=\"far\">–</b><span>orang lain yang ikut bisa masuk</span></div><div><b class=\"bl\" id=\"frr\">–</b><span>foto kamu yang ditolak</span></div></div>\n<p class=\"note\" id=\"eNote\"></p></div></div>",
+   "coba": [
+    [
+     "Kecilkan ambang sampai di bawah 0,14.",
+     "Apa yang terjadi dengan foto-fotomu sendiri?",
+     "<p>Beberapa titik biru mulai berada di luar lingkaran dan diberi tanda merah: kamu sendiri ditolak. Angka \"orang lain yang ikut bisa masuk\" tetap 0.</p><p><b>Artinya:</b> ambang ketat sangat aman, tapi tidak nyaman. Ini yang terjadi saat HP menolakmu di ruangan gelap.</p>"
+    ],
+    [
+     "Besarkan ambang sampai di atas 0,35.",
+     "Siapa yang mulai bisa membuka HP-mu?",
+     "<p>Kelompok titik abu di dekatmu, orang-orang yang wajahnya mirip, mulai masuk ke lingkaran dan berubah oranye.</p><p><b>Artinya:</b> ambang longgar nyaman untukmu, tapi orang lain yang mirip ikut bisa masuk. FAR dan FRR tidak bisa diturunkan sekaligus hanya dengan menggeser ambang.</p>"
+    ],
+    [
+     "Kembalikan ambang ke sekitar 0,22. Tekan + Foto gelap/miring beberapa kali.",
+     "Di mana foto-foto gelap itu jatuh?",
+     "<p>Foto gelap jatuh lebih jauh dari pusat dan sering keluar dari lingkaran, sehingga ditolak.</p><p><b>Artinya:</b> embedding tidak sepenuhnya kebal terhadap cahaya dan sudut. Itulah sebabnya Face ID memakai sensor inframerah yang tidak bergantung pada cahaya ruangan.</p>"
+    ],
+    [
+     "Tekan + Saudara kembar beberapa kali.",
+     "Apakah ambang yang seimbang tadi masih bisa menolak saudara kembar?",
+     "<p>Sering tidak. Titik kembar jatuh sangat dekat dengan titik-titikmu, di dalam lingkaran.</p><p><b>Artinya:</b> kalau dua wajah memang hampir sama, embedding-nya juga hampir sama. Tidak ada ambang yang bisa menolak kembaranmu tanpa ikut menolakmu.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke HP yang terbuka saat kamu melirik layar dengan rambut berantakan. HP tidak mengenali rambutmu. Ia mengubah wajahmu menjadi sidik jari angka, mengukur jaraknya ke sidik jari yang tersimpan, dan jaraknya masih di bawah ambang. Temanmu ditolak karena sidik jarinya jauh. Dan ketika HP minta kode sandi saat kamu memakai masker, itu tanda jaraknya sudah melewati ambang. Kode sandi tetap penting sebagai cadangan.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Foto hanyalah tabel angka",
+     "Membandingkan angka mentah tidak berhasil, karena cahaya dan sudut mengubah semuanya."
+    ],
+    [
+     "CNN meringkas wajah menjadi embedding",
+     "Filter kecil menemukan pola, lapisan demi lapisan, sampai tersisa deretan angka ciri wajah."
+    ],
+    [
+     "Mengenali wajah adalah mengukur jarak",
+     "Foto orang yang sama berdekatan, foto orang lain berjauhan."
+    ],
+    [
+     "Ambang adalah tarik-ulur",
+     "Lebih aman berarti lebih sering menolakmu, lebih nyaman berarti orang lain lebih mudah masuk."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📱 Buka kunci HP",
+     "Mencocokkan embedding wajah atau sidik jari dengan yang tersimpan."
+    ],
+    [
+     "🤳 Filter kamera",
+     "Deteksi wajah dan titik-titik wajah agar efek menempel tepat di mata dan hidung."
+    ],
+    [
+     "🖼️ Galeri foto",
+     "Mengelompokkan foto berdasarkan orang yang sama secara otomatis."
+    ],
+    [
+     "🩻 Citra medis",
+     "CNN membantu menandai area mencurigakan pada rontgen atau CT scan."
+    ],
+    [
+     "🚗 Mobil pintar",
+     "Mengenali rambu, marka jalan, dan pejalan kaki dari kamera."
+    ],
+    [
+     "🌱 Pertanian",
+     "Mendeteksi penyakit daun tanaman dari foto HP."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan untuk menjaga data wajahmu",
+   "lakukan": [
+    "Aktifkan fitur yang meminta <b>mata terbuka/perhatian</b> agar HP tidak terbuka saat kamu tidur.",
+    "Tetap pakai <b>kode sandi</b> yang kuat sebagai cadangan.",
+    "Waspadai aplikasi yang meminta <b>foto wajah</b> tanpa alasan jelas.",
+    "Ingat bahwa foto yang kamu unggah ke publik bisa dipakai untuk melatih model orang lain."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_06_faceid.py",
+  "h1": "Buat <span class=\"hl\">Face ID sederhana</span> dengan Python",
+  "sub": "Kita akan memakai CNN yang sudah dilatih untuk mengubah foto wajah menjadi 128 angka, mendaftarkan wajahmu dari beberapa foto, lalu menguji foto baru dengan jarak dan ambang. Setiap langkah disertai keluarannya.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana komputer tahu itu wajahmu padahal wajahmu tidak pernah terlihat persis sama? Sekarang kita buktikan dengan kode. Kita tidak melatih CNN sendiri, karena itu butuh jutaan foto. Kita memakai CNN siap pakai dari pustaka face_recognition, lalu menulis sendiri bagian pendaftaran dan keputusannya.",
+  "sederhana": "Face ID di HP memakai kamera kedalaman 3D, cek \"wajah hidup\", dan chip khusus. Versi kita bekerja dengan foto 2D biasa dan beberapa baris kode.",
+  "alat": [
+   [
+    "face_recognition",
+    "deteksi wajah dan embedding 128 angka (butuh dlib)"
+   ],
+   [
+    "numpy",
+    "rata-rata dan jarak"
+   ]
+  ],
+  "data": "Siapkan dua folder di samping file kode: <code>wajah_saya/</code> berisi 2 sampai 5 foto wajahmu (menghadap depan, cahaya cukup) dan <code>uji/</code> berisi foto yang mau dicek. Kami mengujinya dengan foto contoh dari dokumentasi pustaka face_recognition. Jika pemasangan <code>face_recognition</code> gagal karena dlib, coba pasang <code>dlib-bin</code> terlebih dahulu.",
+  "data_singkat": "folder <code>wajah_saya/</code> (2–5 fotomu) dan <code>uji/</code> (foto yang mau dicek)",
+  "ringkas": "Ubah foto wajah menjadi embedding 128 angka, daftarkan wajahmu, lalu uji foto baru dengan jarak dan ambang.",
+  "alur": [
+   "deteksi",
+   "128 angka",
+   "rata-rata",
+   "jarak",
+   "d < 0,6 ?"
+  ],
+  "asumsi": [
+   [
+    "Model siap pakai.",
+    "Akurasinya 99,38% di benchmark LFW (foto wajah dari internet). Di datamu hasilnya bisa berbeda."
+   ],
+   [
+    "Satu wajah jelas per foto.",
+    "Kode memakai wajah pertama yang ditemukan. Foto tanpa wajah akan membuat error."
+   ],
+   [
+    "Ambang 0,6 itu titik awal.",
+    "Anak-anak dan saudara mirip bisa tertukar. Uji di datamu sendiri untuk menyeimbangkan salah terima dan salah tolak."
+   ],
+   [
+    "Ini 2D, bukan 3D.",
+    "Bisa dibohongi foto cetak karena tidak ada cek \"wajah hidup\". Gunakan hanya dengan izin pemilik wajah."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "ml",
+    "judul": "Deteksi wajah dan ubah menjadi 128 angka",
+    "isi": "<p>Untuk setiap foto di folder <code>wajah_saya/</code>, <code>face_locations</code> mencari di mana wajahnya (deteksi), lalu <code>face_encodings</code> menjalankan CNN dan menghasilkan embedding 128 angka (pengenalan). Langkah ini belum mencetak apa pun.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "Daftarkan wajahmu dengan merata-rata beberapa foto",
+    "isi": "<p>Satu foto bisa kebetulan gelap atau miring. Dengan merata-rata embedding dari beberapa foto, kita mendapat titik pusat yang lebih stabil.</p>",
+    "keluaran": "foto terdaftar: 2 | panjang embedding: 128",
+    "baca": "<p><b>Cara membacanya.</b> Dua foto terdaftar, dan titik pusatnya berisi 128 angka.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "Uji foto baru dengan jarak dan ambang",
+    "isi": "<p>Untuk setiap foto di folder <code>uji/</code>, kita hitung jarak Euclidean ke titik pusat, lalu bandingkan dengan ambang 0,6.</p>",
+    "keluaran": "uji/foto_baru.jpg: d = 0.34 -> COCOK, buka kunci\nuji/orang_lain.jpg: d = 0.85 -> DITOLAK",
+    "baca": "<p><b>Cara membacanya.</b> Foto baru dari orang yang sama berjarak 0,34, jauh di bawah ambang, jadi kunci terbuka. Foto orang lain berjarak 0,85 dan ditolak. Ambang 0,6 berada di antara keduanya dengan jarak aman.</p>"
+   }
+  ],
+  "hasil": "<p>Foto baru dari orang yang sama berjarak <b>d = 0,34</b>, jauh di bawah ambang 0,6, jadi kunci terbuka. Foto orang lain berjarak <b>d = 0,85</b> dan ditolak.</p><p>Coba tambahkan foto yang gelap, miring, atau memakai kacamata ke folder <code>uji/</code>. Kamu akan melihat jaraknya naik, persis seperti titik-titik foto gelap di eksperimen.</p>",
+  "keluaran_penuh": "foto terdaftar: 2 | panjang embedding: 128\nuji/foto_baru.jpg: d = 0.34 -> COCOK, buka kunci\nuji/orang_lain.jpg: d = 0.85 -> DITOLAK",
+  "waktu": "3,1",
+  "grafik": null,
+  "install": "pip install face_recognition numpy"
+ }
+}

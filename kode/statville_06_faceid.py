@@ -3,7 +3,7 @@ import glob
 import numpy as np
 import face_recognition as fr
 
-# --- Langkah 1: Deteksi wajah dan ubah jadi 128 angka (embedding) ---
+# %% 1 Deteksi wajah dan ubah jadi 128 angka (embedding)
 emb = []
 for f in glob.glob("wajah_saya/*.jpg"):
     img = fr.load_image_file(f)
@@ -11,11 +11,11 @@ for f in glob.glob("wajah_saya/*.jpg"):
     e = fr.face_encodings(img, kotak)[0]  # CNN: wajah -> 128 angka
     emb.append(e)
 
-# --- Langkah 2: Daftarkan wajahmu: rata-rata beberapa foto ---
+# %% 2 Daftarkan wajahmu: rata-rata beberapa foto
 pusat = np.mean(emb, axis=0)
 print("foto terdaftar:", len(emb), "| panjang embedding:", len(pusat))
 
-# --- Langkah 3: Uji foto baru: hitung jarak, bandingkan ambang ---
+# %% 3 Uji foto baru: hitung jarak, bandingkan ambang
 AMBANG = 0.6
 for f in sorted(glob.glob("uji/*.jpg")):
     e = fr.face_encodings(fr.load_image_file(f))[0]
