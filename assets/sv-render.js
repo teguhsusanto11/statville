@@ -132,7 +132,7 @@ ${chapter("intuisi", "03", "ch3", "03 — Intuisi: memahami tanpa rumus", it.h2,
 <section class="band"><div class="wrap">
 ${map(it.langkah, (s, i) => `  <article class="step" id="t${i + 1}">
     <aside><div class="nm">${pad(i + 1)}</div><div class="tg stat-t">Intuisi</div><div class="ds">${s.label || ""}</div></aside>
-    <div><h3>${s.judul}</h3>${s.isi}${s.tanya ? `<div class="tanya"><p class="q">Mungkin kamu bertanya: ${s.tanya[0]}</p><p>${s.tanya[1]}</p></div>` : ""}</div>
+    <div><h3>${s.judul}</h3>${s.isi}${s.tanya ? `<div class="tanya"><p class="q">${s.tanya[0].charAt(0).toUpperCase() + s.tanya[0].slice(1)}</p><p>${s.tanya[1]}</p></div>` : ""}</div>
   </article>\n`)}  <div class="card perlu" id="perlu"><p class="eyebrow">Kenapa metode ini diperlukan?</p>${it.perlu}</div>
 </div></section>
 
