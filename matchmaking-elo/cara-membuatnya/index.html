@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara membuatnya: Bagaimana game online mempertemukanmu dengan lawan yang seimbang? · StatVille</title>
+<meta name="description" content="200 pemain mulai dari rating yang sama. Setelah 20.000 laga, lihat apakah rating Elo menemukan kemampuan asli mereka dan membuat laga lebih seimbang.">
+<link rel="icon" type="image/svg+xml" href="../../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="build">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../../" class="brand" aria-label="StatVille, ke beranda"><img src="../../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../../#topik" class="home-link">← Semua topik</a>
+  <div class="part-sw" role="group" aria-label="Bagian topik"><a href="../">Cara kerjanya</a><a href="./" class="on" aria-current="page">Cara membuatnya</a></div>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#rencana" data-nav>Rencana</a>
+  <a href="#persiapan" data-nav>Persiapan</a>
+  <a href="#langkah" data-nav>Langkah</a>
+  <a href="#hasil" data-nav>Hasil</a>
+  <a href="#asumsi" data-nav>Asumsi</a>
+  <a href="#kode" data-nav>Kode</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">Topik 29 · Bagian 2 · Cara membuatnya · Teori permainan dan olahraga (catur)</p>
+    <h1>Bangun <span class="hl">matchmaking</span> dengan rating Elo</h1>
+    <p class="sub">200 pemain mulai dari rating yang sama. Setelah 20.000 laga, lihat apakah rating Elo menemukan kemampuan asli mereka dan membuat laga lebih seimbang.</p>
+    <div class="btns"><a class="btn pri" href="#persiapan">Mulai membangun ↓</a><a class="btn" href="../">← Bagian 1: cara kerjanya</a></div>
+  </div>
+  <figure class="hero-fig">
+    <svg viewBox="0 0 560 340" class="sk draw" role="img" aria-label="Sketsa terminal yang menjalankan statville_29_elo.py">
+  <g class="ink"><rect x="14" y="20" width="532" height="300" rx="16"/><path d="M14 58 H546"/></g>
+  <g class="ink thin"><circle cx="40" cy="39" r="6"/><circle cx="62" cy="39" r="6"/><circle cx="84" cy="39" r="6"/></g>
+  <g class="acc"><path d="M40 108 h40"/></g>
+  <text x="40" y="96" class="term">$ python statville_29_elo.py</text><text x="40" y="132" class="term out" xml:space="preserve">Selisih rating 100: peluang pemain kuat menang 64%</text><text x="40" y="162" class="term out" xml:space="preserve">Selisih rating 200: peluang pemain kuat menang 76%</text><text x="40" y="192" class="term out" xml:space="preserve">Selisih rating 400: peluang pemain kuat menang 91%</text><text x="40" y="222" class="term out" xml:space="preserve">Korelasi rating vs kemampuan asli tiap 2.000 lag…</text><text x="40" y="252" class="term out" xml:space="preserve">Laga yang peluangnya 35-65% (seimbang): 83%</text><text x="40" y="282" class="term out last" xml:space="preserve">Kalau lawan diacak tanpa rating     : 27%</text>
+  <text x="520" y="44" class="hand sm" text-anchor="end">hasil asli</text>
+</svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Ringkasan proyek">
+  <div class="stat"><div class="n">31</div><div class="l">baris kode Python (tanpa komentar)</div><div class="src">4 langkah</div></div>
+  <div class="stat"><div class="n">2</div><div class="l">pustaka: numpy, matplotlib</div><div class="src">semua gratis, dipasang dengan pip</div></div>
+  <div class="stat"><div class="n">&lt; 1 dtk</div><div class="l">waktu jalan di laptop biasa</div><div class="src">diukur saat kode diuji</div></div>
+</section>
+
+<section class="chapter ch2" id="rencana">
+  <span class="k" aria-hidden="true">01</span>
+  <p class="eyebrow">Rencana</p>
+  <h2>Yang akan kita bangun</h2>
+  <p class="lead">Sistem Elo berasal dari catur. Selisih rating diubah menjadi peluang menang. Setelah laga, rating bergerak sebesar "kejutan" hasilnya: menang melawan yang lebih kuat menaikkan banyak, menang melawan yang lebih lemah menaikkan sedikit. Itulah sebabnya setelah menang beruntun, lawanmu makin berat.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div class="card">
+    <h3>Alurnya</h3>
+    <div class="flowchips"><span>rating</span><i>→</i><span>peluang menang</span><i>→</i><span>hasil laga</span><i>→</i><span>perbarui</span><i>→</i><span>lawan seimbang</span></div>
+    <p class="mute small">Konsep inti: <b>Rating Elo: peluang menang dan pembaruan skor</b></p>
+    <p class="small">Belum paham kenapa alur ini bekerja? <a href="../">Baca bagian 1: cara kerjanya →</a></p>
+  </div>
+  <div class="card paper">
+    <h3>Versi sederhana, bukan versi pabrik</h3>
+    <p>Game modern memakai varian seperti Glicko atau TrueSkill yang juga mencatat ketidakpastian rating dan permainan tim. Kita memakai Elo klasik untuk laga 1 lawan 1.</p>
+  </div>
+</div></section>
+
+<section class="chapter ch3" id="persiapan">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Persiapan</p>
+  <h2>Siapkan alat dan datanya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <h3>1. Pasang pustaka</h3>
+    <p>Butuh Python 3.9 atau lebih baru. Jalankan di terminal:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span><button class="copy" type="button">Salin</button></div><pre class="shell"><code>pip install numpy matplotlib</code></pre></div>
+    <div class="scroll"><table class="libs"><tr><th>Pustaka</th><th>Dipakai untuk</th></tr><tr><td class="mono">numpy</td><td>simulasi laga</td></tr><tr><td class="mono">matplotlib</td><td>rating vs kemampuan</td></tr></table></div>
+  </div>
+  <div>
+    <h3>2. Siapkan data</h3>
+    <p>200 pemain dengan kemampuan tersembunyi (rata-rata 1000, sd 200). Semua mulai dari rating 1000. Hasil laga ditentukan oleh kemampuan asli, bukan rating.</p>
+    <h3 class="mt-s">3. Impor pustaka</h3>
+    <p>Buat file <code>statville_29_elo.py</code> dan mulai dengan baris ini:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">statville_29_elo.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib</span><span class="p">;</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">29</span><span class="p">)</span></code></pre></div>
+  </div>
+</div></section>
+
+<section class="chapter ch4" id="langkah">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Langkah demi langkah</p>
+  <h2>Dari data sampai keputusan</h2>
+  <p class="lead">Salin setiap blok secara berurutan ke file yang sama. Setiap langkah dipasangkan dengan konsep yang dijelaskan di bagian cara kerjanya.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 1 dari 4</div></aside>
+    <div>
+      <h3>Peluang menang menurut Elo</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">peluang</span><span class="p">(</span><span class="n">ra</span><span class="p">,</span> <span class="n">rb</span><span class="p">):</span> <span class="k">return</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">10</span> <span class="o">**</span> <span class="p">((</span><span class="n">rb</span> <span class="o">-</span> <span class="n">ra</span><span class="p">)</span> <span class="o">/</span> <span class="mi">400</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">beda</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">400</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Selisih rating </span><span class="si">{</span><span class="n">beda</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2">: peluang pemain kuat menang </span><span class="si">{</span><span class="n">peluang</span><span class="p">(</span><span class="n">beda</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre></div>
+      <p>P(A menang) = 1 / (1 + 10^((Rb − Ra)/400)). Selisih 0 → 50%, selisih 400 → 91%.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 2 dari 4</div></aside>
+    <div>
+      <h3>200 pemain dengan kemampuan tersembunyi, semua mulai dari rating 1000</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">n</span> <span class="o">=</span> <span class="mi">200</span>
+<span class="n">skill</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="n">rating</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mf">1000.0</span><span class="p">)</span>
+<span class="n">K</span> <span class="o">=</span> <span class="mi">32</span>                                             <span class="c1"># seberapa cepat rating bergerak</span></code></pre></div>
+      <p>Kemampuan asli disembunyikan dari sistem; sistem hanya melihat rating dan hasil laga.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg ml-t">Machine learning</div><div class="ds">Langkah 3 dari 4</div></aside>
+    <div>
+      <h3>Main 20.000 pertandingan: lawan dicari yang ratingnya berdekatan</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">korelasi</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20000</span><span class="p">):</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">dekat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">rating</span> <span class="o">-</span> <span class="n">rating</span><span class="p">[</span><span class="n">a</span><span class="p">]))[</span><span class="mi">1</span><span class="p">:</span><span class="mi">11</span><span class="p">]</span>   <span class="c1"># 10 lawan terdekat</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">dekat</span><span class="p">)</span>
+    <span class="n">menang</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">peluang</span><span class="p">(</span><span class="n">skill</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="n">skill</span><span class="p">[</span><span class="n">b</span><span class="p">])</span>    <span class="c1"># hasil ditentukan kemampuan asli</span>
+    <span class="n">harap</span> <span class="o">=</span> <span class="n">peluang</span><span class="p">(</span><span class="n">rating</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="n">rating</span><span class="p">[</span><span class="n">b</span><span class="p">])</span>
+    <span class="n">rating</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">+=</span> <span class="n">K</span> <span class="o">*</span> <span class="p">(</span><span class="n">menang</span> <span class="o">-</span> <span class="n">harap</span><span class="p">);</span> <span class="n">rating</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">-=</span> <span class="n">K</span> <span class="o">*</span> <span class="p">(</span><span class="n">menang</span> <span class="o">-</span> <span class="n">harap</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2000</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">korelasi</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">skill</span><span class="p">,</span> <span class="n">rating</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Korelasi rating vs kemampuan asli tiap 2.000 laga:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">korelasi</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span></code></pre></div>
+      <p>Setiap laga, lawan dipilih dari 10 pemain dengan rating terdekat. Setelah laga: rating += K × (hasil − peluang harapan), dengan K = 32.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 4 dari 4</div></aside>
+    <div>
+      <h3>Apakah pertandingan jadi seimbang?</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">selisih</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2000</span><span class="p">):</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="n">n</span><span class="p">);</span> <span class="n">b</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">rating</span> <span class="o">-</span> <span class="n">rating</span><span class="p">[</span><span class="n">a</span><span class="p">]))[</span><span class="mi">1</span><span class="p">:</span><span class="mi">11</span><span class="p">])</span>
+    <span class="n">selisih</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">peluang</span><span class="p">(</span><span class="n">skill</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="n">skill</span><span class="p">[</span><span class="n">b</span><span class="p">]))</span>
+<span class="n">selisih</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">selisih</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Laga yang peluangnya 35-65% (seimbang): </span><span class="si">{</span><span class="p">((</span><span class="n">selisih</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">.35</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">selisih</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">.65</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">acak</span> <span class="o">=</span> <span class="n">peluang</span><span class="p">(</span><span class="n">skill</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">2000</span><span class="p">)],</span> <span class="n">skill</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">2000</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Kalau lawan diacak tanpa rating     : </span><span class="si">{</span><span class="p">((</span><span class="n">acak</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">.35</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">acak</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">.65</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">4.5</span><span class="p">,</span> <span class="mi">4</span><span class="p">));</span> <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">skill</span><span class="p">,</span> <span class="n">rating</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"kemampuan asli"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"rating Elo setelah 20.000 laga"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"grafik_29.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span></code></pre></div>
+      <p>Ukur berapa persen laga yang seimbang (peluang 35-65%) dengan matchmaking Elo dibanding lawan acak.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="chapter ch5" id="hasil">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Hasil</p>
+  <h2>Jalankan, dan inilah keluarannya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span></div><pre class="shell"><code>python statville_29_elo.py</code></pre></div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">keluaran</span></div><pre class="out"><code>Selisih rating   0: peluang pemain kuat menang 50%
+Selisih rating 100: peluang pemain kuat menang 64%
+Selisih rating 200: peluang pemain kuat menang 76%
+Selisih rating 400: peluang pemain kuat menang 91%
+
+Korelasi rating vs kemampuan asli tiap 2.000 laga: [0.88 0.92 0.94 0.95 0.95 0.95 0.96 0.96 0.96 0.97]
+Laga yang peluangnya 35-65% (seimbang): 83%
+Kalau lawan diacak tanpa rating     : 27%</code></pre></div>
+    <p class="mute small">Keluaran asli dari menjalankan kode di halaman ini.</p>
+  </div>
+  <div class="card">
+    <h3>Cara membacanya</h3>
+    <p>Korelasi rating dengan kemampuan asli naik dari <b>0,88</b> setelah 2.000 laga menjadi <b>0,97</b> setelah 20.000 laga: sistem berhasil menebak kemampuan hanya dari menang-kalah. Dengan matchmaking Elo, <b>83%</b> laga seimbang, dibanding hanya 27% jika lawan diacak.</p>
+  </div>
+</div><div class="wrap"><figure class="card grafik"><img src="grafik.png" alt="Grafik keluaran kode topik 29" loading="lazy"><figcaption class="small mute">Grafik yang disimpan kode sebagai <code>grafik_29.png</code>, dari keluaran yang sama.</figcaption></figure></div></section>
+
+<section class="chapter ch2" id="asumsi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Asumsi &amp; batasan</p>
+  <h2>Yang kita anggap benar</h2>
+  <p class="lead">Setiap model berdiri di atas asumsi. Mengetahuinya membuatmu tahu kapan hasilnya boleh dipercaya.</p>
+</section>
+<section class="band"><div class="wrap g2 assume">
+  <div class="card"><span class="an">1</span><h3>Kemampuan tetap.</h3><p>Pemain nyata berkembang; K besar membuat rating cepat menyesuaikan tetapi juga lebih goyang.</p></div>
+  <div class="card"><span class="an">2</span><h3>Satu lawan satu.</h3><p>Permainan tim butuh rating per pemain yang lebih rumit.</p></div>
+  <div class="card"><span class="an">3</span><h3>Tanpa ketidakpastian.</h3><p>Pemain baru dan lama diperlakukan sama; Glicko memperbaikinya.</p></div>
+  <div class="card"><span class="an">4</span><h3>Simulasi.</h3><p>Bukan sistem matchmaking game tertentu.</p></div>
+</div></section>
+
+<section class="band demo" id="kode"><div class="wrap">
+  <p class="eyebrow">Kode lengkap</p>
+  <h2>Semua langkah dalam satu file</h2>
+  <p class="lead">Salin, atau <a href="statville_29_elo.py" download>unduh statville_29_elo.py</a>, lalu jalankan dengan <code>python statville_29_elo.py</code>.</p>
+  <div class="codebox"><div class="cb-bar"><span class="fn">statville_29_elo.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="c1"># StatVille 29 · Matchmaking game online: rating Elo</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib</span><span class="p">;</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">29</span><span class="p">)</span>
+
+<span class="c1"># --- Langkah 1: Peluang menang menurut Elo ---</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">peluang</span><span class="p">(</span><span class="n">ra</span><span class="p">,</span> <span class="n">rb</span><span class="p">):</span> <span class="k">return</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">10</span> <span class="o">**</span> <span class="p">((</span><span class="n">rb</span> <span class="o">-</span> <span class="n">ra</span><span class="p">)</span> <span class="o">/</span> <span class="mi">400</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">beda</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">400</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Selisih rating </span><span class="si">{</span><span class="n">beda</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2">: peluang pemain kuat menang </span><span class="si">{</span><span class="n">peluang</span><span class="p">(</span><span class="n">beda</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># --- Langkah 2: 200 pemain dengan kemampuan tersembunyi, semua mulai dari rating 1000 ---</span>
+<span class="n">n</span> <span class="o">=</span> <span class="mi">200</span>
+<span class="n">skill</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="n">rating</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mf">1000.0</span><span class="p">)</span>
+<span class="n">K</span> <span class="o">=</span> <span class="mi">32</span>                                             <span class="c1"># seberapa cepat rating bergerak</span>
+
+<span class="c1"># --- Langkah 3: Main 20.000 pertandingan: lawan dicari yang ratingnya berdekatan ---</span>
+<span class="n">korelasi</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20000</span><span class="p">):</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">dekat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">rating</span> <span class="o">-</span> <span class="n">rating</span><span class="p">[</span><span class="n">a</span><span class="p">]))[</span><span class="mi">1</span><span class="p">:</span><span class="mi">11</span><span class="p">]</span>   <span class="c1"># 10 lawan terdekat</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">dekat</span><span class="p">)</span>
+    <span class="n">menang</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">peluang</span><span class="p">(</span><span class="n">skill</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="n">skill</span><span class="p">[</span><span class="n">b</span><span class="p">])</span>    <span class="c1"># hasil ditentukan kemampuan asli</span>
+    <span class="n">harap</span> <span class="o">=</span> <span class="n">peluang</span><span class="p">(</span><span class="n">rating</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="n">rating</span><span class="p">[</span><span class="n">b</span><span class="p">])</span>
+    <span class="n">rating</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">+=</span> <span class="n">K</span> <span class="o">*</span> <span class="p">(</span><span class="n">menang</span> <span class="o">-</span> <span class="n">harap</span><span class="p">);</span> <span class="n">rating</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">-=</span> <span class="n">K</span> <span class="o">*</span> <span class="p">(</span><span class="n">menang</span> <span class="o">-</span> <span class="n">harap</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2000</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">korelasi</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">skill</span><span class="p">,</span> <span class="n">rating</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Korelasi rating vs kemampuan asli tiap 2.000 laga:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">korelasi</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+
+<span class="c1"># --- Langkah 4: Apakah pertandingan jadi seimbang? ---</span>
+<span class="n">selisih</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2000</span><span class="p">):</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="n">n</span><span class="p">);</span> <span class="n">b</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">rating</span> <span class="o">-</span> <span class="n">rating</span><span class="p">[</span><span class="n">a</span><span class="p">]))[</span><span class="mi">1</span><span class="p">:</span><span class="mi">11</span><span class="p">])</span>
+    <span class="n">selisih</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">peluang</span><span class="p">(</span><span class="n">skill</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="n">skill</span><span class="p">[</span><span class="n">b</span><span class="p">]))</span>
+<span class="n">selisih</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">selisih</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Laga yang peluangnya 35-65% (seimbang): </span><span class="si">{</span><span class="p">((</span><span class="n">selisih</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">.35</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">selisih</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">.65</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">acak</span> <span class="o">=</span> <span class="n">peluang</span><span class="p">(</span><span class="n">skill</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">2000</span><span class="p">)],</span> <span class="n">skill</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">2000</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Kalau lawan diacak tanpa rating     : </span><span class="si">{</span><span class="p">((</span><span class="n">acak</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">.35</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">acak</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">.65</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">4.5</span><span class="p">,</span> <span class="mi">4</span><span class="p">));</span> <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">skill</span><span class="p">,</span> <span class="n">rating</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"kemampuan asli"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"rating Elo setelah 20.000 laga"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"grafik_29.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span></code></pre></div>
+</div></section>
+
+<section class="band xlink"><div class="wrap g2">
+  <a class="card xcard" href="../">
+    <p class="eyebrow">Bagian 1 · Cara kerjanya</p>
+    <h3>Bagaimana game online mempertemukanmu dengan lawan yang seimbang?</h3>
+    <p>Pahami konsepnya lewat sketsa, rumus, dan demo interaktif.</p>
+    <span class="go">← Baca cara kerjanya</span>
+  </a>
+  <a class="card xcard" href="../../kurva-lupa/cara-membuatnya/">
+    <p class="eyebrow">Topik berikutnya · 30 · Cara membuatnya</p>
+    <h3>Bagaimana aplikasi belajar bahasa tahu kapan kamu akan lupa?</h3>
+    <p>Kurva lupa R = e^(−t/S) dan pengulangan berjarak</p>
+    <span class="go">Bangun berikutnya →</span>
+  </a>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../../">← Kembali ke semua topik</a></p>
+      <p class="small">Kode di halaman ini versi sederhana untuk belajar, sudah dijalankan dan keluarannya ditampilkan apa adanya. Sistem asli di platform jauh lebih besar dan rinciannya bersifat rahasia.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../../assets/sv-common.js"></script>
+<script defer src="../../assets/sv-build.js"></script>
+</body>
+</html>

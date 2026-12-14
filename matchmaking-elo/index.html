@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bagaimana Game Online Mempertemukanmu dengan Lawan yang Seimbang? · StatVille</title>
+<meta name="description" content="Sistem rating Elo: peluang menang dari selisih rating dan pembaruan skor setelah laga, dijelaskan dengan coretan pensil dan demo interaktif.">
+<link rel="icon" type="image/svg+xml" href="../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../" class="brand" aria-label="StatVille, ke beranda"><img src="../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../#topik" class="home-link">← Semua topik</a>
+  <div class="part-sw" role="group" aria-label="Bagian topik"><a href="./" class="on" aria-current="page">Cara kerjanya</a><a href="cara-membuatnya/">Cara membuatnya</a></div>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#konteks" data-nav>Konteks</a>
+  <a href="#isi" data-nav>Isi</a>
+  <a href="#demo" data-nav>Demo</a>
+  <a href="#kesimpulan" data-nav>Kesimpulan</a>
+  <a href="#aplikasi" data-nav>Aplikasi</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">StatVille · Topik 29 · Teori permainan dan olahraga · Rating Elo</p>
+    <h1>Menang lima kali beruntun, lawan berikutnya <span class="hl">makin berat</span>.</h1>
+    <p class="sub">Itu bukan kebetulan. Banyak game memakai ide dari catur: setiap pemain punya <b>rating</b>, selisih rating diubah menjadi <b>peluang menang</b>, dan setelah laga rating bergerak sesuai seberapa mengejutkan hasilnya. Sistem ini bernama <b>Elo</b>.</p>
+    <a class="btn pri" href="#konteks">Bongkar caranya ↓</a>
+  </div>
+  <figure class="hero-fig" aria-label="Sketsa: dua pemain berhadapan dengan angka rating dan timbangan">
+    <svg viewBox="0 0 560 420" class="sk draw"><g class="ink"><path d="M280 60 V 330 M150 330 H 410"/><path d="M130 120 H430"/></g>
+<g class="ink thin"><path d="M130 120 L100 200 H160 Z M430 120 L400 200 H460 Z"/><circle cx="130" cy="260" r="26"/><circle cx="430" cy="260" r="26"/></g>
+<g class="acc"><path d="M100 200 q30 20 60 0 M400 200 q30 20 60 0"/></g>
+<text x="130" y="235" class="hand" text-anchor="middle">1.520</text><text x="430" y="235" class="hand acc-t" text-anchor="middle">1.480</text><text x="280" y="45" class="hand" text-anchor="middle">56% : 44%</text></svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Angka kunci">
+  <div class="stat"><div class="n">1970</div><div class="l">tahun federasi catur dunia (FIDE) mengadopsi sistem rating Arpad Elo</div><div class="src">Sejarah FIDE</div></div>
+  <div class="stat"><div class="n">400 poin</div><div class="l">selisih rating yang berarti pemain kuat menang sekitar 91% dari waktu</div><div class="src">Rumus Elo</div></div>
+  <div class="stat"><div class="n">27% → 83%</div><div class="l">laga seimbang dengan lawan acak vs dengan matchmaking Elo di simulasi bagian 2</div><div class="src">Simulasi StatVille</div></div>
+</section>
+
+<section class="chapter ch2" id="konteks">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Konteks</p>
+  <h2>Lawan yang terlalu mudah atau terlalu sulit sama-sama membosankan</h2>
+  <p class="lead">Game ingin setiap laga terasa menegangkan: peluang menangmu mendekati 50%. Untuk itu, sistem perlu tahu seberapa kuat setiap pemain, padahal kemampuan tidak terlihat. Yang terlihat hanya menang dan kalah.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div><h3>Masalah teori permainan dan olahraga</h3><p>Di catur, kemampuan pemain dinilai dari hasil melawan pemain lain. Arpad Elo, fisikawan dan pemain catur, merancang sistem yang memperbarui rating setelah setiap pertandingan. Kini idenya dipakai di catur online, game kompetitif, bahkan peringkat sepak bola.</p>
+<p>Konsep yang dibahas: <b>peluang menang Elo</b> dan pembaruan rating.</p>
+<p class="note">Game modern memakai varian yang lebih canggih. Halaman ini menjelaskan prinsip umum dengan simulasi.</p></div>
+  <figure class="card paper" aria-label="Sketsa: kurva S peluang menang terhadap selisih rating"><svg viewBox="0 0 460 300" class="sk draw">
+<g class="ink thin"><path d="M40 260 H430 M235 260 V30"/></g><g class="acc"><path d="M50 250 C 170 250 200 60 420 40"/></g>
+<text x="235" y="285" class="hand sm" text-anchor="middle">selisih rating 0 = 50%</text><text x="400" y="80" class="hand sm acc-t" text-anchor="end">lebih kuat</text><text x="60" y="235" class="hand sm">lebih lemah</text></svg></figure>
+</div></section>
+
+<section class="chapter ch3" id="isi">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Isi</p>
+  <h2>Dari rating ke lawan yang seimbang</h2>
+  <p class="lead">Contoh dengan rumus Elo klasik. Semua angka ilustrasi.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Rating</div><div class="ds">Skor awal</div></aside>
+    <div>
+      <h3>Setiap pemain mulai dari rating yang sama</h3>
+      <p>Semua pemain baru mendapat rating awal, misalnya 1.000. Rating adalah tebakan sistem tentang kemampuanmu.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Peluang</div><div class="ds">Kurva logistik</div></aside>
+    <div>
+      <h3>Ubah selisih rating menjadi peluang menang</h3>
+      <p>Selisih 0 berarti 50:50. Selisih 100 berarti sekitar 64:36, selisih 400 sekitar 91:9.</p><div class="eq">\[ P(A \text{ menang}) = \frac{1}{1 + 10^{(R_B - R_A)/400}} \]</div>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg stat-t">Perbarui</div><div class="ds">Kejutan</div></aside>
+    <div>
+      <h3>Rating bergerak sebesar kejutan hasilnya</h3>
+      <p>Setelah laga, rating += K × (hasil − peluang harapan). Menang melawan lawan yang jauh lebih kuat (harapan 20%) menaikkan banyak: K × 0,8. Menang melawan yang lemah (harapan 90%) hanya K × 0,1.</p><div class="eq">\[ R_A' = R_A + K\,(S_A - E_A) \]</div>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg stat-t">Konvergen</div><div class="ds">Belajar dari data</div></aside>
+    <div>
+      <h3>Setelah banyak laga, rating mendekati kemampuan</h3>
+      <p>Kemampuan asli tidak pernah dilihat sistem, tetapi menang-kalah membawa rating mendekatinya. Di bagian 2, korelasi rating dan kemampuan asli naik dari 0,88 ke 0,97.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">05</div><div class="tg ml-t">Cocokkan</div><div class="ds">Matchmaking</div></aside>
+    <div>
+      <h3>Pertemukan pemain dengan rating berdekatan</h3>
+      <p>Matchmaking mencari lawan dengan rating dekat, sehingga peluangnya mendekati 50%. Saat kamu menang beruntun, ratingmu naik dan lawan berikutnya otomatis lebih kuat.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="band demo" id="demo"><div class="wrap">
+  <p class="eyebrow">Coba sendiri</p>
+  <h2>Main dan lihat ratingmu bergerak</h2>
+  <p class="lead">Kamu punya kemampuan asli yang tersembunyi. Tekan main: sistem memilih lawan dengan rating dekat, hasilnya ditentukan kemampuan asli, dan ratingmu diperbarui.</p>
+  <div class="g2"><div class="card"><canvas id="dC" width="560" height="320" aria-label="Riwayat ratingmu"></canvas></div>
+<div class="card"><div class="ctrl col"><label>Kemampuan aslimu (tersembunyi dari sistem) <output id="sO"></output><input type="range" id="s" min="600" max="1600" step="10" value="1300"></label>
+<label>K (seberapa cepat rating bergerak) <output id="kO"></output><input type="range" id="k" min="8" max="64" value="32"></label></div>
+<div class="ctrl"><button class="btn pri" id="p1">Main 1 laga</button><button class="btn" id="p20">Main 20 laga</button><button class="btn" id="rst">Ulang</button></div>
+<div class="kv" id="dK"></div><p class="small mute" id="last"></p></div></div>
+</div></section>
+
+<section class="chapter ch4" id="kesimpulan">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Kesimpulan</p>
+  <h2>Rating adalah tebakan yang terus diperbarui</h2>
+</section>
+<section class="band"><div class="wrap g3">
+  <div class="card"><h3>Intinya</h3><p>Selisih rating menjadi peluang menang, dan rating bergerak sebesar kejutan hasil laga.</p></div>
+  <div class="card"><h3>Menang lawan kuat lebih berharga</h3><p>Kenaikan rating bergantung pada harapan: hasil yang tidak terduga mengubah rating paling banyak.</p></div>
+  <div class="card"><h3>Matchmaking menjaga keseimbangan</h3><p>Lawan dengan rating dekat membuat peluangmu mendekati 50%, jadi win rate jangka panjang cenderung ke sana.</p></div>
+  <div class="card warn"><h3>Keterbatasannya</h3><p>Elo klasik tidak mencatat seberapa yakin sistem dengan ratingmu, dan sulit untuk permainan tim. Varian seperti Glicko dan TrueSkill memperbaikinya.</p></div>
+</div></section>
+
+<section class="chapter ch5" id="aplikasi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Aplikasi</p>
+  <h2>Rating Elo di tempat lain</h2>
+</section>
+<section class="band"><div class="wrap">
+  <div class="g3">
+    <div class="card"><h3>♟️ Catur</h3><p>Asal-usulnya: rating FIDE dan catur online.</p></div>
+    <div class="card"><h3>⚽ Sepak bola</h3><p>Peringkat tim nasional dan liga memakai varian Elo.</p></div>
+    <div class="card"><h3>🎮 Esports</h3><p>Peringkat kompetitif di banyak game.</p></div>
+    <div class="card"><h3>🧠 Pendidikan</h3><p>Menyesuaikan tingkat kesulitan soal dengan kemampuan siswa.</p></div>
+    <div class="card"><h3>🤖 Model AI</h3><p>Membandingkan chatbot lewat duel jawaban yang dinilai manusia.</p></div>
+    <div class="card"><h3>❤️ Aplikasi kencan</h3><p>Pernah dipakai untuk menilai seberapa banyak profil disukai.</p></div>
+  </div>
+  <h3 class="mt">Bermain dengan sistem rating</h3>
+  <ol class="tips">
+    <li>Jangan panik saat kalah beruntun: lawanmu akan ikut menyesuaikan.</li>
+    <li>Win rate sekitar 50% artinya matchmaking bekerja, bukan berarti kamu tidak berkembang.</li>
+    <li>Rating naik paling cepat saat mengalahkan lawan yang lebih kuat.</li>
+    <li>Hindari akun "smurf": mengganggu pemain baru dan merusak keseimbangan.</li>
+  </ol>
+</div></section>
+
+<section class="band part-cta" id="cara-membuatnya"><div class="wrap g2">
+  <div>
+    <p class="eyebrow">Bagian 2 · Cara membuatnya</p>
+    <h2>Sudah paham cara kerjanya? Sekarang bangun sendiri.</h2>
+    <p class="lead">Buat versi sederhananya dengan Python, dari persiapan sampai hasil, lengkap dengan asumsi, keluaran asli, dan kode yang sudah diuji.</p>
+    <a class="btn pri" href="cara-membuatnya/">Buka cara membuatnya →</a>
+  </div>
+  <div class="card"><h3>Yang akan kamu bangun</h3><div class="flowchips"><span>rating</span><i>→</i><span>peluang menang</span><i>→</i><span>hasil laga</span><i>→</i><span>perbarui</span><i>→</i><span>lawan seimbang</span></div><p class="mute small">Konsep inti: <b>Rating Elo: peluang menang dan pembaruan skor</b></p></div>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../">← Kembali ke semua topik</a></p>
+      <p class="small">Elo, A. E. (1978). The Rating of Chessplayers, Past and Present. FIDE mengadopsi sistem Elo pada 1970. Pemain dan laga di halaman ini adalah simulasi.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/sv-common.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

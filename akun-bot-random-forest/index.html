@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bagaimana Platform Mengenali Akun Bot dan Buzzer? · StatVille</title>
+<meta name="description" content="Random forest: ratusan pohon keputusan yang memilih bersama untuk mendeteksi akun bot, dijelaskan dengan coretan pensil dan demo interaktif.">
+<link rel="icon" type="image/svg+xml" href="../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../" class="brand" aria-label="StatVille, ke beranda"><img src="../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../#topik" class="home-link">← Semua topik</a>
+  <div class="part-sw" role="group" aria-label="Bagian topik"><a href="./" class="on" aria-current="page">Cara kerjanya</a><a href="cara-membuatnya/">Cara membuatnya</a></div>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#konteks" data-nav>Konteks</a>
+  <a href="#isi" data-nav>Isi</a>
+  <a href="#demo" data-nav>Demo</a>
+  <a href="#kesimpulan" data-nav>Kesimpulan</a>
+  <a href="#aplikasi" data-nav>Aplikasi</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">StatVille · Topik 28 · Ilmu komunikasi dan politik · Random forest</p>
+    <h1>Ribuan akun memuji topik yang sama <span class="hl">di menit yang sama</span>.</h1>
+    <p class="sub">Satu ciri saja tidak cukup untuk menuduh akun sebagai bot. Secara sederhana, platform menggabungkan banyak ciri dan banyak model sekaligus: <b>random forest</b>, ratusan pohon keputusan yang masing-masing memberi suara, lalu suara terbanyak menang.</p>
+    <a class="btn pri" href="#konteks">Bongkar caranya ↓</a>
+  </div>
+  <figure class="hero-fig" aria-label="Sketsa: banyak pohon kecil memberi suara bot atau asli">
+    <svg viewBox="0 0 560 420" class="sk draw"><g class="ink thin"><path d="M80 300 V250 M60 250 l20 -40 l20 40 z M160 300 V250 M140 250 l20 -40 l20 40 z M240 300 V250 M220 250 l20 -40 l20 40 z M320 300 V250 M300 250 l20 -40 l20 40 z M400 300 V250 M380 250 l20 -40 l20 40 z"/><path d="M40 300 H 470"/></g>
+<g class="ink"><rect x="190" y="50" width="130" height="70" rx="14"/></g>
+<g class="acc"><path d="M80 205 L230 125 M160 205 L245 125 M240 205 L255 125 M320 205 L265 125 M400 205 L280 125"/></g>
+<text x="255" y="93" class="hand" text-anchor="middle">bot? 4:1</text><text x="80" y="335" class="hand sm" text-anchor="middle">bot</text><text x="160" y="335" class="hand sm" text-anchor="middle">bot</text><text x="240" y="335" class="hand sm" text-anchor="middle">asli</text><text x="320" y="335" class="hand sm" text-anchor="middle">bot</text><text x="400" y="335" class="hand sm" text-anchor="middle">bot</text></svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Angka kunci">
+  <div class="stat"><div class="n">9-15%</div><div class="l">perkiraan akun Twitter aktif yang berperilaku seperti bot pada 2017</div><div class="src">Varol dkk., ICWSM 2017</div></div>
+  <div class="stat"><div class="n">2001</div><div class="l">tahun Leo Breiman memperkenalkan random forest</div><div class="src">Breiman, 2001</div></div>
+  <div class="stat"><div class="n">87 → 92%</div><div class="l">akurasi 1 pohon vs 300 pohon pada 4.000 akun simulasi di bagian 2</div><div class="src">Simulasi StatVille</div></div>
+</section>
+
+<section class="chapter ch2" id="konteks">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Konteks</p>
+  <h2>Bot menyamar, cirinya tumpang tindih</h2>
+  <p class="lead">Bot dan akun buzzer terkoordinasi berusaha terlihat seperti manusia. Akun baru, sering posting malam, atau sedikit follower bisa juga milik orang sungguhan. Karena itu deteksi perlu menimbang banyak ciri bersama-sama.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div><h3>Masalah ilmu komunikasi</h3><p>Ilmu komunikasi dan politik mempelajari bagaimana opini dibentuk di ruang publik. Akun otomatis dan terkoordinasi bisa membuat sebuah topik tampak lebih populer daripada kenyataannya.</p>
+<p>Konsep yang dibahas: <b>random forest</b>, suara terbanyak, dan pentingnya fitur.</p>
+<p class="note">Halaman ini membahas cara deteksi secara umum dengan data simulasi, tanpa menuding akun, tokoh, atau kelompok mana pun.</p></div>
+  <figure class="card paper" aria-label="Sketsa: kartu akun dengan beberapa ciri"><svg viewBox="0 0 460 300" class="sk draw">
+<g class="ink thin"><rect x="60" y="30" width="340" height="240" rx="16"/><circle cx="110" cy="80" r="26"/><path d="M90 140 H370 M90 175 H370 M90 210 H370 M90 245 H300"/></g>
+<text x="150" y="88" class="hand sm">@akun_x</text><text x="95" y="135" class="hand sm">umur akun: 20 hari</text><text x="95" y="170" class="hand sm">posting: 40/hari</text><text x="95" y="205" class="hand sm acc-t">teks mirip 300 akun lain</text><text x="95" y="240" class="hand sm">follower/following: 0,1</text></svg></figure>
+</div></section>
+
+<section class="chapter ch3" id="isi">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Isi</p>
+  <h2>Dari ciri akun ke keputusan bersama</h2>
+  <p class="lead">Contoh memakai enam ciri akun. Semua angka ilustrasi.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Ciri</div><div class="ds">Fitur</div></aside>
+    <div>
+      <h3>Ringkas setiap akun menjadi fitur</h3>
+      <p>Umur akun, posting per hari, rasio follower, porsi aktivitas tengah malam, kemiripan teks dengan akun lain, dan ada tidaknya foto profil.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg ml-t">Satu pohon</div><div class="ds">Pohon keputusan</div></aside>
+    <div>
+      <h3>Satu pohon mudah keliru</h3>
+      <p>Pohon keputusan (topik 22) yang dibiarkan tumbuh dalam cenderung menghafal data latih, termasuk kebetulannya. Di data baru, akurasinya turun.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg ml-t">Hutan</div><div class="ds">Bagging</div></aside>
+    <div>
+      <h3>Latih ratusan pohon yang berbeda</h3>
+      <p>Setiap pohon dilatih dengan <b>sampel acak</b> akun (diambil dengan pengembalian) dan di setiap cabang hanya boleh memilih dari <b>sebagian fitur acak</b>. Hasilnya ratusan pohon yang kesalahannya berbeda-beda.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg stat-t">Suara</div><div class="ds">Mayoritas</div></aside>
+    <div>
+      <h3>Ambil suara terbanyak</h3>
+      <p>Setiap pohon memberi suara "bot" atau "asli". Karena kesalahan mereka tidak sama, kesalahan satu pohon sering dikoreksi pohon lain. Porsi suara juga bisa dibaca sebagai peluang.</p><div class="eq">\[ \hat{y} = \text{mayoritas}\{\, h_1(x), h_2(x), \dots, h_{300}(x) \,\} \]</div>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">05</div><div class="tg stat-t">Fitur penting</div><div class="ds">Importance</div></aside>
+    <div>
+      <h3>Lihat ciri mana yang paling membantu</h3>
+      <p>Random forest bisa menghitung seberapa besar setiap fitur membantu memisahkan bot dan asli. Di bagian 2, kemiripan teks (34%) dan umur akun (22%) paling penting, foto profil hampir tidak berguna (4%).</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="band demo" id="demo"><div class="wrap">
+  <p class="eyebrow">Coba sendiri</p>
+  <h2>Kekuatan suara bersama</h2>
+  <p class="lead">Setiap pohon benar dengan peluang tertentu. Jika kesalahan antarpohon tidak saling terkait, berapa akurasi suara terbanyak? Atur jumlah pohon dan seberapa mirip kesalahan mereka.</p>
+  <div class="g2"><div class="card"><canvas id="dC" width="560" height="320" aria-label="Akurasi suara terbanyak terhadap jumlah pohon"></canvas></div>
+<div class="card"><div class="ctrl col"><label>Akurasi satu pohon <output id="pO"></output><input type="range" id="p" min="51" max="90" value="65"></label>
+<label>Jumlah pohon <output id="nO"></output><input type="range" id="n" min="0" max="7" value="5"></label>
+<label>Kemiripan kesalahan antarpohon <output id="rO"></output><input type="range" id="r" min="0" max="90" value="30"></label></div>
+<div class="kv" id="dK"></div><p class="small mute">Jika semua pohon membuat kesalahan yang sama (kemiripan tinggi), suara bersama tidak membantu. Itulah alasan pohon dilatih dengan data dan fitur acak.</p></div></div>
+</div></section>
+
+<section class="chapter ch4" id="kesimpulan">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Kesimpulan</p>
+  <h2>Banyak pohon yang berbeda lebih bijak</h2>
+</section>
+<section class="band"><div class="wrap g3">
+  <div class="card"><h3>Intinya</h3><p>Random forest melatih ratusan pohon dengan data dan fitur acak, lalu mengambil suara terbanyak.</p></div>
+  <div class="card"><h3>Keragaman adalah kunci</h3><p>Suara bersama hanya membantu jika pohon-pohonnya membuat kesalahan yang berbeda.</p></div>
+  <div class="card"><h3>Bisa dijelaskan sebagian</h3><p>Pentingnya fitur menunjukkan ciri apa yang paling diandalkan model.</p></div>
+  <div class="card warn"><h3>Keterbatasannya</h3><p>Recall bot di simulasi hanya 62%: banyak bot yang menyamar dengan baik tetap lolos, dan akun asli bisa salah ditandai. Operator bot terus beradaptasi.</p></div>
+</div></section>
+
+<section class="chapter ch5" id="aplikasi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Aplikasi</p>
+  <h2>Random forest di tempat lain</h2>
+</section>
+<section class="band"><div class="wrap">
+  <div class="g3">
+    <div class="card"><h3>💳 Bank</h3><p>Deteksi penipuan kartu kredit.</p></div>
+    <div class="card"><h3>🏥 Medis</h3><p>Memprediksi risiko penyakit dari hasil laboratorium.</p></div>
+    <div class="card"><h3>🌳 Kehutanan</h3><p>Memetakan jenis tutupan lahan dari citra satelit.</p></div>
+    <div class="card"><h3>🏠 Properti</h3><p>Menaksir harga rumah dari banyak ciri.</p></div>
+    <div class="card"><h3>📉 Pelanggan</h3><p>Memprediksi pelanggan yang akan berhenti berlangganan.</p></div>
+    <div class="card"><h3>🧪 Kimia</h3><p>Memprediksi sifat senyawa dari strukturnya.</p></div>
+  </div>
+  <h3 class="mt">Mengenali kampanye terkoordinasi</h3>
+  <ol class="tips">
+    <li>Perhatikan banyak akun yang memakai kalimat hampir sama di waktu yang sama.</li>
+    <li>Cek umur akun dan riwayat postingnya sebelum ikut terbawa tren.</li>
+    <li>Jangan menuduh satu akun hanya karena satu ciri.</li>
+    <li>Laporkan akun yang jelas melanggar melalui fitur laporan platform.</li>
+  </ol>
+</div></section>
+
+<section class="band part-cta" id="cara-membuatnya"><div class="wrap g2">
+  <div>
+    <p class="eyebrow">Bagian 2 · Cara membuatnya</p>
+    <h2>Sudah paham cara kerjanya? Sekarang bangun sendiri.</h2>
+    <p class="lead">Buat versi sederhananya dengan Python, dari persiapan sampai hasil, lengkap dengan asumsi, keluaran asli, dan kode yang sudah diuji.</p>
+    <a class="btn pri" href="cara-membuatnya/">Buka cara membuatnya →</a>
+  </div>
+  <div class="card"><h3>Yang akan kamu bangun</h3><div class="flowchips"><span>fitur akun</span><i>→</i><span>300 pohon</span><i>→</i><span>suara terbanyak</span><i>→</i><span>bot?</span></div><p class="mute small">Konsep inti: <b>Random forest: banyak pohon, suara terbanyak</b></p></div>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../">← Kembali ke semua topik</a></p>
+      <p class="small">Varol, O., dkk. (2017). Online human-bot interactions: Detection, estimation, and characterization. ICWSM. Breiman, L. (2001). Random forests. Machine Learning. Data akun di halaman ini adalah simulasi.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/sv-common.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara membuatnya: Kenapa titik biru GPS di peta loncat-loncat? · StatVille</title>
+<meta name="description" content="Gabungkan tebakan dari gerakan (posisi + kecepatan) dengan pengukuran GPS yang berisik, tolak loncatan yang tidak masuk akal, dan lihat error-nya turun.">
+<link rel="icon" type="image/svg+xml" href="../../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="build">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../../" class="brand" aria-label="StatVille, ke beranda"><img src="../../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../../#topik" class="home-link">← Semua topik</a>
+  <div class="part-sw" role="group" aria-label="Bagian topik"><a href="../">Cara kerjanya</a><a href="./" class="on" aria-current="page">Cara membuatnya</a></div>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#rencana" data-nav>Rencana</a>
+  <a href="#persiapan" data-nav>Persiapan</a>
+  <a href="#langkah" data-nav>Langkah</a>
+  <a href="#hasil" data-nav>Hasil</a>
+  <a href="#asumsi" data-nav>Asumsi</a>
+  <a href="#kode" data-nav>Kode</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">Topik 16 · Bagian 2 · Cara membuatnya · Fisika dan geodesi</p>
+    <h1>Haluskan <span class="hl">jalur GPS</span> dengan filter Kalman</h1>
+    <p class="sub">Gabungkan tebakan dari gerakan (posisi + kecepatan) dengan pengukuran GPS yang berisik, tolak loncatan yang tidak masuk akal, dan lihat error-nya turun.</p>
+    <div class="btns"><a class="btn pri" href="#persiapan">Mulai membangun ↓</a><a class="btn" href="../">← Bagian 1: cara kerjanya</a></div>
+  </div>
+  <figure class="hero-fig">
+    <svg viewBox="0 0 560 310" class="sk draw" role="img" aria-label="Sketsa terminal yang menjalankan statville_16_gps.py">
+  <g class="ink"><rect x="14" y="20" width="532" height="270" rx="16"/><path d="M14 58 H546"/></g>
+  <g class="ink thin"><circle cx="40" cy="39" r="6"/><circle cx="62" cy="39" r="6"/><circle cx="84" cy="39" r="6"/></g>
+  <g class="acc"><path d="M40 108 h40"/></g>
+  <text x="40" y="96" class="term">$ python statville_16_gps.py</text><text x="40" y="132" class="term out" xml:space="preserve">Jumlah titik yang meloncat: 16</text><text x="40" y="162" class="term out" xml:space="preserve">Error GPS mentah   :  14.9 m</text><text x="40" y="192" class="term out" xml:space="preserve">Error setelah Kalman:   5.1 m</text><text x="40" y="222" class="term out" xml:space="preserve">Error terbesar mentah 78 m vs Kalman 15 m</text><text x="40" y="252" class="term out last" xml:space="preserve">Kalman gain posisi akhir: 0.35 -&gt; porsi kepercay…</text>
+  <text x="520" y="44" class="hand sm" text-anchor="end">hasil asli</text>
+</svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Ringkasan proyek">
+  <div class="stat"><div class="n">34</div><div class="l">baris kode Python (tanpa komentar)</div><div class="src">4 langkah</div></div>
+  <div class="stat"><div class="n">2</div><div class="l">pustaka: numpy, matplotlib</div><div class="src">semua gratis, dipasang dengan pip</div></div>
+  <div class="stat"><div class="n">&lt; 1 dtk</div><div class="l">waktu jalan di laptop biasa</div><div class="src">diukur saat kode diuji</div></div>
+</section>
+
+<section class="chapter ch2" id="rencana">
+  <span class="k" aria-hidden="true">01</span>
+  <p class="eyebrow">Rencana</p>
+  <h2>Yang akan kita bangun</h2>
+  <p class="lead">GPS di HP bisa meleset beberapa meter, dan di antara gedung tinggi sinyal memantul sehingga titik meloncat puluhan meter. Filter Kalman menggabungkan dua sumber yang sama-sama tidak sempurna: perkiraan dari gerakan sebelumnya dan pengukuran baru.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div class="card">
+    <h3>Alurnya</h3>
+    <div class="flowchips"><span>GPS berisik</span><i>→</i><span>tebak gerak</span><i>→</i><span>Kalman gain</span><i>→</i><span>tolak loncatan</span><i>→</i><span>jalur halus</span></div>
+    <p class="mute small">Konsep inti: <b>Filter Kalman: tebak, timbang (Kalman gain), perbarui</b></p>
+    <p class="small">Belum paham kenapa alur ini bekerja? <a href="../">Baca bagian 1: cara kerjanya →</a></p>
+  </div>
+  <div class="card paper">
+    <h3>Versi sederhana, bukan versi pabrik</h3>
+    <p>HP juga memakai akselerometer, kompas, Wi-Fi, dan peta jalan. Kita hanya memakai GPS dan model kecepatan konstan dalam 2 dimensi.</p>
+  </div>
+</div></section>
+
+<section class="chapter ch3" id="persiapan">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Persiapan</p>
+  <h2>Siapkan alat dan datanya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <h3>1. Pasang pustaka</h3>
+    <p>Butuh Python 3.9 atau lebih baru. Jalankan di terminal:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span><button class="copy" type="button">Salin</button></div><pre class="shell"><code>pip install numpy matplotlib</code></pre></div>
+    <div class="scroll"><table class="libs"><tr><th>Pustaka</th><th>Dipakai untuk</th></tr><tr><td class="mono">numpy</td><td>matriks dan perkalian vektor</td></tr><tr><td class="mono">matplotlib</td><td>peta jalur</td></tr></table></div>
+  </div>
+  <div>
+    <h3>2. Siapkan data</h3>
+    <p>Jalur asli: berjalan 200 detik, belok di tengah. Pengukuran GPS = jalur asli + error ±6 m, dan 5% titik meloncat sekitar 30 m seperti pantulan sinyal gedung.</p>
+    <h3 class="mt-s">3. Impor pustaka</h3>
+    <p>Buat file <code>statville_16_gps.py</code> dan mulai dengan baris ini:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">statville_16_gps.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib</span><span class="p">;</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span></code></pre></div>
+  </div>
+</div></section>
+
+<section class="chapter ch4" id="langkah">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Langkah demi langkah</p>
+  <h2>Dari data sampai keputusan</h2>
+  <p class="lead">Salin setiap blok secara berurutan ke file yang sama. Setiap langkah dipasangkan dengan konsep yang dijelaskan di bagian cara kerjanya.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 1 dari 4</div></aside>
+    <div>
+      <h3>Jalur asli: berjalan 1,4 m/detik, berbelok di tengah (200 detik)</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">vx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">t</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">);</span> <span class="n">vy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">t</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">)</span>
+<span class="n">asli</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">vx</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">vy</span><span class="p">)]</span></code></pre></div>
+      <p>Jalur asli kita buat sendiri supaya error bisa diukur. Di dunia nyata jalur ini tidak diketahui.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 2 dari 4</div></aside>
+    <div>
+      <h3>Pengukuran GPS: error +-6 m, kadang meloncat 30 m (pantulan gedung)</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">ukur</span> <span class="o">=</span> <span class="n">asli</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">asli</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">loncat</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">.05</span>
+<span class="n">ukur</span><span class="p">[</span><span class="n">loncat</span><span class="p">]</span> <span class="o">+=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="p">(</span><span class="n">loncat</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Jumlah titik yang meloncat:"</span><span class="p">,</span> <span class="n">loncat</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span></code></pre></div>
+      <p>Error acak ±6 m plus loncatan besar. Ada 16 titik yang meloncat.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg ml-t">Machine learning</div><div class="ds">Langkah 3 dari 4</div></aside>
+    <div>
+      <h3>Filter Kalman: keadaan = [x, y, vx, vy], model kecepatan konstan</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span> <span class="n">F</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">F</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>          <span class="c1"># posisi baru = posisi + kecepatan</span>
+<span class="n">H</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>                              <span class="c1"># GPS hanya mengukur posisi</span>
+<span class="n">Q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">([</span><span class="mf">.1</span><span class="p">,</span> <span class="mf">.1</span><span class="p">,</span> <span class="mf">.3</span><span class="p">,</span> <span class="mf">.3</span><span class="p">])</span>                 <span class="c1"># ketidakpastian gerak</span>
+<span class="n">R</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mi">6</span> <span class="o">**</span> <span class="mi">2</span>                        <span class="c1"># ketidakpastian GPS</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">ukur</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">];</span> <span class="n">P</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="n">hasil</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">ukur</span><span class="p">:</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">F</span> <span class="o">@</span> <span class="n">x</span><span class="p">;</span> <span class="n">P</span> <span class="o">=</span> <span class="n">F</span> <span class="o">@</span> <span class="n">P</span> <span class="o">@</span> <span class="n">F</span><span class="o">.</span><span class="n">T</span> <span class="o">+</span> <span class="n">Q</span>                       <span class="c1"># 1) tebak</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">H</span> <span class="o">@</span> <span class="n">P</span> <span class="o">@</span> <span class="n">H</span><span class="o">.</span><span class="n">T</span> <span class="o">+</span> <span class="n">R</span><span class="p">;</span> <span class="n">K</span> <span class="o">=</span> <span class="n">P</span> <span class="o">@</span> <span class="n">H</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>  <span class="c1"># 2) Kalman gain</span>
+    <span class="n">sisa</span> <span class="o">=</span> <span class="n">z</span> <span class="o">-</span> <span class="n">H</span> <span class="o">@</span> <span class="n">x</span>
+    <span class="k">if</span> <span class="n">sisa</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">S</span><span class="p">)</span> <span class="o">@</span> <span class="n">sisa</span> <span class="o">&gt;</span> <span class="mf">13.8</span><span class="p">:</span>            <span class="c1"># 3) tolak loncatan (uji chi-kuadrat 99,9%)</span>
+        <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">[:</span><span class="mi">2</span><span class="p">]);</span> <span class="k">continue</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">K</span> <span class="o">@</span> <span class="n">sisa</span><span class="p">;</span> <span class="n">P</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="o">-</span> <span class="n">K</span> <span class="o">@</span> <span class="n">H</span><span class="p">)</span> <span class="o">@</span> <span class="n">P</span>        <span class="c1"># 4) perbarui</span>
+    <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">hasil</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">hasil</span><span class="p">)</span></code></pre></div>
+      <p>Keadaan = [x, y, vx, vy]. Setiap detik: (1) <b>tebak</b> posisi dari kecepatan, (2) hitung <b>Kalman gain</b> K, porsi kepercayaan pada GPS baru, (3) tolak pengukuran yang terlalu jauh dari tebakan (uji chi-kuadrat), (4) <b>perbarui</b> tebakan.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 4 dari 4</div></aside>
+    <div>
+      <h3>Bandingkan error rata-rata</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">rmse</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(((</span><span class="n">a</span> <span class="o">-</span> <span class="n">asli</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error GPS mentah   : </span><span class="si">{</span><span class="n">rmse</span><span class="p">(</span><span class="n">ukur</span><span class="p">)</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error setelah Kalman: </span><span class="si">{</span><span class="n">rmse</span><span class="p">(</span><span class="n">hasil</span><span class="p">)</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error terbesar mentah </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(((</span><span class="n">ukur</span><span class="o">-</span><span class="n">asli</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m vs Kalman </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(((</span><span class="n">hasil</span><span class="o">-</span><span class="n">asli</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Kalman gain posisi akhir:"</span><span class="p">,</span> <span class="n">K</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s2">"-&gt; porsi kepercayaan pada GPS baru"</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">ukur</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"GPS mentah"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">asli</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="s2">"k-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"jalur asli"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">hasil</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="s2">"b-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Kalman"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"grafik_16.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span></code></pre></div>
+      <p>RMSE = akar rata-rata kuadrat jarak ke jalur asli. Bandingkan GPS mentah dan hasil filter.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="chapter ch5" id="hasil">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Hasil</p>
+  <h2>Jalankan, dan inilah keluarannya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span></div><pre class="shell"><code>python statville_16_gps.py</code></pre></div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">keluaran</span></div><pre class="out"><code>Jumlah titik yang meloncat: 16
+Error GPS mentah   :  14.9 m
+Error setelah Kalman:   5.1 m
+Error terbesar mentah 78 m vs Kalman 15 m
+Kalman gain posisi akhir: 0.35 -&gt; porsi kepercayaan pada GPS baru</code></pre></div>
+    <p class="mute small">Keluaran asli dari menjalankan kode di halaman ini.</p>
+  </div>
+  <div class="card">
+    <h3>Cara membacanya</h3>
+    <p>Error rata-rata turun dari <b>14,9 m</b> (GPS mentah) menjadi <b>5,1 m</b>. Loncatan terbesar 78 m tinggal 15 m. Kalman gain akhir 0,35: filter hanya percaya sekitar sepertiga pada GPS baru dan sisanya pada tebakan geraknya.</p>
+  </div>
+</div><div class="wrap"><figure class="card grafik"><img src="grafik.png" alt="Grafik keluaran kode topik 16" loading="lazy"><figcaption class="small mute">Grafik yang disimpan kode sebagai <code>grafik_16.png</code>, dari keluaran yang sama.</figcaption></figure></div></section>
+
+<section class="chapter ch2" id="asumsi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Asumsi &amp; batasan</p>
+  <h2>Yang kita anggap benar</h2>
+  <p class="lead">Setiap model berdiri di atas asumsi. Mengetahuinya membuatmu tahu kapan hasilnya boleh dipercaya.</p>
+</section>
+<section class="band"><div class="wrap g2 assume">
+  <div class="card"><span class="an">1</span><h3>Kecepatan dianggap konstan.</h3><p>Saat berbelok tajam filter sedikit terlambat, terlihat di grafik.</p></div>
+  <div class="card"><span class="an">2</span><h3>Error GPS dianggap normal.</h3><p>Error di kota padat sering tidak normal dan saling berkaitan.</p></div>
+  <div class="card"><span class="an">3</span><h3>Nilai Q dan R diatur tangan.</h3><p>Q (ketidakpastian gerak) dan R (ketidakpastian GPS) menentukan seberapa halus hasilnya.</p></div>
+  <div class="card"><span class="an">4</span><h3>Prinsip umum.</h3><p>Aplikasi peta memakai versi yang jauh lebih lengkap, misalnya extended Kalman filter.</p></div>
+</div></section>
+
+<section class="band demo" id="kode"><div class="wrap">
+  <p class="eyebrow">Kode lengkap</p>
+  <h2>Semua langkah dalam satu file</h2>
+  <p class="lead">Salin, atau <a href="statville_16_gps.py" download>unduh statville_16_gps.py</a>, lalu jalankan dengan <code>python statville_16_gps.py</code>.</p>
+  <div class="codebox"><div class="cb-bar"><span class="fn">statville_16_gps.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="c1"># StatVille 16 · Kenapa titik GPS loncat-loncat: filter Kalman</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib</span><span class="p">;</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+
+<span class="c1"># --- Langkah 1: Jalur asli: berjalan 1,4 m/detik, berbelok di tengah (200 detik) ---</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">vx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">t</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">);</span> <span class="n">vy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">t</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">)</span>
+<span class="n">asli</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">vx</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">vy</span><span class="p">)]</span>
+
+<span class="c1"># --- Langkah 2: Pengukuran GPS: error +-6 m, kadang meloncat 30 m (pantulan gedung) ---</span>
+<span class="n">ukur</span> <span class="o">=</span> <span class="n">asli</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">asli</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">loncat</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">.05</span>
+<span class="n">ukur</span><span class="p">[</span><span class="n">loncat</span><span class="p">]</span> <span class="o">+=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="p">(</span><span class="n">loncat</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Jumlah titik yang meloncat:"</span><span class="p">,</span> <span class="n">loncat</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+<span class="c1"># --- Langkah 3: Filter Kalman: keadaan = [x, y, vx, vy], model kecepatan konstan ---</span>
+<span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span> <span class="n">F</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">F</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>          <span class="c1"># posisi baru = posisi + kecepatan</span>
+<span class="n">H</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>                              <span class="c1"># GPS hanya mengukur posisi</span>
+<span class="n">Q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">([</span><span class="mf">.1</span><span class="p">,</span> <span class="mf">.1</span><span class="p">,</span> <span class="mf">.3</span><span class="p">,</span> <span class="mf">.3</span><span class="p">])</span>                 <span class="c1"># ketidakpastian gerak</span>
+<span class="n">R</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mi">6</span> <span class="o">**</span> <span class="mi">2</span>                        <span class="c1"># ketidakpastian GPS</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">ukur</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">];</span> <span class="n">P</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="n">hasil</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">ukur</span><span class="p">:</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">F</span> <span class="o">@</span> <span class="n">x</span><span class="p">;</span> <span class="n">P</span> <span class="o">=</span> <span class="n">F</span> <span class="o">@</span> <span class="n">P</span> <span class="o">@</span> <span class="n">F</span><span class="o">.</span><span class="n">T</span> <span class="o">+</span> <span class="n">Q</span>                       <span class="c1"># 1) tebak</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">H</span> <span class="o">@</span> <span class="n">P</span> <span class="o">@</span> <span class="n">H</span><span class="o">.</span><span class="n">T</span> <span class="o">+</span> <span class="n">R</span><span class="p">;</span> <span class="n">K</span> <span class="o">=</span> <span class="n">P</span> <span class="o">@</span> <span class="n">H</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>  <span class="c1"># 2) Kalman gain</span>
+    <span class="n">sisa</span> <span class="o">=</span> <span class="n">z</span> <span class="o">-</span> <span class="n">H</span> <span class="o">@</span> <span class="n">x</span>
+    <span class="k">if</span> <span class="n">sisa</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">S</span><span class="p">)</span> <span class="o">@</span> <span class="n">sisa</span> <span class="o">&gt;</span> <span class="mf">13.8</span><span class="p">:</span>            <span class="c1"># 3) tolak loncatan (uji chi-kuadrat 99,9%)</span>
+        <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">[:</span><span class="mi">2</span><span class="p">]);</span> <span class="k">continue</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">K</span> <span class="o">@</span> <span class="n">sisa</span><span class="p">;</span> <span class="n">P</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="o">-</span> <span class="n">K</span> <span class="o">@</span> <span class="n">H</span><span class="p">)</span> <span class="o">@</span> <span class="n">P</span>        <span class="c1"># 4) perbarui</span>
+    <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">hasil</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">hasil</span><span class="p">)</span>
+
+<span class="c1"># --- Langkah 4: Bandingkan error rata-rata ---</span>
+<span class="n">rmse</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(((</span><span class="n">a</span> <span class="o">-</span> <span class="n">asli</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error GPS mentah   : </span><span class="si">{</span><span class="n">rmse</span><span class="p">(</span><span class="n">ukur</span><span class="p">)</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error setelah Kalman: </span><span class="si">{</span><span class="n">rmse</span><span class="p">(</span><span class="n">hasil</span><span class="p">)</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error terbesar mentah </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(((</span><span class="n">ukur</span><span class="o">-</span><span class="n">asli</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m vs Kalman </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(((</span><span class="n">hasil</span><span class="o">-</span><span class="n">asli</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Kalman gain posisi akhir:"</span><span class="p">,</span> <span class="n">K</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s2">"-&gt; porsi kepercayaan pada GPS baru"</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">ukur</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"GPS mentah"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">asli</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="s2">"k-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"jalur asli"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">hasil</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="s2">"b-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Kalman"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"grafik_16.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span></code></pre></div>
+</div></section>
+
+<section class="band xlink"><div class="wrap g2">
+  <a class="card xcard" href="../">
+    <p class="eyebrow">Bagian 1 · Cara kerjanya</p>
+    <h3>Kenapa titik biru GPS di peta loncat-loncat?</h3>
+    <p>Pahami konsepnya lewat sketsa, rumus, dan demo interaktif.</p>
+    <span class="go">← Baca cara kerjanya</span>
+  </a>
+  <a class="card xcard" href="../../mode-malam-kamera/cara-membuatnya/">
+    <p class="eyebrow">Topik berikutnya · 17 · Cara membuatnya</p>
+    <h3>Bagaimana mode malam kamera HP membuat foto gelap jadi jernih?</h3>
+    <p>Rata-rata banyak pengukuran: noise turun σ/√n, median tahan pencilan</p>
+    <span class="go">Bangun berikutnya →</span>
+  </a>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../../">← Kembali ke semua topik</a></p>
+      <p class="small">Kode di halaman ini versi sederhana untuk belajar, sudah dijalankan dan keluarannya ditampilkan apa adanya. Sistem asli di platform jauh lebih besar dan rinciannya bersifat rahasia.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../../assets/sv-common.js"></script>
+<script defer src="../../assets/sv-build.js"></script>
+</body>
+</html>

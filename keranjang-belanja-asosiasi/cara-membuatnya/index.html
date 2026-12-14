@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara membuatnya: Kenapa marketplace menawarkan casing saat kamu beli HP? · StatVille</title>
+<meta name="description" content="Dari 3.000 keranjang belanja, hitung support, confidence, dan lift untuk setiap pasangan barang, lalu pilih tawaran yang pantas untuk pembeli HP.">
+<link rel="icon" type="image/svg+xml" href="../../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="build">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../../" class="brand" aria-label="StatVille, ke beranda"><img src="../../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../../#topik" class="home-link">← Semua topik</a>
+  <div class="part-sw" role="group" aria-label="Bagian topik"><a href="../">Cara kerjanya</a><a href="./" class="on" aria-current="page">Cara membuatnya</a></div>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#rencana" data-nav>Rencana</a>
+  <a href="#persiapan" data-nav>Persiapan</a>
+  <a href="#langkah" data-nav>Langkah</a>
+  <a href="#hasil" data-nav>Hasil</a>
+  <a href="#asumsi" data-nav>Asumsi</a>
+  <a href="#kode" data-nav>Kode</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">Topik 13 · Bagian 2 · Cara membuatnya · Ilmu pemasaran</p>
+    <h1>Bangun mesin <span class="hl">"sering dibeli bersama"</span></h1>
+    <p class="sub">Dari 3.000 keranjang belanja, hitung support, confidence, dan lift untuk setiap pasangan barang, lalu pilih tawaran yang pantas untuk pembeli HP.</p>
+    <div class="btns"><a class="btn pri" href="#persiapan">Mulai membangun ↓</a><a class="btn" href="../">← Bagian 1: cara kerjanya</a></div>
+  </div>
+  <figure class="hero-fig">
+    <svg viewBox="0 0 560 340" class="sk draw" role="img" aria-label="Sketsa terminal yang menjalankan statville_13_keranjang.py">
+  <g class="ink"><rect x="14" y="20" width="532" height="300" rx="16"/><path d="M14 58 H546"/></g>
+  <g class="ink thin"><circle cx="40" cy="39" r="6"/><circle cx="62" cy="39" r="6"/><circle cx="84" cy="39" r="6"/></g>
+  <g class="acc"><path d="M40 108 h40"/></g>
+  <text x="40" y="96" class="term">$ python statville_13_keranjang.py</text><text x="40" y="132" class="term out" xml:space="preserve">    HP -&gt; casing    0.178        0.57  2.40</text><text x="40" y="162" class="term out" xml:space="preserve">HP -&gt; anti gores    0.158        0.51  2.33</text><text x="40" y="192" class="term out" xml:space="preserve"> HP -&gt; powerbank    0.080        0.26  2.00</text><text x="40" y="222" class="term out" xml:space="preserve"> HP -&gt; kaus kaki    0.044        0.14  0.86</text><text x="40" y="252" class="term out" xml:space="preserve">-&gt; tawarkan: casing, anti gores, powerbank</text><text x="40" y="282" class="term out last" xml:space="preserve">Aturan lift &lt; 1 (jangan ditawarkan bersama): 78 …</text>
+  <text x="520" y="44" class="hand sm" text-anchor="end">hasil asli</text>
+</svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Ringkasan proyek">
+  <div class="stat"><div class="n">46</div><div class="l">baris kode Python (tanpa komentar)</div><div class="src">4 langkah</div></div>
+  <div class="stat"><div class="n">3</div><div class="l">pustaka: numpy, pandas, matplotlib</div><div class="src">semua gratis, dipasang dengan pip</div></div>
+  <div class="stat"><div class="n">± 2 dtk</div><div class="l">waktu jalan di laptop biasa</div><div class="src">diukur saat kode diuji</div></div>
+</section>
+
+<section class="chapter ch2" id="rencana">
+  <span class="k" aria-hidden="true">01</span>
+  <p class="eyebrow">Rencana</p>
+  <h2>Yang akan kita bangun</h2>
+  <p class="lead">Toko tidak perlu tahu bahwa casing melindungi HP. Cukup melihat ribuan keranjang dan menghitung barang mana yang muncul bersama lebih sering daripada kebetulan. Itulah analisis keranjang belanja (market basket analysis).</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div class="card">
+    <h3>Alurnya</h3>
+    <div class="flowchips"><span>keranjang</span><i>→</i><span>support</span><i>→</i><span>confidence</span><i>→</i><span>lift</span><i>→</i><span>tawaran</span></div>
+    <p class="mute small">Konsep inti: <b>Aturan asosiasi: support, confidence, lift</b></p>
+    <p class="small">Belum paham kenapa alur ini bekerja? <a href="../">Baca bagian 1: cara kerjanya →</a></p>
+  </div>
+  <div class="card paper">
+    <h3>Versi sederhana, bukan versi pabrik</h3>
+    <p>Marketplace memakai jutaan transaksi, riwayat klik, dan algoritma seperti Apriori atau FP-Growth agar cepat. Kita menghitung semua pasangan dari 12 barang secara langsung, karena datanya kecil.</p>
+  </div>
+</div></section>
+
+<section class="chapter ch3" id="persiapan">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Persiapan</p>
+  <h2>Siapkan alat dan datanya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <h3>1. Pasang pustaka</h3>
+    <p>Butuh Python 3.9 atau lebih baru. Jalankan di terminal:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span><button class="copy" type="button">Salin</button></div><pre class="shell"><code>pip install numpy pandas matplotlib</code></pre></div>
+    <div class="scroll"><table class="libs"><tr><th>Pustaka</th><th>Dipakai untuk</th></tr><tr><td class="mono">numpy, pandas</td><td>simulasi keranjang dan tabel</td></tr><tr><td class="mono">itertools</td><td>membuat semua pasangan barang</td></tr><tr><td class="mono">matplotlib</td><td>grafik aturan</td></tr></table></div>
+  </div>
+  <div>
+    <h3>2. Siapkan data</h3>
+    <p>3.000 keranjang disimulasikan dengan pola yang mirip kenyataan: seperempat pembeli membeli HP (dan sering casing serta anti gores), ada pembeli pakaian, sepatu, kopi, plus belanja acak. Seed tetap, jadi hasilnya sama setiap kali dijalankan.</p>
+    <h3 class="mt-s">3. Impor pustaka</h3>
+    <p>Buat file <code>statville_13_keranjang.py</code> dan mulai dengan baris ini:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">statville_13_keranjang.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib</span><span class="p">;</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">13</span><span class="p">)</span></code></pre></div>
+  </div>
+</div></section>
+
+<section class="chapter ch4" id="langkah">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Langkah demi langkah</p>
+  <h2>Dari data sampai keputusan</h2>
+  <p class="lead">Salin setiap blok secara berurutan ke file yang sama. Setiap langkah dipasangkan dengan konsep yang dijelaskan di bagian cara kerjanya.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 1 dari 4</div></aside>
+    <div>
+      <h3>Simulasikan 3.000 keranjang belanja</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">barang</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"HP"</span><span class="p">,</span> <span class="s2">"casing"</span><span class="p">,</span> <span class="s2">"anti gores"</span><span class="p">,</span> <span class="s2">"charger"</span><span class="p">,</span> <span class="s2">"powerbank"</span><span class="p">,</span> <span class="s2">"earphone"</span><span class="p">,</span>
+          <span class="s2">"kaus"</span><span class="p">,</span> <span class="s2">"celana"</span><span class="p">,</span> <span class="s2">"kaus kaki"</span><span class="p">,</span> <span class="s2">"sepatu"</span><span class="p">,</span> <span class="s2">"kopi"</span><span class="p">,</span> <span class="s2">"gula"</span><span class="p">]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">satu_keranjang</span><span class="p">():</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.25</span><span class="p">:</span>                       <span class="c1"># pembeli HP</span>
+        <span class="n">k</span> <span class="o">|=</span> <span class="p">{</span><span class="s2">"HP"</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.70</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"casing"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.60</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"anti gores"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.30</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"powerbank"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.20</span><span class="p">:</span>                       <span class="c1"># pembeli pakaian</span>
+        <span class="n">k</span> <span class="o">|=</span> <span class="p">{</span><span class="s2">"kaus"</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.40</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"celana"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.25</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"kaus kaki"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.10</span><span class="p">:</span> <span class="n">k</span> <span class="o">|=</span> <span class="p">{</span><span class="s2">"sepatu"</span><span class="p">}</span> <span class="o">|</span> <span class="p">({</span><span class="s2">"kaus kaki"</span><span class="p">}</span> <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.6</span> <span class="k">else</span> <span class="nb">set</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.15</span><span class="p">:</span> <span class="n">k</span> <span class="o">|=</span> <span class="p">{</span><span class="s2">"kopi"</span><span class="p">}</span> <span class="o">|</span> <span class="p">({</span><span class="s2">"gula"</span><span class="p">}</span> <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.5</span> <span class="k">else</span> <span class="nb">set</span><span class="p">())</span>
+    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">barang</span><span class="p">:</span>                             <span class="c1"># belanja acak lain</span>
+        <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.04</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">k</span> <span class="ow">or</span> <span class="p">{</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">barang</span><span class="p">)}</span>
+<span class="n">keranjang</span> <span class="o">=</span> <span class="p">[</span><span class="n">satu_keranjang</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3000</span><span class="p">)]</span>
+<span class="n">tabel</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([[</span><span class="n">b</span> <span class="ow">in</span> <span class="n">k</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">barang</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keranjang</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="n">barang</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Contoh 3 keranjang:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">sorted</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keranjang</span><span class="p">[:</span><span class="mi">3</span><span class="p">]])</span></code></pre></div>
+      <p>Setiap keranjang jadi satu baris berisi True/False untuk 12 barang. Tabel True/False inilah bahan semua perhitungan berikutnya.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 2 dari 4</div></aside>
+    <div>
+      <h3>Support: seberapa sering barang muncul</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">support</span> <span class="o">=</span> <span class="n">tabel</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Support tiap barang (porsi keranjang):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">support</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span></code></pre></div>
+      <p><b>Support</b> = porsi keranjang yang memuat barang itu. HP muncul di 31% keranjang, casing 24%. Barang yang sangat populer akan sering muncul bersama apa saja, jadi support saja tidak cukup.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 3 dari 4</div></aside>
+    <div>
+      <h3>Hitung confidence dan lift untuk setiap pasangan A -&gt; B</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">aturan</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">combinations</span><span class="p">(</span><span class="n">barang</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">)]:</span>
+        <span class="n">s_xy</span> <span class="o">=</span> <span class="p">(</span><span class="n">tabel</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">&amp;</span> <span class="n">tabel</span><span class="p">[</span><span class="n">y</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">s_xy</span> <span class="o">&lt;</span> <span class="mf">.01</span><span class="p">:</span> <span class="k">continue</span>
+        <span class="n">conf</span> <span class="o">=</span> <span class="n">s_xy</span> <span class="o">/</span> <span class="n">tabel</span><span class="p">[</span><span class="n">x</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>            <span class="c1"># P(B | A)</span>
+        <span class="n">lift</span> <span class="o">=</span> <span class="n">conf</span> <span class="o">/</span> <span class="n">tabel</span><span class="p">[</span><span class="n">y</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>            <span class="c1"># dibanding kebetulan</span>
+        <span class="n">aturan</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s_xy</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">conf</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">lift</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
+<span class="n">aturan</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">aturan</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"aturan"</span><span class="p">,</span> <span class="s2">"support"</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">,</span> <span class="s2">"lift"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">5 aturan dengan lift tertinggi:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+      <span class="n">aturan</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"lift"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span></code></pre></div>
+      <p><b>Confidence</b> A→B = P(B | A): dari pembeli A, berapa yang juga membeli B. <b>Lift</b> = confidence / support(B): berapa kali lebih sering dibanding kebetulan. Lift 1 berarti tidak ada kaitan.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg ml-t">Machine learning</div><div class="ds">Langkah 4 dari 4</div></aside>
+    <div>
+      <h3>Rekomendasi saat pembeli memasukkan HP ke keranjang</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">rek</span> <span class="o">=</span> <span class="n">aturan</span><span class="p">[</span><span class="n">aturan</span><span class="o">.</span><span class="n">aturan</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"HP -&gt;"</span><span class="p">)]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"lift"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Aturan untuk pembeli HP:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">rek</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-&gt; tawarkan:"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rek</span><span class="p">[</span><span class="n">rek</span><span class="o">.</span><span class="n">lift</span> <span class="o">&gt;</span> <span class="mf">1.2</span><span class="p">]</span><span class="o">.</span><span class="n">aturan</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="mi">6</span><span class="p">:]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Aturan lift &lt; 1 (jangan ditawarkan bersama):"</span><span class="p">,</span> <span class="p">(</span><span class="n">aturan</span><span class="o">.</span><span class="n">lift</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"aturan"</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">aturan</span><span class="o">.</span><span class="n">confidence</span><span class="p">,</span> <span class="n">aturan</span><span class="o">.</span><span class="n">lift</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">aturan</span><span class="o">.</span><span class="n">support</span> <span class="o">*</span> <span class="mi">3000</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">.5</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"confidence"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"lift"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Setiap titik = satu aturan A -&gt; B"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"grafik_13.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span></code></pre></div>
+      <p>Ambil aturan yang dimulai dari HP, urutkan menurut lift, dan tawarkan hanya yang lift-nya jelas di atas 1. Grafik menyimpan semua aturan: titik di atas garis putus-putus layak ditawarkan.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="chapter ch5" id="hasil">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Hasil</p>
+  <h2>Jalankan, dan inilah keluarannya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span></div><pre class="shell"><code>python statville_13_keranjang.py</code></pre></div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">keluaran</span></div><pre class="out"><code>Contoh 3 keranjang: [[&#x27;charger&#x27;], [&#x27;kaus&#x27;, &#x27;powerbank&#x27;], [&#x27;kaus&#x27;, &#x27;sepatu&#x27;]]
+
+Support tiap barang (porsi keranjang):
+ HP            0.312
+casing        0.238
+kaus          0.235
+anti gores    0.217
+kopi          0.212
+kaus kaki     0.166
+
+5 aturan dengan lift tertinggi:
+              aturan  support  confidence  lift
+       kopi -&gt; gula    0.083        0.39  2.86
+       gula -&gt; kopi    0.083        0.61  2.86
+kaus kaki -&gt; sepatu    0.074        0.44  2.76
+sepatu -&gt; kaus kaki    0.074        0.46  2.76
+     celana -&gt; kaus    0.083        0.60  2.53
+
+Aturan untuk pembeli HP:
+           aturan  support  confidence  lift
+    HP -&gt; casing    0.178        0.57  2.40
+HP -&gt; anti gores    0.158        0.51  2.33
+ HP -&gt; powerbank    0.080        0.26  2.00
+ HP -&gt; kaus kaki    0.044        0.14  0.86
+-&gt; tawarkan: casing, anti gores, powerbank
+Aturan lift &lt; 1 (jangan ditawarkan bersama): 78 aturan</code></pre></div>
+    <p class="mute small">Keluaran asli dari menjalankan kode di halaman ini.</p>
+  </div>
+  <div class="card">
+    <h3>Cara membacanya</h3>
+    <p>Untuk pembeli HP, <b>casing (lift 2,40)</b>, <b>anti gores (2,33)</b>, dan <b>powerbank (2,00)</b> layak ditawarkan. Kaus kaki punya lift 0,86, artinya pembeli HP malah sedikit lebih jarang membelinya. Pasangan terkuat di seluruh toko justru kopi dan gula (lift 2,86). Ada 78 aturan dengan lift di bawah 1 yang sebaiknya tidak dipasangkan.</p>
+  </div>
+</div><div class="wrap"><figure class="card grafik"><img src="grafik.png" alt="Grafik keluaran kode topik 13" loading="lazy"><figcaption class="small mute">Grafik yang disimpan kode sebagai <code>grafik_13.png</code>, dari keluaran yang sama.</figcaption></figure></div></section>
+
+<section class="chapter ch2" id="asumsi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Asumsi &amp; batasan</p>
+  <h2>Yang kita anggap benar</h2>
+  <p class="lead">Setiap model berdiri di atas asumsi. Mengetahuinya membuatmu tahu kapan hasilnya boleh dipercaya.</p>
+</section>
+<section class="band"><div class="wrap g2 assume">
+  <div class="card"><span class="an">1</span><h3>Bersama bukan berarti sebab.</h3><p>Lift tinggi hanya menunjukkan barang sering dibeli bersama, bukan bahwa satu menyebabkan yang lain.</p></div>
+  <div class="card"><span class="an">2</span><h3>Batas support 1%.</h3><p>Pasangan yang terlalu jarang dibuang karena lift-nya mudah meleset di data kecil.</p></div>
+  <div class="card"><span class="an">3</span><h3>Hanya pasangan dua barang.</h3><p>Aturan seperti {HP, casing} → anti gores butuh algoritma Apriori.</p></div>
+  <div class="card"><span class="an">4</span><h3>Data simulasi.</h3><p>Pola belanja diatur oleh kita; di toko nyata polanya berubah per musim dan promo.</p></div>
+</div></section>
+
+<section class="band demo" id="kode"><div class="wrap">
+  <p class="eyebrow">Kode lengkap</p>
+  <h2>Semua langkah dalam satu file</h2>
+  <p class="lead">Salin, atau <a href="statville_13_keranjang.py" download>unduh statville_13_keranjang.py</a>, lalu jalankan dengan <code>python statville_13_keranjang.py</code>.</p>
+  <div class="codebox"><div class="cb-bar"><span class="fn">statville_13_keranjang.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="c1"># StatVille 13 · "Sering dibeli bersama": aturan asosiasi di keranjang belanja</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib</span><span class="p">;</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">13</span><span class="p">)</span>
+
+<span class="c1"># --- Langkah 1: Simulasikan 3.000 keranjang belanja ---</span>
+<span class="n">barang</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"HP"</span><span class="p">,</span> <span class="s2">"casing"</span><span class="p">,</span> <span class="s2">"anti gores"</span><span class="p">,</span> <span class="s2">"charger"</span><span class="p">,</span> <span class="s2">"powerbank"</span><span class="p">,</span> <span class="s2">"earphone"</span><span class="p">,</span>
+          <span class="s2">"kaus"</span><span class="p">,</span> <span class="s2">"celana"</span><span class="p">,</span> <span class="s2">"kaus kaki"</span><span class="p">,</span> <span class="s2">"sepatu"</span><span class="p">,</span> <span class="s2">"kopi"</span><span class="p">,</span> <span class="s2">"gula"</span><span class="p">]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">satu_keranjang</span><span class="p">():</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.25</span><span class="p">:</span>                       <span class="c1"># pembeli HP</span>
+        <span class="n">k</span> <span class="o">|=</span> <span class="p">{</span><span class="s2">"HP"</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.70</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"casing"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.60</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"anti gores"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.30</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"powerbank"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.20</span><span class="p">:</span>                       <span class="c1"># pembeli pakaian</span>
+        <span class="n">k</span> <span class="o">|=</span> <span class="p">{</span><span class="s2">"kaus"</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.40</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"celana"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.25</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"kaus kaki"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.10</span><span class="p">:</span> <span class="n">k</span> <span class="o">|=</span> <span class="p">{</span><span class="s2">"sepatu"</span><span class="p">}</span> <span class="o">|</span> <span class="p">({</span><span class="s2">"kaus kaki"</span><span class="p">}</span> <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.6</span> <span class="k">else</span> <span class="nb">set</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.15</span><span class="p">:</span> <span class="n">k</span> <span class="o">|=</span> <span class="p">{</span><span class="s2">"kopi"</span><span class="p">}</span> <span class="o">|</span> <span class="p">({</span><span class="s2">"gula"</span><span class="p">}</span> <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.5</span> <span class="k">else</span> <span class="nb">set</span><span class="p">())</span>
+    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">barang</span><span class="p">:</span>                             <span class="c1"># belanja acak lain</span>
+        <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.04</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">k</span> <span class="ow">or</span> <span class="p">{</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">barang</span><span class="p">)}</span>
+<span class="n">keranjang</span> <span class="o">=</span> <span class="p">[</span><span class="n">satu_keranjang</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3000</span><span class="p">)]</span>
+<span class="n">tabel</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([[</span><span class="n">b</span> <span class="ow">in</span> <span class="n">k</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">barang</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keranjang</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="n">barang</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Contoh 3 keranjang:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">sorted</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keranjang</span><span class="p">[:</span><span class="mi">3</span><span class="p">]])</span>
+
+<span class="c1"># --- Langkah 2: Support: seberapa sering barang muncul ---</span>
+<span class="n">support</span> <span class="o">=</span> <span class="n">tabel</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Support tiap barang (porsi keranjang):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">support</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+
+<span class="c1"># --- Langkah 3: Hitung confidence dan lift untuk setiap pasangan A -&gt; B ---</span>
+<span class="n">aturan</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">combinations</span><span class="p">(</span><span class="n">barang</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">)]:</span>
+        <span class="n">s_xy</span> <span class="o">=</span> <span class="p">(</span><span class="n">tabel</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">&amp;</span> <span class="n">tabel</span><span class="p">[</span><span class="n">y</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">s_xy</span> <span class="o">&lt;</span> <span class="mf">.01</span><span class="p">:</span> <span class="k">continue</span>
+        <span class="n">conf</span> <span class="o">=</span> <span class="n">s_xy</span> <span class="o">/</span> <span class="n">tabel</span><span class="p">[</span><span class="n">x</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>            <span class="c1"># P(B | A)</span>
+        <span class="n">lift</span> <span class="o">=</span> <span class="n">conf</span> <span class="o">/</span> <span class="n">tabel</span><span class="p">[</span><span class="n">y</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>            <span class="c1"># dibanding kebetulan</span>
+        <span class="n">aturan</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s_xy</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">conf</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">lift</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
+<span class="n">aturan</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">aturan</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"aturan"</span><span class="p">,</span> <span class="s2">"support"</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">,</span> <span class="s2">"lift"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">5 aturan dengan lift tertinggi:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+      <span class="n">aturan</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"lift"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+
+<span class="c1"># --- Langkah 4: Rekomendasi saat pembeli memasukkan HP ke keranjang ---</span>
+<span class="n">rek</span> <span class="o">=</span> <span class="n">aturan</span><span class="p">[</span><span class="n">aturan</span><span class="o">.</span><span class="n">aturan</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"HP -&gt;"</span><span class="p">)]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"lift"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Aturan untuk pembeli HP:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">rek</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-&gt; tawarkan:"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rek</span><span class="p">[</span><span class="n">rek</span><span class="o">.</span><span class="n">lift</span> <span class="o">&gt;</span> <span class="mf">1.2</span><span class="p">]</span><span class="o">.</span><span class="n">aturan</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="mi">6</span><span class="p">:]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Aturan lift &lt; 1 (jangan ditawarkan bersama):"</span><span class="p">,</span> <span class="p">(</span><span class="n">aturan</span><span class="o">.</span><span class="n">lift</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"aturan"</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">aturan</span><span class="o">.</span><span class="n">confidence</span><span class="p">,</span> <span class="n">aturan</span><span class="o">.</span><span class="n">lift</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">aturan</span><span class="o">.</span><span class="n">support</span> <span class="o">*</span> <span class="mi">3000</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">.5</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"confidence"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"lift"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Setiap titik = satu aturan A -&gt; B"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"grafik_13.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span></code></pre></div>
+</div></section>
+
+<section class="band xlink"><div class="wrap g2">
+  <a class="card xcard" href="../">
+    <p class="eyebrow">Bagian 1 · Cara kerjanya</p>
+    <h3>Kenapa marketplace menawarkan casing saat kamu beli HP?</h3>
+    <p>Pahami konsepnya lewat sketsa, rumus, dan demo interaktif.</p>
+    <span class="go">← Baca cara kerjanya</span>
+  </a>
+  <a class="card xcard" href="../../tarif-ojol-poisson/cara-membuatnya/">
+    <p class="eyebrow">Topik berikutnya · 14 · Cara membuatnya</p>
+    <h3>Kenapa tarif ojol naik saat hujan dan jam pulang kantor?</h3>
+    <p>Distribusi Poisson dan peluang kekurangan driver</p>
+    <span class="go">Bangun berikutnya →</span>
+  </a>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../../">← Kembali ke semua topik</a></p>
+      <p class="small">Kode di halaman ini versi sederhana untuk belajar, sudah dijalankan dan keluarannya ditampilkan apa adanya. Sistem asli di platform jauh lebih besar dan rinciannya bersifat rahasia.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../../assets/sv-common.js"></script>
+<script defer src="../../assets/sv-build.js"></script>
+</body>
+</html>
