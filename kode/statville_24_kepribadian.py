@@ -5,7 +5,7 @@ from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 rng = np.random.default_rng(24)
 
-# --- Langkah 1: Tiga sifat tersembunyi, 5 pertanyaan per sifat (ada yang dibalik, tanda -) ---
+# %% 1 Tiga sifat tersembunyi, 5 pertanyaan per sifat (ada yang dibalik, tanda -)
 soal = {"Suka jadi pusat perhatian": (0, 1), "Mudah ngobrol dengan orang baru": (0, 1),
         "Lebih suka di rumah saat akhir pekan": (0, -1), "Energi naik saat ramai": (0, 1),
         "Diam di grup chat": (0, -1),
@@ -16,18 +16,18 @@ soal = {"Suka jadi pusat perhatian": (0, 1), "Mudah ngobrol dengan orang baru": 
 n = 800
 sifat = rng.normal(0, 1, (n, 3))
 
-# --- Langkah 2: Jawaban skala 1-5 = sifat + noise, dibulatkan ---
+# %% 2 Jawaban skala 1-5 = sifat + noise, dibulatkan
 jawab = pd.DataFrame({s: np.clip(np.round(3 + 1.0 * arah * sifat[:, k] + rng.normal(0, .8, n)), 1, 5)
                       for s, (k, arah) in soal.items()})
 print("Contoh jawaban 1 orang:", jawab.iloc[0, :5].astype(int).tolist(), "...")
 
-# --- Langkah 3: PCA: berapa komponen yang menjelaskan sebagian besar variasi? ---
+# %% 3 PCA: berapa komponen yang menjelaskan sebagian besar variasi?
 Z = StandardScaler().fit_transform(jawab)
 pca = PCA().fit(Z)
 print("Variansi terjelaskan:", (pca.explained_variance_ratio_[:5] * 100).round(1), "%")
 print(f"3 komponen pertama = {pca.explained_variance_ratio_[:3].sum():.0%} dari seluruh variasi")
 
-# --- Langkah 4: Lihat soal mana yang membentuk tiap komponen (loading terbesar) ---
+# %% 4 Lihat soal mana yang membentuk tiap komponen (loading terbesar)
 pca3 = PCA(3, random_state=0).fit(Z)
 load = pd.DataFrame(pca3.components_.T, index=jawab.columns, columns=["K1", "K2", "K3"])
 for k in load:
