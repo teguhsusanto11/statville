@@ -398,3 +398,17 @@ table.istilah td:first-child{color:#374151}
 .eksp details{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
 .eksp summary{cursor:pointer;font-weight:600;color:var(--blue)}
 .eksp details p{margin:8px 0 0}
+/* v3: template tunggal 7 bagian */
+.memuat{padding:120px 24px;text-align:center;color:var(--gray)}
+nav.jalur.j7{grid-template-columns:repeat(7,1fr);gap:8px}
+nav.jalur.j7 a{padding:10px 11px}
+nav.jalur.j7 b{font-size:14px}
+@media(max-width:1000px){nav.jalur.j7{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:620px){nav.jalur.j7{grid-template-columns:1fr 1fr}}
+.card.perlu{margin-top:34px;border:1.5px solid var(--blue);background:rgba(37,99,235,.04)}
+.card.perlu p:last-child{margin-bottom:0}
+figure.ilus{margin:26px 0 0}
+figure.ilus svg{display:block;width:100%;max-width:720px;height:auto;margin:6px auto}
+figure.ilus figcaption{text-align:center;margin-top:6px}
+.card.refleksi{margin-top:26px;border-left:4px solid var(--navy)}
+ol.mini{padding-left:20px;margin:8px 0 14px}ol.mini li{margin:6px 0}

@@ -3,14 +3,14 @@ import numpy as np, networkx as nx, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.integrate import odeint
 
-# --- Langkah 1: Model SIR: Rentan -> Ikut menyebar -> Berhenti (sudah tahu itu hoaks / bosan) ---
+# %% 1 Model SIR: Rentan -> Ikut menyebar -> Berhenti (sudah tahu itu hoaks / bosan)
 def sir(y, t, beta, gamma):
     S, I, R = y
     return [-beta * S * I, beta * S * I - gamma * I, gamma * I]
 t = np.linspace(0, 30, 301)                       # 30 hari
 gamma = 1 / 2                                     # rata-rata orang menyebar selama 2 hari
 
-# --- Langkah 2: Tiga skenario: tanpa cek fakta, cek fakta sedang, cek fakta kuat ---
+# %% 2 Tiga skenario: tanpa cek fakta, cek fakta sedang, cek fakta kuat
 print("Skenario          R0  | puncak hari | % pernah menyebar")
 hasil = {}
 for nama, R0 in [("tanpa cek fakta", 3.0), ("cek fakta sedang", 1.5), ("cek fakta kuat", 0.8)]:
@@ -18,11 +18,11 @@ for nama, R0 in [("tanpa cek fakta", 3.0), ("cek fakta sedang", 1.5), ("cek fakt
     hasil[nama] = I
     print(f"{nama:17s} {R0:4.1f} | {t[I.argmax()]:11.1f} | {R[-1] + I[-1]:17.1%}")
 
-# --- Langkah 3: Ambang kawanan: berapa persen orang harus "kebal" agar hoaks berhenti? ---
+# %% 3 Ambang kawanan: berapa persen orang harus "kebal" agar hoaks berhenti?
 R0 = 3.0
 print(f"\nAgar R efektif < 1, minimal {1 - 1 / R0:.0%} orang harus sudah kebal (literasi digital)")
 
-# --- Langkah 4: Versi jaringan: 2.000 akun, tiap akun di beberapa grup (small-world) ---
+# %% 4 Versi jaringan: 2.000 akun, tiap akun di beberapa grup (small-world)
 rng = np.random.default_rng(25)
 G = nx.watts_strogatz_graph(2000, 10, .1, seed=25)
 def sebar(p_terus, hari=30):
