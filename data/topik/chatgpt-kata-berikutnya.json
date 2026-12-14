@@ -1,0 +1,367 @@
+{
+ "template": "standar",
+ "no": 5,
+ "judul": "Bagaimana ChatGPT menyusun kalimat?",
+ "bidang": "Linguistik komputasi",
+ "konsep": "Model bigram + softmax + suhu",
+ "title": "Bagaimana ChatGPT Menyusun Kalimat?",
+ "desc": "Bagaimana ChatGPT bisa menulis jawaban yang lancar kata demi kata? Dijelaskan pelan-pelan lewat prediksi kata berikutnya, peluang bersyarat, softmax, dan suhu.",
+ "sumber": "Sumber angka: <a href=\"https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users\">TechCrunch, ChatGPT reaches 900M weekly active users</a>. Tokenizer, peluang, dan AI mini di halaman ini adalah ilustrasi sederhana, bukan model ChatGPT yang sebenarnya.",
+ "kerja": {
+  "hook": {
+   "h1": "Jawabannya muncul <span class=\"hl\">kata demi kata</span>, seperti sedang diketik.",
+   "cerita": "<p>Kamu bertanya ke ChatGPT, lalu jawabannya muncul sepotong demi sepotong di layar, seolah ada orang yang sedang mengetik di seberang sana. Kalimatnya lancar, tata bahasanya rapi, kadang bahkan lucu.</p>\n<p>Tapi pernah juga ia menjawab dengan sangat yakin, lalu ternyata salah. Ia menyebut buku yang tidak pernah ada, atau tanggal yang keliru. Bagaimana sesuatu bisa terdengar sepintar itu dan sekeliru itu sekaligus?</p>",
+   "hero_svg": "<g class=\"ink\">\n<rect height=\"70\" rx=\"14\" width=\"250\" x=\"30\" y=\"160\"></rect>\n<path d=\"M290 195 C 320 195 330 120 360 110\"></path><path d=\"M290 195 C 320 195 330 195 360 195\"></path><path d=\"M290 195 C 320 195 330 270 360 280\"></path>\n<rect class=\"acc\" height=\"50\" rx=\"10\" width=\"150\" x=\"365\" y=\"85\"></rect>\n<rect height=\"50\" rx=\"10\" width=\"150\" x=\"365\" y=\"170\"></rect>\n<rect height=\"50\" rx=\"10\" width=\"150\" x=\"365\" y=\"255\"></rect>\n</g>\n<g class=\"ink thin\"><path d=\"M250 180 v30\"></path></g>\n<text class=\"hand\" text-anchor=\"middle\" x=\"140\" y=\"203\">\"Saya suka minum\"</text>\n<text class=\"hand acc-t\" text-anchor=\"middle\" x=\"440\" y=\"117\">kopi 45%</text>\n<text class=\"hand\" text-anchor=\"middle\" x=\"440\" y=\"202\">teh 31%</text>\n<text class=\"hand\" text-anchor=\"middle\" x=\"440\" y=\"287\">susu 12%</text>\n<text class=\"hand\" text-anchor=\"middle\" x=\"280\" y=\"370\">pilih satu, tambahkan, ulangi</text>",
+   "hero_alt": "Sketsa: kalimat 'Saya suka minum ...' dengan tiga pilihan kata berikutnya dan peluangnya",
+   "stats": [
+    [
+     "900 jt",
+     "pengguna aktif <b>mingguan</b> ChatGPT, diumumkan Februari 2026",
+     "OpenAI, via TechCrunch (27 Feb 2026)"
+    ],
+    [
+     "1",
+     "token, kira-kira sepotong kata, yang dipilih model <b>di setiap langkah</b>",
+     "Prinsip dasar model bahasa"
+    ],
+    [
+     "0–100%",
+     "setiap kandidat kata berikutnya punya <b>peluang</b>, dan totalnya selalu 100%",
+     "Prinsip dasar model bahasa"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana mesin bisa menyusun kalimat yang lancar, padahal ia hanya berhitung?",
+   "lead": "Coba lanjutkan kalimat ini: \"Selamat pagi, apa ___\". Kamu langsung berpikir \"kabar\", bukan \"kulkas\". Otakmu sudah tahu kata mana yang paling mungkin muncul. Model bahasa belajar kemampuan yang sama dari miliaran kalimat.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Komputer tidak punya pikiran atau perasaan. Ia hanya bisa berhitung. Jadi pertanyaannya: bagaimana mengubah \"menulis kalimat\" menjadi soal hitungan?</p>\n<p>Jawabannya ternyata sederhana: <b>tebak potongan kata berikutnya</b>, tambahkan ke kalimat, lalu ulangi. Jawaban panjang ChatGPT adalah ribuan tebakan kecil seperti ini yang disambung satu per satu. Saat dilatih, model diberi potongan teks dengan kata terakhir disembunyikan dan diminta menebaknya, lalu diperbaiki sedikit setiap kali salah, miliaran kali.</p>\n<p class=\"note\">Halaman ini menjelaskan prinsip dasarnya dengan model mini. ChatGPT sungguhan jauh lebih besar dan juga melewati pelatihan lanjutan agar jawabannya membantu dan aman.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang sebenarnya dilihat model, huruf atau kata?",
+     "t1"
+    ],
+    [
+     "Bagaimana model tahu kata apa yang biasanya muncul berikutnya?",
+     "t2"
+    ],
+    [
+     "Kenapa model perlu membaca seluruh kalimat, bukan hanya kata terakhir?",
+     "t3"
+    ],
+    [
+     "Kenapa jawabannya bisa berbeda-beda setiap kali bertanya?",
+     "t4"
+    ],
+    [
+     "Kenapa ia bisa terdengar yakin padahal salah?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari cara kamu melanjutkan kalimat",
+   "lead": "Kita belum memakai rumus. Perhatikan saja apa yang terjadi di kepalamu saat melengkapi kalimat orang lain.",
+   "langkah": [
+    {
+     "label": "Potongan kata",
+     "judul": "Model membaca potongan-potongan kecil, bukan kalimat utuh",
+     "isi": "<p>Sebelum diproses, teks dipotong menjadi potongan kecil yang disebut <b>token</b>. Kata yang sering muncul biasanya menjadi satu potongan. Kata yang jarang dipecah menjadi beberapa potongan, misalnya imbuhan dipisah dari kata dasarnya. Tanda baca juga menjadi potongan sendiri. Coba ketik kalimatmu sendiri:</p><textarea class=\"mail\" id=\"tokIn\" style=\"min-height:70px\">Mahasiswa itu mempelajari statistika dengan semangat.</textarea>\n<div class=\"toks\" id=\"tokOut\"></div>\n<p class=\"small mute\" id=\"tokTxt\"></p>",
+     "tanya": [
+      "kenapa tidak langsung memakai kata utuh?",
+      "Karena jumlah kata di dunia hampir tidak terbatas, apalagi dengan imbuhan dan salah ketik. Dengan potongan kecil, model cukup mengenal puluhan ribu potongan untuk bisa menyusun kata apa pun."
+     ]
+    },
+    {
+     "label": "Menghitung kebiasaan",
+     "judul": "Hitung kata apa yang biasanya muncul setelah sebuah kata",
+     "isi": "<p>Cara paling sederhana untuk menebak kata berikutnya adalah menghitung. Dari banyak kalimat contoh, setiap kali ada kata \"minum\", kata apa yang mengikutinya? Mungkin \"kopi\" paling sering, lalu \"teh\", lalu \"air\". Kata \"bensin\" hampir tidak pernah.</p>\n<p>Hitungan itu langsung menjadi peluang. Pilih kata sebelumnya, lalu lihat apa yang biasanya muncul setelahnya di kalimat contoh AI mini kita:</p><div class=\"ctrl\"><label class=\"inl\">Kata sebelumnya <select id=\"bgSel\" style=\"font:inherit;min-height:42px;border-radius:12px;border:1px solid var(--line);padding:6px 10px;background:#fff\"></select></label></div>\n<div class=\"probs\" id=\"bgOut\"></div>\n<p class=\"small mute\" id=\"bgTxt\"></p>",
+     "tanya": [
+      "berarti model hanya mengulang kalimat yang pernah ia baca?",
+      "Model mini ini memang begitu. Model besar seperti ChatGPT tidak menyimpan kalimat, tetapi pola. Karena itu ia bisa menyusun kalimat baru yang belum pernah ada, selama polanya masuk akal."
+     ]
+    },
+    {
+     "label": "Membaca konteks",
+     "judul": "Satu kata terakhir tidak cukup, seluruh kalimat harus dibaca",
+     "isi": "<p>Kata \"bisa\" punya dua arti. Setelah \"Ular kobra itu punya bisa…\", kata berikutnya mungkin \"yang mematikan\". Setelah \"Besok saya bisa…\", kata berikutnya mungkin \"datang\". Kalau hanya melihat kata terakhir, model tidak bisa membedakan keduanya.</p>\n<p>Model modern membaca semua kata sebelumnya sekaligus dan menimbang mana yang penting. Klik kedua kalimat di bawah dan bandingkan tebakannya:</p><div class=\"seg\" role=\"group\" aria-label=\"Pilih konteks\" id=\"ctxSeg\"><button class=\"on\" data-c=\"0\">\"Ular kobra itu punya bisa …\"</button><button data-c=\"1\">\"Besok saya bisa …\"</button></div><div class=\"probs\" id=\"ctxOut\" style=\"margin-top:14px\"></div><p class=\"small mute\">Angka peluang ilustrasi.</p>",
+     "tanya": [
+      "bagaimana model tahu kata mana yang penting?",
+      "Itu dipelajari sendiri saat pelatihan. Jaringan saraf jenis transformer punya mekanisme yang disebut attention, yang belajar kata-kata mana di awal kalimat yang paling membantu menebak kata berikutnya."
+     ]
+    },
+    {
+     "label": "Memilih",
+     "judul": "Model tidak selalu memilih yang paling mungkin",
+     "isi": "<p>Kalau model selalu memilih kata dengan peluang tertinggi, tulisannya akan kaku dan sering berulang. Jadi model memilih secara acak, tapi kata yang peluangnya besar lebih sering terpilih. Mirip mengundi dengan kertas undian: kata \"kopi\" punya 45 kertas, \"teh\" 31 kertas, \"bensin\" hanya sebagian kecil dari satu kertas.</p>\n<p>Ada satu tombol yang mengatur seberapa berani model memilih, namanya <b>suhu</b>. Suhu rendah membuat model hampir selalu memilih kata teratas. Suhu tinggi membuat kata-kata yang jarang lebih sering terpilih.</p>",
+     "tanya": [
+      "itukah sebabnya jawabannya berbeda kalau aku bertanya dua kali?",
+      "Ya. Karena pemilihannya acak, pertanyaan yang sama bisa menghasilkan susunan kata yang berbeda. Isinya biasanya mirip, tapi kalimatnya tidak persis sama."
+     ]
+    },
+    {
+     "label": "Kenapa bisa salah",
+     "judul": "Yang dipilih adalah yang masuk akal, bukan yang pasti benar",
+     "isi": "<p>Model belajar dari kalimat mana yang <b>biasa</b> muncul, bukan dari fakta mana yang <b>benar</b>. Kalau kamu bertanya tentang buku yang tidak terkenal, model tetap akan menyusun judul dan nama pengarang yang terdengar masuk akal, karena itulah yang biasanya muncul di kalimat seperti itu.</p>\n<p>Hasilnya bisa sangat meyakinkan tapi keliru. Ini disebut <b>halusinasi</b>.</p>",
+     "tanya": [
+      "apakah model tahu kalau ia sedang mengarang?",
+      "Tidak benar-benar tahu. Ia hanya melihat peluang kata berikutnya. Karena itu informasi penting dari chatbot selalu perlu dicek ke sumber aslinya."
+     ]
+    }
+   ],
+   "perlu": "<p>Menulis kalimat tidak bisa diprogram dengan aturan tata bahasa saja. Ada terlalu banyak pengecualian, gaya bahasa, dan makna yang bergantung pada konteks. Dengan mengubah tugas menulis menjadi \"tebak potongan berikutnya\", mesin bisa belajar sendiri dari contoh dalam jumlah sangat besar. Tugas sesederhana itu, kalau dilatih cukup lama, ternyata memaksa model menangkap tata bahasa, fakta umum, dan gaya bahasa sekaligus.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Di balik model bahasa ada tiga alat statistika: peluang bersyarat, fungsi softmax, dan pengambilan sampel acak dengan suhu.",
+   "istilah": [
+    [
+     "Potongan kecil teks",
+     "token",
+     "w"
+    ],
+    [
+     "Peluang kata berikutnya kalau kata sebelumnya diketahui",
+     "peluang bersyarat",
+     "P(wₜ | wₜ₋₁)"
+    ],
+    [
+     "Model yang hanya melihat satu kata sebelumnya",
+     "model bigram",
+     "–"
+    ],
+    [
+     "Model yang membaca seluruh kalimat",
+     "transformer (dengan attention)",
+     "–"
+    ],
+    [
+     "Nilai mentah untuk setiap kandidat kata",
+     "skor (logit)",
+     "z"
+    ],
+    [
+     "Mengubah skor menjadi peluang yang totalnya 100%",
+     "softmax",
+     "–"
+    ],
+    [
+     "Mengundi kata sesuai peluangnya",
+     "sampling",
+     "–"
+    ],
+    [
+     "Tombol keberanian memilih",
+     "temperature (suhu)",
+     "T"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dari skor menjadi peluang",
+     "html": "<div class=\"scroll\"><table class=\"tbl-sm\" id=\"smTbl\"></table></div>",
+     "ket": "Contoh skor untuk kata setelah \"Saya suka minum …\". Skor lebih tinggi berarti peluang lebih besar, dan semua peluang dijumlahkan menjadi 100%."
+    },
+    {
+     "judul": "Pengaruh suhu",
+     "html": "<div class=\"ctrl\"><label class=\"inl\">Temperature <output id=\"tO\"></output><input id=\"tS\" max=\"200\" min=\"10\" type=\"range\" value=\"100\"/></label><button class=\"btn\" id=\"pick20\">🎲 Ambil 20 sampel</button></div>\n<div class=\"probs\" id=\"tOut\"></div>\n<div class=\"picks\" id=\"picks\"></div>",
+     "ket": "Geser suhu lalu ambil 20 sampel. Suhu rendah membuat hasilnya hampir selalu kopi."
+    }
+   ],
+   "rumus": [
+    [
+     "Peluang bersyarat model bigram",
+     "\\[ P(w_{t}\\mid w_{t-1}) = \\frac{\\text{jumlah pasangan } (w_{t-1}\\,w_t)}{\\text{jumlah kata } w_{t-1}} \\]",
+     "<p>Kalau kata \"suka\" muncul 4 kali dan dua di antaranya diikuti \"kopi\", maka P(kopi | suka) = 2/4 = 0,5. Inilah hitungan di langkah 2, hanya ditulis dengan simbol.</p>"
+    ],
+    [
+     "Softmax dengan suhu",
+     "\\[ P(\\text{token}_i) = \\frac{e^{z_i/T}}{\\sum_j e^{z_j/T}} \\]",
+     "<p>Setiap skor z dipangkatkan (e pangkat z) supaya semuanya positif, lalu dibagi totalnya supaya jumlahnya 100%. T adalah suhu. Dengan skor contoh di atas, T = 1 memberi kopi 45%, teh 31%, susu 12%. Dengan T = 0,5 kopi naik ke 64%. Dengan T = 2 kopi turun ke 32% dan bahkan \"bensin\" mendapat 2%.</p>"
+    ],
+    [
+     "Kalimat sebagai rantai tebakan",
+     "\\[ P(w_1, w_2, \\dots, w_n) = P(w_1)\\times P(w_2\\mid w_1)\\times\\dots\\times P(w_n\\mid w_1,\\dots,w_{n-1}) \\]",
+     "<p>Peluang seluruh kalimat adalah hasil kali peluang setiap kata, dengan syarat semua kata sebelumnya. Model bigram menyederhanakan bagian \"semua kata sebelumnya\" menjadi \"satu kata sebelumnya\". Transformer mempertahankan semuanya.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Model bigram hanya ingat satu kata.",
+     "Ia tidak bisa menjaga topik kalimat. Model modern membaca ribuan token sebelumnya."
+    ],
+    [
+     "Peluang dipelajari dari data latih.",
+     "Apa yang tidak ada di data latih tidak akan diketahui model, termasuk kejadian setelah data dikumpulkan."
+    ],
+    [
+     "Masuk akal bukan berarti benar.",
+     "Model memilih kata yang sering muncul, sehingga bisa mengarang fakta dengan lancar."
+    ],
+    [
+     "Model mini di halaman ini sangat kecil.",
+     "Ia hanya belajar dari 40 kalimat contoh, jadi kalimatnya terbatas. Prinsipnya sama dengan model besar."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Biarkan AI mini menyusun kalimat",
+   "lead": "AI mini ini belajar dari 40 kalimat contoh dan melihat dua kata terakhir. Pilih kata awal, lalu biarkan AI memilih kata demi kata, atau klik sendiri kata yang kamu mau dari daftar peluang.",
+   "demo": "<div class=\"g2\">\n<div class=\"card\">\n<div aria-live=\"polite\" class=\"gen\" id=\"gen\"></div>\n<div class=\"ctrl\">\n<button class=\"btn pri\" id=\"gStep\">🎲 Biarkan AI memilih</button>\n<button class=\"btn\" id=\"gAuto\">⏩ 8 kata otomatis</button>\n<button class=\"btn\" id=\"gReset\">↺ Mulai ulang</button>\n</div>\n<div class=\"ctrl\"><label class=\"inl\">Kata awal <select id=\"gStart\" style=\"font:inherit;min-height:42px;border-radius:12px;border:1px solid var(--line);padding:6px 10px;background:#fff\"></select></label>\n<label class=\"inl\">Temperature <output id=\"gtO\"></output><input id=\"gt\" max=\"200\" min=\"10\" type=\"range\" value=\"100\"/></label></div>\n</div>\n<div class=\"card\">\n<p class=\"small mute\">Peluang kata berikutnya (klik untuk memilih):</p>\n<div class=\"probs\" id=\"gProbs\"></div>\n<p class=\"small mute\" id=\"gCtx\"></p>\n</div>\n</div>",
+   "coba": [
+    [
+     "Pilih kata awal \"selamat\", suhu 1,0, lalu tekan Biarkan AI memilih beberapa kali.",
+     "Kata apa yang hampir pasti muncul setelah \"selamat\"?",
+     "<p>Kata \"pagi\" hampir selalu muncul, karena di kalimat contoh \"selamat\" selalu diikuti \"pagi\". Setelah itu pilihannya mulai bercabang.</p><p><b>Artinya:</b> kalau data latih selalu menunjukkan pola yang sama, peluangnya mendekati 100% dan model tidak punya pilihan lain.</p>"
+    ],
+    [
+     "Pilih kata awal \"saya\". Turunkan suhu ke 0,1, lalu tekan 8 kata otomatis tiga kali (mulai ulang di antaranya).",
+     "Apakah ketiga kalimatnya berbeda?",
+     "<p>Hampir selalu sama, karena model hampir selalu memilih kata dengan peluang tertinggi.</p><p><b>Artinya:</b> suhu rendah membuat jawaban konsisten dan aman, tapi monoton. Ini cocok untuk jawaban yang harus tepat, misalnya hitungan.</p>"
+    ],
+    [
+     "Naikkan suhu ke 2,0 dan ulangi.",
+     "Apakah kalimatnya masih masuk akal?",
+     "<p>Kalimatnya lebih beragam, kadang menarik, kadang aneh, karena kata-kata yang jarang ikut terpilih.</p><p><b>Artinya:</b> suhu tinggi menambah variasi tapi juga menambah risiko kalimat yang ngawur. Penulis kreatif sering memakai suhu sedikit lebih tinggi, sedangkan tugas faktual memakai suhu rendah.</p>"
+    ],
+    [
+     "Pilih kata sendiri dengan mengklik kata yang peluangnya paling kecil di setiap langkah.",
+     "Apakah AI mini akan protes?",
+     "<p>Tidak. Model hanya menghitung peluang kata berikutnya dari kata-kata yang sudah ada, siapa pun yang memilihnya. Kalau kalimatnya sudah aneh, tebakan berikutnya ikut berantakan.</p><p><b>Artinya:</b> model bahasa tidak \"punya rencana\" kalimat utuh. Ia hanya melangkah satu potongan setiap kali.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke jawaban ChatGPT yang muncul kata demi kata. Setiap potongan yang muncul adalah satu undian dari peluang kata berikutnya, berdasarkan semua kata sebelumnya. Itulah sebabnya jawabannya lancar: pola bahasa yang biasa memang punya peluang tinggi. Dan itulah sebabnya ia bisa salah dengan yakin: kalimat yang biasa belum tentu benar. Gunakan chatbot untuk membantu berpikir dan menulis, tapi cek ulang fakta penting ke sumber aslinya.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Jawaban panjang adalah ribuan tebakan kecil",
+     "Model menebak potongan berikutnya, menambahkannya, lalu mengulang."
+    ],
+    [
+     "Tebakan berasal dari peluang bersyarat",
+     "Kata berikutnya bergantung pada kata-kata sebelumnya. Model modern membaca seluruh konteks."
+    ],
+    [
+     "Softmax dan suhu mengatur pilihan",
+     "Skor diubah menjadi peluang, lalu satu kata diundi. Suhu mengatur seberapa berani undiannya."
+    ],
+    [
+     "Lancar tidak sama dengan benar",
+     "Model memilih yang masuk akal, bukan yang terbukti benar. Cek ulang fakta penting."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "⌨️ Keyboard HP",
+     "Saran tiga kata di atas keyboard adalah model bahasa kecil yang menebak kata berikutnya."
+    ],
+    [
+     "✉️ Lengkapi otomatis",
+     "Email dan aplikasi chat menawarkan lanjutan kalimat yang bisa diterima dengan satu tombol."
+    ],
+    [
+     "🌐 Terjemahan",
+     "Mesin penerjemah menyusun kalimat tujuan token demi token, dengan kalimat asal sebagai konteks."
+    ],
+    [
+     "📝 Ringkasan",
+     "Merangkum artikel atau rapat adalah menebak token ringkasan dengan seluruh dokumen sebagai konteks."
+    ],
+    [
+     "💻 Asisten kode",
+     "Asisten pemrograman menebak baris kode berikutnya dari kode yang sudah ditulis."
+    ],
+    [
+     "🎧 Layanan pelanggan",
+     "Chatbot toko online menjawab pertanyaan umum dengan model bahasa yang diberi informasi produk."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan saat memakai chatbot",
+   "lakukan": [
+    "Beri <b>konteks yang jelas</b>. Makin lengkap teks awalnya, makin tepat tebakan berikutnya.",
+    "<b>Cek ulang fakta, angka, dan sumber</b>. Kalimat yang lancar belum tentu benar.",
+    "Minta contoh atau langkah-langkah. Model bekerja lebih baik saat diarahkan.",
+    "Jangan memasukkan data pribadi atau rahasia ke layanan AI publik."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_05_kata.py",
+  "h1": "Buat <span class=\"hl\">model bahasa mini</span> yang menebak kata berikutnya",
+  "sub": "Kita akan menghitung pasangan kata dari enam kalimat, mengubah hitungan menjadi peluang dengan softmax dan suhu, lalu menyusun kalimat baru satu kata setiap kali. Setiap langkah disertai keluarannya.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana mesin bisa menyusun kalimat yang lancar padahal ia hanya berhitung? Sekarang kita buktikan dengan kode. Model kita sangat kecil, tapi alurnya sama dengan model besar: hitung peluang, undi satu kata, tambahkan, ulangi.",
+  "sederhana": "Model modern membaca ribuan token sekaligus lewat transformer dan dilatih dengan triliunan kata. Model kita hanya melihat 1 kata sebelumnya dan belajar dari 6 kalimat.",
+  "alat": [
+   [
+    "collections",
+    "Counter dan defaultdict untuk menghitung (bawaan Python)"
+   ],
+   [
+    "numpy",
+    "softmax dan pemilihan acak"
+   ]
+  ],
+  "data": "Korpusnya enam kalimat pendek yang diketik langsung. Ganti dengan teks apa saja, misalnya kumpulan caption atau lirik lagu, untuk melihat gaya bahasa yang berbeda.",
+  "data_singkat": "enam kalimat pendek yang kita ketik sendiri",
+  "ringkas": "Hitung pasangan kata dari enam kalimat, ubah menjadi peluang dengan softmax dan suhu, lalu susun kalimat baru kata demi kata.",
+  "alur": [
+   "korpus",
+   "hitung pasangan",
+   "softmax + suhu",
+   "kata berikutnya"
+  ],
+  "asumsi": [
+   [
+    "Hanya ingat 1 kata.",
+    "Model tidak tahu awal kalimat, jadi tidak bisa menjaga topik. Transformer memecahkan ini dengan melihat seluruh konteks."
+   ],
+   [
+    "Hanya bisa mengulang pasangan yang pernah dilihat.",
+    "Kata yang tidak ada di korpus tidak akan pernah muncul."
+   ],
+   [
+    "Peluang = frekuensi.",
+    "Kita memakai log-hitungan sebagai skor. Model asli mempelajari skornya lewat jaringan saraf."
+   ],
+   [
+    "Lancar bukan berarti benar.",
+    "Model memilih kata yang sering muncul, bukan yang faktanya benar. Itu sebabnya chatbot bisa \"berhalusinasi\"."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Siapkan kalimat contoh dan potong menjadi token",
+    "isi": "<p>Korpus kita hanya enam kalimat. Untuk menyederhanakan, satu token adalah satu kata atau satu tanda titik, dipisah dengan spasi.</p>",
+    "keluaran": "Jumlah token: 30",
+    "baca": "<p><b>Cara membacanya.</b> Enam kalimat menghasilkan 30 token. ChatGPT dilatih dengan triliunan token.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung pasangan kata",
+    "isi": "<p>Untuk setiap kata, kita catat kata apa saja yang pernah mengikutinya dan berapa kali. Inilah model bigram.</p>",
+    "keluaran": "Setelah 'suka': {'kopi': 2, 'teh': 1, 'belajar': 1}",
+    "baca": "<p><b>Cara membacanya.</b> Setelah \"suka\", kata \"kopi\" muncul 2 kali, \"teh\" dan \"belajar\" masing-masing 1 kali.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "Ubah hitungan menjadi peluang dengan suhu",
+    "isi": "<p>Hitungan diubah menjadi skor dengan logaritma, dibagi suhu, lalu dimasukkan ke softmax. Dengan suhu 1, hasilnya sama dengan proporsi hitungan biasa.</p>",
+    "keluaran": "suhu 0.3: P(kata | 'suka') = {'kopi': 0.83, 'teh': 0.08, 'belajar': 0.08}\nsuhu 1.0: P(kata | 'suka') = {'kopi': 0.5, 'teh': 0.25, 'belajar': 0.25}\nsuhu 2.0: P(kata | 'suka') = {'kopi': 0.41, 'teh': 0.29, 'belajar': 0.29}",
+    "baca": "<p><b>Cara membacanya.</b> Dengan suhu 1,0, peluang kopi 0,5, teh dan belajar masing-masing 0,25, persis 2/4 dan 1/4. Suhu 0,3 membuat kopi mendominasi (0,83). Suhu 2,0 membuat ketiganya hampir sama.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "Susun kalimat satu kata setiap kali",
+    "isi": "<p>Mulai dari \"saya\", undi kata berikutnya sesuai peluangnya, tambahkan ke kalimat, lalu ulangi sampai bertemu tanda titik.</p>",
+    "keluaran": "suhu 0.3: saya suka kopi pagi .\nsuhu 1.0: saya suka belajar statistika .\nsuhu 2.0: saya suka teh manis .",
+    "baca": "<p><b>Cara membacanya.</b> Dengan suhu 0,3 model memilih jalur paling umum: \"saya suka kopi pagi .\" Dengan suhu lebih tinggi, jalur yang lebih jarang ikut muncul: \"saya suka belajar statistika .\" dan \"saya suka teh manis .\"</p>"
+   }
+  ],
+  "hasil": "<p>Model sekecil ini sudah memperlihatkan inti ChatGPT: setiap kata dipilih dari peluang kata berikutnya, lalu kalimat disusun satu potongan setiap kali. Karena pemilihannya acak, menjalankan ulang dengan seed lain akan memberi kalimat lain.</p><p>Bedanya dengan model besar ada pada cara menghitung peluang. Kita hanya menghitung pasangan kata. Model besar memakai jaringan saraf yang membaca seluruh kalimat sebelumnya.</p>",
+  "keluaran_penuh": "Jumlah token: 30\nSetelah 'suka': {'kopi': 2, 'teh': 1, 'belajar': 1}\nsuhu 0.3: P(kata | 'suka') = {'kopi': 0.83, 'teh': 0.08, 'belajar': 0.08}\nsuhu 1.0: P(kata | 'suka') = {'kopi': 0.5, 'teh': 0.25, 'belajar': 0.25}\nsuhu 2.0: P(kata | 'suka') = {'kopi': 0.41, 'teh': 0.29, 'belajar': 0.29}\nsuhu 0.3: saya suka kopi pagi .\nsuhu 1.0: saya suka belajar statistika .\nsuhu 2.0: saya suka teh manis .",
+  "waktu": "0,1",
+  "grafik": null
+ }
+}

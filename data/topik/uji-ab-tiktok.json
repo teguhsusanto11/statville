@@ -1,0 +1,367 @@
+{
+ "template": "standar",
+ "no": 11,
+ "judul": "Bagaimana TikTok tahu fitur baru lebih disukai?",
+ "bidang": "Kedokteran (uji klinis)",
+ "konsep": "Eksperimen acak + uji z dua proporsi",
+ "title": "Bagaimana TikTok Tahu Fitur Baru Lebih Disukai?",
+ "desc": "Kenapa aplikasimu kadang tampil beda dengan punya temanmu? Dijelaskan pelan-pelan lewat uji A/B, hipotesis nol, dan p-value.",
+ "sumber": "Angka eksperimen, efek, dan simulasi di halaman ini adalah ilustrasi untuk pembelajaran, bukan data platform mana pun. Batas α = 0,05 adalah konvensi umum, bukan aturan mutlak.",
+ "kerja": {
+  "hook": {
+   "h1": "Tombol di HP-mu beda dengan punya temanmu. <span class=\"hl\">Itu bukan error.</span>",
+   "cerita": "<p>Kamu dan temanmu sama-sama membuka aplikasi video yang sama, di versi yang sama. Tapi di HP-mu ada tombol \"Tonton lagi\" yang tidak ada di HP temanmu. Seminggu kemudian, tombol itu hilang, atau justru muncul di HP semua orang.</p>\n<p>Tanpa sadar, kalian berdua sedang ikut eksperimen. Aplikasi sedang menguji apakah tombol baru itu benar-benar membuat orang lebih betah. Bagaimana ia memutuskan hasilnya?</p>",
+   "hero_svg": "<g class=\"ink\"><rect height=\"230\" rx=\"20\" width=\"130\" x=\"90\" y=\"40\"></rect><rect height=\"230\" rx=\"20\" width=\"130\" x=\"330\" y=\"40\"></rect><path d=\"M60 380 H 500\"></path></g>\n<g class=\"ink thin\"><rect height=\"34\" rx=\"10\" width=\"90\" x=\"110\" y=\"200\"></rect><circle cx=\"155\" cy=\"120\" r=\"34\"></circle><circle cx=\"395\" cy=\"120\" r=\"34\"></circle><path d=\"M130 380 V 320 H 180 V 380\"></path></g>\n<g class=\"acc\"><rect height=\"42\" rx=\"12\" width=\"90\" x=\"350\" y=\"196\"></rect><path d=\"M370 380 V 305 H 420 V 380\"></path></g>\n<text class=\"hand\" text-anchor=\"middle\" x=\"155\" y=\"300\">versi A</text><text class=\"hand acc-t\" text-anchor=\"middle\" x=\"395\" y=\"300\">versi B</text><text class=\"hand\" text-anchor=\"middle\" x=\"275\" y=\"345\">beneran beda?</text>",
+   "hero_alt": "Sketsa: dua ponsel berdampingan berlabel A dan B, di bawahnya dua batang hasil yang hampir sama tinggi dengan tanda tanya",
+   "stats": [
+    [
+     "50 : 50",
+     "pengguna dibagi <b>secara acak</b> agar kedua kelompok setara",
+     "Prinsip eksperimen acak"
+    ],
+    [
+     "5%",
+     "batas p-value yang paling umum dipakai (<b>α = 0,05</b>)",
+     "Konvensi statistik"
+    ],
+    [
+     "1 dari 20",
+     "uji tanpa perbedaan nyata tetap bisa tampak \"menang\" <b>hanya karena kebetulan</b>",
+     "Konsekuensi α = 5%"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana tahu sebuah perubahan benar-benar berpengaruh, bukan kebetulan?",
+   "lead": "Tim produk punya banyak ide: tombol baru, urutan menu, warna ikon. Bertanya \"kamu suka?\" tidak cukup, karena yang orang katakan sering berbeda dengan yang mereka lakukan. Jadi aplikasi mengukur perilaku langsung.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Misalkan setelah tombol baru dipasang, persentase orang yang menonton video sampai habis naik dari 30% menjadi 32%. Apakah tombolnya berhasil? Belum tentu. Mungkin minggu itu ada video yang sedang viral. Mungkin pengguna yang kebetulan mendapat tombol baru memang lebih aktif. Atau mungkin selisih 2 poin itu hanya naik-turun biasa.</p>\n<p>Uji A/B menjawab masalah ini dengan dua cara: membagi pengguna secara acak, dan mengukur seberapa besar selisih yang bisa muncul karena kebetulan saja.</p>\n<p class=\"note\">Platform besar menjalankan banyak eksperimen sekaligus dengan metode yang lebih canggih. Angka di halaman ini adalah ilustrasi.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa pengguna harus dibagi secara acak?",
+     "t1"
+    ],
+    [
+     "Bagaimana membandingkan dua kelompok?",
+     "t2"
+    ],
+    [
+     "Seberapa besar selisih yang bisa muncul karena kebetulan?",
+     "t3"
+    ],
+    [
+     "Kapan selisih boleh dianggap nyata?",
+     "t4"
+    ],
+    [
+     "Bisakah uji A/B tertipu?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari penjual martabak yang mencoba resep baru",
+   "lead": "Kita belum memakai rumus. Bayangkan penjual martabak yang ingin tahu apakah resep adonan barunya lebih disukai.",
+   "langkah": [
+    {
+     "label": "Bagi acak",
+     "judul": "Siapa yang mencicipi resep baru harus ditentukan dengan undian",
+     "isi": "<p>Kalau penjual memberikan resep baru hanya kepada pelanggan setianya, tentu banyak yang kembali membeli. Tapi itu karena mereka memang pelanggan setia, bukan karena resepnya lebih enak. Hasilnya tidak bisa dipercaya.</p>\n<p>Cara yang adil: setiap pembeli diundi dengan lempar koin. Angka dapat resep lama (kelompok A), gambar dapat resep baru (kelompok B). Dengan undian, pelanggan setia, pembeli baru, yang lapar, dan yang iseng tersebar rata di kedua kelompok. Satu-satunya perbedaan yang tersisa adalah resepnya.</p>",
+     "tanya": [
+      "bagaimana aplikasi melakukan undian ini?",
+      "Biasanya dengan nomor akun. Misalnya akun bernomor ganjil masuk A, genap masuk B, atau dengan pengacak yang setara. Pengguna tidak diberi tahu, supaya perilakunya tetap alami."
+     ]
+    },
+    {
+     "label": "Hitung",
+     "judul": "Hitung berapa persen yang kembali di setiap kelompok",
+     "isi": "<p>Setelah beberapa hari, penjual menghitung: dari pembeli resep lama, berapa persen yang kembali? Dari pembeli resep baru, berapa persen? Di aplikasi, yang dihitung misalnya persentase pengguna yang menonton video sampai habis.</p>\n<p>Di contoh ini setiap kelompok berisi 2.000 pengguna. Tombol baru di kelompok B sebenarnya menaikkan angka dari 30% ke 32%. Tekan tombolnya beberapa kali dan perhatikan selisih yang muncul:</p><canvas aria-label=\"Hasil eksperimen A dan B\" height=\"200\" id=\"eC\" width=\"720\"></canvas>\n<div class=\"ctrl\"><button class=\"btn pri\" id=\"eRun\">Jalankan eksperimen</button></div>\n<div class=\"kv\" id=\"eOut\"></div>",
+     "tanya": [
+      "kenapa selisihnya berubah setiap kali dijalankan?",
+      "Karena setiap kali, orang yang terundi berbeda. Kadang B kebetulan dapat lebih banyak orang yang memang suka menonton sampai habis, kadang lebih sedikit. Naik-turun inilah yang harus dipisahkan dari pengaruh tombolnya."
+     ]
+    },
+    {
+     "label": "Andai tidak ada beda",
+     "judul": "Bayangkan dua resep yang sebenarnya sama persis",
+     "isi": "<p>Untuk tahu seberapa besar selisih yang bisa muncul karena kebetulan, bayangkan penjual membuat dua adonan dari resep yang sama persis, lalu menamainya A dan B. Persentase pembeli yang kembali tetap tidak akan persis sama. Kadang A unggul 1 poin, kadang B unggul 2 poin, hanya karena undian.</p>\n<p>Kita bisa menyimulasikan dunia \"tidak ada beda\" ini 1.000 kali. Sebaran selisihnya berbentuk lonceng di sekitar nol. Garis oranye adalah selisih yang benar-benar kita amati:</p><canvas aria-label=\"Sebaran selisih jika hipotesis nol benar\" height=\"240\" id=\"nC\" width=\"720\"></canvas>",
+     "tanya": [
+      "kenapa harus membayangkan dunia yang tidak ada beda?",
+      "Karena di dunia itu kita tahu persis seberapa besar selisih yang wajar karena kebetulan. Kalau selisih yang kita amati jauh lebih besar dari yang wajar di dunia itu, kemungkinan besar kita tidak sedang hidup di dunia itu: resepnya memang berbeda."
+     ]
+    },
+    {
+     "label": "Seberapa langka",
+     "judul": "Ukur seberapa langka hasil kita di dunia tanpa beda",
+     "isi": "<p>Sekarang hitung: dari 1.000 simulasi dunia tanpa beda, berapa kali muncul selisih sebesar yang kita amati atau lebih besar lagi? Kalau hampir tidak pernah, misalnya kurang dari 5 dari 100, kita cukup yakin bahwa selisih itu bukan kebetulan. Angka \"seberapa langka\" ini disebut <b>p-value</b>.</p><div class=\"kv\" id=\"pOut\"></div>",
+     "tanya": [
+      "kalau p-value 0,03, apakah artinya 97% pasti resep B lebih enak?",
+      "Bukan. p-value 0,03 artinya: kalau sebenarnya tidak ada beda, selisih sebesar ini hanya muncul sekitar 3 dari 100 kali. Ia mengukur seberapa langka hasilnya, bukan peluang bahwa B lebih baik."
+     ]
+    },
+    {
+     "label": "Waspada",
+     "judul": "Kebetulan kadang terlihat seperti kemenangan",
+     "isi": "<p>Kalau batasnya 5 dari 100, berarti kira-kira 1 dari 20 uji dengan dua resep yang sama persis tetap akan terlihat \"menang\". Coba jalankan 100 uji di mana A dan B sebenarnya identik (disebut uji A/A):</p><canvas aria-label=\"100 uji A/A\" height=\"130\" id=\"aaC\" width=\"720\"></canvas>\n<div class=\"ctrl\"><button class=\"btn\" id=\"aaRun\">Jalankan 100 uji A/A</button></div>\n<p class=\"small mute\" id=\"aaOut\"></p><p>Karena itu tim yang baik menentukan jumlah pengguna dan lama uji sejak awal, dan tidak berhenti begitu melihat angka yang menyenangkan.</p>",
+     "tanya": [
+      "apa salahnya mengintip hasil setiap hari?",
+      "Setiap kali mengintip, ada peluang 5% melihat kemenangan palsu. Kalau mengintip 20 kali lalu berhenti begitu terlihat menang, peluang tertipu jadi jauh lebih besar dari 5%."
+     ]
+    }
+   ],
+   "perlu": "<p>Angka di aplikasi selalu naik-turun, bahkan tanpa perubahan apa pun. Tanpa pembagian acak, kita tidak bisa memisahkan pengaruh fitur dari perbedaan penggunanya. Tanpa p-value, kita tidak bisa membedakan selisih yang nyata dari selisih yang muncul karena kebetulan. Uji A/B memberi keduanya, sehingga keputusan merilis fitur didasarkan pada bukti, bukan selera tim.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita penjual martabak tadi punya nama resmi di statistika: eksperimen acak, hipotesis nol, statistik uji, p-value, dan tingkat signifikansi.",
+   "istilah": [
+    [
+     "Undian lempar koin",
+     "randomisasi",
+     "–"
+    ],
+    [
+     "Resep lama dan resep baru",
+     "kelompok kontrol dan perlakuan",
+     "A, B"
+    ],
+    [
+     "Persentase yang kembali",
+     "proporsi",
+     "p̂"
+    ],
+    [
+     "Dunia di mana resep sama saja",
+     "hipotesis nol",
+     "H₀"
+    ],
+    [
+     "Selisih diukur dengan satuan naik-turun wajar",
+     "statistik uji z",
+     "z"
+    ],
+    [
+     "Seberapa langka hasil kita di dunia H₀",
+     "p-value",
+     "p"
+    ],
+    [
+     "Batas \"cukup langka\"",
+     "tingkat signifikansi",
+     "α = 0,05"
+    ],
+    [
+     "Kemenangan palsu",
+     "positif palsu, galat tipe I",
+     "–"
+    ],
+    [
+     "Peluang uji menangkap efek yang memang ada",
+     "power",
+     "1 − β"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dari selisih ke keputusan",
+     "html": "<svg viewBox=\"0 0 560 200\" role=\"img\" aria-label=\"Alur uji A/B\" style=\"width:100%;max-width:600px\">\n<g font-family=\"Inter,sans-serif\" font-size=\"13\" fill=\"#13315C\" text-anchor=\"middle\">\n<rect x=\"10\" y=\"60\" width=\"110\" height=\"70\" rx=\"12\" fill=\"#F3F4F6\" stroke=\"#6B7280\"/><text x=\"65\" y=\"90\">Bagi acak</text><text x=\"65\" y=\"108\">A dan B</text>\n<rect x=\"150\" y=\"60\" width=\"110\" height=\"70\" rx=\"12\" fill=\"#F3F4F6\" stroke=\"#6B7280\"/><text x=\"205\" y=\"90\">Hitung</text><text x=\"205\" y=\"108\">p̂A dan p̂B</text>\n<rect x=\"290\" y=\"60\" width=\"110\" height=\"70\" rx=\"12\" fill=\"#DBEAFE\" stroke=\"#2563EB\"/><text x=\"345\" y=\"90\">Ubah selisih</text><text x=\"345\" y=\"108\">menjadi z</text>\n<rect x=\"430\" y=\"60\" width=\"120\" height=\"70\" rx=\"12\" fill=\"#FEF3C7\" stroke=\"#F59E0B\"/><text x=\"490\" y=\"90\">p &lt; 0,05?</text><text x=\"490\" y=\"108\">rilis : tunggu</text>\n<g stroke=\"#13315C\" stroke-width=\"2\" fill=\"none\"><path d=\"M120 95h26\"/><path d=\"M260 95h26\"/><path d=\"M400 95h26\"/></g>\n<text x=\"345\" y=\"160\" fill=\"#6B7280\">z = berapa kali selisihnya dibanding naik-turun wajar</text>\n</g></svg>",
+     "ket": "Uji A/B selalu mengikuti empat langkah ini. Bagian yang paling sering dilupakan adalah langkah pertama: tanpa pembagian acak, angka di langkah berikutnya tidak bisa dipercaya."
+    }
+   ],
+   "rumus": [
+    [
+     "Proporsi gabungan",
+     "\\[ \\hat{p} = \\frac{x_A + x_B}{n_A + n_B} \\]",
+     "<p>Di dunia H₀, A dan B sama saja, jadi kita gabungkan keduanya untuk menaksir angka bersama. x adalah banyaknya pengguna yang menonton sampai habis, n adalah banyaknya pengguna.</p>"
+    ],
+    [
+     "Statistik uji z",
+     "\\[ z = \\frac{\\hat{p}_B - \\hat{p}_A}{\\sqrt{\\hat{p}(1-\\hat{p})\\left(\\frac{1}{n_A}+\\frac{1}{n_B}\\right)}} \\]",
+     "<p>Pembilang adalah selisih yang kita amati. Penyebut adalah besar naik-turun wajar di dunia H₀. Jadi z menyatakan \"selisih kita berapa kali naik-turun wajar\". Contoh: 30% dan 32% dengan 2.000 orang per kelompok memberi penyebut sekitar 1,46 poin, jadi z ≈ 2 ÷ 1,46 ≈ 1,37.</p>"
+    ],
+    [
+     "p-value",
+     "\\[ p = P(|Z| \\ge |z| \\mid H_0) \\]",
+     "<p>Peluang mendapat z sejauh ini atau lebih jauh, kalau H₀ benar. Untuk z = 1,37 p-value-nya sekitar 0,17, belum cukup langka. Untuk z = 2,05 p-value-nya sekitar 0,04, di bawah batas 0,05.</p><p>Perhatikan: dengan efek yang sama, menambah pengguna memperkecil penyebut, sehingga z membesar. Efek kecil butuh banyak pengguna untuk terbukti.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Pengacakan benar.",
+     "Kalau kelompok B kebetulan berisi pengguna yang lebih aktif, hasilnya bias."
+    ],
+    [
+     "Pengguna tidak saling memengaruhi.",
+     "Di media sosial, pengguna di A dan B saling berinteraksi, sehingga asumsi ini bisa dilanggar."
+    ],
+    [
+     "Jumlah pengguna ditentukan di awal.",
+     "Mengintip hasil setiap jam lalu berhenti saat p < 0,05 membuat kemenangan palsu jauh lebih sering."
+    ],
+    [
+     "Signifikan belum tentu penting.",
+     "Dengan jutaan pengguna, selisih 0,1 poin pun bisa signifikan, tapi belum tentu sebanding dengan biaya membuat fiturnya."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Jadi tim produk",
+   "lead": "Di sini kamu bisa melihat sesuatu yang di dunia nyata tersembunyi: efek sebenarnya dari fitur B. Atur efek itu dan jumlah pengguna per kelompok, lalu lihat apakah uji A/B berhasil mendeteksinya. Angka dasar kelompok A adalah 30%.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Hasil uji A/B dengan interval kepercayaan\" height=\"380\" id=\"dC\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Pengguna per kelompok <output id=\"dnO\"></output><input id=\"dn\" max=\"100\" min=\"0\" type=\"range\" value=\"50\"/></label><label>Efek sebenarnya fitur B <output id=\"deO\"></output><input id=\"de\" max=\"50\" min=\"0\" type=\"range\" value=\"15\"/></label></div>\n<div class=\"ctrl\"><button class=\"btn pri\" id=\"dRun\">Jalankan 1 uji</button><button class=\"btn\" id=\"dRun100\">Jalankan 100 uji</button></div>\n<div class=\"kv\"><div><b id=\"dA\">–</b><span>A (kontrol)</span></div><div><b class=\"bl\" id=\"dB\">–</b><span>B (fitur baru)</span></div><div><b class=\"or\" id=\"dP\">–</b><span>p-value</span></div></div>\n<div class=\"verdict\" id=\"dv\"><div class=\"n\" id=\"dvn\">–</div><div id=\"dvt\">Tekan \"Jalankan 1 uji\".</div></div><p class=\"small mute\" id=\"dPow\"></p></div></div>",
+   "coba": [
+    [
+     "Biarkan 3.200 pengguna per kelompok dan efek +1,5 poin. Tekan Jalankan 100 uji.",
+     "Fitur B memang lebih baik. Dari 100 uji, berapa yang akan berhasil membuktikannya?",
+     "<p>Hanya sekitar 20 sampai 30 dari 100. Sebagian besar uji berkata \"belum terbukti\", padahal fitur B memang lebih baik.</p><p><b>Artinya:</b> persentase uji yang berhasil menangkap efek yang memang ada disebut power. Dengan sampel kecil dan efek kecil, power-nya rendah, dan fitur bagus bisa dibuang karena tidak terbukti.</p>"
+    ],
+    [
+     "Naikkan pengguna menjadi 18.000 per kelompok, efek tetap +1,5 poin. Jalankan 100 uji lagi.",
+     "Berapa banyak uji yang sekarang berhasil?",
+     "<p>Sekitar 85 sampai 90 dari 100. Garis-garis rentang di grafik juga jauh lebih pendek.</p><p><b>Artinya:</b> dengan lebih banyak pengguna, naik-turun karena kebetulan mengecil, sehingga efek yang sama lebih mudah dibedakan dari kebetulan. Inilah alasan tim menghitung jumlah pengguna yang dibutuhkan sebelum uji dimulai.</p>"
+    ],
+    [
+     "Geser efek ke 0 (fitur B tidak berpengaruh sama sekali). Jalankan 100 uji.",
+     "Kalau fiturnya tidak berpengaruh, apakah masih ada uji yang menyatakan B menang?",
+     "<p>Ya, biasanya 2 sampai 3 uji menyatakan B menang, dan kira-kira sebanyak itu juga menyatakan B kalah. Totalnya sekitar 5 dari 100.</p><p><b>Artinya:</b> batas 0,05 berarti kita sengaja menerima risiko tertipu sekitar 5% dari waktu. Satu uji yang \"menang\" belum cukup. Hasil yang kuat sebaiknya bisa diulang.</p>"
+    ],
+    [
+     "Atur pengguna ke 100.000 per kelompok dan efek +0,5 poin. Jalankan 100 uji.",
+     "Efeknya sangat kecil. Apakah uji masih bisa mendeteksinya?",
+     "<p>Sering bisa, sekitar dua pertiga uji menyatakan signifikan.</p><p><b>Artinya:</b> dengan pengguna yang sangat banyak, selisih yang sangat kecil pun bisa signifikan. Signifikan artinya \"mungkin bukan kebetulan\", bukan \"besar\" atau \"penting\". Tim tetap harus menilai apakah naik 0,5 poin itu sepadan.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke tombol \"Tonton lagi\" yang hanya muncul di HP-mu. Kamu sedang berada di kelompok B sebuah eksperimen acak. Setelah cukup banyak pengguna ikut, tim akan membandingkan angka kedua kelompok dan bertanya: seberapa langka selisih ini kalau sebenarnya tombolnya tidak berpengaruh? Kalau cukup langka, tombolnya dirilis untuk semua orang. Lain kali kamu membaca klaim \"terbukti meningkatkan\", tanyakan tiga hal: dibagi acak atau tidak, berapa banyak orangnya, dan seberapa besar selisihnya.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Pembagian acak adalah kuncinya",
+     "Dengan undian, satu-satunya perbedaan sistematis antara A dan B adalah fiturnya."
+    ],
+    [
+     "p-value mengukur kebetulan",
+     "Ia menjawab: seberapa langka selisih ini kalau sebenarnya tidak ada beda? Bukan peluang bahwa B lebih baik."
+    ],
+    [
+     "Jumlah pengguna menentukan",
+     "Efek kecil butuh banyak pengguna. Dengan sampel kecil, fitur yang bagus bisa tampak tidak terbukti."
+    ],
+    [
+     "Signifikan belum tentu penting",
+     "Sekitar 1 dari 20 uji tanpa beda tetap tampak menang, dan selisih kecil bisa signifikan kalau penggunanya jutaan."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📱 Fitur aplikasi",
+     "Tata letak, tombol, dan notifikasi diuji sebelum dirilis ke semua orang."
+    ],
+    [
+     "🛍️ Toko online",
+     "Foto produk, harga ongkir, dan tombol beli diuji untuk menaikkan pembelian."
+    ],
+    [
+     "📰 Judul berita",
+     "Dua judul diuji untuk melihat mana yang lebih banyak dibaca."
+    ],
+    [
+     "📧 Email promosi",
+     "Subjek email diuji ke sebagian pelanggan sebelum dikirim ke semua."
+    ],
+    [
+     "💊 Uji klinis obat",
+     "Prinsip yang sama: kelompok acak, plasebo, dan uji signifikansi."
+    ],
+    [
+     "🎓 Pendidikan",
+     "Metode belajar baru dibandingkan dengan metode lama di kelas acak."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan saat membaca klaim \"terbukti\"",
+   "lakukan": [
+    "Tanyakan: apakah kelompoknya <b>dibagi acak</b>?",
+    "Tanyakan: berapa <b>ukuran sampelnya</b>? Sampel kecil mudah menipu.",
+    "Ingat: <b>signifikan</b> secara statistik belum tentu besar atau penting.",
+    "Waspadai klaim dari satu uji saja. Hasil yang kuat biasanya bisa diulang."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_11_ab.py",
+  "h1": "Jalankan <span class=\"hl\">uji A/B</span> dengan Python",
+  "sub": "Kita akan membagi 20.000 pengguna secara acak, menghitung persentase klik di setiap kelompok, menjalankan uji z dua proporsi, lalu mengambil keputusan. Setiap langkah disertai keluarannya.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana tahu sebuah perubahan benar-benar berpengaruh, bukan kebetulan? Sekarang kita buktikan dengan kode. Karena kita yang membuat datanya, kita tahu efek sebenarnya (10,0% menjadi 10,8%) dan bisa mengecek apakah uji kita menemukannya.",
+  "sederhana": "Platform menguji banyak metrik sekaligus dan memakai koreksi untuk uji berulang. Kita menguji satu metrik: apakah pengguna mengklik.",
+  "alat": [
+   [
+    "numpy",
+    "simulasi pengguna dan klik"
+   ],
+   [
+    "scipy",
+    "distribusi normal untuk p-value"
+   ]
+  ],
+  "data": "Data dibuat oleh kode. Kita menyetel tingkat klik asli A = 10,0% dan B = 10,8%. Platform sungguhan tidak tahu angka ini; ia hanya melihat klik yang terjadi.",
+  "data_singkat": "20.000 pengguna simulasi, peluang klik asli 10,0% (A) dan 10,8% (B)",
+  "ringkas": "Bagi 20.000 pengguna secara acak, hitung persentase klik A dan B, jalankan uji z dua proporsi, lalu putuskan rilis atau tidak.",
+  "alur": [
+   "acak A/B",
+   "tingkat klik",
+   "z & p-value",
+   "rilis?"
+  ],
+  "asumsi": [
+   [
+    "Pengacakan benar.",
+    "Jika grup B kebetulan berisi pengguna yang lebih aktif, hasilnya bias."
+   ],
+   [
+    "Pengguna saling bebas.",
+    "Di media sosial, pengguna saling memengaruhi, jadi asumsi ini bisa dilanggar."
+   ],
+   [
+    "Ukuran sampel ditentukan di awal.",
+    "Mengintip hasil setiap jam lalu berhenti saat p < 0,05 membuat \"kemenangan palsu\" lebih sering."
+   ],
+   [
+    "Signifikan belum tentu penting.",
+    "Selisih 0,1% bisa signifikan dengan jutaan pengguna, tetapi tidak sebanding dengan biaya membuat fiturnya."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Bagi pengguna secara acak",
+    "isi": "<p><code>rng.choice</code> mengundi setiap pengguna ke A atau B. Lalu kita simulasikan apakah setiap pengguna mengklik, dengan peluang asli 10,0% untuk A dan 10,8% untuk B. Di dunia nyata peluang asli ini tidak diketahui. Langkah ini belum mencetak apa pun.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung angka setiap kelompok",
+    "isi": "<p>Kita hitung banyaknya pengguna dan persentase klik di setiap kelompok.</p>",
+    "keluaran": "A: 9.72% dari 10072  |  B: 10.60% dari 9928",
+    "baca": "<p><b>Cara membacanya.</b> Karena diundi, ukuran kelompoknya tidak persis sama (10.072 dan 9.928). B unggul 0,88 poin. Pertanyaannya: apakah selisih ini lebih besar dari naik-turun wajar?</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "Uji z dua proporsi",
+    "isi": "<p>Kita hitung proporsi gabungan (anggap H₀ benar), galat baku selisihnya, lalu z dan p-value dua arah dengan <code>norm.cdf</code>.</p>",
+    "keluaran": "z = 2.05, p-value = 0.0402",
+    "baca": "<p><b>Cara membacanya.</b> Selisihnya 2,05 kali naik-turun wajar. Kalau sebenarnya tidak ada beda, selisih sejauh ini hanya muncul sekitar 4 dari 100 kali (p = 0,040).</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "Ambil keputusan",
+    "isi": "<p>Bandingkan p-value dengan batas 0,05 yang ditentukan sebelum uji dimulai.</p>",
+    "keluaran": "Rilis B",
+    "baca": "<p><b>Cara membacanya.</b> 0,040 lebih kecil dari 0,05, jadi B dirilis. Perhatikan tipisnya: dengan pengguna lebih sedikit, hasil yang sama bisa saja berakhir \"belum terbukti\".</p>"
+   }
+  ],
+  "hasil": "<p>Tombol B unggul 0,88 poin persen dengan <b>z = 2,05</b> dan <b>p-value = 0,040</b>. Karena di bawah 0,05, selisih ini dianggap nyata dan B dirilis.</p><p>Coba ubah <code>n</code> menjadi 5.000 lalu jalankan lagi. Efek aslinya sama, tapi p-value akan sering di atas 0,05, karena naik-turun kebetulan menjadi lebih besar.</p>",
+  "keluaran_penuh": "A: 9.72% dari 10072  |  B: 10.60% dari 9928\nz = 2.05, p-value = 0.0402\nRilis B",
+  "waktu": "0,7",
+  "grafik": null
+ }
+}

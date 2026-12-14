@@ -1,0 +1,367 @@
+{
+ "template": "standar",
+ "no": 23,
+ "judul": "Bagaimana paylater menentukan limit kreditmu?",
+ "bidang": "Ekonomi dan keuangan",
+ "konsep": "Regresi logistik, fungsi sigmoid, rasio odds, AUC",
+ "title": "Bagaimana Paylater Menentukan Limit Kreditmu?",
+ "desc": "Kenapa dua orang bergaji sama bisa mendapat limit paylater yang sangat berbeda? Dijelaskan pelan-pelan lewat regresi logistik, fungsi sigmoid, dan rasio odds.",
+ "sumber": "Fungsi logistik: Verhulst (1838); regresi logistik: Cox (1958). Koefisien dan data peminjam di halaman ini adalah simulasi. Bukan saran keuangan.",
+ "kerja": {
+  "hook": {
+   "h1": "Gajimu sama dengan temanmu, tapi <span class=\"hl\">limit paylater-mu jauh berbeda</span>.",
+   "cerita": "<p>Kamu dan temanmu sama-sama mendaftar paylater di aplikasi belanja. Gaji kalian sama. Tapi kamu mendapat limit belasan juta, sedangkan temanmu hanya beberapa ratus ribu, atau malah ditolak. Kalian bingung: apa yang dilihat aplikasi, kalau bukan gaji?</p>\n<p>Tidak ada petugas yang mewawancarai kalian. Keputusan itu keluar dalam hitungan detik. Bagaimana aplikasi menghitungnya?</p>",
+   "hero_svg": "<g class=\"ink\"><circle cx=\"110\" cy=\"110\" r=\"30\"></circle><path d=\"M70 200 q40 -50 80 0\"></path><circle cx=\"110\" cy=\"290\" r=\"30\"></circle><path d=\"M70 380 q40 -50 80 0\"></path></g>\n<g class=\"ink thin\"><path d=\"M220 360 H520 M220 360 V60\"></path></g>\n<g class=\"acc\"><path d=\"M230 350 C 330 350 340 80 510 70\"></path></g>\n<text class=\"hand sm\" x=\"180\" y=\"120\">Rp6 jt</text><text class=\"hand sm\" x=\"180\" y=\"300\">Rp6 jt</text><text class=\"hand acc-t\" x=\"390\" y=\"110\">P(gagal)</text>",
+   "hero_alt": "Sketsa: dua orang dengan gaji sama, kurva S sigmoid, dan dua limit berbeda",
+   "stats": [
+    [
+     "0-1",
+     "fungsi sigmoid mengubah skor berapa pun menjadi peluang antara 0 dan 1",
+     "Fungsi logistik"
+    ],
+    [
+     "4",
+     "variabel di model contoh: gaji, umur akun, riwayat telat, rasio cicilan",
+     "Simulasi StatVille"
+    ],
+    [
+     "1,3% vs 46%",
+     "peluang gagal bayar dua pemohon bergaji sama di simulasi bagian 2",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana memperkirakan peluang seseorang gagal membayar, dari banyak petunjuk sekaligus?",
+   "lead": "Memberi pinjaman selalu berisiko: sebagian peminjam akan gagal membayar. Layanan kredit ingin tetap melayani sebanyak mungkin orang, tapi dengan limit yang sesuai risikonya.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Layanan kredit punya catatan ribuan peminjam lama: gaji, berapa lama akunnya, berapa kali telat bayar, berapa besar cicilan lainnya, dan apakah akhirnya lancar atau gagal bayar. Dari catatan itu, ia ingin menghitung satu angka untuk pemohon baru: seberapa besar peluang orang ini gagal bayar?</p>\n<p>Masalahnya, petunjuknya banyak dan saling tarik: gaji besar menurunkan risiko, tapi sering telat menaikkannya. Semua petunjuk itu harus digabung menjadi satu peluang, dan peluang selalu harus berada di antara 0 dan 100%.</p>\n<p class=\"note\">Model penilaian kredit sungguhan dirahasiakan dan diawasi regulator. Halaman ini menjelaskan prinsip umumnya secara sederhana dengan angka ilustrasi. Halaman ini bukan saran keuangan.</p>",
+   "pertanyaan": [
+    [
+     "Petunjuk apa saja yang dipakai selain gaji?",
+     "t1"
+    ],
+    [
+     "Bagaimana banyak petunjuk digabung menjadi satu skor?",
+     "t2"
+    ],
+    [
+     "Bagaimana skor diubah menjadi peluang 0 sampai 100%?",
+     "t3"
+    ],
+    [
+     "Seberapa besar pengaruh satu kali telat bayar?",
+     "t4"
+    ],
+    [
+     "Bagaimana peluang diubah menjadi limit?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari pemilik warung yang memberi kasbon",
+   "lead": "Kita belum memakai rumus. Bayangkan pemilik warung di kampungmu yang sudah bertahun-tahun memberi kasbon (utang belanja) kepada tetangga.",
+   "langkah": [
+    {
+     "label": "Petunjuk",
+     "judul": "Pemilik warung mengingat banyak hal, bukan hanya penghasilan",
+     "isi": "<p>Saat tetangga minta kasbon, pemilik warung tidak hanya bertanya \"kerja di mana?\". Ia juga ingat: sudah berapa lama orang ini jadi pelanggan, pernah telat bayar atau tidak, dan apakah orang ini sedang punya banyak utang di warung lain.</p>\n<p>Layanan paylater memakai petunjuk yang mirip: gaji, umur akun, riwayat telat bayar, dan besar cicilan lain dibanding gaji.</p>",
+     "tanya": [
+      "apakah semua petunjuk sama pentingnya?",
+      "Tidak. Dari catatan peminjam lama, terlihat bahwa riwayat telat dan cicilan yang berat jauh lebih berpengaruh daripada umur akun. Bobot setiap petunjuk dipelajari dari data."
+     ]
+    },
+    {
+     "label": "Menimbang",
+     "judul": "Setiap petunjuk menambah atau mengurangi rasa was-was",
+     "isi": "<p>Pemilik warung menimbang di kepalanya: \"Gajinya lumayan, itu menenangkan. Tapi bulan lalu telat dua kali, itu bikin was-was. Cicilannya di tempat lain juga banyak, makin was-was.\" Setiap petunjuk menggeser rasa was-was naik atau turun, dengan bobot yang berbeda-beda.</p>\n<p>Model melakukan hal yang sama dengan angka: setiap petunjuk dikali bobotnya, lalu semuanya dijumlahkan menjadi satu <b>skor risiko</b>. Telat dan cicilan berat menaikkan skor, gaji besar dan akun lama menurunkannya.</p>",
+     "tanya": [
+      "skornya bisa berapa saja?",
+      "Bisa negatif, bisa positif, bisa sangat besar. Karena itu skor belum bisa dibaca sebagai peluang. Langkah berikutnya mengubahnya."
+     ]
+    },
+    {
+     "label": "Kurva S",
+     "judul": "Rasa was-was tidak naik tanpa batas",
+     "isi": "<p>Untuk tetangga yang sangat bisa dipercaya, tambahan sedikit was-was hampir tidak mengubah keputusan: tetap aman. Untuk tetangga yang sudah sangat meragukan, tambahan was-was juga tidak banyak mengubah: tetap ditolak. Perubahan besar terjadi di tengah, untuk orang yang \"tanggung\".</p>\n<p>Bentuk seperti ini, landai di kedua ujung dan curam di tengah, disebut <b>kurva S</b> atau <b>fungsi sigmoid</b>. Kurva ini mengubah skor berapa pun menjadi peluang antara 0 dan 100%.</p>",
+     "tanya": [
+      "kenapa tidak memakai garis lurus saja?",
+      "Garis lurus bisa menghasilkan peluang 120% atau −30%, yang tidak masuk akal. Kurva S selalu berada di antara 0 dan 100%."
+     ]
+    },
+    {
+     "label": "Kali lipat",
+     "judul": "Satu kali telat bisa melipatgandakan peluang",
+     "isi": "<p>Ada cara mudah membaca pengaruh setiap petunjuk: lihat berapa kali lipat ia mengubah perbandingan \"gagal banding lancar\". Di model contoh di demo, setiap satu kali telat bayar membuat perbandingan itu kira-kira dua kali lipat. Dari 1,2% menjadi 2,3%, lalu 4,6%, lalu sekitar 9%.</p>\n<p>Perbandingan \"gagal banding lancar\" ini disebut <b>odds</b>, dan \"berapa kali lipat\" disebut <b>rasio odds</b>.</p>",
+     "tanya": [
+      "kenapa memakai odds, bukan peluang langsung?",
+      "Karena di model ini setiap petunjuk mengubah odds dengan kali lipat yang tetap, di mana pun posisimu. Peluangnya sendiri berubah tidak tetap, kadang naik sedikit, kadang naik banyak, mengikuti kurva S."
+     ]
+    },
+    {
+     "label": "Limit",
+     "judul": "Peluang diubah menjadi limit dengan aturan bertingkat",
+     "isi": "<p>Pemilik warung punya aturan: \"Yang sangat bisa dipercaya boleh kasbon banyak, yang lumayan boleh sedikit, yang meragukan tidak usah dulu.\" Layanan kredit juga membuat tingkatan. Misalnya peluang gagal di bawah 5% mendapat limit 2 kali gaji, di bawah 15% satu kali gaji, di bawah 30% sepertiga gaji, dan selebihnya ditolak.</p>",
+     "tanya": [
+      "siapa yang menentukan batas 5%, 15%, dan 30% itu?",
+      "Perusahaan, sesuai kebijakan bisnis dan aturan regulator. Statistika memberi peluangnya, manusia yang memilih batasnya, sama seperti ambang filter di topik 08."
+     ]
+    }
+   ],
+   "perlu": "<p>Petugas tidak mungkin mewawancarai jutaan pemohon, dan penilaian manusia juga bisa tidak konsisten. Regresi logistik memberi cara yang terukur untuk menggabungkan banyak petunjuk menjadi satu peluang, dengan bobot yang dipelajari dari data peminjam lama. Hasilnya juga bisa dijelaskan: setiap petunjuk punya rasio odds yang menunjukkan seberapa besar pengaruhnya.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita kasbon warung tadi punya nama resmi di statistika dan ekonomi: variabel penjelas, kombinasi linear, fungsi sigmoid, regresi logistik, odds, dan rasio odds.",
+   "istilah": [
+    [
+     "Gagal bayar atau lancar",
+     "variabel respons biner",
+     "y ∈ {0, 1}"
+    ],
+    [
+     "Petunjuk: gaji, umur akun, telat, cicilan",
+     "variabel penjelas",
+     "x"
+    ],
+    [
+     "Bobot setiap petunjuk",
+     "koefisien",
+     "b"
+    ],
+    [
+     "Jumlah semua petunjuk berbobot",
+     "kombinasi linear, skor",
+     "z"
+    ],
+    [
+     "Kurva S",
+     "fungsi sigmoid (logistik)",
+     "σ(z)"
+    ],
+    [
+     "Perbandingan gagal banding lancar",
+     "odds",
+     "p/(1 − p)"
+    ],
+    [
+     "Berapa kali lipat odds berubah",
+     "rasio odds",
+     "e<sup>b</sup>"
+    ],
+    [
+     "Seberapa baik model mengurutkan risiko",
+     "AUC",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Titik gagal dan lancar, kurva S di antaranya",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink thin\"><path d=\"M40 260 H430\"/><circle cx=\"70\" cy=\"250\" r=\"5\"/><circle cx=\"110\" cy=\"250\" r=\"5\"/><circle cx=\"150\" cy=\"250\" r=\"5\"/><circle cx=\"220\" cy=\"250\" r=\"5\"/><circle cx=\"260\" cy=\"50\" r=\"5\"/><circle cx=\"330\" cy=\"50\" r=\"5\"/><circle cx=\"370\" cy=\"50\" r=\"5\"/><circle cx=\"200\" cy=\"50\" r=\"5\"/></g>\n<g class=\"acc\"><path d=\"M50 248 C 180 248 220 60 420 52\"/></g><text x=\"100\" y=\"40\" class=\"hand sm\">gagal bayar</text><text x=\"330\" y=\"240\" class=\"hand sm\">lancar</text></svg></div>",
+     "ket": "Peminjam lancar di garis bawah, gagal bayar di garis atas. Kurva S menunjukkan peluang gagal bayar yang naik seiring skor risiko."
+    }
+   ],
+   "rumus": [
+    [
+     "Skor risiko",
+     "\\[ z = b_0 + b_1\\,\\text{gaji} + b_2\\,\\text{umur akun} + b_3\\,\\text{telat} + b_4\\,\\text{rasio cicilan} \\]",
+     "<p>Model di demo bagian 05 memakai koefisien ilustrasi: z = −2,2 − 0,25 × gaji (juta) − 0,03 × umur akun (bulan) + 0,7 × telat + 3,5 × rasio cicilan. Contoh Rina: gaji 6, akun 36 bulan, tidak pernah telat, cicilan 10%: z = −2,2 − 1,5 − 1,08 + 0 + 0,35 = −4,43.</p>"
+    ],
+    [
+     "Fungsi sigmoid",
+     "\\[ P(\\text{gagal}) = \\frac{1}{1 + e^{-z}} \\]",
+     "<p>Untuk z = −4,43: P = 1 ÷ (1 + e<sup>4,43</sup>) ≈ 1,2%. Untuk z = 0: P = 50%. Skor berapa pun selalu menghasilkan peluang antara 0 dan 1.</p>"
+    ],
+    [
+     "Rasio odds",
+     "\\[ \\frac{\\text{odds setelah } x \\text{ naik 1}}{\\text{odds sebelum}} = e^{b} \\]",
+     "<p>Untuk telat bayar, b = 0,7, jadi e<sup>0,7</sup> ≈ 2,0. Setiap satu kali telat membuat odds gagal bayar dua kali lipat. Di kode Python bagian 07, rasio odds dihitung per kenaikan satu simpangan baku: telat 1,80 dan rasio cicilan 1,91 menaikkan risiko, gaji 0,50 dan umur akun 0,63 menurunkannya.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Pengaruh setiap petunjuk dianggap terpisah dan tetap.",
+     "Padahal telat bayar mungkin jauh lebih berbahaya bagi yang bergaji kecil. Model sederhana tidak menangkap ini."
+    ],
+    [
+     "Masa lalu dianggap mirip masa depan.",
+     "Kehilangan pekerjaan, sakit, atau krisis ekonomi bisa mengubah risiko seseorang dengan cepat."
+    ],
+    [
+     "Data lama bisa membawa ketidakadilan.",
+     "Kalau kelompok tertentu dulu jarang diberi pinjaman, model punya sedikit contoh tentang mereka dan bisa menilai mereka secara tidak adil. Karena itu ada aturan tentang petunjuk apa yang boleh dipakai."
+    ],
+    [
+     "Peluang bukan kepastian.",
+     "Peluang 5% berarti sekitar 5 dari 100 orang dengan profil serupa gagal bayar, bukan bahwa kamu pasti lancar."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Hitung peluang dan limit pemohon",
+   "lead": "Atur profil pemohon dan lihat posisinya di kurva S. Model memakai koefisien ilustrasi, bukan model layanan kredit mana pun.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Kurva sigmoid dengan posisi pemohon\" height=\"340\" id=\"dC\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Gaji per bulan <output id=\"gO\"></output><input id=\"g\" max=\"20\" min=\"2\" type=\"range\" value=\"6\"/></label>\n<label>Umur akun (bulan) <output id=\"uO\"></output><input id=\"u\" max=\"60\" min=\"1\" type=\"range\" value=\"36\"/></label>\n<label>Telat bayar 12 bulan terakhir <output id=\"tO\"></output><input id=\"t\" max=\"6\" min=\"0\" type=\"range\" value=\"0\"/></label>\n<label>Rasio cicilan lain terhadap gaji <output id=\"rO\"></output><input id=\"r\" max=\"70\" min=\"0\" type=\"range\" value=\"10\"/></label></div>\n<div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Biarkan profil awal: gaji Rp6 juta, akun 36 bulan, tidak pernah telat, cicilan 10%.",
+     "Berapa peluang gagal bayar dan limitnya?",
+     "<p>Peluangnya sekitar 1,2% dan limitnya Rp12 juta, dua kali gaji. Titik biru berada di ujung bawah kurva S yang landai.</p><p><b>Artinya:</b> di ujung landai, profil ini sangat aman. Perubahan kecil pada petunjuknya hampir tidak mengubah keputusan.</p>"
+    ],
+    [
+     "Naikkan telat bayar satu per satu: 1, 2, lalu 3 kali.",
+     "Apakah setiap kali telat menambah peluang dengan jumlah yang sama?",
+     "<p>Tidak sama jumlahnya, tapi sama kali lipatnya. Peluang naik dari 1,2% ke 2,3%, lalu 4,6%, lalu 8,9%, kira-kira dua kali lipat setiap kali. Pada 3 kali telat, limit turun dari Rp12 juta menjadi Rp6 juta.</p><p><b>Artinya:</b> setiap kali telat melipatgandakan odds gagal bayar, sesuai rasio odds e<sup>0,7</sup> ≈ 2.</p>"
+    ],
+    [
+     "Ubah menjadi profil Dodi: gaji Rp6 juta, akun 3 bulan, telat 3 kali, cicilan 50%.",
+     "Gajinya sama dengan profil awal. Apa yang terjadi?",
+     "<p>Peluangnya melonjak ke sekitar 51%, dan pengajuan ditolak. Titik biru sekarang berada di bagian curam kurva S.</p><p><b>Artinya:</b> gaji bukan satu-satunya petunjuk. Beberapa petunjuk buruk yang datang bersamaan menjumlah dalam skor, lalu kurva S mengubahnya menjadi peluang yang tinggi.</p>"
+    ],
+    [
+     "Tetap profil Dodi, lalu naikkan gaji ke Rp20 juta.",
+     "Bisakah gaji yang sangat besar menutupi riwayat yang buruk?",
+     "<p>Di model ini, bisa. Peluang turun ke sekitar 3% dan limitnya Rp40 juta, walaupun riwayat telat dan cicilannya tetap buruk.</p><p><b>Artinya:</b> model linear membiarkan petunjuk yang baik menutupi petunjuk yang buruk. Ini bisa masuk akal, tapi juga bisa berbahaya. Model sungguhan biasanya menambah aturan, misalnya menolak siapa pun yang cicilannya sudah terlalu berat, berapa pun gajinya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke kamu dan temanmu yang bergaji sama. Aplikasi tidak hanya melihat gaji. Ia menjumlahkan banyak petunjuk menjadi skor, lalu kurva S mengubahnya menjadi peluang gagal bayar, dan peluang itu menentukan limit. Riwayat telat bayar dan cicilan yang berat adalah petunjuk yang paling kuat. Limit besar bukan berarti kamu harus memakainya semua. Halaman ini menjelaskan cara kerja model, bukan saran keuangan.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Banyak petunjuk digabung menjadi satu skor",
+     "Setiap petunjuk dikali bobotnya, lalu dijumlahkan."
+    ],
+    [
+     "Kurva S mengubah skor menjadi peluang",
+     "Fungsi sigmoid memastikan peluangnya selalu di antara 0 dan 100%."
+    ],
+    [
+     "Pengaruh dibaca sebagai kali lipat",
+     "Rasio odds menunjukkan berapa kali lipat setiap petunjuk mengubah odds gagal bayar."
+    ],
+    [
+     "Limit adalah keputusan bisnis",
+     "Statistika memberi peluang, perusahaan dan regulator yang memilih batas-batasnya."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏥 Medis",
+     "Peluang pasien terkena penyakit dari faktor risiko."
+    ],
+    [
+     "📧 Email",
+     "Peluang email adalah spam (topik 02 dan 08)."
+    ],
+    [
+     "🎓 Pendidikan",
+     "Peluang mahasiswa lulus tepat waktu."
+    ],
+    [
+     "🛒 Pemasaran",
+     "Peluang pelanggan berhenti berlangganan."
+    ],
+    [
+     "🗳️ Politik",
+     "Peluang seseorang datang ke TPS."
+    ],
+    [
+     "🚗 Asuransi",
+     "Peluang klaim dari profil pengemudi."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan",
+   "lakukan": [
+    "Bayar tepat waktu; riwayat telat adalah salah satu variabel terkuat.",
+    "Jaga total cicilan jauh di bawah setengah penghasilan.",
+    "Pahami bahwa limit besar bukan berarti kamu mampu membayar semuanya.",
+    "Cek riwayat kreditmu (misalnya SLIK OJK) dan baca syarat sebelum memakai paylater."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_23_paylater.py",
+  "h1": "Hitung <span class=\"hl\">peluang gagal bayar</span> dengan regresi logistik",
+  "sub": "Latih model pada 5.000 peminjam lama, baca rasio odds setiap variabel, lalu lihat kenapa dua orang bergaji sama mendapat limit yang berbeda.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana memperkirakan peluang seseorang gagal membayar, dari banyak petunjuk sekaligus? Sekarang kita buat sendiri, secara sederhana, model regresi logistik dari 5.000 peminjam simulasi, lalu menentukan limit dua pemohon. Ini latihan statistika, bukan saran keuangan.",
+  "sederhana": "Penyedia kredit memakai data biro kredit, ratusan variabel, dan aturan regulator. Kita memakai empat variabel dan data simulasi. Ini bukan saran keuangan.",
+  "alat": [
+   [
+    "numpy, pandas",
+    "simulasi peminjam"
+   ],
+   [
+    "scikit-learn",
+    "LogisticRegression, StandardScaler, roc_auc_score"
+   ],
+   [
+    "matplotlib",
+    "kurva sigmoid"
+   ]
+  ],
+  "data": "5.000 peminjam simulasi: gaji, umur akun, jumlah telat bayar 12 bulan terakhir, dan rasio cicilan terhadap gaji. Status gagal bayar dibangkitkan dari rumus logistik rahasia (10% gagal bayar).",
+  "data_singkat": "5.000 peminjam simulasi: gaji, umur akun, telat bayar, rasio cicilan, dan status gagal bayar",
+  "ringkas": "Simulasikan 5.000 peminjam, latih regresi logistik, baca AUC dan rasio odds, lalu tentukan limit untuk dua pemohon bergaji sama.",
+  "alur": [
+   "data peminjam",
+   "regresi logistik",
+   "sigmoid",
+   "P(gagal)",
+   "limit"
+  ],
+  "asumsi": [
+   [
+    "Masa lalu memprediksi masa depan.",
+    "Orang yang baru pulih dari masalah keuangan tetap dinilai dari riwayat lamanya."
+   ],
+   [
+    "Hubungan linier di skala log-odds.",
+    "Pengaruh gaji dianggap selalu searah dan sebanding."
+   ],
+   [
+    "Ambang limit dibuat sendiri.",
+    "Angka 5%, 15%, 30% hanya ilustrasi."
+   ],
+   [
+    "Bukan saran keuangan.",
+    "Data simulasi untuk memahami cara kerja penilaian kredit secara umum."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Setiap peminjam punya empat variabel dan label gagal bayar ya/tidak. Rumus rahasia membuat telat dan cicilan tinggi menaikkan risiko.</p>",
+    "keluaran": "Porsi gagal bayar di data: 10.0%",
+    "baca": "<p><b>Cara membacanya.</b> 10% peminjam di data gagal bayar. Ini angka dasar yang harus dikalahkan model: menebak \"semua lancar\" saja sudah 90% benar, sehingga akurasi bukan ukuran yang tepat.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p><code>make_pipeline</code> menyamakan skala lalu melatih regresi logistik. <b>AUC</b> mengukur seberapa baik model mengurutkan peminjam berisiko: 0,5 seperti melempar koin, 1 sempurna.</p>",
+    "keluaran": "AUC data uji: 0.80 (0,5 = tebak koin, 1 = sempurna)",
+    "baca": "<p><b>Cara membacanya.</b> AUC 0,80 berarti kalau kita ambil satu peminjam yang gagal dan satu yang lancar secara acak, model memberi skor risiko lebih tinggi kepada yang gagal sekitar 80% dari waktu. 0,5 sama dengan melempar koin.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>e^koefisien = <b>rasio odds</b>. Di atas 1 menaikkan risiko, di bawah 1 menurunkannya, per kenaikan 1 simpangan baku.</p>",
+    "keluaran": "\nRasio odds gagal bayar (per kenaikan 1 sd):\ngaji             0.50\numur_akun_bln    0.63\ntelat_12bln      1.80\nrasio_cicilan    1.91",
+    "baca": "<p><b>Cara membacanya.</b> Rasio cicilan (1,91) dan riwayat telat (1,80) menaikkan odds gagal bayar hampir dua kali lipat per kenaikan satu simpangan baku. Gaji (0,50) memotong odds menjadi separuh, dan umur akun (0,63) juga menurunkannya.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Dua pemohon bergaji sama Rp6 juta. Limit ditentukan oleh ambang peluang gagal bayar: &lt;5% dapat 2× gaji, &lt;15% 1×, &lt;30% 0,3×, selebihnya ditolak.</p>",
+    "keluaran": "\n       gaji  umur_akun_bln  telat_12bln  rasio_cicilan  P_gagal  limit_juta\nRina     6             36            0            0.1    0.013        12.0\nDodi     6              3            3            0.5    0.461         0.0",
+    "baca": "<p><b>Cara membacanya.</b> Rina dan Dodi bergaji sama, Rp6 juta. Rina (akun 3 tahun, tidak pernah telat, cicilan 10%) punya peluang gagal 1,3% dan limit Rp12 juta. Dodi (akun 3 bulan, telat 3 kali, cicilan 50%) punya peluang 46% dan ditolak.</p>"
+   }
+  ],
+  "hasil": "<p>AUC <b>0,80</b>. Rasio odds: rasio cicilan 1,91 dan riwayat telat 1,80 menaikkan risiko, gaji 0,50 dan umur akun 0,63 menurunkannya. <b>Rina</b> (akun 3 tahun, tidak pernah telat) punya peluang gagal 1,3% dan limit <b>Rp12 juta</b>. <b>Dodi</b>, gaji sama tetapi akun baru, 3 kali telat, cicilan 50%, peluang gagal 46%, sehingga <b>ditolak</b>.</p>",
+  "keluaran_penuh": "Porsi gagal bayar di data: 10.0%\nAUC data uji: 0.80 (0,5 = tebak koin, 1 = sempurna)\n\nRasio odds gagal bayar (per kenaikan 1 sd):\ngaji             0.50\numur_akun_bln    0.63\ntelat_12bln      1.80\nrasio_cicilan    1.91\n\n       gaji  umur_akun_bln  telat_12bln  rasio_cicilan  P_gagal  limit_juta\nRina     6             36            0            0.1    0.013        12.0\nDodi     6              3            3            0.5    0.461         0.0",
+  "waktu": "1,5",
+  "grafik": "grafik/grafik_23.png"
+ }
+}

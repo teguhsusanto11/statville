@@ -1,0 +1,377 @@
+{
+ "template": "standar",
+ "no": 12,
+ "judul": "Bagaimana AI membuat gambar dari teks?",
+ "bidang": "Fisika (difusi)",
+ "konsep": "Model difusi (DDPM) versi 2D",
+ "title": "Bagaimana AI Membuat Gambar dari Teks?",
+ "desc": "Bagaimana AI bisa menggambar \"kucing oranye di bawah bulan\" yang belum pernah ada? Dijelaskan pelan-pelan lewat model difusi: menambah noise lalu belajar menghapusnya.",
+ "sumber": "Gambar dan proses di halaman ini adalah simulasi sederhana dengan noise Gauss sungguhan dan jadwal noise kosinus. Model difusi sungguhan memakai jaringan saraf yang dilatih pada data sangat besar.",
+ "kerja": {
+  "hook": {
+   "h1": "Kamu mengetik satu kalimat, <span class=\"hl\">lalu gambarnya muncul dari bintik-bintik</span>.",
+   "cerita": "<p>Kamu mengetik \"kucing oranye di bawah bulan\" di aplikasi pembuat gambar. Kalau kamu memperhatikan saat gambarnya dibuat, awalnya layar hanya berisi bintik-bintik acak seperti siaran TV yang rusak. Lalu perlahan muncul gumpalan warna, bentuk kucing, dan akhirnya bulan dengan detail yang rapi.</p>\n<p>Gambar itu tidak diambil dari internet. Kucing itu belum pernah ada. Bagaimana bintik-bintik acak bisa berubah menjadi gambar yang sesuai dengan kalimatmu?</p>",
+   "hero_svg": "<g class=\"ink\"><rect height=\"90\" rx=\"8\" width=\"90\" x=\"20\" y=\"150\"></rect><rect height=\"90\" rx=\"8\" width=\"90\" x=\"125\" y=\"150\"></rect><rect height=\"90\" rx=\"8\" width=\"90\" x=\"230\" y=\"150\"></rect><rect height=\"90\" rx=\"8\" width=\"90\" x=\"335\" y=\"150\"></rect><rect class=\"acc\" height=\"100\" rx=\"8\" width=\"100\" x=\"440\" y=\"150\"></rect></g>\n<g class=\"ink thin\"><path d=\"M35 170 l3 3 M55 165 l2 4 M80 180 l3 2 M45 200 l3 3 M70 215 l2 3 M95 195 l3 2 M40 225 l3 2 M88 225 l2 3 M60 185 l3 3\"></path><path d=\"M145 175 l3 3 M190 170 l2 3 M160 215 l3 2 M200 220 l2 3\"></path><circle cx=\"170\" cy=\"200\" r=\"16\" stroke-dasharray=\"4 5\"></circle><circle cx=\"275\" cy=\"205\" r=\"18\"></circle><path d=\"M262 190 l4 -10 l6 8 M284 188 l6 -9 l4 10\"></path><circle cx=\"300\" cy=\"170\" r=\"8\"></circle><circle cx=\"380\" cy=\"205\" r=\"20\"></circle><path d=\"M365 188 l5 -12 l7 10 M388 186 l7 -11 l5 12\"></path><circle cx=\"405\" cy=\"170\" r=\"10\"></circle></g>\n<g class=\"acc\"><circle cx=\"490\" cy=\"212\" r=\"22\"></circle><path d=\"M473 194 l6 -14 l8 11 M499 191 l8 -12 l6 14\"></path><circle cx=\"518\" cy=\"172\" r=\"12\"></circle></g>\n<path class=\"ink thin\" d=\"M115 280 H 530\"></path><path class=\"ink thin\" d=\"M520 272 l12 8 l-12 8\"></path>\n<text class=\"hand\" text-anchor=\"middle\" x=\"65\" y=\"130\">noise</text><text class=\"hand acc-t\" text-anchor=\"middle\" x=\"490\" y=\"130\">gambar</text><text class=\"hand\" text-anchor=\"middle\" x=\"320\" y=\"315\">hapus noise sedikit demi sedikit</text>",
+   "hero_alt": "Sketsa: deretan lima kotak dari penuh bintik acak berangsur menjadi gambar kucing di bawah bulan",
+   "stats": [
+    [
+     "64×64×3",
+     "angka dalam gambar kecil berwarna di halaman ini: <b>12.288</b> angka yang harus ditebak",
+     "Ilustrasi ukuran"
+    ],
+    [
+     "20–50",
+     "langkah penghapusan noise yang umum dipakai saat membuat satu gambar",
+     "Ilustrasi konsep"
+    ],
+    [
+     "1",
+     "kemampuan inti yang dilatih: <b>menebak noise</b> yang ada di sebuah gambar",
+     "Prinsip model difusi"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana mesin bisa menggambar sesuatu yang belum pernah ada?",
+   "lead": "Menyuruh komputer menggambar kucing langsung, piksel demi piksel, sangat sulit. Model difusi memakai jalan memutar: ia dilatih untuk membersihkan gambar yang kotor.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Sebuah gambar kecil berukuran 64×64 piksel berwarna terdiri dari 12.288 angka. Membuat gambar berarti menebak semua angka itu sekaligus, dan hasilnya harus terlihat seperti kucing, bukan sekadar warna acak. Tidak ada rumus sederhana untuk \"angka-angka yang terlihat seperti kucing\".</p>\n<p>Idenya: menggambar dari nol itu sulit, tapi membersihkan gambar yang sedikit kotor jauh lebih mudah. Kalau sebuah model sangat pandai membersihkan, ia bisa mulai dari gambar yang seluruhnya kotor dan membersihkannya sedikit demi sedikit sampai muncul gambar baru.</p>\n<p class=\"note\">Model sungguhan memakai jaringan saraf raksasa dan bekerja di ruang yang lebih ringkas dari piksel. Demo di halaman ini adalah simulasi sederhana untuk memperlihatkan alurnya, bukan model sungguhan.</p>",
+   "pertanyaan": [
+    [
+     "Bagi komputer, gambar itu apa?",
+     "t1"
+    ],
+    [
+     "Kenapa gambar justru dirusak saat pelatihan?",
+     "t2"
+    ],
+    [
+     "Apa sebenarnya yang dipelajari model?",
+     "t3"
+    ],
+    [
+     "Bagaimana gambar baru muncul dari bintik acak?",
+     "t4"
+    ],
+    [
+     "Bagaimana kalimatmu mengarahkan hasilnya?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari tukang restorasi foto lama",
+   "lead": "Kita belum memakai rumus. Bayangkan seorang tukang restorasi yang sudah membersihkan ribuan foto lama yang berdebu.",
+   "langkah": [
+    {
+     "label": "Gambar = angka",
+     "judul": "Bagi komputer, gambar hanyalah tabel angka",
+     "isi": "<p>Foto di layar terdiri dari kotak-kotak kecil yang disebut piksel. Setiap piksel punya tiga angka: seberapa merah, seberapa hijau, dan seberapa biru. Jadi bagi komputer, sebuah gambar hanyalah tabel angka yang sangat panjang.</p>\n<p>Pilih sebuah gambar di bawah. Di sebelah kanannya adalah sebagian kecil angka penyusunnya:</p><div class=\"ctrl\"><label class=\"inl\">Gambar <select class=\"sel\" id=\"pSel\"><option value=\"kucing\">Kucing di bawah bulan</option><option value=\"rumah\">Rumah di bukit</option><option value=\"pohon\">Pohon kelapa saat senja</option><option value=\"balon\">Balon udara</option></select></label></div>\n<div class=\"g2 tight\"><canvas aria-label=\"Gambar 64x64 piksel\" height=\"320\" id=\"imgC\" width=\"320\"></canvas><pre class=\"small\" id=\"pixTxt\" style=\"font:12px/1.6 'JetBrains Mono';margin:0;white-space:pre\"></pre></div>",
+     "tanya": [
+      "berarti membuat gambar sama dengan menebak angka?",
+      "Ya. Membuat gambar 64×64 berarti menebak 12.288 angka yang bersama-sama terlihat seperti sesuatu yang masuk akal."
+     ]
+    },
+    {
+     "label": "Merusak",
+     "judul": "Merusak gambar itu mudah: tambahkan debu sedikit demi sedikit",
+     "isi": "<p>Untuk melatih tukang restorasi, kita butuh banyak contoh foto berdebu beserta foto aslinya. Caranya mudah: ambil foto bersih, lalu taburi debu. Sedikit dulu, lalu lebih banyak, lalu lebih banyak lagi, sampai fotonya tidak terlihat sama sekali.</p>\n<p>Di komputer, \"debu\" itu adalah <b>noise</b>: angka acak yang ditambahkan ke setiap piksel. Geser langkah t untuk melihat gambar makin rusak:</p><canvas aria-label=\"Gambar dengan noise pada langkah t\" height=\"250\" id=\"fwdC\" width=\"720\"></canvas>\n<div class=\"ctrl\"><label class=\"inl\">Langkah t <output id=\"fTO\"></output><input id=\"fT\" max=\"100\" min=\"0\" type=\"range\" value=\"40\"/></label></div>",
+     "tanya": [
+      "kenapa harus sedikit demi sedikit, tidak langsung dirusak total?",
+      "Supaya model punya contoh untuk setiap tingkat kerusakan, dari yang hampir bersih sampai yang hampir tak terlihat. Nanti ia akan membersihkan dengan urutan sebaliknya, satu tingkat demi satu tingkat."
+     ]
+    },
+    {
+     "label": "Menebak debu",
+     "judul": "Latih tukang restorasi untuk menebak debunya",
+     "isi": "<p>Sekarang latihannya: tunjukkan foto berdebu ke tukang restorasi, lalu tanyakan, \"Debunya yang mana?\" Karena kita sendiri yang menaburkan debunya, kita tahu jawabannya dan bisa menilai tebakannya. Kalau salah, ia memperbaiki caranya menebak.</p>\n<p>Latihan ini diulang dengan jutaan foto dan semua tingkat kerusakan. Lama-lama tukang restorasi sangat pandai: ia tahu bahwa mata kucing biasanya sepasang, bulan biasanya bulat, dan langit malam biasanya gelap. Pengetahuan itulah yang membuatnya bisa membedakan debu dari gambar.</p>",
+     "tanya": [
+      "apakah model menyimpan foto-foto latihannya?",
+      "Tidak dalam bentuk foto utuh. Yang disimpan adalah kemampuan menebak noise, dalam bentuk miliaran angka bobot. Tapi kalau sebuah gambar sangat sering muncul di data latih, model kadang bisa menghasilkan sesuatu yang sangat mirip dengannya."
+     ]
+    },
+    {
+     "label": "Dari debu murni",
+     "judul": "Mulai dari debu murni, bersihkan sedikit demi sedikit",
+     "isi": "<p>Setelah terlatih, tukang restorasi diberi kertas yang seluruhnya debu, tanpa foto apa pun di bawahnya. Ia tetap menebak \"debunya yang mana\", lalu kita buang sebagian debu itu. Hasilnya sedikit lebih bersih, dan mulai ada bentuk samar. Kertas itu diberikan lagi, ditebak lagi, dibersihkan lagi.</p>\n<p>Setelah puluhan putaran, muncul gambar yang belum pernah ada, tapi terlihat masuk akal. Tekan tombolnya untuk melihat proses mundur ini:</p><canvas aria-label=\"Deretan langkah penghapusan noise\" height=\"170\" id=\"revC\" width=\"720\"></canvas>\n<div class=\"ctrl\"><button class=\"btn pri\" id=\"revRun\">▶ Putar proses mundur</button></div>",
+     "tanya": [
+      "kenapa hasilnya selalu berbeda walaupun kalimatnya sama?",
+      "Karena debu awalnya diacak. Debu awal yang berbeda membawa pembersihan ke arah yang sedikit berbeda. Angka yang menentukan debu awal ini disebut seed. Seed yang sama dengan kalimat yang sama akan memberi gambar yang sama."
+     ]
+    },
+    {
+     "label": "Arahan teks",
+     "judul": "Kalimatmu menjadi petunjuk arah saat membersihkan",
+     "isi": "<p>Kalau tukang restorasi tidak diberi tahu apa yang ada di foto, ia hanya akan menghasilkan sesuatu yang \"terlihat seperti foto\". Tapi kalau ia diberi tahu \"ini foto kucing di bawah bulan\", setiap kali menebak debu, ia akan mengarahkan sisa gambar ke kucing dan bulan.</p>\n<p>Caranya: model menebak debu dua kali, sekali dengan kalimat dan sekali tanpa kalimat. Selisih kedua tebakan itu adalah \"arah menuju kalimatmu\". Arah ini diperkuat dengan sebuah angka. Makin besar angkanya, makin patuh gambarnya pada kalimat, tapi kalau terlalu besar, warnanya jadi berlebihan dan kaku.</p>",
+     "tanya": [
+      "bagaimana model memahami kalimat?",
+      "Kalimat diubah dulu menjadi deretan angka yang mewakili maknanya, oleh model bahasa terpisah yang dilatih dari pasangan gambar dan keterangan. Kalimat yang maknanya mirip akan menjadi deretan angka yang mirip."
+     ]
+    }
+   ],
+   "perlu": "<p>Menebak 12.288 angka sekaligus agar terlihat seperti kucing hampir mustahil. Model difusi memecah tugas besar itu menjadi puluhan tugas kecil yang jauh lebih mudah: setiap langkah hanya perlu membersihkan sedikit noise. Dan karena data latihnya bisa dibuat sendiri dengan menambahkan noise ke gambar mana pun, model bisa belajar dari jutaan gambar tanpa perlu ada yang menandai \"debunya yang mana\".</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita tukang restorasi tadi punya nama resmi di statistika dan pembelajaran mesin: sebaran normal, proses maju, proses mundur, fungsi kerugian, dan guidance.",
+   "istilah": [
+    [
+     "Debu",
+     "noise Gauss",
+     "ε ~ N(0, 1)"
+    ],
+    [
+     "Foto bersih",
+     "data asli",
+     "x₀"
+    ],
+    [
+     "Foto pada tingkat kerusakan t",
+     "data ber-noise",
+     "x<sub>t</sub>"
+    ],
+    [
+     "Menaburkan debu sedikit demi sedikit",
+     "proses maju (forward)",
+     "–"
+    ],
+    [
+     "Berapa bagian gambar yang masih tersisa",
+     "jadwal noise",
+     "ᾱ<sub>t</sub>"
+    ],
+    [
+     "Tebakan tukang restorasi tentang debunya",
+     "penebak noise",
+     "ε̂<sub>θ</sub>"
+    ],
+    [
+     "Seberapa salah tebakannya",
+     "fungsi kerugian (MSE)",
+     "loss"
+    ],
+    [
+     "Membersihkan dari debu murni",
+     "proses mundur (sampling)",
+     "–"
+    ],
+    [
+     "Kekuatan arahan kalimat",
+     "classifier-free guidance",
+     "w"
+    ],
+    [
+     "Angka penentu debu awal",
+     "seed",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dua arah: merusak saat belajar, membersihkan saat membuat",
+     "html": "<svg viewBox=\"0 0 600 210\" role=\"img\" aria-label=\"Proses maju dan mundur model difusi\" style=\"width:100%;max-width:640px\">\n<defs><pattern id=\"nz12\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\"><rect width=\"6\" height=\"6\" fill=\"#E5E7EB\"/><rect width=\"2\" height=\"2\" fill=\"#6B7280\"/><rect x=\"3\" y=\"4\" width=\"2\" height=\"2\" fill=\"#9CA3AF\"/></pattern></defs>\n<g font-family=\"Inter,sans-serif\" font-size=\"13\" fill=\"#13315C\" text-anchor=\"middle\">\n<rect x=\"20\" y=\"60\" width=\"90\" height=\"90\" rx=\"10\" fill=\"#DBEAFE\" stroke=\"#2563EB\"/><circle cx=\"65\" cy=\"95\" r=\"18\" fill=\"#F59E0B\"/><rect x=\"45\" y=\"118\" width=\"40\" height=\"18\" rx=\"6\" fill=\"#13315C\"/>\n<rect x=\"145\" y=\"60\" width=\"90\" height=\"90\" rx=\"10\" fill=\"#DBEAFE\" stroke=\"#2563EB\"/><circle cx=\"190\" cy=\"95\" r=\"18\" fill=\"#F59E0B\" opacity=\".6\"/><rect x=\"145\" y=\"60\" width=\"90\" height=\"90\" rx=\"10\" fill=\"url(#nz12)\" opacity=\".45\"/>\n<rect x=\"270\" y=\"60\" width=\"90\" height=\"90\" rx=\"10\" fill=\"#DBEAFE\"/><circle cx=\"315\" cy=\"95\" r=\"18\" fill=\"#F59E0B\" opacity=\".3\"/><rect x=\"270\" y=\"60\" width=\"90\" height=\"90\" rx=\"10\" fill=\"url(#nz12)\" opacity=\".8\"/>\n<rect x=\"395\" y=\"60\" width=\"90\" height=\"90\" rx=\"10\" fill=\"url(#nz12)\" stroke=\"#6B7280\"/>\n<text x=\"65\" y=\"170\">x₀ asli</text><text x=\"190\" y=\"170\">sedikit noise</text><text x=\"315\" y=\"170\">banyak noise</text><text x=\"440\" y=\"170\">noise murni</text>\n<path d=\"M30 40 H470\" stroke=\"#B45309\" stroke-width=\"2\" marker-end=\"url(#ar12)\" fill=\"none\"/><text x=\"250\" y=\"32\" fill=\"#B45309\">proses maju: tambah noise (untuk membuat soal latihan)</text>\n<path d=\"M470 195 H30\" stroke=\"#2563EB\" stroke-width=\"2\" fill=\"none\"/><path d=\"M38 189 L30 195 L38 201\" stroke=\"#2563EB\" stroke-width=\"2\" fill=\"none\"/><text x=\"250\" y=\"190\" fill=\"#2563EB\">proses mundur: hapus tebakan noise (untuk membuat gambar)</text>\n<path d=\"M462 34 L470 40 L462 46\" stroke=\"#B45309\" stroke-width=\"2\" fill=\"none\"/>\n<text x=\"545\" y=\"100\" fill=\"#6B7280\">± teks</text><text x=\"545\" y=\"118\" fill=\"#6B7280\">sebagai</text><text x=\"545\" y=\"136\" fill=\"#6B7280\">arahan</text>\n</g></svg>",
+     "ket": "Proses maju hanya dipakai saat pelatihan, untuk membuat pasangan soal (gambar ber-noise) dan jawaban (noise-nya). Saat kamu mengetik kalimat, yang berjalan hanya proses mundur."
+    }
+   ],
+   "rumus": [
+    [
+     "Proses maju",
+     "\\[ x_t = \\sqrt{\\bar{\\alpha}_t}\\,x_0 + \\sqrt{1-\\bar{\\alpha}_t}\\,\\varepsilon, \\qquad \\varepsilon \\sim \\mathcal{N}(0,1) \\]",
+     "<p>Gambar pada langkah t adalah campuran gambar asli dan noise. ᾱ<sub>t</sub> mulai dari hampir 1 (hampir semuanya gambar asli) dan turun mendekati 0 (hampir semuanya noise). Akar kuadrat dipakai supaya besar total campurannya tetap stabil di setiap langkah.</p>"
+    ],
+    [
+     "Pelatihan: tebak noise-nya",
+     "\\[ \\text{loss} = \\big\\lVert \\varepsilon - \\hat{\\varepsilon}_\\theta(x_t, t, \\text{teks}) \\big\\rVert^2 \\]",
+     "<p>Model θ menerima gambar ber-noise, nomor langkah t, dan teks, lalu menebak noise ε. Kerugiannya adalah rata-rata kuadrat selisih antara noise asli dan tebakan. Bobot model diperbaiki sedikit demi sedikit supaya kerugian ini mengecil.</p>"
+    ],
+    [
+     "Proses mundur: satu langkah pembersihan",
+     "\\[ x_{t-1} = \\frac{1}{\\sqrt{1-\\beta_t}}\\Big(x_t - \\frac{\\beta_t}{\\sqrt{1-\\bar{\\alpha}_t}}\\,\\hat{\\varepsilon}\\Big) + \\sigma_t\\,z \\]",
+     "<p>Buang sebagian noise yang ditebak, lalu tambahkan sedikit noise baru z supaya hasilnya tetap beragam. β<sub>t</sub> adalah banyaknya noise yang ditambahkan di langkah t saat proses maju. Langkah ini diulang dari t terbesar sampai t = 1.</p>"
+    ],
+    [
+     "Arahan teks (guidance)",
+     "\\[ \\hat{\\varepsilon} = \\hat{\\varepsilon}_{\\text{tanpa teks}} + w\\,\\big(\\hat{\\varepsilon}_{\\text{dengan teks}} - \\hat{\\varepsilon}_{\\text{tanpa teks}}\\big) \\]",
+     "<p>w = 0 berarti teks diabaikan. w = 1 berarti tebakan biasa dengan teks. w yang lebih besar memperkuat arah menuju teks. Aplikasi pembuat gambar biasanya memakai w sekitar 5 sampai 10.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Model hanya tahu pola dari data latihnya.",
+     "Hal yang jarang ada di data, seperti tangan dengan posisi rumit atau tulisan, sering digambar keliru."
+    ],
+    [
+     "Hasilnya bisa mewarisi bias data.",
+     "Kalau data latih kebanyakan menampilkan profesi tertentu dengan satu jenis orang, gambarnya pun cenderung begitu."
+    ],
+    [
+     "Mirip bukan berarti asli.",
+     "Gambar buatan AI bisa sangat meyakinkan, sehingga bisa dipakai untuk membuat foto palsu tentang orang atau peristiwa."
+    ],
+    [
+     "Demo di halaman ini hanya simulasi.",
+     "Ia meniru alurnya (noise, langkah, arahan) tanpa jaringan saraf sungguhan, jadi kualitas gambarnya jauh di bawah model asli."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Jadi AI pembuat gambar",
+   "lead": "Pilih perintah, jumlah langkah, dan kekuatan arahan teks, lalu tekan Buat gambar. Ganti seed untuk mendapat noise awal yang berbeda. Ini simulasi sederhana, tujuannya memperlihatkan alur, bukan kualitas gambar.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Hasil gambar dari proses difusi\" height=\"512\" id=\"dC\" style=\"border-radius:14px\" width=\"512\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><label class=\"inl\">Perintah <select class=\"sel\" id=\"dPr\"><option value=\"kucing\">\"kucing oranye di bawah bulan\"</option><option value=\"rumah\">\"rumah merah di bukit hijau\"</option><option value=\"pohon\">\"pohon kelapa di pantai saat senja\"</option><option value=\"balon\">\"balon udara di langit biru\"</option></select></label></div>\n<div class=\"ctrl col\"><label>Jumlah langkah <output id=\"dStO\"></output><input id=\"dSt\" max=\"50\" min=\"3\" type=\"range\" value=\"25\"/></label><label>Arahan teks (w) <output id=\"dGdO\"></output><input id=\"dGd\" max=\"150\" min=\"0\" type=\"range\" value=\"70\"/></label></div>\n<div class=\"ctrl\"><button class=\"btn pri\" id=\"dGo\">✨ Buat gambar</button><button class=\"btn\" id=\"dSeed\">🎲 Seed baru</button></div>\n<div class=\"kv\"><div><b id=\"dSd\">–</b><span>seed</span></div><div><b class=\"bl\" id=\"dNow\">–</b><span>langkah</span></div></div>\n<canvas aria-label=\"Cuplikan proses\" height=\"90\" id=\"dStrip\" width=\"520\"></canvas><p class=\"small mute\" id=\"dStat\"></p></div></div>",
+   "coba": [
+    [
+     "Biarkan pengaturan awal (25 langkah, w = 7), tekan Buat gambar. Lalu tekan Seed baru beberapa kali.",
+     "Perintahnya sama. Apakah gambarnya juga sama?",
+     "<p>Tidak sama. Setiap seed memberi variasi yang sedikit berbeda, walaupun isinya tetap sesuai perintah.</p><p><b>Artinya:</b> titik awal proses mundur adalah noise acak. Noise awal yang berbeda membawa pembersihan ke hasil yang berbeda. Itulah sebabnya aplikasi bisa memberi empat pilihan gambar dari satu kalimat.</p>"
+    ],
+    [
+     "Turunkan arahan teks (w) ke 0, lalu Buat gambar.",
+     "Kalau model tidak diarahkan oleh teks, apa yang akan muncul?",
+     "<p>Yang muncul hanya gumpalan warna samar, tanpa bentuk yang jelas.</p><p><b>Artinya:</b> tanpa arahan, model hanya tahu cara membuat sesuatu yang \"terlihat seperti gambar\". Teks memberi arah pada setiap langkah pembersihan.</p>"
+    ],
+    [
+     "Naikkan w ke 15, lalu Buat gambar.",
+     "Kalau arahannya sangat kuat, apakah gambarnya makin bagus?",
+     "<p>Tidak. Gambarnya memang patuh pada perintah, tapi warnanya berlebihan dan kontrasnya kaku.</p><p><b>Artinya:</b> guidance adalah tarik-ulur antara patuh pada kalimat dan terlihat alami. Terlalu kecil membuat gambar tidak sesuai, terlalu besar membuat gambar terlihat dipaksakan.</p>"
+    ],
+    [
+     "Kembalikan w ke 7. Ubah jumlah langkah ke 3, lalu ke 50.",
+     "Apakah lebih banyak langkah selalu lebih baik?",
+     "<p>Dengan 3 langkah gambarnya cepat jadi, tapi kasar dan detailnya belum muncul. Dengan 50 langkah hasilnya lebih halus, tapi butuh waktu lebih lama.</p><p><b>Artinya:</b> setiap langkah hanya membersihkan sebagian noise. Langkah yang sedikit memaksa setiap langkah membuang terlalu banyak sekaligus. Aplikasi sungguhan biasanya memakai 20 sampai 50 langkah sebagai jalan tengah.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke bintik-bintik yang perlahan menjadi kucing di bawah bulan. Bintik-bintik itu adalah noise acak, dan yang kamu lihat adalah proses mundur: model menebak noise-nya, membuang sebagian, lalu mengulanginya puluhan kali, dengan kalimatmu sebagai petunjuk arah. Model tidak menempelkan foto kucing dari internet, tapi ia juga tidak benar-benar \"mengerti\" kucing. Ia hanya sangat pandai membedakan noise dari pola yang sering ia lihat. Karena itu, periksa detailnya, dan beri tahu orang lain kalau gambarmu dibuat dengan AI.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Gambar hanyalah angka",
+     "Membuat gambar berarti menebak ribuan angka piksel yang bersama-sama terlihat masuk akal."
+    ],
+    [
+     "Model belajar menebak noise",
+     "Saat pelatihan, gambar dirusak dengan noise, lalu model dilatih menebak noise yang ditambahkan."
+    ],
+    [
+     "Gambar baru lahir dari noise yang dibersihkan",
+     "Mulai dari noise murni, model menghapus noise sedikit demi sedikit. Seed yang berbeda memberi gambar yang berbeda."
+    ],
+    [
+     "Teks adalah arah, bukan tempelan",
+     "Kalimat mengarahkan setiap langkah pembersihan. Kekuatan arahannya diatur dengan angka guidance."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🎨 Ilustrasi & desain",
+     "Membuat sketsa ide, poster, dan variasi desain dengan cepat."
+    ],
+    [
+     "📸 Edit foto",
+     "Menghapus objek dan mengisi bagian yang kosong secara alami."
+    ],
+    [
+     "🎬 Video",
+     "Model serupa dipakai untuk membuat dan menyunting video pendek."
+    ],
+    [
+     "🔊 Suara & musik",
+     "Prinsip menghapus noise juga dipakai untuk menghasilkan audio."
+    ],
+    [
+     "🧪 Sains",
+     "Membantu merancang struktur molekul dan protein baru."
+    ],
+    [
+     "🩻 Citra medis",
+     "Membersihkan noise pada hasil pemindaian agar lebih jelas."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan agar bijak memakai gambar AI",
+   "lakukan": [
+    "Beri tahu jika gambarmu dibuat dengan AI, terutama untuk berita atau iklan.",
+    "Periksa detail seperti tangan, teks, dan bayangan untuk mengenali gambar buatan AI.",
+    "Jangan membuat gambar yang meniru orang sungguhan tanpa izin.",
+    "Hormati karya seniman: pakai AI untuk ide, bukan untuk menyalin gaya orang tertentu."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_12_difusi.py",
+  "h1": "Buat <span class=\"hl\">model difusi mini</span> dengan Python",
+  "sub": "Gambar sungguhan terlalu besar untuk laptop biasa, jadi kita pakai versi 2D: 2.000 titik yang membentuk lingkaran. Kita rusak titik-titik itu dengan noise, melatih jaringan saraf kecil untuk menebak noise-nya, lalu menggambar lingkaran baru dari noise murni. Setiap langkah disertai keluarannya.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana mesin bisa menggambar sesuatu yang belum pernah ada? Sekarang kita buktikan dengan kode. Prinsipnya sama persis dengan pembuat gambar sungguhan. Bedanya, \"gambar\" kita hanya 2 angka per titik, bukan ribuan angka per piksel, dan kita tidak memakai teks.",
+  "sederhana": "Model asli memproses jutaan piksel dengan jaringan U-Net raksasa dan diarahkan oleh teks. Data kita 2.000 titik 2D, penebaknya jaringan saraf kecil dari scikit-learn, dan tanpa teks. Waktu jalan sekitar 20-30 detik.",
+  "alat": [
+   [
+    "numpy",
+    "jadwal noise dan proses difusi"
+   ],
+   [
+    "scikit-learn",
+    "MLPRegressor sebagai penebak noise"
+   ]
+  ],
+  "data": "Datanya dibuat kode: 2.000 titik di lingkaran berjari-jari 1. Lingkaran adalah \"gambar\" yang harus dipelajari. Setelah selesai, kita cek apakah titik hasil buatan model juga jatuh di lingkaran.",
+  "data_singkat": "2.000 titik di lingkaran berjari-jari 1, dibuat oleh kode",
+  "ringkas": "Buat titik-titik berbentuk lingkaran, rusak dengan noise dalam 50 langkah, latih penebak noise, lalu bangkitkan lingkaran baru dari noise murni.",
+  "alur": [
+   "data",
+   "+ noise",
+   "tebak noise",
+   "hapus bertahap"
+  ],
+  "asumsi": [
+   [
+    "Data 2D, bukan gambar.",
+    "Gambar 512×512 berarti sekitar 786.000 angka per contoh. Prinsipnya sama, skalanya jauh berbeda."
+   ],
+   [
+    "Tanpa teks.",
+    "Model asli menerima teks (lewat encoder seperti CLIP) sebagai input tambahan untuk mengarahkan hasil."
+   ],
+   [
+    "Penebak noise kecil.",
+    "MLP 2 lapis cukup untuk lingkaran. Bentuk rumit butuh jaringan lebih besar dan latihan lebih lama."
+   ],
+   [
+    "Hasil acak.",
+    "Seed berbeda memberi titik berbeda, dan angka persisnya bisa sedikit bergeser."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Siapkan data asli",
+    "isi": "<p>Kita ambil 2.000 sudut acak dan mengubahnya menjadi titik di lingkaran berjari-jari 1. Inilah \"foto bersih\" kita. Langkah ini belum mencetak apa pun.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "Siapkan cara merusak dengan noise",
+    "isi": "<p><code>beta</code> adalah banyaknya noise yang ditambahkan di setiap dari 50 langkah. <code>abar</code> adalah bagian data asli yang masih tersisa di langkah t. Fungsi <code>rusak</code> adalah rumus proses maju. Langkah ini juga belum mencetak apa pun.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "ml",
+    "judul": "Latih model untuk menebak noise-nya",
+    "isi": "<p>Kita buat 50.000 soal latihan: titik dirusak pada langkah t acak, dengan noise yang kita ketahui. Jaringan saraf kecil (<code>MLPRegressor</code>, 2 lapis berisi 128 neuron) belajar menebak noise dari titik yang rusak dan nomor langkahnya. Pelatihan ini butuh sekitar 20 detik dan tidak mencetak apa pun.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "ml",
+    "judul": "Mulai dari noise murni, hapus sedikit demi sedikit",
+    "isi": "<p>Kita mulai dari 1.000 titik acak, lalu menjalankan proses mundur dari langkah 49 sampai 0. Untuk mengukur hasilnya, kita hitung jarak setiap titik ke pusat (jari-jari) dan berapa persen titik yang jatuh di cincin antara 0,8 dan 1,2.</p>",
+    "keluaran": "awal (noise): jari-jari rata-rata 1.23, sd 0.67, di cincin 24%\nakhir (hasil): jari-jari rata-rata 1.00, sd 0.04, di cincin 100%",
+    "baca": "<p><b>Cara membacanya.</b> Awalnya titik tersebar ke mana-mana: jari-jarinya sangat beragam (sd 0,67) dan hanya 24% yang kebetulan berada di cincin. Setelah 50 langkah pembersihan, jari-jari rata-ratanya 1,00 dengan sd hanya 0,04, dan 100% titik berada di cincin. Model berhasil \"menggambar\" lingkaran dari noise murni.</p>"
+   }
+  ],
+  "hasil": "<p>Awalnya titik acak tersebar ke mana-mana: hanya <b>24%</b> yang kebetulan ada di cincin 0,8 sampai 1,2. Setelah 50 langkah penghapusan noise, <b>100%</b> titik jatuh di cincin, dengan jari-jari rata-rata 1,00 (sd 0,04). Model berhasil \"menggambar\" lingkaran dari noise murni.</p><p>Coba ganti data asli menjadi dua lingkaran atau huruf sederhana. Kamu mungkin perlu menambah ukuran jaringan dan lama latihan, persis seperti model gambar sungguhan yang butuh jaringan sangat besar.</p>",
+  "keluaran_penuh": "awal (noise): jari-jari rata-rata 1.23, sd 0.67, di cincin 24%\nakhir (hasil): jari-jari rata-rata 1.00, sd 0.04, di cincin 100%",
+  "waktu": "23,8",
+  "grafik": null
+ }
+}

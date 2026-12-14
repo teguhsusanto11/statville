@@ -1,0 +1,363 @@
+{
+ "template": "standar",
+ "no": 17,
+ "judul": "Bagaimana mode malam kamera HP membuat foto gelap jadi jernih?",
+ "bidang": "Optik dan fotografi",
+ "konsep": "Rata-rata banyak pengukuran: noise turun σ/√n, median tahan pencilan",
+ "title": "Bagaimana Mode Malam Kamera HP Membuat Foto Gelap Jadi Jernih?",
+ "desc": "Kenapa kamera HP memintamu diam beberapa detik saat memotret malam hari, dan kenapa hasilnya jauh lebih jernih? Dijelaskan pelan-pelan lewat rata-rata, σ/√n, dan median.",
+ "sumber": "Prinsip σ/√n berasal dari sifat rata-rata sampel yang saling bebas. Gambar dan noise di halaman ini adalah simulasi, bukan algoritma kamera merek tertentu.",
+ "kerja": {
+  "hook": {
+   "h1": "\"Tahan diam 3 detik.\" Lalu <span class=\"hl\">foto malammu tiba-tiba jernih</span>.",
+   "cerita": "<p>Kamu memotret pemandangan kota di malam hari. Foto biasa hasilnya penuh bintik-bintik kasar, seperti pasir. Lalu kamu menyalakan mode malam. Kamera memintamu tahan diam beberapa detik, dan hasilnya jauh lebih bersih: langit halus, jendela gedung tajam.</p>\n<p>Apa yang dilakukan kamera selama tiga detik itu? Dan kenapa diam beberapa detik bisa menghapus bintik-bintik?</p>",
+   "hero_svg": "<g class=\"ink thin\"><rect height=\"130\" rx=\"8\" width=\"170\" x=\"60\" y=\"90\"></rect><rect height=\"130\" rx=\"8\" width=\"170\" x=\"75\" y=\"105\"></rect><rect height=\"130\" rx=\"8\" width=\"170\" x=\"90\" y=\"120\"></rect>\n<circle cx=\"120\" cy=\"160\" r=\"2\"></circle><circle cx=\"160\" cy=\"190\" r=\"2\"></circle><circle cx=\"200\" cy=\"150\" r=\"2\"></circle><circle cx=\"140\" cy=\"220\" r=\"2\"></circle><circle cx=\"230\" cy=\"210\" r=\"2\"></circle><circle cx=\"185\" cy=\"230\" r=\"2\"></circle></g>\n<g class=\"ink\"><rect height=\"140\" rx=\"8\" width=\"180\" x=\"340\" y=\"110\"></rect><path d=\"M360 250 V190 H390 V250 M400 250 V160 H430 V250 M440 250 V200 H470 V250\"></path></g>\n<g class=\"acc\"><path d=\"M280 180 H 325\"></path><circle cx=\"500\" cy=\"135\" r=\"10\"></circle></g>\n<text class=\"hand\" text-anchor=\"middle\" x=\"160\" y=\"290\">64 frame</text><text class=\"hand acc-t\" text-anchor=\"middle\" x=\"430\" y=\"290\">rata-rata</text>",
+   "hero_alt": "Sketsa: tumpukan foto berbintik menjadi satu foto jernih",
+   "stats": [
+    [
+     "½",
+     "noise yang tersisa jika 4 frame dirata-ratakan, karena turun sebesar <b>1/√n</b>",
+     "Sifat rata-rata sampel"
+    ],
+    [
+     "¼",
+     "noise yang tersisa dengan 16 frame; makin banyak frame makin jernih, tapi makin lama",
+     "Sifat rata-rata sampel"
+    ],
+    [
+     "25 → 3,4",
+     "noise 1 frame dibanding 64 frame dirata-ratakan di simulasi bagian 2",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana membuat foto yang jernih dari cahaya yang sangat sedikit?",
+   "lead": "Di tempat gelap, sensor kamera hanya menangkap sedikit cahaya. Akibatnya setiap piksel berisi nilai asli ditambah gangguan acak yang disebut noise. Itulah bintik-bintik kasar di foto malam.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Fotografer profesional memakai tripod dan membuka rana lama supaya cahaya yang masuk lebih banyak. HP tidak punya tripod, dan tanganmu tidak bisa diam lama. Kalau rana dibuka lama, foto jadi kabur.</p>\n<p>Jalan keluarnya: ambil banyak foto singkat berturut-turut, lalu gabungkan. Pertanyaannya: bagaimana cara menggabungkannya, dan berapa banyak foto yang dibutuhkan supaya bintik-bintiknya hilang?</p>\n<p class=\"note\">Mode malam sungguhan juga menyejajarkan setiap foto dan memakai model AI. Halaman ini menjelaskan prinsip umumnya secara sederhana.</p>",
+   "pertanyaan": [
+    [
+     "Bagi kamera, foto malam itu apa?",
+     "t1"
+    ],
+    [
+     "Kenapa harus mengambil banyak foto, bukan satu?",
+     "t2"
+    ],
+    [
+     "Kenapa merata-ratakan foto bisa menghapus bintik?",
+     "t3"
+    ],
+    [
+     "Bagaimana kalau ada lampu motor lewat di salah satu foto?",
+     "t4"
+    ],
+    [
+     "Bagaimana mengukur seberapa jernih hasilnya?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari pengumuman di stasiun yang bising",
+   "lead": "Kita belum memakai rumus. Bayangkan kamu di stasiun yang ramai, dan petugas mengumumkan nomor peron lewat pengeras suara.",
+   "langkah": [
+    {
+     "label": "Pengukuran berisik",
+     "judul": "Setiap foto adalah pengukuran yang terganggu",
+     "isi": "<p>Pengumumannya tertutup suara kereta dan obrolan orang. Kamu mendengar \"peron... ti... a\", dan tidak yakin apakah itu tiga atau tujuh. Suara asli ditambah gangguan acak.</p>\n<p>Foto malam sama. Bagi komputer, foto adalah tabel angka kecerahan. Di tempat gelap, setiap angka itu adalah nilai asli ditambah gangguan. Piksel jendela yang aslinya bernilai 90 bisa tercatat 72 di satu foto dan 110 di foto lain.</p>",
+     "tanya": [
+      "kenapa di tempat terang tidak ada bintik?",
+      "Bintiknya tetap ada, tapi cahaya aslinya jauh lebih kuat, sehingga gangguan kecil itu tidak terlihat. Di tempat gelap, cahaya aslinya lemah, jadi gangguannya terlihat jelas."
+     ]
+    },
+    {
+     "label": "Diulang",
+     "judul": "Dengarkan pengumumannya berkali-kali",
+     "isi": "<p>Untungnya, pengumuman diulang beberapa kali. Setiap kali, kata-katanya sama, tapi suara bising yang menutupinya berbeda. Kadang yang tertutup awal kalimat, kadang akhirnya.</p>\n<p>Saat kamu diminta tahan diam, kamera melakukan hal yang sama: mengambil puluhan foto singkat berturut-turut. Pemandangannya sama di setiap foto, sedangkan bintik-bintiknya berbeda.</p>",
+     "tanya": [
+      "kenapa aku harus diam?",
+      "Supaya pemandangan di semua foto berada di tempat yang sama. Kalau kamera bergerak, foto-foto itu harus disejajarkan dulu, dan HP sungguhan memang melakukannya, tapi hasilnya lebih baik kalau gerakannya kecil."
+     ]
+    },
+    {
+     "label": "Rata-rata",
+     "judul": "Gangguan acak saling meniadakan",
+     "isi": "<p>Setelah mendengar lima kali, kamu menggabungkan semuanya di kepala, dan nomor peronnya jadi jelas. Bagian yang sama di setiap pengumuman makin menonjol, sedangkan bising yang acak tidak.</p>\n<p>Begitu juga piksel. Gangguannya kadang membuat piksel lebih terang, kadang lebih gelap. Kalau puluhan foto dirata-ratakan, tambahan dan kurangan itu saling meniadakan, sehingga yang tersisa makin dekat ke nilai aslinya.</p>\n<p>Tapi ada kejutan: 4 foto hanya memotong bintik menjadi setengah, bukan seperempat. Untuk menjadi seperempat, butuh 16 foto. Bintik berkurang sebanding dengan <b>akar</b> jumlah foto.</p>",
+     "tanya": [
+      "kenapa akar, bukan dibagi langsung?",
+      "Karena gangguan yang acak tidak selalu saling menghapus dengan sempurna. Kadang beberapa foto kebetulan sama-sama sedikit terlalu terang. Rumus di bagian 04 menunjukkan asal akar ini."
+     ]
+    },
+    {
+     "label": "Median",
+     "judul": "Kalau satu foto rusak, pakai nilai tengah",
+     "isi": "<p>Bayangkan di salah satu pengumuman ada klakson kereta yang sangat keras. Kalau kamu menggabungkan semuanya begitu saja, klakson itu ikut mengganggu. Lebih baik kamu abaikan pengumuman yang rusak itu.</p>\n<p>Di foto, ini terjadi kalau ada lampu motor lewat di salah satu frame, meninggalkan garis sangat terang. Rata-rata akan ikut tercemar garis itu. Cara lain: untuk setiap piksel, urutkan nilainya dari semua foto lalu ambil yang di tengah. Nilai tengah ini disebut <b>median</b>, dan ia tidak peduli pada satu nilai ekstrem.</p>",
+     "tanya": [
+      "kalau median lebih tahan, kenapa tidak selalu memakai median?",
+      "Kalau tidak ada gangguan ekstrem, rata-rata sedikit lebih efisien menghapus bintik biasa. Median juga lebih berat dihitung, karena harus mengurutkan nilai untuk setiap piksel."
+     ]
+    },
+    {
+     "label": "Mengukur",
+     "judul": "Ukur seberapa dekat hasilnya ke pemandangan asli",
+     "isi": "<p>Untuk menilai hasilnya, kita butuh angka. Caranya: bandingkan foto gabungan dengan pemandangan asli, piksel demi piksel, lalu hitung rata-rata selisihnya. Makin kecil selisihnya, makin jernih fotonya. Para ahli kamera biasa menyatakannya dalam satuan desibel (dB), dan makin tinggi angkanya, makin jernih.</p>",
+     "tanya": [
+      "bagaimana tahu pemandangan aslinya?",
+      "Di dunia nyata kita tidak tahu. Karena itu di simulasi kita membuat pemandangannya sendiri, sehingga bisa mengukur dengan pasti seberapa banyak bintik yang tersisa."
+     ]
+    }
+   ],
+   "perlu": "<p>Membuka rana lama butuh tripod, dan menaikkan kepekaan sensor justru menambah bintik. Menggabungkan banyak foto singkat memberi cahaya yang setara dengan rana lama, tanpa kabur karena tangan. Statistika menjelaskan kenapa cara ini bekerja dan berapa banyak foto yang dibutuhkan: bintik turun sebesar akar jumlah foto. Median menambahkan perlindungan dari gangguan sesaat seperti lampu kendaraan.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita pengumuman di stasiun tadi punya nama resmi di statistika dan optik: pengukuran berulang, noise, rata-rata sampel, galat baku, median, dan PSNR.",
+   "istilah": [
+    [
+     "Gangguan acak di setiap piksel",
+     "noise",
+     "ε"
+    ],
+    [
+     "Seberapa besar gangguan satu foto",
+     "simpangan baku noise",
+     "σ"
+    ],
+    [
+     "Banyaknya foto yang digabung",
+     "ukuran sampel",
+     "n"
+    ],
+    [
+     "Menggabungkan dengan merata-ratakan",
+     "rata-rata sampel",
+     "x̄"
+    ],
+    [
+     "Seberapa besar gangguan setelah dirata-ratakan",
+     "galat baku",
+     "σ/√n"
+    ],
+    [
+     "Nilai tengah setelah diurutkan",
+     "median",
+     "–"
+    ],
+    [
+     "Lampu motor di satu frame",
+     "pencilan",
+     "–"
+    ],
+    [
+     "Ukuran kejernihan dalam desibel",
+     "peak signal-to-noise ratio",
+     "PSNR"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Satu piksel, banyak pengukuran",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink thin\"><path d=\"M40 250 H420\"/><circle cx=\"120\" cy=\"120\" r=\"5\"/><circle cx=\"180\" cy=\"200\" r=\"5\"/><circle cx=\"240\" cy=\"90\" r=\"5\"/><circle cx=\"300\" cy=\"170\" r=\"5\"/><circle cx=\"360\" cy=\"130\" r=\"5\"/><circle cx=\"90\" cy=\"180\" r=\"5\"/></g>\n<g class=\"acc\"><path d=\"M50 150 H 410\" stroke-dasharray=\"10 8\"/></g><text x=\"400\" y=\"140\" class=\"hand sm acc-t\" text-anchor=\"end\">nilai asli</text><text x=\"230\" y=\"285\" class=\"hand sm\" text-anchor=\"middle\">frame ke-1, 2, 3 …</text></svg></div>",
+     "ket": "Setiap titik adalah nilai satu piksel di satu foto. Nilainya menyebar di sekitar nilai asli. Rata-rata dari banyak titik jauh lebih dekat ke nilai asli daripada satu titik."
+    }
+   ],
+   "rumus": [
+    [
+     "Setiap foto",
+     "\\[ x_k = \\mu + \\varepsilon_k, \\qquad \\varepsilon_k \\text{ acak dengan simpangan baku } \\sigma \\]",
+     "<p>Nilai piksel di foto ke-k adalah nilai asli μ ditambah noise ε<sub>k</sub>. Di simulasi kita σ = 25, artinya satu foto biasanya meleset sekitar 25 tingkat kecerahan.</p>"
+    ],
+    [
+     "Galat baku rata-rata",
+     "\\[ \\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}} \\]",
+     "<p>Merata-ratakan n foto mengecilkan noise sebesar √n. Contoh: σ = 25. Dengan 4 foto, noise menjadi 25/2 = 12,5. Dengan 16 foto, 25/4 = 6,25. Dengan 64 foto, 25/8 ≈ 3,1. Akar ini muncul karena variansi rata-rata adalah σ²/n, lalu diakarkan untuk kembali ke satuan kecerahan.</p>"
+    ],
+    [
+     "PSNR",
+     "\\[ \\text{PSNR} = 10\\log_{10}\\frac{255^2}{\\text{MSE}} \\]",
+     "<p>MSE adalah rata-rata kuadrat selisih antara foto gabungan dan pemandangan asli. 255 adalah nilai kecerahan maksimum. Setiap kali noise dipotong setengah, PSNR naik sekitar 6 dB.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Noise dianggap acak dan tidak saling berkaitan antarfoto.",
+     "Kalau ada pola noise yang sama di setiap foto, misalnya piksel sensor yang rusak, merata-ratakan tidak akan menghapusnya."
+    ],
+    [
+     "Pemandangan dianggap diam.",
+     "Orang yang berjalan atau daun yang bergoyang akan terlihat seperti hantu di foto gabungan."
+    ],
+    [
+     "Kamera dianggap diam.",
+     "HP sungguhan harus menyejajarkan setiap foto dulu sebelum digabung."
+    ],
+    [
+     "Lebih banyak foto berarti lebih lama.",
+     "Karena noise turun sebesar akar, menambah foto makin lama makin sedikit manfaatnya."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Gabungkan sendiri foto malamnya",
+   "lead": "Atur jumlah frame dan cara menggabungkannya. Salah satu frame terkena lampu motor lewat, berupa garis terang. Perhatikan angka noise, teori 25/√n, dan PSNR.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Foto malam hasil gabungan frame\" height=\"420\" id=\"dC\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Jumlah frame <output id=\"nO\"></output><input id=\"n\" max=\"6\" min=\"0\" type=\"range\" value=\"0\"/></label></div>\n<div class=\"ctrl\"><button class=\"btn pri\" id=\"mMean\">Rata-rata</button><button class=\"btn\" id=\"mMed\">Median</button></div>\n<div class=\"kv\" id=\"dK\"></div><p class=\"small mute\">Teori: noise rata-rata = 25/√n. Lampu motor muncul di frame ke-2.</p></div></div>",
+   "coba": [
+    [
+     "Mulai dari 1 frame, lalu geser ke 4 frame dengan cara Rata-rata.",
+     "Kalau fotonya empat kali lebih banyak, apakah noise-nya tinggal seperempat, atau setengah?",
+     "<p>Ternyata tidak keduanya. Bintik halusnya memang berkurang, tapi angka noise hanya turun dari sekitar 25 ke sekitar 19, lebih buruk dari teori 12,5. Penyebabnya terlihat di foto: garis terang lampu motor dari frame ke-2 ikut masuk.</p><p><b>Artinya:</b> rata-rata ikut membawa gangguan ekstrem dari satu frame. Satu pencilan bisa merusak hasil rata-rata.</p>"
+    ],
+    [
+     "Tetap 4 frame, ganti ke Median.",
+     "Apa yang terjadi pada garis lampu motor dan angka noise-nya?",
+     "<p>Garis lampu motor hilang, dan noise turun ke sekitar 14, jauh lebih dekat ke teori.</p><p><b>Artinya:</b> di setiap piksel, nilai ekstrem dari lampu motor berada di ujung urutan dan tidak terpilih sebagai nilai tengah. Median tahan terhadap pencilan.</p>"
+    ],
+    [
+     "Kembali ke Rata-rata. Geser ke 16 frame, lalu 64 frame. Bandingkan noise dengan teori.",
+     "Dengan banyak frame, apakah lampu motor masih berpengaruh?",
+     "<p>Pada 16 frame noise sekitar 7,3 (teori 6,3), dan pada 64 frame sekitar 3,3 (teori 3,1). Pengaruh lampu motor makin kecil karena ia hanya satu dari banyak frame.</p><p><b>Artinya:</b> noise turun sebesar akar jumlah foto. Dari 16 ke 64 frame butuh 48 frame tambahan hanya untuk memotong noise menjadi setengah, jadi setiap tambahan foto makin sedikit manfaatnya.</p>"
+    ],
+    [
+     "Geser ke 2 frame. Bandingkan Rata-rata dan Median.",
+     "Bukankah dua foto seharusnya lebih baik dari satu?",
+     "<p>Justru lebih buruk. Noise naik dari sekitar 25 menjadi sekitar 34, dan median memberi angka yang sama dengan rata-rata.</p><p><b>Artinya:</b> salah satu dari dua frame itu terkena lampu motor, sehingga separuh hasilnya rusak. Dengan dua nilai, median sama dengan rata-rata keduanya, jadi ia belum bisa membuang pencilan. Median butuh cukup banyak frame.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke \"Tahan diam 3 detik\". Selama tiga detik itu kamera mengambil puluhan foto singkat. Pemandangannya sama di setiap foto, sedangkan bintik-bintiknya acak dan berbeda. Saat digabung, bintik-bintik itu saling meniadakan sebesar akar jumlah foto, dan gangguan sesaat seperti lampu kendaraan dibuang. Jadi kalau ingin foto malam yang lebih jernih, tahan HP-mu sediam mungkin, bersandar ke tembok atau meja kalau bisa.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Satu foto adalah satu pengukuran berisik",
+     "Di tempat gelap, setiap piksel adalah nilai asli ditambah gangguan acak."
+    ],
+    [
+     "Rata-rata banyak pengukuran lebih tepat",
+     "Gangguan acak saling meniadakan, sedangkan pemandangan yang tetap makin jelas."
+    ],
+    [
+     "Noise turun sebesar akar jumlah foto",
+     "4 foto memotong noise menjadi setengah, 16 foto menjadi seperempat."
+    ],
+    [
+     "Median tahan pencilan",
+     "Nilai tengah mengabaikan gangguan ekstrem di satu frame, seperti lampu motor lewat."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🔭 Astronomi",
+     "Ratusan foto langit ditumpuk untuk melihat galaksi redup."
+    ],
+    [
+     "🩺 Medis",
+     "MRI dan USG merata-ratakan banyak sinyal untuk gambar yang jelas."
+    ],
+    [
+     "🗳️ Survei",
+     "Rata-rata banyak responden lebih stabil daripada satu orang (topik 04)."
+    ],
+    [
+     "⚖️ Timbangan lab",
+     "Menimbang berkali-kali lalu mengambil rata-rata."
+    ],
+    [
+     "🎧 Audio",
+     "Peredam bising menggabungkan banyak mikrofon."
+    ],
+    [
+     "🌡️ Suhu",
+     "Stasiun cuaca merata-ratakan pengukuran per menit."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan supaya foto malammu jernih",
+   "lakukan": [
+    "Tahan HP sediam mungkin, atau sandarkan ke benda.",
+    "Minta objek manusia juga diam selama hitungan.",
+    "Bersihkan lensa; noda membuat cahaya lampu melebar.",
+    "Hindari zoom digital di tempat gelap karena memperbesar noise."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_17_modemalam.py",
+  "h1": "Buat <span class=\"hl\">mode malam</span> dengan menumpuk banyak frame",
+  "sub": "Satu foto malam penuh bintik noise. Ambil 64 frame, rata-ratakan atau ambil median, lalu buktikan noise turun sesuai σ/√n.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana membuat foto yang jernih dari cahaya yang sangat sedikit? Sekarang kita buat sendiri, secara sederhana, mode malam dari pemandangan yang kita susun sendiri, sehingga noise-nya bisa diukur dengan pasti.",
+  "sederhana": "HP sungguhan juga menyejajarkan frame yang bergeser karena tangan goyang, mengatur pencahayaan, dan memakai model AI. Kita memakai gambar abu-abu 120×160 yang diam sempurna.",
+  "alat": [
+   [
+    "numpy",
+    "gambar sebagai tabel angka"
+   ],
+   [
+    "matplotlib",
+    "menampilkan hasil"
+   ]
+  ],
+  "data": "Pemandangan malam dibuat dari angka: langit gelap, empat gedung, dan jendela yang menyala. Setiap frame = pemandangan + noise sd 25. Satu frame kena lampu motor lewat.",
+  "data_singkat": "pemandangan malam buatan: langit, empat gedung, jendela menyala; 64 frame dengan noise sd 25",
+  "ringkas": "Susun pemandangan malam dari angka, buat 64 frame berisik (satu terkena lampu motor), gabungkan dengan rata-rata dan median, lalu ukur noise dan PSNR.",
+  "alur": [
+   "1 frame berisik",
+   "64 frame",
+   "rata-rata",
+   "median",
+   "jernih"
+  ],
+  "asumsi": [
+   [
+    "Kamera dan pemandangan diam.",
+    "Di dunia nyata frame harus disejajarkan dulu, dan objek bergerak membuat bayangan ganda."
+   ],
+   [
+    "Noise acak dan bebas antar-frame.",
+    "Noise yang sama di setiap frame (misalnya piksel rusak) tidak hilang dengan rata-rata."
+   ],
+   [
+    "Satu warna.",
+    "Foto berwarna punya tiga kanal; prinsipnya sama."
+   ],
+   [
+    "Prinsip umum.",
+    "Ini cara kerja secara sederhana, bukan algoritma kamera merek tertentu."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Gambar hanyalah tabel angka kecerahan 0-255. Pemandangan asli disimpan untuk mengukur noise.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>64 frame berisik. Di frame ke-11 ada garis terang 255 dari lampu motor, sebuah <b>pencilan</b>.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Gabungkan 1, 4, 16, 64 frame dengan <b>rata-rata</b> dan <b>median</b>. Teori: noise rata-rata = σ/√n = 25/√n.</p>",
+    "keluaran": " n frame | noise rata-rata | teori 25/akar(n) | noise median\n       1 |            25.1 |             25.0 |         25.1\n       4 |            12.4 |             12.5 |         13.6\n      16 |             8.1 |              6.2 |          7.6\n      64 |             3.4 |              3.1 |          3.9",
+    "baca": "<p><b>Cara membacanya.</b> Dengan rata-rata, noise turun dari 25,1 (1 frame) ke 12,4 (4 frame) dan 3,4 (64 frame), sangat dekat dengan teori 25/√n. Pada 16 frame, rata-rata sedikit lebih buruk dari teori (8,1 dibanding 6,2) karena lampu motor di frame ke-11 ikut terhitung. Median pada 16 frame lebih baik (7,6).</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p><b>PSNR</b> mengukur kejernihan dalam desibel; makin tinggi makin jernih.</p>",
+    "keluaran": "\nPSNR 1 frame: 20.1 dB | rata-rata 16: 29.6 dB | median 16: 30.5 dB\nMedian kebal terhadap lampu motor di frame ke-11, rata-rata tidak.",
+    "baca": "<p><b>Cara membacanya.</b> 1 frame hanya 20,1 dB. Rata-rata 16 frame naik ke 29,6 dB, dan median 16 frame 30,5 dB, karena median kebal terhadap lampu motor.</p>"
+   }
+  ],
+  "hasil": "<p>Noise turun dari <b>25,1</b> (1 frame) ke <b>12,4</b> (4 frame) dan <b>3,4</b> (64 frame), cocok dengan teori 25/√n. Pada 16 frame, rata-rata sedikit lebih buruk dari teori (8,1 vs 6,2) karena lampu motor ikut terhitung, sedangkan median kebal (PSNR 30,5 dB vs 29,6 dB).</p>",
+  "keluaran_penuh": " n frame | noise rata-rata | teori 25/akar(n) | noise median\n       1 |            25.1 |             25.0 |         25.1\n       4 |            12.4 |             12.5 |         13.6\n      16 |             8.1 |              6.2 |          7.6\n      64 |             3.4 |              3.1 |          3.9\n\nPSNR 1 frame: 20.1 dB | rata-rata 16: 29.6 dB | median 16: 30.5 dB\nMedian kebal terhadap lampu motor di frame ke-11, rata-rata tidak.",
+  "waktu": "0,6",
+  "grafik": "grafik/grafik_17.png"
+ }
+}

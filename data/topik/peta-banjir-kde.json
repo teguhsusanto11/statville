@@ -1,0 +1,362 @@
+{
+ "template": "standar",
+ "no": 19,
+ "judul": "Bagaimana aplikasi peta menandai zona merah banjir?",
+ "bidang": "Geografi",
+ "konsep": "Kernel density estimation (KDE) dan bandwidth",
+ "title": "Bagaimana Aplikasi Peta Menandai Zona Merah Banjir?",
+ "desc": "Bagaimana ratusan laporan genangan dari warga berubah menjadi peta zona merah banjir? Dijelaskan pelan-pelan lewat kernel density estimation dan bandwidth.",
+ "sumber": "Rosenblatt, M. (1956); Parzen, E. (1962): estimasi kepadatan kernel. Laporan banjir dan kota di halaman ini adalah simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Ratusan laporan \"banjir di sini\" berubah menjadi <span class=\"hl\">zona merah</span> di peta.",
+   "cerita": "<p>Musim hujan tiba. Di aplikasi peta atau media sosial kota, warga mulai melaporkan genangan: \"Air sebetis di depan pasar\", \"Underpass tidak bisa dilewati\". Tak lama kemudian, muncul peta dengan bercak merah dan kuning yang menandai daerah rawan banjir.</p>\n<p>Padahal laporannya hanya titik-titik yang berserakan, ada yang berdekatan, ada yang menyendiri. Bagaimana titik-titik itu berubah menjadi wilayah berwarna yang halus?</p>",
+   "hero_svg": "<g class=\"ink\"><rect height=\"330\" rx=\"12\" width=\"460\" x=\"50\" y=\"40\"></rect><path d=\"M50 250 C 150 230 200 300 300 260 C 380 230 430 280 510 250\"></path></g>\n<g class=\"ink thin\"><circle cx=\"160\" cy=\"150\" r=\"3\"></circle><circle cx=\"175\" cy=\"165\" r=\"3\"></circle><circle cx=\"150\" cy=\"170\" r=\"3\"></circle><circle cx=\"185\" cy=\"140\" r=\"3\"></circle><circle cx=\"170\" cy=\"185\" r=\"3\"></circle><circle cx=\"380\" cy=\"120\" r=\"3\"></circle><circle cx=\"400\" cy=\"135\" r=\"3\"></circle><circle cx=\"300\" cy=\"330\" r=\"3\"></circle><circle cx=\"90\" cy=\"320\" r=\"3\"></circle><circle cx=\"160\" cy=\"160\" r=\"65\"></circle></g>\n<g class=\"acc\"><circle cx=\"167\" cy=\"160\" r=\"35\"></circle></g>\n<text class=\"hand acc-t\" text-anchor=\"middle\" x=\"167\" y=\"245\">zona merah</text><text class=\"hand sm\" x=\"400\" y=\"200\">laporan</text>",
+   "hero_alt": "Sketsa: peta dengan titik laporan dan kontur zona merah",
+   "stats": [
+    [
+     "1956",
+     "tahun Murray Rosenblatt merumuskan estimasi kepadatan dengan kernel, disempurnakan Emanuel Parzen (1962)",
+     "Rosenblatt, 1956; Parzen, 1962"
+    ],
+    [
+     "1 angka",
+     "yang paling menentukan hasil KDE: <b>bandwidth</b>, alias lebar setiap bukit",
+     "Sifat KDE"
+    ],
+    [
+     "129 → 4",
+     "jumlah puncak dengan bandwidth terlalu kecil vs otomatis di simulasi bagian 2",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana mengubah titik-titik laporan menjadi peta wilayah rawan?",
+   "lead": "Geografi sering bekerja dengan data titik: lokasi kecelakaan, kasus penyakit, laporan banjir. Untuk melihat polanya, titik-titik itu perlu dihaluskan menjadi peta kepadatan.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Setiap laporan hanya menandai satu titik. Tapi banjir tidak terjadi di satu titik saja: kalau ada genangan di depan pasar, kemungkinan besar jalan di sekitarnya juga tergenang. Sebaliknya, satu laporan yang menyendiri bisa saja genangan kecil atau laporan iseng.</p>\n<p>Kita ingin peta yang menonjolkan tempat dengan banyak laporan berdekatan, dan tidak terlalu terpengaruh oleh laporan yang menyendiri. Tanpa harus menggambar batas wilayah lebih dulu.</p>\n<p class=\"note\">Peta banjir resmi juga memakai data ketinggian tanah, curah hujan, dan sensor. Halaman ini menjelaskan prinsip umumnya dengan data ilustrasi.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa titik-titik laporan saja sulit dibaca?",
+     "t1"
+    ],
+    [
+     "Bagaimana satu titik bisa mewakili wilayah di sekitarnya?",
+     "t2"
+    ],
+    [
+     "Bagaimana banyak laporan digabung menjadi satu peta?",
+     "t3"
+    ],
+    [
+     "Seberapa luas pengaruh satu laporan sebaiknya?",
+     "t4"
+    ],
+    [
+     "Bagaimana angka kepadatan menjadi warna merah, kuning, hijau?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari tetesan tinta di kertas tisu",
+   "lead": "Kita belum memakai rumus. Bayangkan selembar kertas tisu yang dibentangkan di atas peta kota, dan kamu meneteskan tinta di setiap lokasi laporan.",
+   "langkah": [
+    {
+     "label": "Titik",
+     "judul": "Titik-titik saja sulit dibaca",
+     "isi": "<p>Kalau 600 laporan digambar sebagai titik, peta penuh bintik hitam. Di beberapa tempat bintiknya menumpuk, tapi sulit memastikan seberapa padat, dan sulit membandingkan satu tempat dengan tempat lain. Laporan yang tersebar acak juga ikut membingungkan.</p>",
+     "tanya": [
+      "kenapa tidak dihitung per kelurahan saja?",
+      "Bisa, tapi batas kelurahan tidak mengikuti aliran air. Genangan di perbatasan dua kelurahan akan terbagi dua, dan pusat banjirnya bisa tidak terlihat. Cara di halaman ini tidak membutuhkan batas wilayah."
+     ]
+    },
+    {
+     "label": "Bercak",
+     "judul": "Setiap tetes tinta menyebar menjadi bercak",
+     "isi": "<p>Saat tinta diteteskan di kertas tisu, ia tidak tetap menjadi titik. Ia menyebar menjadi bercak: paling pekat di tengah, makin pudar ke pinggir. Satu laporan genangan pun begitu: paling kuat di titik laporannya, dan masih memberi petunjuk untuk jalan-jalan di sekitarnya.</p>\n<p>Bentuk bercak ini biasanya berupa bukit lonceng: tinggi di tengah, landai ke samping. Bentuk bukit untuk setiap titik ini disebut <b>kernel</b>.</p>",
+     "tanya": [
+      "kenapa bentuknya lonceng?",
+      "Karena masuk akal: makin jauh dari titik laporan, makin kecil kemungkinan lokasi itu juga tergenang. Bentuk lain juga bisa dipakai, tapi lonceng paling umum."
+     ]
+    },
+    {
+     "label": "Menumpuk",
+     "judul": "Bercak yang berdekatan saling menumpuk",
+     "isi": "<p>Kalau banyak tetes jatuh berdekatan, bercaknya saling menumpuk dan warnanya makin pekat. Tetes yang menyendiri hanya meninggalkan bercak pudar. Di akhir, kertas tisu menunjukkan peta kepekatan yang halus, dengan wilayah paling gelap di tempat laporan paling banyak.</p>\n<p>Komputer melakukan hal yang sama dengan angka: di setiap lokasi peta, ia menjumlahkan tinggi semua bukit dari semua laporan. Hasilnya disebut <b>kepadatan</b>.</p>",
+     "tanya": [
+      "apakah laporan iseng tidak ikut terhitung?",
+      "Tetap terhitung, tapi karena menyendiri, ia hanya menjadi bercak pudar yang kalah jauh dibanding tumpukan dari puluhan laporan sungguhan."
+     ]
+    },
+    {
+     "label": "Seberapa basah",
+     "judul": "Seberapa lebar bercaknya menentukan segalanya",
+     "isi": "<p>Kalau kertas tisunya hampir kering, setiap tetes hanya menjadi titik kecil, dan peta kembali penuh bintik. Kalau terlalu basah, semua tinta menyebar ke mana-mana, dan seluruh kota tampak abu-abu rata. Yang kita cari adalah kebasahan yang pas: cukup lebar untuk menyatukan laporan yang berdekatan, tapi tidak sampai menghapus perbedaan antarwilayah.</p>\n<p>Lebar bercak ini disebut <b>bandwidth</b>. Inilah satu angka yang paling menentukan hasil peta.</p>",
+     "tanya": [
+      "bagaimana memilih bandwidth yang pas?",
+      "Ada aturan otomatis yang memilihnya dari banyaknya titik dan seberapa menyebar titik-titiknya. Tapi pembuat peta tetap perlu melihat hasilnya dan menilai apakah masuk akal."
+     ]
+    },
+    {
+     "label": "Warna",
+     "judul": "Ubah kepekatan menjadi warna peringatan",
+     "isi": "<p>Terakhir, angka kepadatan diubah menjadi warna. Misalnya 10% wilayah terpadat diberi warna merah, 10 sampai 30% berikutnya kuning, sisanya hijau. Warna ini jauh lebih mudah dibaca daripada angka, terutama saat sedang terburu-buru mencari jalan.</p>",
+     "tanya": [
+      "apakah zona hijau berarti pasti aman?",
+      "Tidak. Hijau hanya berarti laporannya sedikit dibanding tempat lain. Bisa jadi wilayah itu memang aman, tapi bisa juga karena sedikit warga yang melapor di sana."
+     ]
+    }
+   ],
+   "perlu": "<p>Titik-titik laporan saja terlalu ramai untuk dibaca, sedangkan menghitung per wilayah administratif bisa memotong pusat banjir. Kernel density estimation mengubah titik menjadi permukaan kepadatan yang halus, tanpa perlu batas wilayah, dan secara alami menonjolkan tempat dengan banyak laporan berdekatan sambil meredam laporan yang menyendiri.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita tinta di kertas tisu tadi punya nama resmi di statistika dan geografi: data titik, kernel, kernel density estimation, bandwidth, dan kuantil.",
+   "istilah": [
+    [
+     "Lokasi setiap laporan",
+     "data titik",
+     "xᵢ"
+    ],
+    [
+     "Bentuk bercak satu tetes",
+     "kernel",
+     "K"
+    ],
+    [
+     "Menjumlahkan semua bercak",
+     "kernel density estimation (KDE)",
+     "f̂(x)"
+    ],
+    [
+     "Seberapa lebar bercaknya",
+     "bandwidth",
+     "h"
+    ],
+    [
+     "Aturan otomatis memilih lebar",
+     "aturan Scott, aturan Silverman",
+     "–"
+    ],
+    [
+     "Batas 10% terpadat",
+     "kuantil ke-90",
+     "q₀,₉"
+    ],
+    [
+     "Tempat bercak paling pekat",
+     "puncak, modus lokal",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Bukit-bukit kecil dijumlahkan",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink thin\"><path d=\"M30 250 H430\"/><path d=\"M80 250 C 110 250 120 180 140 180 C 160 180 170 250 200 250\"/><path d=\"M130 250 C 160 250 170 180 190 180 C 210 180 220 250 250 250\"/><path d=\"M280 250 C 310 250 320 180 340 180 C 360 180 370 250 400 250\"/></g>\n<g class=\"acc\"><path d=\"M60 250 C 110 250 120 110 165 110 C 210 110 220 250 260 245 C 300 240 310 175 340 175 C 370 175 380 250 420 250\"/></g>\n<text x=\"165\" y=\"95\" class=\"hand sm acc-t\" text-anchor=\"middle\">jumlahnya</text><text x=\"140\" y=\"275\" class=\"hand sm\" text-anchor=\"middle\">laporan</text></svg></div>",
+     "ket": "Setiap laporan menjadi satu bukit kecil. Bukit-bukit yang berdekatan dijumlahkan menjadi satu bukit besar. Puncak bukit besar itulah zona merah."
+    }
+   ],
+   "rumus": [
+    [
+     "Kernel lonceng",
+     "\\[ K(u) = \\frac{1}{2\\pi}\\, e^{-\\lVert u \\rVert^2 / 2} \\]",
+     "<p>Tinggi bukit di jarak u dari titik laporan. Paling tinggi saat u = 0, dan turun cepat saat menjauh. Jarak u diukur dalam satuan bandwidth.</p>"
+    ],
+    [
+     "Kepadatan KDE",
+     "\\[ \\hat{f}(x) = \\frac{1}{n h^2} \\sum_{i=1}^{n} K\\!\\left(\\frac{x - x_i}{h}\\right) \\]",
+     "<p>Di lokasi x, jumlahkan tinggi bukit dari semua n laporan x<sub>i</sub>. h adalah bandwidth. Dibagi n h² supaya luas total di bawah permukaan sama dengan 1, sehingga ia menjadi sebaran peluang: \"kalau ada laporan baru, kira-kira di mana lokasinya?\"</p>"
+    ],
+    [
+     "Pengaruh bandwidth",
+     "\\[ h \\text{ kecil} \\Rightarrow \\text{banyak puncak palsu} \\qquad h \\text{ besar} \\Rightarrow \\text{semua puncak melebur} \\]",
+     "<p>Di simulasi bagian 07 dengan 600 laporan dari 3 pusat banjir: bandwidth 0,05 menghasilkan 129 puncak, bandwidth otomatis 0,34 menghasilkan 4 puncak, dan bandwidth 0,80 hanya 1 puncak. Ini tarik-ulur antara terlalu detail dan terlalu kabur.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Laporan dianggap mewakili banjir.",
+     "Wilayah ramai penduduk lebih banyak melapor. Wilayah sepi bisa banjir tanpa laporan."
+    ],
+    [
+     "Satu bandwidth untuk seluruh kota.",
+     "Underpass yang sempit dan bantaran sungai yang panjang mungkin butuh lebar bercak yang berbeda."
+    ],
+    [
+     "Tidak memakai ketinggian tanah.",
+     "Bercak lonceng bisa menyebar ke bukit di sebelah sungai, padahal air tidak mengalir ke atas."
+    ],
+    [
+     "Ambang warna adalah pilihan.",
+     "10% dan 30% adalah ilustrasi. Ambang yang berbeda menghasilkan zona merah yang lebih luas atau lebih sempit."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Buat sendiri peta zona banjir",
+   "lead": "Peta ini berisi laporan dari tiga pusat banjir dan beberapa laporan acak. Geser bandwidth dan lihat bagaimana zona merah berubah. Klik peta untuk menambah laporanmu sendiri.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Peta kepadatan laporan banjir\" class=\"paper-c\" height=\"520\" id=\"dC\" width=\"520\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Bandwidth (lebar bukit, km) <output id=\"bO\"></output><input id=\"b\" max=\"40\" min=\"2\" type=\"range\" value=\"10\"/></label></div>\n<div class=\"ctrl\"><button class=\"btn\" id=\"clr\">Hapus laporanku</button><button class=\"btn\" id=\"pts\">Tampilkan titik</button></div>\n<div class=\"kv\" id=\"dK\"></div><p class=\"small mute\">Merah = 10% wilayah terpadat, kuning = 10-30%. Titik hitam = laporan.</p></div></div>",
+   "coba": [
+    [
+     "Biarkan bandwidth 1,0 km. Hitung bercak merahnya dan lihat angka puncak.",
+     "Berapa banyak pusat banjir yang terlihat?",
+     "<p>Terlihat tiga bercak merah, sesuai tiga pusat banjir. Laporan acak di sekitarnya hanya menjadi bercak hijau atau kuning pucat.</p><p><b>Artinya:</b> dengan bandwidth yang pas, tumpukan laporan berdekatan menonjol, sedangkan laporan yang menyendiri teredam.</p>"
+    ],
+    [
+     "Turunkan bandwidth ke 0,2 km.",
+     "Kalau setiap bercak sangat kecil, seperti apa petanya?",
+     "<p>Peta menjadi penuh bintik merah kecil, dan jumlah puncak melonjak dari 3 menjadi sekitar 80 sampai 90. Laporan acak pun terlihat seperti pusat banjir kecil.</p><p><b>Artinya:</b> bandwidth terlalu kecil membuat peta terlalu percaya pada setiap titik. Hasilnya banyak puncak palsu yang sebenarnya hanya kebetulan.</p>"
+    ],
+    [
+     "Naikkan bandwidth ke 4,0 km.",
+     "Kalau setiap bercak sangat lebar, apa yang terjadi pada tiga pusat banjir?",
+     "<p>Ketiganya melebur menjadi satu wilayah besar dengan hanya 1 puncak, dan zona merah bergeser ke tengah-tengah, ke tempat yang mungkin tidak pernah banjir.</p><p><b>Artinya:</b> bandwidth terlalu besar menghapus detail. Peta jadi terlalu kabur untuk menunjukkan jalan mana yang harus dihindari.</p>"
+    ],
+    [
+     "Kembali ke 1,0 km. Klik beberapa kali di satu tempat hijau yang jauh dari pusat banjir.",
+     "Berapa laporan yang dibutuhkan supaya tempat itu menjadi merah?",
+     "<p>Satu atau dua klik hanya membuat bercak kuning pucat. Butuh beberapa laporan berdekatan sampai tempat itu ikut menjadi merah dan jumlah puncak bertambah.</p><p><b>Artinya:</b> KDE tahan terhadap satu laporan iseng, tapi akan bereaksi kalau banyak orang melaporkan tempat yang sama. Inilah yang membuat peta laporan warga bisa diandalkan, asal jumlah laporannya cukup banyak.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke peta zona merah saat musim hujan. Setiap laporan warga menjadi satu bercak kecil, dan bercak-bercak yang berdekatan menumpuk menjadi zona merah. Laporanmu ikut menentukan peta itu. Jadi kalau kamu melihat genangan, laporkan lokasinya dengan tepat. Dan ingat, zona hijau belum tentu aman: bisa jadi hanya belum ada yang melapor.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Setiap titik menjadi bukit kecil",
+     "Kernel menyebarkan pengaruh satu laporan ke sekitarnya, paling kuat di titiknya sendiri."
+    ],
+    [
+     "Bukit yang berdekatan menumpuk",
+     "Jumlah semua bukit menjadi peta kepadatan, tanpa perlu batas wilayah."
+    ],
+    [
+     "Bandwidth paling menentukan",
+     "Terlalu kecil memberi puncak palsu, terlalu besar menghapus detail."
+    ],
+    [
+     "Warna adalah pilihan ambang",
+     "Zona merah dan kuning ditentukan dari kuantil kepadatan, dan hijau belum tentu aman."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🚑 Kecelakaan",
+     "Titik rawan kecelakaan di jalan raya."
+    ],
+    [
+     "🦠 Kesehatan",
+     "Kluster kasus penyakit, seperti peta kolera John Snow."
+    ],
+    [
+     "🛵 Ojol",
+     "Peta panas permintaan untuk mengarahkan driver."
+    ],
+    [
+     "🏪 Bisnis",
+     "Memilih lokasi toko dari kepadatan calon pembeli."
+    ],
+    [
+     "🐘 Ekologi",
+     "Wilayah jelajah hewan dari titik GPS."
+    ],
+    [
+     "🌳 Kota",
+     "Kepadatan pohon atau ruang hijau per kawasan."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan saat musim hujan",
+   "lakukan": [
+    "Cek kapan data terakhir diperbarui; banjir cepat berubah.",
+    "Laporkan genanganmu dengan lokasi yang tepat agar peta lebih akurat.",
+    "Zona hijau bukan jaminan aman, apalagi di daerah yang jarang melapor.",
+    "Ikuti peringatan resmi BPBD dan BMKG."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_19_petabanjir.py",
+  "h1": "Ubah laporan warga jadi <span class=\"hl\">zona merah</span> dengan KDE",
+  "sub": "600 titik laporan banjir diubah menjadi peta kepadatan dengan kernel density estimation, lalu dibagi menjadi zona merah, kuning, dan hijau.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana mengubah titik-titik laporan menjadi peta wilayah rawan? Sekarang kita buat sendiri peta kepadatan dari 600 laporan simulasi, lalu menguji pengaruh bandwidth.",
+  "sederhana": "Peta banjir resmi juga memakai ketinggian tanah, curah hujan, dan sensor muka air. Kita hanya memakai titik laporan di kota tiruan 20×20 km.",
+  "alat": [
+   [
+    "numpy",
+    "simulasi titik dan grid"
+   ],
+   [
+    "scipy.stats.gaussian_kde",
+    "KDE"
+   ],
+   [
+    "matplotlib",
+    "peta zona"
+   ]
+  ],
+  "data": "600 laporan: 250 di bantaran sungai, 180 dekat pantai, 90 di sebuah underpass, dan 80 tersebar acak (laporan iseng atau genangan kecil).",
+  "data_singkat": "600 laporan simulasi: 3 pusat banjir dan 80 laporan acak",
+  "ringkas": "Simulasikan 600 laporan banjir, hitung kepadatan dengan gaussian_kde, tetapkan zona merah dan kuning, lalu bandingkan tiga bandwidth.",
+  "alur": [
+   "titik laporan",
+   "bukit kecil",
+   "jumlahkan",
+   "ambang",
+   "zona"
+  ],
+  "asumsi": [
+   [
+    "Laporan mewakili banjir.",
+    "Daerah ramai penduduk lebih banyak melapor, jadi bisa tampak lebih parah."
+   ],
+   [
+    "Bandwidth sama di semua tempat.",
+    "Underpass yang sempit dan bantaran yang luas sebenarnya butuh lebar berbeda."
+   ],
+   [
+    "Batas 10% dan 30% dipilih sendiri.",
+    "Lembaga resmi menetapkan ambang berdasarkan risiko."
+   ],
+   [
+    "Tanpa waktu.",
+    "Laporan kemarin dan hari ini dianggap sama penting."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Koordinat laporan dalam km. Tiga pusat banjir dengan sebaran berbeda, plus laporan acak.</p>",
+    "keluaran": "Jumlah laporan: 600",
+    "baca": "<p><b>Cara membacanya.</b> Ada 600 laporan: 250 di bantaran sungai, 180 dekat pantai, 90 di underpass, dan 80 tersebar acak.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p><code>gaussian_kde</code> menaruh kurva lonceng 2D di setiap titik lalu menjumlahkannya. Kepadatan dihitung di grid 100×100.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Zona merah = 10% wilayah terpadat, kuning = 10-30%. Ambangnya memakai kuantil kepadatan.</p>",
+    "keluaran": "bantaran sungai  -> zona MERAH\ndekat pantai     -> zona MERAH\nunderpass        -> zona MERAH\npusat kota       -> zona hijau\nperbukitan       -> zona hijau",
+    "baca": "<p><b>Cara membacanya.</b> Ketiga pusat banjir masuk zona merah. Pusat kota dan perbukitan tetap hijau, walaupun ada beberapa laporan acak di sana.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p><b>Bandwidth</b> = lebar setiap bukit. Terlalu kecil: peta berbintik (129 puncak). Terlalu besar: semuanya kabur (1 puncak). Aturan Scott memilih lebar otomatis.</p>",
+    "keluaran": "bandwidth 0.05 terlalu kecil    : kepadatan underpass 33.3x rata-rata kota, jumlah puncak = 129\nbandwidth 0.34 otomatis (Scott) : kepadatan underpass  3.5x rata-rata kota, jumlah puncak = 4\nbandwidth 0.80 terlalu besar    : kepadatan underpass  1.1x rata-rata kota, jumlah puncak = 1",
+    "baca": "<p><b>Cara membacanya.</b> Bandwidth 0,05 terlalu kecil: underpass terlihat 33 kali lebih padat dari rata-rata kota, dan ada 129 puncak palsu. Bandwidth 0,80 terlalu besar: hanya 1 puncak, dan underpass hampir tidak menonjol. Bandwidth otomatis 0,34 memberi 4 puncak, dekat dengan 3 pusat sebenarnya.</p>"
+   }
+  ],
+  "hasil": "<p>Ketiga pusat banjir (bantaran sungai, dekat pantai, underpass) masuk <b>zona MERAH</b>, sedangkan pusat kota dan perbukitan tetap hijau meski ada laporan acak di sana. Bandwidth otomatis (0,34) menemukan <b>4 puncak</b>, mendekati 3 pusat sebenarnya.</p>",
+  "keluaran_penuh": "Jumlah laporan: 600\nbantaran sungai  -> zona MERAH\ndekat pantai     -> zona MERAH\nunderpass        -> zona MERAH\npusat kota       -> zona hijau\nperbukitan       -> zona hijau\nbandwidth 0.05 terlalu kecil    : kepadatan underpass 33.3x rata-rata kota, jumlah puncak = 129\nbandwidth 0.34 otomatis (Scott) : kepadatan underpass  3.5x rata-rata kota, jumlah puncak = 4\nbandwidth 0.80 terlalu besar    : kepadatan underpass  1.1x rata-rata kota, jumlah puncak = 1",
+  "waktu": "1,2",
+  "grafik": "grafik/grafik_19.png"
+ }
+}

@@ -1,0 +1,361 @@
+{
+ "template": "standar",
+ "no": 14,
+ "judul": "Kenapa tarif ojol naik saat hujan dan jam pulang kantor?",
+ "bidang": "Riset operasi",
+ "konsep": "Distribusi Poisson dan peluang kekurangan driver",
+ "title": "Kenapa Tarif Ojol Naik Saat Hujan dan Jam Pulang Kantor?",
+ "desc": "Kenapa tarif ojek online tiba-tiba naik saat hujan atau jam pulang kantor? Dijelaskan pelan-pelan lewat distribusi Poisson dan peluang kekurangan driver.",
+ "sumber": "Poisson, S. D. (1837). Recherches sur la probabilité des jugements. Angka order, driver, dan tarif di halaman ini adalah ilustrasi, bukan data aplikasi transportasi mana pun.",
+ "kerja": {
+  "hook": {
+   "h1": "Hujan turun jam 5 sore, dan <span class=\"hl\">tarif ojol langsung naik</span>.",
+   "cerita": "<p>Siang tadi kamu memesan ojek online ke stasiun dengan tarif biasa. Sore harinya, rute yang sama tiba-tiba lebih mahal, ditambah tulisan \"Permintaan sedang tinggi\". Di luar, hujan deras dan jam pulang kantor baru saja dimulai.</p>\n<p>Tidak ada petugas yang memantau langit dan menaikkan tarif dengan tangan. Jadi bagaimana aplikasi memutuskan kapan dan seberapa banyak tarif harus naik?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M120 90 q-40 0 -40 -35 q0 -35 45 -30 q15 -30 55 -20 q40 -5 45 35 q30 5 25 35 q-5 20 -30 15 z\"></path><path d=\"M60 360 H 520\"></path></g>\n<g class=\"ink thin\"><path d=\"M110 120 l-10 25 M150 120 l-10 25 M190 120 l-10 25\"></path><path d=\"M260 360 V300 H290 V360 M300 360 V260 H330 V360 M340 360 V230 H370 V360\"></path></g>\n<g class=\"acc\"><path d=\"M380 360 V170 H410 V360 M420 360 V140 H450 V360\"></path><path d=\"M240 250 H 480\" stroke-dasharray=\"10 8\"></path></g>\n<text class=\"hand acc-t\" x=\"470\" y=\"240\">driver</text><text class=\"hand\" x=\"360\" y=\"130\">order</text>",
+   "hero_alt": "Sketsa: awan hujan, motor, dan grafik batang order yang melewati garis driver",
+   "stats": [
+    [
+     "1837",
+     "tahun Siméon Denis Poisson menerbitkan sebaran yang kini memakai namanya",
+     "Poisson, Recherches sur la probabilité des jugements, 1837"
+    ],
+    [
+     "rata-rata = variansi",
+     "ciri khas Poisson: cukup satu angka, <b>λ</b>, untuk menggambarkan semuanya",
+     "Sifat distribusi Poisson"
+    ],
+    [
+     "4 → 8 jam",
+     "jam bertarif naik di hari cerah vs hujan pada simulasi bagian 2",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana aplikasi tahu driver akan kurang, sebelum pelanggan menunggu lama?",
+   "lead": "Order datang sendiri-sendiri dari banyak orang, tidak terjadwal. Driver yang aktif di sebuah kawasan jumlahnya terbatas. Kalau order lebih banyak dari driver, pelanggan menunggu lama.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Aplikasi tidak bisa tahu pasti berapa order yang akan masuk 15 menit ke depan. Tapi ia punya catatan berminggu-minggu: rata-rata order di setiap jam. Dari rata-rata itu, ia ingin menghitung satu hal: seberapa besar peluang order melebihi jumlah driver yang sedang aktif?</p>\n<p>Kalau peluangnya besar, tarif dinaikkan. Tarif yang naik membuat sebagian orang menunda perjalanan yang tidak mendesak, dan mendorong lebih banyak driver untuk aktif.</p>\n<p class=\"note\">Rumus tarif aplikasi ojek online bersifat rahasia. Halaman ini menjelaskan prinsip umumnya secara sederhana dengan angka ilustrasi.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa jumlah order tidak pernah sama, walaupun jamnya sama?",
+     "t1"
+    ],
+    [
+     "Seberapa jauh jumlah order bisa melenceng dari rata-ratanya?",
+     "t2"
+    ],
+    [
+     "Bagaimana menghitung peluang order lebih banyak dari driver?",
+     "t3"
+    ],
+    [
+     "Kenapa hujan membuat masalahnya jauh lebih parah?",
+     "t4"
+    ],
+    [
+     "Bagaimana peluang diubah menjadi tarif?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari penjual bakso di depan kantor",
+   "lead": "Kita belum memakai rumus. Bayangkan penjual bakso yang membuka gerobak di depan sebuah kantor setiap sore.",
+   "langkah": [
+    {
+     "label": "Datang acak",
+     "judul": "Pembeli datang sendiri-sendiri, tidak terjadwal",
+     "isi": "<p>Penjual bakso tahu bahwa sekitar jam 5 sore biasanya ada 10 pembeli setiap 15 menit. Tapi pembelinya tidak janjian. Masing-masing datang kapan ia lapar. Jadi kadang dalam 15 menit hanya 6 pembeli, kadang 14.</p>\n<p>Order ojek online sama. Ribuan orang memesan sendiri-sendiri, tanpa saling tahu. Rata-ratanya bisa ditebak dari catatan lama, tapi jumlah persisnya selalu naik-turun di sekitar rata-rata itu.</p>",
+     "tanya": [
+      "kalau rata-ratanya sudah diketahui, apa susahnya?",
+      "Masalahnya justru di naik-turunnya. Kalau rata-rata order 55 dan ada 60 driver, kelihatannya aman. Tapi di sebagian waktu ordernya bisa 65, dan pelanggan harus menunggu."
+     ]
+    },
+    {
+     "label": "Pola naik-turun",
+     "judul": "Naik-turunnya punya pola yang bisa ditebak",
+     "isi": "<p>Kalau dicatat berminggu-minggu, penjual bakso akan melihat pola: jumlah pembeli paling sering dekat 10, agak jarang 5 atau 15, dan hampir tidak pernah 25. Bentuk sebarannya seperti bukit dengan puncak di rata-rata.</p>\n<p>Ada hal menarik lagi: makin besar rata-ratanya, makin lebar bukitnya. Warung yang rata-ratanya 75 pembeli bisa naik-turun belasan pembeli, sedangkan warung yang rata-ratanya 10 hanya naik-turun beberapa pembeli. Pola untuk kejadian yang datang acak dan sendiri-sendiri ini punya nama, yaitu <b>distribusi Poisson</b>.</p>",
+     "tanya": [
+      "kenapa harus dicatat berminggu-minggu?",
+      "Supaya rata-rata di setiap jam bisa ditaksir dengan baik. Dari satu rata-rata itu saja, bentuk seluruh bukit sudah bisa dihitung."
+     ]
+    },
+    {
+     "label": "Peluang kurang",
+     "judul": "Hitung peluang pembeli lebih banyak dari mangkuk yang siap",
+     "isi": "<p>Misalkan penjual hanya sanggup menyiapkan 12 mangkuk setiap 15 menit. Ia bisa bertanya: dari bukit tadi, berapa bagian yang berada di atas 12? Bagian itu adalah peluang ada pembeli yang harus menunggu.</p>\n<p>Aplikasi ojek online menghitung hal yang sama. Dengan rata-rata 75 order per 15 menit dan 60 driver, bagian bukit di atas 60 sekitar 96%. Hampir pasti ada pelanggan yang menunggu. Dengan rata-rata 45 order, peluangnya hanya sekitar 1%.</p>",
+     "tanya": [
+      "kenapa tidak langsung membandingkan rata-rata dengan jumlah driver saja?",
+      "Karena rata-rata yang sedikit di bawah jumlah driver tetap bisa sering kekurangan. Dengan rata-rata 60 order dan 60 driver, peluang kekurangan sekitar 47%, hampir separuh waktu."
+     ]
+    },
+    {
+     "label": "Hujan",
+     "judul": "Hujan menggeser dua hal sekaligus",
+     "isi": "<p>Saat hujan, orang malas berjalan kaki atau naik motor sendiri, jadi order naik. Di saat yang sama, sebagian driver berteduh, jadi driver aktif turun. Bukitnya bergeser ke kanan, sedangkan garis batasnya bergeser ke kiri.</p>\n<p>Dua pergeseran kecil yang terjadi bersamaan bisa mengubah keadaan aman menjadi hampir pasti kekurangan. Jam 7 pagi yang biasanya aman (peluang sekitar 1%) bisa melonjak ke lebih dari 80% saat hujan.</p>",
+     "tanya": [
+      "apakah hujan selalu membuat tarif naik?",
+      "Tidak selalu. Di jam yang sangat sepi, misalnya jam 10 malam, order masih jauh di bawah jumlah driver walaupun hujan, sehingga tarif tetap normal."
+     ]
+    },
+    {
+     "label": "Tarif",
+     "judul": "Ubah peluang menjadi pengali tarif",
+     "isi": "<p>Terakhir, aplikasi membuat aturan bertingkat. Misalnya: peluang kekurangan di atas 20%, tarif dikali 1,1. Di atas 50%, dikali 1,3. Di atas 90%, dikali 1,5.</p>\n<p>Tarif yang naik bekerja dari dua arah: sebagian pelanggan menunda perjalanan yang tidak mendesak, dan lebih banyak driver tertarik untuk aktif. Dua-duanya mengurangi kekurangan driver, sehingga waktu tunggu kembali wajar.</p>",
+     "tanya": [
+      "apakah kenaikan tarif hanya untuk menambah keuntungan?",
+      "Di prinsip ini, tarif dipakai sebagai alat penyeimbang antara order dan driver. Besarnya potongan untuk aplikasi dan driver adalah kebijakan bisnis yang tidak dibahas di halaman ini."
+     ]
+    }
+   ],
+   "perlu": "<p>Aplikasi tidak bisa menunggu sampai pelanggan mengeluh karena menunggu lama. Ia harus memperkirakan kekurangan driver sebelum terjadi, padahal jumlah order selalu acak. Distribusi Poisson memberi cara menghitung peluang lonjakan hanya dari satu angka, yaitu rata-rata order. Dengan peluang itu, tarif bisa disesuaikan secara otomatis untuk setiap kawasan dan setiap jam.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita penjual bakso tadi punya nama resmi di statistika dan riset operasi: kejadian acak, distribusi Poisson, laju rata-rata λ, dan peluang ekor.",
+   "istilah": [
+    [
+     "Banyaknya order dalam 15 menit",
+     "variabel acak",
+     "X"
+    ],
+    [
+     "Rata-rata order per 15 menit",
+     "laju, parameter Poisson",
+     "λ (lambda)"
+    ],
+    [
+     "Pola bukit untuk kejadian yang datang acak",
+     "distribusi Poisson",
+     "Poisson(λ)"
+    ],
+    [
+     "Peluang tepat k order",
+     "fungsi peluang",
+     "P(X = k)"
+    ],
+    [
+     "Bagian bukit di atas jumlah driver",
+     "peluang ekor",
+     "P(X > d)"
+    ],
+    [
+     "Lebar naik-turun",
+     "variansi",
+     "Var(X) = λ"
+    ],
+    [
+     "Ilmu membagi sumber daya yang terbatas",
+     "riset operasi",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Setiap jam punya rata-rata order sendiri",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink thin\"><path d=\"M30 260 H440 M30 260 V30\"/></g><g class=\"acc\"><path d=\"M40 240 C 80 230 90 120 120 110 C 150 100 170 200 210 190 C 260 180 290 60 330 50 C 370 45 390 210 430 230\"/></g>\n<text x=\"120\" y=\"95\" class=\"hand sm\" text-anchor=\"middle\">pagi</text><text x=\"330\" y=\"38\" class=\"hand sm acc-t\" text-anchor=\"middle\">pulang kantor</text><text x=\"235\" y=\"285\" class=\"hand sm\" text-anchor=\"middle\">jam 06 → 22</text></svg></div>",
+     "ket": "Rata-rata order berubah sepanjang hari: rendah di pagi buta, naik di jam berangkat kerja, dan memuncak di jam pulang kantor. Setiap jam punya λ sendiri, dan dari λ itulah bukit Poisson-nya dihitung."
+    }
+   ],
+   "rumus": [
+    [
+     "Distribusi Poisson",
+     "\\[ P(X = k) = \\frac{\\lambda^k e^{-\\lambda}}{k!} \\]",
+     "<p>Peluang tepat k order dalam 15 menit, kalau rata-ratanya λ. e ≈ 2,718 dan k! adalah 1 × 2 × … × k. Contoh: dengan λ = 75, peluang tepat 75 order hanya sekitar 4,6%. Jumlah persis rata-rata pun jarang terjadi, karena peluangnya tersebar ke banyak angka di sekitarnya.</p>"
+    ],
+    [
+     "Rata-rata sama dengan variansi",
+     "\\[ E(X) = \\lambda \\qquad \\text{Var}(X) = \\lambda \\qquad \\text{simpangan baku} = \\sqrt{\\lambda} \\]",
+     "<p>Ciri khas Poisson. Dengan λ = 75, simpangan bakunya √75 ≈ 8,7 order. Jadi jumlah order biasanya berada di antara sekitar 58 dan 92. Inilah kenapa bukit dengan rata-rata besar juga lebih lebar.</p>"
+    ],
+    [
+     "Peluang kekurangan driver",
+     "\\[ P(X > d) = 1 - \\sum_{k=0}^{d} \\frac{\\lambda^k e^{-\\lambda}}{k!} \\]",
+     "<p>Jumlahkan peluang dari 0 sampai d driver, lalu kurangkan dari 1. Untuk λ = 75 dan d = 60 hasilnya sekitar 0,96. Saat hujan, λ dikali 1,3 dan d dikali 0,85, sehingga peluangnya berubah drastis.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Order dianggap saling bebas.",
+     "Saat konser bubar atau kereta tiba, order datang bergerombol. Poisson akan meremehkan lonjakan seperti ini."
+    ],
+    [
+     "Rata-rata dianggap tetap dalam 15 menit.",
+     "Padahal di awal jam pulang kantor, order bisa naik tajam dari menit ke menit."
+    ],
+    [
+     "Driver dianggap tetap.",
+     "Kenyataannya driver juga datang dan pergi, dan sebagian menolak order jarak jauh."
+    ],
+    [
+     "Pengaruh hujan dianggap angka tetap.",
+     "Kali 1,3 dan kali 0,85 adalah ilustrasi. Hujan gerimis dan hujan badai tentu berbeda pengaruhnya."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur order dan driver di kawasanmu",
+   "lead": "Geser rata-rata order (λ) dan jumlah driver. Batang biru di kanan garis adalah keadaan ketika order melebihi driver. Tekan tombol hujan untuk melihat dua pergeseran sekaligus.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Distribusi Poisson jumlah order\" height=\"320\" id=\"dC\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Rata-rata order per 15 menit (λ) <output id=\"lO\"></output><input id=\"l\" max=\"120\" min=\"10\" type=\"range\" value=\"75\"/></label>\n<label>Driver aktif <output id=\"dO\"></output><input id=\"d\" max=\"120\" min=\"20\" type=\"range\" value=\"60\"/></label></div>\n<div class=\"ctrl\"><button class=\"btn\" id=\"rain\">🌧️ Hujan: order ×1,3, driver ×0,85</button></div>\n<div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Biarkan pengaturan awal: λ = 75 (seperti jam 5 sore) dan 60 driver.",
+     "Berapa peluang ada pelanggan yang harus menunggu?",
+     "<p>Sekitar 96%, dan pengali tarifnya 1,5×. Hampir seluruh bukit berada di kanan garis.</p><p><b>Artinya:</b> kalau rata-rata order jauh di atas jumlah driver, kekurangan hampir pasti terjadi. Ini jam yang paling sering membuat tarif naik.</p>"
+    ],
+    [
+     "Geser λ ke 45 (seperti jam 7 pagi) dengan 60 driver. Lalu tekan tombol Hujan.",
+     "Pagi yang biasanya aman, apa yang terjadi saat hujan?",
+     "<p>Tanpa hujan peluangnya hanya sekitar 1%. Saat hujan, λ menjadi sekitar 59 dan driver turun ke 51, sehingga peluangnya melonjak ke sekitar 85% dan tarif menjadi 1,3×.</p><p><b>Artinya:</b> order naik 30% dan driver turun 15% terdengar kecil, tapi karena terjadi bersamaan, keadaan aman berubah menjadi hampir pasti kekurangan.</p>"
+    ],
+    [
+     "Matikan hujan. Atur λ = 60 dan driver = 60. Lalu tambah driver menjadi 70.",
+     "Rata-rata order sama dengan jumlah driver. Apakah itu sudah aman?",
+     "<p>Belum. Dengan 60 driver peluang kekurangan sekitar 47%. Menambah 10 driver menurunkannya ke sekitar 9%.</p><p><b>Artinya:</b> karena order naik-turun, jumlah driver harus sedikit di atas rata-rata order supaya aman. Sedikit tambahan driver bisa menurunkan peluang kekurangan dengan sangat besar.</p>"
+    ],
+    [
+     "Bandingkan lebar bukit pada λ = 20 dan λ = 110.",
+     "Bukit mana yang lebih lebar?",
+     "<p>Bukit λ = 110 jauh lebih lebar. Simpangan bakunya sekitar 10,5 order, sedangkan λ = 20 hanya sekitar 4,5 order.</p><p><b>Artinya:</b> di Poisson, variansi sama dengan rata-rata. Kawasan yang ramai tidak hanya butuh lebih banyak driver, tapi juga cadangan yang lebih besar untuk menampung naik-turunnya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke tarif yang naik saat hujan jam 5 sore. Aplikasi menghitung bahwa bukit order sedang bergeser ke kanan, sementara garis driver bergeser ke kiri, sehingga peluang kekurangan driver sangat besar. Tarif dinaikkan supaya order dan driver kembali seimbang. Kalau perjalananmu tidak mendesak, menunggu hujan reda atau memesan sedikit lebih awal sebelum jam pulang kantor bisa membuatmu membayar tarif normal.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Order datang acak, tapi polanya bisa dihitung",
+     "Kejadian acak yang datang sendiri-sendiri mengikuti distribusi Poisson."
+    ],
+    [
+     "Satu angka cukup",
+     "Dari rata-rata λ saja, seluruh bentuk sebaran dan peluang lonjakan bisa dihitung."
+    ],
+    [
+     "Hujan menggeser dua hal",
+     "Order naik dan driver turun sekaligus, sehingga peluang kekurangan melonjak lebih dari yang dikira."
+    ],
+    [
+     "Tarif adalah alat penyeimbang",
+     "Peluang kekurangan diubah menjadi pengali tarif untuk mengurangi order yang tidak mendesak dan menambah driver."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📞 Call center",
+     "Menentukan jumlah petugas per jam dari rata-rata panggilan masuk."
+    ],
+    [
+     "🏥 IGD rumah sakit",
+     "Memperkirakan pasien datang per jam untuk jadwal dokter jaga."
+    ],
+    [
+     "🛒 Kasir",
+     "Berapa kasir dibuka agar antrean tidak terlalu panjang."
+    ],
+    [
+     "🌐 Server",
+     "Memperkirakan lonjakan akses agar situs tidak tumbang."
+    ],
+    [
+     "🌋 Gempa",
+     "Peluang gempa besar dalam setahun juga dihitung dengan Poisson (topik 15)."
+    ],
+    [
+     "🚦 Lalu lintas",
+     "Jumlah mobil yang lewat per menit untuk mengatur lampu."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan supaya tidak kena tarif tinggi",
+   "lakukan": [
+    "Pesan sebelum jam pulang kantor atau sebelum hujan turun.",
+    "Coba jalan sedikit keluar dari kawasan yang sangat ramai.",
+    "Bandingkan tarif beberapa menit kemudian; lonjakan sering cepat turun.",
+    "Ingat bahwa tarif tinggi juga sinyal untuk driver agar datang ke kawasanmu."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_14_ojol.py",
+  "h1": "Simulasikan <span class=\"hl\">tarif dinamis</span> dengan distribusi Poisson",
+  "sub": "Order per 15 menit mengikuti pola Poisson. Kita hitung peluang order melebihi driver di setiap jam, lalu buat aturan tarif untuk hari cerah dan hujan.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana aplikasi tahu driver akan kurang, sebelum pelanggan menunggu lama? Sekarang kita buat sendiri, secara sederhana, perhitungan peluang kekurangan driver dan aturan tarif bertingkat untuk satu kawasan.",
+  "sederhana": "Aplikasi sungguhan memprediksi permintaan per kawasan dan per menit dengan banyak data (cuaca, acara, lalu lintas). Kita memakai satu kawasan, 60 driver, dan pola rata-rata order per jam.",
+  "alat": [
+   [
+    "numpy, pandas",
+    "simulasi dan tabel"
+   ],
+   [
+    "scipy.stats.poisson",
+    "peluang P(X > driver)"
+   ],
+   [
+    "matplotlib",
+    "grafik sebaran order"
+   ]
+  ],
+  "data": "Pola rata-rata order per 15 menit dari jam 06 sampai 22 ditulis di kode (puncak jam 17: λ = 75). Hujan dimodelkan sebagai order naik 30% dan driver aktif turun 15%.",
+  "data_singkat": "pola rata-rata order per 15 menit dari jam 06 sampai 22, satu kawasan dengan 60 driver",
+  "ringkas": "Tulis pola rata-rata order per jam, simulasikan 30 hari, hitung peluang order melebihi driver, lalu ubah menjadi pengali tarif untuk hari cerah dan hujan.",
+  "alur": [
+   "λ per jam",
+   "simulasi",
+   "P(order > driver)",
+   "tarif"
+  ],
+  "asumsi": [
+   [
+    "Order saling bebas.",
+    "Poisson menganggap satu order tidak memengaruhi order lain. Saat konser bubar, asumsi ini runtuh."
+   ],
+   [
+    "Driver tetap 60.",
+    "Di dunia nyata, tarif naik justru memancing driver datang, dan itu tujuan tarif dinamis."
+   ],
+   [
+    "Efek hujan ditebak.",
+    "Angka ×1,3 dan ×0,85 adalah asumsi kita, bukan data aplikasi mana pun."
+   ],
+   [
+    "Prinsip umum.",
+    "Ini cara kerja secara sederhana, bukan rumus tarif ojol tertentu."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>λ (lambda) = rata-rata order per 15 menit di tiap jam. Ada 60 driver aktif di kawasan ini.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Simulasikan 30 hari dengan <code>rng.poisson</code>. Ciri khas Poisson terlihat: pada jam 17 rata-ratanya 72,2 dan variansinya 71,1, hampir sama.</p>",
+    "keluaran": "Rata-rata order simulasi jam 17 cerah: 72.2 (lambda = 75)\nVariansinya: 71.1 -> mendekati rata-rata, ciri khas Poisson",
+    "baca": "<p><b>Cara membacanya.</b> Rata-rata order simulasi jam 17 adalah 72,2 dan variansinya 71,1. Keduanya hampir sama, persis seperti ciri distribusi Poisson.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Rumus Poisson P(X = k) = λᵏe^(−λ)/k! dijumlahkan untuk mendapat <b>P(order &gt; driver)</b>. <code>poisson.cdf</code> mengerjakannya untuk kita.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Aturan tarif bertingkat: peluang kekurangan &gt; 20% naik 1,1×, &gt; 50% naik 1,3×, &gt; 90% naik 1,5×. Bandingkan hari cerah dan hujan.</p>",
+    "keluaran": "\n  jam  P kurang driver (cerah)  P kurang driver (hujan)  tarif cerah  tarif hujan\n   7                     0.01                     0.82          1.0          1.3\n  11                     0.00                     0.52          1.0          1.3\n  17                     0.96                     1.00          1.5          1.5\n  18                     0.47                     1.00          1.1          1.5\n  22                     0.00                     0.00          1.0          1.0\n\nJam dengan tarif naik: cerah 4 jam, hujan 8 jam",
+    "baca": "<p><b>Cara membacanya.</b> Di hari cerah, jam 7 pagi peluang kekurangan driver hanya 1%, tapi saat hujan melonjak ke 82% dan tarif naik 1,3×. Jam 17 sudah 96% walaupun cerah. Jam 22 tetap aman walaupun hujan. Secara keseluruhan, tarif naik 4 jam saat cerah dan 8 jam saat hujan.</p>"
+   }
+  ],
+  "hasil": "<p>Hari cerah, tarif hanya naik <b>4 jam</b> (puncaknya jam 17, peluang kekurangan driver 96%, tarif 1,5×). Saat hujan, tarif naik <b>8 jam</b>: bahkan jam 7 pagi peluang kekurangannya melonjak dari 1% ke 82%. Grafiknya menunjukkan seluruh sebaran order bergeser ke kanan melewati garis driver.</p>",
+  "keluaran_penuh": "Rata-rata order simulasi jam 17 cerah: 72.2 (lambda = 75)\nVariansinya: 71.1 -> mendekati rata-rata, ciri khas Poisson\n\n  jam  P kurang driver (cerah)  P kurang driver (hujan)  tarif cerah  tarif hujan\n   7                     0.01                     0.82          1.0          1.3\n  11                     0.00                     0.52          1.0          1.3\n  17                     0.96                     1.00          1.5          1.5\n  18                     0.47                     1.00          1.1          1.5\n  22                     0.00                     0.00          1.0          1.0\n\nJam dengan tarif naik: cerah 4 jam, hujan 8 jam",
+  "waktu": "5,4",
+  "grafik": "grafik/grafik_14.png"
+ }
+}

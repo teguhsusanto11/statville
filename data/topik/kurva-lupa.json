@@ -1,0 +1,372 @@
+{
+ "template": "standar",
+ "no": 30,
+ "judul": "Bagaimana aplikasi belajar bahasa tahu kapan kamu akan lupa?",
+ "bidang": "Pendidikan dan psikologi kognitif",
+ "konsep": "Kurva lupa R = e^(−t/S) dan pengulangan berjarak",
+ "title": "Bagaimana Aplikasi Belajar Bahasa Tahu Kapan Kamu Akan Lupa?",
+ "desc": "Kenapa aplikasi belajar bahasa memunculkan kata lama tepat saat kamu hampir lupa? Dijelaskan pelan-pelan lewat kurva lupa dan pengulangan berjarak.",
+ "sumber": "Ebbinghaus, H. (1885). Über das Gedächtnis. Kurva dan angka pengulangan di halaman ini adalah simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Kata yang hampir kamu lupa <span class=\"hl\">muncul lagi</span>, tepat waktu.",
+   "cerita": "<p>Minggu lalu kamu belajar kata Jepang \"<i>arigatou</i>\" dan beberapa kata baru lainnya di aplikasi belajar bahasa. Hari ini, aplikasi tiba-tiba menanyakan salah satu kata itu lagi. Kamu berpikir sebentar, hampir lupa, lalu akhirnya ingat.</p>\n<p>Kenapa kata itu muncul hari ini, bukan kemarin atau minggu depan? Ternyata waktunya tidak asal. Aplikasi sedang menebak kapan kamu akan lupa, berdasarkan pola yang sudah diteliti sejak abad ke-19.</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M50 360 H 520 M50 360 V 50\"></path></g>\n<g class=\"acc\"><path d=\"M60 70 C 90 200 110 230 140 240 L140 70 C 180 170 210 210 250 220 L250 70 C 310 140 350 180 410 190 L410 70 C 450 110 480 130 520 140\"></path></g>\n<g class=\"ink thin\"><path d=\"M50 230 H 520\" stroke-dasharray=\"8 8\"></path></g>\n<text class=\"hand sm\" x=\"460\" y=\"225\">ambang</text><text class=\"hand sm\" text-anchor=\"middle\" x=\"140\" y=\"60\">ulang</text><text class=\"hand sm\" text-anchor=\"middle\" x=\"250\" y=\"60\">ulang</text><text class=\"hand sm\" text-anchor=\"middle\" x=\"410\" y=\"60\">ulang</text><text class=\"hand\" text-anchor=\"middle\" x=\"280\" y=\"395\">hari →</text>",
+   "hero_alt": "Sketsa: kurva lupa bergerigi yang makin landai setiap pengulangan",
+   "stats": [
+    [
+     "1885",
+     "tahun Hermann Ebbinghaus menerbitkan kurva lupa dari eksperimen menghafal suku kata",
+     "Ebbinghaus, 1885"
+    ],
+    [
+     "4%",
+     "peluang masih ingat sebuah kata 7 hari setelah dipelajari tanpa mengulang, di simulasi bagian 2",
+     "Simulasi StatVille"
+    ],
+    [
+     "644 vs 1.000",
+     "jumlah pengulangan strategi \"ulang saat hampir lupa\" vs \"tiap 3 hari\", dengan hasil sedikit lebih baik",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kapan waktu terbaik untuk mengulang sebuah hafalan?",
+   "lead": "Mengulang terlalu cepat membuang waktu, karena kamu masih ingat. Mengulang terlalu lambat berarti belajar dari nol lagi. Di antara keduanya ada waktu yang paling hemat.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Kalau kamu menghafal 100 kata, kamu tidak punya waktu mengulang semuanya setiap hari. Tapi kalau tidak diulang, sebagian besar akan hilang dalam seminggu. Aplikasi belajar perlu memutuskan: kata mana yang diulang hari ini, dan mana yang aman ditunda.</p>\n<p>Psikologi kognitif memberi petunjuk. Hermann Ebbinghaus, pada 1885, menguji dirinya sendiri menghafal suku kata tak bermakna, lalu mencatat seberapa cepat ia lupa. Polanya ternyata bisa digambar sebagai kurva.</p>\n<p class=\"note\">Aplikasi sungguhan memakai model yang lebih rinci untuk setiap kata dan setiap pengguna. Halaman ini menjelaskan prinsip umumnya.</p>",
+   "pertanyaan": [
+    [
+     "Seberapa cepat kita lupa?",
+     "t1"
+    ],
+    [
+     "Kenapa lupanya cepat di awal lalu melambat?",
+     "t2"
+    ],
+    [
+     "Kapan sebaiknya sebuah kata diulang?",
+     "t3"
+    ],
+    [
+     "Kenapa jarak pengulangan makin panjang?",
+     "t4"
+    ],
+    [
+     "Apakah cara ini benar-benar lebih hemat?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari jalan setapak di lapangan rumput",
+   "lead": "Kita belum memakai rumus. Bayangkan lapangan rumput yang kamu lewati untuk pergi ke sekolah.",
+   "langkah": [
+    {
+     "label": "Jejak baru",
+     "judul": "Ingatan baru seperti jejak tipis di rumput",
+     "isi": "<p>Pertama kali kamu menyeberangi lapangan, jejakmu tipis. Rumput yang terinjak cepat berdiri lagi, dan dalam beberapa hari jejak itu hilang. Kata yang baru dipelajari mirip begitu: kalau tidak dipakai lagi, ia cepat memudar.</p>\n<p>Di simulasi bagian 07, setelah 1 hari hanya 60% orang yang masih ingat kata baru. Setelah 3 hari, 27%. Setelah seminggu, hampir tidak ada.</p>",
+     "tanya": [
+      "apakah semua orang lupa secepat itu?",
+      "Tidak. Kecepatannya berbeda untuk setiap orang dan setiap kata. Angka di atas hanya contoh dari satu simulasi, tapi polanya, cepat di awal lalu melambat, mirip dengan yang ditemukan Ebbinghaus."
+     ]
+    },
+    {
+     "label": "Pola lupa",
+     "judul": "Lupa paling cepat di awal, lalu melambat",
+     "isi": "<p>Jejak di rumput paling cepat hilang di hari-hari pertama. Sisa jejak yang masih ada setelah beberapa hari memudar lebih pelan. Ingatan juga begitu: dari hari 0 ke hari 1 turun banyak, dari hari 5 ke hari 6 turun sedikit.</p>\n<p>Pola ini bisa digambar sebagai <b>kurva lupa</b>: garis yang mulai dari 100%, menukik tajam, lalu melandai. Seberapa cepat ia menukik ditentukan oleh satu hal: seberapa kuat ingatannya.</p>",
+     "tanya": [
+      "kenapa melambat, bukan turun lurus?",
+      "Setiap hari, yang hilang adalah sebagian dari yang masih tersisa. Kalau tersisa banyak, yang hilang banyak. Kalau tersisa sedikit, yang hilang juga sedikit."
+     ]
+    },
+    {
+     "label": "Ulang tepat waktu",
+     "judul": "Lewati lagi jalannya sebelum jejaknya hilang",
+     "isi": "<p>Kalau kamu menyeberang lagi saat jejaknya masih samar tapi belum hilang, kamu tidak perlu membuat jalan baru. Kamu cukup mempertegas yang sudah ada. Begitu juga hafalan: waktu terbaik untuk mengulang adalah saat kamu <b>hampir lupa</b>, tapi masih bisa mengingatnya dengan sedikit usaha.</p>\n<p>Aplikasi menetapkan sebuah <b>ambang</b>, misalnya 80%. Begitu peluangmu masih ingat sebuah kata diperkirakan turun ke 80%, kata itu dimunculkan lagi.</p>",
+     "tanya": [
+      "kenapa tidak diulang setiap hari saja supaya aman?",
+      "Bisa, tapi boros. Dengan ratusan kata, kamu akan menghabiskan waktu mengulang kata yang sebenarnya masih kamu ingat dengan baik."
+     ]
+    },
+    {
+     "label": "Makin awet",
+     "judul": "Setiap kali berhasil mengingat, ingatan makin awet",
+     "isi": "<p>Setiap kali kamu melewati jalan yang sama, jejaknya makin dalam, dan rumput butuh waktu makin lama untuk menutupinya. Ingatan juga menguat setiap kali kamu berhasil mengingatnya lagi.</p>\n<p>Akibatnya, jarak antarpengulangan bisa dibuat makin panjang. Di demo di bawah: diulang setelah setengah hari, lalu 1 hari, 2 hari, 5 hari, dan 11 hari kemudian.</p>",
+     "tanya": [
+      "apakah membaca ulang juga menguatkan ingatan?",
+      "Mencoba mengingat sendiri, seperti menjawab kuis di aplikasi, umumnya jauh lebih menguatkan daripada sekadar membaca ulang. Karena itu aplikasi lebih sering bertanya daripada menampilkan kembali."
+     ]
+    },
+    {
+     "label": "Hemat",
+     "judul": "Bandingkan dengan jadwal tetap",
+     "isi": "<p>Di simulasi bagian 07, 100 kata dipelajari selama 30 hari dengan dua cara. Cara pertama: semua kata diulang tiap 3 hari. Cara kedua: kata diulang hanya saat peluang ingatnya turun di bawah 80%.</p>\n<p>Cara kedua hanya butuh 644 kali mengulang, dibanding 1.000 kali, dan seminggu kemudian masih ingat 85% kata, sedikit lebih baik daripada 83%. Usaha lebih sedikit, hasil sama atau lebih baik.</p>",
+     "tanya": [
+      "dari mana aplikasi tahu peluang ingatku?",
+      "Dari riwayat jawabanmu. Setiap kali kamu menjawab benar atau salah, aplikasi memperbarui tebakannya tentang seberapa kuat ingatanmu untuk kata itu."
+     ]
+    }
+   ],
+   "perlu": "<p>Ada terlalu banyak kata untuk diulang setiap hari, dan setiap kata dilupakan dengan kecepatan berbeda. Kurva lupa memberi cara menebak kapan sebuah kata hampir terlupa, sehingga setiap kata diulang tepat pada waktunya, tidak terlalu cepat dan tidak terlambat.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita jalan setapak tadi punya nama resmi di psikologi kognitif dan statistika: kurva lupa, kekuatan ingatan, peluruhan eksponensial, dan pengulangan berjarak.",
+   "istilah": [
+    [
+     "Peluang masih ingat",
+     "retensi",
+     "R"
+    ],
+    [
+     "Hari sejak terakhir belajar",
+     "waktu",
+     "t"
+    ],
+    [
+     "Seberapa awet ingatan",
+     "kekuatan ingatan / stabilitas",
+     "S"
+    ],
+    [
+     "Turun cepat lalu melambat",
+     "peluruhan eksponensial",
+     "e^(−t/S)"
+    ],
+    [
+     "Batas peluang ingat untuk mengulang",
+     "ambang retensi",
+     "a"
+    ],
+    [
+     "Seberapa awet ingatan bertambah",
+     "faktor penguatan",
+     "m"
+    ],
+    [
+     "Mengulang dengan jarak yang makin panjang",
+     "pengulangan berjarak (spaced repetition)",
+     "–"
+    ],
+    [
+     "Mencari S yang paling pas dengan data",
+     "pencocokan kurva (curve fitting)",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Ingatan kuat dan ingatan lemah",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink thin\"><path d=\"M40 260 H430 M40 260 V30\"/><path d=\"M45 40 C 80 200 120 240 420 252\"/></g><g class=\"acc\"><path d=\"M45 40 C 140 90 250 140 420 170\"/></g>\n<text x=\"150\" y=\"220\" class=\"hand sm\">S kecil: cepat lupa</text><text x=\"300\" y=\"140\" class=\"hand sm acc-t\">S besar: awet</text></svg></div>",
+     "ket": "Kurva yang menukik tajam: S kecil, cepat lupa. Kurva biru yang landai: S besar, ingatan awet. Setiap pengulangan yang berhasil memindahkan kata dari kurva yang curam ke kurva yang lebih landai."
+    },
+    {
+     "judul": "Data kuis dan kurva yang paling pas",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 520 250\" class=\"sk\" role=\"img\" aria-label=\"Titik data kuis: porsi yang masih ingat turun dari 100% ke 60% setelah 1 hari dan hampir 0 setelah seminggu, dengan kurva lupa yang pas\"><g class=\"ink thin\"><path d=\"M50 210 H480 M50 210 V20\"/></g><g class=\"acc\"><path d=\"M50.0 30.0 L53.0 37.9 L56.0 45.5 L59.0 52.8 L62.0 59.7 L65.0 66.3 L68.0 72.6 L71.0 78.7 L74.0 84.5 L77.0 90.0 L80.0 95.3 L83.0 100.3 L86.0 105.2 L89.0 109.8 L92.0 114.2 L95.0 118.4 L98.0 122.4 L101.0 126.3 L104.0 130.0 L107.0 133.5 L110.0 136.9 L113.0 140.1 L116.0 143.2 L119.0 146.1 L122.0 148.9 L125.0 151.6 L128.0 154.2 L131.0 156.7 L134.0 159.0 L137.0 161.3 L140.0 163.4 L143.0 165.5 L146.0 167.4 L149.0 169.3 L152.0 171.1 L155.0 172.8 L158.0 174.4 L161.0 176.0 L164.0 177.5 L167.0 178.9 L170.0 180.3 L173.0 181.6 L176.0 182.9 L179.0 184.1 L182.0 185.2 L185.0 186.3 L188.0 187.3 L191.0 188.3 L194.0 189.3 L197.0 190.2 L200.0 191.1 L203.0 191.9 L206.0 192.7 L209.0 193.5 L212.0 194.2 L215.0 194.9 L218.0 195.6 L221.0 196.2 L224.0 196.8 L227.0 197.4 L230.0 197.9 L233.0 198.5 L236.0 199.0 L239.0 199.5 L242.0 199.9 L245.0 200.4 L248.0 200.8 L251.0 201.2 L254.0 201.6 L257.0 202.0 L260.0 202.3 L263.0 202.6 L266.0 203.0 L269.0 203.3 L272.0 203.6 L275.0 203.9 L278.0 204.1 L281.0 204.4 L284.0 204.6 L287.0 204.9 L290.0 205.1 L293.0 205.3 L296.0 205.5 L299.0 205.7 L302.0 205.9 L305.0 206.1 L308.0 206.3 L311.0 206.4 L314.0 206.6 L317.0 206.7 L320.0 206.9 L323.0 207.0 L326.0 207.1 L329.0 207.3 L332.0 207.4 L335.0 207.5 L338.0 207.6 L341.0 207.7 L344.0 207.8 L347.0 207.9 L350.0 208.0 L353.0 208.1 L356.0 208.2 L359.0 208.3 L362.0 208.3 L365.0 208.4 L368.0 208.5 L371.0 208.5 L374.0 208.6 L377.0 208.7 L380.0 208.7 L383.0 208.8 L386.0 208.8 L389.0 208.9 L392.0 208.9 L395.0 209.0 L398.0 209.0 L401.0 209.1 L404.0 209.1 L407.0 209.2 L410.0 209.2 L413.0 209.2 L416.0 209.3 L419.0 209.3 L422.0 209.3 L425.0 209.4 L428.0 209.4 L431.0 209.4 L434.0 209.4 L437.0 209.5 L440.0 209.5 L443.0 209.5 L446.0 209.5 L449.0 209.5 L452.0 209.6 L455.0 209.6 L458.0 209.6 L461.0 209.6 L464.0 209.6 L467.0 209.7 L470.0 209.7\" style=\"fill:none\"/></g><circle cx=\"51.2\" cy=\"30.0\" r=\"6\" fill=\"#13315C\"/><circle cx=\"65.0\" cy=\"64.2\" r=\"6\" fill=\"#13315C\"/><circle cx=\"80.0\" cy=\"102.0\" r=\"6\" fill=\"#13315C\"/><circle cx=\"110.0\" cy=\"139.8\" r=\"6\" fill=\"#13315C\"/><circle cx=\"140.0\" cy=\"161.4\" r=\"6\" fill=\"#13315C\"/><circle cx=\"200.0\" cy=\"179.4\" r=\"6\" fill=\"#13315C\"/><circle cx=\"260.0\" cy=\"210.0\" r=\"6\" fill=\"#13315C\"/><circle cx=\"350.0\" cy=\"204.6\" r=\"6\" fill=\"#13315C\"/><circle cx=\"470.0\" cy=\"210.0\" r=\"6\" fill=\"#13315C\"/><text x=\"60\" y=\"20\" class=\"hand sm\">masih ingat</text><text x=\"470\" y=\"240\" class=\"hand sm\" text-anchor=\"end\">hari sejak belajar →</text><text x=\"92\" y=\"96\" class=\"hand sm\">60% setelah 1 hari</text><text x=\"260\" y=\"196\" class=\"hand sm acc-t\">S = 2,22 hari</text></svg></div>",
+     "ket": "Titik gelap adalah porsi orang yang masih ingat di simulasi bagian 07. Garis biru adalah kurva lupa dengan S = 2,22 hari, yang paling pas dengan titik-titik itu."
+    }
+   ],
+   "rumus": [
+    [
+     "Kurva lupa",
+     "\\[ R(t) = e^{-t/S} \\]",
+     "<p>R adalah peluang masih ingat, t adalah hari sejak terakhir belajar, dan S kekuatan ingatan. Saat t = 0, R = 100%. Setelah t = S hari, R = e<sup>−1</sup> ≈ 37%. Dengan S = 2,22 hari, setelah 7 hari R = e<sup>−7/2,22</sup> ≈ 4%.</p>"
+    ],
+    [
+     "Kapan mengulang",
+     "\\[ t_{\\text{ulang}} = -S \\ln a \\]",
+     "<p>Ini jawaban dari R(t) = a. Dengan ambang a = 80% dan S = 2,22 hari: t = −2,22 × ln 0,8 ≈ 0,5 hari. Jadi kata baru sebaiknya diulang sekitar setengah hari setelah dipelajari.</p>"
+    ],
+    [
+     "Penguatan setelah berhasil",
+     "\\[ S_{\\text{baru}} = m \\times S_{\\text{lama}} \\]",
+     "<p>Dengan m = 2,2, S naik dari 2,2 ke 4,9, lalu 10,7 hari, dan seterusnya. Karena t<sub>ulang</sub> sebanding dengan S, jarak pengulangan juga ikut memanjang 2,2 kali setiap kali.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Semua kata dianggap sama sulit.",
+     "Kata yang mirip bahasa ibumu lebih mudah diingat. Aplikasi sungguhan menaksir S untuk setiap kata."
+    ],
+    [
+     "Faktor penguatan dianggap tetap.",
+     "Seberapa awet ingatan bertambah berbeda untuk setiap orang, dan bergantung pada seberapa sulit kamu mengingatnya."
+    ],
+    [
+     "Bentuk kurvanya eksponensial.",
+     "Beberapa penelitian menemukan bentuk lain yang melandai lebih pelan, misalnya hukum pangkat. Model ini hanya pendekatan."
+    ],
+    [
+     "Pengulangan dianggap selalu berhasil.",
+     "Di demo, setiap pengulangan berhasil. Kalau kamu ternyata lupa, aplikasi biasanya mengecilkan S lagi dan mengulang lebih cepat."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur jadwal hafalanmu",
+   "lead": "Grafik menunjukkan peluang ingat satu kata selama 30 hari. Garis abu-abu adalah tanpa mengulang. Garis biru turun sampai ambang (garis oranye), lalu kata diulang, ingatan kembali penuh, dan menguat.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Kurva lupa dengan pengulangan\" height=\"320\" id=\"dC\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Kekuatan ingatan awal S (hari) <output id=\"sO\"></output><input id=\"s\" max=\"60\" min=\"5\" type=\"range\" value=\"22\"/></label>\n<label>Ulang saat peluang ingat turun ke <output id=\"aO\"></output><input id=\"a\" max=\"95\" min=\"50\" type=\"range\" value=\"80\"/></label>\n<label>Penguatan tiap pengulangan <output id=\"mO\"></output><input id=\"m\" max=\"35\" min=\"11\" type=\"range\" value=\"22\"/></label></div>\n<div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Lihat pengaturan awal: S = 2,2 hari, ambang 80%, penguatan 2,2×.",
+     "Berapa kali kata ini diulang dalam 30 hari, dan bagaimana jaraknya?",
+     "<p>Hanya 5 kali, dengan jarak 0,5 → 1,1 → 2,4 → 5,2 hari, lalu sekitar 11,5 hari (yang terakhir terlihat di grafik). Seminggu setelah hari ke-30, peluang ingatnya masih 87%. Tanpa mengulang sama sekali, peluang ingat sudah tinggal 4% hanya setelah 7 hari.</p><p><b>Artinya:</b> pengulangan awal rapat, lalu makin jarang. Itu tanda ingatan menguat, bukan aplikasi yang malas.</p>"
+    ],
+    [
+     "Ubah ambang ke 95%, lalu ke 50%.",
+     "Ambang mana yang paling sedikit mengulang? Apa harganya?",
+     "<p>Ambang 95%: 7 kali mengulang, peluang ingat akhir 98%. Ambang 50%: hanya 4 kali, peluang ingat akhir 85%. Tapi ingat, demo ini menganggap setiap pengulangan berhasil. Dengan ambang 50%, sebenarnya kamu punya peluang separuh untuk sudah lupa saat kata itu muncul, sehingga harus belajar dari awal.</p><p><b>Artinya:</b> ambang adalah tarik-ulur antara hemat waktu dan risiko lupa. Banyak aplikasi memilih di sekitar 80 sampai 90%.</p>"
+    ],
+    [
+     "Kembalikan ambang ke 80%, lalu ubah penguatan ke 1,1×.",
+     "Apa yang terjadi kalau setiap pengulangan hampir tidak menguatkan ingatan?",
+     "<p>Pengulangan melonjak menjadi 20 kali, dan jaraknya hampir tidak bertambah: 0,5 → 0,6 → 0,6 → 0,7 hari. Seminggu setelah hari ke-30, peluang ingatnya hanya 56%.</p><p><b>Artinya:</b> pengulangan berjarak hanya hemat kalau setiap pengulangan benar-benar menguatkan ingatan. Karena itu cara mengulang penting, misalnya mencoba mengingat sendiri, bukan sekadar melihat jawabannya.</p>"
+    ],
+    [
+     "Kembalikan penguatan ke 2,2×. Ubah S awal ke 6,0 (kata mudah), lalu ke 0,5 (kata sulit).",
+     "Bagaimana jadwalnya berbeda untuk kata mudah dan sulit?",
+     "<p>Kata mudah (S = 6,0) hanya diulang 4 kali, pertama kali setelah 1,3 hari. Kata sulit (S = 0,5) diulang 7 kali, pertama kali hanya beberapa jam setelah belajar.</p><p><b>Artinya:</b> setiap kata butuh jadwal sendiri. Inilah kenapa aplikasi mencatat jawabanmu per kata: kata yang sering salah muncul lebih sering.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke kata yang muncul lagi tepat saat kamu hampir lupa. Aplikasi tidak menebak asal. Ia memperkirakan kurva lupamu untuk kata itu, lalu memunculkannya ketika peluang ingatmu turun ke ambang. Setiap kali kamu berhasil mengingat, jarak ke pengulangan berikutnya menjadi lebih panjang.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Lupa cepat di awal, lalu melambat",
+     "Kurva lupa menggambarkan peluang ingat yang turun tajam di hari-hari pertama."
+    ],
+    [
+     "Waktu terbaik mengulang: saat hampir lupa",
+     "Tidak terlalu cepat sehingga boros, tidak terlambat sehingga harus mulai dari nol."
+    ],
+    [
+     "Setiap pengulangan berhasil memperkuat ingatan",
+     "Karena itu jarak antarpengulangan bisa makin panjang."
+    ],
+    [
+     "Lebih hemat dari jadwal tetap",
+     "Di simulasi, 644 pengulangan memberi hasil sedikit lebih baik daripada 1.000 pengulangan dengan jadwal tetap."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🗂️ Kartu hafalan",
+     "Sistem kotak Leitner untuk kartu kertas."
+    ],
+    [
+     "🩺 Kedokteran",
+     "Mahasiswa menghafal ribuan istilah dengan aplikasi kartu."
+    ],
+    [
+     "🎓 Ujian",
+     "Mencicil belajar jauh lebih efektif daripada sistem kebut semalam."
+    ],
+    [
+     "🎹 Musik",
+     "Melatih lagu dengan jeda agar tidak lupa."
+    ],
+    [
+     "👩‍💼 Pelatihan kerja",
+     "Materi keselamatan kerja diulang berkala."
+    ],
+    [
+     "🧠 Rehabilitasi",
+     "Membantu latihan ingatan setelah cedera otak."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan saat belajar dengan aplikasi",
+   "lakukan": [
+    "Jangan menunda pengulangan yang dijadwalkan aplikasi, karena jaraknya sudah dihitung.",
+    "Uji dirimu (mengingat sendiri), bukan hanya membaca ulang.",
+    "Belajar sedikit tapi rutin setiap hari lebih efektif daripada sekaligus.",
+    "Jujur saat menilai \"ingat\" atau \"lupa\"; jadwalnya bergantung pada jawabanmu."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_30_kurvalupa.py",
+  "h1": "Jadwalkan hafalan dengan <span class=\"hl\">kurva lupa</span>",
+  "sub": "Taksir kurva lupa dari data kuis dengan curve_fit, lalu bandingkan dua strategi belajar 100 kata selama 30 hari: mengulang tiap 3 hari atau mengulang tepat sebelum lupa.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: kapan waktu terbaik untuk mengulang sebuah hafalan? Sekarang kita taksir kurva lupa dari data kuis simulasi, lalu bandingkan dua strategi belajar 100 kata selama 30 hari.",
+  "sederhana": "Aplikasi sungguhan menaksir kekuatan ingatan untuk setiap kata dan setiap pengguna dengan model yang lebih kaya. Kita memakai satu kurva untuk semua kata dan simulasi.",
+  "alat": [
+   [
+    "numpy, pandas",
+    "simulasi kuis dan belajar"
+   ],
+   [
+    "scipy.optimize.curve_fit",
+    "menaksir S"
+   ],
+   [
+    "matplotlib",
+    "kurva lupa"
+   ]
+  ],
+  "data": "400 hasil kuis: setiap pengguna diuji satu kata setelah t hari tanpa mengulang, dengan kekuatan ingatan asli S = 2,5 hari.",
+  "data_singkat": "400 hasil kuis simulasi (S asli 2,5 hari), lalu simulasi 100 kata selama 30 hari",
+  "ringkas": "Buat data kuis 400 pengguna, cocokkan kurva lupa untuk menaksir S, simulasikan 30 hari belajar dengan dua strategi, lalu bandingkan jumlah pengulangan dan hasilnya.",
+  "alur": [
+   "data kuis",
+   "kurva lupa",
+   "taksir S",
+   "jadwal ulang",
+   "ingat lebih lama"
+  ],
+  "asumsi": [
+   [
+    "Semua kata sama sulit.",
+    "Kata yang mirip bahasa ibu lebih mudah diingat."
+   ],
+   [
+    "Pengali 2,2 tetap.",
+    "Seberapa awet ingatan bertambah berbeda untuk setiap orang."
+   ],
+   [
+    "Kurva eksponensial.",
+    "Beberapa penelitian menemukan bentuk lain, misalnya hukum pangkat."
+   ],
+   [
+    "Simulasi.",
+    "Bukan data aplikasi belajar tertentu."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Porsi yang masih ingat per jarak hari: 100% di awal, 60% setelah 1 hari, hampir 0 setelah seminggu.</p>",
+    "keluaran": "hari\n0.04     1.00\n0.50     0.81\n1.00     0.60\n2.00     0.39\n3.00     0.27\n5.00     0.17\n7.00     0.00\n10.00    0.03\n14.00    0.00",
+    "baca": "<p><b>Cara membacanya.</b> Kolom kiri adalah hari sejak belajar, kolom kanan porsi pengguna yang masih ingat. Turunnya tajam di awal (100% → 60% dalam sehari), lalu melandai. Angka di hari 7 dan 14 bisa 0 atau sedikit di atasnya karena jumlah pengguna per hari terbatas.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p><code>curve_fit</code> mencari S yang membuat kurva e^(−t/S) paling pas dengan data kuis.</p>",
+    "keluaran": "\nKekuatan ingatan ditaksir: S = 2.22 hari (asli 2.5)\nPeluang masih ingat setelah 7 hari: 4%",
+    "baca": "<p><b>Cara membacanya.</b> curve_fit menemukan S = 2,22 hari, cukup dekat dengan nilai asli 2,5 yang kita sembunyikan. Dengan S ini, peluang masih ingat setelah 7 hari tanpa mengulang hanya sekitar 4%.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Simulasikan 30 hari belajar 100 kata. Setiap kali berhasil diingat, S dikali 2,2. Strategi A: ulang semua kata tiap 3 hari. Strategi B: ulang hanya kata yang peluang ingatnya &lt; 80%.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Bandingkan jumlah pengulangan dan persentase kata yang masih diingat seminggu setelah selesai.</p>",
+    "keluaran": "tiap 3 hari              :  1000 kali mengulang, ingat 83% seminggu kemudian\nsaat peluang ingat < 80% :   644 kali mengulang, ingat 85% seminggu kemudian",
+    "baca": "<p><b>Cara membacanya.</b> Mengulang semua kata tiap 3 hari butuh 1.000 kali mengulang, dan seminggu kemudian 83% kata masih diingat. Mengulang hanya saat peluang ingat turun di bawah 80% butuh 644 kali, dan 85% kata masih diingat. Usahanya sepertiga lebih sedikit, hasilnya sedikit lebih baik.</p>"
+   }
+  ],
+  "hasil": "<p>S ditaksir <b>2,22 hari</b> (asli 2,5): tanpa mengulang, peluang ingat setelah 7 hari tinggal 4%. Strategi \"ulang saat hampir lupa\" butuh <b>644</b> pengulangan dan mempertahankan <b>85%</b> kata, sedangkan \"tiap 3 hari\" butuh 1.000 pengulangan untuk 83%. Lebih sedikit usaha, hasil sedikit lebih baik.</p>",
+  "keluaran_penuh": "hari\n0.04     1.00\n0.50     0.81\n1.00     0.60\n2.00     0.39\n3.00     0.27\n5.00     0.17\n7.00     0.00\n10.00    0.03\n14.00    0.00\n\nKekuatan ingatan ditaksir: S = 2.22 hari (asli 2.5)\nPeluang masih ingat setelah 7 hari: 4%\ntiap 3 hari              :  1000 kali mengulang, ingat 83% seminggu kemudian\nsaat peluang ingat < 80% :   644 kali mengulang, ingat 85% seminggu kemudian",
+  "waktu": "0,9",
+  "grafik": "grafik/grafik_30.png"
+ }
+}

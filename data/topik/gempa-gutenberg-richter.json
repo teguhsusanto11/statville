@@ -1,0 +1,358 @@
+{
+ "template": "standar",
+ "no": 15,
+ "judul": "Kenapa notifikasi gempa kecil sering muncul, tapi gempa besar jarang?",
+ "bidang": "Geofisika",
+ "konsep": "Hukum Gutenberg-Richter: log₁₀N = a − bM",
+ "title": "Kenapa Notifikasi Gempa Kecil Sering Muncul, tapi Gempa Besar Jarang?",
+ "desc": "Kenapa notifikasi gempa M3 dan M4 sering sekali muncul, sedangkan gempa besar jarang? Dijelaskan pelan-pelan lewat hukum Gutenberg-Richter dan skala logaritma.",
+ "sumber": "Gutenberg, B., & Richter, C. F. (1944). Frequency of earthquakes in California. Bulletin of the Seismological Society of America. USGS: \"Can you predict earthquakes?\" Angka katalog dan peluang di halaman ini untuk wilayah simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Notifikasi gempa M3 hampir tiap hari, <span class=\"hl\">M7 hanya sesekali</span>.",
+   "cerita": "<p>Kalau kamu memasang aplikasi info gempa, HP-mu mungkin bergetar beberapa kali seminggu: \"Gempa M3,4\", \"Gempa M4,1\". Sebagian besar bahkan tidak terasa. Tapi berita tentang gempa M7 hanya muncul sesekali dalam setahun, dan itulah yang paling diingat orang.</p>\n<p>Kenapa gempa kecil begitu banyak, sedangkan yang besar jarang? Dan seberapa jarang sebenarnya?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M40 120 H130 l10 -40 l12 80 l12 -110 l12 130 l12 -90 l10 30 H 520\"></path><path d=\"M60 380 H 500 M60 380 V 200\"></path></g>\n<g class=\"ink thin\"><rect height=\"170\" width=\"60\" x=\"80\" y=\"210\"></rect><rect height=\"80\" width=\"60\" x=\"160\" y=\"300\"></rect><rect height=\"30\" width=\"60\" x=\"240\" y=\"350\"></rect><rect height=\"10\" width=\"60\" x=\"320\" y=\"370\"></rect></g>\n<g class=\"acc\"><path d=\"M110 205 C 200 260 260 340 420 375\"></path></g>\n<text class=\"hand sm\" text-anchor=\"middle\" x=\"110\" y=\"200\">M3</text><text class=\"hand sm\" text-anchor=\"middle\" x=\"190\" y=\"290\">M4</text><text class=\"hand sm\" text-anchor=\"middle\" x=\"270\" y=\"340\">M5</text><text class=\"hand sm\" text-anchor=\"middle\" x=\"350\" y=\"360\">M6</text><text class=\"hand acc-t\" x=\"440\" y=\"330\">÷10</text>",
+   "hero_alt": "Sketsa: seismograf dan tangga menurun dari banyak gempa kecil ke sedikit gempa besar",
+   "stats": [
+    [
+     "1944",
+     "tahun Beno Gutenberg dan Charles Richter menerbitkan pola ini dari gempa California",
+     "Gutenberg & Richter, 1944"
+    ],
+    [
+     "b ≈ 1",
+     "nilai kemiringan yang umum ditemukan di banyak wilayah: <b>naik 1 magnitudo, 10× lebih jarang</b>",
+     "Seismologi umum"
+    ],
+    [
+     "0",
+     "jumlah metode yang bisa memprediksi <b>kapan</b> gempa terjadi; yang bisa dihitung hanya seberapa sering",
+     "USGS, FAQ prediksi gempa"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Adakah aturan yang menghubungkan besar gempa dengan seberapa sering ia terjadi?",
+   "lead": "Setiap gempa tercatat dengan waktu, lokasi, kedalaman, dan magnitudo. Para ahli gempa sudah mengumpulkan katalog seperti ini selama puluhan tahun.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Kalau kita hanya melihat daftar gempa, yang terlihat adalah ribuan angka yang berantakan. Tapi para ahli bertanya: kalau dihitung berapa banyak gempa di setiap ukuran, apakah ada polanya? Dan kalau ada, bisakah pola itu dipakai untuk memperkirakan seberapa sering gempa besar terjadi di suatu wilayah, misalnya untuk merancang bangunan tahan gempa?</p>\n<p class=\"note\">Halaman ini tidak memprediksi kapan atau di mana gempa terjadi. Tidak ada metode yang bisa melakukannya. Yang bisa dihitung hanya seberapa sering, rata-rata, dalam jangka panjang. Untuk informasi resmi, ikuti BMKG.</p>",
+   "pertanyaan": [
+    [
+     "Apa arti angka magnitudo?",
+     "t1"
+    ],
+    [
+     "Berapa banyak gempa di setiap ukuran?",
+     "t2"
+    ],
+    [
+     "Kenapa grafiknya digambar dengan skala log?",
+     "t3"
+    ],
+    [
+     "Apa yang diceritakan oleh kemiringan garisnya?",
+     "t4"
+    ],
+    [
+     "Bagaimana mengubah pola ini menjadi peluang dalam setahun?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari batu-batu di tepi sungai",
+   "lead": "Kita belum memakai rumus. Bayangkan kamu berdiri di tepi sungai berbatu dan mulai menghitung batu menurut ukurannya.",
+   "langkah": [
+    {
+     "label": "Magnitudo",
+     "judul": "Setiap naik satu angka, ukurannya melompat jauh",
+     "isi": "<p>Magnitudo bukan seperti penggaris biasa. Gempa M6 bukan \"sedikit lebih besar\" dari M5. Energinya sekitar 32 kali lipat. Gempa M7 sekitar 32 kali M6, atau sekitar 1.000 kali M5. Skala seperti ini disebut <b>skala logaritma</b>: setiap naik satu angka, ukurannya dikali, bukan ditambah.</p>",
+     "tanya": [
+      "kenapa tidak memakai skala biasa saja?",
+      "Karena gempa terkecil dan terbesar berbeda jutaan kali lipat energinya. Dengan skala biasa, angkanya akan sangat panjang dan sulit dibandingkan."
+     ]
+    },
+    {
+     "label": "Menghitung",
+     "judul": "Hitung berapa banyak di setiap ukuran",
+     "isi": "<p>Di tepi sungai, kerikil sebesar kuku ada ribuan, batu sebesar kepalan ada ratusan, batu sebesar kepala hanya puluhan, dan batu sebesar meja mungkin hanya satu atau dua. Makin besar, makin sedikit.</p>\n<p>Gempa sama. Di wilayah simulasi kita selama 10 tahun: sekitar 53.000 gempa M3-an, 6.100 gempa M4-an, 600 gempa M5-an, 58 gempa M6-an, dan hanya 4 gempa di atas M7. Perhatikan: setiap kelas kira-kira sepersepuluh kelas sebelumnya.</p>",
+     "tanya": [
+      "apakah polanya selalu sepersepuluh?",
+      "Di banyak wilayah di dunia, ya, kira-kira. Tapi tidak persis. Ada wilayah yang turunnya sedikit lebih landai atau lebih curam. Bagian 04 menunjukkan cara mengukurnya."
+     ]
+    },
+    {
+     "label": "Skala log",
+     "judul": "Gambar dengan skala log, kurvanya menjadi garis lurus",
+     "isi": "<p>Kalau jumlah gempa digambar biasa, batangnya turun sangat curam: batang M3 menjulang, batang M7 tidak terlihat sama sekali. Trik para ahli: ganti sumbu tegaknya menjadi 1, 10, 100, 1.000 dengan jarak yang sama. Pada sumbu seperti ini, penurunan \"sepersepuluh setiap langkah\" berubah menjadi garis lurus yang menurun rapi.</p>",
+     "tanya": [
+      "apa untungnya garis lurus?",
+      "Garis lurus mudah dicocokkan dengan data, mudah dibaca, dan mudah diperpanjang. Dari garis yang dihitung dari banyak gempa kecil, kita bisa memperkirakan seberapa sering gempa besar yang jarang tercatat."
+     ]
+    },
+    {
+     "label": "Kemiringan",
+     "judul": "Kemiringan garis menceritakan karakter wilayah",
+     "isi": "<p>Kalau garisnya turun sepersepuluh setiap naik satu magnitudo, kemiringannya kita sebut 1. Wilayah dengan kemiringan lebih landai punya porsi gempa besar yang relatif lebih banyak. Wilayah dengan kemiringan lebih curam didominasi gempa kecil.</p>\n<p>Ada satu angka lagi: seberapa tinggi garisnya. Garis yang lebih tinggi berarti wilayah itu lebih aktif secara keseluruhan, semua ukuran gempa lebih sering.</p>",
+     "tanya": [
+      "apakah banyak gempa kecil berarti tekanan sudah dilepas sehingga gempa besar tidak terjadi?",
+      "Tidak. Energi gempa M3 sangat kecil. Butuh sekitar sejuta gempa M3 untuk menyamai energi satu gempa M7. Jadi gempa kecil tidak bisa \"mencicil\" gempa besar."
+     ]
+    },
+    {
+     "label": "Peluang",
+     "judul": "Dari \"seberapa sering\" menjadi peluang dalam setahun",
+     "isi": "<p>Garis memberi rata-rata, misalnya \"gempa M7 atau lebih terjadi rata-rata sekali setiap dua tahun di wilayah ini\". Tapi gempa tidak datang terjadwal. Bisa dua dalam setahun, bisa tidak ada sama sekali selama lima tahun.</p>\n<p>Kalau gempa besar dianggap datang acak seperti order ojek online di topik 14, kita bisa menghitung peluang minimal satu gempa M7 dalam setahun, dalam 10 tahun, atau dalam 50 tahun umur sebuah gedung.</p>",
+     "tanya": [
+      "berarti kita bisa tahu tahun depan akan ada gempa besar?",
+      "Tidak. Kita hanya tahu peluangnya, misalnya 39% dalam setahun. Itu tidak mengatakan kapan atau di mana. Peluang seperti ini dipakai untuk merancang bangunan dan asuransi, bukan untuk meramal."
+     ]
+    }
+   ],
+   "perlu": "<p>Gempa besar sangat jarang, sehingga catatannya di satu wilayah sering hanya beberapa kejadian. Terlalu sedikit untuk dihitung langsung. Hukum Gutenberg-Richter memakai ribuan gempa kecil yang tercatat lengkap untuk menarik garis, lalu memperpanjangnya ke gempa besar. Dengan cara ini, ahli bisa memperkirakan seberapa sering gempa besar terjadi tanpa harus menunggu ratusan tahun.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita batu di tepi sungai tadi punya nama resmi di statistika dan geofisika: sebaran frekuensi-magnitudo, skala logaritma, hukum Gutenberg-Richter, dan proses Poisson.",
+   "istilah": [
+    [
+     "Ukuran gempa dengan skala kali-kali",
+     "magnitudo",
+     "M"
+    ],
+    [
+     "Banyaknya gempa dengan ukuran minimal M per tahun",
+     "frekuensi kumulatif",
+     "N(≥M)"
+    ],
+    [
+     "Sumbu 1, 10, 100, 1.000",
+     "skala logaritma basis 10",
+     "log₁₀"
+    ],
+    [
+     "Garis lurus di skala log",
+     "hukum Gutenberg-Richter",
+     "–"
+    ],
+    [
+     "Tinggi garis, seberapa aktif wilayahnya",
+     "nilai a",
+     "a"
+    ],
+    [
+     "Kemiringan garis",
+     "nilai b",
+     "b"
+    ],
+    [
+     "Gempa besar datang acak",
+     "proses Poisson",
+     "λ"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Kurva yang curam menjadi garis lurus",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink thin\"><path d=\"M50 260 H430 M50 260 V30\"/><circle cx=\"80\" cy=\"60\" r=\"5\"/><circle cx=\"150\" cy=\"105\" r=\"5\"/><circle cx=\"220\" cy=\"148\" r=\"5\"/><circle cx=\"290\" cy=\"195\" r=\"5\"/><circle cx=\"360\" cy=\"236\" r=\"5\"/></g>\n<g class=\"acc\"><path d=\"M60 48 L400 255\"/></g><text x=\"240\" y=\"290\" class=\"hand sm\" text-anchor=\"middle\">magnitudo →</text><text x=\"300\" y=\"120\" class=\"hand sm acc-t\">log₁₀ N</text></svg></div>",
+     "ket": "Di skala log, penurunan \"sepersepuluh setiap naik satu magnitudo\" terlihat sebagai garis lurus yang menurun. Kemiringannya adalah nilai b."
+    }
+   ],
+   "rumus": [
+    [
+     "Hukum Gutenberg-Richter",
+     "\\[ \\log_{10} N(\\ge M) = a - bM \\]",
+     "<p>N adalah banyaknya gempa per tahun dengan magnitudo minimal M. Contoh dari data simulasi: a ≈ 6,87 dan b ≈ 1,03. Untuk M = 7: log₁₀N = 6,87 − 7,21 = −0,34, jadi N ≈ 0,44 gempa per tahun, atau sekitar sekali tiap 2,3 tahun.</p>"
+    ],
+    [
+     "Arti nilai b",
+     "\\[ \\frac{N(\\ge M)}{N(\\ge M+1)} = 10^{b} \\]",
+     "<p>Setiap naik satu magnitudo, gempa menjadi 10<sup>b</sup> kali lebih jarang. Dengan b = 1,03, itu sekitar 10,8 kali lebih jarang. a dan b dicari dengan mencocokkan garis lurus memakai metode kuadrat terkecil, sama seperti di topik waktu tiba Google Maps.</p>"
+    ],
+    [
+     "Peluang dalam rentang waktu",
+     "\\[ P(\\text{minimal 1 dalam } t \\text{ tahun}) = 1 - e^{-\\lambda t} \\]",
+     "<p>λ adalah rata-rata per tahun dari garis tadi. e<sup>−λt</sup> adalah peluang tidak ada satu pun gempa selama t tahun, menurut Poisson. Contoh: λ = 0,44 dan t = 1 memberi 1 − e<sup>−0,44</sup> ≈ 36%.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Tidak bisa menjawab kapan dan di mana.",
+     "Rumus ini hanya memberi seberapa sering, rata-rata, dalam jangka panjang."
+    ],
+    [
+     "Gempa dianggap datang acak dan bebas.",
+     "Padahal gempa susulan datang berkelompok setelah gempa utama, sehingga peluang jangka pendek bisa jauh lebih tinggi."
+    ],
+    [
+     "Katalog gempa kecil sering tidak lengkap.",
+     "Gempa yang sangat kecil kadang tidak terekam alat, sehingga garis perlu dicocokkan hanya di atas batas kelengkapan."
+    ],
+    [
+     "Garis tidak berlaku tanpa batas.",
+     "Setiap patahan punya ukuran maksimum, jadi garis tidak bisa diperpanjang ke magnitudo yang sangat besar."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Hitung peluang di wilayah tiruan",
+   "lead": "Atur seberapa aktif wilayahnya (a) dan kemiringannya (b), lalu pilih magnitudo dan rentang tahun. Angka ini untuk wilayah tiruan, bukan wilayah sungguhan.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Garis Gutenberg-Richter di skala log\" height=\"340\" id=\"dC\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Aktivitas wilayah (a) <output id=\"aO\"></output><input id=\"a\" max=\"80\" min=\"40\" type=\"range\" value=\"69\"/></label>\n<label>Kemiringan (b) <output id=\"bO\"></output><input id=\"b\" max=\"140\" min=\"70\" type=\"range\" value=\"103\"/></label>\n<label>Magnitudo minimal <output id=\"mO\"></output><input id=\"m\" max=\"85\" min=\"40\" type=\"range\" value=\"70\"/></label>\n<label>Dalam berapa tahun <output id=\"yO\"></output><input id=\"y\" max=\"50\" min=\"1\" type=\"range\" value=\"1\"/></label></div>\n<div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Atur a = 6,9, b = 1,03, magnitudo M7,0, rentang 1 tahun.",
+     "Seberapa besar peluang minimal satu gempa M7 dalam setahun?",
+     "<p>Rata-ratanya sekitar 1 gempa tiap 2 tahun, dan peluang minimal satu dalam setahun sekitar 39%.</p><p><b>Artinya:</b> \"sekali tiap 2 tahun\" tidak berarti pasti terjadi tahun ini atau tahun depan. Gempa datang acak, jadi yang bisa kita katakan hanya peluangnya.</p>"
+    ],
+    [
+     "Tetap M7,0. Geser rentang tahun ke 10, lalu ke 30.",
+     "Kalau rentang waktunya diperpanjang, apa yang terjadi pada peluangnya?",
+     "<p>Dalam 10 tahun peluangnya sekitar 99%, dan dalam 30 tahun hampir 100%.</p><p><b>Artinya:</b> kejadian yang jarang dalam setahun menjadi hampir pasti dalam jangka panjang. Itulah sebabnya gedung yang dirancang untuk berdiri puluhan tahun harus memperhitungkan gempa besar.</p>"
+    ],
+    [
+     "Ubah magnitudo ke M8,0 dengan rentang 1 tahun, lalu 50 tahun.",
+     "Seberapa jarang gempa M8 dibanding M7?",
+     "<p>Rata-ratanya sekitar sekali tiap 22 tahun, sekitar 10 kali lebih jarang dari M7. Dalam setahun peluangnya sekitar 4,5%, tapi dalam 50 tahun sekitar 90%.</p><p><b>Artinya:</b> naik satu magnitudo membuat gempa kira-kira 10 kali lebih jarang. Tapi untuk bangunan yang berumur panjang, gempa yang jarang pun tetap harus diperhitungkan.</p>"
+    ],
+    [
+     "Kembali ke M7,0 dan 1 tahun. Geser b ke 0,80, lalu ke 1,30.",
+     "Dengan a yang sama, bagaimana kemiringan mengubah peluang gempa besar?",
+     "<p>Dengan b = 0,80 gempa M7 menjadi sangat sering. Dengan b = 1,30 menjadi sekitar sekali tiap 160 tahun, dan peluang setahun turun di bawah 1%.</p><p><b>Artinya:</b> kemiringan garis sangat menentukan porsi gempa besar. Karena itu ahli menghitung nilai b untuk setiap wilayah dari katalognya sendiri, bukan memakai satu angka untuk semua tempat.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke notifikasi gempa di HP-mu. Gempa M3 sering muncul karena memang gempa kecil sekitar sepuluh kali lebih banyak dari gempa satu magnitudo di atasnya. Itu bukan tanda bahaya yang meningkat, dan juga bukan tanda bahwa tekanan sudah dilepas. Pola ini tidak bisa meramal kapan gempa besar datang. Yang bisa kamu lakukan adalah bersiap: ketahui jalur evakuasi, siapkan tas siaga, dan ikuti informasi resmi BMKG.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Setiap naik 1 magnitudo, sekitar 10 kali lebih jarang",
+     "Inilah hukum Gutenberg-Richter, yang di skala log terlihat sebagai garis lurus."
+    ],
+    [
+     "Dua angka merangkum satu wilayah",
+     "a menunjukkan seberapa aktif, b menunjukkan seberapa cepat gempa besar menjadi jarang."
+    ],
+    [
+     "Dari garis ke peluang",
+     "Rata-rata per tahun diubah menjadi peluang dalam rentang waktu dengan rumus Poisson."
+    ],
+    [
+     "Seberapa sering, bukan kapan",
+     "Pola ini dipakai untuk merancang bangunan dan kesiapsiagaan, bukan untuk meramal gempa."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏗️ Bangunan tahan gempa",
+     "Peluang guncangan besar dalam 50 tahun dipakai untuk standar bangunan."
+    ],
+    [
+     "🛡️ Asuransi",
+     "Premi asuransi gempa dihitung dari peluang kejadian besar."
+    ],
+    [
+     "🌪️ Bencana lain",
+     "Banjir dan longsor juga punya pola banyak kecil, sedikit besar."
+    ],
+    [
+     "🌐 Internet",
+     "Banyak situs kecil, sedikit situs raksasa: pola pangkat yang mirip."
+    ],
+    [
+     "📈 Pasar saham",
+     "Penurunan kecil sering, kejatuhan besar jarang tetapi tetap terjadi."
+    ],
+    [
+     "🏙️ Kota",
+     "Banyak kota kecil, sedikit kota besar (hukum Zipf)."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan",
+   "lakukan": [
+    "Gunakan sumber resmi seperti <b>BMKG</b>, bukan pesan berantai.",
+    "Waspadai pesan yang \"meramal\" tanggal gempa: tidak ada metode ilmiah yang bisa melakukannya.",
+    "Ketahui jalur evakuasi dan titik kumpul di rumah, sekolah, dan kantor.",
+    "Gempa kecil yang sering adalah pengingat untuk bersiap, bukan tanda pasti akan ada gempa besar."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_15_gempa.py",
+  "h1": "Temukan <span class=\"hl\">hukum Gutenberg-Richter</span> di katalog gempa",
+  "sub": "Dari katalog 10 tahun, hitung jumlah gempa per magnitudo, tarik garis lurus di skala log, lalu taksir peluang gempa besar dalam setahun.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: adakah aturan yang menghubungkan besar gempa dengan seberapa sering ia terjadi? Sekarang kita buktikan dengan kode, memakai katalog gempa simulasi. Kode ini menghitung seberapa sering, bukan meramal kapan gempa terjadi.",
+  "sederhana": "Badan geofisika memakai katalog nyata dengan koreksi kelengkapan data, wilayah, dan kedalaman. Katalog kita disimulasikan dengan b = 1, nilai yang umum ditemukan di banyak wilayah.",
+  "alat": [
+   [
+    "numpy, pandas",
+    "katalog dan perhitungan"
+   ],
+   [
+    "matplotlib",
+    "grafik skala log"
+   ]
+  ],
+  "data": "60.000 gempa M ≥ 3 selama 10 tahun, disimulasikan dari sebaran eksponensial (bentuk matematis hukum Gutenberg-Richter). Ganti dengan katalog gempa sungguhan (kolom tahun dan magnitudo) untuk wilayahmu.",
+  "data_singkat": "katalog simulasi 60.000 gempa M ≥ 3 selama 10 tahun",
+  "ringkas": "Simulasikan 60.000 gempa, hitung jumlah per magnitudo, cocokkan garis lurus di skala log, lalu ubah menjadi peluang dalam setahun.",
+  "alur": [
+   "katalog",
+   "N(≥M)",
+   "skala log",
+   "garis b",
+   "peluang"
+  ],
+  "asumsi": [
+   [
+    "Bukan ramalan.",
+    "Rumus ini memberi seberapa sering, bukan kapan atau di mana gempa akan terjadi."
+   ],
+   [
+    "Gempa dianggap acak (Poisson).",
+    "Gempa susulan datang berkelompok, jadi biasanya dibuang dulu dari katalog."
+   ],
+   [
+    "Katalog lengkap.",
+    "Gempa kecil sering tidak tercatat alat; garis hanya dicocokkan di rentang yang lengkap."
+   ],
+   [
+    "Data simulasi.",
+    "Angka peluang di sini milik wilayah tiruan, bukan wilayah Indonesia mana pun."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Hitung jumlah gempa per kelas: 53.214 gempa M3, 6.124 gempa M4, 600 gempa M5, 58 gempa M6, dan hanya 4 di atas M7.</p>",
+    "keluaran": "Jumlah gempa per kelas magnitudo:\nmagnitudo\n[3, 4)    53214\n[4, 5)     6124\n[5, 6)      600\n[6, 7)       58\n[7, 9)        4",
+    "baca": "<p><b>Cara membacanya.</b> 53.214 gempa M3-an, 6.124 M4-an, 600 M5-an, 58 M6-an, dan hanya 4 di atas M7. Setiap kelas kira-kira sepersepuluh kelas sebelumnya.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>N(≥M) = jumlah gempa per tahun dengan magnitudo minimal M. Di skala biasa, kurvanya turun tajam; di skala log₁₀, ia menjadi garis lurus.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p><code>np.polyfit</code> mencocokkan garis log₁₀N = a − bM dengan kuadrat terkecil. Kemiringan b memberi tahu seberapa cepat gempa besar menjadi jarang.</p>",
+    "keluaran": "\nHasil pencocokan: log10 N = 6.87 - 1.03 M  (b asli = 1.0)\nArtinya tiap naik 1 magnitudo, gempa jadi 10.8 kali lebih jarang",
+    "baca": "<p><b>Cara membacanya.</b> Garis yang ditemukan adalah log₁₀N = 6,87 − 1,03M. Nilai b = 1,03 sangat dekat dengan b = 1 yang kita pakai untuk membuat data. Artinya setiap naik satu magnitudo, gempa 10,8 kali lebih jarang.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Garis itu memberi rata-rata λ gempa per tahun. Dengan anggapan gempa terjadi acak (Poisson), peluang minimal satu gempa dalam setahun = 1 − e^(−λ).</p>",
+    "keluaran": "M>=6: rata-rata   4.729 per tahun -> P(minimal 1 dalam setahun) = 99.1%\nM>=7: rata-rata   0.439 per tahun -> P(minimal 1 dalam setahun) = 35.5%\nM>=8: rata-rata   0.041 per tahun -> P(minimal 1 dalam setahun) = 4.0%",
+    "baca": "<p><b>Cara membacanya.</b> Gempa M6 atau lebih terjadi rata-rata hampir 5 kali setahun, jadi peluang minimal satu dalam setahun 99,1%. Untuk M7 peluangnya 35,5%, dan untuk M8 hanya 4,0%. Ini berlaku untuk wilayah tiruan kita, bukan wilayah sungguhan.</p>"
+   }
+  ],
+  "hasil": "<p>Garisnya <b>log₁₀N = 6,87 − 1,03M</b>, sangat dekat dengan b = 1 yang kita pakai. Artinya gempa jadi <b>10,8 kali lebih jarang</b> setiap naik 1 magnitudo. Di wilayah tiruan ini, peluang minimal satu gempa M ≥ 7 dalam setahun 35,5%, dan M ≥ 8 hanya 4,0%.</p>",
+  "keluaran_penuh": "Jumlah gempa per kelas magnitudo:\nmagnitudo\n[3, 4)    53214\n[4, 5)     6124\n[5, 6)      600\n[6, 7)       58\n[7, 9)        4\n\nHasil pencocokan: log10 N = 6.87 - 1.03 M  (b asli = 1.0)\nArtinya tiap naik 1 magnitudo, gempa jadi 10.8 kali lebih jarang\nM>=6: rata-rata   4.729 per tahun -> P(minimal 1 dalam setahun) = 99.1%\nM>=7: rata-rata   0.439 per tahun -> P(minimal 1 dalam setahun) = 35.5%\nM>=8: rata-rata   0.041 per tahun -> P(minimal 1 dalam setahun) = 4.0%",
+  "waktu": "0,8",
+  "grafik": "grafik/grafik_15.png"
+ }
+}

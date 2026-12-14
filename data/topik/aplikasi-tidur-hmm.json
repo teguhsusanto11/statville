@@ -1,0 +1,362 @@
+{
+ "template": "standar",
+ "no": 18,
+ "judul": "Bagaimana aplikasi tidur tahu kamu sedang tidur nyenyak?",
+ "bidang": "Neurosains (ilmu tidur)",
+ "konsep": "Hidden Markov Model + algoritma Viterbi",
+ "title": "Bagaimana Aplikasi Tidur Tahu Kamu Sedang Tidur Nyenyak?",
+ "desc": "Bagaimana aplikasi tidur bisa menebak kapan kamu tidur nyenyak hanya dari gerakan? Dijelaskan pelan-pelan lewat Hidden Markov Model dan algoritma Viterbi.",
+ "sumber": "Viterbi, A. (1967). Error bounds for convolutional codes and an asymptotically optimum decoding algorithm. Siklus tidur sekitar 90 menit: literatur ilmu tidur umum. Peluang dan data tidur di halaman ini adalah simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "HP di samping bantal bisa bilang <span class=\"hl\">kapan kamu tidur nyenyak</span>.",
+   "cerita": "<p>Kamu memasang aplikasi tidur dan meletakkan HP di samping bantal. Paginya, aplikasi menampilkan grafik: tidur ringan sekitar jam 11, nyenyak menjelang jam 1, sempat terbangun jam 3. Alarmnya pun berbunyi di saat kamu sedang tidur ringan, sehingga bangunmu terasa lebih segar.</p>\n<p>Padahal HP tidak bisa membaca otakmu. Yang ia rasakan hanyalah seberapa banyak kasurmu bergoyang. Bagaimana gerakan bisa diubah menjadi tebakan fase tidur?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M60 200 H 480 V 240 H 60 Z\"></path><circle cx=\"110\" cy=\"185\" r=\"22\"></circle><path d=\"M135 190 C 220 170 330 170 470 190\"></path></g>\n<g class=\"ink thin\"><path d=\"M60 300 l20 -20 l15 30 l20 -5 l40 0 l10 -15 l60 0 l10 20 l80 0 l10 -25 l15 25 l80 0\"></path></g>\n<g class=\"acc\"><path d=\"M60 350 H130 V380 H260 V350 H330 V380 H420 V330 H480\"></path></g>\n<text class=\"hand\" x=\"420\" y=\"130\">z z z</text><text class=\"hand sm\" x=\"490\" y=\"300\">gerak</text><text class=\"hand sm acc-t\" x=\"490\" y=\"365\">fase</text>",
+   "hero_alt": "Sketsa: orang tidur, garis gerakan di bawahnya, dan tangga fase tidur",
+   "stats": [
+    [
+     "±90 menit",
+     "panjang satu siklus tidur, berulang 4-6 kali semalam",
+     "Ilmu tidur, siklus NREM-REM"
+    ],
+    [
+     "1967",
+     "tahun Andrew Viterbi menerbitkan algoritma pencari urutan paling mungkin",
+     "Viterbi, 1967"
+    ],
+    [
+     "89%",
+     "ketepatan tebakan fase dari gerakan saja di simulasi bagian 2",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana menebak sesuatu yang tidak terlihat dari petunjuk yang tidak sempurna?",
+   "lead": "Saat tidur nyenyak, tubuh hampir diam. Saat tidur ringan, kamu bergerak sedikit. Saat terbangun, gerakanmu banyak. Hubungan ini tidak sempurna, tapi cukup sebagai petunjuk.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Fase tidurmu tersembunyi. Yang terlihat hanya gerakan setiap 5 menit: diam, sedikit, atau banyak. Masalahnya, satu potongan \"diam\" bisa berarti nyenyak, tapi bisa juga tidur ringan yang kebetulan tenang. Satu gerakan besar bisa berarti terbangun, tapi bisa juga sekadar berbalik badan.</p>\n<p>Jadi aplikasi tidak bisa menebak setiap potongan sendiri-sendiri. Ia harus melihat seluruh urutan semalam dan mencari cerita fase tidur yang paling masuk akal.</p>\n<p class=\"note\">Aplikasi tidur bukan alat medis. Untuk masalah tidur, konsultasikan dengan dokter. Halaman ini menjelaskan prinsip umumnya secara sederhana.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang sebenarnya bisa dilihat HP?",
+     "t1"
+    ],
+    [
+     "Kenapa fase tidur tidak berganti-ganti setiap menit?",
+     "t2"
+    ],
+    [
+     "Bagaimana gerakan menjadi petunjuk fase?",
+     "t3"
+    ],
+    [
+     "Bagaimana mencari urutan fase yang paling masuk akal di antara triliunan kemungkinan?",
+     "t4"
+    ],
+    [
+     "Kapan alarm pintar sebaiknya berbunyi?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari kelas tanpa jendela",
+   "lead": "Kita belum memakai rumus. Bayangkan kamu seharian di ruang kelas tanpa jendela, dan ingin tahu cuaca di luar.",
+   "langkah": [
+    {
+     "label": "Tersembunyi",
+     "judul": "Yang ingin diketahui tidak bisa dilihat langsung",
+     "isi": "<p>Dari dalam kelas, kamu tidak bisa melihat langit. Yang bisa kamu lihat hanyalah teman-teman yang masuk: ada yang membawa payung basah, ada yang tidak. Cuacanya tersembunyi, payungnya terlihat.</p>\n<p>Aplikasi tidur berada di posisi yang sama. Fase tidurmu (bangun, ringan, nyenyak) tersembunyi. Yang terlihat hanya gerakan dari sensor HP.</p>",
+     "tanya": [
+      "kenapa tidak memakai alat yang membaca otak?",
+      "Bisa, dan itulah yang dipakai di laboratorium tidur. Tapi alat itu mahal dan merepotkan. Aplikasi mencoba mendapat tebakan yang cukup baik hanya dengan sensor yang sudah ada di HP."
+     ]
+    },
+    {
+     "label": "Bertahan",
+     "judul": "Keadaan cenderung bertahan",
+     "isi": "<p>Kalau satu jam lalu hujan, kemungkinan besar sekarang masih hujan. Cuaca tidak berganti setiap menit. Begitu juga tidur: kalau sekarang nyenyak, lima menit lagi kemungkinan besar masih nyenyak.</p>\n<p>Ini petunjuk yang sangat berharga. Artinya, kita tidak perlu menebak setiap potongan waktu dari nol. Tebakan sebelumnya ikut membantu tebakan sekarang.</p>",
+     "tanya": [
+      "apakah fase bisa langsung melompat dari bangun ke nyenyak?",
+      "Hampir tidak pernah. Biasanya dari bangun ke ringan dulu, baru ke nyenyak. Aturan seperti ini dimasukkan ke dalam model sebagai peluang pindah fase."
+     ]
+    },
+    {
+     "label": "Petunjuk",
+     "judul": "Setiap keadaan punya petunjuk khasnya, tapi tidak pasti",
+     "isi": "<p>Saat hujan, sebagian besar teman membawa payung basah, tapi ada yang lupa. Saat cerah, sesekali ada teman yang membawa payung untuk jaga-jaga. Satu payung belum membuktikan hujan, tapi sepuluh payung basah berturut-turut hampir pasti berarti hujan.</p>\n<p>Di tidur nyenyak, sekitar 90% potongan waktunya diam. Di saat terbangun, sebagian besar potongan bergerak banyak. Satu potongan diam tidak berarti apa-apa, tapi deretan diam yang panjang sangat mendukung tebakan \"nyenyak\".</p>",
+     "tanya": [
+      "kalau aku berbalik badan sekali saat nyenyak?",
+      "Satu gerakan di tengah deretan diam panjang tidak cukup untuk mengubah tebakan, karena model tahu fase cenderung bertahan. Inilah gunanya melihat seluruh urutan, bukan satu potongan saja."
+     ]
+    },
+    {
+     "label": "Cerita terbaik",
+     "judul": "Cari cerita semalam yang paling masuk akal",
+     "isi": "<p>Di sore hari, kamu menyusun cerita cuaca seharian: \"Pagi cerah, siang mulai hujan, sore reda.\" Cerita yang baik harus cocok dengan payung-payung yang terlihat, dan juga masuk akal (tidak berganti cuaca setiap menit).</p>\n<p>Untuk tidur, ada 96 potongan 5 menit dalam 8 jam, masing-masing dengan 3 kemungkinan fase. Jumlah cerita yang mungkin luar biasa banyak, jauh lebih banyak dari jumlah bintang di alam semesta. Mencoba satu per satu mustahil. Trik cerdasnya: di setiap potongan waktu, untuk setiap fase, simpan hanya satu cerita terbaik yang berakhir di fase itu. Cerita lain yang berakhir di fase yang sama pasti kalah, jadi boleh dibuang. Di pagi hari, ambil cerita terbaik lalu telusuri balik. Cara ini disebut <b>algoritma Viterbi</b>.</p>",
+     "tanya": [
+      "kenapa boleh membuang cerita yang lain?",
+      "Karena apa yang terjadi berikutnya hanya bergantung pada fase sekarang, bukan pada bagaimana kamu sampai di fase itu. Jadi dari semua cerita yang berakhir di fase yang sama, hanya yang paling masuk akal yang perlu disimpan."
+     ]
+    },
+    {
+     "label": "Alarm",
+     "judul": "Bunyikan alarm saat tidak sedang nyenyak",
+     "isi": "<p>Bangun di tengah tidur nyenyak membuat badan terasa berat. Bangun di tidur ringan terasa lebih segar. Jadi kamu memasang jendela, misalnya 30 menit sebelum jam 6. Alarm berbunyi di potongan pertama dalam jendela itu yang ditebak bukan nyenyak.</p>",
+     "tanya": [
+      "bagaimana kalau sepanjang jendela aku nyenyak?",
+      "Alarm tetap berbunyi di akhir jendela, supaya kamu tidak terlambat. Alarm pintar hanya memilih waktu terbaik di dalam jendela, bukan mengundurnya."
+     ]
+    }
+   ],
+   "perlu": "<p>Kalau setiap potongan waktu ditebak sendiri-sendiri, tebakannya akan melompat-lompat setiap kali kamu berbalik badan. Hidden Markov Model menggabungkan dua jenis pengetahuan: fase cenderung bertahan, dan setiap fase punya pola gerakan khas. Algoritma Viterbi lalu menemukan urutan fase yang paling masuk akal dengan cepat, tanpa harus mencoba triliunan kemungkinan satu per satu.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita kelas tanpa jendela tadi punya nama resmi di statistika dan pembelajaran mesin: keadaan tersembunyi, rantai Markov, peluang emisi, Hidden Markov Model, dan algoritma Viterbi.",
+   "istilah": [
+    [
+     "Fase tidur yang tidak terlihat",
+     "keadaan tersembunyi",
+     "s<sub>t</sub>"
+    ],
+    [
+     "Gerakan yang terlihat",
+     "observasi",
+     "o<sub>t</sub>"
+    ],
+    [
+     "Keadaan cenderung bertahan",
+     "rantai Markov",
+     "–"
+    ],
+    [
+     "Peluang pindah fase setiap 5 menit",
+     "matriks transisi",
+     "A"
+    ],
+    [
+     "Peluang tiap gerakan di setiap fase",
+     "peluang emisi",
+     "B"
+    ],
+    [
+     "Seluruh model tersembunyi ini",
+     "Hidden Markov Model (HMM)",
+     "–"
+    ],
+    [
+     "Mencari cerita terbaik dengan menyimpan satu jalur per fase",
+     "algoritma Viterbi",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Tiga fase dan peluang pindahnya",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink thin\"><circle cx=\"90\" cy=\"150\" r=\"48\"/><circle cx=\"230\" cy=\"150\" r=\"48\"/><path d=\"M138 140 H182 M182 160 H138 M278 140 H322 M322 160 H278\"/><path d=\"M60 110 q30 -50 60 0 M200 110 q30 -50 60 0\"/></g>\n<g class=\"acc\"><circle cx=\"370\" cy=\"150\" r=\"48\"/><path d=\"M340 110 q30 -50 60 0\"/></g>\n<text x=\"90\" y=\"157\" class=\"hand sm\" text-anchor=\"middle\">bangun</text><text x=\"230\" y=\"157\" class=\"hand sm\" text-anchor=\"middle\">ringan</text><text x=\"370\" y=\"157\" class=\"hand sm acc-t\" text-anchor=\"middle\">nyenyak</text><text x=\"230\" y=\"250\" class=\"hand sm\" text-anchor=\"middle\">tetap atau pindah tiap 5 menit</text></svg></div>",
+     "ket": "Setiap lingkaran adalah satu fase. Panah melengkung kembali ke dirinya sendiri adalah peluang bertahan, yang paling besar. Panah ke lingkaran lain adalah peluang pindah fase."
+    }
+   ],
+   "rumus": [
+    [
+     "Sifat Markov",
+     "\\[ P(s_t \\mid s_{t-1}, s_{t-2}, \\dots) = P(s_t \\mid s_{t-1}) = A_{s_{t-1}, s_t} \\]",
+     "<p>Fase sekarang hanya bergantung pada fase 5 menit sebelumnya. Contoh di simulasi kita: dari nyenyak, peluang tetap nyenyak 0,85, pindah ke ringan 0,15, dan langsung bangun 0.</p>"
+    ],
+    [
+     "Peluang emisi",
+     "\\[ P(o_t \\mid s_t) = B_{s_t, o_t} \\]",
+     "<p>Peluang melihat gerakan tertentu kalau fasenya diketahui. Contoh: P(diam | nyenyak) = 0,90, P(banyak | bangun) = 0,75.</p>"
+    ],
+    [
+     "Langkah Viterbi",
+     "\\[ V_t(j) = \\max_i \\big[\\, V_{t-1}(i)\\; A_{ij} \\,\\big]\\; B_{j, o_t} \\]",
+     "<p>V<sub>t</sub>(j) adalah peluang cerita terbaik yang berakhir di fase j pada waktu t. Ia dihitung dari cerita terbaik di waktu sebelumnya, dikali peluang pindah, dikali peluang gerakan yang terlihat. Untuk setiap j, kita juga mencatat i mana yang terpilih, supaya bisa ditelusuri balik. Dalam praktik, perkalian peluang kecil ini diganti penjumlahan logaritma supaya angkanya tidak menjadi nol.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Hanya tiga fase.",
+     "Ilmu tidur membedakan lebih banyak tahap, termasuk tidur REM, yang sulit dibedakan dari tidur ringan hanya dengan gerakan."
+    ],
+    [
+     "Gerakan dianggap hanya dari kamu.",
+     "Pasangan atau hewan peliharaan yang bergerak di kasur yang sama bisa mengacaukan petunjuknya."
+    ],
+    [
+     "Peluang A dan B dianggap sama untuk semua orang.",
+     "Setiap orang punya kebiasaan tidur dan gerakan yang berbeda."
+    ],
+    [
+     "Bukan alat medis.",
+     "Tebakan dari gerakan saja tidak bisa dipakai untuk mendiagnosis gangguan tidur."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Tebak fase tidur semalam",
+   "lead": "Baris atas adalah gerakan dari sensor, baris tengah fase asli (biasanya tersembunyi), dan baris bawah tebakan Viterbi. Garis merah kecil menandai tebakan yang salah. Atur seberapa \"lengket\" fase menurut model. Setiap Malam baru diacak ulang, jadi angkamu bisa sedikit berbeda.",
+   "demo": "<div class=\"card\"><canvas aria-label=\"Gerakan, fase asli, dan tebakan Viterbi selama satu malam\" height=\"300\" id=\"dC\" width=\"1080\"></canvas>\n<div class=\"g2 tight\"><div class=\"ctrl col\"><label>Peluang fase bertahan menurut model <output id=\"sO\"></output><input id=\"s\" max=\"98\" min=\"34\" type=\"range\" value=\"85\"/></label></div>\n<div class=\"ctrl\"><button class=\"btn pri\" id=\"go\">Malam baru</button></div></div><div class=\"kv\" id=\"dK\"></div></div>",
+   "coba": [
+    [
+     "Biarkan peluang bertahan 85%. Tekan Malam baru beberapa kali.",
+     "Berapa persen tebakan yang tepat?",
+     "<p>Biasanya sekitar 80 sampai 90%. Tebakan bawah terlihat seperti versi rapi dari fase asli, dengan kesalahan paling sering di perbatasan antara ringan dan nyenyak.</p><p><b>Artinya:</b> hanya dari gerakan, Viterbi bisa menebak sebagian besar fase dengan benar, karena ia memakai dua petunjuk sekaligus: pola gerakan dan kecenderungan fase untuk bertahan.</p>"
+    ],
+    [
+     "Turunkan peluang bertahan ke 34%.",
+     "Kalau model menganggap fase bisa berganti kapan saja, seperti apa tebakannya?",
+     "<p>Tebakan menjadi berantakan dan berganti fase setiap kali gerakan berubah. Dalam satu malam tebakannya berpindah fase sekitar 40 kali, padahal fase aslinya hanya berpindah sekitar 15 kali. Ketepatannya turun ke sekitar 75%.</p><p><b>Artinya:</b> tanpa pengetahuan bahwa fase cenderung bertahan, setiap gerakan kecil langsung dianggap pergantian fase. Rantai Markov-lah yang membuat tebakannya halus.</p>"
+    ],
+    [
+     "Naikkan peluang bertahan ke 98%.",
+     "Kalau model menganggap fase hampir tidak pernah berganti, apakah tebakannya makin baik?",
+     "<p>Tidak. Tebakannya terlalu kaku, hanya berpindah fase sekitar 4 sampai 5 kali semalam, sehingga periode bangun yang singkat terlewat. Ketepatannya turun ke sekitar 80%.</p><p><b>Artinya:</b> model yang terlalu yakin fase bertahan akan mengabaikan perubahan yang nyata. Ada titik tengah, dan titik tengah terbaik adalah yang paling mirip dengan kenyataan.</p>"
+    ],
+    [
+     "Kembalikan ke 85%. Perhatikan beberapa potongan gerakan besar yang terpencil di tengah deretan diam.",
+     "Apakah satu gerakan besar membuat tebakan berubah menjadi bangun?",
+     "<p>Biasanya tidak. Tebakan tetap nyenyak atau ringan, karena satu potongan saja tidak cukup kuat melawan deretan panjang di sekitarnya.</p><p><b>Artinya:</b> Viterbi menilai seluruh urutan sekaligus. Satu petunjuk yang aneh dianggap kebetulan kalau ceritanya secara keseluruhan lebih masuk akal tanpa pergantian fase.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke grafik tidur di aplikasimu pagi ini. Aplikasi tidak melihat otakmu. Ia melihat gerakan, tahu bahwa fase tidur cenderung bertahan, lalu mencari cerita semalam yang paling cocok dengan gerakan itu. Hasilnya tebakan yang cukup baik, tapi tetap tebakan. Pakai grafiknya untuk melihat kebiasaan, misalnya jam tidur yang terlalu malam, bukan untuk mendiagnosis diri sendiri.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Fase tidur tersembunyi, gerakan terlihat",
+     "Aplikasi menebak keadaan tersembunyi dari petunjuk yang tidak sempurna."
+    ],
+    [
+     "Fase cenderung bertahan",
+     "Rantai Markov membuat tebakan tidak melompat-lompat setiap kali kamu bergerak."
+    ],
+    [
+     "Viterbi mencari cerita terbaik dengan cepat",
+     "Di setiap waktu, hanya satu jalur terbaik per fase yang disimpan, lalu ditelusuri balik dari pagi."
+    ],
+    [
+     "Tebakan, bukan diagnosis",
+     "Model ini menyederhanakan tidur menjadi tiga fase dan hanya memakai gerakan."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🗣️ Pengenal suara",
+     "Kata yang diucapkan adalah keadaan tersembunyi, gelombang suara adalah petunjuk."
+    ],
+    [
+     "🧬 Genetika",
+     "Menemukan bagian DNA yang berisi gen."
+    ],
+    [
+     "⌨️ Keyboard HP",
+     "Menebak kata dari urutan sentuhan yang meleset."
+    ],
+    [
+     "📶 Sinyal HP",
+     "Algoritma Viterbi dipakai untuk membetulkan bit yang rusak saat transmisi."
+    ],
+    [
+     "💳 Bank",
+     "Mendeteksi perubahan perilaku akun dari urutan transaksi."
+    ],
+    [
+     "🐾 Ekologi",
+     "Menebak perilaku hewan (makan, berburu, istirahat) dari data GPS kalung."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan dengan aplikasi tidurmu",
+   "lakukan": [
+    "Pasang jendela alarm 20-30 menit, bukan satu jam yang kaku.",
+    "Jaga jam tidur yang konsisten, termasuk akhir pekan.",
+    "Anggap angka \"tidur nyenyak\" di aplikasi sebagai tren, bukan angka pasti.",
+    "Jika sering lelah meski tidur cukup, konsultasikan dengan tenaga kesehatan."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_18_tidur.py",
+  "h1": "Tebak <span class=\"hl\">fase tidur</span> dengan Hidden Markov Model",
+  "sub": "Sensor hanya tahu seberapa banyak kamu bergerak. Algoritma Viterbi menebak urutan fase tidur yang paling mungkin, lalu alarm berbunyi di fase ringan.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana menebak sesuatu yang tidak terlihat dari petunjuk yang tidak sempurna? Sekarang kita buat sendiri, secara sederhana, HMM tiga fase dan algoritma Viterbi, lalu memasang alarm pintar.",
+  "sederhana": "Laboratorium tidur memakai gelombang otak (EEG). Aplikasi dan jam pintar memakai gerakan, detak jantung, dan suara. Kita memakai gerakan saja dan peluang yang kita tetapkan sendiri.",
+  "alat": [
+   [
+    "numpy",
+    "matriks peluang dan Viterbi"
+   ],
+   [
+    "pandas",
+    "tabel ketepatan"
+   ],
+   [
+    "matplotlib",
+    "grafik satu malam"
+   ]
+  ],
+  "data": "Satu malam 8 jam dibagi 96 potongan 5 menit. Fase asli disimulasikan dari matriks perpindahan A, lalu gerakan diambil dari peluang gerak tiap fase B.",
+  "data_singkat": "satu malam simulasi 8 jam, 96 potongan 5 menit",
+  "ringkas": "Tulis matriks perpindahan dan peluang gerakan, bangkitkan satu malam, tebak fasenya dengan Viterbi, lalu pilih waktu alarm.",
+  "alur": [
+   "gerakan",
+   "peluang A, B",
+   "Viterbi",
+   "fase tidur",
+   "alarm"
+  ],
+  "asumsi": [
+   [
+    "Fase hanya bergantung pada fase sebelumnya.",
+    "Itulah sifat Markov. Tidur nyata punya siklus sekitar 90 menit yang tidak tertangkap."
+   ],
+   [
+    "Peluang A dan B diketahui.",
+    "Di dunia nyata keduanya dipelajari dari data laboratorium tidur."
+   ],
+   [
+    "Hanya gerakan.",
+    "Diam tidak selalu nyenyak; orang yang berbaring melamun pun diam."
+   ],
+   [
+    "Bukan alat medis.",
+    "Ini prinsip umum aplikasi tidur, bukan diagnosis gangguan tidur."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p><b>A</b>: peluang pindah fase setiap 5 menit (dari nyenyak, 85% tetap nyenyak). <b>B</b>: peluang tiap jenis gerakan di setiap fase (nyenyak: 90% diam).</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Bangkitkan satu malam: fase asli disembunyikan, yang tersisa hanya urutan gerakan diam/sedikit/banyak.</p>",
+    "keluaran": "10 gerakan pertama dari sensor HP: ['banyak', 'banyak', 'sedikit', 'sedikit', 'sedikit', 'sedikit', 'diam', 'sedikit', 'sedikit', 'sedikit']",
+    "baca": "<p><b>Cara membacanya.</b> Inilah satu-satunya yang dilihat aplikasi: urutan gerakan banyak, sedikit, dan diam. Fase aslinya disimpan terpisah, hanya untuk mengecek tebakan nanti.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p><b>Viterbi</b> mencari urutan fase dengan peluang total terbesar. Ia menyimpan jalur terbaik menuju setiap fase di setiap waktu, lalu menelusuri balik dari akhir. Logaritma dipakai agar perkalian peluang kecil tidak menjadi nol.</p>",
+    "keluaran": "Ketepatan tebakan fase: 89%\ntebakan  Bangun  Nyenyak  Ringan\nasli                            \nBangun        2        0       4\nNyenyak       0       25       2\nRingan        0        5      58",
+    "baca": "<p><b>Cara membacanya.</b> 89% fase ditebak tepat. Baris adalah fase asli, kolom adalah tebakan. Kesalahan terbanyak: 5 potongan ringan dikira nyenyak, dan 4 potongan bangun dikira ringan. Fase bangun paling sulit karena paling jarang.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Alarm pintar: dalam 30 menit terakhir sebelum 06.00, bunyikan di potongan pertama yang bukan fase nyenyak.</p>",
+    "keluaran": "\nAlarm berbunyi pukul 06:00 (fase tebakan: Ringan, fase asli: Ringan)\nTotal waktu nyenyak (tebakan): 150 menit; asli: 135 menit",
+    "baca": "<p><b>Cara membacanya.</b> Alarm berbunyi pukul 06.00, saat fase tebakan dan fase aslinya sama-sama ringan. Waktu nyenyak ditebak 150 menit, sedikit lebih lama dari aslinya 135 menit, karena beberapa potongan ringan yang tenang dikira nyenyak.</p>"
+   }
+  ],
+  "hasil": "<p>Viterbi menebak fase dengan ketepatan <b>89%</b> hanya dari gerakan. Waktu nyenyak ditebak 150 menit (asli 135 menit). Kesalahan terbanyak: fase ringan dikira nyenyak (5 potongan). Alarm berbunyi pukul <b>06:00</b>, di fase ringan, sesuai fase aslinya.</p>",
+  "keluaran_penuh": "10 gerakan pertama dari sensor HP: ['banyak', 'banyak', 'sedikit', 'sedikit', 'sedikit', 'sedikit', 'diam', 'sedikit', 'sedikit', 'sedikit']\nKetepatan tebakan fase: 89%\ntebakan  Bangun  Nyenyak  Ringan\nasli                            \nBangun        2        0       4\nNyenyak       0       25       2\nRingan        0        5      58\n\nAlarm berbunyi pukul 06:00 (fase tebakan: Ringan, fase asli: Ringan)\nTotal waktu nyenyak (tebakan): 150 menit; asli: 135 menit",
+  "waktu": "0,6",
+  "grafik": "grafik/grafik_18.png"
+ }
+}

@@ -1,0 +1,363 @@
+{
+ "template": "standar",
+ "no": 29,
+ "judul": "Bagaimana game online mempertemukanmu dengan lawan yang seimbang?",
+ "bidang": "Teori permainan dan olahraga (catur)",
+ "konsep": "Rating Elo: peluang menang dan pembaruan skor",
+ "title": "Bagaimana Game Online Mempertemukanmu dengan Lawan yang Seimbang?",
+ "desc": "Kenapa setelah menang beruntun lawanmu makin berat? Dijelaskan pelan-pelan lewat rating Elo: peluang sebelum laga, kejutan hasil, dan cara memilih lawan.",
+ "sumber": "Elo, A. E. (1978). The Rating of Chessplayers, Past and Present. FIDE mengadopsi sistem Elo pada 1970. Pemain dan laga di halaman ini adalah simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Menang lima kali beruntun, lawan berikutnya <span class=\"hl\">makin berat</span>.",
+   "cerita": "<p>Kamu sedang main game online. Lima laga berturut-turut kamu menang, rasanya sedang jago-jagonya. Tapi di laga keenam, lawanmu tiba-tiba jauh lebih tangguh, dan kamu kalah telak.</p>\n<p>Apakah game sengaja menjegalmu? Tidak juga. Game sedang menebak seberapa kuat kamu sebenarnya, lalu mencarikan lawan yang setara. Cara menebaknya berasal dari dunia catur, puluhan tahun sebelum game online ada.</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M280 60 V 330 M150 330 H 410\"></path><path d=\"M130 120 H430\"></path></g>\n<g class=\"ink thin\"><path d=\"M130 120 L100 200 H160 Z M430 120 L400 200 H460 Z\"></path><circle cx=\"130\" cy=\"260\" r=\"26\"></circle><circle cx=\"430\" cy=\"260\" r=\"26\"></circle></g>\n<g class=\"acc\"><path d=\"M100 200 q30 20 60 0 M400 200 q30 20 60 0\"></path></g>\n<text class=\"hand\" text-anchor=\"middle\" x=\"130\" y=\"235\">1.520</text><text class=\"hand acc-t\" text-anchor=\"middle\" x=\"430\" y=\"235\">1.480</text><text class=\"hand\" text-anchor=\"middle\" x=\"280\" y=\"45\">56% : 44%</text>",
+   "hero_alt": "Sketsa: dua pemain berhadapan dengan angka rating dan timbangan",
+   "stats": [
+    [
+     "1970",
+     "tahun federasi catur dunia (FIDE) mengadopsi sistem rating Arpad Elo",
+     "Sejarah FIDE"
+    ],
+    [
+     "400 poin",
+     "selisih rating yang berarti pemain kuat menang sekitar 91% dari waktu",
+     "Rumus Elo"
+    ],
+    [
+     "27% → 83%",
+     "laga seimbang dengan lawan acak vs dengan matchmaking Elo di simulasi bagian 2",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana game tahu seberapa kuat kamu, padahal ia hanya melihat menang dan kalah?",
+   "lead": "Laga yang terlalu mudah membosankan, laga yang terlalu sulit membuat frustrasi. Game ingin setiap laga terasa menegangkan: kedua pemain punya peluang yang kurang lebih sama.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Untuk mempertemukan pemain yang setara, game perlu tahu kemampuan setiap pemain. Masalahnya, kemampuan tidak bisa dilihat langsung. Yang tercatat hanya hasil: menang atau kalah, melawan siapa.</p>\n<p>Pada 1960-an, Arpad Elo, seorang fisikawan dan pemain catur, merancang cara menilai kemampuan hanya dari hasil pertandingan. Kini idenya dipakai di catur online, banyak game kompetitif, bahkan peringkat sepak bola.</p>\n<p class=\"note\">Game modern memakai versi yang lebih canggih. Halaman ini menjelaskan prinsip dasarnya dengan simulasi.</p>",
+   "pertanyaan": [
+    [
+     "Apa itu rating, dan dari mana angkanya?",
+     "t1"
+    ],
+    [
+     "Kalau peluang menangku 50%, apa artinya?",
+     "t2"
+    ],
+    [
+     "Kenapa menang melawan pemain kuat menambah lebih banyak poin?",
+     "t3"
+    ],
+    [
+     "Apakah rating akhirnya bisa menebak kemampuanku dengan tepat?",
+     "t4"
+    ],
+    [
+     "Bagaimana game memilih lawanku?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari turnamen pingpong di kantor",
+   "lead": "Kita belum memakai rumus. Bayangkan kantor yang mengadakan turnamen pingpong setiap minggu, dan ada satu panitia yang mencatat semua hasil.",
+   "langkah": [
+    {
+     "label": "Rating",
+     "judul": "Setiap pemain diberi angka tebakan kekuatan",
+     "isi": "<p>Di minggu pertama panitia belum tahu siapa yang jago. Jadi semua orang diberi angka yang sama, misalnya 1.000. Angka ini disebut <b>rating</b>. Rating bukan kemampuan asli, melainkan tebakan panitia tentang kemampuanmu, dan tebakan ini akan diperbaiki setiap kali kamu bertanding.</p>",
+     "tanya": [
+      "kalau semua mulai dari 1.000, bukankah pemain jago dirugikan di awal?",
+      "Di awal tebakannya memang belum tepat. Tapi pemain jago akan sering menang, sehingga ratingnya cepat naik ke tempat yang seharusnya."
+     ]
+    },
+    {
+     "label": "Peluang sebelum laga",
+     "judul": "Dari selisih rating, panitia menebak siapa yang lebih mungkin menang",
+     "isi": "<p>Sebelum laga dimulai, panitia melihat rating kedua pemain. Kalau ratingnya sama, panitia menebak peluang masing-masing <b>50%</b>. Ini mirip ramalan cuaca \"peluang hujan 50%\": bukan janji bahwa separuh hari akan hujan, tapi tanda bahwa kedua kemungkinan sama-sama masuk akal.</p>\n<p>Jadi peluang 50% bukan janji hasil. Satu laga tetap berakhir menang atau kalah. Angka itu hanya berarti bahwa sebelum laga dimulai, panitia tidak bisa memilih siapa yang lebih diunggulkan.</p>\n<p>Kalau ratingmu 100 poin di atas lawan, panitia menebak peluangmu sekitar 64%. Kalau 400 poin di atas, sekitar 91%. Makin jauh selisihnya, makin yakin tebakannya.</p>",
+     "tanya": [
+      "kalau peluangku 91% tapi aku kalah, apakah tebakannya salah?",
+      "Belum tentu. Dari 100 laga seperti itu, sekitar 9 memang berakhir kalah. Tebakan dinilai dari banyak laga, bukan satu laga."
+     ]
+    },
+    {
+     "label": "Kejutan",
+     "judul": "Rating berubah sesuai seberapa mengejutkan hasilnya",
+     "isi": "<p>Setelah laga, panitia membandingkan hasil dengan tebakannya sendiri. Selisih antara yang terjadi dan yang ditebak itulah <b>kejutan</b>.</p>\n<p>Kalau kamu diunggulkan 90% lalu menang, itu bukan kejutan. Panitia hanya menaikkan ratingmu sedikit. Kalau kamu hanya diberi peluang 20% lalu menang, itu kejutan besar: tebakan panitia ternyata terlalu rendah, jadi ratingmu dinaikkan banyak. Lawanmu turun dengan jumlah yang sama.</p>",
+     "tanya": [
+      "kalau aku kalah melawan pemain yang jauh lebih kuat, apakah ratingku turun banyak?",
+      "Tidak. Kekalahan itu sudah diduga, jadi kejutannya kecil dan ratingmu hanya turun sedikit. Yang membuat rating turun banyak adalah kalah dari lawan yang jauh lebih lemah."
+     ]
+    },
+    {
+     "label": "Makin dekat",
+     "judul": "Setelah banyak laga, rating makin dekat dengan kemampuan asli",
+     "isi": "<p>Setiap laga memperbaiki tebakan sedikit demi sedikit. Pemain yang ratingnya terlalu rendah akan sering menang, sehingga ratingnya naik. Pemain yang ratingnya terlalu tinggi akan sering kalah, sehingga ratingnya turun. Setelah puluhan laga, rating berhenti naik-turun jauh dan bergerak di sekitar kemampuan aslinya.</p>\n<p>Di simulasi bagian 07, panitia tidak pernah melihat kemampuan asli 200 pemain. Tapi setelah 20.000 laga, urutan rating hampir sama dengan urutan kemampuan asli mereka.</p>",
+     "tanya": [
+      "apakah ratingku akhirnya diam di satu angka?",
+      "Tidak sepenuhnya. Kamu tetap kadang menang dan kadang kalah, jadi rating terus bergoyang sedikit di sekitar kemampuanmu. Goyangannya lebih kecil kalau langkah perubahannya diperkecil."
+     ]
+    },
+    {
+     "label": "Pilih lawan",
+     "judul": "Cari lawan yang ratingnya paling dekat",
+     "isi": "<p>Saat kamu menekan tombol \"cari lawan\", game melihat pemain lain yang sedang menunggu, lalu memilih yang ratingnya paling dekat dengan ratingmu. Kalau tidak ada yang cukup dekat, game menunggu sebentar, lalu pelan-pelan melonggarkan batasnya supaya kamu tidak menunggu terlalu lama.</p>\n<p>Karena ratingmu naik setiap kali menang, lawan yang ratingnya \"dekat\" denganmu juga makin kuat. Itulah kenapa setelah lima kemenangan beruntun, lawan keenammu terasa jauh lebih berat.</p>",
+     "tanya": [
+      "kalau lawanku selalu setara, berarti win rate-ku akan sekitar 50% terus?",
+      "Ya, dalam jangka panjang. Win rate sekitar 50% justru tanda matchmaking bekerja. Kalau kamu berkembang, yang naik adalah ratingmu, bukan win rate-mu."
+     ]
+    }
+   ],
+   "perlu": "<p>Kemampuan pemain tidak terlihat, dan satu hasil laga bisa saja kebetulan. Elo memberi cara menebak kemampuan hanya dari menang-kalah: menghitung peluang sebelum laga, lalu memperbaiki tebakan sebesar kejutan hasilnya. Dengan tebakan itu, game bisa mempertemukan pemain yang setara.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita panitia pingpong tadi punya nama resmi: rating Elo, skor harapan, faktor K, dan matchmaking.",
+   "istilah": [
+    [
+     "Angka tebakan kekuatan",
+     "rating",
+     "R"
+    ],
+    [
+     "Peluang menang sebelum laga",
+     "skor harapan (expected score)",
+     "E"
+    ],
+    [
+     "Hasil laga: menang 1, seri ½, kalah 0",
+     "skor aktual",
+     "S"
+    ],
+    [
+     "Hasil dikurangi tebakan",
+     "kejutan / galat prediksi",
+     "S − E"
+    ],
+    [
+     "Seberapa besar langkah perubahan rating",
+     "faktor K",
+     "K"
+    ],
+    [
+     "Bentuk S dari selisih rating ke peluang",
+     "kurva logistik",
+     "–"
+    ],
+    [
+     "Memilih lawan dengan rating dekat",
+     "matchmaking",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Peluang menang mengikuti kurva S",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink thin\"><path d=\"M40 260 H430 M235 260 V30\"/></g><g class=\"acc\"><path d=\"M50 250 C 170 250 200 60 420 40\"/></g>\n<text x=\"235\" y=\"285\" class=\"hand sm\" text-anchor=\"middle\">selisih rating 0 = 50%</text><text x=\"400\" y=\"80\" class=\"hand sm acc-t\" text-anchor=\"end\">lebih kuat</text><text x=\"60\" y=\"235\" class=\"hand sm\">lebih lemah</text></svg></div>",
+     "ket": "Di tengah (selisih 0), peluangnya 50%. Makin jauh selisihnya, peluang mendekati 0% atau 100%, tapi tidak pernah menyentuhnya. Selalu ada kemungkinan kejutan."
+    },
+    {
+     "judul": "Peluang pemain yang ratingnya lebih tinggi",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 520 230\" class=\"sk\" role=\"img\" aria-label=\"Batang peluang menang pemain yang ratingnya lebih tinggi: selisih 0 = 50%, 100 = 64%, 200 = 76%, 400 = 91%\">\n<g class=\"ink thin\"><path d=\"M60 200 H500\"/></g>\n<rect x=\"90\" y=\"110\" width=\"60\" height=\"90\" rx=\"4\" fill=\"#C9D6E8\"/><rect x=\"200\" y=\"85\" width=\"60\" height=\"115\" rx=\"4\" fill=\"#9DB6DA\"/><rect x=\"310\" y=\"63\" width=\"60\" height=\"137\" rx=\"4\" fill=\"#6B93D0\"/><rect x=\"420\" y=\"36\" width=\"60\" height=\"164\" rx=\"4\" fill=\"#2563EB\"/>\n<text x=\"120\" y=\"100\" class=\"hand sm\" text-anchor=\"middle\">50%</text><text x=\"230\" y=\"75\" class=\"hand sm\" text-anchor=\"middle\">64%</text><text x=\"340\" y=\"53\" class=\"hand sm\" text-anchor=\"middle\">76%</text><text x=\"450\" y=\"26\" class=\"hand sm acc-t\" text-anchor=\"middle\">91%</text>\n<text x=\"120\" y=\"222\" class=\"hand sm\" text-anchor=\"middle\">selisih 0</text><text x=\"230\" y=\"222\" class=\"hand sm\" text-anchor=\"middle\">100</text><text x=\"340\" y=\"222\" class=\"hand sm\" text-anchor=\"middle\">200</text><text x=\"450\" y=\"222\" class=\"hand sm\" text-anchor=\"middle\">400</text></svg></div>",
+     "ket": "Angka dari rumus Elo di bagian 07."
+    }
+   ],
+   "rumus": [
+    [
+     "Peluang sebelum laga",
+     "\\[ E_A = \\frac{1}{1 + 10^{(R_B - R_A)/400}} \\]",
+     "<p>R<sub>A</sub> dan R<sub>B</sub> adalah rating kedua pemain. Kalau sama, 10<sup>0</sup> = 1, jadi E<sub>A</sub> = 1/2 = 50%. Kalau A unggul 400 poin, E<sub>A</sub> = 1/(1 + 0,1) ≈ 91%. Angka 400 hanya skala yang dipilih Elo: setiap 400 poin, perbandingan peluangnya menjadi 10 banding 1.</p>"
+    ],
+    [
+     "Pembaruan setelah laga",
+     "\\[ R_A' = R_A + K\\,(S_A - E_A) \\]",
+     "<p>S<sub>A</sub> − E<sub>A</sub> adalah kejutan. Dengan K = 32: menang saat peluangmu 20% berarti naik 32 × 0,8 ≈ 26 poin. Menang saat peluangmu 90% hanya naik 32 × 0,1 ≈ 3 poin. Kalah saat peluangmu 90% berarti turun 32 × 0,9 ≈ 29 poin.</p>"
+    ],
+    [
+     "Ukuran keseimbangan laga",
+     "\\[ 35\\% \\le E_A \\le 65\\% \\]",
+     "<p>Di simulasi bagian 07, laga disebut seimbang kalau peluang sebelum laga ada di rentang ini. Dengan matchmaking berdasarkan rating, 83% laga seimbang. Kalau lawan dipilih acak, hanya 27%.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Kemampuan dianggap tetap.",
+     "Pemain nyata berkembang. K yang besar membuat rating cepat menyesuaikan, tapi juga lebih goyang."
+    ],
+    [
+     "Hanya satu lawan satu.",
+     "Permainan tim butuh cara membagi menang-kalah ke setiap anggota, yang jauh lebih rumit."
+    ],
+    [
+     "Tidak ada ukuran keyakinan.",
+     "Elo klasik memperlakukan pemain baru dan lama sama. Varian seperti Glicko dan TrueSkill juga mencatat seberapa yakin sistem dengan ratingmu."
+    ],
+    [
+     "Hasil hanya dari kemampuan dan keberuntungan.",
+     "Koneksi buruk, akun titipan, atau sengaja kalah bisa merusak rating."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Main dan lihat ratingmu bergerak",
+   "lead": "Kamu punya kemampuan asli yang disembunyikan dari sistem (garis oranye). Ratingmu mulai dari 1.000 (garis biru). Setiap laga, sistem memilih lawan dengan rating dekat, hasilnya ditentukan kemampuan aslimu, lalu ratingmu diperbarui. Karena ada unsur acak, angkamu bisa sedikit berbeda.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Riwayat ratingmu\" height=\"320\" id=\"dC\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Kemampuan aslimu (tersembunyi dari sistem) <output id=\"sO\"></output><input id=\"s\" max=\"1600\" min=\"600\" step=\"10\" type=\"range\" value=\"1300\"/></label>\n<label>K (seberapa cepat rating bergerak) <output id=\"kO\"></output><input id=\"k\" max=\"64\" min=\"8\" type=\"range\" value=\"32\"/></label></div>\n<div class=\"ctrl\"><button class=\"btn pri\" id=\"p1\">Main 1 laga</button><button class=\"btn\" id=\"p20\">Main 20 laga</button><button class=\"btn\" id=\"rst\">Ulang</button></div>\n<div class=\"kv\" id=\"dK\"></div><p class=\"small mute\" id=\"last\"></p></div></div>",
+   "coba": [
+    [
+     "Dengan kemampuan 1.300 dan K = 32, tekan \"Main 20 laga\" sekali.",
+     "Berapa win rate-mu? Kenapa setinggi itu?",
+     "<p>Biasanya sekitar 75%, dan ratingmu naik dari 1.000 ke sekitar 1.150 sampai 1.200. Sistem masih mengira kamu pemain 1.000, jadi lawannya terlalu mudah untukmu. Lihat juga baris \"laga terakhir\": setiap kemenangan dianggap sedikit mengejutkan, jadi rating naik belasan poin.</p><p><b>Artinya:</b> menang beruntun adalah tanda ratingmu masih di bawah kemampuan aslimu.</p>"
+    ],
+    [
+     "Tekan \"Main 20 laga\" empat kali lagi (total 100 laga).",
+     "Di mana garis biru berhenti, dan apa yang terjadi pada win rate?",
+     "<p>Garis biru naik lalu mendatar di sekitar garis oranye 1.300, biasanya di antara 1.240 dan 1.370, setelah sekitar 35 laga. Sesudah itu lawanmu setara, dan peluang di baris \"laga terakhir\" sekitar 50%. Win rate total turun ke sekitar 59%, karena laga-laga terbaru hanya dimenangkan separuhnya.</p><p><b>Artinya:</b> peluang 50% di sini berarti sistem sudah tidak bisa menebak siapa yang lebih unggul. Kamu tidak memburuk, lawanmu yang naik.</p>"
+    ],
+    [
+     "Tekan Ulang, ubah K menjadi 8, lalu main 100 laga. Ulangi dengan K = 64.",
+     "K mana yang lebih cepat sampai, dan mana yang lebih tenang?",
+     "<p>Dengan K = 8, setelah 100 laga ratingmu biasanya baru sekitar 1.190, belum sampai 1.300. Dengan K = 64, rating sampai dalam sekitar 16 laga, tapi sesudahnya terus naik-turun hampir dua kali lebih lebar daripada K = 32.</p><p><b>Artinya:</b> K adalah tarik-ulur antara cepat menyesuaikan dan tenang. Banyak sistem memakai K besar untuk pemain baru, lalu mengecilkannya.</p>"
+    ],
+    [
+     "Tekan Ulang, kembalikan K = 32, ubah kemampuan menjadi 700, lalu main 20 laga.",
+     "Apa yang terjadi pada rating dan lawanmu?",
+     "<p>Win rate sekitar 24%, dan rating turun dari 1.000 ke sekitar 830. Setiap kekalahan membuat lawan berikutnya lebih lemah. Setelah sekitar 35 laga, ratingmu dekat 700 dan win rate kembali sekitar 50%.</p><p><b>Artinya:</b> kalah beruntun di awal juga bagian dari proses mencari lawan yang setara. Sistem yang sama bekerja ke dua arah.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke lima kemenangan beruntun. Setiap kemenangan menaikkan ratingmu, dan karena game mencari lawan dengan rating dekat, lawan keenam otomatis lebih kuat. Game tidak sengaja menjegalmu. Ia sedang memperbaiki tebakannya tentang kemampuanmu, supaya peluang setiap laga kembali mendekati 50:50.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Rating adalah tebakan",
+     "Sistem tidak melihat kemampuanmu. Ia menebaknya dari menang-kalah, dan memperbaikinya setiap laga."
+    ],
+    [
+     "50% adalah peluang sebelum laga",
+     "Artinya kedua pemain sama-sama mungkin menang, bukan janji hasil tertentu."
+    ],
+    [
+     "Rating bergerak sebesar kejutan",
+     "Hasil yang tidak terduga mengubah rating paling banyak, hasil yang sudah diduga hanya sedikit."
+    ],
+    [
+     "Lawan dipilih dari rating terdekat",
+     "Karena itu lawan ikut naik saat kamu menang, dan win rate jangka panjang mendekati 50%."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "♟️ Catur",
+     "Asal-usulnya: rating FIDE dan catur online."
+    ],
+    [
+     "⚽ Sepak bola",
+     "Peringkat tim nasional dan liga memakai varian Elo."
+    ],
+    [
+     "🎮 Esports",
+     "Peringkat kompetitif di banyak game."
+    ],
+    [
+     "🧠 Pendidikan",
+     "Menyesuaikan tingkat kesulitan soal dengan kemampuan siswa."
+    ],
+    [
+     "🤖 Model AI",
+     "Membandingkan chatbot lewat duel jawaban yang dinilai manusia."
+    ],
+    [
+     "❤️ Aplikasi kencan",
+     "Pernah dipakai untuk menilai seberapa banyak profil disukai."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan saat bermain dengan sistem rating",
+   "lakukan": [
+    "Jangan panik saat kalah beruntun: lawanmu akan ikut menyesuaikan.",
+    "Win rate sekitar 50% artinya matchmaking bekerja, bukan berarti kamu tidak berkembang.",
+    "Rating naik paling cepat saat mengalahkan lawan yang lebih kuat.",
+    "Hindari akun \"smurf\": mengganggu pemain baru dan merusak keseimbangan."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_29_elo.py",
+  "h1": "Bangun <span class=\"hl\">matchmaking</span> dengan rating Elo",
+  "sub": "200 pemain mulai dari rating yang sama. Setelah 20.000 laga, lihat apakah rating Elo menemukan kemampuan asli mereka dan membuat laga lebih seimbang.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana game tahu seberapa kuat kamu, padahal ia hanya melihat menang dan kalah? Sekarang kita buat 200 pemain dengan kemampuan tersembunyi, mainkan 20.000 laga dengan matchmaking, lalu lihat apakah rating menemukan kemampuan mereka.",
+  "sederhana": "Game modern memakai varian seperti Glicko atau TrueSkill yang juga mencatat ketidakpastian rating dan permainan tim. Kita memakai Elo klasik untuk laga 1 lawan 1.",
+  "alat": [
+   [
+    "numpy",
+    "simulasi laga"
+   ],
+   [
+    "matplotlib",
+    "rating vs kemampuan"
+   ]
+  ],
+  "data": "200 pemain dengan kemampuan tersembunyi (rata-rata 1000, sd 200). Semua mulai dari rating 1000. Hasil laga ditentukan oleh kemampuan asli, bukan rating.",
+  "data_singkat": "200 pemain simulasi, kemampuan tersembunyi rata-rata 1.000 (sd 200), 20.000 laga",
+  "ringkas": "Tulis rumus peluang Elo, buat 200 pemain dengan kemampuan tersembunyi, mainkan 20.000 laga melawan pemain dengan rating terdekat, lalu ukur seberapa dekat rating dengan kemampuan dan berapa laga yang seimbang.",
+  "alur": [
+   "rating",
+   "peluang menang",
+   "hasil laga",
+   "perbarui",
+   "lawan seimbang"
+  ],
+  "asumsi": [
+   [
+    "Kemampuan tetap.",
+    "Pemain nyata berkembang; K besar membuat rating cepat menyesuaikan tetapi juga lebih goyang."
+   ],
+   [
+    "Satu lawan satu.",
+    "Permainan tim butuh rating per pemain yang lebih rumit."
+   ],
+   [
+    "Tanpa ketidakpastian.",
+    "Pemain baru dan lama diperlakukan sama; Glicko memperbaikinya."
+   ],
+   [
+    "Simulasi.",
+    "Bukan sistem matchmaking game tertentu."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>P(A menang) = 1 / (1 + 10^((Rb − Ra)/400)). Selisih 0 → 50%, selisih 400 → 91%.</p>",
+    "keluaran": "Selisih rating   0: peluang pemain kuat menang 50%\nSelisih rating 100: peluang pemain kuat menang 64%\nSelisih rating 200: peluang pemain kuat menang 76%\nSelisih rating 400: peluang pemain kuat menang 91%",
+    "baca": "<p><b>Cara membacanya.</b> Ini peluang menang pemain yang ratingnya lebih tinggi, dihitung sebelum laga. Selisih 0 berarti 50:50, kedua pemain sama-sama mungkin menang. Selisih 100 poin sudah memberi keunggulan jelas (64%), dan selisih 400 poin hampir pasti (91%), tapi tidak pernah 100%.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Kemampuan asli disembunyikan dari sistem; sistem hanya melihat rating dan hasil laga.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Setiap laga, lawan dipilih dari 10 pemain dengan rating terdekat. Setelah laga: rating += K × (hasil − peluang harapan), dengan K = 32.</p>",
+    "keluaran": "\nKorelasi rating vs kemampuan asli tiap 2.000 laga: [0.88 0.92 0.94 0.95 0.95 0.95 0.96 0.96 0.96 0.97]",
+    "baca": "<p><b>Cara membacanya.</b> Angka ini adalah korelasi antara rating dan kemampuan asli, dicatat setiap 2.000 laga. Nilai 1 berarti urutan rating persis sama dengan urutan kemampuan. Dari 0,88 naik ke 0,97: sistem makin tepat menebak kemampuan, hanya dari menang dan kalah. Kenaikannya cepat di awal, lalu melambat, karena tebakannya sudah hampir benar.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Ukur berapa persen laga yang seimbang (peluang 35-65%) dengan matchmaking Elo dibanding lawan acak.</p>",
+    "keluaran": "Laga yang peluangnya 35-65% (seimbang): 83%\nKalau lawan diacak tanpa rating     : 27%",
+    "baca": "<p><b>Cara membacanya.</b> Laga disebut seimbang kalau peluang sebelum laga antara 35% dan 65%. Dengan memilih lawan berdasarkan rating, 83% laga seimbang. Kalau lawan dipilih acak, hanya 27%, sisanya laga berat sebelah yang membosankan atau membuat frustrasi.</p>"
+   }
+  ],
+  "hasil": "<p>Korelasi rating dengan kemampuan asli naik dari <b>0,88</b> setelah 2.000 laga menjadi <b>0,97</b> setelah 20.000 laga: sistem berhasil menebak kemampuan hanya dari menang-kalah. Dengan matchmaking Elo, <b>83%</b> laga seimbang, dibanding hanya 27% jika lawan diacak.</p>",
+  "keluaran_penuh": "Selisih rating   0: peluang pemain kuat menang 50%\nSelisih rating 100: peluang pemain kuat menang 64%\nSelisih rating 200: peluang pemain kuat menang 76%\nSelisih rating 400: peluang pemain kuat menang 91%\n\nKorelasi rating vs kemampuan asli tiap 2.000 laga: [0.88 0.92 0.94 0.95 0.95 0.95 0.96 0.96 0.96 0.97]\nLaga yang peluangnya 35-65% (seimbang): 83%\nKalau lawan diacak tanpa rating     : 27%",
+  "waktu": "0,8",
+  "grafik": "grafik/grafik_29.png"
+ }
+}

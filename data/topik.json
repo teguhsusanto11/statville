@@ -1,0 +1,370 @@
+[
+ {
+  "no": 1,
+  "slug": "feed-media-sosial",
+  "judul": "Kenapa feed-mu terasa tahu segalanya?",
+  "konsep": "Collaborative filtering + cosine similarity",
+  "bidang": "Ilmu informasi (sistem rekomendasi)",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"30\" y=\"10\" width=\"60\" height=\"100\" rx=\"10\"/><path d=\"M42 30 h36 M42 45 h28 M42 60 h36\"/><circle cx=\"140\" cy=\"35\" r=\"9\"/><circle cx=\"170\" cy=\"70\" r=\"9\"/><circle cx=\"130\" cy=\"90\" r=\"9\"/><path d=\"M140 35 L170 70 L130 90 L140 35\"/></g><g class=\"acc\"><path d=\"M95 60 Q 110 50 122 60\"/></g></svg>"
+ },
+ {
+  "no": 2,
+  "slug": "spam-naive-bayes",
+  "judul": "Bagaimana email spam tersaring sendiri?",
+  "konsep": "Naive Bayes + peluang bersyarat",
+  "bidang": "Teori peluang",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"20\" y=\"30\" width=\"70\" height=\"50\" rx=\"6\"/><path d=\"M20 32 L55 60 L90 32\"/><rect x=\"130\" y=\"15\" width=\"50\" height=\"34\" rx=\"5\"/><rect x=\"130\" y=\"72\" width=\"50\" height=\"34\" rx=\"5\"/></g><g class=\"acc\"><path d=\"M95 55 C 110 55 115 40 126 34\"/><path d=\"M95 58 C 110 60 115 80 126 88\"/></g><text x=\"155\" y=\"37\" class=\"hand sm\" text-anchor=\"middle\">inbox</text><text x=\"155\" y=\"94\" class=\"hand sm acc-t\" text-anchor=\"middle\">spam</text></svg>"
+ },
+ {
+  "no": 3,
+  "slug": "rating-bayes",
+  "judul": "Kenapa rating 4,9 belum tentu lebih bagus dari 4,6?",
+  "konsep": "Selang kepercayaan + rata-rata Bayes",
+  "bidang": "Statistika Bayes",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M40 40 l8 -16 l8 16 l18 2 l-13 12 l4 18 l-17 -9 l-17 9 l4 -18 l-13 -12 z\"/><path d=\"M110 90 h70 M120 90 v-30 M140 90 v-50 M160 90 v-20\"/></g></svg>"
+ },
+ {
+  "no": 4,
+  "slug": "quick-count",
+  "judul": "Bagaimana quick count menebak hasil pemilu?",
+  "konsep": "Sampling acak + margin of error",
+  "bidang": "Statistika survei",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M30 100 C 70 100 80 20 100 20 C 120 20 130 100 170 100\"/><path d=\"M80 100 v-35 M120 100 v-35\" /></g></svg>"
+ },
+ {
+  "no": 5,
+  "slug": "chatgpt-kata-berikutnya",
+  "judul": "Bagaimana ChatGPT menyusun kalimat?",
+  "konsep": "Model bigram + softmax + suhu",
+  "bidang": "Linguistik komputasi",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"35\" width=\"40\" height=\"22\" rx=\"5\"/><rect x=\"72\" y=\"35\" width=\"40\" height=\"22\" rx=\"5\"/><path d=\"M120 46 h20\"/><rect x=\"146\" y=\"20\" width=\"36\" height=\"16\" rx=\"4\"/><rect x=\"146\" y=\"40\" width=\"36\" height=\"16\" rx=\"4\"/><rect x=\"146\" y=\"60\" width=\"36\" height=\"16\" rx=\"4\"/></g></svg>"
+ },
+ {
+  "no": 6,
+  "slug": "pengenalan-wajah",
+  "judul": "Bagaimana HP mengenali wajahmu?",
+  "konsep": "Embedding CNN + jarak Euclidean + ambang",
+  "bidang": "Visi komputer",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"70\" cy=\"60\" r=\"36\"/><circle cx=\"58\" cy=\"52\" r=\"3\"/><circle cx=\"82\" cy=\"52\" r=\"3\"/><path d=\"M60 74 q10 8 20 0\"/><path d=\"M130 25 h50 v50 h-50 z M130 42 h50 M130 58 h50 M147 25 v50 M163 25 v50\"/></g></svg>"
+ },
+ {
+  "no": 7,
+  "slug": "transaksi-mencurigakan",
+  "judul": "Bagaimana bank tahu transaksimu mencurigakan?",
+  "konsep": "Rata-rata, simpangan baku, z-score",
+  "bidang": "Audit dan akuntansi forensik",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"40\" cy=\"70\" r=\"4\"/><circle cx=\"55\" cy=\"62\" r=\"4\"/><circle cx=\"70\" cy=\"74\" r=\"4\"/><circle cx=\"85\" cy=\"66\" r=\"4\"/><circle cx=\"100\" cy=\"70\" r=\"4\"/><path d=\"M30 90 h150\"/></g><g class=\"acc\"><circle cx=\"160\" cy=\"25\" r=\"7\"/></g></svg>"
+ },
+ {
+  "no": 8,
+  "slug": "filter-ai-confusion-matrix",
+  "judul": "Kenapa filter AI salah menghapus postinganmu?",
+  "konsep": "Confusion matrix, precision, recall",
+  "bidang": "Kedokteran (uji diagnostik)",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"55\" y=\"15\" width=\"90\" height=\"90\"/><path d=\"M100 15 v90 M55 60 h90\"/></g><text x=\"77\" y=\"45\" class=\"hand sm\" text-anchor=\"middle\">TP</text><text x=\"123\" y=\"45\" class=\"hand sm\" text-anchor=\"middle\">FP</text><text x=\"77\" y=\"90\" class=\"hand sm\" text-anchor=\"middle\">FN</text><text x=\"123\" y=\"90\" class=\"hand sm\" text-anchor=\"middle\">TN</text></svg>"
+ },
+ {
+  "no": 9,
+  "slug": "spotify-kmeans",
+  "judul": "Bagaimana Spotify mengelompokkan selera musikmu?",
+  "konsep": "Clustering K-means + standardisasi",
+  "bidang": "Ilmu data (pengelompokan)",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"50\" cy=\"40\" r=\"3\"/><circle cx=\"60\" cy=\"50\" r=\"3\"/><circle cx=\"45\" cy=\"55\" r=\"3\"/><circle cx=\"140\" cy=\"40\" r=\"3\"/><circle cx=\"150\" cy=\"30\" r=\"3\"/><circle cx=\"135\" cy=\"50\" r=\"3\"/><circle cx=\"95\" cy=\"90\" r=\"3\"/><circle cx=\"105\" cy=\"95\" r=\"3\"/><circle cx=\"90\" cy=\"100\" r=\"3\"/><circle cx=\"52\" cy=\"48\" r=\"20\"/><circle cx=\"142\" cy=\"40\" r=\"20\"/><circle cx=\"97\" cy=\"95\" r=\"18\"/></g></svg>"
+ },
+ {
+  "no": 10,
+  "slug": "maps-regresi",
+  "judul": "Bagaimana Google Maps menebak waktu tiba?",
+  "konsep": "Regresi linear berganda + data uji",
+  "bidang": "Rekayasa transportasi",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M30 100 h150 M30 100 v-85\"/><circle cx=\"50\" cy=\"85\" r=\"3\"/><circle cx=\"75\" cy=\"72\" r=\"3\"/><circle cx=\"100\" cy=\"66\" r=\"3\"/><circle cx=\"125\" cy=\"48\" r=\"3\"/><circle cx=\"150\" cy=\"40\" r=\"3\"/></g><g class=\"acc\"><path d=\"M40 92 L165 30\"/></g></svg>"
+ },
+ {
+  "no": 11,
+  "slug": "uji-ab-tiktok",
+  "judul": "Bagaimana TikTok tahu fitur baru lebih disukai?",
+  "konsep": "Eksperimen acak + uji z dua proporsi",
+  "bidang": "Kedokteran (uji klinis)",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"40\" y=\"40\" width=\"40\" height=\"60\" rx=\"5\"/><rect x=\"120\" y=\"25\" width=\"40\" height=\"75\" rx=\"5\"/></g><text x=\"60\" y=\"30\" class=\"hand sm\" text-anchor=\"middle\">A</text><text x=\"140\" y=\"18\" class=\"hand sm acc-t\" text-anchor=\"middle\">B</text></svg>"
+ },
+ {
+  "no": 12,
+  "slug": "ai-gambar-difusi",
+  "judul": "Bagaimana AI membuat gambar dari teks?",
+  "konsep": "Model difusi (DDPM) versi 2D",
+  "bidang": "Fisika (difusi)",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"20\" y=\"25\" width=\"60\" height=\"70\" rx=\"6\"/><rect x=\"120\" y=\"25\" width=\"60\" height=\"70\" rx=\"6\"/><circle cx=\"35\" cy=\"40\" r=\"2\"/><circle cx=\"60\" cy=\"55\" r=\"2\"/><circle cx=\"45\" cy=\"75\" r=\"2\"/><circle cx=\"68\" cy=\"82\" r=\"2\"/><path d=\"M135 80 l15 -25 l10 15 l8 -10 l10 20\"/><circle cx=\"165\" cy=\"42\" r=\"6\"/></g><g class=\"acc\"><path d=\"M86 60 h28\"/></g></svg>"
+ },
+ {
+  "no": 13,
+  "slug": "keranjang-belanja-asosiasi",
+  "judul": "Kenapa marketplace menawarkan casing saat kamu beli HP?",
+  "konsep": "Aturan asosiasi: support, confidence, lift",
+  "bidang": "Ilmu pemasaran",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M40 45 h30 l-6 40 h-22 z\"/><path d=\"M45 45 q10 -18 20 0\"/><rect x=\"120\" y=\"30\" width=\"26\" height=\"48\" rx=\"5\"/><rect x=\"150\" y=\"36\" width=\"22\" height=\"40\" rx=\"5\"/></g><g class=\"acc\"><path d=\"M78 62 h36\"/><path d=\"M106 56 l8 6 l-8 6\"/></g></svg>"
+ },
+ {
+  "no": 14,
+  "slug": "tarif-ojol-poisson",
+  "judul": "Kenapa tarif ojol naik saat hujan dan jam pulang kantor?",
+  "konsep": "Distribusi Poisson dan peluang kekurangan driver",
+  "bidang": "Riset operasi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M30 100 h150 M30 100 v-85\"/><path d=\"M45 100 v-20 M65 100 v-45 M85 100 v-60 M105 100 v-40 M125 100 v-22 M145 100 v-10\"/><path d=\"M150 30 l-6 12 M160 28 l-6 12 M170 30 l-6 12\"/></g><g class=\"acc\"><path d=\"M30 50 h150\" stroke-dasharray=\"5 4\"/></g></svg>"
+ },
+ {
+  "no": 15,
+  "slug": "gempa-gutenberg-richter",
+  "judul": "Kenapa notifikasi gempa kecil sering muncul, tapi gempa besar jarang?",
+  "konsep": "Hukum Gutenberg-Richter: log₁₀N = a − bM",
+  "bidang": "Geofisika",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 80 l15 0 l6 -20 l8 40 l8 -55 l8 60 l6 -25 l10 0 l25 0 l6 -8 l6 12 l6 -4 l40 0\"/></g><g class=\"acc\"><path d=\"M30 20 q40 5 70 40 q30 30 80 40\"/></g></svg>"
+ },
+ {
+  "no": 16,
+  "slug": "gps-filter-kalman",
+  "judul": "Kenapa titik biru GPS di peta loncat-loncat?",
+  "konsep": "Filter Kalman: tebak, timbang (Kalman gain), perbarui",
+  "bidang": "Fisika dan geodesi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M40 95 q40 -10 60 -40 q20 -30 70 -35\"/><circle cx=\"55\" cy=\"80\" r=\"3\"/><circle cx=\"80\" cy=\"85\" r=\"3\"/><circle cx=\"95\" cy=\"50\" r=\"3\"/><circle cx=\"125\" cy=\"35\" r=\"3\"/><circle cx=\"150\" cy=\"18\" r=\"3\"/></g><g class=\"acc\"><circle cx=\"168\" cy=\"22\" r=\"6\"/><circle cx=\"168\" cy=\"22\" r=\"14\"/></g></svg>"
+ },
+ {
+  "no": 17,
+  "slug": "mode-malam-kamera",
+  "judul": "Bagaimana mode malam kamera HP membuat foto gelap jadi jernih?",
+  "konsep": "Rata-rata banyak pengukuran: noise turun σ/√n, median tahan pencilan",
+  "bidang": "Optik dan fotografi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"30\" width=\"45\" height=\"60\"/><rect x=\"35\" y=\"22\" width=\"45\" height=\"60\"/><rect x=\"45\" y=\"14\" width=\"45\" height=\"60\"/><circle cx=\"55\" cy=\"40\" r=\"1\"/><circle cx=\"70\" cy=\"55\" r=\"1\"/><circle cx=\"60\" cy=\"65\" r=\"1\"/><rect x=\"125\" y=\"30\" width=\"55\" height=\"60\"/><circle cx=\"152\" cy=\"58\" r=\"12\"/></g><g class=\"acc\"><path d=\"M98 55 h20\"/><path d=\"M110 49 l8 6 l-8 6\"/></g></svg>"
+ },
+ {
+  "no": 18,
+  "slug": "aplikasi-tidur-hmm",
+  "judul": "Bagaimana aplikasi tidur tahu kamu sedang tidur nyenyak?",
+  "konsep": "Hidden Markov Model + algoritma Viterbi",
+  "bidang": "Neurosains (ilmu tidur)",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 40 h30 v30 h30 v20 h30 v-20 h30 v-30 h35\"/><path d=\"M20 100 h165\"/></g><g class=\"acc\"><path d=\"M150 20 a12 12 0 1 0 12 18 a9 9 0 1 1 -12 -18\"/></g></svg>"
+ },
+ {
+  "no": 19,
+  "slug": "peta-banjir-kde",
+  "judul": "Bagaimana aplikasi peta menandai zona merah banjir?",
+  "konsep": "Kernel density estimation (KDE) dan bandwidth",
+  "bidang": "Geografi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 90 q30 -10 60 0 t60 0 t40 0\"/><circle cx=\"70\" cy=\"55\" r=\"3\"/><circle cx=\"78\" cy=\"60\" r=\"3\"/><circle cx=\"64\" cy=\"62\" r=\"3\"/><circle cx=\"140\" cy=\"40\" r=\"3\"/></g><g class=\"acc\"><circle cx=\"72\" cy=\"58\" r=\"16\"/><circle cx=\"72\" cy=\"58\" r=\"30\"/></g></svg>"
+ },
+ {
+  "no": 20,
+  "slug": "detektor-teks-ai",
+  "judul": "Bagaimana detektor AI tahu esaimu ditulis ChatGPT?",
+  "konsep": "Stilometri, regresi logistik, false positive rate",
+  "bidang": "Ilmu sastra (stilometri)",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"35\" y=\"15\" width=\"70\" height=\"90\" rx=\"4\"/><path d=\"M45 32 h50 M45 44 h50 M45 56 h40 M45 68 h50 M45 80 h30\"/></g><g class=\"acc\"><circle cx=\"140\" cy=\"60\" r=\"22\"/><path d=\"M156 76 l20 20\"/></g></svg>"
+ },
+ {
+  "no": 21,
+  "slug": "autocorrect-keyboard",
+  "judul": "Bagaimana keyboard HP membetulkan salah ketikmu?",
+  "konsep": "Jarak edit (Levenshtein) + frekuensi kata + letak tombol",
+  "bidang": "Linguistik",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"20\" y=\"70\" width=\"160\" height=\"40\" rx=\"5\"/><path d=\"M30 80 h12 M48 80 h12 M66 80 h12 M84 80 h12 M102 80 h12 M120 80 h12 M138 80 h12 M156 80 h12\"/></g><text x=\"55\" y=\"40\" class=\"hand\">sya</text><text x=\"125\" y=\"40\" class=\"hand acc-t\">saya</text><g class=\"acc\"><path d=\"M90 34 h22\"/><path d=\"M106 28 l6 6 l-6 6\"/></g></svg>"
+ },
+ {
+  "no": 22,
+  "slug": "jam-pintar-pohon-keputusan",
+  "judul": "Bagaimana jam pintar tahu kamu sedang jalan, lari, atau bersepeda?",
+  "konsep": "Ekstraksi fitur + decision tree (indeks Gini)",
+  "bidang": "Kesehatan dan fisiologi olahraga",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"85\" y=\"10\" width=\"30\" height=\"30\" rx=\"4\"/><path d=\"M100 40 l-45 30 M100 40 l45 30\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"22\" rx=\"4\"/><rect x=\"130\" y=\"70\" width=\"30\" height=\"22\" rx=\"4\"/><path d=\"M55 92 l-20 18 M55 92 l20 18\"/></g></svg>"
+ },
+ {
+  "no": 23,
+  "slug": "paylater-regresi-logistik",
+  "judul": "Bagaimana paylater menentukan limit kreditmu?",
+  "konsep": "Regresi logistik, fungsi sigmoid, rasio odds, AUC",
+  "bidang": "Ekonomi dan keuangan",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M25 100 h155 M25 100 v-85\"/></g><g class=\"acc\"><path d=\"M30 95 C80 95 90 20 175 20\"/></g></svg>"
+ },
+ {
+  "no": 24,
+  "slug": "kuis-kepribadian-pca",
+  "judul": "Bagaimana kuis kepribadian meringkas banyak jawaban jadi beberapa sifat?",
+  "konsep": "Analisis komponen utama (PCA) dan variansi terjelaskan",
+  "bidang": "Psikologi (psikometri)",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"50\" cy=\"80\" r=\"3\"/><circle cx=\"65\" cy=\"70\" r=\"3\"/><circle cx=\"80\" cy=\"65\" r=\"3\"/><circle cx=\"95\" cy=\"55\" r=\"3\"/><circle cx=\"110\" cy=\"52\" r=\"3\"/><circle cx=\"125\" cy=\"40\" r=\"3\"/><circle cx=\"140\" cy=\"35\" r=\"3\"/><circle cx=\"75\" cy=\"55\" r=\"3\"/><circle cx=\"118\" cy=\"58\" r=\"3\"/></g><g class=\"acc\"><path d=\"M35 90 L160 25\"/><path d=\"M85 40 l20 35\"/></g></svg>"
+ },
+ {
+  "no": 25,
+  "slug": "hoaks-model-sir",
+  "judul": "Kenapa hoaks menyebar secepat virus di grup WhatsApp?",
+  "konsep": "Model SIR dan angka reproduksi R0",
+  "bidang": "Epidemiologi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"100\" cy=\"60\" r=\"8\"/><circle cx=\"55\" cy=\"35\" r=\"7\"/><circle cx=\"150\" cy=\"35\" r=\"7\"/><circle cx=\"55\" cy=\"90\" r=\"7\"/><circle cx=\"150\" cy=\"90\" r=\"7\"/><circle cx=\"25\" cy=\"60\" r=\"5\"/><circle cx=\"180\" cy=\"60\" r=\"5\"/><path d=\"M93 55 l-32 -16 M107 55 l36 -16 M93 66 l-32 20 M107 66 l36 20 M50 40 l-20 16 M155 40 l20 16\"/></g><g class=\"acc\"><circle cx=\"100\" cy=\"60\" r=\"3\"/></g></svg>"
+ },
+ {
+  "no": 26,
+  "slug": "saran-teman-graf",
+  "judul": "Bagaimana Instagram tahu \"orang yang mungkin kamu kenal\"?",
+  "konsep": "Graf sosial, teman bersama, kemiripan Jaccard",
+  "bidang": "Sosiologi (analisis jaringan sosial)",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"40\" cy=\"60\" r=\"10\"/><circle cx=\"100\" cy=\"30\" r=\"8\"/><circle cx=\"100\" cy=\"60\" r=\"8\"/><circle cx=\"100\" cy=\"90\" r=\"8\"/><path d=\"M50 58 l42 -26 M50 60 h42 M50 62 l42 26 M108 30 l52 26 M108 60 h52 M108 90 l52 -26\"/></g><g class=\"acc\"><circle cx=\"165\" cy=\"60\" r=\"10\"/></g></svg>"
+ },
+ {
+  "no": 27,
+  "slug": "pengenal-lagu-fourier",
+  "judul": "Bagaimana aplikasi pengenal lagu tahu judul lagu dalam 5 detik?",
+  "konsep": "Transformasi Fourier, spektrogram, sidik jari pasangan puncak",
+  "bidang": "Fisika (gelombang dan bunyi)",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M15 60 q8 -30 16 0 t16 0 t16 0 t16 0 t16 0\"/><path d=\"M120 100 h65\"/><path d=\"M130 100 v-15 M140 100 v-60 M150 100 v-10 M160 100 v-40 M170 100 v-8\"/></g><g class=\"acc\"><circle cx=\"140\" cy=\"38\" r=\"4\"/><circle cx=\"160\" cy=\"58\" r=\"4\"/></g></svg>"
+ },
+ {
+  "no": 28,
+  "slug": "akun-bot-random-forest",
+  "judul": "Bagaimana platform mengenali akun bot dan buzzer?",
+  "konsep": "Random forest: banyak pohon, suara terbanyak",
+  "bidang": "Ilmu komunikasi dan politik",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M40 30 l-15 30 h30 z M40 60 v20\"/><path d=\"M100 25 l-15 35 h30 z M100 60 v20\"/><path d=\"M160 30 l-15 30 h30 z M160 60 v20\"/><path d=\"M40 80 l55 20 M100 80 v20 M160 80 l-55 20\"/></g><g class=\"acc\"><circle cx=\"100\" cy=\"104\" r=\"6\"/></g></svg>"
+ },
+ {
+  "no": 29,
+  "slug": "matchmaking-elo",
+  "judul": "Bagaimana game online mempertemukanmu dengan lawan yang seimbang?",
+  "konsep": "Rating Elo: peluang menang dan pembaruan skor",
+  "bidang": "Teori permainan dan olahraga (catur)",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"50\" cy=\"45\" r=\"14\"/><path d=\"M28 95 q22 -30 44 0\"/><circle cx=\"150\" cy=\"45\" r=\"14\"/><path d=\"M128 95 q22 -30 44 0\"/></g><g class=\"acc\"><path d=\"M85 60 h30 M100 50 v20\"/></g></svg>"
+ },
+ {
+  "no": 30,
+  "slug": "kurva-lupa",
+  "judul": "Bagaimana aplikasi belajar bahasa tahu kapan kamu akan lupa?",
+  "konsep": "Kurva lupa R = e^(−t/S) dan pengulangan berjarak",
+  "bidang": "Pendidikan dan psikologi kognitif",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M25 100 h155 M25 100 v-85\"/></g><g class=\"acc\"><path d=\"M28 20 q10 40 30 50 v-48 q12 35 35 40 v-38 q18 25 40 28 v-26 q20 15 45 15\"/></g></svg>"
+ }
+]

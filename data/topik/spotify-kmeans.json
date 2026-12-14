@@ -1,0 +1,371 @@
+{
+ "template": "standar",
+ "no": 9,
+ "judul": "Bagaimana Spotify mengelompokkan selera musikmu?",
+ "bidang": "Ilmu data (pengelompokan)",
+ "konsep": "Clustering K-means + standardisasi",
+ "title": "Bagaimana Spotify Mengelompokkan Selera Musikmu?",
+ "desc": "Bagaimana aplikasi musik membuat playlist yang pas dengan suasana hatimu tanpa ada yang memberi label satu per satu? Dijelaskan pelan-pelan lewat K-means.",
+ "sumber": "Data 90 lagu, fitur energi dan danceability, serta nama playlist adalah ilustrasi untuk pembelajaran. Algoritma yang ditampilkan adalah K-means standar (algoritma Lloyd).",
+ "kerja": {
+  "hook": {
+   "h1": "Playlist \"Galau Malam\" itu <span class=\"hl\">tidak dibuat oleh siapa pun</span>.",
+   "cerita": "<p>Senin pagi, aplikasi musikmu menyajikan beberapa mix: satu penuh lagu santai, satu penuh lagu cepat untuk olahraga, satu lagi cocok untuk menemani lembur. Isinya terasa pas, seolah ada orang yang mengenal seleramu dan menyusunnya semalaman.</p>\n<p>Padahal katalog lagunya berisi puluhan juta lagu, dan tidak ada orang yang sempat memberi label \"galau\" atau \"semangat\" pada setiap lagu. Lalu bagaimana lagu-lagu yang mirip bisa berkumpul sendiri?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M50 360 H 520\"></path><path d=\"M50 360 V 50\"></path></g>\n<g class=\"ink thin\"><circle cx=\"140\" cy=\"280\" r=\"6\"></circle><circle cx=\"160\" cy=\"300\" r=\"6\"></circle><circle cx=\"120\" cy=\"305\" r=\"6\"></circle><circle cx=\"150\" cy=\"260\" r=\"6\"></circle><circle cx=\"300\" cy=\"140\" r=\"6\"></circle><circle cx=\"320\" cy=\"120\" r=\"6\"></circle><circle cx=\"335\" cy=\"150\" r=\"6\"></circle><circle cx=\"290\" cy=\"110\" r=\"6\"></circle><circle cx=\"430\" cy=\"270\" r=\"6\"></circle><circle cx=\"455\" cy=\"290\" r=\"6\"></circle><circle cx=\"440\" cy=\"245\" r=\"6\"></circle><circle cx=\"470\" cy=\"260\" r=\"6\"></circle></g>\n<g class=\"acc\"><circle cx=\"142\" cy=\"286\" r=\"50\" stroke-dasharray=\"8 7\"></circle><circle cx=\"312\" cy=\"130\" r=\"48\" stroke-dasharray=\"8 7\"></circle><circle cx=\"450\" cy=\"266\" r=\"46\" stroke-dasharray=\"8 7\"></circle><path d=\"M135 286 h14 M142 279 v14 M305 130 h14 M312 123 v14 M443 266 h14 M450 259 v14\"></path></g>\n<text class=\"hand\" text-anchor=\"middle\" x=\"142\" y=\"215\">galau</text><text class=\"hand\" text-anchor=\"middle\" x=\"312\" y=\"62\">pesta</text><text class=\"hand\" text-anchor=\"middle\" x=\"450\" y=\"200\">fokus</text><text class=\"hand\" text-anchor=\"middle\" x=\"285\" y=\"400\">energi →</text>",
+   "hero_alt": "Sketsa: titik-titik lagu tersebar membentuk tiga kelompok, masing-masing dilingkari dan diberi tanda pusat",
+   "stats": [
+    [
+     "K",
+     "jumlah kelompok yang <b>kita tentukan sendiri</b> sebelum algoritma berjalan",
+     "Parameter K-means"
+    ],
+    [
+     "2",
+     "langkah yang diulang terus: <b>tetapkan kelompok</b> lalu <b>geser pusat</b>",
+     "Algoritma Lloyd"
+    ],
+    [
+     "0",
+     "label yang dibutuhkan. K-means termasuk <b>unsupervised learning</b>",
+     "Ilustrasi konsep"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana mesin menemukan kelompok kalau tidak ada yang memberi tahu jawabannya?",
+   "lead": "Yang dimiliki platform musik bukan label mood, melainkan angka-angka tentang setiap lagu: tempo, energi, seberapa enak untuk berjoget, dan kebiasaan dengar pengguna.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Kita punya banyak lagu, masing-masing dengan beberapa angka. Kita ingin membaginya menjadi beberapa kelompok yang isinya mirip satu sama lain, tanpa ada contoh jawaban sebelumnya. Ini berbeda dengan filter spam, yang belajar dari email yang sudah diberi label \"spam\" atau \"bukan\".</p>\n<p>Ada tiga pertanyaan yang harus dijawab: apa artinya dua lagu \"mirip\", bagaimana membentuk kelompoknya, dan berapa kelompok yang pas.</p>\n<p class=\"note\">Sistem rekomendasi sungguhan memakai banyak fitur dan model sekaligus. Halaman ini membahas satu caranya, yaitu K-means, dengan data lagu fiktif.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana lagu bisa diubah menjadi sesuatu yang bisa dibandingkan?",
+     "t1"
+    ],
+    [
+     "Apa artinya dua lagu \"mirip\"?",
+     "t2"
+    ],
+    [
+     "Bagaimana kelompoknya terbentuk tanpa contoh jawaban?",
+     "t3"
+    ],
+    [
+     "Kapan proses pengelompokan berhenti?",
+     "t4"
+    ],
+    [
+     "Berapa banyak kelompok yang pas?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari tukang bakso gerobak",
+   "lead": "Kita belum memakai rumus. Bayangkan sebuah kompleks perumahan dengan tiga tukang bakso gerobak yang ingin dekat dengan pelanggannya.",
+   "langkah": [
+    {
+     "label": "Lagu jadi titik",
+     "judul": "Setiap lagu punya alamat",
+     "isi": "<p>Di kompleks, setiap rumah punya letak di peta. Lagu juga bisa diberi letak. Kalau setiap lagu diberi dua angka, misalnya <b>energi</b> (0 sampai 1) dan <b>danceability</b> atau seberapa enak untuk berjoget (0 sampai 1), maka setiap lagu menjadi satu titik di peta.</p>\n<p>Lagu pelan yang sendu akan berada di pojok kiri bawah. Lagu pesta yang cepat dan enak untuk berjoget akan berada di pojok kanan atas.</p>",
+     "tanya": [
+      "bukankah lagu lebih rumit dari dua angka?",
+      "Benar. Sistem sungguhan memakai belasan sampai ratusan angka per lagu. Kita memakai dua supaya bisa digambar. Cara kerjanya sama, hanya petanya punya lebih banyak arah."
+     ]
+    },
+    {
+     "label": "Mirip berarti dekat",
+     "judul": "Dua lagu mirip kalau letaknya berdekatan",
+     "isi": "<p>Dua rumah bertetangga kalau jaraknya dekat. Dua lagu juga dianggap mirip kalau titiknya berdekatan di peta. Jarak yang dipakai adalah panjang garis lurus di antara dua titik, seperti mengukur dengan penggaris.</p>",
+     "tanya": [
+      "bagaimana kalau angkanya beda satuan, misalnya tempo dalam ratusan dan energi di bawah 1?",
+      "Itu masalah nyata. Tempo yang angkanya ratusan akan menguasai jarak. Karena itu sebelum dihitung, setiap angka disamakan skalanya dulu. Langkah ini ada di bagian Cara membuatnya."
+     ]
+    },
+    {
+     "label": "Ke gerobak terdekat",
+     "judul": "Setiap warga membeli ke gerobak terdekat",
+     "isi": "<p>Hari pertama, tiga gerobak bakso parkir di tempat sembarang. Setiap warga membeli ke gerobak yang paling dekat dari rumahnya. Dengan begitu, kompleks terbagi menjadi tiga wilayah pelanggan.</p>\n<p>Coba di peta lagu di bawah. Tanda × adalah tiga \"gerobak\" yang ditaruh acak. Tekan \"1. Tetapkan kelompok\": setiap lagu bergabung dengan × terdekat.</p><canvas aria-label=\"Lagu dan centroid K-means\" height=\"360\" id=\"kC\" width=\"720\"></canvas>\n<div class=\"ctrl\"><button class=\"btn\" id=\"kAsg\">1. Tetapkan kelompok</button><button class=\"btn\" id=\"kUpd\">2. Geser pusat</button><button class=\"btn\" id=\"kNew\">Acak ulang</button></div>\n<p class=\"small mute\" id=\"kTxt\"></p>",
+     "tanya": [
+      "kenapa tiga? Di peta itu kelihatannya ada empat gumpalan.",
+      "Betul, dan itu disengaja. K-means tidak bisa menebak sendiri berapa kelompok yang ada. Kita yang menentukan jumlahnya. Di sini kita coba tiga dulu, lalu di langkah terakhir kita lihat cara memilih jumlah yang pas."
+     ]
+    },
+    {
+     "label": "Pindah ke tengah",
+     "judul": "Besoknya, setiap gerobak pindah ke tengah pelanggannya",
+     "isi": "<p>Malamnya, setiap tukang bakso berpikir: \"Pelangganku kebanyakan di sebelah sana. Besok aku parkir di tengah-tengah mereka.\" Tengah-tengah itu adalah rata-rata letak semua pelanggannya.</p>\n<p>Tekan \"2. Geser pusat\" di peta di atas. Lalu ulangi: tekan \"1\" lagi, karena setelah gerobak pindah, ada warga yang ternyata lebih dekat ke gerobak lain. Ulangi terus sampai tidak ada lagu yang pindah kelompok. Pada titik itu setiap gerobak sudah berada di tengah pelanggannya sendiri, dan tidak ada alasan untuk pindah lagi.</p>",
+     "tanya": [
+      "apakah hasilnya selalu sama?",
+      "Tidak selalu. Kalau posisi awal gerobak kurang beruntung, misalnya dua gerobak mulai di gumpalan yang sama, hasil akhirnya bisa berbeda. Tekan \"Acak ulang\" beberapa kali untuk melihatnya. Karena itu program biasanya mengulang dari beberapa posisi awal dan memilih hasil terbaik."
+     ]
+    },
+    {
+     "label": "Berapa gerobak?",
+     "judul": "Menambah gerobak selalu membuat pelanggan lebih dekat, tapi ada batasnya",
+     "isi": "<p>Kalau ada 100 gerobak, setiap rumah punya gerobak di depan pintunya. Jaraknya nol, tapi itu tidak berguna. Kita ingin jumlah gerobak sesedikit mungkin, tapi pelanggan tetap cukup dekat.</p>\n<p>Caranya: hitung total jarak pelanggan ke gerobaknya untuk 1, 2, 3, dan seterusnya. Awalnya total jarak turun drastis setiap kali gerobak ditambah. Lalu penurunannya tiba-tiba melandai. Titik belok itu, yang bentuknya seperti siku tangan, biasanya jumlah yang pas. Grafiknya ada di bagian 04.</p>",
+     "tanya": [
+      "siapa yang memberi nama \"galau\" atau \"pesta\" pada kelompoknya?",
+      "Manusia. K-means hanya memberi nomor kelompok 0, 1, 2. Setelah melihat isinya, orang yang memberi nama yang masuk akal."
+     ]
+    }
+   ],
+   "perlu": "<p>Memberi label pada jutaan lagu satu per satu tidak mungkin, dan label buatan manusia juga sering tidak konsisten. K-means menemukan kelompok langsung dari angka-angka lagunya, tanpa perlu contoh jawaban. Caranya sederhana dan cepat, sehingga bisa dijalankan ulang setiap kali ada lagu baru atau kebiasaan pendengar berubah.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita tukang bakso tadi punya nama resmi di statistika dan pembelajaran mesin: fitur, jarak Euclid, centroid, K-means, dan inersia.",
+   "istilah": [
+    [
+     "Angka-angka tentang setiap lagu",
+     "fitur",
+     "x"
+    ],
+    [
+     "Belajar tanpa contoh jawaban",
+     "unsupervised learning",
+     "–"
+    ],
+    [
+     "Jumlah gerobak",
+     "jumlah kelompok",
+     "K"
+    ],
+    [
+     "Letak gerobak",
+     "pusat kelompok, centroid",
+     "μ"
+    ],
+    [
+     "Jarak dengan penggaris",
+     "jarak Euclid",
+     "d"
+    ],
+    [
+     "Total jarak pelanggan ke gerobaknya",
+     "inersia, SSE",
+     "–"
+    ],
+    [
+     "Grafik untuk memilih jumlah gerobak",
+     "metode siku",
+     "–"
+    ],
+    [
+     "Menyamakan satuan sebelum mengukur",
+     "standardisasi",
+     "z"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Metode siku: total jarak untuk K = 1 sampai 8",
+     "html": "<canvas aria-label=\"Grafik inersia terhadap K\" height=\"220\" id=\"eC\" width=\"720\"></canvas>",
+     "ket": "Inersia selalu turun saat K bertambah. Yang dicari adalah titik ketika penurunannya mulai landai. Pada data 90 lagu fiktif ini, sikunya di sekitar K = 4, sesuai dengan empat gumpalan yang terlihat di peta."
+    }
+   ],
+   "rumus": [
+    [
+     "Jarak Euclid",
+     "\\[ d(a,b) = \\sqrt{(e_a-e_b)^2 + (d_a-d_b)^2} \\]",
+     "<p>Selisih energi dikuadratkan, selisih danceability dikuadratkan, dijumlahkan, lalu diakarkan. Ini rumus Pythagoras untuk panjang garis miring. Contoh: lagu A (0,8; 0,7) dan lagu B (0,5; 0,3). Jaraknya √(0,3² + 0,4²) = √0,25 = 0,5.</p>"
+    ],
+    [
+     "Langkah 1: tetapkan kelompok",
+     "\\[ c(x) = \\arg\\min_k \\; d(x, \\mu_k) \\]",
+     "<p>Untuk setiap lagu x, pilih pusat k yang jaraknya paling kecil. \"arg min\" artinya \"pilih yang membuat nilainya paling kecil\".</p>"
+    ],
+    [
+     "Langkah 2: geser pusat",
+     "\\[ \\mu_k = \\frac{1}{|C_k|}\\sum_{x \\in C_k} x \\]",
+     "<p>Pusat baru adalah rata-rata semua lagu di kelompok k. |C<sub>k</sub>| adalah banyaknya lagu di kelompok itu. Dua langkah ini diulang sampai tidak ada lagu yang pindah kelompok.</p>"
+    ],
+    [
+     "Inersia",
+     "\\[ \\text{inersia} = \\sum_{k}\\sum_{x \\in C_k} d(x,\\mu_k)^2 \\]",
+     "<p>Jumlah kuadrat jarak setiap lagu ke pusatnya. Makin kecil, makin rapat kelompoknya. Setiap putaran K-means tidak pernah menaikkan inersia, itulah sebabnya prosesnya pasti berhenti.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Kelompok dianggap bulat dan seukuran.",
+     "K-means kesulitan dengan kelompok yang memanjang, melengkung, atau ukurannya sangat berbeda."
+    ],
+    [
+     "K harus ditentukan.",
+     "Metode siku membantu, tapi kadang sikunya tidak jelas, dan pilihan akhirnya tetap pertimbangan manusia."
+    ],
+    [
+     "Hasil bergantung pada posisi awal.",
+     "Karena itu K-means dijalankan beberapa kali dari posisi awal yang berbeda, lalu dipilih yang inersianya terkecil."
+    ],
+    [
+     "Setiap lagu harus masuk satu kelompok.",
+     "Lagu yang berada di antara dua kelompok tetap dipaksa memilih salah satu."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Jadi kurator playlist",
+   "lead": "Peta ini berisi 90 lagu fiktif. Pilih jumlah kelompok, jalankan K-means, lalu lihat playlist apa yang terbentuk. Klik bidang grafik untuk menambah lagu baru dan lihat ke playlist mana ia masuk.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Lagu-lagu dikelompokkan dengan K-means\" height=\"420\" id=\"dC\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><label class=\"inl\">Jumlah kelompok K <output id=\"dkO\"></output><input id=\"dk\" max=\"6\" min=\"2\" type=\"range\" value=\"4\"/></label></div>\n<div class=\"ctrl\"><button class=\"btn pri\" id=\"dRun\">▶ Jalankan K-means</button><button class=\"btn\" id=\"dStep\">Satu putaran</button><button class=\"btn\" id=\"dRst\">Acak ulang</button></div>\n<div class=\"kv\"><div><b id=\"dIt\">0</b><span>putaran</span></div><div><b class=\"bl\" id=\"dIn\">–</b><span>inersia</span></div></div>\n<div id=\"dList\"></div></div></div>",
+   "coba": [
+    [
+     "Biarkan K = 4, lalu tekan Jalankan K-means.",
+     "Berapa putaran yang dibutuhkan sampai berhenti, dan playlist apa yang terbentuk?",
+     "<p>Biasanya hanya beberapa putaran. Hasilnya empat playlist, misalnya Galau malam, Pesta, Olahraga, dan Santai groove, masing-masing berisi sekitar 20 sampai 24 lagu.</p><p><b>Artinya:</b> kalau datanya memang punya gumpalan yang jelas, dua langkah sederhana (ke pusat terdekat, lalu geser pusat) cukup untuk menemukannya dengan cepat.</p>"
+    ],
+    [
+     "Ubah K menjadi 2, jalankan lagi. Lalu ubah menjadi 6.",
+     "Apa yang terjadi pada playlist kalau K terlalu kecil atau terlalu besar?",
+     "<p>Dengan K = 2, dua gumpalan yang berbeda dipaksa bergabung, dan playlistnya terasa campur aduk. Dengan K = 6, gumpalan yang sebenarnya satu dipecah menjadi dua playlist yang namanya kembar, misalnya \"Pesta\" dan \"Pesta 2\".</p><p><b>Artinya:</b> K-means selalu menghasilkan tepat K kelompok, entah datanya cocok atau tidak. Karena itu memilih K adalah bagian penting, dan metode siku membantu memilihnya.</p>"
+    ],
+    [
+     "Kembali ke K = 4. Tekan Acak ulang lalu Jalankan K-means beberapa kali.",
+     "Apakah hasilnya selalu sama?",
+     "<p>Sering sama, tapi sesekali dua pusat terjebak di satu gumpalan, sementara dua gumpalan lain digabung. Inersianya pun lebih besar.</p><p><b>Artinya:</b> hasil K-means bergantung pada posisi awal. Itulah alasan program sungguhan mengulangnya beberapa kali dan memilih hasil dengan inersia terkecil.</p>"
+    ],
+    [
+     "Setelah K-means selesai, klik satu titik di tengah-tengah peta, di antara semua gumpalan.",
+     "Lagu baru ini akan masuk playlist mana?",
+     "<p>Ia masuk ke playlist yang pusatnya paling dekat, walaupun sebenarnya ia tidak terlalu mirip dengan kelompok mana pun.</p><p><b>Artinya:</b> K-means memaksa setiap lagu masuk satu kelompok. Lagu yang berada di antara dua selera akan tetap diberi satu label, dan di sinilah rekomendasi kadang terasa kurang pas.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke mix Senin pagi di aplikasimu. Tidak ada yang menuliskan label \"galau\" pada setiap lagu. Lagu-lagu itu berkumpul sendiri karena angka-angkanya berdekatan, lalu sebuah algoritma mengulang dua langkah sederhana sampai kelompoknya stabil. Manusialah yang kemudian memberi nama pada kelompok itu. Kalau seleramu berubah, angka-angkanya ikut berubah, dan kelompokmu pun ikut bergeser.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Mirip artinya dekat",
+     "Setiap lagu diubah menjadi titik, dan kemiripan diukur dengan jarak."
+    ],
+    [
+     "Dua langkah yang diulang",
+     "Masuk ke pusat terdekat, lalu geser pusat ke rata-rata anggotanya, sampai tidak ada yang pindah."
+    ],
+    [
+     "Tidak perlu contoh jawaban",
+     "Kelompok muncul dari data. Nama kelompok diberikan manusia setelahnya."
+    ],
+    [
+     "Jumlah kelompok dipilih manusia",
+     "Metode siku membantu, tapi hasilnya juga bergantung pada posisi awal dan bentuk data."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🎧 Playlist otomatis",
+     "Lagu dengan karakter mirip dikumpulkan menjadi mix harian."
+    ],
+    [
+     "🛒 Segmentasi pelanggan",
+     "Toko mengelompokkan pembeli berdasarkan kebiasaan belanja."
+    ],
+    [
+     "📰 Pengelompokan berita",
+     "Artikel tentang peristiwa yang sama disatukan."
+    ],
+    [
+     "🗺️ Lokasi gudang",
+     "Titik antar paket dikelompokkan untuk memilih lokasi gudang."
+    ],
+    [
+     "🖼️ Kompresi gambar",
+     "Warna serupa digabung agar file lebih kecil."
+    ],
+    [
+     "🧬 Biologi",
+     "Gen dengan pola aktivitas mirip dikelompokkan untuk diteliti."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan agar rekomendasimu lebih pas",
+   "lakukan": [
+    "Gunakan tombol <b>suka</b> dan <b>sembunyikan</b>, karena itu sinyal yang dipakai sistem.",
+    "Pakai akun terpisah atau mode privat saat memutar musik untuk orang lain.",
+    "Jelajahi playlist di luar kebiasaanmu agar tidak terjebak di satu kelompok.",
+    "Ingat: kelompok dibuat dari kebiasaanmu, jadi ia akan ikut berubah saat kebiasaanmu berubah."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_09_kmeans.py",
+  "h1": "Kelompokkan lagu dengan <span class=\"hl\">K-means</span> di Python",
+  "sub": "Kita akan membuat 90 lagu dengan tiga fitur, menyamakan skalanya, menjalankan K-means, lalu memakai metode siku untuk memeriksa jumlah kelompok yang pas. Setiap langkah disertai keluarannya.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana mesin menemukan kelompok kalau tidak ada yang memberi tahu jawabannya? Sekarang kita buktikan dengan kode. Kita membuat 90 lagu dari tiga suasana tersembunyi, lalu melihat apakah K-means bisa menemukannya kembali tanpa diberi tahu.",
+  "sederhana": "Spotify memakai puluhan fitur audio dan juga kebiasaan dengar jutaan orang. Di sini 90 lagu tiruan dengan tiga fitur: energy, danceability, dan tempo.",
+  "alat": [
+   [
+    "numpy",
+    "membuat data lagu"
+   ],
+   [
+    "pandas",
+    "tabel dan rata-rata per kelompok"
+   ],
+   [
+    "scikit-learn",
+    "StandardScaler dan KMeans"
+   ]
+  ],
+  "data": "90 lagu dibuat oleh kode dari tiga \"mood\" tersembunyi (pesta, santai, fokus), 30 lagu masing-masing. K-means tidak diberi tahu mood-nya; kita lihat apakah ia bisa menemukannya.",
+  "data_singkat": "90 lagu simulasi: energi, danceability, dan tempo, dari tiga suasana tersembunyi",
+  "ringkas": "Buat 90 lagu dengan tiga fitur, samakan skalanya, jalankan K-means, lalu periksa jumlah kelompok dengan metode siku.",
+  "alur": [
+   "fitur lagu",
+   "z-score",
+   "K-means",
+   "siku"
+  ],
+  "asumsi": [
+   [
+    "Kelompok dianggap bulat dan seukuran.",
+    "K-means kesulitan dengan kelompok berbentuk memanjang atau sangat berbeda ukuran."
+   ],
+   [
+    "K harus dipilih.",
+    "Metode siku membantu, tetapi kadang sikunya tidak jelas. Ada juga skor silhouette."
+   ],
+   [
+    "Nama kelompok dari manusia.",
+    "K-means hanya memberi nomor 0, 1, 2. Kitalah yang menamainya pesta, santai, fokus."
+   ],
+   [
+    "Data tiruan rapi.",
+    "Lagu sungguhan sering berada di antara kelompok."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Siapkan fitur lagu",
+    "isi": "<p>Kita membuat tiga suasana tersembunyi: pesta (energi tinggi, tempo sekitar 128), santai (energi rendah, tempo sekitar 75), dan fokus (di tengah, tempo sekitar 100). Masing-masing 30 lagu. K-means nanti tidak diberi tahu suasana ini. Langkah ini belum mencetak apa pun.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "Samakan skala setiap fitur",
+    "isi": "<p>Tempo angkanya ratusan, sedangkan energi di bawah 1. Kalau langsung dihitung, jarak hampir hanya ditentukan oleh tempo. <code>StandardScaler</code> mengubah setiap fitur sehingga rata-ratanya 0 dan simpangan bakunya 1. Langkah ini juga belum mencetak apa pun.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "ml",
+    "judul": "Jalankan K-means dengan K = 3",
+    "isi": "<p><code>n_init=10</code> artinya K-means dijalankan dari 10 posisi awal berbeda, lalu dipilih hasil dengan inersia terkecil. Lalu kita lihat rata-rata fitur asli di setiap kelompok.</p>",
+    "keluaran": "          energy  danceability   tempo\nkelompok                              \n0           0.25          0.31   76.30\n1           0.85          0.79  126.81\n2           0.56          0.43  102.50",
+    "baca": "<p><b>Cara membacanya.</b> Kelompok 0 berenergi 0,25 dengan tempo 76, cocok dengan suasana santai. Kelompok 1 berenergi 0,85 dengan tempo 127, cocok dengan pesta. Kelompok 2 di tengah, cocok dengan fokus. K-means menemukan ketiganya tanpa diberi tahu. Nomor 0, 1, 2 tidak punya arti, kitalah yang menamainya.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "Periksa jumlah kelompok dengan metode siku",
+    "isi": "<p>Kita jalankan K-means untuk K = 1 sampai 6 dan mencetak inersianya (di scikit-learn disebut <code>inertia_</code>, atau SSE).</p>",
+    "keluaran": "K=1: SSE= 270.0\nK=2: SSE=  74.2\nK=3: SSE=  27.1\nK=4: SSE=  22.9\nK=5: SSE=  20.4\nK=6: SSE=  18.0",
+    "baca": "<p><b>Cara membacanya.</b> SSE turun tajam dari 270 ke 74 ke 27, lalu hanya turun sedikit-sedikit: 23, 20, 18. Sikunya di K = 3, sesuai dengan tiga suasana yang kita buat.</p>"
+   }
+  ],
+  "hasil": "<p>K-means menemukan tiga kelompok yang cocok dengan suasana tersembunyi: santai (energi 0,25, tempo 76), pesta (0,85, tempo 127), dan fokus (0,56, tempo 103). SSE turun tajam dari 270 ke 74 ke 27, lalu melandai. Sikunya di <b>K = 3</b>.</p><p>Coba hapus baris <code>StandardScaler</code> dan pakai <code>lagu.values</code> langsung. Kelompoknya akan ditentukan hampir hanya oleh tempo, karena angkanya paling besar.</p>",
+  "keluaran_penuh": "          energy  danceability   tempo\nkelompok                              \n0           0.25          0.31   76.30\n1           0.85          0.79  126.81\n2           0.56          0.43  102.50\nK=1: SSE= 270.0\nK=2: SSE=  74.2\nK=3: SSE=  27.1\nK=4: SSE=  22.9\nK=5: SSE=  20.4\nK=6: SSE=  18.0",
+  "waktu": "1,2",
+  "grafik": null
+ }
+}

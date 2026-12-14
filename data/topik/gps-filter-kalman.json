@@ -1,0 +1,368 @@
+{
+ "template": "standar",
+ "no": 16,
+ "judul": "Kenapa titik biru GPS di peta loncat-loncat?",
+ "bidang": "Fisika dan geodesi",
+ "konsep": "Filter Kalman: tebak, timbang (Kalman gain), perbarui",
+ "title": "Kenapa Titik Biru GPS di Peta Loncat-loncat?",
+ "desc": "Kenapa titik biru GPS kadang meloncat ke seberang gedung, tapi biasanya tetap mulus? Dijelaskan pelan-pelan lewat filter Kalman: tebak, timbang, perbarui.",
+ "sumber": "GPS.gov: GPS Accuracy (smartphone umumnya akurat dalam radius 4,9 m saat langit terbuka). Kalman, R. E. (1960). A new approach to linear filtering and prediction problems. Jalur dan error di halaman ini adalah simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Kamu berjalan lurus, tapi titik birumu <span class=\"hl\">meloncat ke seberang jalan</span>.",
+   "cerita": "<p>Kamu berjalan kaki di antara gedung-gedung tinggi sambil membuka aplikasi peta. Kamu yakin sedang berjalan lurus di trotoar, tapi titik biru di layar sesekali meloncat ke tengah jalan, lalu kembali lagi. Anehnya, sebagian besar waktu titik itu tetap bergerak mulus mengikuti langkahmu.</p>\n<p>Kalau GPS-nya memang sering meleset, kenapa titik birunya tidak bergetar terus? Apa yang menghaluskannya?</p>",
+   "hero_svg": "<g class=\"ink\"><rect height=\"230\" width=\"80\" x=\"60\" y=\"150\"></rect><rect height=\"260\" width=\"90\" x=\"420\" y=\"120\"></rect><path d=\"M40 380 H 530\"></path></g>\n<g class=\"ink thin\"><path d=\"M250 40 l20 -10 l20 10 l-20 10 z M230 40 h20 M290 40 h20\"></path><circle cx=\"180\" cy=\"330\" r=\"4\"></circle><circle cx=\"215\" cy=\"300\" r=\"4\"></circle><circle cx=\"250\" cy=\"335\" r=\"4\"></circle><circle cx=\"290\" cy=\"270\" r=\"4\"></circle><circle cx=\"380\" cy=\"210\" r=\"4\"></circle><circle cx=\"330\" cy=\"300\" r=\"4\"></circle><path d=\"M270 50 L 380 205\" stroke-dasharray=\"6 6\"></path></g>\n<g class=\"acc\"><path d=\"M160 350 C 220 320 280 310 360 280\"></path></g>\n<text class=\"hand sm\" x=\"390\" y=\"200\">loncat!</text><text class=\"hand acc-t\" x=\"300\" y=\"350\">jalur halus</text>",
+   "hero_alt": "Sketsa: gedung tinggi, satelit, titik GPS berserakan, dan satu jalur halus",
+   "stats": [
+    [
+     "4,9 m",
+     "akurasi umum GPS di smartphone saat langit terbuka",
+     "GPS.gov, GPS Accuracy"
+    ],
+    [
+     "1960",
+     "tahun Rudolf Kálmán menerbitkan metode filter ini",
+     "Kalman, 1960"
+    ],
+    [
+     "14,9 → 5,1 m",
+     "error rata-rata sebelum dan sesudah filter Kalman di simulasi bagian 2",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana mendapat posisi yang mulus dari pengukuran yang selalu meleset?",
+   "lead": "GPS menghitung posisi dari waktu tempuh sinyal satelit. Di tempat terbuka, akurasinya beberapa meter. Di antara gedung tinggi, sinyal memantul pada dinding, sehingga waktu tempuhnya lebih panjang dan posisinya melenceng jauh.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Setiap detik, HP menerima satu pengukuran posisi yang sedikit meleset, dan sesekali meleset sangat jauh. Kalau semua pengukuran itu langsung digambar, titik biru akan bergetar dan meloncat-loncat. Tapi HP punya informasi lain: ke mana dan seberapa cepat kamu bergerak sedetik yang lalu.</p>\n<p>Pertanyaannya: bagaimana menggabungkan tebakan dari gerakanmu dengan pengukuran GPS yang baru, supaya hasilnya lebih tepat daripada masing-masing sendirian?</p>\n<p class=\"note\">Aplikasi peta juga memakai sensor gerak, kompas, Wi-Fi, dan peta jalan. Halaman ini menjelaskan prinsip umumnya secara sederhana, dengan GPS saja.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa pengukuran GPS selalu meleset?",
+     "t1"
+    ],
+    [
+     "Bagaimana menebak posisi tanpa melihat GPS?",
+     "t2"
+    ],
+    [
+     "Kalau tebakan dan GPS berbeda, mana yang dipercaya?",
+     "t3"
+    ],
+    [
+     "Bagaimana loncatan besar bisa diabaikan?",
+     "t4"
+    ],
+    [
+     "Kenapa hasilnya makin baik dari detik ke detik?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari berjalan ke dapur di malam gelap",
+   "lead": "Kita belum memakai rumus. Bayangkan lampu rumah mati, dan kamu ingin berjalan dari kamar ke dapur.",
+   "langkah": [
+    {
+     "label": "Mengukur",
+     "judul": "Petunjuk dari luar selalu sedikit meleset",
+     "isi": "<p>Sesekali kilat menyambar dan kamu sekilas melihat posisi lemari. Tapi kilatnya hanya sekejap, jadi perkiraanmu tentang letakmu meleset sedikit. Kadang bayangan membuatmu salah mengira lemari sebagai pintu, dan perkiraanmu meleset jauh.</p>\n<p>GPS seperti kilat itu. Setiap detik ia memberi petunjuk posisi, tapi selalu ada meleset beberapa meter, dan sesekali melompat puluhan meter karena sinyal memantul pada gedung.</p>",
+     "tanya": [
+      "kenapa GPS tidak bisa tepat?",
+      "GPS menghitung jarak dari waktu tempuh sinyal yang sangat cepat. Selisih sepersejuta detik saja sudah berarti ratusan meter. Awan, atap, dan dinding gedung yang memantulkan sinyal membuat waktunya sedikit meleset."
+     ]
+    },
+    {
+     "label": "Menebak",
+     "judul": "Kamu juga bisa menebak dari langkahmu sendiri",
+     "isi": "<p>Tanpa melihat apa pun, kamu tetap tahu kira-kira di mana dirimu: \"Aku sudah melangkah lima kali lurus dari pintu kamar, jadi sekarang aku di dekat meja makan.\" Ini tebakan dari gerakan.</p>\n<p>Tebakan seperti ini halus dan tidak meloncat. Tapi makin lama kamu berjalan tanpa petunjuk, makin besar keraguanmu, karena langkahmu bisa sedikit miring atau lebih pendek dari biasanya.</p>",
+     "tanya": [
+      "bagaimana HP tahu kecepatanku?",
+      "Dari posisi-posisi sebelumnya. Kalau satu detik lalu kamu di sini dan sekarang di sana, kecepatanmu bisa diperkirakan. HP juga bisa memakai sensor gerak untuk membantu."
+     ]
+    },
+    {
+     "label": "Menimbang",
+     "judul": "Gabungkan keduanya, dengan bobot sesuai keyakinan",
+     "isi": "<p>Saat kilat menyambar, kamu punya dua perkiraan: dari langkah dan dari penglihatan sekilas. Kamu tidak memilih salah satu. Kamu mengambil posisi di antara keduanya, lebih dekat ke yang lebih kamu yakini.</p>\n<p>Kalau kamu baru saja melihat dengan jelas, tebakan langkahmu masih kuat, dan penglihatan sekilas yang kabur hanya sedikit menggeser keyakinanmu. Kalau kamu sudah lama berjalan tanpa petunjuk, kamu akan lebih banyak bergantung pada penglihatan baru. Porsi kepercayaan pada petunjuk baru ini disebut <b>Kalman gain</b>.</p>",
+     "tanya": [
+      "kenapa tidak dirata-rata setengah-setengah saja?",
+      "Karena keyakinan keduanya tidak sama. Kalau GPS sedang sangat berisik, mempercayainya setengah akan membuat titik birumu ikut bergetar. Bobot yang tepat bergantung pada seberapa yakin masing-masing."
+     ]
+    },
+    {
+     "label": "Menolak",
+     "judul": "Petunjuk yang tidak masuk akal diabaikan",
+     "isi": "<p>Kalau sekilas kamu merasa sudah berada di garasi, padahal baru melangkah dua kali dari kamar, kamu pasti tidak percaya. Itu tidak mungkin. Petunjuk seperti itu kamu abaikan.</p>\n<p>Filter melakukan hal yang sama. Kalau pengukuran GPS terlalu jauh dari tebakan, jauh lebih jauh dari yang wajar menurut keraguan keduanya, pengukuran itu dianggap pantulan dan dibuang. Inilah yang membuat titik birumu jarang ikut meloncat ke seberang gedung.</p>",
+     "tanya": [
+      "bagaimana kalau aku memang berbelok tiba-tiba?",
+      "Filter mungkin menolak satu atau dua pengukuran pertama setelah belokan. Tapi keraguannya terus bertambah, sehingga pengukuran berikutnya diterima dan titik birumu menyusul. Itulah kenapa titik biru kadang telat sedikit saat kamu berbelok."
+     ]
+    },
+    {
+     "label": "Mengulang",
+     "judul": "Hasilnya menjadi titik awal detik berikutnya",
+     "isi": "<p>Setelah menggabungkan, kamu punya posisi baru yang lebih yakin. Dari situ kamu menebak lagi untuk langkah berikutnya, menunggu petunjuk berikutnya, lalu menimbang lagi. Siklus tebak, timbang, perbarui ini berulang setiap detik.</p>\n<p>Setiap kali petunjuk diterima, keraguan mengecil. Setiap kali menebak tanpa petunjuk, keraguan membesar lagi. Filter terus mencatat seberapa ragu ia, dan itulah yang menentukan bobot di langkah berikutnya.</p>",
+     "tanya": [
+      "apa yang terjadi di terowongan tanpa sinyal?",
+      "Filter hanya bisa menebak dari kecepatan terakhir. Titik biru tetap bergerak, tapi keraguannya membesar. Begitu keluar terowongan, pengukuran pertama akan sangat dipercaya dan posisinya dikoreksi."
+     ]
+    }
+   ],
+   "perlu": "<p>Kalau hanya memakai GPS, titik biru bergetar dan meloncat. Kalau hanya memakai tebakan dari gerakan, kesalahan kecil menumpuk dan lama-lama posisinya melenceng jauh. Filter Kalman menggabungkan keduanya dengan bobot yang dihitung otomatis dari seberapa yakin masing-masing, sehingga hasilnya lebih tepat daripada keduanya. Cara ini juga sangat ringan, cukup beberapa perkalian setiap detik, sehingga bisa berjalan terus di HP tanpa menghabiskan baterai.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita berjalan di malam gelap tadi punya nama resmi di statistika dan geodesi: model gerak, ketidakpastian, Kalman gain, dan uji pencilan.",
+   "istilah": [
+    [
+     "Petunjuk sekilas dari kilat",
+     "pengukuran",
+     "z"
+    ],
+    [
+     "Seberapa meleset GPS biasanya",
+     "variansi pengukuran",
+     "R"
+    ],
+    [
+     "Tebakan dari langkah",
+     "prediksi dari model gerak",
+     "x̂⁻"
+    ],
+    [
+     "Seberapa ragu pada tebakan",
+     "variansi tebakan",
+     "P"
+    ],
+    [
+     "Porsi kepercayaan pada petunjuk baru",
+     "Kalman gain",
+     "K"
+    ],
+    [
+     "Selisih petunjuk dan tebakan",
+     "inovasi, residu",
+     "z − x̂⁻"
+    ],
+    [
+     "Menolak petunjuk yang mustahil",
+     "uji pencilan (chi-kuadrat)",
+     "–"
+    ],
+    [
+     "Siklus tebak, timbang, perbarui",
+     "filter Kalman",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dua keyakinan digabung menjadi satu yang lebih yakin",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink thin\"><path d=\"M30 250 H430\"/><path d=\"M60 250 C 120 250 130 120 160 120 C 190 120 200 250 260 250\"/><path d=\"M180 250 C 240 250 260 150 290 150 C 320 150 340 250 400 250\"/></g>\n<g class=\"acc\"><path d=\"M150 250 C 190 250 200 60 225 60 C 250 60 260 250 300 250\"/></g>\n<text x=\"130\" y=\"110\" class=\"hand sm\" text-anchor=\"middle\">tebakan</text><text x=\"330\" y=\"140\" class=\"hand sm\" text-anchor=\"middle\">GPS</text><text x=\"225\" y=\"45\" class=\"hand sm acc-t\" text-anchor=\"middle\">gabungan</text></svg></div>",
+     "ket": "Lonceng tebakan dan lonceng pengukuran digabung menjadi lonceng baru yang lebih sempit. Gabungan dua sumber yang sama-sama tidak pasti menghasilkan sesuatu yang lebih pasti daripada masing-masing."
+    }
+   ],
+   "rumus": [
+    [
+     "Tebak",
+     "\\[ \\hat{x}^-_t = \\hat{x}_{t-1} + v\\,\\Delta t \\qquad P^-_t = P_{t-1} + Q \\]",
+     "<p>Posisi tebakan adalah posisi sebelumnya ditambah kecepatan dikali waktu. Keraguan P bertambah sebesar Q setiap kali menebak, karena kamu bisa saja berbelok atau berhenti.</p>"
+    ],
+    [
+     "Timbang",
+     "\\[ K = \\frac{P^-}{P^- + R} \\]",
+     "<p>Versi satu dimensi. Kalau tebakan sangat ragu (P besar) dibanding GPS (R kecil), K mendekati 1 dan GPS lebih dipercaya. Kalau GPS sangat berisik (R besar), K mendekati 0. Contoh: P = 9 m² dan R = 36 m² (GPS meleset ±6 m) memberi K = 9 ÷ 45 = 0,2.</p>"
+    ],
+    [
+     "Perbarui",
+     "\\[ \\hat{x}_t = \\hat{x}^-_t + K\\,(z_t - \\hat{x}^-_t) \\qquad P_t = (1-K)\\,P^-_t \\]",
+     "<p>Geser tebakan ke arah pengukuran sebanyak K bagian dari selisihnya. Keraguan baru selalu lebih kecil dari sebelumnya, karena ada informasi baru. Contoh: tebakan 100 m, GPS 110 m, K = 0,2. Posisi baru 100 + 0,2 × 10 = 102 m.</p>"
+    ],
+    [
+     "Tolak pencilan",
+     "\\[ \\frac{(z_t - \\hat{x}^-_t)^2}{P^- + R} > \\text{batas} \\;\\Rightarrow\\; \\text{abaikan } z_t \\]",
+     "<p>Selisih dibandingkan dengan seberapa besar selisih yang wajar. Kalau jauh melewati batas, pengukuran dianggap pantulan dan diabaikan. Di dua dimensi, batasnya diambil dari sebaran chi-kuadrat.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Gerakan dianggap kecepatan tetap.",
+     "Belokan tajam, berhenti mendadak, atau naik kendaraan membuat tebakan meleset sesaat."
+    ],
+    [
+     "Meleset GPS dianggap acak berbentuk lonceng.",
+     "Pantulan gedung tidak berbentuk lonceng, karena itu perlu uji pencilan."
+    ],
+    [
+     "Q dan R harus diatur.",
+     "Kalau GPS terlalu tidak dipercaya, filter lambat mengikuti belokan. Kalau terlalu dipercaya, titik biru ikut bergetar."
+    ],
+    [
+     "Tanpa sinyal, filter hanya menebak.",
+     "Di terowongan atau basement, kesalahan tebakan terus menumpuk sampai sinyal kembali."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur sendiri filter Kalman-mu",
+   "lead": "Titik abu-abu adalah GPS mentah, garis biru hasil filter Kalman, garis hitam jalur asli. Atur seberapa berisik GPS-nya dan seberapa besar filter memercayai GPS. Setiap kali Jalan lagi ditekan, GPS-nya diacak ulang, jadi angkamu bisa sedikit berbeda.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Jalur GPS mentah dan hasil filter Kalman\" height=\"400\" id=\"dC\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Error GPS (meter) <output id=\"nO\"></output><input id=\"n\" max=\"15\" min=\"1\" type=\"range\" value=\"6\"/></label>\n<label>Peluang loncatan (pantulan gedung) <output id=\"jO\"></output><input id=\"j\" max=\"20\" min=\"0\" type=\"range\" value=\"5\"/></label>\n<label>Kepercayaan pada GPS <output id=\"tO\"></output><input id=\"t\" max=\"99\" min=\"1\" type=\"range\" value=\"20\"/></label></div>\n<div class=\"ctrl\"><button class=\"btn pri\" id=\"go\">Jalan lagi</button></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Biarkan pengaturan awal (error ±6 m, loncatan 5%, kepercayaan 20%). Tekan Jalan lagi beberapa kali.",
+     "Mana yang lebih dekat ke jalur asli: titik abu-abu atau garis biru?",
+     "<p>Garis biru jauh lebih dekat. Error GPS mentah biasanya sekitar 10 sampai 13 m, sedangkan setelah filter sekitar 4 m. Loncatan-loncatan jauh hampir tidak memengaruhi garis biru.</p><p><b>Artinya:</b> menggabungkan tebakan dari gerakan dengan pengukuran, lalu membuang yang tidak masuk akal, memberi posisi yang jauh lebih tepat daripada GPS sendirian.</p>"
+    ],
+    [
+     "Naikkan kepercayaan pada GPS ke 95%.",
+     "Kalau filter hampir sepenuhnya percaya GPS, apa yang terjadi?",
+     "<p>Garis biru ikut bergetar mengikuti titik-titik abu-abu, dan errornya mendekati GPS mentah.</p><p><b>Artinya:</b> kalau GPS terlalu dipercaya, filter kehilangan manfaatnya. Kalman gain yang besar membuat setiap getaran GPS langsung masuk ke posisi.</p>"
+    ],
+    [
+     "Turunkan kepercayaan pada GPS ke 1%.",
+     "Kalau filter hampir tidak percaya GPS, apakah hasilnya makin halus dan makin baik?",
+     "<p>Makin halus, tapi tidak makin baik. Di belokan, garis biru telat berbelok dan memotong jauh dari jalur asli, sehingga errornya bisa naik.</p><p><b>Artinya:</b> terlalu halus juga buruk. Filter yang terlalu percaya tebakannya sendiri lambat menyadari perubahan arah. Ada titik tengah yang paling baik di antara bergetar dan telat.</p>"
+    ],
+    [
+     "Kembalikan kepercayaan ke 20%. Naikkan peluang loncatan ke 20%, lalu tekan Jalan lagi.",
+     "Dengan banyak pantulan gedung, apakah filter masih bisa bertahan?",
+     "<p>Error GPS mentah naik ke lebih dari 20 m. Error setelah filter juga naik, sekitar 9 m, tapi tetap jauh lebih kecil, karena sebagian besar loncatan ditolak.</p><p><b>Artinya:</b> uji pencilan membuat filter tahan terhadap pantulan. Tapi ada batasnya: makin sering loncatan, makin sering filter terkecoh. Selama loncatan tidak terlalu sering, ia bisa dikenali sebagai sesuatu yang tidak masuk akal dibanding tebakan.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke titik biru yang meloncat ke seberang jalan. Sebagian besar waktu, filter berhasil menolak pantulan gedung dan menimbang tebakan dari langkahmu dengan GPS yang baru. Titik biru yang sesekali tetap meloncat adalah saat pantulannya cukup lama atau filter sedang ragu. Kalau titik birumu kacau, berdirilah sebentar di tempat yang lebih terbuka, supaya GPS mendapat sinyal langsung dan filter bisa mengoreksi posisinya.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Tebak, timbang, perbarui",
+     "Filter Kalman mengulang tiga langkah ini setiap kali ada pengukuran baru."
+    ],
+    [
+     "Bobot dihitung dari keyakinan",
+     "Kalman gain menentukan seberapa besar GPS baru dipercaya, berdasarkan keraguan tebakan dan GPS."
+    ],
+    [
+     "Pantulan bisa ditolak",
+     "Pengukuran yang terlalu jauh dari tebakan dianggap pencilan dan diabaikan."
+    ],
+    [
+     "Terlalu halus juga buruk",
+     "Filter yang terlalu percaya tebakannya sendiri lambat mengikuti belokan."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🚀 Navigasi Apollo",
+     "Dipakai untuk menavigasi pesawat Apollo ke Bulan."
+    ],
+    [
+     "🚗 Mobil",
+     "Menggabungkan GPS, roda, dan giroskop untuk navigasi dan mobil otonom."
+    ],
+    [
+     "🚁 Drone",
+     "Menjaga drone tetap stabil dari sensor yang berisik."
+    ],
+    [
+     "📱 Layar HP",
+     "Menghaluskan arah layar dari giroskop dan akselerometer."
+    ],
+    [
+     "🌦️ Cuaca",
+     "Versi besarnya memperbarui model cuaca dengan pengamatan baru."
+    ],
+    [
+     "💹 Ekonomi",
+     "Menaksir tren yang tersembunyi di data yang berisik."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan saat titik birumu kacau",
+   "lakukan": [
+    "Aktifkan mode akurasi tinggi (GPS + Wi-Fi + jaringan).",
+    "Di antara gedung tinggi, tunggu beberapa detik agar filter menstabilkan posisi.",
+    "Kalibrasi kompas jika arah panah sering salah.",
+    "Ingat bahwa titik biru adalah <b>perkiraan</b>, lingkaran di sekitarnya menunjukkan ketidakpastiannya."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_16_gps.py",
+  "h1": "Haluskan <span class=\"hl\">jalur GPS</span> dengan filter Kalman",
+  "sub": "Gabungkan tebakan dari gerakan (posisi + kecepatan) dengan pengukuran GPS yang berisik, tolak loncatan yang tidak masuk akal, dan lihat error-nya turun.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana mendapat posisi yang mulus dari pengukuran yang selalu meleset? Sekarang kita buat sendiri, secara sederhana, filter Kalman dua dimensi dan mengukur seberapa besar errornya turun.",
+  "sederhana": "HP juga memakai akselerometer, kompas, Wi-Fi, dan peta jalan. Kita hanya memakai GPS dan model kecepatan konstan dalam 2 dimensi.",
+  "alat": [
+   [
+    "numpy",
+    "matriks dan perkalian vektor"
+   ],
+   [
+    "matplotlib",
+    "peta jalur"
+   ]
+  ],
+  "data": "Jalur asli: berjalan 200 detik, belok di tengah. Pengukuran GPS = jalur asli + error ±6 m, dan 5% titik meloncat sekitar 30 m seperti pantulan sinyal gedung.",
+  "data_singkat": "jalur jalan kaki 200 detik dengan error GPS ±6 m dan 5% loncatan",
+  "ringkas": "Buat jalur jalan kaki, tambahkan error GPS dan loncatan, jalankan filter Kalman dengan uji pencilan, lalu bandingkan errornya.",
+  "alur": [
+   "GPS berisik",
+   "tebak gerak",
+   "Kalman gain",
+   "tolak loncatan",
+   "jalur halus"
+  ],
+  "asumsi": [
+   [
+    "Kecepatan dianggap konstan.",
+    "Saat berbelok tajam filter sedikit terlambat, terlihat di grafik."
+   ],
+   [
+    "Error GPS dianggap normal.",
+    "Error di kota padat sering tidak normal dan saling berkaitan."
+   ],
+   [
+    "Nilai Q dan R diatur tangan.",
+    "Q (ketidakpastian gerak) dan R (ketidakpastian GPS) menentukan seberapa halus hasilnya."
+   ],
+   [
+    "Prinsip umum.",
+    "Aplikasi peta memakai versi yang jauh lebih lengkap, misalnya extended Kalman filter."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Jalur asli kita buat sendiri supaya error bisa diukur. Di dunia nyata jalur ini tidak diketahui.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Error acak ±6 m plus loncatan besar. Ada 16 titik yang meloncat.</p>",
+    "keluaran": "Jumlah titik yang meloncat: 16",
+    "baca": "<p><b>Cara membacanya.</b> Dari 200 titik, 16 titik meloncat jauh, seperti sinyal yang memantul pada gedung.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Keadaan = [x, y, vx, vy]. Setiap detik: (1) <b>tebak</b> posisi dari kecepatan, (2) hitung <b>Kalman gain</b> K, porsi kepercayaan pada GPS baru, (3) tolak pengukuran yang terlalu jauh dari tebakan (uji chi-kuadrat), (4) <b>perbarui</b> tebakan.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>RMSE = akar rata-rata kuadrat jarak ke jalur asli. Bandingkan GPS mentah dan hasil filter.</p>",
+    "keluaran": "Error GPS mentah   :  14.9 m\nError setelah Kalman:   5.1 m\nError terbesar mentah 78 m vs Kalman 15 m\nKalman gain posisi akhir: 0.35 -> porsi kepercayaan pada GPS baru",
+    "baca": "<p><b>Cara membacanya.</b> Error rata-rata turun dari 14,9 m menjadi 5,1 m, sekitar tiga kali lebih tepat. Loncatan terbesar 78 m tinggal 15 m. Kalman gain akhir 0,35 berarti filter hanya percaya sekitar sepertiga pada GPS baru, dan sisanya pada tebakan geraknya.</p>"
+   }
+  ],
+  "hasil": "<p>Error rata-rata turun dari <b>14,9 m</b> (GPS mentah) menjadi <b>5,1 m</b>. Loncatan terbesar 78 m tinggal 15 m. Kalman gain akhir 0,35: filter hanya percaya sekitar sepertiga pada GPS baru dan sisanya pada tebakan geraknya.</p>",
+  "keluaran_penuh": "Jumlah titik yang meloncat: 16\nError GPS mentah   :  14.9 m\nError setelah Kalman:   5.1 m\nError terbesar mentah 78 m vs Kalman 15 m\nKalman gain posisi akhir: 0.35 -> porsi kepercayaan pada GPS baru",
+  "waktu": "0,5",
+  "grafik": "grafik/grafik_16.png"
+ }
+}

@@ -1,0 +1,367 @@
+{
+ "template": "standar",
+ "no": 10,
+ "judul": "Bagaimana Google Maps menebak waktu tiba?",
+ "bidang": "Rekayasa transportasi",
+ "konsep": "Regresi linear berganda + data uji",
+ "title": "Bagaimana Google Maps Menebak Waktu Tiba?",
+ "desc": "Bagaimana aplikasi peta bisa bilang \"tiba dalam 27 menit\" sebelum kamu berangkat? Dijelaskan pelan-pelan lewat regresi linear dan rentang tebakan.",
+ "sumber": "Data 60 perjalanan, koefisien, dan simulasi perjalanan di halaman ini adalah ilustrasi untuk pembelajaran, bukan data aplikasi peta mana pun. Rumus kuadrat terkecil, R², dan RMSE mengikuti definisi standar.",
+ "kerja": {
+  "hook": {
+   "h1": "\"Tiba pukul 07.42.\" <span class=\"hl\">Dari mana aplikasi tahu?</span>",
+   "cerita": "<p>Pagi hari, kamu membuka aplikasi peta sebelum berangkat ke kampus. Belum satu meter pun kamu berjalan, aplikasi sudah yakin: 27 menit, tiba pukul 07.42. Kalau hujan turun, angkanya naik. Kalau berangkat jam 6 pagi, angkanya turun.</p>\n<p>Aplikasi itu tidak bisa melihat masa depan. Tapi tebakannya sering cukup dekat. Bagaimana ia mengubah jarak, jam, dan cuaca menjadi satu angka menit?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M40 360 H 300 M40 360 V 120\"></path><path d=\"M340 330 C 380 260, 420 300, 450 230 S 500 140, 500 100\"></path></g>\n<g class=\"ink thin\"><circle cx=\"80\" cy=\"320\" r=\"6\"></circle><circle cx=\"105\" cy=\"300\" r=\"6\"></circle><circle cx=\"130\" cy=\"305\" r=\"6\"></circle><circle cx=\"160\" cy=\"270\" r=\"6\"></circle><circle cx=\"185\" cy=\"250\" r=\"6\"></circle><circle cx=\"210\" cy=\"255\" r=\"6\"></circle><circle cx=\"240\" cy=\"215\" r=\"6\"></circle><circle cx=\"265\" cy=\"190\" r=\"6\"></circle><circle cx=\"340\" cy=\"340\" r=\"8\"></circle></g>\n<g class=\"acc\"><path d=\"M55 335 L 290 175\"></path><path d=\"M500 60 c-14 0 -22 10 -22 22 c0 18 22 36 22 36 c0 0 22 -18 22 -36 c0 -12 -8 -22 -22 -22 z\"></path></g>\n<text class=\"hand\" text-anchor=\"middle\" x=\"170\" y=\"395\">jarak →</text><text class=\"hand\" x=\"20\" y=\"110\">waktu</text><text class=\"hand acc-t\" text-anchor=\"middle\" x=\"500\" y=\"160\">23 menit</text><text class=\"hand acc-t\" x=\"230\" y=\"160\">garis tren</text>",
+   "hero_alt": "Sketsa: peta jalan dengan pin awal dan tujuan, di sampingnya grafik titik dengan garis tren lurus",
+   "stats": [
+    [
+     "y = a + bx",
+     "bentuk paling sederhana sebuah <b>garis regresi</b>: titik awal ditambah kemiringan dikali jarak",
+     "Regresi linear"
+    ],
+    [
+     "Σe²",
+     "yang diminimalkan: <b>jumlah kuadrat selisih</b> antara tebakan dan kenyataan",
+     "Metode kuadrat terkecil"
+    ],
+    [
+     "±",
+     "tebakan yang jujur selalu punya <b>rentang</b>, bukan satu angka pasti",
+     "Ilustrasi konsep"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana menebak satu angka dari perjalanan yang selalu berbeda-beda?",
+   "lead": "Jarak rumah ke kampus selalu sama, tapi waktunya bisa 20 menit atau 45 menit. Jam sibuk, hujan, dan lampu merah membuat waktu tempuh berubah-ubah. Aplikasi tetap harus memberi satu angka yang paling masuk akal.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Setiap perjalanan yang pernah tercatat meninggalkan data: jaraknya berapa, berangkat jam berapa, cuacanya bagaimana, dan berapa menit sampai. Dari ribuan catatan seperti itu, aplikasi ingin menemukan aturan yang bisa dipakai untuk perjalanan baru.</p>\n<p>Aturan itu harus menjawab tiga hal: setiap tambahan 1 km menambah berapa menit, kondisi seperti jam sibuk dan hujan menambah berapa menit, dan seberapa jauh tebakannya bisa meleset.</p>\n<p class=\"note\">Aplikasi peta sungguhan memakai data lalu lintas langsung dan model yang jauh lebih rumit. Halaman ini menjelaskan dasarnya, yaitu regresi linear, dengan 60 perjalanan fiktif.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa catatan perjalanan lama bisa dipakai untuk menebak perjalanan baru?",
+     "t1"
+    ],
+    [
+     "Bagaimana menarik satu garis dari titik-titik yang berserakan?",
+     "t2"
+    ],
+    [
+     "Garis mana yang paling pas?",
+     "t3"
+    ],
+    [
+     "Bagaimana memasukkan jam sibuk dan hujan ke dalam tebakan?",
+     "t4"
+    ],
+    [
+     "Seberapa jauh tebakannya bisa meleset?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari tukang ojek langganan",
+   "lead": "Kita belum memakai rumus. Bayangkan tukang ojek yang sudah bertahun-tahun mengantar penumpang di kotamu.",
+   "langkah": [
+    {
+     "label": "Pengalaman",
+     "judul": "Pengalaman lama adalah bahan tebakan",
+     "isi": "<p>Kalau kamu bertanya ke tukang ojek langganan, \"Ke stasiun berapa lama, Bang?\", ia langsung menjawab \"Dua puluh menitan.\" Ia tidak menghitung apa pun. Ia hanya ingat ratusan perjalanan sebelumnya.</p>\n<p>Aplikasi melakukan hal yang sama dengan catatan perjalanan. Setiap perjalanan bisa digambar sebagai satu titik: jarak di sumbu datar, waktu tempuh di sumbu tegak. Polanya terlihat: makin jauh, makin lama. Tapi titik-titiknya tidak tepat segaris.</p><canvas aria-label=\"Sebaran 60 perjalanan: jarak dan waktu tempuh\" height=\"340\" id=\"rC\" width=\"720\"></canvas>",
+     "tanya": [
+      "kenapa titiknya tidak segaris?",
+      "Karena perjalanan dengan jarak sama bisa berbeda waktunya: ada yang kena lampu merah terus, ada yang lancar, ada yang hujan. Perbedaan yang tidak bisa dijelaskan oleh jarak ini kita sebut galat."
+     ]
+    },
+    {
+     "label": "Aturan jempol",
+     "judul": "Ringkas pengalaman menjadi satu aturan",
+     "isi": "<p>Tukang ojek yang berpengalaman punya aturan jempol: \"Kira-kira 2 sampai 3 menit per kilo, ditambah beberapa menit buat lampu merah dan cari alamat.\" Aturan ini adalah sebuah garis lurus. Ada <b>waktu awal</b> (a) yang selalu terpakai, dan <b>tambahan menit per km</b> (b).</p>\n<p>Coba buat aturan jempolmu sendiri. Geser a dan b sampai garisnya terasa pas. Garis putus-putus oranye menunjukkan seberapa jauh aturanmu meleset untuk setiap perjalanan.</p><div class=\"ctrl\"><label class=\"inl\">a (menit) <output id=\"raO\"></output><input id=\"ra\" max=\"20\" min=\"-10\" type=\"range\" value=\"12\"/></label><label class=\"inl\">b (menit/km) <output id=\"rbO\"></output><input id=\"rb\" max=\"50\" min=\"5\" type=\"range\" value=\"18\"/></label></div>\n<div class=\"kv\" id=\"rSse\"></div>",
+     "tanya": [
+      "bagaimana tahu garis mana yang lebih baik?",
+      "Lihat angka \"jumlah kuadrat galat\". Makin kecil, makin dekat garismu ke titik-titiknya. Angka hijau di sebelahnya adalah nilai terkecil yang mungkin dicapai."
+     ]
+    },
+    {
+     "label": "Garis terbaik",
+     "judul": "Biarkan hitungan memilih garis yang paling sedikit melesetnya",
+     "isi": "<p>Menggeser-geser garis dengan tangan itu melelahkan. Untungnya ada cara menghitung langsung garis yang total melesetnya paling kecil. Melesetnya dikuadratkan dulu sebelum dijumlahkan. Alasannya ada dua: tebakan yang terlalu cepat dan terlalu lambat sama-sama dihitung sebagai kesalahan, dan meleset 10 menit dianggap jauh lebih buruk daripada meleset 1 menit sepuluh kali.</p><div class=\"ctrl\"><button class=\"btn pri\" id=\"rFit\">Cari garis terbaik</button></div>\n<p class=\"small mute\" id=\"rTxt\"></p>",
+     "tanya": [
+      "kenapa tidak dijumlahkan saja tanpa dikuadratkan?",
+      "Karena meleset ke atas (+5) dan ke bawah (−5) akan saling menghapus, sehingga garis yang buruk pun bisa terlihat sempurna. Mengkuadratkan membuat semua kesalahan bernilai positif."
+     ]
+    },
+    {
+     "label": "Faktor lain",
+     "judul": "Jarak saja belum cukup, tambahkan keadaan jalan",
+     "isi": "<p>Tukang ojek juga tahu: \"Kalau jam pulang kantor, tambah 10 menit. Kalau hujan, tambah 5 menit lagi.\" Setiap keadaan punya tambahan menitnya sendiri. Aturannya menjadi: waktu awal + menit per km × jarak + tambahan jam sibuk + tambahan hujan.</p>\n<p>Dari 60 perjalanan fiktif kita, hitungan menemukan tambahan menit untuk setiap faktor:</p><div class=\"kv\" id=\"mOut\"></div>",
+     "tanya": [
+      "bagaimana komputer tahu tambahan jam sibuk itu berapa menit?",
+      "Dengan membandingkan perjalanan yang jaraknya mirip tapi ada yang di jam sibuk dan ada yang tidak. Selisih rata-ratanya, setelah pengaruh jarak dan hujan diperhitungkan, menjadi tambahan menit untuk jam sibuk."
+     ]
+    },
+    {
+     "label": "Rentang",
+     "judul": "Tebakan yang jujur selalu punya rentang",
+     "isi": "<p>Tukang ojek yang jujur tidak bilang \"tepat 23 menit\". Ia bilang \"20 sampai 25 menit\". Lebar rentang itu dihitung dari seberapa jauh tebakan biasanya meleset di masa lalu. Kalau dulu biasanya meleset sekitar 3 menit, rentang yang wajar sekitar dua kali lipatnya ke atas dan ke bawah.</p><div class=\"kv\" id=\"qOut\"></div>",
+     "tanya": [
+      "berarti ETA di aplikasi bisa salah?",
+      "Ya, dan itu wajar. ETA adalah tebakan rata-rata. Kira-kira separuh perjalanan akan sedikit lebih cepat, separuhnya sedikit lebih lambat. Yang penting melesetnya biasanya masih di dalam rentang."
+     ]
+    }
+   ],
+   "perlu": "<p>Aturan jempol tukang ojek ada di kepalanya, tidak bisa disalin, dan tidak bisa dipakai untuk jutaan rute sekaligus. Regresi linear mengubah ribuan catatan perjalanan menjadi aturan yang jelas: berapa menit per km, berapa tambahan untuk setiap keadaan, dan seberapa jauh tebakan bisa meleset. Aturan itu bisa dihitung ulang setiap hari dari data baru.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Aturan jempol tukang ojek tadi punya nama resmi di statistika: regresi linear, intersep, koefisien, kuadrat terkecil, R², dan RMSE.",
+   "istilah": [
+    [
+     "Yang ingin ditebak (waktu tempuh)",
+     "variabel respons",
+     "y"
+    ],
+    [
+     "Yang dipakai untuk menebak (jarak, jam sibuk, hujan)",
+     "variabel penjelas, fitur",
+     "x"
+    ],
+    [
+     "Waktu awal",
+     "intersep",
+     "a"
+    ],
+    [
+     "Tambahan menit per km atau per keadaan",
+     "koefisien regresi",
+     "b"
+    ],
+    [
+     "Seberapa jauh tebakan meleset",
+     "galat, residu",
+     "e"
+    ],
+    [
+     "Garis dengan total meleset terkecil",
+     "metode kuadrat terkecil",
+     "–"
+    ],
+    [
+     "Bagian variasi yang bisa dijelaskan",
+     "koefisien determinasi",
+     "R²"
+    ],
+    [
+     "Rata-rata besar meleset",
+     "root mean squared error",
+     "RMSE"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Galat: jarak dari titik ke garis",
+     "html": "<svg viewBox=\"0 0 520 240\" role=\"img\" aria-label=\"Garis regresi dan galat\" style=\"width:100%;max-width:560px\">\n<g font-family=\"Inter,sans-serif\" font-size=\"13\" fill=\"#13315C\">\n<line x1=\"50\" y1=\"210\" x2=\"500\" y2=\"210\" stroke=\"#6B7280\"/><line x1=\"50\" y1=\"20\" x2=\"50\" y2=\"210\" stroke=\"#6B7280\"/>\n<text x=\"495\" y=\"230\" text-anchor=\"end\" fill=\"#6B7280\">jarak (km)</text><text x=\"56\" y=\"30\" fill=\"#6B7280\">waktu (menit)</text>\n<line x1=\"50\" y1=\"185\" x2=\"490\" y2=\"45\" stroke=\"#2563EB\" stroke-width=\"3\"/>\n<g stroke=\"#F59E0B\" stroke-dasharray=\"4 3\" stroke-width=\"2\"><line x1=\"120\" y1=\"163\" x2=\"120\" y2=\"140\"/><line x1=\"200\" y1=\"137\" x2=\"200\" y2=\"160\"/><line x1=\"290\" y1=\"109\" x2=\"290\" y2=\"80\"/><line x1=\"380\" y1=\"80\" x2=\"380\" y2=\"98\"/><line x1=\"450\" y1=\"58\" x2=\"450\" y2=\"40\"/></g>\n<g fill=\"#8DA9C4\" stroke=\"#13315C\"><circle cx=\"120\" cy=\"140\" r=\"6\"/><circle cx=\"200\" cy=\"160\" r=\"6\"/><circle cx=\"290\" cy=\"80\" r=\"6\"/><circle cx=\"380\" cy=\"98\" r=\"6\"/><circle cx=\"450\" cy=\"40\" r=\"6\"/></g>\n<text x=\"300\" y=\"70\" fill=\"#B45309\">galat e (kenyataan − tebakan)</text>\n<text x=\"330\" y=\"150\" fill=\"#2563EB\">garis tebakan ŷ = a + b·x</text>\n</g></svg>",
+     "ket": "Setiap garis oranye adalah satu galat. Metode kuadrat terkecil memilih garis biru yang membuat jumlah kuadrat semua galat sekecil mungkin."
+    }
+   ],
+   "rumus": [
+    [
+     "Regresi linear sederhana",
+     "\\[ \\hat{y} = a + b\\,x \\]",
+     "<p>ŷ (dibaca \"y topi\") adalah waktu tebakan, x adalah jarak. Di data fiktif kita, garis terbaik dengan jarak saja memberi a ≈ 9,5 menit dan b ≈ 2,5 menit per km. Perjalanan 10 km ditebak 9,5 + 2,5 × 10 ≈ 34 menit.</p>"
+    ],
+    [
+     "Kuadrat terkecil",
+     "\\[ b = \\frac{\\sum (x_i-\\bar{x})(y_i-\\bar{y})}{\\sum (x_i-\\bar{x})^2} \\qquad a = \\bar{y} - b\\,\\bar{x} \\]",
+     "<p>Rumus ini memberi garis yang jumlah kuadrat galatnya paling kecil. Pembilang b mengukur seberapa kompak jarak dan waktu naik bersama. Penyebutnya mengukur seberapa menyebar jaraknya. Garis terbaik selalu melewati titik rata-rata (x̄, ȳ).</p>"
+    ],
+    [
+     "Regresi linear berganda",
+     "\\[ \\hat{y} = a + b_1\\,\\text{jarak} + b_2\\,\\text{sibuk} + b_3\\,\\text{hujan} \\]",
+     "<p>Sibuk dan hujan bernilai 1 kalau keadaan itu terjadi dan 0 kalau tidak. Di data kita: a ≈ 4,1, b₁ ≈ 2,6 menit per km, b₂ ≈ +8,8 menit saat jam sibuk, b₃ ≈ +8,3 menit saat hujan. Perjalanan 8,5 km di jam sibuk dan cerah ditebak 4,1 + 2,6 × 8,5 + 8,8 ≈ 35 menit.</p>"
+    ],
+    [
+     "R² dan RMSE",
+     "\\[ R^2 = 1 - \\frac{\\sum (y_i-\\hat{y}_i)^2}{\\sum (y_i-\\bar{y})^2} \\qquad \\text{RMSE} = \\sqrt{\\tfrac{1}{n}\\sum (y_i-\\hat{y}_i)^2} \\]",
+     "<p>R² adalah bagian variasi waktu tempuh yang bisa dijelaskan model. Dengan jarak saja R² sekitar 86%, setelah ditambah jam sibuk dan hujan naik menjadi sekitar 97%. RMSE turun dari sekitar 6 menit menjadi sekitar 2,9 menit. Rentang ±2 RMSE memuat kira-kira 95% perjalanan, kalau galatnya menyebar normal.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Hubungan dianggap lurus.",
+     "Setiap km dianggap menambah waktu yang sama. Di kota nyata, kemacetan membuat hubungannya tidak selalu lurus."
+    ],
+    [
+     "Pengaruh setiap faktor dianggap terpisah.",
+     "Hujan di jam sibuk mungkin lebih parah daripada jumlah keduanya. Untuk itu perlu suku interaksi."
+    ],
+    [
+     "Lebar meleset dianggap sama di semua jarak.",
+     "Padahal perjalanan 20 km biasanya lebih tidak pasti daripada 2 km."
+    ],
+    [
+     "Masa depan dianggap mirip masa lalu.",
+     "Jalan yang baru ditutup, kecelakaan, atau acara besar tidak ada di data lama. Karena itu aplikasi sungguhan juga memakai data lalu lintas langsung."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Jadi aplikasi peta",
+   "lead": "Atur jarak dan keadaan perjalanan. Model menebak ETA beserta rentangnya (pita biru). Lalu tekan \"Berangkat\" untuk menyimulasikan perjalanan nyata dan lihat apakah tebakannya meleset.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Data perjalanan dan garis tebakan untuk kondisi terpilih\" height=\"400\" id=\"dC\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Jarak <output id=\"ddO\"></output><input id=\"dd\" max=\"250\" min=\"10\" type=\"range\" value=\"85\"/></label></div>\n<div class=\"ctrl\"><div class=\"seg\" id=\"dRush\"><button class=\"on\" data-v=\"0\">Jam normal</button><button data-v=\"1\">Jam sibuk</button></div><div class=\"seg\" id=\"dRain\"><button class=\"on\" data-v=\"0\">Cerah</button><button data-v=\"1\">Hujan</button></div></div>\n<div class=\"bigres\"><div class=\"n\" id=\"dEta\">–</div><div><b>ETA</b><div class=\"small mute\" id=\"dRange\"></div></div></div>\n<div class=\"ctrl\"><button class=\"btn pri\" id=\"dGo\">🚗 Berangkat</button><button class=\"btn\" id=\"dClr\">Hapus catatan</button></div>\n<div class=\"kv\"><div><b class=\"gr\" id=\"dHit\">0</b><span>tiba dalam rentang</span></div><div><b class=\"or\" id=\"dMiss\">0</b><span>di luar rentang</span></div></div><p class=\"small mute\" id=\"dLog\"></p></div></div>",
+   "coba": [
+    [
+     "Atur jarak 8,5 km, Jam normal, Cerah. Tekan Berangkat sepuluh kali.",
+     "Dari sepuluh perjalanan, berapa yang akan tiba di dalam rentang?",
+     "<p>ETA-nya sekitar 26 menit dengan rentang sekitar 20 sampai 32 menit. Biasanya 9 atau 10 dari 10 perjalanan masuk rentang, tapi waktunya tidak pernah persis 26 menit.</p><p><b>Artinya:</b> ETA adalah tebakan rata-rata, bukan janji. Rentang ±2 RMSE dirancang untuk memuat sekitar 95% perjalanan, jadi sesekali ada yang keluar, dan itu wajar.</p>"
+    ],
+    [
+     "Tetap 8,5 km. Ganti ke Jam sibuk, lalu tambahkan Hujan.",
+     "Berapa menit ETA-nya bertambah setiap kali satu keadaan ditambahkan?",
+     "<p>Jam sibuk menambah sekitar 9 menit (dari 26 ke 35), hujan menambah sekitar 8 menit lagi (menjadi 43).</p><p><b>Artinya:</b> setiap koefisien adalah tambahan menit yang tetap. Garisnya bergeser naik tanpa berubah kemiringan, karena di model ini hujan dan jam sibuk dianggap tidak mengubah menit per km.</p>"
+    ],
+    [
+     "Atur jarak 2 km lalu 24 km, dengan keadaan yang sama. Perhatikan lebar pita biru.",
+     "Apakah rentangnya lebih lebar untuk perjalanan jauh?",
+     "<p>Tidak, lebarnya sama, sekitar ±6 menit, baik untuk 2 km maupun 24 km.</p><p><b>Artinya:</b> model ini menganggap besar meleset sama untuk semua jarak. Di dunia nyata perjalanan jauh biasanya lebih tidak pasti, jadi aplikasi yang lebih canggih memberi rentang yang melebar untuk perjalanan jauh.</p>"
+    ],
+    [
+     "Kembali ke bagian Intuisi langkah 2. Coba cari garis sendiri sampai muncul tulisan \"Pas!\", lalu bandingkan dengan tombol Cari garis terbaik.",
+     "Apakah tebakanmu bisa mengalahkan rumus?",
+     "<p>Tidak bisa. Paling bagus kamu hanya bisa menyamainya. Rumus kuadrat terkecil memberi jumlah kuadrat galat sekitar 2.180, dan tidak ada garis lurus lain yang lebih kecil.</p><p><b>Artinya:</b> \"garis terbaik\" punya arti yang pasti: garis yang jumlah kuadrat galatnya paling kecil. Komputer tidak perlu menebak-nebak, karena rumusnya langsung memberi jawabannya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke \"Tiba pukul 07.42\". Angka itu bukan ramalan, melainkan aturan jempol yang dihitung dari banyak sekali perjalanan sebelumnya: sekian menit per km, ditambah sekian menit untuk setiap keadaan jalan. Di balik angka itu selalu ada rentang. Jadi untuk acara penting, jangan hanya melihat angka tengahnya. Tambahkan cadangan waktu, terutama di jam sibuk atau saat hujan.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "ETA adalah garis tren",
+     "Regresi meringkas banyak perjalanan menjadi satu aturan: waktu awal ditambah menit per km."
+    ],
+    [
+     "Garis terbaik punya arti pasti",
+     "Yaitu garis yang membuat jumlah kuadrat galat paling kecil."
+    ],
+    [
+     "Setiap faktor punya tambahan menitnya sendiri",
+     "Jam sibuk dan hujan dimasukkan sebagai variabel 0/1, masing-masing dengan koefisiennya."
+    ],
+    [
+     "Tebakan yang jujur punya rentang",
+     "RMSE mengukur besar meleset, dan rentang ±2 RMSE memuat sebagian besar perjalanan."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🛵 Ojek & antar makanan",
+     "Perkiraan waktu antar dihitung dari jarak, jam, dan antrean restoran."
+    ],
+    [
+     "🏠 Harga rumah",
+     "Situs properti menebak harga dari luas, lokasi, dan jumlah kamar."
+    ],
+    [
+     "⚡ Beban listrik",
+     "PLN dan penyedia energi memperkirakan kebutuhan listrik dari suhu dan jam."
+    ],
+    [
+     "📦 Stok toko",
+     "Toko memperkirakan penjualan minggu depan untuk mengatur stok."
+    ],
+    [
+     "🌾 Hasil panen",
+     "Curah hujan dan pupuk dipakai untuk memperkirakan hasil panen."
+    ],
+    [
+     "💸 Harga tiket",
+     "Harga tiket bisa diperkirakan dari tanggal, permintaan, dan sisa kursi."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan supaya tidak telat",
+   "lakukan": [
+    "Perhatikan <b>rentang</b> waktu, bukan hanya angka tengahnya, untuk acara penting.",
+    "Cek ulang ETA sebelum berangkat: data lalu lintas langsung bisa mengubahnya.",
+    "Saat hujan atau jam pulang kerja, tambahkan cadangan waktu.",
+    "Ingat: ETA adalah tebakan rata-rata. Separuh perjalanan bisa lebih lama dari itu."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_10_regresi.py",
+  "h1": "Tebak waktu tiba dengan <span class=\"hl\">regresi linear</span> di Python",
+  "sub": "Kita akan membuat 500 perjalanan dengan aturan rahasia, memisahkan data latih dan data uji, mencari garis terbaik, lalu mengukur seberapa jauh tebakannya meleset. Setiap langkah disertai keluarannya.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana menebak satu angka dari perjalanan yang selalu berbeda-beda? Sekarang kita buktikan dengan kode. Karena kita yang membuat aturan rahasianya, kita bisa mengecek apakah regresi berhasil menemukannya kembali.",
+  "sederhana": "Aplikasi peta membagi rute jadi ruas jalan, memakai data lalu lintas langsung, dan model yang jauh lebih rumit. Kita memakai tiga faktor untuk seluruh perjalanan.",
+  "alat": [
+   [
+    "numpy, pandas",
+    "membuat dan menata data"
+   ],
+   [
+    "scikit-learn",
+    "LinearRegression, train_test_split, MAE"
+   ]
+  ],
+  "data": "500 perjalanan dibuat oleh kode dengan \"aturan rahasia\": 3 menit + 2,1 menit/km + 9 menit saat jam sibuk + 5 menit saat hujan + noise acak. Model tidak tahu aturan ini; kita lihat apakah ia bisa menemukannya kembali.",
+  "data_singkat": "500 perjalanan simulasi: jarak, jam sibuk, hujan, dan waktu tempuh",
+  "ringkas": "Buat 500 perjalanan simulasi, pisahkan data latih dan uji, cari koefisien dengan kuadrat terkecil, lalu ukur melesetnya di data uji.",
+  "alur": [
+   "data perjalanan",
+   "latih / uji",
+   "kuadrat terkecil",
+   "ETA ± rentang"
+  ],
+  "asumsi": [
+   [
+    "Hubungan dianggap lurus.",
+    "Setiap km menambah waktu yang sama. Di kota nyata, macet membuat hubungannya tidak lurus."
+   ],
+   [
+    "Pengaruh faktor dianggap terpisah.",
+    "Hujan saat jam sibuk mungkin lebih parah dari jumlah keduanya. Itu butuh suku interaksi."
+   ],
+   [
+    "Galat acak dan seragam.",
+    "Rentang ±7 menit diasumsikan sama untuk perjalanan 2 km dan 20 km."
+   ],
+   [
+    "Masa depan mirip masa lalu.",
+    "Jalan baru ditutup atau ada acara besar? Data lama tidak tahu."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Siapkan data perjalanan sebelumnya",
+    "isi": "<p>Aturan rahasianya: 3 menit awal, 2,1 menit per km, +9 menit saat jam sibuk, +5 menit saat hujan, ditambah gangguan acak sekitar 3 menit. Model nanti tidak diberi tahu aturan ini. Langkah ini belum mencetak apa pun.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "Pisahkan data latih dan data uji",
+    "isi": "<p>80% perjalanan dipakai untuk mencari garis (data latih). 20% sisanya disimpan untuk menguji (data uji). Ini seperti ujian dengan soal yang belum pernah dilihat: kalau model hanya diuji dengan data yang sudah ia pelajari, nilainya terlihat lebih bagus dari kenyataan. Langkah ini juga belum mencetak apa pun.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "ml",
+    "judul": "Cari garis terbaik dengan kuadrat terkecil",
+    "isi": "<p><code>LinearRegression</code> menghitung intersep dan koefisien yang membuat jumlah kuadrat galat di data latih paling kecil.</p>",
+    "keluaran": "intersep: 3.1\nkoefisien: {'jarak': 2.1, 'sibuk': 8.7, 'hujan': 5.4}",
+    "baca": "<p><b>Cara membacanya.</b> Model menemukan kembali aturan rahasianya dengan cukup dekat: waktu awal 3,1 menit (aslinya 3), 2,1 menit per km (sama), +8,7 menit saat jam sibuk (aslinya 9), dan +5,4 menit saat hujan (aslinya 5). Selisih kecil itu muncul karena gangguan acak di data.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "Ukur ketepatan dan tebak perjalananmu",
+    "isi": "<p>Kita hitung rata-rata besar meleset di data uji (MAE), lalu menebak satu perjalanan baru beserta rentang 95%-nya.</p>",
+    "keluaran": "Rata-rata meleset (MAE): 2.7 menit\n8,5 km, jam sibuk, tidak hujan: 30 menit (±7)",
+    "baca": "<p><b>Cara membacanya.</b> Di perjalanan yang belum pernah dilihat model, tebakannya rata-rata meleset 2,7 menit. Perjalanan 8,5 km di jam sibuk tanpa hujan ditebak 30 menit, dengan rentang sekitar ±7 menit.</p>"
+   }
+  ],
+  "hasil": "<p>Model menemukan kembali aturan rahasianya: <b>2,1 menit per km</b>, +8,7 menit saat jam sibuk (aslinya 9), +5,4 saat hujan (aslinya 5). Di data uji rata-rata melesetnya <b>2,7 menit</b>. Perjalanan 8,5 km di jam sibuk ditebak <b>30 menit (±7)</b>.</p><p>Coba hapus kolom <code>sibuk</code> dan <code>hujan</code> dari <code>X</code>. MAE-nya akan naik, karena model tidak lagi tahu tentang jam sibuk dan hujan.</p>",
+  "keluaran_penuh": "intersep: 3.1\nkoefisien: {'jarak': 2.1, 'sibuk': 8.7, 'hujan': 5.4}\nRata-rata meleset (MAE): 2.7 menit\n8,5 km, jam sibuk, tidak hujan: 30 menit (±7)",
+  "waktu": "1,0",
+  "grafik": null
+ }
+}

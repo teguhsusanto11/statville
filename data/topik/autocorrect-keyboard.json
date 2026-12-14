@@ -1,0 +1,349 @@
+{
+ "template": "standar",
+ "no": 21,
+ "judul": "Bagaimana keyboard HP membetulkan salah ketikmu?",
+ "bidang": "Linguistik",
+ "konsep": "Jarak edit (Levenshtein) + frekuensi kata + letak tombol",
+ "title": "Bagaimana Keyboard HP Membetulkan Salah Ketikmu?",
+ "desc": "Bagaimana keyboard HP tahu \"bsok\" maksudnya \"besok\"? Dijelaskan pelan-pelan lewat jarak edit, frekuensi kata, dan letak tombol.",
+ "sumber": "Damerau, F. J. (1964). A technique for computer detection and correction of spelling errors. Levenshtein, V. I. (1965/1966). Binary codes capable of correcting deletions, insertions, and reversals. Kamus dan frekuensi di halaman ini adalah ilustrasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Kamu mengetik \"bsok\", dan keyboard <span class=\"hl\">langsung tahu maksudmu</span>.",
+   "cerita": "<p>Kamu membalas chat sambil berjalan: \"bsok aku ke kampus\". Belum sempat kamu sadar, keyboard sudah menggantinya menjadi \"besok\". \"kamy\" menjadi \"kamu\", \"rumsh\" menjadi \"rumah\". Tapi kadang keyboard malah mengganti kata yang sudah benar menjadi kata lain yang memalukan.</p>\n<p>Bagaimana keyboard menebak kata yang kamu maksud? Dan kenapa tebakannya kadang keliru?</p>",
+   "hero_svg": "<g class=\"ink\"><rect height=\"180\" rx=\"16\" width=\"420\" x=\"70\" y=\"200\"></rect></g>\n<g class=\"ink thin\"><path d=\"M90 230 h380 M90 270 h380 M90 310 h380 M110 350 h340\"></path><path d=\"M128 220 v95 M166 220 v95 M204 220 v95 M242 220 v95 M280 220 v95 M318 220 v95 M356 220 v95 M394 220 v95 M432 220 v95\"></path></g>\n<g class=\"acc\"><path d=\"M250 110 C 290 80 330 80 360 110\"></path></g>\n<text class=\"hand\" x=\"190\" y=\"140\">bsok</text><text class=\"hand acc-t\" x=\"380\" y=\"140\">besok</text><text class=\"hand sm\" text-anchor=\"middle\" x=\"300\" y=\"70\">+1 huruf</text>",
+   "hero_alt": "Sketsa: keyboard HP dan kata bsok berubah menjadi besok",
+   "stats": [
+    [
+     "80%",
+     "lebih salah ketik ternyata hanya satu kesalahan: kurang, lebih, salah, atau tertukar satu huruf",
+     "Damerau, 1964"
+    ],
+    [
+     "1965",
+     "tahun Vladimir Levenshtein merumuskan jarak edit antara dua kata",
+     "Levenshtein, 1965"
+    ],
+    [
+     "9 dari 10",
+     "typo yang berhasil dibetulkan oleh autocorrect mini di bagian 2",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana menebak kata yang dimaksud dari ketikan yang salah?",
+   "lead": "Jari di layar kecil sering meleset. Kebanyakan salah ketik hanya satu kesalahan kecil: satu huruf kurang, lebih, salah, atau tertukar. Keyboard memanfaatkan pola ini.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Dari ketikan \"bsok\", ada banyak kata yang mungkin dimaksud: \"besok\", \"bosok\", \"busuk\", bahkan \"blok\". Keyboard harus memilih satu, dalam sekejap, sebelum kamu mengetik kata berikutnya.</p>\n<p>Untuk memilih, keyboard butuh tiga jawaban: kata mana yang cukup dekat dengan ketikanmu, kata mana yang paling sering dipakai orang, dan kesalahan jari mana yang paling mungkin terjadi.</p>\n<p class=\"note\">Keyboard sungguhan juga melihat kata sebelumnya dan gaya ketikmu sendiri. Halaman ini menjelaskan prinsip umumnya secara sederhana.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana mengukur seberapa dekat dua kata?",
+     "t1"
+    ],
+    [
+     "Kalau ada beberapa kata yang sama dekatnya, mana yang dipilih?",
+     "t2"
+    ],
+    [
+     "Kenapa letak tombol di keyboard ikut diperhitungkan?",
+     "t3"
+    ],
+    [
+     "Bagaimana semua petunjuk digabung menjadi satu keputusan?",
+     "t4"
+    ],
+    [
+     "Kapan keyboard sebaiknya tidak langsung mengganti?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari membaca pesan nenek",
+   "lead": "Kita belum memakai rumus. Bayangkan nenekmu baru belajar chat, mengetik dengan jari besar di layar kecil, dan mengirim pesan: \"nanti mlm mkan dsini ya\".",
+   "langkah": [
+    {
+     "label": "Dekat",
+     "judul": "Kata yang dimaksud biasanya hanya beda sedikit",
+     "isi": "<p>Kamu langsung paham \"mlm\" adalah \"malam\", \"mkan\" adalah \"makan\", dan \"dsini\" adalah \"di sini\". Kamu tidak berpikir \"mkan\" maksudnya \"mobil\", karena terlalu jauh berbeda. Tanpa sadar, kamu menghitung berapa huruf yang harus diubah supaya ketikan nenek menjadi kata yang kamu kenal.</p>\n<p>Keyboard melakukan hal yang sama. Banyaknya perubahan kecil (hapus satu huruf, sisipkan satu huruf, ganti satu huruf, atau tukar dua huruf bersebelahan) yang dibutuhkan untuk mengubah satu kata menjadi kata lain disebut <b>jarak edit</b>. \"bsok\" ke \"besok\" berjarak 1: cukup sisipkan satu \"e\".</p>",
+     "tanya": [
+      "kenapa hanya mencari yang berjarak 1 atau 2?",
+      "Karena kebanyakan salah ketik memang hanya satu kesalahan. Kata yang berjarak 3 atau lebih jarang sekali menjadi maksud sebenarnya, dan mencarinya membuang waktu."
+     ]
+    },
+    {
+     "label": "Sering dipakai",
+     "judul": "Kalau sama dekatnya, pilih yang lebih sering dipakai",
+     "isi": "<p>\"bsok\" juga berjarak 1 dari \"bosok\", nama sebuah desa. Kenapa kamu tetap membaca \"besok\"? Karena \"besok\" dipakai orang ribuan kali lebih sering daripada \"bosok\". Nenek jauh lebih mungkin menulis tentang besok daripada tentang desa Bosok.</p>\n<p>Keyboard tahu seberapa sering setiap kata dipakai dari jutaan pesan. Kata yang lebih sering dipakai diberi peluang awal yang lebih besar.</p>",
+     "tanya": [
+      "berarti kata yang jarang dipakai akan selalu kalah?",
+      "Sering kali, ya. Itulah sebabnya nama orang, istilah daerah, atau kata gaul baru kadang diganti keyboard menjadi kata yang lebih umum. Keyboard modern belajar dari ketikanmu sendiri supaya hal ini berkurang."
+     ]
+    },
+    {
+     "label": "Tombol tetangga",
+     "judul": "Jari lebih sering meleset ke tombol sebelah",
+     "isi": "<p>Kalau nenek mengetik \"kamy\", kemungkinan besar maksudnya \"kamu\", karena di keyboard tombol Y tepat di sebelah U. Jari besar mudah meleset satu tombol ke samping. Sebaliknya, salah tekan dari U ke P yang jauh jarang terjadi.</p>\n<p>Jadi salah ketik ke tombol tetangga diberi bobot lebih besar daripada salah ketik ke tombol yang jauh.</p>",
+     "tanya": [
+      "apakah keyboard tahu letak jariku persisnya?",
+      "Keyboard sungguhan memang mencatat titik sentuhanmu, bukan hanya hurufnya. Kalau kamu menyentuh pinggir tombol Y yang dekat ke U, keyboard tahu kemungkinan besar kamu bermaksud U."
+     ]
+    },
+    {
+     "label": "Menggabung",
+     "judul": "Gabungkan: seberapa sering dipakai dikali seberapa mungkin salah ketiknya",
+     "isi": "<p>Untuk setiap kata yang dekat, keyboard menghitung skor: seberapa sering kata itu dipakai, dikali seberapa mungkin kata itu berubah menjadi ketikanmu karena jari meleset. Kata dengan skor tertinggi menang.</p>\n<p>Ini cara berpikir yang sama dengan filter spam di topik 02: dugaan awal (seberapa sering kata dipakai) dikali bukti (seberapa cocok salah ketiknya).</p>",
+     "tanya": [
+      "kenapa dikali, bukan dijumlah?",
+      "Karena keduanya harus sama-sama masuk akal. Kata yang sangat sering dipakai tapi butuh kesalahan jari yang mustahil, atau kesalahan jari yang wajar tapi kata yang hampir tidak pernah dipakai, sama-sama mendapat skor kecil."
+     ]
+    },
+    {
+     "label": "Ragu",
+     "judul": "Kalau skornya mirip, tawarkan pilihan",
+     "isi": "<p>Kadang dua kata skornya hampir sama. \"mkan\" bisa \"makan\", bisa juga \"kan\". Mengganti otomatis dalam keadaan ragu berisiko memalukan. Keyboard yang baik akan menampilkan beberapa pilihan di atas tombol, dan membiarkanmu memilih.</p>",
+     "tanya": [
+      "bagaimana kalau aku salah ketik menjadi kata lain yang benar, misalnya \"lagu\" padahal maksudku \"lagi\"?",
+      "Itu jenis kesalahan yang sulit. Karena \"lagu\" ada di kamus, cara di halaman ini tidak akan membetulkannya. Untuk itu keyboard perlu melihat kata-kata di sekitarnya, misalnya \"aku lagu di jalan\" tidak masuk akal."
+     ]
+    }
+   ],
+   "perlu": "<p>Mencocokkan ketikan dengan kamus saja tidak cukup, karena satu ketikan bisa dekat dengan banyak kata. Menggabungkan jarak edit, frekuensi kata, dan letak tombol memberi cara yang adil dan cepat untuk memilih kata yang paling mungkin dimaksud, dalam waktu yang lebih singkat dari satu kedipan.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita pesan nenek tadi punya nama resmi di statistika dan linguistik: jarak edit Levenshtein, frekuensi kata, peluang awal, model kesalahan, dan Teorema Bayes.",
+   "istilah": [
+    [
+     "Banyak perubahan kecil antara dua kata",
+     "jarak edit (Levenshtein, Damerau)",
+     "d"
+    ],
+    [
+     "Kata yang berjarak dekat",
+     "kandidat",
+     "w"
+    ],
+    [
+     "Seberapa sering kata dipakai",
+     "frekuensi relatif, peluang awal",
+     "P(w)"
+    ],
+    [
+     "Seberapa mungkin kata w berubah menjadi ketikanmu",
+     "model kesalahan",
+     "P(ketikan | w)"
+    ],
+    [
+     "Menggabungkan dugaan awal dan bukti",
+     "Teorema Bayes",
+     "–"
+    ],
+    [
+     "Salah ketik yang menjadi kata lain yang benar",
+     "real-word error",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Empat jenis perubahan kecil",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink thin\"><rect x=\"30\" y=\"40\" width=\"190\" height=\"100\" rx=\"10\"/><rect x=\"240\" y=\"40\" width=\"190\" height=\"100\" rx=\"10\"/><rect x=\"30\" y=\"160\" width=\"190\" height=\"100\" rx=\"10\"/><rect x=\"240\" y=\"160\" width=\"190\" height=\"100\" rx=\"10\"/></g>\n<text x=\"125\" y=\"80\" class=\"hand sm\" text-anchor=\"middle\">sisip</text><text x=\"125\" y=\"115\" class=\"hand sm acc-t\" text-anchor=\"middle\">bsok → besok</text>\n<text x=\"335\" y=\"80\" class=\"hand sm\" text-anchor=\"middle\">hapus</text><text x=\"335\" y=\"115\" class=\"hand sm acc-t\" text-anchor=\"middle\">kampuss → kampus</text>\n<text x=\"125\" y=\"200\" class=\"hand sm\" text-anchor=\"middle\">ganti</text><text x=\"125\" y=\"235\" class=\"hand sm acc-t\" text-anchor=\"middle\">kamy → kamu</text>\n<text x=\"335\" y=\"200\" class=\"hand sm\" text-anchor=\"middle\">tukar</text><text x=\"335\" y=\"235\" class=\"hand sm acc-t\" text-anchor=\"middle\">bkuu → buku</text></svg></div>",
+     "ket": "Hapus, sisip, ganti, dan tukar huruf bersebelahan. Jarak edit adalah jumlah paling sedikit dari perubahan-perubahan ini untuk mengubah satu kata menjadi kata lain."
+    }
+   ],
+   "rumus": [
+    [
+     "Jarak edit",
+     "\\[ d(i,j) = \\min\\big(d(i{-}1,j)+1,\\; d(i,j{-}1)+1,\\; d(i{-}1,j{-}1)+[a_i \\ne b_j]\\big) \\]",
+     "<p>Jarak antara i huruf pertama kata a dan j huruf pertama kata b dihitung dari tiga kemungkinan langkah terakhir: hapus, sisip, atau ganti (gratis kalau hurufnya sama). Tabel kecil ini diisi dari kiri atas ke kanan bawah. Contoh: d(\"bsok\", \"besok\") = 1.</p>"
+    ],
+    [
+     "Peluang awal dari frekuensi",
+     "\\[ P(w) = \\frac{\\text{banyak kemunculan } w}{\\text{total kata}} \\]",
+     "<p>Di kamus mini demo bagian 05 ada 113 kata: \"besok\" muncul 6 kali (P ≈ 5,3%), \"bosok\" hanya 1 kali (P ≈ 0,9%).</p>"
+    ],
+    [
+     "Skor kandidat",
+     "\\[ \\text{skor}(w) = P(w) \\times P(\\text{ketikan} \\mid w) \\]",
+     "<p>Di demo, P(ketikan | w) disederhanakan menjadi bobot: 3 kalau salah ketiknya ke tombol tetangga, 1 kalau tidak. Contoh: \"kamy\" → \"kamu\" mendapat bobot 3, karena Y bersebelahan dengan U.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Hanya kata di kamus yang bisa menjadi tebakan.",
+     "Nama orang, kata daerah, dan kata gaul baru bisa diganti menjadi kata yang lebih umum."
+    ],
+    [
+     "Setiap kata dinilai sendiri.",
+     "Tanpa melihat kata sebelumnya, \"aku lagu di jalan\" tidak dibetulkan karena \"lagu\" ada di kamus."
+    ],
+    [
+     "Frekuensi dari kamus kecil.",
+     "Kamus mini kita dari beberapa kalimat saja, sehingga frekuensinya kasar. Keyboard sungguhan memakai jutaan kalimat."
+    ],
+    [
+     "Bobot tombol disederhanakan.",
+     "Keyboard sungguhan memakai titik sentuh persis dan kebiasaan jarimu sendiri."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Coba autocorrect mini",
+   "lead": "Ketik kata yang salah, atau klik salah satu contoh. Kamus mini berisi sekitar 60 kata sehari-hari beserta frekuensinya. Tabel menunjukkan kandidat teratas beserta skornya.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><input aria-label=\"Ketik kata\" autocapitalize=\"off\" autocomplete=\"off\" class=\"txt\" id=\"w\" spellcheck=\"false\" value=\"bsok\"/>\n<div class=\"chips\" id=\"ex\"></div><div class=\"verdict hm\" id=\"dv\"><div class=\"n\" id=\"dvn\">–</div><div id=\"dvt\"></div></div></div>\n<div class=\"card\"><h3>Kandidat teratas</h3><div class=\"scroll\"><table id=\"tb\"></table></div></div></div>",
+   "coba": [
+    [
+     "Ketik bsok.",
+     "Ada dua kata berjarak 1: besok dan bosok. Mana yang menang, dan dengan selisih berapa?",
+     "<p>besok menang dengan skor sekitar 53, jauh di atas bosok yang hanya sekitar 9. Bobot tombol keduanya sama, jadi yang membedakan hanyalah seberapa sering kata itu dipakai.</p><p><b>Artinya:</b> kalau dua kata sama dekatnya, frekuensi pemakaian yang menentukan. Inilah peluang awal dalam Teorema Bayes.</p>"
+    ],
+    [
+     "Ketik kamy, lalu kamj.",
+     "Kenapa kamu menang dengan skor yang lebih tinggi dari besok tadi?",
+     "<p>Keduanya menjadi kamu dengan skor sekitar 80. Bobot tombolnya 3×, karena Y dan J sama-sama bersebelahan dengan U di keyboard.</p><p><b>Artinya:</b> salah ketik yang mudah terjadi secara fisik dipercaya lebih kuat. Keyboard tidak hanya bertanya \"kata apa yang dekat\", tapi juga \"bagaimana jarimu bisa meleset\".</p>"
+    ],
+    [
+     "Klik contoh makn.",
+     "Kandidatnya makan dan main. Apakah selisih skornya besar?",
+     "<p>makan menang dengan skor sekitar 35, tapi main tidak jauh di belakang, sekitar 27. main mendapat bobot tombol 3× karena K dan I bersebelahan, sedangkan makan lebih sering dipakai.</p><p><b>Artinya:</b> ketika skornya mirip, mengganti otomatis berisiko salah. Di kode Python bagian 07 dengan kamus yang sedikit berbeda, \"makn\" justru menjadi \"main\". Dalam keadaan ragu, keyboard sebaiknya menawarkan pilihan.</p>"
+    ],
+    [
+     "Ketik bosok, lalu ketik lagu.",
+     "Kedua kata itu mungkin salah ketik. Apakah keyboard membetulkannya?",
+     "<p>Tidak. Keduanya ada di kamus, jadi dianggap sudah benar.</p><p><b>Artinya:</b> cara ini hanya bisa membetulkan ketikan yang tidak ada di kamus. Salah ketik yang kebetulan menjadi kata lain yang benar, seperti \"lagu\" untuk \"lagi\", butuh petunjuk dari kata-kata di sekitarnya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke \"bsok\" yang berubah menjadi \"besok\". Keyboard mencari kata yang hanya beda satu atau dua huruf, lalu memilih yang paling sering dipakai orang dan paling mungkin terjadi karena jarimu meleset. Karena itu kata yang jarang dipakai, seperti nama temanmu atau kata daerah, kadang malah diganti. Tambahkan kata-kata itu ke kamus pribadi keyboardmu, dan periksa lagi pesan penting sebelum menekan kirim.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Jarak edit mengukur seberapa dekat dua kata",
+     "Hitung perubahan kecil paling sedikit: hapus, sisip, ganti, atau tukar."
+    ],
+    [
+     "Frekuensi adalah peluang awal",
+     "Kalau sama dekatnya, kata yang lebih sering dipakai menang."
+    ],
+    [
+     "Letak tombol adalah bukti",
+     "Salah ketik ke tombol tetangga lebih mungkin, jadi diberi bobot lebih besar."
+    ],
+    [
+     "Skor mirip berarti ragu",
+     "Keyboard yang baik menawarkan pilihan daripada langsung mengganti."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🔎 Mesin pencari",
+     "\"Mungkin maksud Anda…\" saat kamu salah ketik."
+    ],
+    [
+     "🧬 DNA",
+     "Mengukur kemiripan dua urutan gen."
+    ],
+    [
+     "📇 Data pelanggan",
+     "Menggabungkan nama yang sama tetapi ejaannya beda."
+    ],
+    [
+     "🗺️ Alamat",
+     "Mencocokkan alamat yang diketik berantakan."
+    ],
+    [
+     "📄 Plagiarisme",
+     "Membandingkan dua dokumen kata demi kata."
+    ],
+    [
+     "🎤 Pengenal suara",
+     "Menilai seberapa banyak kata yang salah ditangkap."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan dengan keyboardmu",
+   "lakukan": [
+    "Tambahkan nama dan istilah yang sering kamu pakai ke kamus pribadi.",
+    "Periksa pesan penting sebelum dikirim, terutama nama orang.",
+    "Pilih saran di atas keyboard jika ragu, bukan membiarkannya otomatis.",
+    "Matikan autocorrect untuk bahasa campuran jika terlalu sering salah."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_21_autocorrect.py",
+  "h1": "Bangun <span class=\"hl\">autocorrect</span> dengan jarak edit",
+  "sub": "Buat kamus dari kumpulan pesan, cari semua kata yang berjarak 1-2 edit dari ketikanmu, lalu timbang dengan seberapa sering kata dipakai dan letak tombolnya.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana menebak kata yang dimaksud dari ketikan yang salah? Sekarang kita buat sendiri, secara sederhana, autocorrect dari kamus kecil, jarak edit, dan bobot tombol tetangga, lalu mengujinya dengan 10 salah ketik.",
+  "sederhana": "Keyboard sungguhan belajar dari miliaran kalimat, melihat kata sebelumnya, dan menyesuaikan dengan gaya ketikmu. Kamus kita 60 kata dari tujuh baris pesan.",
+  "alat": [
+   [
+    "re, collections.Counter",
+    "memecah teks dan menghitung kata (bawaan Python)"
+   ]
+  ],
+  "data": "Tujuh baris pesan sehari-hari diketik langsung di kode. Ada kata \"bosok\" (nama desa) supaya kita bisa melihat kenapa \"bsok\" tetap jadi \"besok\".",
+  "data_singkat": "tujuh baris pesan sehari-hari yang diketik langsung di kode",
+  "ringkas": "Bangun kamus dan frekuensi dari beberapa kalimat, buat semua kandidat berjarak 1 edit, beri bobot tombol tetangga, lalu pilih skor tertinggi.",
+  "alur": [
+   "kata typo",
+   "kandidat edit",
+   "frekuensi",
+   "letak tombol",
+   "koreksi"
+  ],
+  "asumsi": [
+   [
+    "Tanpa konteks kalimat.",
+    "\"makn bareng\" seharusnya jadi makan; model yang melihat kata sekitar akan tahu."
+   ],
+   [
+    "Kamus kecil.",
+    "Frekuensi dari tujuh baris mudah bias. Kamus nyata dari jutaan pesan."
+   ],
+   [
+    "Bobot tombol sederhana.",
+    "Hanya tetangga langsung di QWERTY yang diberi bobot."
+   ],
+   [
+    "Hanya edit 1-2.",
+    "Typo yang lebih parah tidak bisa dibetulkan."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Kamus = kata unik, frekuensi = seberapa sering dipakai. \"besok\" muncul 6 kali, \"bosok\" hanya sekali.</p>",
+    "keluaran": "Ukuran kamus: 60 kata | 5 terbanyak: [('besok', 6), ('aku', 6), ('lagi', 5), ('buku', 4), ('kamu', 3)]",
+    "baca": "<p><b>Cara membacanya.</b> Kamus berisi 60 kata. \"besok\" dan \"aku\" paling sering muncul, masing-masing 6 kali.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Satu edit = hapus, tukar dua huruf bersebelahan, ganti, atau sisipkan satu huruf. Kata 5 huruf punya ratusan kandidat edit-1; hanya yang ada di kamus yang dipakai.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Salah tekan tombol tetangga (misalnya y dan u) lebih mungkin daripada tombol jauh, jadi diberi bobot 3×.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Skor = P(kata) × bobot salah ketik. Kata dengan skor tertinggi menang. Coba 10 kata typo.</p>",
+    "keluaran": "  kandidat 'bsok': {'besok': 63.8, 'bosok': 10.6}\n  kandidat 'makn': {'main': 31.9, 'makan': 21.3}\n\nHasil: {'bsok': 'besok', 'kamy': 'kamu', 'rumsh': 'rumah', 'makn': 'main', 'bkuu': 'buku', 'sampau': 'sampai', 'lgi': 'lagi', 'kampuss': 'kampus', 'jngan': 'jangan', 'trima': 'terima'}\nKetepatan: 9/10",
+    "baca": "<p><b>Cara membacanya.</b> \"bsok\" menjadi besok (skor 63,8) bukan bosok (10,6). Ketepatan 9 dari 10. Yang gagal: \"makn\" menjadi main (31,9), bukan makan (21,3), karena main mendapat bobot tombol tetangga dan sama-sama berjarak 1. Kegagalan ini sengaja ditampilkan, karena di kamus sekecil ini selisih frekuensi tidak cukup untuk mengalahkan bobot tombol.</p>"
+   }
+  ],
+  "hasil": "<p>\"bsok\" menjadi <b>besok</b> (skor 63,8) bukan bosok (10,6), karena besok jauh lebih sering dipakai. Ketepatan <b>9 dari 10</b>. Yang gagal: \"makn\" menjadi <b>main</b>, bukan makan, karena main lebih sering di kamus kecil kita dan sama-sama berjarak 1 edit. Kegagalan ini sengaja ditampilkan.</p>",
+  "keluaran_penuh": "Ukuran kamus: 60 kata | 5 terbanyak: [('besok', 6), ('aku', 6), ('lagi', 5), ('buku', 4), ('kamu', 3)]\n  kandidat 'bsok': {'besok': 63.8, 'bosok': 10.6}\n  kandidat 'makn': {'main': 31.9, 'makan': 21.3}\n\nHasil: {'bsok': 'besok', 'kamy': 'kamu', 'rumsh': 'rumah', 'makn': 'main', 'bkuu': 'buku', 'sampau': 'sampai', 'lgi': 'lagi', 'kampuss': 'kampus', 'jngan': 'jangan', 'trima': 'terima'}\nKetepatan: 9/10",
+  "waktu": "0,1",
+  "grafik": null
+ }
+}

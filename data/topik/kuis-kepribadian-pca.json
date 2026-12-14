@@ -1,0 +1,367 @@
+{
+ "template": "standar",
+ "no": 24,
+ "judul": "Bagaimana kuis kepribadian meringkas banyak jawaban jadi beberapa sifat?",
+ "bidang": "Psikologi (psikometri)",
+ "konsep": "Analisis komponen utama (PCA) dan variansi terjelaskan",
+ "title": "Bagaimana Kuis Kepribadian Meringkas Banyak Jawaban Jadi Beberapa Sifat?",
+ "desc": "Bagaimana belasan jawaban kuis kepribadian diringkas menjadi beberapa sifat saja? Dijelaskan pelan-pelan lewat korelasi dan analisis komponen utama (PCA).",
+ "sumber": "Pearson, K. (1901). On lines and planes of closest fit to systems of points in space. Model Big Five: literatur psikologi kepribadian. Soal dan bobot di halaman ini adalah ilustrasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Lima belas pertanyaan, lalu hasilnya hanya <span class=\"hl\">tiga sifat</span>.",
+   "cerita": "<p>Temanmu membagikan kuis kepribadian di media sosial. Kamu menjawab belasan pertanyaan: \"Mudah ngobrol dengan orang baru?\", \"Kamar selalu rapi?\", \"Sering overthinking sebelum tidur?\". Di akhir, hasilnya ringkas: \"Kamu ekstrovert, teratur, dan cukup tenang.\"</p>\n<p>Kenapa belasan jawaban bisa diringkas menjadi hanya beberapa sifat? Dan dari mana pembuat kuis tahu pertanyaan mana yang mengukur sifat apa?</p>",
+   "hero_svg": "<g class=\"ink thin\"><path d=\"M60 60 H230 M60 100 H210 M60 140 H230 M60 180 H200 M60 220 H225 M60 260 H215 M60 300 H230\"></path><circle cx=\"250\" cy=\"60\" r=\"6\"></circle><circle cx=\"250\" cy=\"100\" r=\"6\"></circle><circle cx=\"250\" cy=\"140\" r=\"6\"></circle><circle cx=\"250\" cy=\"180\" r=\"6\"></circle><circle cx=\"250\" cy=\"220\" r=\"6\"></circle><circle cx=\"250\" cy=\"260\" r=\"6\"></circle><circle cx=\"250\" cy=\"300\" r=\"6\"></circle></g>\n<g class=\"ink\"><rect height=\"70\" rx=\"14\" width=\"150\" x=\"360\" y=\"40\"></rect><rect height=\"70\" rx=\"14\" width=\"150\" x=\"360\" y=\"150\"></rect><rect height=\"70\" rx=\"14\" width=\"150\" x=\"360\" y=\"260\"></rect></g>\n<g class=\"acc\"><path d=\"M260 60 C 310 60 320 75 355 75 M260 140 C 310 140 320 80 355 80 M260 100 C 300 100 320 180 355 185 M260 220 C 300 220 330 290 355 295\"></path></g>\n<text class=\"hand sm\" text-anchor=\"middle\" x=\"435\" y=\"82\">ekstrovert</text><text class=\"hand sm\" text-anchor=\"middle\" x=\"435\" y=\"192\">teratur</text><text class=\"hand sm\" text-anchor=\"middle\" x=\"435\" y=\"302\">cemas</text>",
+   "hero_alt": "Sketsa: daftar pertanyaan dengan centang yang dikelompokkan ke tiga wadah sifat",
+   "stats": [
+    [
+     "1901",
+     "tahun Karl Pearson memperkenalkan ide komponen utama",
+     "Pearson, 1901"
+    ],
+    [
+     "5 sifat",
+     "model kepribadian \"Big Five\" yang paling banyak dipakai psikologi, ditemukan lewat analisis faktor",
+     "Psikologi kepribadian"
+    ],
+    [
+     "65%",
+     "variasi 15 jawaban yang tertangkap 3 komponen saja di simulasi bagian 2",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana meringkas banyak jawaban menjadi beberapa angka, tanpa kehilangan banyak informasi?",
+   "lead": "Sifat seperti \"ekstrovert\" tidak bisa diukur langsung seperti tinggi badan. Karena itu psikologi mengukurnya lewat banyak pertanyaan yang menanyakan hal serupa dari berbagai sisi.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Kalau ada 15 pertanyaan, setiap orang punya 15 angka jawaban. Terlalu banyak untuk dibaca dan dibandingkan. Tapi kita curiga 15 angka itu tidak benar-benar berdiri sendiri: orang yang suka ngobrol dengan orang baru biasanya juga senang di keramaian. Jawaban-jawaban itu bergerak bersama.</p>\n<p>Pertanyaannya: bagaimana menemukan kelompok pertanyaan yang bergerak bersama, berapa banyak kelompok yang sebenarnya ada, dan bagaimana meringkas jawaban setiap orang menjadi beberapa skor sifat?</p>\n<p class=\"note\">Kuis viral di media sosial bukan tes psikologi resmi. Halaman ini menjelaskan cara meringkas jawaban, bukan cara mendiagnosis kepribadian.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa kuis menanyakan hal yang mirip berkali-kali?",
+     "t1"
+    ],
+    [
+     "Bagaimana tahu jawaban mana yang bergerak bersama?",
+     "t2"
+    ],
+    [
+     "Bagaimana banyak pertanyaan digabung menjadi satu sifat?",
+     "t3"
+    ],
+    [
+     "Berapa sifat yang sebenarnya ada?",
+     "t4"
+    ],
+    [
+     "Siapa yang memberi nama \"ekstrovert\" pada sifat itu?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari nilai rapor",
+   "lead": "Kita belum memakai rumus. Bayangkan rapor sekolahmu, dengan nilai untuk belasan mata pelajaran.",
+   "langkah": [
+    {
+     "label": "Banyak sisi",
+     "judul": "Satu kemampuan diukur lewat banyak pelajaran",
+     "isi": "<p>Tidak ada pelajaran bernama \"kemampuan berhitung\". Yang ada Matematika, Fisika, dan Kimia. Tapi kalau dilihat dari banyak siswa, ketiganya sering naik-turun bersama: yang nilai Matematikanya tinggi, biasanya Fisikanya juga tinggi.</p>\n<p>Kuis kepribadian sengaja dibuat begitu. \"Mudah ngobrol dengan orang baru\", \"Energi naik saat ramai\", dan \"Suka jadi pusat perhatian\" semuanya mengukur hal yang sama dari sisi berbeda. Menanyakan dari banyak sisi membuat hasilnya lebih stabil daripada satu pertanyaan saja.</p>",
+     "tanya": [
+      "kenapa ada pertanyaan yang dibalik, seperti \"Diam saja di grup chat\"?",
+      "Supaya orang yang asal menjawab \"setuju\" untuk semua pertanyaan ketahuan. Orang yang benar-benar ekstrovert akan setuju dengan \"mudah ngobrol\" tapi tidak setuju dengan \"diam saja di grup chat\"."
+     ]
+    },
+    {
+     "label": "Bergerak bersama",
+     "judul": "Cari pelajaran yang nilainya naik-turun bersama",
+     "isi": "<p>Kalau kamu melihat nilai ratusan siswa, kamu akan menemukan pola: Matematika, Fisika, dan Kimia bergerak bersama. Bahasa Indonesia, Bahasa Inggris, dan Sejarah juga bergerak bersama. Tapi nilai Matematika dan Sejarah hampir tidak berhubungan.</p>\n<p>Ukuran seberapa kompak dua hal naik-turun bersama disebut <b>korelasi</b>. Pertanyaan yang dibalik punya korelasi negatif: makin setuju dengan \"mudah ngobrol\", makin tidak setuju dengan \"diam di grup chat\".</p>",
+     "tanya": [
+      "bagaimana kalau ada ratusan pertanyaan?",
+      "Melihat korelasi satu per satu akan sangat melelahkan. Karena itu dipakai cara otomatis yang mencari kelompok-kelompok itu sekaligus, yang dibahas di langkah berikutnya."
+     ]
+    },
+    {
+     "label": "Arah gabungan",
+     "judul": "Gabungkan pelajaran yang bergerak bersama menjadi satu skor",
+     "isi": "<p>Daripada membaca nilai Matematika, Fisika, dan Kimia satu per satu, kamu bisa menjumlahkannya menjadi satu skor \"kemampuan eksakta\". Skor ini sudah menangkap sebagian besar informasi dari ketiganya, karena ketiganya memang bergerak bersama.</p>\n<p>Cara otomatis untuk ini disebut <b>analisis komponen utama (PCA)</b>. Ia mencari cara menggabungkan pertanyaan yang menangkap perbedaan antarorang sebanyak mungkin. Gabungan pertama disebut komponen 1. Lalu ia mencari gabungan kedua yang menangkap sisa perbedaan, dan tidak tumpang tindih dengan yang pertama. Begitu seterusnya.</p>",
+     "tanya": [
+      "apakah setiap pertanyaan dijumlahkan dengan bobot yang sama?",
+      "Tidak. PCA memberi bobot berbeda untuk setiap pertanyaan, disebut loading. Pertanyaan yang paling kuat mewakili sebuah sifat mendapat bobot terbesar, dan pertanyaan yang dibalik mendapat bobot negatif."
+     ]
+    },
+    {
+     "label": "Berapa sifat",
+     "judul": "Berhenti ketika gabungan berikutnya hampir tidak menangkap apa-apa",
+     "isi": "<p>Setiap komponen menangkap sebagian perbedaan antarorang. Di data simulasi kita, tiga komponen pertama masing-masing menangkap sekitar 22%, lalu komponen keempat tiba-tiba hanya 4%. Penurunan tajam ini tanda bahwa sebenarnya hanya ada tiga sifat. Sisanya hanya keragaman acak dalam menjawab.</p>",
+     "tanya": [
+      "bagaimana kalau tidak ada penurunan tajam?",
+      "Maka keputusan berapa sifat menjadi lebih sulit, dan peneliti memakai pertimbangan lain, misalnya apakah sifat-sifat itu masuk akal dan bisa diulang di kelompok orang lain."
+     ]
+    },
+    {
+     "label": "Nama",
+     "judul": "Nama sifat diberikan manusia",
+     "isi": "<p>PCA tidak tahu kata \"ekstrovert\". Ia hanya memberi tahu bahwa komponen 1 dibentuk terutama oleh \"Suka jadi pusat perhatian\", \"Mudah ngobrol dengan orang baru\", dan \"Energi naik saat ramai\". Manusialah yang melihat daftar itu lalu berkata, \"Ini seperti ekstroversi.\"</p>",
+     "tanya": [
+      "berarti nama sifat dalam kuis bisa asal-asalan?",
+      "Bisa, apalagi di kuis viral. Tes psikologi resmi melewati penelitian panjang untuk memastikan setiap sifat benar-benar terukur dengan konsisten."
+     ]
+    }
+   ],
+   "perlu": "<p>Belasan angka per orang terlalu banyak untuk dibaca, tapi sebagian besar angka itu saling berhubungan. PCA menemukan sendiri kelompok pertanyaan yang bergerak bersama, menunjukkan berapa banyak kelompok yang benar-benar ada, dan meringkas jawaban setiap orang menjadi beberapa skor, dengan kehilangan informasi sesedikit mungkin.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita nilai rapor tadi punya nama resmi di statistika dan psikologi: skala Likert, korelasi, analisis komponen utama, loading, dan variansi terjelaskan.",
+   "istilah": [
+    [
+     "Jawaban 1 sampai 5",
+     "skala Likert",
+     "–"
+    ],
+    [
+     "Pertanyaan yang dibalik",
+     "item terbalik (reverse-keyed)",
+     "–"
+    ],
+    [
+     "Seberapa kompak dua jawaban bergerak bersama",
+     "korelasi",
+     "r"
+    ],
+    [
+     "Gabungan pertanyaan yang menangkap perbedaan terbesar",
+     "komponen utama",
+     "K1, K2, …"
+    ],
+    [
+     "Bobot setiap pertanyaan dalam komponen",
+     "loading",
+     "w"
+    ],
+    [
+     "Bagian perbedaan yang ditangkap satu komponen",
+     "variansi terjelaskan",
+     "λₖ / Σλ"
+    ],
+    [
+     "Grafik untuk memilih jumlah komponen",
+     "scree plot",
+     "–"
+    ],
+    [
+     "Ilmu mengukur sifat psikologis",
+     "psikometri",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Awan titik lonjong dan arah utamanya",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink thin\"><path d=\"M40 260 H420 M40 260 V30\"/><circle cx=\"120\" cy=\"210\" r=\"4\"/><circle cx=\"150\" cy=\"180\" r=\"4\"/><circle cx=\"170\" cy=\"190\" r=\"4\"/><circle cx=\"200\" cy=\"150\" r=\"4\"/><circle cx=\"230\" cy=\"140\" r=\"4\"/><circle cx=\"250\" cy=\"120\" r=\"4\"/><circle cx=\"280\" cy=\"110\" r=\"4\"/><circle cx=\"310\" cy=\"80\" r=\"4\"/><circle cx=\"190\" cy=\"170\" r=\"4\"/><circle cx=\"260\" cy=\"100\" r=\"4\"/></g>\n<g class=\"acc\"><path d=\"M100 230 L340 60\"/><path d=\"M200 120 L240 180\" stroke-width=\"2\"/></g>\n<text x=\"345\" y=\"55\" class=\"hand sm acc-t\">komponen 1</text><text x=\"250\" y=\"200\" class=\"hand sm\">komponen 2</text><text x=\"230\" y=\"290\" class=\"hand sm\" text-anchor=\"middle\">soal A</text></svg></div>",
+     "ket": "Setiap titik adalah satu orang. Kalau dua jawaban bergerak bersama, titik-titiknya membentuk awan lonjong. Panah panjang adalah komponen utama pertama: arah tempat orang-orang paling berbeda satu sama lain."
+    }
+   ],
+   "rumus": [
+    [
+     "Standarkan jawaban",
+     "\\[ z_{ij} = \\frac{x_{ij} - \\bar{x}_j}{s_j} \\]",
+     "<p>Jawaban orang i untuk pertanyaan j dikurangi rata-rata pertanyaan itu, lalu dibagi simpangan bakunya. Dengan begitu setiap pertanyaan punya skala yang sama.</p>"
+    ],
+    [
+     "Skor komponen",
+     "\\[ K_1 = w_1 z_1 + w_2 z_2 + \\dots + w_{15} z_{15} \\]",
+     "<p>Skor sifat adalah jumlah jawaban yang dibobot loading. Di simulasi bagian 07: \"Suka jadi pusat perhatian\" berbobot +0,42 pada K1, sedangkan soal keteraturan berbobot hampir nol. PCA memilih bobot ini supaya variasi K1 di antara orang-orang sebesar mungkin.</p>"
+    ],
+    [
+     "Variansi terjelaskan",
+     "\\[ \\text{variansi terjelaskan}_k = \\frac{\\lambda_k}{\\lambda_1 + \\lambda_2 + \\dots + \\lambda_{15}} \\]",
+     "<p>λ<sub>k</sub> adalah besarnya variasi yang ditangkap komponen k. Di simulasi: 22,4%, 21,7%, 21,2%, lalu 3,8%. Tiga komponen pertama menjelaskan 65% dari seluruh variasi 15 pertanyaan.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Hubungan antarjawaban dianggap lurus.",
+     "PCA hanya menangkap pola naik-turun bersama yang lurus, bukan pola yang lebih rumit."
+    ],
+    [
+     "Jawaban dianggap jujur.",
+     "Orang bisa menjawab sesuai yang diinginkan, bukan sesuai dirinya. Soal terbalik hanya membantu sebagian."
+    ],
+    [
+     "Nama sifat adalah tafsiran.",
+     "PCA memberi kelompok pertanyaan. Arti dan nama sifat adalah tafsiran manusia."
+    ],
+    [
+     "Kuis bukan tes resmi.",
+     "Tes psikologi resmi diuji keandalannya pada banyak orang. Kuis viral biasanya tidak."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Isi kuis mini enam soal",
+   "lead": "Ada enam soal, dua untuk setiap sifat, dan satu dari setiap pasangan dibalik. Skormu dihitung seperti komponen PCA: jawaban yang dibobot loading, dengan 0 sebagai rata-rata.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><div class=\"quiz\" id=\"quiz\"></div></div>\n<div class=\"card\"><canvas aria-label=\"Skor tiga sifat\" height=\"280\" id=\"dC\" width=\"560\"></canvas><p class=\"small mute\">Skor 0 = rata-rata. Bobot (loading) diambil dari pola soal: + untuk soal searah, − untuk soal terbalik.</p></div></div>",
+   "coba": [
+    [
+     "Biarkan semua jawaban di 3.",
+     "Berapa skor ketiga sifatmu?",
+     "<p>Ketiganya 0.</p><p><b>Artinya:</b> skor dihitung dari selisih terhadap jawaban tengah. Skor 0 bukan berarti tidak punya sifat itu, tapi berada di tengah-tengah.</p>"
+    ],
+    [
+     "Jawab \"Mudah ngobrol dengan orang baru\" = 5 dan \"Diam saja di grup chat\" = 1.",
+     "Seberapa tinggi skor ekstroversimu?",
+     "<p>Ekstroversi naik ke +2,8. Kedua jawaban searah: setuju dengan soal biasa dan tidak setuju dengan soal terbalik. Karena soal terbalik berbobot negatif, keduanya sama-sama menambah skor.</p><p><b>Artinya:</b> loading negatif membalik arah soal terbalik secara otomatis, sehingga keduanya bisa dijumlahkan.</p>"
+    ],
+    [
+     "Sekarang jawab kedua soal itu = 5.",
+     "Kalau kamu setuju dengan dua pernyataan yang berlawanan, apa skor ekstroversimu?",
+     "<p>Kembali ke 0. Setuju dengan \"mudah ngobrol\" menambah skor, setuju dengan \"diam saja di grup chat\" menguranginya sama banyak.</p><p><b>Artinya:</b> soal terbalik menetralkan jawaban yang tidak konsisten. Inilah alasan kuis yang baik selalu punya soal terbalik.</p>"
+    ],
+    [
+     "Jawab semua enam soal = 5.",
+     "Kalau kamu \"setuju\" dengan semua pernyataan, kepribadian apa yang keluar?",
+     "<p>Semua skor 0. Tidak ada sifat yang menonjol.</p><p><b>Artinya:</b> orang yang asal setuju dengan semua pernyataan tidak akan mendapat hasil yang menonjol. Ini cara sederhana tapi efektif untuk mengurangi pengaruh kebiasaan menjawab \"setuju\" tanpa membaca.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke hasil kuis \"ekstrovert, teratur, cukup tenang\". Hasil itu adalah ringkasan dari belasan jawaban yang bergerak bersama, dengan bobot yang ditemukan lewat cara seperti PCA, lalu diberi nama oleh manusia. Ringkasan ini bisa menarik untuk mengenal diri, tapi kuis viral bukan tes psikologi resmi. Jangan memakai hasilnya untuk menilai dirimu atau orang lain secara serius.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Banyak pertanyaan, sedikit sifat",
+     "Pertanyaan yang mengukur sifat yang sama bergerak bersama, terlihat dari korelasinya."
+    ],
+    [
+     "PCA menemukan gabungan terbaik",
+     "Komponen utama adalah gabungan pertanyaan yang menangkap perbedaan antarorang sebanyak mungkin."
+    ],
+    [
+     "Variansi terjelaskan menunjukkan berapa sifat",
+     "Kalau komponen berikutnya tiba-tiba hanya menangkap sedikit, berhentilah di situ."
+    ],
+    [
+     "Nama sifat dari manusia",
+     "PCA memberi kelompok dan bobot. Arti dan namanya adalah tafsiran."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🧬 Genetika",
+     "Meringkas ribuan penanda genetik untuk melihat asal-usul populasi."
+    ],
+    [
+     "📷 Wajah",
+     "Eigenfaces: meringkas foto wajah menjadi beberapa komponen."
+    ],
+    [
+     "💹 Keuangan",
+     "Meringkas pergerakan ratusan saham menjadi beberapa faktor pasar."
+    ],
+    [
+     "🍷 Kuliner",
+     "Meringkas puluhan ciri rasa menjadi beberapa dimensi."
+    ],
+    [
+     "🌍 Iklim",
+     "Pola utama suhu laut, seperti El Niño."
+    ],
+    [
+     "🎓 Nilai rapor",
+     "Meringkas banyak mata pelajaran menjadi kemampuan eksakta dan bahasa."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan saat mengisi kuis kepribadian",
+   "lakukan": [
+    "Anggap hasil kuis viral sebagai hiburan, bukan label permanen.",
+    "Jawab jujur, bukan sesuai citra yang ingin ditampilkan.",
+    "Waspadai kuis yang meminta akses ke akun atau data pribadi.",
+    "Untuk keperluan serius, gunakan tes yang dikelola psikolog."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_24_kepribadian.py",
+  "h1": "Ringkas <span class=\"hl\">15 jawaban jadi 3 sifat</span> dengan PCA",
+  "sub": "800 orang menjawab 15 soal skala 1-5. PCA menemukan soal mana yang jawabannya bergerak bersama, lalu meringkasnya menjadi beberapa komponen.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana meringkas banyak jawaban menjadi beberapa angka, tanpa kehilangan banyak informasi? Sekarang kita buat sendiri jawaban kuis 800 orang dengan tiga sifat tersembunyi, lalu melihat apakah PCA bisa menemukannya kembali.",
+  "sederhana": "Tes psikologi resmi dikembangkan bertahun-tahun dan biasanya memakai analisis faktor. Kuis kita 15 soal dengan tiga sifat tersembunyi yang kita tetapkan sendiri.",
+  "alat": [
+   [
+    "numpy, pandas",
+    "simulasi jawaban"
+   ],
+   [
+    "scikit-learn",
+    "StandardScaler, PCA"
+   ],
+   [
+    "matplotlib",
+    "scree plot"
+   ]
+  ],
+  "data": "800 responden, masing-masing punya tiga sifat tersembunyi: ekstroversi, keteraturan, kecemasan. Setiap sifat diukur 5 soal, beberapa dibalik (misalnya \"Diam di grup chat\" untuk ekstroversi).",
+  "data_singkat": "800 responden simulasi, 15 soal skala 1 sampai 5, tiga sifat tersembunyi",
+  "ringkas": "Tulis 15 soal, simulasikan jawaban 800 orang, jalankan PCA, baca variansi terjelaskan dan loading, lalu hitung skor sifat.",
+  "alur": [
+   "15 jawaban",
+   "korelasi",
+   "PCA",
+   "scree plot",
+   "3 sifat"
+  ],
+  "asumsi": [
+   [
+    "Jawaban jujur.",
+    "Orang sering menjawab sesuai citra yang diinginkan."
+   ],
+   [
+    "Hubungan linier.",
+    "PCA hanya menangkap korelasi lurus antar-soal."
+   ],
+   [
+    "Nama komponen dari manusia.",
+    "PCA hanya memberi K1, K2, K3; kitalah yang menamainya."
+   ],
+   [
+    "Kuis viral bukan tes psikologi.",
+    "Hasilnya hiburan, bukan diagnosis."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Daftar 15 soal beserta sifat yang diukurnya dan arahnya (+ atau − untuk soal terbalik).</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Jawaban = 3 + sifat × arah + noise, dibulatkan ke 1-5. Persis seperti mengisi kuis.</p>",
+    "keluaran": "Contoh jawaban 1 orang: [4, 5, 3, 4, 1] ...",
+    "baca": "<p><b>Cara membacanya.</b> Orang pertama menjawab 4, 5, 3, 4, 1 untuk lima soal pertama. Jawaban ini dibuat dari sifat tersembunyinya ditambah keragaman acak, seperti orang sungguhan yang mengisi kuis.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Standarkan jawaban, jalankan PCA. <b>Variansi terjelaskan</b> = porsi variasi jawaban yang ditangkap setiap komponen. Grafiknya disebut scree plot: cari di mana batangnya tiba-tiba turun.</p>",
+    "keluaran": "Variansi terjelaskan: [22.4 21.7 21.2  3.8  3.4] %\n3 komponen pertama = 65% dari seluruh variasi",
+    "baca": "<p><b>Cara membacanya.</b> Tiga komponen pertama masing-masing menjelaskan sekitar 22%, lalu langsung turun ke 3,8%. Penurunan tajam ini tanda jelas ada 3 sifat. Bersama-sama, ketiganya menangkap 65% variasi jawaban.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p><b>Loading</b> = bobot setiap soal pada komponen. Soal dengan loading terbesar memberi nama komponennya.</p>",
+    "keluaran": "K1: Suka jadi pusat perhatian (+0.42); Mudah ngobrol dengan orang baru (+0.41); Energi naik saat ramai (+0.41)\nK2: Sering lupa janji (+0.37); Kamar selalu rapi (-0.37); Membuat daftar rencana (-0.34)\nK3: Mudah cemas (+0.36); Tetap tenang saat ditekan (-0.35); Jarang khawatir (-0.35)\n(Tanda + atau - hanya arah: K2 negatif = makin teliti.)\n\nSkor orang pertama pada 3 komponen: [ 2.71 -0.31 -1.85] | sifat aslinya: [ 1.35  0.34 -1.16]",
+    "baca": "<p><b>Cara membacanya.</b> K1 dibentuk soal-soal ekstroversi, K2 soal keteraturan, dan K3 soal kecemasan. Soal terbalik otomatis mendapat tanda berlawanan, misalnya \"Kamar selalu rapi\" bertanda negatif di K2 sedangkan \"Sering lupa janji\" positif. Tanda K2 hanya arah: nilai negatif berarti makin teratur. Skor orang pertama (2,71; −0,31; −1,85) searah dengan sifat aslinya (1,35; 0,34; −1,16), walaupun skalanya berbeda.</p>"
+   }
+  ],
+  "hasil": "<p>Tiga komponen pertama menjelaskan <b>65%</b> variasi (22,4%, 21,7%, 21,2%), lalu langsung turun ke 3,8%: tanda jelas ada <b>3 sifat</b>. K1 dibentuk soal ekstroversi, K2 soal keteraturan (bertanda negatif), K3 soal kecemasan. Soal terbalik otomatis mendapat tanda berlawanan.</p>",
+  "keluaran_penuh": "Contoh jawaban 1 orang: [4, 5, 3, 4, 1] ...\nVariansi terjelaskan: [22.4 21.7 21.2  3.8  3.4] %\n3 komponen pertama = 65% dari seluruh variasi\nK1: Suka jadi pusat perhatian (+0.42); Mudah ngobrol dengan orang baru (+0.41); Energi naik saat ramai (+0.41)\nK2: Sering lupa janji (+0.37); Kamar selalu rapi (-0.37); Membuat daftar rencana (-0.34)\nK3: Mudah cemas (+0.36); Tetap tenang saat ditekan (-0.35); Jarang khawatir (-0.35)\n(Tanda + atau - hanya arah: K2 negatif = makin teliti.)\n\nSkor orang pertama pada 3 komponen: [ 2.71 -0.31 -1.85] | sifat aslinya: [ 1.35  0.34 -1.16]",
+  "waktu": "1,4",
+  "grafik": "grafik/grafik_24.png"
+ }
+}

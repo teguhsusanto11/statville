@@ -1,0 +1,372 @@
+{
+ "template": "standar",
+ "no": 26,
+ "judul": "Bagaimana Instagram tahu \"orang yang mungkin kamu kenal\"?",
+ "bidang": "Sosiologi (analisis jaringan sosial)",
+ "konsep": "Graf sosial, teman bersama, kemiripan Jaccard",
+ "title": "Bagaimana Instagram Tahu \"Orang yang Mungkin Kamu Kenal\"?",
+ "desc": "Kenapa teman SD yang lama hilang tiba-tiba muncul di saran teman? Dijelaskan pelan-pelan lewat graf sosial, teman bersama, dan kemiripan Jaccard.",
+ "sumber": "Facebook Research (2016). Three and a half degrees of separation. Liben-Nowell, D., & Kleinberg, J. (2003). The link prediction problem for social networks. Graf dan akun di halaman ini fiktif.",
+ "kerja": {
+  "hook": {
+   "h1": "Teman SD yang lama hilang <span class=\"hl\">tiba-tiba muncul</span> di saran.",
+   "cerita": "<p>Kamu membuka Instagram dan melihat bagian \"Orang yang mungkin kamu kenal\". Di urutan pertama ada teman SD yang sudah sepuluh tahun tidak kamu temui. Kamu belum pernah mencarinya, dan dia juga tidak ada di kontak HP-mu.</p>\n<p>Kok aplikasinya bisa tahu? Apakah ia membaca pikiranmu? Jawabannya jauh lebih sederhana: ia melihat siapa saja temanmu, dan siapa saja teman mereka.</p>",
+   "hero_svg": "<g class=\"ink thin\"><circle cx=\"120\" cy=\"120\" r=\"16\"></circle><circle cx=\"220\" cy=\"80\" r=\"16\"></circle><circle cx=\"260\" cy=\"190\" r=\"16\"></circle><circle cx=\"150\" cy=\"250\" r=\"16\"></circle><circle cx=\"380\" cy=\"140\" r=\"16\"></circle><circle cx=\"430\" cy=\"270\" r=\"16\"></circle><circle cx=\"330\" cy=\"320\" r=\"16\"></circle>\n<path d=\"M134 112 L206 86 M132 132 L246 182 M128 135 L145 234 M236 82 L366 136 M274 190 L366 146 M268 204 L322 306 M344 320 L416 276 M392 152 L426 254 M164 252 L246 198\"></path></g>\n<g class=\"ink\"><circle cx=\"120\" cy=\"120\" r=\"22\"></circle></g>\n<g class=\"acc\"><path d=\"M140 125 L362 142\" stroke-dasharray=\"10 8\"></path><circle cx=\"380\" cy=\"140\" r=\"22\"></circle></g>\n<text class=\"hand\" x=\"90\" y=\"80\">kamu</text><text class=\"hand acc-t\" x=\"390\" y=\"110\">saran?</text>",
+   "hero_alt": "Sketsa: jaringan titik-titik dan satu garis putus-putus sebagai saran teman",
+   "stats": [
+    [
+     "3,57",
+     "rata-rata derajat keterpisahan antarpengguna Facebook, jauh di bawah \"enam derajat\" yang terkenal",
+     "Facebook Research, 2016"
+    ],
+    [
+     "2003",
+     "tahun prediksi tautan di jaringan sosial dirumuskan sebagai masalah ilmiah",
+     "Liben-Nowell & Kleinberg, 2003"
+    ],
+    [
+     "19 dari 50",
+     "pertemanan tersembunyi yang ditemukan kembali oleh skor Jaccard di bagian 2",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Dari miliaran akun, siapa yang paling mungkin kamu kenal?",
+   "lead": "Ada miliaran akun di media sosial. Kalau saran teman dipilih acak, hampir semuanya orang asing. Platform perlu cara menebak siapa yang benar-benar kamu kenal, padahal kalian belum saling mengikuti.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Banyak pertemanan di dunia nyata belum tercatat di aplikasi: teman sekolah, rekan kerja baru, tetangga. Kalau aplikasi bisa menebaknya, kamu lebih cepat terhubung, dan kamu lebih betah memakai aplikasinya.</p>\n<p>Sosiolog sudah lama melihat pola yang membantu: teman dari temanmu sering kali juga kenalanmu. Pertanyaannya, bagaimana pola itu diubah menjadi angka, dan bagaimana memilih yang paling mungkin dari ribuan \"teman dari teman\"?</p>\n<p class=\"note\">Secara sederhana: platform juga memakai kontak HP, lokasi, dan interaksi. Halaman ini hanya menjelaskan prinsip umumnya, yaitu memakai struktur pertemanan.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana aplikasi \"melihat\" pertemanan?",
+     "t1"
+    ],
+    [
+     "Kenapa teman dari teman jadi petunjuk?",
+     "t2"
+    ],
+    [
+     "Kenapa tidak cukup menghitung teman bersama saja?",
+     "t3"
+    ],
+    [
+     "Bagaimana memilih beberapa saran dari ribuan kandidat?",
+     "t4"
+    ],
+    [
+     "Bagaimana tahu sarannya benar?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari pesta pernikahan",
+   "lead": "Kita belum memakai rumus. Bayangkan kamu datang ke pesta pernikahan teman.",
+   "langkah": [
+    {
+     "label": "Peta pertemanan",
+     "judul": "Gambar siapa berteman dengan siapa",
+     "isi": "<p>Di pesta itu, bayangkan setiap tamu adalah sebuah titik, dan setiap pasangan yang saling kenal dihubungkan dengan garis. Hasilnya seperti jaring laba-laba. Aplikasi media sosial menyimpan pertemananmu persis seperti itu: setiap akun titik, setiap pertemanan garis.</p>\n<p>Dari peta ini saja, tanpa membaca isi profil atau foto, sudah banyak yang bisa ditebak.</p>",
+     "tanya": [
+      "apakah aplikasi harus menggambar peta seluruh dunia?",
+      "Tidak perlu sekaligus. Untuk mencari saran bagimu, cukup melihat temanmu dan teman-teman mereka, yaitu dua langkah dari titikmu."
+     ]
+    },
+    {
+     "label": "Teman dari teman",
+     "judul": "Orang yang dikenal teman-temanmu kemungkinan kamu kenal juga",
+     "isi": "<p>Di pesta, kamu duduk satu meja dengan orang yang belum pernah kamu temui. Ternyata dia juga kenal dengan dua sahabatmu. Kemungkinan besar kalian pernah bertemu di acara mereka, atau akan cepat akrab.</p>\n<p>Kalau A berteman dengan B dan B berteman dengan C, peluang A dan C saling kenal jauh lebih besar daripada dua orang acak. Ini terjadi karena pertemanan tumbuh di tempat yang sama: sekolah, kantor, kampung.</p>",
+     "tanya": [
+      "kalau hanya ada satu teman bersama, apakah sudah cukup?",
+      "Satu teman bersama adalah petunjuk lemah. Dua atau tiga teman bersama dari lingkaran yang sama jauh lebih meyakinkan. Karena itu jumlah teman bersama dihitung."
+     ]
+    },
+    {
+     "label": "Adil",
+     "judul": "Orang yang kenal semua orang perlu diperlakukan adil",
+     "isi": "<p>Bayangkan MC pesta yang kenal hampir semua tamu. Dia pasti punya banyak teman bersama dengan siapa saja, tapi bukan berarti dia akrab denganmu. Sebaliknya, seseorang yang hanya punya tiga teman, dan dua di antaranya temanmu, jelas berada di lingkaranmu.</p>\n<p>Jadi teman bersama perlu dibandingkan dengan seberapa banyak teman yang dimiliki kedua orang itu. Pertanyaannya bukan \"berapa teman bersama\", tapi \"berapa bagian dari teman-teman kalian yang sama\".</p>",
+     "tanya": [
+      "bukankah orang populer lebih mungkin kukenal?",
+      "Lebih mungkin kamu tahu namanya, iya. Tapi saran teman ingin menebak orang yang sungguh berada di lingkaranmu, bukan sekadar orang terkenal."
+     ]
+    },
+    {
+     "label": "Urutkan",
+     "judul": "Beri skor semua kandidat lalu ambil yang teratas",
+     "isi": "<p>Untuk setiap orang yang belum berteman denganmu, hitung skornya. Lalu urutkan dari skor tertinggi. Beberapa orang teratas itulah yang muncul di \"Orang yang mungkin kamu kenal\".</p>\n<p>Orang yang tidak punya teman bersama sama sekali mendapat skor nol, sehingga hampir tidak pernah disarankan dari cara ini.</p>",
+     "tanya": [
+      "kenapa kadang muncul orang yang sama sekali tidak kukenal?",
+      "Karena skornya hanya tebakan. Satu teman bersama dari lingkaran yang jauh bisa sudah cukup untuk masuk daftar kalau kandidat lain lebih lemah. Platform juga memakai sinyal lain, seperti kontak HP."
+     ]
+    },
+    {
+     "label": "Uji",
+     "judul": "Uji dengan menyembunyikan pertemanan yang sudah diketahui",
+     "isi": "<p>Bagaimana tahu caranya bekerja? Sembunyikan sebagian pertemanan yang sudah ada, seolah belum tercatat. Lalu lihat apakah saran teratas menemukannya kembali.</p>\n<p>Di simulasi bagian 07, dari 50 saran teratas, cara ini menemukan 19 pertemanan yang disembunyikan. Tebakan acak hanya menemukan sekitar 1.</p>",
+     "tanya": [
+      "19 dari 50 kelihatannya kecil, bagus atau tidak?",
+      "Bandingkan dengan tebakan acak yang hanya sekitar 1. Cara ini hampir 20 kali lebih baik daripada menebak, hanya dari struktur pertemanan."
+     ]
+    }
+   ],
+   "perlu": "<p>Dari ribuan \"teman dari teman\", tidak semuanya sama dekat. Menghitung teman bersama saja membuat orang yang kenal semua orang selalu muncul. Karena itu dibutuhkan skor yang membandingkan teman bersama dengan seluruh teman kedua orang, lalu mengurutkan kandidat secara adil.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita pesta tadi punya nama resmi di analisis jaringan sosial: graf, tetangga, penutupan segitiga, dan kemiripan Jaccard.",
+   "istilah": [
+    [
+     "Peta titik dan garis",
+     "graf",
+     "G"
+    ],
+    [
+     "Akun / tamu",
+     "simpul (node)",
+     "–"
+    ],
+    [
+     "Pertemanan / garis",
+     "sisi (edge)",
+     "–"
+    ],
+    [
+     "Daftar teman seseorang",
+     "tetangga",
+     "N(A)"
+    ],
+    [
+     "Banyaknya teman",
+     "derajat",
+     "|N(A)|"
+    ],
+    [
+     "Teman dari teman cenderung berteman",
+     "penutupan segitiga (triadic closure)",
+     "–"
+    ],
+    [
+     "Seberapa sering temanmu saling berteman",
+     "koefisien clustering",
+     "C"
+    ],
+    [
+     "Menebak pertemanan yang belum tercatat",
+     "prediksi tautan (link prediction)",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Segitiga yang belum tertutup",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink thin\"><circle cx=\"230\" cy=\"70\" r=\"26\"/><circle cx=\"110\" cy=\"230\" r=\"26\"/><circle cx=\"350\" cy=\"230\" r=\"26\"/><path d=\"M215 92 L126 208 M245 92 L334 208\"/></g>\n<g class=\"acc\"><path d=\"M136 230 H324\" stroke-dasharray=\"10 8\"/></g>\n<text x=\"230\" y=\"78\" class=\"hand sm\" text-anchor=\"middle\">B</text><text x=\"110\" y=\"238\" class=\"hand sm\" text-anchor=\"middle\">A</text><text x=\"350\" y=\"238\" class=\"hand sm\" text-anchor=\"middle\">C</text><text x=\"230\" y=\"270\" class=\"hand sm acc-t\" text-anchor=\"middle\">kemungkinan kenal</text></svg></div>",
+     "ket": "A dan C sama-sama berteman dengan B. Garis putus-putus adalah pertemanan yang belum ada, tapi kemungkinan besar akan terjadi."
+    },
+    {
+     "judul": "Jaccard: irisan dibagi gabungan",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 520 300\" class=\"sk\" role=\"img\" aria-label=\"Dua lingkaran daftar teman Raka dan Ardi yang beririsan\">\n<g class=\"ink thin\"><circle cx=\"200\" cy=\"155\" r=\"95\"/><circle cx=\"320\" cy=\"155\" r=\"110\"/></g>\n<text x=\"130\" y=\"40\" class=\"hand sm\" text-anchor=\"middle\">teman Raka (4)</text><text x=\"400\" y=\"30\" class=\"hand sm\" text-anchor=\"middle\">teman Ardi (6)</text>\n<text x=\"150\" y=\"150\" class=\"hand sm\" text-anchor=\"middle\">Dita</text><text x=\"150\" y=\"180\" class=\"hand sm\" text-anchor=\"middle\">Sari</text>\n<text x=\"262\" y=\"145\" class=\"hand sm acc-t\" text-anchor=\"middle\">Lala</text><text x=\"262\" y=\"175\" class=\"hand sm acc-t\" text-anchor=\"middle\">Yoga</text>\n<text x=\"370\" y=\"120\" class=\"hand sm\" text-anchor=\"middle\">Nina</text><text x=\"390\" y=\"150\" class=\"hand sm\" text-anchor=\"middle\">Tiara</text><text x=\"370\" y=\"180\" class=\"hand sm\" text-anchor=\"middle\">Mega</text><text x=\"385\" y=\"210\" class=\"hand sm\" text-anchor=\"middle\">Wulan</text>\n<text x=\"260\" y=\"292\" class=\"hand sm acc-t\" text-anchor=\"middle\">irisan 2, gabungan 8, Jaccard 2/8 = 0,25</text></svg></div>",
+     "ket": "Contoh dari demo di bawah. Raka dan Ardi punya 2 teman bersama dari total 8 teman berbeda."
+    }
+   ],
+   "rumus": [
+    [
+     "Teman bersama",
+     "\\[ \\text{TB}(A, B) = |N(A) \\cap N(B)| \\]",
+     "<p>Hitung orang yang ada di daftar teman A dan juga di daftar teman B. Di demo: Raka dan Ardi punya 2 teman bersama (Lala dan Yoga), sama seperti Raka dan Bimo (Dita dan Sari).</p>"
+    ],
+    [
+     "Kemiripan Jaccard",
+     "\\[ J(A, B) = \\frac{|N(A) \\cap N(B)|}{|N(A) \\cup N(B)|} \\]",
+     "<p>Teman bersama dibagi jumlah semua teman berbeda milik keduanya. Raka dan Bimo: 2 dari 5 teman berbeda, J = 0,40. Raka dan Ardi: 2 dari 8, J = 0,25, karena Ardi punya 6 teman. Nilainya antara 0 (tidak ada teman bersama) dan 1 (daftar teman persis sama).</p>"
+    ],
+    [
+     "Adamic-Adar",
+     "\\[ AA(A, B) = \\sum_{z \\in N(A) \\cap N(B)} \\frac{1}{\\log |N(z)|} \\]",
+     "<p>Variasi lain: setiap teman bersama z diberi bobot. Teman bersama yang temannya sedikit memberi bobot besar, karena ia petunjuk yang lebih \"khusus\". Teman bersama yang kenal semua orang memberi bobot kecil.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Hanya struktur pertemanan.",
+     "Dua orang yang baru pindah ke kota yang sama tidak akan disarankan, karena belum punya teman bersama."
+    ],
+    [
+     "Pertemanan dianggap dua arah.",
+     "Instagram memakai follow satu arah. Rumusnya perlu disesuaikan, misalnya dengan memisahkan pengikut dan yang diikuti."
+    ],
+    [
+     "Teman bersama dianggap tanda kedekatan.",
+     "Kadang teman bersama hanya kebetulan, misalnya sama-sama mengikuti akun toko."
+    ],
+    [
+     "Ada sisi privasi.",
+     "Saran teman bisa membuka hubungan yang ingin dirahasiakan, misalnya mantan atau rekan kerja."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Cari saran teman di graf kecil",
+   "lead": "Graf ini punya 13 akun fiktif dari tiga lingkaran: SD, kampus, dan kantor. Klik sebuah akun, dan garis putus-putus biru menunjukkan tiga saran teratas menurut Jaccard.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Graf pertemanan kecil\" height=\"440\" id=\"dC\" style=\"cursor:pointer\" width=\"560\"></canvas></div>\n<div class=\"card\"><h3 id=\"who\">Akun: Dita</h3><div class=\"scroll\"><table id=\"tb\"></table></div><p class=\"small mute\">Warna menunjukkan lingkaran: SD, kampus, kantor.</p></div></div>",
+   "coba": [
+    [
+     "Lihat akun Dita (pilihan awal).",
+     "Siapa saran teratasnya, dan dari lingkaran mana?",
+     "<p>Lala, dengan 2 teman bersama (Raka dan Sari) dan Jaccard 0,40. Lala satu lingkaran SD dengan Dita. Yoga dan Hendra menyusul dengan skor 0,20, masing-masing hanya lewat satu teman.</p><p><b>Artinya:</b> saran terkuat datang dari lingkaran yang sama, karena di sana teman bersamanya paling banyak.</p>"
+    ],
+    [
+     "Klik Raka.",
+     "Bimo dan Ardi sama-sama punya 2 teman bersama dengan Raka. Siapa yang lebih tinggi?",
+     "<p>Bimo, dengan Jaccard 0,40, sedangkan Ardi 0,25. Ardi punya 6 teman, jadi 2 teman bersama hanyalah bagian kecil dari lingkarannya. Bimo hanya punya 3 teman, dan 2 di antaranya teman Raka.</p><p><b>Artinya:</b> inilah gunanya Jaccard. Jumlah teman bersama sama, tapi kedekatannya berbeda.</p>"
+    ],
+    [
+     "Klik Lala.",
+     "Dari lingkaran mana saja saran untuk Lala?",
+     "<p>Tiga saran dengan skor sama 0,40: Dita dari SD, Yoga dari kampus, dan Wulan dari kantor. Lala berteman dengan orang di ketiga lingkaran, jadi ia menjadi jembatan.</p><p><b>Artinya:</b> orang yang menjadi jembatan antarlingkaran mendapat saran dari banyak arah. Saran seperti ini yang kadang terasa \"kok bisa kenal dia?\"</p>"
+    ],
+    [
+     "Klik Tiara.",
+     "Tiara hanya punya 2 teman. Berapa skor saran teratasnya?",
+     "<p>Yoga, dengan Jaccard 0,67, skor tertinggi di seluruh graf. Kedua teman Tiara (Nina dan Ardi) juga teman Yoga.</p><p><b>Artinya:</b> orang dengan sedikit teman mudah mendapat skor tinggi, karena daftar temannya kecil. Ini masuk akal, tapi juga bisa menipu kalau datanya sedikit. Karena itu platform menggabungkan banyak sinyal.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke teman SD yang tiba-tiba muncul di saran. Aplikasi tidak membaca pikiranmu. Kemungkinan besar beberapa teman SD-mu yang lain sudah berteman dengannya, sehingga skornya tinggi. Struktur pertemanan saja sudah memberi petunjuk yang kuat, dan karena itu juga ada sisi privasi yang perlu kamu ingat.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Pertemanan disimpan sebagai graf",
+     "Akun adalah titik, pertemanan adalah garis. Dari peta ini saja sudah banyak yang bisa ditebak."
+    ],
+    [
+     "Teman dari teman adalah petunjuk terkuat",
+     "Pertemanan tumbuh di tempat yang sama, sehingga segitiga cenderung tertutup."
+    ],
+    [
+     "Jaccard membuat perbandingan adil",
+     "Teman bersama dibagi seluruh teman keduanya, sehingga orang yang kenal semua orang tidak selalu menang."
+    ],
+    [
+     "Diuji dengan menyembunyikan pertemanan",
+     "Cara jujur mengukur ketepatan: apakah saran menemukan pertemanan yang sebenarnya ada."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "💼 LinkedIn",
+     "Saran koneksi profesional."
+    ],
+    [
+     "🎵 Musik",
+     "Penyanyi yang pendengarnya sama dihubungkan sebagai saran."
+    ],
+    [
+     "🧬 Biologi",
+     "Menebak interaksi protein yang belum diuji."
+    ],
+    [
+     "🔬 Penelitian",
+     "Saran kolaborator dari rekan penulis bersama."
+    ],
+    [
+     "🕵️ Penipuan",
+     "Menemukan jaringan akun palsu yang saling terhubung."
+    ],
+    [
+     "🛒 Belanja",
+     "Graf produk dan pembeli untuk rekomendasi (topik 01 dan 13)."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan dengan saran teman",
+   "lakukan": [
+    "Periksa izin akses kontak di aplikasi media sosial.",
+    "Matikan opsi \"saran akun\" jika tidak ingin muncul di saran orang lain.",
+    "Ingat bahwa mengikuti seseorang menambah sinyal bagi saran berikutnya.",
+    "Gunakan fitur sembunyikan atau blokir untuk saran yang tidak diinginkan."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_26_saranteman.py",
+  "h1": "Bangun <span class=\"hl\">saran teman</span> dari graf sosial",
+  "sub": "Sembunyikan 15% pertemanan di graf 90 akun, lalu uji tiga cara memberi skor (teman bersama, Jaccard, Adamic-Adar) untuk menemukannya kembali.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: dari ribuan teman dari teman, siapa yang paling mungkin kamu kenal? Sekarang kita buat graf 90 akun, sembunyikan sebagian pertemanannya, lalu uji apakah tiga cara memberi skor bisa menemukannya kembali.",
+  "sederhana": "Platform juga memakai kontak HP, lokasi, sekolah, dan interaksi. Kita hanya memakai struktur graf 90 akun.",
+  "alat": [
+   [
+    "networkx",
+    "graf dan skor tautan"
+   ],
+   [
+    "numpy",
+    "pengacakan"
+   ],
+   [
+    "matplotlib",
+    "gambar graf"
+   ]
+  ],
+  "data": "Tiga lingkaran pertemanan (SD, kampus, kantor) masing-masing 30 akun, dibuat dengan model small-world agar banyak segitiga pertemanan, plus 25 pertemanan lintas lingkaran.",
+  "data_singkat": "Graf simulasi 90 akun dalam 3 lingkaran (SD, kampus, kantor), 385 pertemanan",
+  "ringkas": "Bangun graf tiga lingkaran, sembunyikan 15% pertemanan, beri skor setiap pasangan dengan teman bersama, Jaccard, dan Adamic-Adar, lalu buat saran untuk satu akun.",
+  "alur": [
+   "graf",
+   "teman bersama",
+   "Jaccard",
+   "urutkan",
+   "saran"
+  ],
+  "asumsi": [
+   [
+    "Hanya struktur graf.",
+    "Dua orang yang baru pindah ke kota yang sama tidak akan disarankan."
+   ],
+   [
+    "Pertemanan dua arah.",
+    "Instagram memakai follow satu arah; rumusnya perlu disesuaikan."
+   ],
+   [
+    "Graf simulasi.",
+    "Lingkaran nyata tidak sebersih SD/kampus/kantor."
+   ],
+   [
+    "Privasi.",
+    "Saran teman bisa membuka hubungan yang ingin dirahasiakan; ini sisi etika yang perlu diingat."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Graf 90 akun dengan 385 pertemanan. <b>Clustering</b> 0,44 artinya teman-temanmu sering saling berteman.</p>",
+    "keluaran": "90 akun, 385 pertemanan, clustering 0.44",
+    "baca": "<p><b>Cara membacanya.</b> Ada 90 akun dan 385 pertemanan. Clustering 0,44 berarti, rata-rata, 44% pasangan teman-temanmu juga saling berteman. Di graf acak dengan jumlah garis yang sama, angka ini hanya sekitar 0,1. Banyaknya segitiga inilah yang membuat saran teman bisa bekerja.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Sembunyikan 15% pertemanan secara acak. Ini cara jujur menguji: apakah algoritma bisa menemukan pertemanan yang memang ada?</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Tiga skor untuk setiap pasangan yang belum berteman: jumlah <b>teman bersama</b>; <b>Jaccard</b> = irisan / gabungan daftar teman; <b>Adamic-Adar</b> memberi bobot lebih pada teman bersama yang temannya sedikit.</p>",
+    "keluaran": "\nDari 50 saran teratas, berapa yang ternyata memang berteman?\nteman bersama : 17 tepat  (tebak acak: ~1)\nJaccard       : 19 tepat  (tebak acak: ~1)\nAdamic-Adar   : 17 tepat  (tebak acak: ~1)",
+    "baca": "<p><b>Cara membacanya.</b> Dari 50 pasangan dengan skor tertinggi, Jaccard menemukan 19 pertemanan yang tadi disembunyikan. Teman bersama dan Adamic-Adar masing-masing 17. Kalau 50 pasangan dipilih acak, hanya sekitar 1 yang tepat. Ketiganya jauh lebih baik daripada acak, dan Jaccard sedikit unggul di graf ini.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Saran untuk akun nomor 5 (anak SD): tiga akun dengan Jaccard tertinggi.</p>",
+    "keluaran": "Saran: akun  8 (SD) - 3 teman bersama, Jaccard 0.25\nSaran: akun 18 (SD) - 3 teman bersama, Jaccard 0.23\nSaran: akun  7 (SD) - 3 teman bersama, Jaccard 0.21",
+    "baca": "<p><b>Cara membacanya.</b> Tiga saran untuk akun 5 semuanya dari lingkaran SD, masing-masing dengan 3 teman bersama. Urutannya ditentukan Jaccard: akun 8 paling atas (0,25) karena daftar temannya paling banyak tumpang tindih dengan akun 5.</p>"
+   }
+  ],
+  "hasil": "<p>Dari 50 saran teratas, <b>Jaccard menemukan 19</b> pertemanan yang disembunyikan, teman bersama dan Adamic-Adar masing-masing 17. Tebakan acak hanya sekitar 1. Saran untuk akun 5 semuanya dari lingkaran SD, masing-masing dengan 3 teman bersama.</p>",
+  "keluaran_penuh": "90 akun, 385 pertemanan, clustering 0.44\n\nDari 50 saran teratas, berapa yang ternyata memang berteman?\nteman bersama : 17 tepat  (tebak acak: ~1)\nJaccard       : 19 tepat  (tebak acak: ~1)\nAdamic-Adar   : 17 tepat  (tebak acak: ~1)\nSaran: akun  8 (SD) - 3 teman bersama, Jaccard 0.25\nSaran: akun 18 (SD) - 3 teman bersama, Jaccard 0.23\nSaran: akun  7 (SD) - 3 teman bersama, Jaccard 0.21",
+  "waktu": "0,5",
+  "grafik": "grafik/grafik_26.png"
+ }
+}

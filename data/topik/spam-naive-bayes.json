@@ -1,0 +1,363 @@
+{
+ "template": "standar",
+ "no": 2,
+ "judul": "Bagaimana email spam tersaring sendiri?",
+ "bidang": "Teori peluang",
+ "konsep": "Naive Bayes + peluang bersyarat",
+ "title": "Bagaimana Email Spam Tersaring Sendiri?",
+ "desc": "Kenapa email penipuan bisa langsung masuk folder spam tanpa kamu buka? Dijelaskan pelan-pelan lewat Naive Bayes dan peluang bersyarat, dengan coretan pensil dan eksperimen.",
+ "sumber": "Sumber angka: <a href=\"https://securelist.com/spam-and-phishing-in-2024/115601/\">Kaspersky (Securelist), Spam and phishing in 2024</a>. Data latih dan demo adalah ilustrasi untuk pembelajaran.",
+ "kerja": {
+  "hook": {
+   "h1": "Email \"Selamat, Anda menang!\" <span class=\"hl\">tidak pernah sampai ke kotak masukmu</span>.",
+   "cerita": "<p>Pagi ini ada email berjudul <i>\"SELAMAT! Anda terpilih memenangkan hadiah undian Rp100 juta, klik link ini sekarang.\"</i> Kamu tidak pernah melihatnya di kotak masuk. Email itu sudah duduk manis di folder spam, bersama puluhan email serupa.</p>\n<p>Di saat yang sama, email dari dosenmu tentang jadwal kuliah tetap masuk ke kotak masuk. Tidak ada orang yang membaca email-emailmu satu per satu. Lalu siapa yang memilahnya, dan bagaimana caranya?</p>",
+   "hero_svg": "<g class=\"ink\">\n<rect height=\"100\" rx=\"10\" width=\"150\" x=\"30\" y=\"140\"></rect>\n<path d=\"M30 144 L105 200 L180 144\"></path>\n<path d=\"M200 190 C 230 190 240 190 262 190\"></path><path d=\"M252 180 l12 10 l-12 10\"></path>\n<circle cx=\"320\" cy=\"190\" r=\"48\"></circle>\n<path d=\"M368 175 C 395 150 410 120 424 110\"></path><path d=\"M412 104 l14 4 l-6 13\"></path>\n<path d=\"M368 205 C 395 230 410 270 424 290\"></path><path d=\"M410 290 l15 2 l-2 -14\"></path>\n<rect height=\"70\" rx=\"10\" width=\"122\" x=\"432\" y=\"70\"></rect>\n<rect class=\"acc\" height=\"70\" rx=\"10\" width=\"122\" x=\"432\" y=\"260\"></rect>\n</g>\n<g class=\"ink thin\">\n<path d=\"M50 255 h40 M100 255 h50\"></path>\n</g>\n<text class=\"hand\" text-anchor=\"middle\" x=\"105\" y=\"125\">\"MENANG hadiah!!\"</text>\n<text class=\"hand\" text-anchor=\"middle\" x=\"320\" y=\"198\">Bayes</text>\n<text class=\"hand\" text-anchor=\"middle\" x=\"320\" y=\"270\">P(spam | kata)</text>\n<text class=\"hand\" text-anchor=\"middle\" x=\"493\" y=\"112\">kotak masuk</text>\n<text class=\"hand acc-t\" text-anchor=\"middle\" x=\"493\" y=\"302\">spam</text>",
+   "hero_alt": "Sketsa: email masuk, dihitung peluangnya kata per kata, lalu dipisah ke kotak masuk atau folder spam",
+   "stats": [
+    [
+     "47,27%",
+     "dari seluruh lalu lintas email dunia pada 2024 adalah <b>spam</b>",
+     "Kaspersky, Spam and phishing in 2024"
+    ],
+    [
+     "125,5 jt",
+     "percobaan membuka <b>lampiran email berbahaya</b> yang dideteksi sepanjang 2024",
+     "Kaspersky, Spam and phishing in 2024"
+    ],
+    [
+     "1",
+     "rumus dari abad ke-18, <b>Teorema Bayes</b>, menjadi dasar filter spam klasik",
+     "Thomas Bayes, diterbitkan 1763"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana komputer tahu sebuah email itu spam, padahal ia tidak mengerti isinya?",
+   "lead": "Hampir separuh email di dunia adalah spam. Kalau semuanya masuk kotak masuk, email penting akan tenggelam. Jadi setiap email yang datang harus dijawab dengan satu pertanyaan: spam atau bukan?",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Komputer tidak paham bahwa \"hadiah undian\" biasanya penipuan. Ia tidak punya rasa curiga. Yang ia punya hanya tumpukan email lama yang sudah diberi label oleh pengguna: setiap kali seseorang menekan tombol <b>Laporkan spam</b> atau <b>Bukan spam</b>, ia sedang memberi label.</p>\n<p>Dari email-email berlabel itu, komputer bisa belajar kata apa yang sering muncul di spam dan kata apa yang biasa muncul di email normal. Lalu, ketika email baru datang, ia menimbang kata-katanya satu per satu. Cara menimbang ini disebut <b>Naive Bayes</b>.</p>\n<p class=\"note\">Filter spam modern menggabungkan banyak model sekaligus. Halaman ini menjelaskan prinsip dasarnya secara sederhana, bukan cara kerja persis layanan email tertentu.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana satu kata bisa menjadi petunjuk spam?",
+     "t1"
+    ],
+    [
+     "Dari mana komputer tahu kata mana yang mencurigakan?",
+     "t2"
+    ],
+    [
+     "Bagaimana menggabungkan petunjuk dari banyak kata?",
+     "t3"
+    ],
+    [
+     "Kenapa disebut naif, dan kenapa tetap berhasil?",
+     "t4"
+    ],
+    [
+     "Kenapa kadang email penting malah masuk spam?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Menimbang email seperti petugas pos yang berpengalaman",
+   "lead": "Kita belum memakai rumus. Bayangkan seorang petugas pos yang sudah bertahun-tahun memilah surat.",
+   "langkah": [
+    {
+     "label": "Kata sebagai petunjuk",
+     "judul": "Beberapa kata lebih sering muncul di surat penipuan",
+     "isi": "<p>Petugas pos yang berpengalaman tidak perlu membuka amplop untuk curiga. Kalau di sampulnya tertulis \"HADIAH\", \"SEGERA\", dan \"TRANSFER\", ia sudah waspada. Kata-kata itu memang lebih sering muncul di surat penipuan daripada di surat biasa.</p>\n<p>Tapi satu kata saja belum cukup. Kata \"hadiah\" juga bisa muncul di email ulang tahun dari temanmu. Jadi setiap kata hanya <b>menggeser keyakinan sedikit</b> ke arah spam atau ke arah email biasa.</p>",
+     "tanya": [
+      "apakah komputer membaca kalimatnya?",
+      "Tidak. Kalimat dipecah menjadi kata-kata lepas, huruf dibuat kecil, dan tanda baca dibuang. Urutan kata diabaikan, seolah semua kata dimasukkan ke satu kantong. Kedengarannya kasar, tapi untuk memilah spam cara ini sudah cukup."
+     ]
+    },
+    {
+     "label": "Belajar dari contoh",
+     "judul": "Hitung seberapa sering setiap kata muncul di spam dan di email biasa",
+     "isi": "<p>Ambil email-email lama yang sudah diberi label, lalu hitung. Kata \"klik\" muncul 4 kali di 6 email spam di bawah ini, dan tidak pernah muncul di 6 email biasa. Kata \"rapat\" sebaliknya: muncul 2 kali di email biasa, tidak pernah di spam.</p>\n<p class=\"small mute\">Data latih mini kita (12 email, ilustrasi):</p><div class=\"corpus\" id=\"corpus\"></div>",
+     "tanya": [
+      "bagaimana dengan kata yang tidak pernah muncul di spam? Apakah peluangnya nol?",
+      "Kalau dianggap nol, satu kata saja bisa membuat sebuah email mustahil dianggap spam, dan itu berbahaya. Jadi setiap hitungan ditambah 1 sebelum dibagi, seolah kita pernah melihat setiap kata sekali di kedua kelompok. Trik kecil ini punya nama di bagian 04."
+     ]
+    },
+    {
+     "label": "Menggabungkan petunjuk",
+     "judul": "Mulai dari dugaan awal, lalu geser untuk setiap kata",
+     "isi": "<p>Sebelum membaca satu kata pun, petugas pos punya dugaan awal. Kalau dari pengalaman separuh surat yang datang adalah penipuan, dugaan awalnya 50:50.</p>\n<p>Lalu ia membaca kata demi kata. \"Selamat\" menggeser sedikit ke arah spam. \"Hadiah\" menggeser lebih jauh. \"Klik\" dan \"link\" menggeser lebih jauh lagi. Kata \"rapat\" akan menggeser ke arah email biasa. Setelah semua kata dibaca, keyakinannya berakhir di satu angka, misalnya 99% spam.</p>",
+     "tanya": [
+      "bagaimana kalau ada kata yang belum pernah dilihat sama sekali, misalnya m3nang?",
+      "Kata itu diabaikan karena tidak ada catatannya. Inilah trik yang sering dipakai pengirim spam: mengganti huruf dengan angka supaya kata-kata mencurigakan tidak dikenali."
+     ]
+    },
+    {
+     "label": "Kenapa naif",
+     "judul": "Setiap kata dianggap berdiri sendiri",
+     "isi": "<p>Petugas pos kita menimbang setiap kata seolah tidak ada hubungannya dengan kata lain. Padahal \"klik\" dan \"link\" hampir selalu muncul berdua, jadi sebenarnya ia menghitung bukti yang sama dua kali. Karena anggapan yang terlalu sederhana inilah cara ini disebut <b>naif</b>.</p>\n<p>Anehnya, cara naif ini tetap bekerja sangat baik. Untuk memutuskan \"spam atau bukan\", kita tidak butuh angka peluang yang persis benar. Yang penting, email spam mendapat angka lebih tinggi daripada email biasa, dan itu biasanya tetap terjadi.</p>",
+     "tanya": [
+      "kalau anggapannya keliru, kenapa masih dipakai?",
+      "Karena cepat, butuh data sedikit, dan mudah diperbarui. Setiap tombol Laporkan spam cukup menambah beberapa hitungan kata, tanpa perlu melatih ulang model besar."
+     ]
+    },
+    {
+     "label": "Mengambil keputusan",
+     "judul": "Tentukan garis batas, dan buat garisnya tinggi",
+     "isi": "<p>Setelah semua kata ditimbang, kita punya satu angka. Email dipindah ke folder spam hanya kalau angkanya melewati <b>garis batas</b>, misalnya 90%.</p>\n<p>Kenapa tidak 50%? Karena dua kesalahan ini tidak sama beratnya. Satu spam yang lolos ke kotak masuk hanya menjengkelkan. Satu email penting, misalnya panggilan wawancara kerja, yang masuk folder spam bisa merugikan. Jadi garis batasnya dibuat tinggi supaya filter hanya bertindak kalau benar-benar yakin.</p>",
+     "tanya": [
+      "berarti email penting tidak akan pernah masuk spam?",
+      "Masih bisa, misalnya email resmi yang kebetulan memakai banyak kata promosi. Karena itu tetap cek folder spam sesekali."
+     ]
+    }
+   ],
+   "perlu": "<p>Setiap hari ada miliaran email, dan pengirim spam terus mengganti kata-katanya. Aturan buatan manusia seperti \"blokir email yang berisi kata hadiah\" akan cepat ketinggalan dan sering salah blokir. Naive Bayes belajar sendiri dari email yang sudah diberi label, menimbang semua kata sekaligus, dan bisa diperbarui setiap kali pengguna menekan Laporkan spam. Itulah sebabnya cara ini menjadi dasar filter spam selama bertahun-tahun.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Petugas pos tadi sebenarnya sedang memakai Teorema Bayes, rumus dari abad ke-18 untuk memperbarui keyakinan setelah melihat bukti.",
+   "istilah": [
+    [
+     "Memilah email menjadi spam atau bukan",
+     "klasifikasi",
+     "–"
+    ],
+    [
+     "Email lama yang sudah diberi tanda",
+     "data latih berlabel",
+     "–"
+    ],
+    [
+     "Memecah email menjadi kata lepas",
+     "tokenisasi, bag of words",
+     "w₁, …, wₙ"
+    ],
+    [
+     "Seberapa sering kata muncul di spam",
+     "peluang bersyarat",
+     "P(kata | spam)"
+    ],
+    [
+     "Dugaan awal sebelum membaca email",
+     "prior",
+     "P(spam)"
+    ],
+    [
+     "Keyakinan setelah membaca semua kata",
+     "posterior",
+     "P(spam | kata)"
+    ],
+    [
+     "Menambah 1 pada setiap hitungan",
+     "Laplace smoothing",
+     "+1"
+    ],
+    [
+     "Garis batas untuk memindah ke folder spam",
+     "ambang keputusan",
+     "t"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Kata-kata yang paling condong ke satu arah",
+     "html": "<div class=\"scroll\"><table class=\"tbl-sm\" id=\"wordTbl\"></table></div>",
+     "ket": "Dihitung dari 12 email latih di langkah 2. Kolom terakhir menunjukkan berapa kali lebih sering kata itu muncul di satu kelompok dibanding kelompok lain."
+    }
+   ],
+   "rumus": [
+    [
+     "Peluang sebuah kata muncul di spam",
+     "\\[ P(\\text{kata}\\mid\\text{spam}) = \\frac{\\text{jumlah kata itu di spam} + 1}{\\text{total kata di spam} + |V|} \\]",
+     "<p>|V| adalah banyaknya kata berbeda di seluruh data latih (di contoh kita 74 kata). Angka +1 di atas dan +|V| di bawah adalah Laplace smoothing: tidak ada kata yang peluangnya nol. Contoh: \"klik\" muncul 4 kali dari 51 kata di spam, jadi peluangnya (4+1)/(51+74) = 0,040. Di email biasa (0+1)/(45+74) = 0,008. Kata \"klik\" kira-kira 5 kali lebih sering muncul di spam.</p>"
+    ],
+    [
+     "Teorema Bayes untuk satu email",
+     "\\[ P(\\text{spam}\\mid w_1,\\dots,w_n) \\;\\propto\\; P(\\text{spam})\\times P(w_1\\mid\\text{spam})\\times\\dots\\times P(w_n\\mid\\text{spam}) \\]",
+     "<p>Dugaan awal dikalikan dengan peluang setiap kata. Hitungan yang sama dilakukan untuk \"bukan spam\", lalu keduanya dibandingkan. Perkalian ini hanya boleh dilakukan karena kita menganggap kata-kata saling bebas. Itulah bagian naifnya.</p>"
+    ],
+    [
+     "Versi penjumlahan yang dipakai di demo",
+     "\\[ \\text{skor} = \\log\\frac{P(\\text{spam})}{P(\\text{bukan})} + \\sum_{i} \\log\\frac{P(w_i\\mid\\text{spam})}{P(w_i\\mid\\text{bukan})} \\qquad P(\\text{spam}\\mid\\text{email}) = \\frac{1}{1+e^{-\\text{skor}}} \\]",
+     "<p>Mengalikan banyak angka kecil bisa menghasilkan angka yang terlalu kecil untuk komputer. Dengan logaritma, perkalian menjadi penjumlahan. Setiap kata lalu menyumbang skor positif (ke arah spam) atau negatif (ke arah biasa). Inilah batang-batang yang kamu lihat di eksperimen.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Kata dianggap saling bebas.",
+     "Kata yang selalu muncul berdua dihitung dua kali, sehingga peluang akhirnya sering terlalu yakin, misalnya 99,99%."
+    ],
+    [
+     "Urutan kata diabaikan.",
+     "\"Bukan penipuan\" dan \"penipuan bukan\" dianggap sama."
+    ],
+    [
+     "Kata baru diabaikan.",
+     "Ejaan aneh seperti h4diah tidak dikenali sampai ada contoh yang diberi label."
+    ],
+    [
+     "Data latih menentukan segalanya.",
+     "Kalau contoh spam di data latih sedikit atau ketinggalan zaman, filter ikut ketinggalan."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Tulis email, lihat filter menimbangnya",
+   "lead": "Ketik email apa saja atau pilih contoh. Setiap kata diberi warna sesuai arah condongnya, batang di kanan menunjukkan sumbangan setiap kata, dan angka besar adalah peluang spam setelah semua kata ditimbang.",
+   "demo": "<div class=\"g2\">\n<div class=\"card\">\n<label class=\"small mute\" for=\"mail\">Isi email</label>\n<textarea class=\"mail\" id=\"mail\">Selamat! Anda terpilih menang hadiah undian, klik link ini sekarang juga.</textarea>\n<div class=\"presets\" id=\"presets\"></div>\n<div class=\"ctrl col\">\n<label>Prior P(spam) <output id=\"prO\"></output><input id=\"pr\" max=\"95\" min=\"5\" type=\"range\" value=\"50\"/></label>\n<label>Ambang keputusan <output id=\"thO\"></output><input id=\"th\" max=\"99\" min=\"50\" type=\"range\" value=\"90\"/></label>\n</div>\n<div class=\"toks\" id=\"toks\"></div>\n<p class=\"small mute\"><span class=\"tok s\" style=\"padding:1px 6px\">oranye</span> condong spam · <span class=\"tok h\" style=\"padding:1px 6px\">navy</span> condong biasa · <span class=\"tok u\" style=\"padding:1px 6px\">putus-putus</span> belum pernah dilihat</p>\n</div>\n<div class=\"card\">\n<p class=\"small mute\">Sumbangan tiap kata (log rasio peluang)</p>\n<div class=\"lr hd\"><span>kata</span><span style=\"text-align:right\">← biasa</span><span>spam →</span><span></span></div>\n<div id=\"lrList\"></div>\n<div aria-hidden=\"true\" class=\"pbar\"><b id=\"thMark\"></b><i id=\"pMark\"></i></div>\n<div class=\"small mute\" style=\"display:flex;justify-content:space-between\"><span>0%</span><span>100%</span></div>\n<div class=\"verdict\" id=\"verdict\"><div class=\"n\" id=\"pOut\">–</div><div id=\"vTxt\"></div></div>\n</div>\n</div>",
+   "coba": [
+    [
+     "Pilih contoh 🎁 Hadiah dengan prior 50% dan ambang 90%.",
+     "Kata mana yang paling mendorong ke arah spam?",
+     "<p>Peluang spamnya hampir 100%. Kata seperti \"klik\", \"hadiah\", \"menang\", dan \"link\" menyumbang batang terpanjang ke kanan.</p><p><b>Artinya:</b> beberapa kata yang masing-masing hanya sedikit mencurigakan, kalau dijumlahkan, menghasilkan keyakinan yang sangat tinggi.</p>"
+    ],
+    [
+     "Pilih 🤔 Campuran, lalu tambahkan kalimat \"klik link sekarang\" di akhir email.",
+     "Apakah tiga kata tambahan bisa memindahkan email kantor ke folder spam?",
+     "<p>Sebelum ditambah, peluang spamnya sekitar 7%. Setelah ditambah, naik ke sekitar 81%. Belum melewati ambang 90%, jadi masih masuk kotak masuk, tapi sudah dekat.</p><p><b>Artinya:</b> setiap kata ikut dihitung, termasuk kata yang tidak penting bagi manusia. Email resmi yang banyak memakai bahasa promosi memang berisiko tersaring.</p>"
+    ],
+    [
+     "Pilih 🕵️ Trik spammer. Lalu turunkan prior P(spam) dari 50% ke 10%.",
+     "Apakah ejaan m3nang dan h4diah berhasil menipu filter?",
+     "<p>Dengan prior 50%, peluang spamnya masih sekitar 93% karena kata \"selamat\", \"anda\", dan \"sekarang\" tetap dikenali. Dengan prior 10%, turun ke sekitar 61%, dan email lolos ke kotak masuk.</p><p><b>Artinya:</b> kata yang disamarkan diabaikan, sehingga bukti spam berkurang. Dugaan awal juga penting: kalau filter menganggap spam jarang terjadi, ia butuh bukti lebih banyak sebelum bertindak.</p>"
+    ],
+    [
+     "Kembali ke 🎁 Hadiah. Geser ambang dari 90% ke 99%, lalu pilih 💸 Pinjol.",
+     "Apakah email pinjol tetap tersaring dengan ambang setinggi itu?",
+     "<p>Ya. Peluang spam email pinjol sekitar 99,9%, masih di atas 99%. Dua kata yang belum pernah dilihat (\"butuh\", \"dana\") diabaikan.</p><p><b>Artinya:</b> ambang tinggi membuat filter lebih berhati-hati terhadap email biasa, tapi spam yang jelas tetap tertangkap.</p>"
+    ]
+   ],
+   "refleksi": "<p>Ingat lagi email \"Selamat, Anda menang\" di awal halaman. Filter tidak tahu bahwa undian itu palsu. Ia hanya tahu bahwa kata-kata seperti selamat, menang, hadiah, dan klik sangat sering muncul di email yang dulu dilaporkan sebagai spam oleh jutaan orang. Setiap kali kamu menekan tombol Laporkan spam, kamu ikut menambah hitungan itu, dan filter menjadi sedikit lebih pintar untuk semua orang.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Setiap kata adalah petunjuk kecil",
+     "Filter menghitung seberapa sering setiap kata muncul di spam dan di email biasa."
+    ],
+    [
+     "Teorema Bayes menggabungkan petunjuk",
+     "Mulai dari dugaan awal, lalu geser keyakinan untuk setiap kata yang dibaca."
+    ],
+    [
+     "Naif tapi tetap berhasil",
+     "Kata dianggap saling bebas. Anggapannya keliru, tapi urutan peluangnya biasanya tetap benar."
+    ],
+    [
+     "Garis batas dibuat tinggi",
+     "Salah membuang email penting lebih merugikan daripada meloloskan satu spam."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "💬 Komentar spam",
+     "Komentar \"cek bio untuk cuan\" di Instagram atau YouTube disaring dengan klasifikasi teks yang serupa."
+    ],
+    [
+     "📱 SMS penipuan",
+     "Pesan \"mama minta pulsa\" atau undian palsu bisa ditandai otomatis dari pola kata-katanya."
+    ],
+    [
+     "🙂 Analisis sentimen",
+     "Brand menilai ulasan positif atau negatif dengan cara yang sama: kata sebagai bukti, Bayes sebagai penimbang."
+    ],
+    [
+     "📰 Kategori berita",
+     "Portal berita mengelompokkan artikel ke olahraga, politik, atau teknologi berdasarkan kata-kata di dalamnya."
+    ],
+    [
+     "🩺 Diagnosis awal",
+     "Gejala diperlakukan seperti \"kata\". Peluang penyakit diperbarui setiap kali gejala baru diketahui."
+    ],
+    [
+     "🔎 Filter dokumen",
+     "Email kantor diarahkan otomatis ke tim yang tepat: keuangan, HRD, atau layanan pelanggan."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan",
+   "lakukan": [
+    "Tandai email penting yang salah tempat sebagai <b>\"Bukan spam\"</b>. Itu label yang langsung dipakai untuk belajar.",
+    "Simpan alamat pengirim penting ke <b>kontak</b>.",
+    "Saat mengirim email, hindari kata-kata khas spam berlebihan seperti \"GRATIS!!!\", \"MENANG\", dan tautan pendek yang mencurigakan.",
+    "Jangan pernah membuka lampiran atau tautan dari email yang tidak kamu kenal, walaupun lolos filter."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_02_spam.py",
+  "h1": "Buat <span class=\"hl\">filter spam</span> dengan Naive Bayes",
+  "sub": "Kita akan melatih filter spam kecil dari delapan email berlabel, melihat kata mana yang paling mencurigakan, lalu mengujinya dengan email baru. Setiap langkah disertai keluarannya.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana komputer tahu sebuah email itu spam padahal ia tidak mengerti isinya? Sekarang kita buktikan dengan kode. Kita akan melihat sendiri bahwa yang dipelajari model hanyalah hitungan kata.",
+  "sederhana": "Penyedia email melatih modelnya dengan miliaran email dan juga melihat pengirim, tautan, dan lampiran. Di sini cukup 8 email pendek berbahasa Indonesia dan isi teksnya saja.",
+  "alat": [
+   [
+    "scikit-learn",
+    "CountVectorizer dan MultinomialNB"
+   ],
+   [
+    "numpy",
+    "mengubah log-peluang jadi peluang"
+   ]
+  ],
+  "data": "Data latih ditulis langsung di kode: 4 email spam dan 4 email biasa. Kamu bisa menambah contohmu sendiri, makin banyak makin baik.",
+  "data_singkat": "8 email pendek yang kita ketik sendiri, 4 spam dan 4 bukan",
+  "ringkas": "Latih filter dari delapan email berlabel, lihat kata yang paling condong ke spam, lalu uji dengan email baru.",
+  "alur": [
+   "email berlabel",
+   "hitung kata",
+   "P(kata | spam)",
+   "Bayes",
+   "spam?"
+  ],
+  "asumsi": [
+   [
+    "Kata dianggap saling bebas.",
+    "Itulah arti \"naive\". \"Klik\" dan \"link\" sering muncul bersama, tetapi model menghitungnya terpisah. Anehnya, hasilnya tetap bagus."
+   ],
+   [
+    "Data latih terlalu sedikit.",
+    "8 email hanya untuk belajar alurnya. Penyaring sungguhan butuh ribuan contoh dari pengguna nyata."
+   ],
+   [
+    "Hanya isi teks.",
+    "Pengirim, tautan, dan lampiran diabaikan, padahal itu sinyal kuat di penyaring asli."
+   ],
+   [
+    "Ambang 0,5 belum tentu pas.",
+    "Salah menyaring email penting lebih merugikan daripada lolosnya satu spam, jadi ambang biasanya dibuat lebih tinggi."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Tulis email yang sudah diberi label",
+    "isi": "<p>Setiap baris berisi isi email dan labelnya, <code>\"spam\"</code> atau <code>\"bukan\"</code>. Label ini sama dengan tombol Laporkan spam yang ditekan pengguna. Langkah ini hanya menyiapkan data, jadi belum ada keluaran.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "Ubah teks menjadi hitungan kata",
+    "isi": "<p><code>CountVectorizer</code> memecah setiap email menjadi kata, membuat huruf kecil, lalu menghitung berapa kali setiap kata muncul. Hasilnya tabel angka: satu baris per email, satu kolom per kata.</p>",
+    "keluaran": "Jumlah kata unik: 42",
+    "baca": "<p><b>Cara membacanya.</b> Delapan email pendek ini berisi 42 kata berbeda. Itulah |V| di rumus Laplace smoothing.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "Latih Naive Bayes dan lihat kata yang paling mencurigakan",
+    "isi": "<p><code>MultinomialNB</code> menghitung P(kata | spam) dan P(kata | bukan) untuk setiap kata, dengan <code>alpha=1.0</code> sebagai Laplace smoothing. Lalu kita urutkan kata menurut selisih log peluangnya.</p>",
+    "keluaran": "Peluang awal (prior): {'bukan': 0.5, 'spam': 0.5}\nKata paling 'spam': ['hadiah', 'transfer', 'link', 'klik']",
+    "baca": "<p><b>Cara membacanya.</b> Prior 0,5 karena 4 dari 8 email adalah spam. Kata paling condong ke spam adalah hadiah, transfer, link, dan klik, sama dengan yang dicurigai petugas pos di cerita kita.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "Uji dengan dua email baru",
+    "isi": "<p>Dua email yang belum pernah dilihat model diubah dengan kamus kata yang sama, lalu <code>predict_proba</code> menghitung peluang spamnya. Ambangnya 0,5.</p>",
+    "keluaran": "'anda menang hadiah klik link sekarang': P(spam) = 1.00 -> SPAM\n'laporan rapat minggu depan': P(spam) = 0.04 -> inbox",
+    "baca": "<p><b>Cara membacanya.</b> Email hadiah mendapat P(spam) = 1,00 karena hampir semua katanya hanya muncul di spam. Email laporan rapat hanya 0,04, jadi masuk kotak masuk.</p>"
+   }
+  ],
+  "hasil": "<p>Filter mini kita bekerja persis seperti cerita di bagian cara kerjanya: ia menimbang kata demi kata. Peluang setinggi 1,00 wajar untuk data sekecil ini, karena setiap kata di email pertama hanya pernah terlihat di spam. Di data nyata dengan ribuan email, angkanya lebih hati-hati.</p><p>Kalau kamu menambahkan email berlabel ke langkah 1, hitungan kata ikut berubah. Itulah yang terjadi setiap kali pengguna menekan tombol Laporkan spam.</p>",
+  "keluaran_penuh": "Jumlah kata unik: 42\nPeluang awal (prior): {'bukan': 0.5, 'spam': 0.5}\nKata paling 'spam': ['hadiah', 'transfer', 'link', 'klik']\n'anda menang hadiah klik link sekarang': P(spam) = 1.00 -> SPAM\n'laporan rapat minggu depan': P(spam) = 0.04 -> inbox",
+  "waktu": "1,0",
+  "grafik": null
+ }
+}

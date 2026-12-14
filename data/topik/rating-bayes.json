@@ -1,0 +1,348 @@
+{
+ "template": "standar",
+ "no": 3,
+ "judul": "Kenapa rating 4,9 belum tentu lebih bagus dari 4,6?",
+ "bidang": "Statistika Bayes",
+ "konsep": "Selang kepercayaan + rata-rata Bayes",
+ "title": "Kenapa Rating 4,9 Belum Tentu Lebih Bagus dari 4,6?",
+ "desc": "Kenapa produk dengan rating 4,9 dari 8 ulasan belum tentu lebih bagus dari 4,6 dari ribuan ulasan? Dijelaskan pelan-pelan lewat ketidakpastian rata-rata dan rata-rata Bayes.",
+ "sumber": "Sumber angka: <a href=\"https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales\">Spiegel Research Center, How Online Reviews Influence Sales</a>. Data produk dan simulasi adalah ilustrasi untuk pembelajaran.",
+ "kerja": {
+  "hook": {
+   "h1": "Rating 4,9 dari 8 ulasan, atau 4,6 dari 3.200 ulasan? <span class=\"hl\">Kamu pilih yang mana?</span>",
+   "cerita": "<p>Kamu sedang mencari earbuds di marketplace. Ada dua pilihan dengan harga yang sama. Yang pertama bintangnya 4,9, tapi baru 8 orang yang memberi ulasan. Yang kedua bintangnya 4,6, dari 3.200 ulasan.</p>\n<p>Secara angka, 4,9 jelas lebih besar. Tapi entah kenapa kamu ragu. Rasanya 8 orang belum cukup untuk dipercaya. Ternyata keraguanmu benar, dan statistika bisa menjelaskan seberapa besar keraguan itu seharusnya.</p>",
+   "hero_svg": "<g class=\"ink\">\n<path d=\"M280 90 V 330\"></path><path d=\"M220 340 h120\"></path>\n<path d=\"M90 140 L 470 100\"></path>\n<path d=\"M90 140 L 60 200 M90 140 L 120 200 M470 100 L 440 160 M470 100 L 500 160\"></path>\n<path d=\"M50 200 h80 M430 160 h80\"></path>\n<rect height=\"70\" rx=\"10\" width=\"100\" x=\"40\" y=\"215\"></rect>\n<rect class=\"acc\" height=\"70\" rx=\"10\" width=\"100\" x=\"420\" y=\"175\"></rect>\n</g>\n<g class=\"ink thin\">\n<circle cx=\"280\" cy=\"90\" r=\"8\"></circle>\n<path d=\"M60 238 l4 -8 l4 8 l8 1 l-6 5 l2 8 l-8 -4 l-8 4 l2 -8 l-6 -5 z\"></path>\n<path d=\"M440 198 l4 -8 l4 8 l8 1 l-6 5 l2 8 l-8 -4 l-8 4 l2 -8 l-6 -5 z\"></path>\n</g>\n<text class=\"hand\" text-anchor=\"middle\" x=\"108\" y=\"250\">4,9</text>\n<text class=\"hand sm\" text-anchor=\"middle\" x=\"90\" y=\"275\">8 ulasan</text>\n<text class=\"hand acc-t\" text-anchor=\"middle\" x=\"488\" y=\"210\">4,6</text>\n<text class=\"hand sm acc-t\" text-anchor=\"middle\" x=\"470\" y=\"235\">3.200 ulasan</text>\n<text class=\"hand\" text-anchor=\"middle\" x=\"280\" y=\"390\">bukti lebih banyak = lebih berat</text>",
+   "hero_alt": "Sketsa: dua kartu produk, 4,9 dari 8 ulasan dan 4,6 dari 3.200 ulasan, di atas timbangan yang condong ke produk dengan ulasan lebih banyak",
+   "stats": [
+    [
+     "270%",
+     "kenaikan peluang dibeli untuk produk dengan <b>5 ulasan</b> dibanding tanpa ulasan",
+     "Spiegel Research Center, Northwestern University"
+    ],
+    [
+     "4,0–4,7",
+     "rentang rating saat peluang pembelian biasanya <b>paling tinggi</b>",
+     "Spiegel Research Center, Northwestern University"
+    ],
+    [
+     "5,0",
+     "rating sempurna justru sering dianggap <b>\"terlalu bagus untuk jadi kenyataan\"</b>",
+     "Spiegel Research Center, Northwestern University"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana membandingkan rating dari 8 orang dengan rating dari 3.200 orang secara adil?",
+   "lead": "Rating bintang adalah rata-rata. Rata-rata dari 8 orang dan dari 3.200 orang ditulis dengan cara yang sama, padahal kepastiannya sangat berbeda.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Marketplace harus mengurutkan ribuan produk. Kalau urutannya hanya berdasarkan rata-rata bintang, produk baru dengan dua ulasan bintang 5 akan langsung berada di puncak, mengalahkan produk yang sudah terbukti bagus oleh ribuan pembeli. Itu tidak adil bagi penjual, dan menyesatkan bagi pembeli.</p>\n<p>Dua produk di bawah ini akan kita pakai sepanjang halaman. Datanya ilustrasi.</p>\n<div class=\"prod2\" id=\"prod2\"></div>",
+   "pertanyaan": [
+    [
+     "Kenapa rata-rata dari sedikit orang mudah berubah?",
+     "t1"
+    ],
+    [
+     "Seberapa jauh rating 4,9 bisa meleset dari kualitas aslinya?",
+     "t2"
+    ],
+    [
+     "Bagaimana cara adil mengurutkan produk baru dan produk lama?",
+     "t3"
+    ],
+    [
+     "Berapa banyak ulasan sampai rating bisa dipercaya?",
+     "t4"
+    ],
+    [
+     "Bisakah rumus ini mendeteksi ulasan palsu?",
+     "asumsi"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari cara kamu menilai warung baru",
+   "lead": "Kita belum memakai rumus. Bayangkan kamu dan teman-temanmu sedang mencoba warung makan.",
+   "langkah": [
+    {
+     "label": "Satu orang bisa mengubah segalanya",
+     "judul": "Pada rata-rata kecil, satu suara sangat berat",
+     "isi": "<p>Kalau baru 8 orang yang menilai, satu orang yang sedang kesal dan memberi bintang 1 bisa menurunkan rating hampir setengah bintang. Kalau sudah 3.200 orang, satu orang itu hampir tidak terasa. Coba lihat angkanya:</p><p class=\"note\" id=\"oneReview\"></p>",
+     "tanya": [
+      "berarti rating dari sedikit orang itu bohong?",
+      "Tidak bohong, hanya belum stabil. Delapan orang itu mungkin memang puas. Masalahnya, kita belum tahu apakah delapan orang berikutnya akan sama puasnya."
+     ]
+    },
+    {
+     "label": "Kebetulan pada sampel kecil",
+     "judul": "Rating tinggi bisa muncul karena kebetulan",
+     "isi": "<p>Bayangkan sebuah produk yang kualitas aslinya sebenarnya 4,3. Kalau kebetulan 8 pembeli pertamanya adalah orang-orang yang mudah puas, ratingnya bisa terlihat 4,8 atau lebih. Bukan karena produknya istimewa, tapi karena 8 orang itu kebetulan saja.</p>\n<p>Simulasi di bawah mengulang kejadian ini 300 kali. Setiap kali, kita ambil sejumlah pembeli acak untuk produk berkualitas 4,3, lalu hitung ratingnya. Geser jumlah ulasan dan perhatikan seberapa lebar hasilnya menyebar.</p><div class=\"ctrl\"><label class=\"inl\">Jumlah ulasan (n) <output id=\"nO\"></output><input id=\"nS\" max=\"100\" min=\"0\" type=\"range\" value=\"27\"/></label><button class=\"btn\" id=\"reSim\">↻ Ulangi simulasi</button></div>\n<canvas aria-label=\"Sebaran rating rata-rata dari 300 simulasi\" height=\"260\" id=\"simC\" width=\"720\"></canvas>\n<div class=\"sim-out\"><div><b id=\"sLo\">–</b><span>rating terendah yang muncul</span></div><div><b id=\"sHi\">–</b><span>rating tertinggi yang muncul</span></div><div><b id=\"sP\">–</b><span>simulasi yang menghasilkan ≥ 4,8</span></div></div>",
+     "tanya": [
+      "kenapa makin banyak ulasan, hasilnya makin rapat?",
+      "Karena kebetulan-kebetulan saling menutupi. Satu pembeli yang terlalu murah hati diimbangi pembeli lain yang terlalu pelit. Dengan banyak orang, rata-ratanya mendekati kualitas aslinya."
+     ]
+    },
+    {
+     "label": "Dugaan awal",
+     "judul": "Anggap setiap produk sudah punya beberapa ulasan bayangan",
+     "isi": "<p>Sebelum mencoba warung baru, kamu sebenarnya sudah punya dugaan: kebanyakan warung di daerah itu rasanya lumayan, sekitar 4,2. Kalau teman bilang warung baru itu \"enak banget, 5 bintang\", kamu tidak langsung percaya penuh. Kamu menggeser dugaanmu sedikit ke atas, bukan langsung ke 5.</p>\n<p>Rata-rata Bayes melakukan hal yang sama. Setiap produk dianggap sudah punya sejumlah <b>ulasan bayangan</b> bernilai rata-rata semua produk sejenis. Produk dengan sedikit ulasan asli akan tertarik kuat ke rata-rata itu. Produk dengan ribuan ulasan asli hampir tidak terpengaruh.</p>",
+     "tanya": [
+      "bukankah itu tidak adil untuk produk baru yang memang bagus?",
+      "Untuk sementara, ya, produk baru agak tertahan. Tapi setiap ulasan bagus yang masuk akan menariknya naik. Kalau produknya memang bagus, ia akan naik ke atas dengan sendirinya setelah cukup banyak orang membuktikannya."
+     ]
+    },
+    {
+     "label": "Kapan percaya",
+     "judul": "Makin banyak ulasan, makin kecil pengaruh dugaan awal",
+     "isi": "<p>Kalau setiap produk diberi 30 ulasan bayangan, maka produk dengan 8 ulasan asli masih didominasi bayangan (30 lawan 8). Produk dengan 3.200 ulasan asli hampir sepenuhnya ditentukan oleh pembelinya sendiri (3.200 lawan 30).</p>\n<p>Jadi jumlah ulasan bayangan menjawab pertanyaan \"berapa banyak ulasan sampai kita mau percaya penuh?\". Angka ini dipilih oleh platform, dan kamu bisa mencobanya di eksperimen.</p>",
+     "tanya": [
+      "berapa angka ulasan bayangan yang benar?",
+      "Tidak ada satu angka yang pasti benar. Angka kecil membuat produk baru cepat naik tapi rawan kebetulan. Angka besar membuat urutan stabil tapi produk baru lambat dikenal. Platform memilihnya sesuai kebutuhan."
+     ]
+    }
+   ],
+   "perlu": "<p>Tanpa cara ini, marketplace hanya punya dua pilihan buruk: mengurutkan berdasarkan rata-rata bintang, sehingga produk dengan dua ulasan bintang 5 selalu menang, atau berdasarkan jumlah ulasan, sehingga produk baru tidak pernah terlihat. Rata-rata Bayes menggabungkan keduanya dalam satu angka yang mudah dihitung: rating ditimbang dengan seberapa banyak buktinya.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Dua gagasan tadi punya nama resmi. Kelabilan rata-rata diukur dengan galat baku dan selang kepercayaan. Ulasan bayangan disebut prior, dan rating yang sudah ditarik ke prior disebut rata-rata Bayes.",
+   "istilah": [
+    [
+     "Rating bintang yang terlihat",
+     "rata-rata sampel",
+     "x̄"
+    ],
+    [
+     "Banyaknya ulasan",
+     "ukuran sampel",
+     "n"
+    ],
+    [
+     "Seberapa labil rata-rata",
+     "galat baku (standard error)",
+     "SE = s/√n"
+    ],
+    [
+     "Rentang tempat kualitas asli kemungkinan berada",
+     "selang kepercayaan 95%",
+     "x̄ ± 2·SE"
+    ],
+    [
+     "Rata-rata semua produk sejenis",
+     "prior",
+     "m"
+    ],
+    [
+     "Banyaknya ulasan bayangan",
+     "bobot prior",
+     "C"
+    ],
+    [
+     "Rating yang sudah ditarik ke prior",
+     "rata-rata Bayes",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Rentang wajar dua produk",
+     "html": "<canvas aria-label=\"Rentang wajar rating produk A dan B\" height=\"170\" id=\"ciC\" width=\"720\"></canvas>\n<p class=\"small mute\" id=\"ciTxt\"></p>",
+     "ket": "Garis menunjukkan rentang tempat kualitas asli kemungkinan berada. Rentang produk dengan 8 ulasan jauh lebih lebar."
+    }
+   ],
+   "rumus": [
+    [
+     "Rata-rata biasa",
+     "\\[ \\bar{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n} \\]",
+     "<p>Jumlah semua bintang dibagi banyaknya ulasan. Rumus ini sama untuk 8 ulasan dan 3.200 ulasan, sehingga ia tidak memberi tahu seberapa pasti hasilnya.</p>"
+    ],
+    [
+     "Galat baku dan selang kepercayaan",
+     "\\[ SE = \\frac{s}{\\sqrt{n}} \\qquad \\text{rentang wajar} \\approx \\bar{x} \\pm 2\\,SE \\]",
+     "<p>s adalah simpangan baku, yaitu seberapa beragam bintang yang diberikan. Karena dibagi √n, galat baku turun saat ulasan bertambah, tapi pelan: empat kali lebih banyak ulasan hanya membuat rentang dua kali lebih sempit. Kira-kira 95% waktu, kualitas asli berada di dalam rentang ini.</p>"
+    ],
+    [
+     "Rata-rata Bayes",
+     "\\[ \\text{rating Bayes} = \\frac{C\\cdot m + (x_1 + \\dots + x_n)}{C + n} \\]",
+     "<p>Jumlahkan bintang dari C ulasan bayangan (masing-masing bernilai m) dan bintang dari n ulasan asli, lalu bagi dengan jumlah semuanya. Contoh hitungannya:</p><p class=\"note mono\" id=\"calcTxt\" style=\"font-size:14px\"></p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Nilai C dan m dipilih oleh platform.",
+     "Urutan produk bisa berubah kalau angka ini diganti. Tidak ada satu pilihan yang pasti benar."
+    ],
+    [
+     "Ulasan dianggap jujur.",
+     "Rumus ini tidak bisa mendeteksi ulasan palsu atau ulasan yang dibeli."
+    ],
+    [
+     "Yang menulis ulasan dianggap mewakili semua pembeli.",
+     "Kenyataannya orang yang sangat puas atau sangat kecewa lebih rajin menulis ulasan."
+    ],
+    [
+     "Rentang ±2 galat baku hanya pendekatan.",
+     "Untuk ulasan yang sangat sedikit, pendekatan ini kurang tepat. Hasilnya tetap berguna sebagai gambaran kasar."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Urutkan sendiri, lalu bandingkan",
+   "lead": "Daftar di kanan berisi enam earbuds. Tombol di kiri mengganti cara mengurutkan. Geser C (jumlah ulasan bayangan) dan m (rata-rata kategori), atau tambahkan satu ulasan bintang 1 atau 5 ke produk pilihanmu.",
+   "demo": "<div class=\"g2\">\n<div class=\"card\">\n<p class=\"small mute\" style=\"margin-bottom:8px\">Urutkan berdasarkan</p>\n<div aria-label=\"Cara mengurutkan\" class=\"seg\" role=\"group\"><button class=\"on\" data-m=\"raw\">Rating biasa</button><button data-m=\"bayes\">Rating Bayes</button></div>\n<div class=\"ctrl col\" style=\"margin-top:20px\">\n<label>C, jumlah ulasan bayangan <output id=\"cO\"></output><input id=\"cS\" max=\"200\" min=\"0\" type=\"range\" value=\"30\"/></label>\n<label>m, rata-rata kategori (prior) <output id=\"mO\"></output><input id=\"mS\" max=\"48\" min=\"30\" type=\"range\" value=\"42\"/></label>\n</div>\n<p class=\"small mute\">Tambahkan satu ulasan ke produk pilihan:</p>\n<div class=\"ctrl\" style=\"margin-top:6px\">\n<select aria-label=\"Produk\" id=\"pSel\" style=\"font:inherit;min-height:42px;border-radius:12px;border:1px solid var(--line);padding:6px 10px;background:#fff\"></select>\n<button class=\"btn\" data-add=\"1\">+ ★1</button><button class=\"btn\" data-add=\"5\">+ ★5</button><button class=\"btn\" id=\"reset\">Reset</button>\n</div>\n<p class=\"small\" id=\"demoNote\"></p>\n</div>\n<div>\n<ul class=\"rank\" id=\"rank\"></ul>\n</div>\n</div>",
+   "coba": [
+    [
+     "Bandingkan urutan dengan Rating biasa dan dengan Rating Bayes (C = 30, m = 4,2).",
+     "Produk mana yang paling banyak turun peringkatnya?",
+     "<p>Dengan rating biasa, Earbuds Baru (2 ulasan, 5,00) dan Earbuds Kilat (8 ulasan, 4,88) ada di puncak. Dengan rating Bayes, puncaknya menjadi Earbuds Prima (4,69 dari 450 ulasan) dan Earbuds Mantap (4,55 dari 3.200 ulasan). Earbuds Baru turun ke 4,25.</p><p><b>Artinya:</b> produk dengan bukti sedikit tidak lagi bisa menang hanya karena kebetulan.</p>"
+    ],
+    [
+     "Pakai Rating Bayes. Pilih Earbuds Baru, lalu tekan + ★1 satu kali.",
+     "Berapa jauh rating biasa dan rating Bayes-nya turun karena satu ulasan buruk?",
+     "<p>Rating biasa anjlok dari 5,00 ke 3,67. Rating Bayes hanya turun dari 4,25 ke 4,15.</p><p><b>Artinya:</b> ulasan bayangan meredam guncangan. Satu orang yang sedang kesal tidak bisa menghancurkan produk baru, dan satu orang yang terlalu senang tidak bisa mengangkatnya ke puncak.</p>"
+    ],
+    [
+     "Tekan Reset. Geser C dari 30 ke 0, lalu ke 200.",
+     "Apa yang terjadi dengan urutan saat C = 0?",
+     "<p>Dengan C = 0, rating Bayes sama persis dengan rating biasa, jadi Earbuds Baru kembali di puncak. Dengan C = 200, semua produk kecil tertarik ke sekitar 4,2, dan bahkan Earbuds Prima turun ke 4,56.</p><p><b>Artinya:</b> C adalah tombol \"seberapa skeptis\". Terlalu kecil, kebetulan menang. Terlalu besar, produk dengan ratusan ulasan pun masih ditahan.</p>"
+    ],
+    [
+     "Kembalikan C ke 30. Geser m dari 4,2 ke 4,8.",
+     "Kalau semua produk di kategori ini rata-rata sangat bagus, siapa yang diuntungkan?",
+     "<p>Earbuds Kilat (4,82) dan Earbuds Baru (4,81) naik ke puncak lagi, sedikit di atas Earbuds Prima (4,73).</p><p><b>Artinya:</b> dugaan awal itu penting. Kalau prior terlalu optimis, produk yang belum terbukti ikut terangkat. Karena itu m biasanya diambil dari data semua produk sejenis, bukan ditebak.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke dua earbuds di awal halaman. Rating 4,9 dari 8 ulasan rentangnya masih sangat lebar, jadi kualitas aslinya bisa jauh lebih rendah. Rating 4,6 dari 3.200 ulasan hampir pasti memang sekitar 4,6. Keraguanmu tadi adalah intuisi statistik yang benar. Lain kali, lihat rating dan jumlah ulasannya bersamaan, lalu baca beberapa ulasan terbaru.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Rata-rata dari sedikit orang itu labil",
+     "Satu ulasan bisa menggeser rating jauh, dan rating tinggi bisa muncul karena kebetulan."
+    ],
+    [
+     "Kepastian tumbuh pelan",
+     "Rentang wajar menyempit sebanding dengan √n. Empat kali lebih banyak ulasan, rentangnya dua kali lebih sempit."
+    ],
+    [
+     "Ulasan bayangan membuat perbandingan adil",
+     "Rata-rata Bayes menarik produk dengan sedikit bukti ke rata-rata kategori."
+    ],
+    [
+     "Lihat angka dan jumlahnya bersamaan",
+     "4,6 dari ribuan ulasan sering lebih bisa dipercaya daripada 4,9 dari segelintir ulasan."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🛒 Urutan marketplace",
+     "Fitur \"urutkan berdasarkan ulasan\" perlu cara agar produk baru dengan dua ulasan bintang 5 tidak langsung di puncak."
+    ],
+    [
+     "🎬 Peringkat film",
+     "Daftar \"film terbaik sepanjang masa\" lazim memakai rata-rata berbobot dengan jumlah suara minimal, prinsip yang sama."
+    ],
+    [
+     "🍜 Aplikasi makanan",
+     "Resto baru dengan 3 ulasan perlu dibandingkan secara adil dengan resto lama yang punya ribuan ulasan."
+    ],
+    [
+     "🚗 Rating pengemudi",
+     "Pengemudi baru dimulai dari nilai awal, lalu bergeser seiring bertambahnya perjalanan."
+    ],
+    [
+     "🎮 Peringkat pemain",
+     "Pemain baru dianggap \"rata-rata\" dulu, dan skornya makin pasti setelah banyak pertandingan."
+    ],
+    [
+     "📊 Survei kecil",
+     "Hasil survei dari sedikit responden sebaiknya ditarik ke angka acuan sebelum diambil kesimpulan."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan saat berbelanja",
+   "lakukan": [
+    "Selalu lihat <b>jumlah ulasan</b> di samping bintangnya.",
+    "Buka <b>sebaran bintang</b>. Banyak bintang 1 di antara bintang 5 adalah tanda kualitas yang tidak konsisten.",
+    "Curigai rating sempurna 5,0 dengan ulasan pendek dan serupa.",
+    "Baca ulasan bintang 3 dan 4. Biasanya paling jujur tentang kekurangan produk."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_03_rating.py",
+  "h1": "Urutkan produk dengan <span class=\"hl\">rating yang adil</span>",
+  "sub": "Kita akan menghitung rentang ketidakpastian rating empat toko, menambahkan ulasan bayangan dengan rata-rata Bayes, lalu melihat bagaimana urutannya berubah. Setiap langkah disertai keluarannya.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana membandingkan rating dari 8 orang dengan rating dari ribuan orang secara adil? Sekarang kita buktikan dengan kode, memakai empat toko dengan rating dan jumlah ulasan yang berbeda-beda.",
+  "sederhana": "Marketplace memakai riwayat pembeli, ulasan palsu, dan waktu ulasan. Di sini kita hanya memakai rata-rata, jumlah ulasan, dan simpangan baku dari 4 toko.",
+  "alat": [
+   [
+    "pandas",
+    "tabel produk dan pengurutan"
+   ],
+   [
+    "numpy",
+    "akar kuadrat untuk √n"
+   ]
+  ],
+  "data": "Empat toko dengan rata-rata rating, jumlah ulasan, dan simpangan baku ulasannya. Data ini cukup diketik di kode; di dunia nyata kamu bisa mengekspornya dari dasbor toko.",
+  "data_singkat": "tabel empat toko dengan rata-rata, jumlah ulasan, dan simpangan baku",
+  "ringkas": "Hitung rentang ketidakpastian setiap rating, tambahkan ulasan bayangan, lalu urutkan ulang empat toko.",
+  "alur": [
+   "rating & n",
+   "√n",
+   "ulasan bayangan",
+   "urutan adil"
+  ],
+  "asumsi": [
+   [
+    "Nilai C dipilih sendiri.",
+    "C = 50 artinya \"butuh sekitar 50 ulasan sebelum percaya penuh\". Coba ubah dan lihat urutannya."
+   ],
+   [
+    "m = rata-rata platform.",
+    "Kita anggap toko baru, tanpa informasi lain, kira-kira sebagus rata-rata. Ini asumsi prior."
+   ],
+   [
+    "Simpangan minimal 0,5.",
+    "Supaya 3 ulasan bintang 5 tidak dianggap pasti 5,0. Rumus normal kurang tepat untuk n kecil; ini hanya pendekatan."
+   ],
+   [
+    "Ulasan dianggap jujur.",
+    "Ulasan palsu atau dibeli tidak bisa dikoreksi rumus ini."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Tulis data rating empat toko",
+    "isi": "<p>Setiap toko punya rata-rata bintang, jumlah ulasan, dan simpangan baku (seberapa beragam bintangnya). Toko C hanya punya 3 ulasan, semuanya bintang 5, jadi simpangannya 0. Langkah ini belum mencetak apa pun.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung rentang ketidakpastian",
+    "isi": "<p>Galat baku dihitung dengan s/√n, lalu rentang 95% adalah rata-rata ± 1,96 galat baku. Simpangan dibuat minimal 0,5 supaya 3 ulasan bintang 5 tidak dianggap pasti 5,0. Batas atas dipotong di 5, karena bintang tidak bisa lebih dari 5. Hasilnya disimpan di kolom <code>bawah</code> dan <code>atas</code> dan baru dicetak di langkah 4.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "Tambahkan ulasan bayangan",
+    "isi": "<p>Ini rumus rata-rata Bayes. m = 4,3 adalah rata-rata semua produk di platform, dan C = 50 berarti setiap toko dianggap sudah punya 50 ulasan bayangan bernilai 4,3.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "ml",
+    "judul": "Urutkan ulang dan bandingkan",
+    "isi": "<p>Terakhir kita urutkan toko berdasarkan skor Bayes dan cetak semua kolom berdampingan.</p>",
+    "keluaran": "Rata-rata semua produk m = 4.30, C = 50\n\n  nama  rata_rata  n_ulasan  bawah  atas  skor_bayes\nToko B        4.6      2300   4.57  4.63        4.59\nToko A        4.9        12   4.62  5.00        4.42\nToko C        5.0         3   4.43  5.00        4.34\nToko D        4.2       850   4.14  4.26        4.21",
+    "baca": "<p><b>Cara membacanya.</b> Toko B (4,6 dari 2.300 ulasan) naik ke posisi pertama dengan skor 4,59, hampir sama dengan rating aslinya. Toko A (4,9 dari 12 ulasan) turun ke 4,42, dan Toko C (5,0 dari 3 ulasan) turun ke 4,34. Lihat juga kolom bawah: rentang Toko A dimulai dari 4,62, sedangkan Toko B dari 4,57. Rentang Toko C jauh lebih lebar, mulai dari 4,43.</p>"
+   }
+  ],
+  "hasil": "<p>Urutan berubah: <b>Toko B (4,59)</b> naik ke posisi pertama, Toko A (4,42) kedua, dan Toko C yang tadinya 5,0 turun ke 4,34. Skor B hampir tidak bergeser dari 4,6 karena 2.300 ulasan jauh lebih berat daripada 50 ulasan bayangan.</p><p>Coba ubah C di langkah 3 menjadi 5 atau 500 dan jalankan lagi. Kamu akan melihat sendiri tombol \"seberapa skeptis\" dari bagian eksperimen.</p>",
+  "keluaran_penuh": "Rata-rata semua produk m = 4.30, C = 50\n\n  nama  rata_rata  n_ulasan  bawah  atas  skor_bayes\nToko B        4.6      2300   4.57  4.63        4.59\nToko A        4.9        12   4.62  5.00        4.42\nToko C        5.0         3   4.43  5.00        4.34\nToko D        4.2       850   4.14  4.26        4.21",
+  "waktu": "0,3",
+  "grafik": null
+ }
+}
