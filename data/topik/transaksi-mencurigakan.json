@@ -1,0 +1,367 @@
+{
+ "template": "standar",
+ "no": 7,
+ "judul": "Bagaimana bank tahu transaksimu mencurigakan?",
+ "bidang": "Audit dan akuntansi forensik",
+ "konsep": "Rata-rata, simpangan baku, z-score",
+ "title": "Bagaimana Bank Tahu Transaksimu Mencurigakan?",
+ "desc": "Kenapa bank tiba-tiba minta OTP atau memblokir kartumu? Dijelaskan pelan-pelan lewat rata-rata, simpangan baku, dan z-score.",
+ "sumber": "Aturan 68–95–99,7 berlaku untuk sebaran normal. Riwayat transaksi, skor, dan ambang di halaman ini adalah ilustrasi untuk pembelajaran, bukan sistem bank mana pun.",
+ "kerja": {
+  "hook": {
+   "h1": "Jam 2 pagi, kamu belanja online, lalu <span class=\"hl\">bank langsung curiga</span>.",
+   "cerita": "<p>Malam itu kamu tidak bisa tidur dan iseng membeli headphone mahal lewat aplikasi. Begitu menekan \"Bayar\", muncul pesan: \"Transaksi perlu verifikasi. Masukkan kode OTP.\" Padahal tadi siang kamu membeli kopi dan makan siang dengan kartu yang sama tanpa ditanya apa-apa.</p>\n<p>Tidak ada petugas bank yang sedang mengawasi akunmu jam 2 pagi. Jadi siapa yang memutuskan bahwa transaksi ini \"aneh\", dan dari mana ia tahu?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M40 330 H 520\"></path><path d=\"M40 330 V 60\"></path></g>\n<g class=\"ink thin\"><path d=\"M40 260 H 520\" stroke-dasharray=\"6 6\"></path><circle cx=\"80\" cy=\"270\" r=\"6\"></circle><circle cx=\"120\" cy=\"255\" r=\"6\"></circle><circle cx=\"160\" cy=\"265\" r=\"6\"></circle><circle cx=\"200\" cy=\"250\" r=\"6\"></circle><circle cx=\"240\" cy=\"268\" r=\"6\"></circle><circle cx=\"280\" cy=\"258\" r=\"6\"></circle><circle cx=\"320\" cy=\"262\" r=\"6\"></circle><circle cx=\"360\" cy=\"252\" r=\"6\"></circle><circle cx=\"400\" cy=\"266\" r=\"6\"></circle></g>\n<g class=\"acc\"><circle cx=\"460\" cy=\"100\" r=\"12\"></circle><path d=\"M445 60 l15 -25 l15 25 z\"></path></g>\n<text class=\"hand\" x=\"100\" y=\"245\">rata-rata</text><text class=\"hand acc-t\" text-anchor=\"middle\" x=\"470\" y=\"140\">z = 7,9!</text><text class=\"hand\" text-anchor=\"middle\" x=\"280\" y=\"370\">transaksimu sebulan</text>",
+   "hero_alt": "Sketsa: deretan transaksi kecil di sekitar garis rata-rata, satu transaksi besar jauh di atas ditandai alarm",
+   "stats": [
+    [
+     "68%",
+     "data berada dalam <b>±1 simpangan baku</b> dari rata-rata (jika sebarannya normal)",
+     "Aturan empiris 68–95–99,7"
+    ],
+    [
+     "95%",
+     "data berada dalam <b>±2 simpangan baku</b>",
+     "Aturan empiris 68–95–99,7"
+    ],
+    [
+     "99,7%",
+     "data berada dalam <b>±3 simpangan baku</b>; sisanya sangat jarang terjadi",
+     "Aturan empiris 68–95–99,7"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana mesin tahu sebuah transaksi tidak seperti biasanya?",
+   "lead": "Setiap detik ada sangat banyak transaksi, dan hampir semuanya wajar. Bank harus menemukan segelintir yang janggal dalam hitungan detik, sebelum uangnya hilang, tanpa terlalu sering mengganggu nasabah yang jujur.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Bank tidak punya daftar semua penipu. Yang dimiliki bank adalah riwayat kebiasaanmu: biasanya kamu belanja berapa, jam berapa, dan di mana. Kalau sebuah transaksi berbeda jauh dari kebiasaan itu, ada alasan untuk bertanya dulu sebelum memproses.</p>\n<p>Masalahnya, \"berbeda jauh\" itu perasaan. Mesin butuh angka. Halaman ini membahas satu cara mengubah \"seberapa aneh\" menjadi angka, yaitu <b>z-score</b>.</p>\n<p class=\"note\">Sistem bank sungguhan memakai banyak model dan aturan sekaligus. Halaman ini hanya menjelaskan prinsip dasarnya dengan riwayat transaksi fiktif.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang disebut \"biasa\" untuk satu orang?",
+     "t1"
+    ],
+    [
+     "Kenapa rata-rata saja tidak cukup?",
+     "t2"
+    ],
+    [
+     "Bagaimana mengukur \"seberapa jauh dari biasanya\" dengan satu angka?",
+     "t3"
+    ],
+    [
+     "Seberapa jauh baru boleh disebut mencurigakan?",
+     "t4"
+    ],
+    [
+     "Kenapa bank melihat jam dan lokasi juga, bukan hanya nominal?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari tukang parkir langganan",
+   "lead": "Kita belum memakai rumus. Bayangkan tukang parkir di depan kantormu yang sudah bertahun-tahun melihatmu datang setiap hari.",
+   "langkah": [
+    {
+     "label": "Kebiasaan",
+     "judul": "\"Biasa\" itu berbeda untuk setiap orang",
+     "isi": "<p>Tukang parkir hafal kamu datang sekitar jam 8 pagi. Kalau suatu hari kamu datang jam 3 pagi, ia pasti heran. Tapi untuk satpam shift malam, datang jam 3 pagi itu hal biasa. Jadi \"aneh\" atau tidak selalu dibandingkan dengan kebiasaan orang itu sendiri.</p>\n<p>Bank melakukan hal yang sama dengan riwayat transaksimu. Grafik di bawah adalah 40 transaksi terakhir seorang nasabah fiktif. Garis putus-putus adalah rata-ratanya, nominal yang \"biasa\" untuk dia.</p><canvas aria-label=\"Riwayat 40 transaksi\" height=\"220\" id=\"histC\" width=\"720\"></canvas>",
+     "tanya": [
+      "berarti transaksi Rp2 juta selalu dianggap aneh?",
+      "Tidak. Untuk nasabah yang biasa belanja jutaan, Rp2 juta itu wajar. Untuk nasabah yang biasanya belanja Rp50 ribu, Rp2 juta sangat aneh. Patokannya kebiasaanmu sendiri."
+     ]
+    },
+    {
+     "label": "Lebar kebiasaan",
+     "judul": "Ada orang yang teratur, ada yang tidak",
+     "isi": "<p>Ada dua pegawai. Yang pertama selalu datang antara jam 7.55 dan 8.05. Yang kedua kadang jam 7, kadang jam 9. Kalau keduanya datang jam 9.30, mana yang lebih mengherankan? Yang pertama, karena ia biasanya sangat teratur. Untuk yang kedua, terlambat sedikit masih termasuk kebiasaannya.</p>\n<p>Jadi selain tahu pusat kebiasaan (rata-rata), kita juga perlu tahu seberapa lebar kebiasaan itu menyebar. Ukuran lebar ini disebut <b>simpangan baku</b>. Untuk nasabah kita:</p><div class=\"kv\" id=\"msOut\"></div>",
+     "tanya": [
+      "kenapa rata-rata saja tidak cukup?",
+      "Karena selisih yang sama bisa berarti lain. Selisih Rp100 ribu itu besar untuk orang yang belanjanya selalu sekitar Rp90 ribu, tapi kecil untuk orang yang belanjanya kadang Rp20 ribu, kadang Rp1 juta."
+     ]
+    },
+    {
+     "label": "Satuan jarak",
+     "judul": "Ukur jaraknya dengan \"langkah kebiasaan\"",
+     "isi": "<p>Sekarang kita gabungkan keduanya. Daripada bilang \"transaksi ini Rp850 ribu di atas rata-rata\", lebih berguna bilang \"transaksi ini sekian kali lebar kebiasaannya dari rata-rata\". Satuan \"kali lebar kebiasaan\" inilah yang disebut <b>z-score</b>. Nol berarti tepat di rata-rata, 1 berarti satu langkah kebiasaan di atasnya, 3 berarti tiga langkah.</p>\n<p>Coba ketik nominal transaksi baru (dalam ribu rupiah) dan lihat berapa langkah jaraknya dari kebiasaan nasabah ini:</p><div class=\"ctrl\"><label class=\"inl\">Nominal transaksi baru (Rp ribu) <input id=\"zIn\" min=\"0\" step=\"10\" style=\"font:inherit;width:120px;min-height:42px;border-radius:12px;border:1px solid var(--line);padding:6px 10px\" type=\"number\" value=\"950\"/></label></div>\n<div class=\"kv\" id=\"zOut\"></div>",
+     "tanya": [
+      "kenapa repot-repot memakai satuan langkah?",
+      "Karena dengan satuan ini, semua nasabah bisa diukur dengan penggaris yang sama. z = 5 berarti sama anehnya, baik untuk nasabah yang biasa belanja Rp50 ribu maupun Rp5 juta."
+     ]
+    },
+    {
+     "label": "Batas",
+     "judul": "Tentukan seberapa jauh baru dianggap aneh",
+     "isi": "<p>Tukang parkir tidak heran kalau kamu datang 10 menit lebih lambat. Ia baru heran kalau kamu datang beberapa jam lebih awal. Bank juga butuh garis batas: kalau z lebih kecil dari batas, transaksi dianggap wajar. Kalau lebih besar, transaksi ditahan dulu.</p>\n<p>Memilih batas itu kompromi. Batas yang terlalu rendah membuat nasabah jujur sering diganggu OTP. Batas yang terlalu tinggi membuat penipuan lebih mudah lolos. Bagian 04 menunjukkan bagaimana statistika membantu memilihnya.</p>",
+     "tanya": [
+      "berapa batas yang dipakai bank?",
+      "Setiap bank memilih sendiri dan tidak mengumumkannya. Batas juga bisa berbeda untuk jenis transaksi yang berbeda. Di halaman ini kita memakai angka ilustrasi."
+     ]
+    },
+    {
+     "label": "Banyak petunjuk",
+     "judul": "Satu keanehan belum tentu masalah, beberapa sekaligus lebih mencurigakan",
+     "isi": "<p>Belanja Rp1 juta saat gajian mungkin wajar. Belanja jam 2 pagi juga kadang terjadi. Tapi belanja Rp1 juta, jam 2 pagi, dari luar negeri, ketiganya sekaligus, jauh lebih mencurigakan. Karena itu bank menghitung keanehan dari beberapa sisi, lalu menjumlahkannya menjadi satu <b>skor risiko</b>.</p>\n<p>Skor itu lalu dipakai untuk memutuskan tiga hal: lolos, minta verifikasi (OTP), atau blokir. Langkah tengah berupa OTP dipakai supaya nasabah jujur yang sedang belanja di luar kebiasaan tidak langsung diblokir.</p>",
+     "tanya": [
+      "kalau saya memang sering belanja jam 2 pagi?",
+      "Maka jam 2 pagi akan masuk ke riwayat kebiasaanmu, dan lama-lama tidak dianggap aneh lagi. Patokannya selalu dihitung ulang dari riwayatmu sendiri."
+     ]
+    }
+   ],
+   "perlu": "<p>Petugas bank tidak mungkin memeriksa jutaan transaksi satu per satu, dan tidak mungkin hafal kebiasaan setiap nasabah. Rata-rata, simpangan baku, dan z-score memberi cara otomatis untuk mengukur \"seberapa tidak biasa\" sebuah transaksi, dengan penggaris yang adil untuk semua nasabah. Tanpa ukuran ini, bank hanya bisa memakai aturan kaku seperti \"tahan semua transaksi di atas Rp5 juta\", yang akan terlalu ketat untuk sebagian orang dan terlalu longgar untuk yang lain.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita tukang parkir tadi punya nama resmi di statistika: rata-rata, simpangan baku, z-score, sebaran normal, dan anomali.",
+   "istilah": [
+    [
+     "Kebiasaan yang biasa",
+     "rata-rata",
+     "x̄"
+    ],
+    [
+     "Seberapa lebar kebiasaan menyebar",
+     "simpangan baku",
+     "s"
+    ],
+    [
+     "Jarak dari kebiasaan, diukur dalam langkah kebiasaan",
+     "z-score",
+     "z"
+    ],
+    [
+     "Bentuk lonceng yang sering dibentuk data",
+     "sebaran normal",
+     "–"
+    ],
+    [
+     "Transaksi yang jauh dari kebiasaan",
+     "anomali, pencilan",
+     "–"
+    ],
+    [
+     "Garis batas keanehan",
+     "ambang",
+     "|z| > k"
+    ],
+    [
+     "Nasabah jujur ikut ditahan",
+     "alarm palsu (positif palsu)",
+     "–"
+    ],
+    [
+     "Penipuan yang lolos",
+     "negatif palsu",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Kurva lonceng dan ambang |z|",
+     "html": "<canvas aria-label=\"Kurva normal dengan ekor di luar ambang diarsir\" height=\"220\" id=\"bellC\" width=\"720\"></canvas>\n<div class=\"ctrl\"><label class=\"inl\">Ambang |z| <output id=\"bO\"></output><input id=\"bS\" max=\"40\" min=\"10\" type=\"range\" value=\"30\"/></label></div>\n<p class=\"small mute\" id=\"bTxt\"></p>",
+     "ket": "Area oranye adalah transaksi wajar yang tetap akan tertandai kalau sebarannya benar-benar normal. Geser ambangnya dan lihat persentasenya berubah."
+    }
+   ],
+   "rumus": [
+    [
+     "Rata-rata dan simpangan baku",
+     "\\[ \\bar{x} = \\frac{1}{n}\\sum x_i \\qquad s = \\sqrt{\\frac{1}{n-1}\\sum (x_i-\\bar{x})^2} \\]",
+     "<p>Rata-rata menjumlahkan semua transaksi lalu membaginya dengan banyaknya transaksi. Simpangan baku mengukur rata-rata jarak setiap transaksi ke rata-ratanya. Jaraknya dikuadratkan dulu supaya yang di bawah dan di atas rata-rata tidak saling menghapus, lalu diakarkan lagi supaya satuannya kembali ke rupiah.</p>"
+    ],
+    [
+     "z-score",
+     "\\[ z = \\frac{x - \\bar{x}}{s} \\]",
+     "<p>Selisih transaksi baru dengan rata-rata, dibagi simpangan baku. Contoh: rata-rata Rp94 ribu, simpangan baku Rp65 ribu, transaksi baru Rp950 ribu. Maka z = (950 − 94) ÷ 65 ≈ 13. Transaksi ini 13 langkah kebiasaan di atas rata-rata, sangat jauh.</p>"
+    ],
+    [
+     "Aturan 68–95–99,7",
+     "\\[ P(|Z| > 3) \\approx 0{,}3\\% \\quad\\text{jika data menyebar normal} \\]",
+     "<p>Kalau data berbentuk lonceng, sekitar 68% nilai berada dalam 1 langkah dari rata-rata, 95% dalam 2 langkah, dan 99,7% dalam 3 langkah. Jadi z lebih dari 3 hanya terjadi sekitar 3 kali dari 1.000 transaksi wajar. Itulah alasan |z| > 3 sering dipakai sebagai ambang awal.</p>"
+    ],
+    [
+     "Skor risiko gabungan",
+     "\\[ \\text{skor} = |z_{\\text{nominal}}| + |z_{\\text{jam}}| + \\text{poin lokasi} \\]",
+     "<p>Ini versi paling sederhana: setiap keanehan diubah menjadi angka lalu dijumlahkan. Sistem sungguhan memberi bobot yang berbeda untuk setiap petunjuk dan memakai jauh lebih banyak petunjuk.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Riwayat dianggap bersih.",
+     "Kalau riwayat sudah berisi transaksi penipuan, patokan kebiasaannya ikut rusak."
+    ],
+    [
+     "Sebaran dianggap kira-kira normal.",
+     "Nominal belanja sebenarnya miring: banyak transaksi kecil, sedikit yang besar. Jadi angka 0,3% tidak persis benar. Versi yang lebih baik menghitung z dari log nominal."
+    ],
+    [
+     "Penipu yang meniru kebiasaanmu sulit tertangkap.",
+     "Transaksi kecil di jam biasa akan lolos, walaupun dilakukan penipu. Karena itu bank juga memakai petunjuk lain seperti perangkat dan pola login."
+    ],
+    [
+     "Ambang selalu kompromi.",
+     "Tidak ada ambang yang menangkap semua penipuan tanpa pernah mengganggu nasabah jujur."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Jadi sistem antipenipuan",
+   "lead": "Grafik menampilkan riwayat transaksi nasabah fiktif kita: jam di sumbu datar, nominal di sumbu tegak. Kotak biru muda adalah zona kebiasaannya. Atur transaksi baru dan ambangnya, lalu lihat keputusan sistem.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Riwayat transaksi berdasarkan jam dan nominal\" height=\"380\" id=\"dC\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Nominal (Rp ribu) <output id=\"dnO\"></output><input id=\"dn\" max=\"10000\" min=\"10\" step=\"10\" type=\"range\" value=\"120\"/></label><label>Jam transaksi <output id=\"djO\"></output><input id=\"dj\" max=\"23\" min=\"0\" type=\"range\" value=\"13\"/></label></div>\n<div class=\"ctrl\"><label class=\"inl\">Lokasi <select class=\"sel\" id=\"dl\"><option value=\"0\">Kota sendiri</option><option value=\"1.5\">Kota lain</option><option value=\"3\">Luar negeri</option></select></label><label class=\"inl\">Ambang verifikasi <output id=\"dtO\"></output><input id=\"dt\" max=\"80\" min=\"20\" type=\"range\" value=\"40\"/></label></div>\n<div class=\"kv\"><div><b id=\"dz1\">–</b><span>|z| nominal</span></div><div><b id=\"dz2\">–</b><span>|z| jam</span></div><div><b class=\"bl\" id=\"dsc\">–</b><span>skor risiko</span></div></div>\n<div class=\"verdict\" id=\"dv\"><div class=\"n\" id=\"dvn\">–</div><div id=\"dvt\"></div></div>\n<div class=\"ctrl\"><button class=\"btn\" id=\"dAdd\">+ Simpan ke riwayat</button></div></div></div>",
+   "coba": [
+    [
+     "Atur nominal Rp200 rb, jam 13.00, lokasi Kota sendiri, ambang 4,0. Lalu geser jam ke 02.00.",
+     "Nominalnya sama. Apakah keputusannya berubah?",
+     "<p>Berubah. Pada jam 13.00 skornya sekitar 1,6 dan transaksi lolos. Pada jam 02.00 skor jam naik menjadi sekitar 3,4, skor total sekitar 5,0, dan sistem meminta OTP.</p><p><b>Artinya:</b> nominal yang wajar bisa menjadi mencurigakan karena waktunya tidak biasa. Inilah alasan bank melihat lebih dari satu petunjuk.</p>"
+    ],
+    [
+     "Dengan pengaturan terakhir (Rp200 rb, jam 02.00), ganti lokasi menjadi Luar negeri.",
+     "Apakah sistem akan memblokir, atau masih cukup dengan OTP?",
+     "<p>Skornya naik ke sekitar 8,0, jauh di atas ambang, dan transaksi diblokir.</p><p><b>Artinya:</b> tiga keanehan kecil yang datang bersamaan menghasilkan skor yang besar. Satu petunjuk saja jarang cukup untuk memblokir.</p>"
+    ],
+    [
+     "Kembalikan ke jam 13.00 dan Kota sendiri. Atur nominal Rp300 rb. Lalu turunkan ambang dari 4,0 ke 2,5.",
+     "Transaksinya tidak berubah. Apa yang terjadi pada keputusannya?",
+     "<p>Dengan ambang 4,0, skor sekitar 3,2 lolos. Dengan ambang 2,5, transaksi yang sama sekarang meminta OTP.</p><p><b>Artinya:</b> keputusan tidak hanya bergantung pada transaksi, tetapi juga pada ambang yang dipilih bank. Ambang rendah menangkap lebih banyak penipuan, tapi lebih sering mengganggu nasabah jujur.</p>"
+    ],
+    [
+     "Buat transaksi Rp300 rb jam 02.00, lalu tekan Simpan ke riwayat beberapa kali.",
+     "Kalau transaksi seperti ini sering terjadi, apakah ia akan tetap dianggap aneh?",
+     "<p>Di demo ini titiknya tersimpan sebagai riwayat, tapi patokan rata-rata tidak dihitung ulang, jadi keputusannya tetap sama. Sistem sungguhan memperbarui patokannya secara berkala, sehingga kebiasaan baru lama-lama dianggap wajar.</p><p><b>Artinya:</b> \"biasa\" bukan sesuatu yang tetap. Patokan harus terus diperbarui dari riwayat terbaru, dan di situlah penipu yang sabar kadang mencoba menyelinap.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke OTP yang muncul jam 2 pagi. Bank tidak menuduhmu menipu. Sistemnya hanya melihat bahwa transaksi itu berada beberapa langkah kebiasaan di luar biasanya, dari sisi nominal dan jam sekaligus, lalu memilih bertanya dulu. Lain kali OTP muncul tiba-tiba, kamu tahu alasannya: kamu sedang melakukan sesuatu yang tidak seperti biasanya.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Aneh itu relatif terhadap kebiasaanmu",
+     "Rata-rata dan simpangan baku dihitung dari riwayatmu sendiri, bukan dari orang lain."
+    ],
+    [
+     "z-score adalah penggaris yang adil",
+     "Jarak dari rata-rata diukur dalam satuan simpangan baku, sehingga semua nasabah bisa dibandingkan."
+    ],
+    [
+     "Ambang adalah kompromi",
+     "Ambang rendah menambah alarm palsu, ambang tinggi membiarkan lebih banyak penipuan lolos."
+    ],
+    [
+     "Beberapa petunjuk lebih kuat dari satu",
+     "Nominal, jam, dan lokasi yang aneh bersamaan menghasilkan skor risiko yang tinggi."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏦 Kartu & dompet digital",
+     "OTP mendadak atau kartu diblokir saat transaksi tidak biasa."
+    ],
+    [
+     "🏭 Mesin pabrik",
+     "Getaran atau suhu mesin yang menyimpang memberi peringatan sebelum rusak."
+    ],
+    [
+     "🌐 Keamanan siber",
+     "Login dari lokasi atau jam tak biasa memicu verifikasi tambahan."
+    ],
+    [
+     "⚡ Listrik & air",
+     "Lonjakan pemakaian yang ganjil bisa menandai kebocoran atau pencurian."
+    ],
+    [
+     "🩺 Kesehatan",
+     "Hasil lab di luar rentang normal ditandai untuk diperiksa dokter."
+    ],
+    [
+     "📈 Pasar saham",
+     "Lonjakan volume transaksi yang ekstrem diawasi otoritas."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan supaya transaksimu tetap aman",
+   "lakukan": [
+    "Jangan pernah membagikan <b>OTP</b> kepada siapa pun, termasuk yang mengaku petugas bank.",
+    "Aktifkan <b>notifikasi transaksi</b> agar tahu setiap ada pemakaian kartu.",
+    "Kabari bank sebelum <b>bepergian ke luar negeri</b> jika diperlukan.",
+    "Segera blokir kartu jika ada transaksi yang tidak kamu kenali."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_07_transaksi.py",
+  "h1": "Buat <span class=\"hl\">detektor transaksi janggal</span> dengan Python",
+  "sub": "Kita akan membuat riwayat 60 transaksi, menghitung rata-rata dan simpangan baku, lalu memberi z-score pada transaksi baru dan menandai yang melewati batas. Setiap langkah disertai keluarannya.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana mesin tahu sebuah transaksi tidak seperti biasanya? Sekarang kita buat versi sederhananya dengan kode, memakai satu petunjuk saja, yaitu nominal.",
+  "sederhana": "Bank memakai puluhan sinyal (lokasi, perangkat, jam, jenis toko) dan model machine learning. Kita hanya memakai satu sinyal: nominal.",
+  "alat": [
+   [
+    "numpy",
+    "membuat riwayat simulasi"
+   ],
+   [
+    "pandas",
+    "rata-rata, simpangan baku, tabel hasil"
+   ]
+  ],
+  "data": "Riwayat 60 transaksi dibuat oleh kode dengan sebaran log-normal di sekitar Rp150.000, karena nominal belanja biasanya miring ke kanan. Ganti dengan mutasi rekeningmu sendiri (kolom nominal) untuk mencoba.",
+  "data_singkat": "60 transaksi simulasi dengan nominal sekitar Rp150 ribu",
+  "ringkas": "Buat riwayat 60 transaksi, hitung rata-rata dan simpangan baku, beri z-score pada transaksi baru, lalu tandai yang |z| > 3.",
+  "alur": [
+   "riwayat",
+   "rata-rata & sd",
+   "z-score",
+   "|z| > 3 ?"
+  ],
+  "asumsi": [
+   [
+    "Riwayat dianggap bersih.",
+    "Kalau riwayat sudah berisi transaksi penipuan, patokannya ikut rusak."
+   ],
+   [
+    "Sebaran dianggap kira-kira normal.",
+    "Nominal belanja sebenarnya miring ke kanan, jadi z = 3 tidak persis 0,3%. Versi lebih baik memakai log(nominal)."
+   ],
+   [
+    "Satu sinyal saja.",
+    "Belanja Rp320.000 jam 2 pagi di luar negeri tetap lolos. Bank menggabungkan banyak sinyal."
+   ],
+   [
+    "Ambang adalah kompromi.",
+    "Batas lebih rendah menangkap lebih banyak penipuan, tetapi juga lebih sering mengganggu nasabah jujur."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Siapkan riwayat 60 transaksi",
+    "isi": "<p>Nominal belanja dibuat dengan sebaran lognormal: kebanyakan sekitar Rp150 ribu, sesekali lebih besar. Bentuk ini mirip belanja sungguhan yang miring ke kanan.</p>",
+    "keluaran": "Contoh 5 transaksi: ['Rp152.000', 'Rp277.000', 'Rp260.000', 'Rp119.000', 'Rp131.000']",
+    "baca": "<p><b>Cara membacanya.</b> Lima transaksi pertama berkisar Rp119 ribu sampai Rp277 ribu. Inilah kebiasaan nasabah kita.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung pusat dan lebar kebiasaan",
+    "isi": "<p><code>mean()</code> menghitung rata-rata. <code>std(ddof=1)</code> menghitung simpangan baku sampel, yaitu pembaginya n − 1.</p>",
+    "keluaran": "Rata-rata Rp157.376, simpangan baku Rp59.094",
+    "baca": "<p><b>Cara membacanya.</b> Kebiasaan nasabah ini sekitar Rp157 ribu, dengan lebar sekitar Rp59 ribu. Jadi transaksi Rp100 ribu sampai Rp220 ribu masih sangat biasa.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung z-score tiga transaksi baru",
+    "isi": "<p>Kita buat tiga transaksi baru: kopi, belanja bulanan, dan elektronik tengah malam. Untuk masing-masing, z = (nominal − rata-rata) ÷ simpangan baku. Langkah ini belum mencetak apa pun. Hasilnya muncul di langkah berikutnya.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "Tandai yang melewati batas",
+    "isi": "<p>Transaksi dengan |z| lebih dari 3 ditandai CURIGA dan diminta verifikasi. Sisanya dianggap normal.</p>",
+    "keluaran": "          keterangan  nominal     z                   status\n                Kopi    45000  -1.9                   normal\n     Belanja bulanan   320000   2.8                   normal\nElektronik jam 02.00  9000000 149.6 CURIGA, minta verifikasi",
+    "baca": "<p><b>Cara membacanya.</b> Kopi (z = −1,9) dan belanja bulanan (z = 2,8) masih di dalam batas. Elektronik Rp9 juta mendapat z = 149,6, sangat jauh dari kebiasaan, sehingga ditandai CURIGA. Perhatikan belanja bulanan: z = 2,8 sudah cukup dekat ke batas 3.</p>"
+   }
+  ],
+  "hasil": "<p>Kopi Rp45.000 (<b>z = −1,9</b>) dan belanja bulanan Rp320.000 (<b>z = 2,8</b>) masih normal. Elektronik Rp9 juta mendapat <b>z = 149,6</b>, jauh melewati batas 3, sehingga ditandai CURIGA.</p><p>Coba ubah <code>BATAS</code> menjadi 2,5. Belanja bulanan ikut tertandai, walaupun nasabahnya jujur. Itulah harga ambang yang terlalu ketat.</p>",
+  "keluaran_penuh": "Contoh 5 transaksi: ['Rp152.000', 'Rp277.000', 'Rp260.000', 'Rp119.000', 'Rp131.000']\nRata-rata Rp157.376, simpangan baku Rp59.094\n          keterangan  nominal     z                   status\n                Kopi    45000  -1.9                   normal\n     Belanja bulanan   320000   2.8                   normal\nElektronik jam 02.00  9000000 149.6 CURIGA, minta verifikasi",
+  "waktu": "0,4",
+  "grafik": null
+ }
+}

@@ -1,0 +1,367 @@
+{
+ "template": "standar",
+ "no": 8,
+ "judul": "Kenapa filter AI salah menghapus postinganmu?",
+ "bidang": "Kedokteran (uji diagnostik)",
+ "konsep": "Confusion matrix, precision, recall",
+ "title": "Kenapa Filter AI Salah Menghapus Postinganmu?",
+ "desc": "Kenapa postingan yang wajar bisa dihapus otomatis, sementara konten berbahaya kadang lolos? Dijelaskan pelan-pelan lewat confusion matrix, precision, dan recall.",
+ "sumber": "Data 400 postingan, skor, dan ketiga skenario adalah ilustrasi untuk pembelajaran. Definisi precision, recall, dan F1 mengikuti definisi standar evaluasi klasifikasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Postinganmu dihapus, padahal <span class=\"hl\">kamu tidak melanggar apa-apa</span>.",
+   "cerita": "<p>Kamu mengunggah foto tutorial memasak: pisau dapur, daging, dan saus merah. Beberapa menit kemudian muncul notifikasi: \"Postinganmu dihapus karena melanggar pedoman komunitas.\" Di hari yang sama, temanmu melaporkan akun penipu yang jelas-jelas melanggar, tapi akun itu tetap ada.</p>\n<p>Rasanya filternya bodoh. Tapi bisa jadi ia tidak bodoh, melainkan sedang memilih kesalahan mana yang lebih bisa diterima. Bagaimana caranya?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M150 70 H 410 L 320 190 V 250 H 240 V 190 Z\"></path><rect height=\"80\" rx=\"12\" width=\"170\" x=\"70\" y=\"300\"></rect><rect height=\"80\" rx=\"12\" width=\"170\" x=\"320\" y=\"300\"></rect></g>\n<g class=\"ink thin\"><rect height=\"28\" rx=\"4\" width=\"34\" x=\"190\" y=\"30\"></rect><rect height=\"28\" rx=\"4\" width=\"34\" x=\"240\" y=\"22\"></rect><rect height=\"28\" rx=\"4\" width=\"34\" x=\"290\" y=\"30\"></rect><path d=\"M280 250 L 155 300 M280 250 L 405 300\"></path><circle cx=\"110\" cy=\"340\" r=\"9\"></circle><circle cx=\"140\" cy=\"340\" r=\"9\"></circle><circle cx=\"170\" cy=\"340\" r=\"9\"></circle><circle cx=\"360\" cy=\"340\" r=\"9\"></circle></g>\n<g class=\"acc\"><circle cx=\"200\" cy=\"340\" r=\"9\"></circle><circle cx=\"400\" cy=\"340\" r=\"9\"></circle><circle cx=\"440\" cy=\"340\" r=\"9\"></circle></g>\n<text class=\"hand\" text-anchor=\"middle\" x=\"280\" y=\"135\">AI</text><text class=\"hand\" text-anchor=\"middle\" x=\"155\" y=\"405\">tampil</text><text class=\"hand\" text-anchor=\"middle\" x=\"405\" y=\"405\">dihapus</text><text class=\"hand acc-t\" text-anchor=\"middle\" x=\"470\" y=\"280\">salah kotak?</text>",
+   "hero_alt": "Sketsa: tumpukan postingan masuk ke corong AI, keluar ke dua kotak, beberapa postingan salah kotak",
+   "stats": [
+    [
+     "4",
+     "kemungkinan hasil setiap keputusan AI: <b>benar hapus, benar tampil, salah hapus, salah lolos</b>",
+     "Confusion matrix 2×2"
+    ],
+    [
+     "1",
+     "<b>ambang</b> yang digeser platform bisa menukar satu jenis kesalahan dengan jenis lainnya",
+     "Trade-off precision–recall"
+    ],
+    [
+     "0",
+     "model yang <b>tidak pernah salah</b>. Selalu ada postingan yang ambigu",
+     "Ilustrasi konsep"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kenapa filter otomatis pasti pernah salah, dan salahnya ke arah mana?",
+   "lead": "Setiap menit ada sangat banyak foto, video, dan komentar baru. Manusia tidak mungkin memeriksa semuanya, jadi platform memakai model yang memberi setiap postingan skor \"kemungkinan melanggar\".",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Model tidak berkata \"ya, melanggar\" atau \"tidak\". Ia memberi angka antara 0 dan 1. Platform lalu harus memilih garis batas: di atas garis, postingan dihapus. Di bawahnya, tampil.</p>\n<p>Di mana pun garis itu ditarik, akan ada dua jenis kesalahan: postingan jujur yang ikut terhapus, dan pelanggaran yang lolos. Pertanyaannya: bagaimana menghitung kedua kesalahan itu, dan bagaimana memilih garis yang paling masuk akal?</p>\n<p class=\"note\">Platform sungguhan memakai banyak model, laporan pengguna, dan peninjau manusia. Angka di halaman ini adalah ilustrasi.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang sebenarnya dikeluarkan oleh filter AI?",
+     "t1"
+    ],
+    [
+     "Kenapa harus ada garis batas, dan apa akibatnya?",
+     "t2"
+    ],
+    [
+     "Ada berapa macam benar dan salah?",
+     "t3"
+    ],
+    [
+     "Kenapa \"akurasi 95%\" bisa menipu?",
+     "t4"
+    ],
+    [
+     "Bisakah filter tidak pernah salah hapus dan tidak pernah salah loloskan?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari satpam di pintu konser",
+   "lead": "Kita belum memakai rumus. Bayangkan satpam yang memeriksa tas penonton di pintu masuk konser.",
+   "langkah": [
+    {
+     "label": "Rasa curiga",
+     "judul": "Satpam tidak tahu pasti, ia hanya merasa curiga",
+     "isi": "<p>Satpam tidak bisa membaca pikiran. Ia melihat tas, gerak-gerik, dan isi kantong, lalu merasa \"agak curiga\" atau \"sangat curiga\". Filter AI juga begitu. Ia tidak tahu pasti, ia memberi skor kecurigaan dari 0 sampai 1.</p>\n<p>Grafik di bawah adalah skor untuk 400 postingan fiktif yang sudah diperiksa manusia. Biru adalah postingan yang sebenarnya aman, oranye yang sebenarnya melanggar. Perhatikan bagian tengahnya: biru dan oranye bercampur.</p><canvas aria-label=\"Histogram skor untuk postingan aman dan melanggar\" height=\"240\" id=\"sC\" width=\"720\"></canvas>",
+     "tanya": [
+      "kenapa skornya bisa bercampur?",
+      "Karena ada postingan yang memang mirip. Tutorial memasak dengan pisau dan saus merah bisa terlihat mirip konten kekerasan. Satire bisa terlihat mirip hoaks. Di daerah ini model paling sering salah."
+     ]
+    },
+    {
+     "label": "Garis batas",
+     "judul": "Satpam harus memutuskan kapan menahan orang",
+     "isi": "<p>Satpam yang terlalu galak akan menahan banyak penonton baik-baik. Satpam yang terlalu santai akan meloloskan orang yang membawa barang berbahaya. Garis \"seberapa curiga baru ditahan\" inilah yang disebut <b>ambang</b>.</p>\n<p>Geser ambangnya. Semua postingan dengan skor di kanan garis akan dihapus. Perhatikan apa yang terjadi di daerah campuran:</p><div class=\"ctrl\"><label class=\"inl\">Ambang <output id=\"tO\"></output><input id=\"tS\" max=\"95\" min=\"5\" type=\"range\" value=\"50\"/></label></div>",
+     "tanya": [
+      "kenapa tidak memakai ambang 0,5 saja, di tengah-tengah?",
+      "Bisa, tapi 0,5 belum tentu pilihan terbaik. Kalau salah meloloskan jauh lebih berbahaya daripada salah menghapus, ambang sebaiknya lebih rendah. Kalau sebaliknya, lebih tinggi. Bagian Eksperimen menunjukkannya."
+     ]
+    },
+    {
+     "label": "Empat hasil",
+     "judul": "Ada dua cara benar dan dua cara salah",
+     "isi": "<p>Setiap keputusan satpam jatuh ke salah satu dari empat kotak. Orang berbahaya ditahan: benar. Penonton baik dilepas: benar. Penonton baik ditahan: salah, dan ini yang terjadi pada postingan tutorial masakmu. Orang berbahaya lolos: salah, dan ini yang terjadi pada akun penipu tadi.</p>\n<p>Tabel empat kotak ini bisa kita isi untuk 400 postingan, dengan ambang yang kamu pilih di atas:</p><div class=\"cm\" id=\"cm\"></div>",
+     "tanya": [
+      "kenapa harus dipisah menjadi empat? Bukankah cukup menghitung yang salah?",
+      "Karena dua jenis salah itu dampaknya berbeda. Salah hapus membuat pengguna jujur kesal. Salah loloskan bisa membahayakan orang lain. Kalau digabung jadi satu angka, kita tidak tahu kesalahan mana yang sedang terjadi."
+     ]
+    },
+    {
+     "label": "Dua pertanyaan",
+     "judul": "Tanyakan dari dua arah",
+     "isi": "<p>Dari kotak-kotak itu kita bisa bertanya dua hal. Pertama, dari semua orang yang ditahan satpam, berapa persen yang memang berbahaya? Ini mengukur seberapa sering satpam salah tuduh. Kedua, dari semua orang berbahaya yang datang, berapa persen yang berhasil ditahan? Ini mengukur seberapa sering satpam kecolongan.</p><div class=\"kv\" id=\"prOut\"></div><p>Angka \"akurasi\" saja bisa menipu. Kalau 98% penonton memang baik-baik, satpam yang tidak pernah menahan siapa pun sudah 98% akurat, padahal ia tidak berguna sama sekali.</p>",
+     "tanya": [
+      "jadi angka mana yang paling penting?",
+      "Tergantung apa yang dijaga. Untuk konten yang membahayakan anak, kecolongan sangat mahal, jadi pertanyaan kedua lebih penting. Untuk spam ringan, salah tuduh lebih menyebalkan, jadi pertanyaan pertama lebih penting."
+     ]
+    },
+    {
+     "label": "Tarik-ulur",
+     "judul": "Mengurangi satu kesalahan biasanya menambah yang lain",
+     "isi": "<p>Satpam yang lebih galak akan jarang kecolongan, tapi lebih sering salah tuduh. Satpam yang lebih santai sebaliknya. Selama orang baik dan orang berbahaya kadang terlihat mirip, kedua kesalahan tidak bisa dihapus bersamaan. Grafik ini menunjukkan tarik-ulurnya ketika ambang digeser:</p><canvas aria-label=\"Kurva precision dan recall terhadap ambang\" height=\"220\" id=\"pC\" width=\"720\"></canvas>",
+     "tanya": [
+      "berarti filter tidak bisa diperbaiki?",
+      "Bisa, dengan membuat model yang lebih pintar membedakan, sehingga daerah campurannya menyempit. Tapi selama masih ada yang mirip, tetap harus memilih kesalahan mana yang lebih bisa diterima. Itu keputusan kebijakan, bukan hanya teknis."
+     ]
+    }
+   ],
+   "perlu": "<p>Tanpa cara menghitung kesalahan, kita hanya punya satu angka \"akurasi\" yang bisa menipu, dan tidak tahu apakah filter sedang terlalu galak atau terlalu longgar. Confusion matrix memecah kesalahan menjadi dua jenis yang dampaknya berbeda. Precision dan recall memberi dua angka yang bisa dibandingkan, sehingga platform bisa memilih ambang secara sadar sesuai apa yang sedang dijaga.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita satpam tadi punya nama resmi di statistika dan pembelajaran mesin: klasifikasi, ambang, confusion matrix, precision, dan recall.",
+   "istilah": [
+    [
+     "Rasa curiga satpam",
+     "skor atau probabilitas prediksi",
+     "ŝ"
+    ],
+    [
+     "Garis \"mulai ditahan\"",
+     "ambang keputusan",
+     "t"
+    ],
+    [
+     "Orang berbahaya ditahan",
+     "positif benar",
+     "TP"
+    ],
+    [
+     "Penonton baik dilepas",
+     "negatif benar",
+     "TN"
+    ],
+    [
+     "Penonton baik ditahan (salah hapus)",
+     "positif palsu",
+     "FP"
+    ],
+    [
+     "Orang berbahaya lolos (salah loloskan)",
+     "negatif palsu",
+     "FN"
+    ],
+    [
+     "Tabel empat kotak",
+     "confusion matrix",
+     "–"
+    ],
+    [
+     "Dari yang ditahan, berapa yang memang berbahaya",
+     "precision",
+     "P"
+    ],
+    [
+     "Dari yang berbahaya, berapa yang tertangkap",
+     "recall, sensitivitas",
+     "R"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Empat kotak keputusan",
+     "html": "<svg viewBox=\"0 0 520 250\" role=\"img\" aria-label=\"Confusion matrix 2x2\" style=\"width:100%;max-width:560px\">\n<g font-family=\"Inter,sans-serif\" font-size=\"14\" fill=\"#13315C\">\n<text x=\"230\" y=\"22\" text-anchor=\"middle\" font-weight=\"700\">AI: dihapus</text><text x=\"410\" y=\"22\" text-anchor=\"middle\" font-weight=\"700\">AI: tampil</text>\n<text x=\"130\" y=\"85\" text-anchor=\"end\">Sebenarnya</text><text x=\"130\" y=\"103\" text-anchor=\"end\">melanggar</text>\n<text x=\"130\" y=\"185\" text-anchor=\"end\">Sebenarnya</text><text x=\"130\" y=\"203\" text-anchor=\"end\">aman</text>\n<rect x=\"145\" y=\"40\" width=\"170\" height=\"90\" rx=\"12\" fill=\"#DBEAFE\" stroke=\"#2563EB\"/><text x=\"230\" y=\"80\" text-anchor=\"middle\" font-weight=\"700\">TP</text><text x=\"230\" y=\"102\" text-anchor=\"middle\">benar dihapus</text>\n<rect x=\"325\" y=\"40\" width=\"170\" height=\"90\" rx=\"12\" fill=\"#FEF3C7\" stroke=\"#F59E0B\"/><text x=\"410\" y=\"80\" text-anchor=\"middle\" font-weight=\"700\">FN</text><text x=\"410\" y=\"102\" text-anchor=\"middle\">salah loloskan</text>\n<rect x=\"145\" y=\"140\" width=\"170\" height=\"90\" rx=\"12\" fill=\"#FEF3C7\" stroke=\"#F59E0B\"/><text x=\"230\" y=\"180\" text-anchor=\"middle\" font-weight=\"700\">FP</text><text x=\"230\" y=\"202\" text-anchor=\"middle\">salah hapus</text>\n<rect x=\"325\" y=\"140\" width=\"170\" height=\"90\" rx=\"12\" fill=\"#DBEAFE\" stroke=\"#2563EB\"/><text x=\"410\" y=\"180\" text-anchor=\"middle\" font-weight=\"700\">TN</text><text x=\"410\" y=\"202\" text-anchor=\"middle\">benar tampil</text>\n</g></svg>",
+     "ket": "Kotak biru adalah keputusan yang benar, kotak kuning adalah dua jenis kesalahan. Precision dihitung dari kolom kiri (yang dihapus). Recall dihitung dari baris atas (yang sebenarnya melanggar)."
+    }
+   ],
+   "rumus": [
+    [
+     "Precision",
+     "\\[ \\text{precision} = \\frac{TP}{TP+FP} \\]",
+     "<p>Dari semua postingan yang dihapus, berapa bagian yang memang melanggar. Contoh dengan ambang 0,5 pada 400 postingan di atas: 77 ÷ (77 + 31) ≈ 71%. Artinya kira-kira 3 dari 10 postingan yang dihapus sebenarnya aman.</p>"
+    ],
+    [
+     "Recall",
+     "\\[ \\text{recall} = \\frac{TP}{TP+FN} \\]",
+     "<p>Dari semua postingan yang melanggar, berapa bagian yang tertangkap. Dengan ambang yang sama: 77 ÷ (77 + 3) ≈ 96%. Hanya 3 dari 80 pelanggaran yang lolos.</p>"
+    ],
+    [
+     "Akurasi dan F1",
+     "\\[ \\text{akurasi} = \\frac{TP+TN}{\\text{semua}} \\qquad F_1 = \\frac{2PR}{P+R} \\]",
+     "<p>Akurasi menghitung semua keputusan benar, tapi tertipu kalau satu kelas jauh lebih banyak. F1 menggabungkan precision dan recall menjadi satu angka yang hanya tinggi kalau keduanya tinggi.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Label manusia dianggap benar.",
+     "Padahal peninjau manusia pun kadang tidak sepakat, apalagi untuk satire atau bahasa daerah."
+    ],
+    [
+     "Skor dianggap jujur.",
+     "Kalau model dilatih dari data yang bias, skor untuk kelompok tertentu bisa sistematis lebih tinggi."
+    ],
+    [
+     "Proporsi pelanggaran memengaruhi precision.",
+     "Makin jarang pelanggaran, makin banyak postingan aman di antara yang dihapus, walaupun modelnya sama."
+    ],
+    [
+     "Harga kesalahan adalah keputusan kebijakan.",
+     "Statistika menghitung berapa banyak setiap jenis kesalahan. Menentukan mana yang lebih buruk adalah pilihan nilai."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Jadi tim moderasi",
+   "lead": "Bayangkan 10.000 postingan masuk. Pilih jenis konten yang dijaga, atur ambang, lalu lihat berapa postingan jujur yang terhapus dan berapa pelanggaran yang lolos. Tanda hijau di bawah grafik menunjukkan ambang dengan total kerugian terkecil untuk skenario itu.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Postingan sebagai titik, diwarnai menurut hasil keputusan\" height=\"360\" id=\"dC\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"dPre\"><button class=\"on\" data-p=\"anak\">Keselamatan anak</button><button data-p=\"spam\">Spam ringan</button><button data-p=\"hoaks\">Hoaks politik</button></div></div>\n<p class=\"small mute\" id=\"dDesc\"></p>\n<div class=\"ctrl\"><label class=\"inl\">Ambang <output id=\"dtO\"></output><input id=\"dt\" max=\"95\" min=\"5\" type=\"range\" value=\"50\"/></label></div>\n<div class=\"kv\"><div><b class=\"or\" id=\"dFP\">–</b><span>postingan jujur terhapus</span></div><div><b id=\"dFN\">–</b><span>pelanggaran lolos</span></div></div>\n<div class=\"kv\"><div><b class=\"bl\" id=\"dP\">–</b><span>precision</span></div><div><b class=\"bl\" id=\"dR\">–</b><span>recall</span></div><div><b class=\"gr\" id=\"dA\">–</b><span>akurasi</span></div></div>\n<div class=\"verdict\" id=\"dv\"><div class=\"n\" id=\"dvn\">–</div><div id=\"dvt\"></div></div></div></div>",
+   "coba": [
+    [
+     "Pilih Keselamatan anak, lalu geser ambang ke 0,95.",
+     "Akurasinya akan naik atau turun?",
+     "<p>Akurasinya naik menjadi sekitar 98%, padahal recall hanya sekitar 6%. Hampir semua konten berbahaya lolos.</p><p><b>Artinya:</b> karena hanya 2% postingan yang melanggar, filter yang hampir tidak pernah menghapus apa pun tetap terlihat akurat. Inilah alasan akurasi saja tidak boleh dipercaya untuk kejadian yang jarang.</p>"
+    ],
+    [
+     "Tetap di Keselamatan anak, turunkan ambang ke sekitar 0,47.",
+     "Berapa banyak postingan jujur yang ikut terhapus?",
+     "<p>Sekitar 1.260 postingan jujur terhapus, dan precision turun ke sekitar 13%. Tapi hanya sekitar 10 dari 200 pelanggaran yang lolos, dan sistem menilai ambang ini \"Pas\".</p><p><b>Artinya:</b> kalau satu kecolongan dianggap 100 kali lebih buruk daripada salah hapus, filter memang dibuat galak. Postingan jujur yang terhapus lalu diperbaiki lewat banding dan peninjau manusia.</p>"
+    ],
+    [
+     "Pilih Spam ringan. Mulai dari ambang 0,50, lalu cari ambang yang dinilai Pas.",
+     "Apakah ambang terbaiknya lebih tinggi atau lebih rendah dari skenario anak?",
+     "<p>Jauh lebih tinggi, sekitar 0,71. Di sana hanya sekitar 28 postingan jujur terhapus, tapi sekitar 470 spam lolos.</p><p><b>Artinya:</b> model dan postingannya sama, yang berubah hanya harga kesalahannya. Untuk spam ringan, salah hapus dianggap lebih menyebalkan daripada spam yang lolos, jadi filternya dibuat santai.</p>"
+    ],
+    [
+     "Pilih Hoaks politik dan geser ambang dari 0,30 ke 0,90 perlahan. Perhatikan dua angka: postingan jujur terhapus dan pelanggaran lolos.",
+     "Adakah ambang yang membuat keduanya mendekati nol?",
+     "<p>Tidak ada. Saat satu angka turun, angka lain naik. Ambang terbaik sekitar 0,67 masih menghapus puluhan postingan jujur dan meloloskan ratusan hoaks.</p><p><b>Artinya:</b> selama skor postingan aman dan melanggar tumpang tindih, kesalahan hanya bisa dipindahkan, tidak bisa dihapus. Mengurangi tumpang tindih itu butuh model yang lebih baik atau peninjau manusia.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke foto tutorial masakmu yang terhapus. Itu adalah positif palsu: postingan aman yang skornya jatuh di daerah campuran, di atas ambang yang sengaja dibuat rendah karena platform lebih takut kecolongan konten berbahaya. Bukan berarti kamu dituduh. Karena itu fitur banding ada: ia adalah cara platform memperbaiki kesalahan yang memang sudah diperhitungkan akan terjadi.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Filter AI memberi skor, bukan kepastian",
+     "Keputusan hapus atau tampil ditentukan oleh ambang yang dipilih platform."
+    ],
+    [
+     "Ada dua jenis salah",
+     "Salah hapus (FP) dan salah loloskan (FN) punya dampak yang berbeda, jadi dihitung terpisah."
+    ],
+    [
+     "Akurasi bisa menipu",
+     "Untuk kejadian langka, lihat precision dan recall, bukan akurasi saja."
+    ],
+    [
+     "Ambang adalah pilihan nilai",
+     "Menaikkan precision biasanya menurunkan recall. Platform memilih sesuai kesalahan mana yang lebih berbahaya."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📧 Filter spam",
+     "Email penting masuk folder spam adalah FP, spam yang masuk inbox adalah FN."
+    ],
+    [
+     "🩺 Tes medis",
+     "Tes skrining dibuat dengan recall tinggi agar penyakit tidak terlewat."
+    ],
+    [
+     "🏦 Deteksi penipuan",
+     "Bank menimbang kartu yang salah diblokir vs penipuan yang lolos."
+    ],
+    [
+     "🎥 Hak cipta video",
+     "Sistem pencocok konten bisa salah menandai video asli."
+    ],
+    [
+     "🚗 Mobil otonom",
+     "Salah mengira pejalan kaki sebagai bayangan jauh lebih fatal dari sebaliknya."
+    ],
+    [
+     "🔐 Face unlock",
+     "Salah menerima orang lain lebih berbahaya daripada salah menolak pemilik."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan kalau postinganmu terhapus",
+   "lakukan": [
+    "Gunakan fitur <b>banding</b>. Banyak keputusan otomatis ditinjau ulang oleh manusia.",
+    "Baca alasan penghapusan: sering kali kata atau gambar tertentu memicu skor tinggi.",
+    "Tambahkan <b>konteks</b> pada caption untuk konten yang mudah disalahpahami.",
+    "Ingat: kesalahan itu bisa terjadi pada siapa saja, bukan berarti kamu ditargetkan."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_08_confusion.py",
+  "h1": "Ukur kesalahan <span class=\"hl\">filter AI</span> dengan Python",
+  "sub": "Kita akan membuat skor model untuk 1.000 postingan, mengubahnya menjadi keputusan dengan ambang, mengisi confusion matrix, lalu melihat tarik-ulur precision dan recall. Setiap langkah disertai keluarannya.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: kenapa filter otomatis pasti pernah salah, dan salahnya ke arah mana? Sekarang kita hitung sendiri dengan kode. Kita tidak melatih model moderasi. Kita mensimulasikan skornya, lalu fokus pada cara mengukur kesalahannya.",
+  "sederhana": "Kita tidak melatih modelnya; skornya disimulasikan dari distribusi Beta. Fokusnya adalah cara mengevaluasi model, yang sama persis untuk model apa pun.",
+  "alat": [
+   [
+    "numpy",
+    "simulasi skor"
+   ],
+   [
+    "scikit-learn",
+    "confusion_matrix, precision_score, recall_score"
+   ]
+  ],
+  "data": "900 postingan aman dan 100 yang melanggar (10%). Skor postingan aman cenderung rendah, yang melanggar cenderung tinggi, tetapi keduanya tumpang tindih, persis seperti model sungguhan.",
+  "data_singkat": "1.000 postingan simulasi, 10% di antaranya melanggar",
+  "ringkas": "Simulasikan skor 1.000 postingan, ubah menjadi keputusan dengan ambang, isi confusion matrix, lalu bandingkan precision dan recall di tiga ambang.",
+  "alur": [
+   "skor",
+   "ambang",
+   "TP FP FN TN",
+   "precision & recall"
+  ],
+  "asumsi": [
+   [
+    "Skor disimulasikan.",
+    "Di dunia nyata skor datang dari model yang dilatih; cara mengukurnya tetap sama."
+   ],
+   [
+    "Label asli dianggap benar.",
+    "Padahal manusia yang memberi label pun bisa tidak sepakat."
+   ],
+   [
+    "Proporsi 10% pelanggaran.",
+    "Jika pelanggaran makin jarang, precision ikut turun pada ambang yang sama."
+   ],
+   [
+    "Biaya kesalahan tidak sama.",
+    "Menghapus postingan jujur dan meloloskan ujaran kebencian punya dampak berbeda, dan itu keputusan kebijakan, bukan statistika."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Siapkan skor model dan label asli",
+    "isi": "<p>Kita buat 900 postingan aman dan 100 yang melanggar. Skor postingan aman cenderung rendah, skor yang melanggar cenderung tinggi, tapi keduanya sengaja dibuat tumpang tindih seperti di dunia nyata. Langkah ini belum mencetak apa pun.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "Pilih ambang, ubah skor menjadi keputusan",
+    "isi": "<p>Postingan dengan skor di atas ambang 0,5 diputuskan \"hapus\", sisanya \"tampil\". Langkah ini juga belum mencetak apa pun.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung confusion matrix",
+    "isi": "<p>Bandingkan keputusan dengan label asli, lalu hitung isi empat kotak.</p>",
+    "keluaran": "TP=94  FP=50  FN=6  TN=850",
+    "baca": "<p><b>Cara membacanya.</b> 94 pelanggaran tertangkap (TP) dan hanya 6 lolos (FN). Tapi 50 postingan aman ikut terhapus (FP). Untuk setiap 2 pelanggaran yang dihapus, kira-kira 1 postingan jujur ikut terhapus.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "Bandingkan precision dan recall di tiga ambang",
+    "isi": "<p>Kita ulangi perhitungan untuk ambang 0,3, 0,5, dan 0,7.</p>",
+    "keluaran": "ambang 0.3: precision 0.25, recall 1.00\nambang 0.5: precision 0.65, recall 0.94\nambang 0.7: precision 0.96, recall 0.66",
+    "baca": "<p><b>Cara membacanya.</b> Ambang 0,3 menangkap semua pelanggaran (recall 1,00), tapi hanya seperempat dari yang dihapus yang memang melanggar (precision 0,25). Ambang 0,7 hampir tidak pernah salah hapus (precision 0,96), tapi sepertiga pelanggaran lolos (recall 0,66).</p>"
+   }
+  ],
+  "hasil": "<p>Pada ambang 0,5 filter menangkap 94 dari 100 pelanggaran (<b>recall 0,94</b>), tetapi juga menghapus 50 postingan aman (<b>precision 0,65</b>). Naikkan ambang ke 0,7: precision menjadi 0,96, tetapi recall turun ke 0,66. Tidak ada ambang yang membuat keduanya sempurna.</p><p>Coba ubah proporsi pelanggaran dari 100 menjadi 20 postingan. Dengan ambang yang sama, precision akan turun, karena postingan aman di daerah campuran jadi jauh lebih banyak daripada pelanggarannya.</p>",
+  "keluaran_penuh": "TP=94  FP=50  FN=6  TN=850\nambang 0.3: precision 0.25, recall 1.00\nambang 0.5: precision 0.65, recall 0.94\nambang 0.7: precision 0.96, recall 0.66",
+  "waktu": "0,8",
+  "grafik": null
+ }
+}
