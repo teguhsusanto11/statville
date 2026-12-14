@@ -8,7 +8,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score
 rng = np.random.default_rng(23)
 
-# --- Langkah 1: Riwayat 5.000 peminjam lama (gaji juta Rp/bulan, dll.) ---
+# %% 1 Riwayat 5.000 peminjam lama (gaji juta Rp/bulan, dll.)
 n = 5000
 d = pd.DataFrame({"gaji": rng.lognormal(1.6, .45, n).round(1),
                   "umur_akun_bln": rng.integers(1, 60, n),
@@ -18,18 +18,18 @@ logit = -2.2 - .25 * d.gaji - .03 * d.umur_akun_bln + .7 * d.telat_12bln + 3.5 *
 d["gagal_bayar"] = rng.random(n) < 1 / (1 + np.exp(-logit))
 print(f"Porsi gagal bayar di data: {d.gagal_bayar.mean():.1%}")
 
-# --- Langkah 2: Latih regresi logistik ---
+# %% 2 Latih regresi logistik
 X, y = d.drop(columns="gagal_bayar"), d.gagal_bayar
 Xl, Xu, yl, yu = train_test_split(X, y, test_size=.3, random_state=0, stratify=y)
 model = make_pipeline(StandardScaler(), LogisticRegression()).fit(Xl, yl)
 print(f"AUC data uji: {roc_auc_score(yu, model.predict_proba(Xu)[:, 1]):.2f} (0,5 = tebak koin, 1 = sempurna)")
 
-# --- Langkah 3: Baca koefisien sebagai rasio odds (per 1 simpangan baku) ---
+# %% 3 Baca koefisien sebagai rasio odds (per 1 simpangan baku)
 koef = pd.Series(model[-1].coef_[0], index=X.columns)
 print("\nRasio odds gagal bayar (per kenaikan 1 sd):")
 print(np.exp(koef).round(2).sort_values().to_string())
 
-# --- Langkah 4: Dua pemohon bergaji sama, limit berbeda ---
+# %% 4 Dua pemohon bergaji sama, limit berbeda
 pemohon = pd.DataFrame({"gaji": [6, 6], "umur_akun_bln": [36, 3],
                         "telat_12bln": [0, 3], "rasio_cicilan": [.1, .5]}, index=["Rina", "Dodi"])
 pemohon["P_gagal"] = model.predict_proba(pemohon[X.columns])[:, 1]

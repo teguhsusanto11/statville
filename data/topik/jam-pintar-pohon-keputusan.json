@@ -1,0 +1,370 @@
+{
+ "template": "standar",
+ "no": 22,
+ "judul": "Bagaimana jam pintar tahu kamu sedang jalan, lari, atau bersepeda?",
+ "bidang": "Kesehatan dan fisiologi olahraga",
+ "konsep": "Ekstraksi fitur + decision tree (indeks Gini)",
+ "title": "Bagaimana Jam Pintar Tahu Kamu Sedang Jalan, Lari, atau Bersepeda?",
+ "desc": "Bagaimana jam pintar tahu kamu sedang berjalan, berlari, atau bersepeda tanpa kamu beri tahu? Dijelaskan pelan-pelan lewat ekstraksi fitur dan pohon keputusan.",
+ "sumber": "Pohon keputusan dan indeks Gini: Breiman dkk. (1984), Classification and Regression Trees. Sinyal dan akurasi di halaman ini berasal dari simulasi bagian 2, bukan jam merek tertentu.",
+ "kerja": {
+  "hook": {
+   "h1": "Belum menekan apa pun, jam pintarmu sudah tahu <span class=\"hl\">kamu sedang bersepeda</span>.",
+   "cerita": "<p>Kamu bersepeda santai ke pasar tanpa membuka aplikasi apa pun. Sepuluh menit kemudian, jam pintarmu bergetar: \"Sepertinya kamu sedang bersepeda. Catat latihan?\" Besoknya kamu berjalan kaki, dan jam itu mencatatnya sebagai jalan kaki, bukan bersepeda.</p>\n<p>Jam itu hanya menempel di pergelangan tanganmu. Ia tidak melihat sepeda atau sepatu larimu. Bagaimana ia bisa tahu?</p>",
+   "hero_svg": "<g class=\"ink\"><rect height=\"120\" rx=\"24\" width=\"100\" x=\"70\" y=\"120\"></rect><path d=\"M95 120 V70 H145 V120 M95 240 V290 H145 V240\"></path></g>\n<g class=\"ink thin\"><path d=\"M200 180 q15 -40 30 0 t30 0 t30 0 t30 0\"></path><rect height=\"40\" rx=\"10\" width=\"110\" x=\"360\" y=\"60\"></rect><rect height=\"40\" rx=\"10\" width=\"100\" x=\"300\" y=\"170\"></rect><rect height=\"40\" rx=\"10\" width=\"100\" x=\"430\" y=\"170\"></rect><path d=\"M415 100 L350 170 M415 100 L480 170\"></path></g>\n<g class=\"acc\"><rect height=\"40\" rx=\"10\" width=\"100\" x=\"300\" y=\"280\"></rect><path d=\"M350 210 V280\"></path></g>\n<text class=\"hand sm\" text-anchor=\"middle\" x=\"415\" y=\"87\">variasi?</text><text class=\"hand sm\" text-anchor=\"middle\" x=\"350\" y=\"197\">detak?</text><text class=\"hand sm\" text-anchor=\"middle\" x=\"480\" y=\"197\">lari</text><text class=\"hand sm acc-t\" text-anchor=\"middle\" x=\"350\" y=\"307\">jalan</text>",
+   "hero_alt": "Sketsa: jam tangan, gelombang sinyal, dan pohon keputusan bercabang",
+   "stats": [
+    [
+     "50×",
+     "per detik: frekuensi pembacaan sensor gerak di simulasi kita (50 Hz)",
+     "Simulasi StatVille"
+    ],
+    [
+     "3 tingkat",
+     "pertanyaan ya/tidak sudah cukup untuk membedakan 4 aktivitas di bagian 2",
+     "Simulasi StatVille"
+    ],
+    [
+     "97,5%",
+     "akurasi pohon keputusan pada data uji simulasi",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana mengenali aktivitas dari getaran di pergelangan tangan?",
+   "lead": "Di dalam jam pintar ada sensor gerak (akselerometer) yang membaca percepatan tanganmu puluhan kali per detik, dan sensor cahaya yang mengukur detak jantung. Hanya itu bahan yang dimilikinya.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Dalam 4 detik, sensor gerak menghasilkan 200 angka yang naik-turun. Angka-angka itu terlalu banyak dan terlalu acak untuk dibandingkan langsung. Jam harus meringkasnya menjadi beberapa angka yang bermakna, lalu memakai aturan sederhana yang bisa dijalankan cepat dengan baterai kecil.</p>\n<p>Ilmu olahraga sudah lama tahu bahwa setiap aktivitas punya pola khas: seberapa kuat tangan berayun, berapa langkah per detik, dan seberapa cepat jantung berdetak. Pertanyaannya, bagaimana pola itu diubah menjadi aturan yang bisa dijalankan mesin?</p>\n<p class=\"note\">Algoritma jam pintar setiap merek berbeda dan dirahasiakan. Halaman ini menjelaskan prinsip umumnya secara sederhana.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang sebenarnya direkam jam pintar?",
+     "t1"
+    ],
+    [
+     "Bagaimana 200 angka diringkas menjadi beberapa angka?",
+     "t2"
+    ],
+    [
+     "Bagaimana aktivitas ditebak dengan pertanyaan ya atau tidak?",
+     "t3"
+    ],
+    [
+     "Pertanyaan mana yang sebaiknya diajukan lebih dulu?",
+     "t4"
+    ],
+    [
+     "Kapan tebakan jam bisa keliru?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari permainan tebak-tebakan ya atau tidak",
+   "lead": "Kita belum memakai rumus. Bayangkan permainan tebak-tebakan: temanmu memikirkan satu hewan, dan kamu hanya boleh bertanya dengan pertanyaan yang dijawab ya atau tidak.",
+   "langkah": [
+    {
+     "label": "Rekaman",
+     "judul": "Jam merekam getaran tangan dan detak jantung",
+     "isi": "<p>Sensor gerak di jam mencatat seberapa kuat tanganmu didorong ke berbagai arah, 50 kali per detik. Saat duduk, angkanya hampir rata. Saat berjalan, angkanya naik-turun teratur mengikuti ayunan tangan. Saat berlari, naik-turunnya lebih besar dan lebih cepat. Di saat yang sama, sensor cahaya di bawah jam mengukur detak jantungmu.</p>",
+     "tanya": [
+      "apakah jam tahu aku sedang di sepeda?",
+      "Tidak secara langsung. Yang ia tahu hanya getaran tangan dan detak jantung. Saat bersepeda, tangan memegang setang sehingga ayunannya kecil, tapi jantung berdetak cepat. Kombinasi itulah petunjuknya."
+     ]
+    },
+    {
+     "label": "Ringkas",
+     "judul": "Ringkas ratusan angka menjadi beberapa ciri",
+     "isi": "<p>Dalam tebak-tebakan, kamu tidak bertanya tentang setiap helai bulu hewan. Kamu bertanya tentang ciri besar: \"Apakah ia berkaki empat?\", \"Apakah ia bisa terbang?\". Begitu juga jam. Dari 200 angka, ia menghitung beberapa ciri saja:</p>\n<ul><li><b>variasi</b>: seberapa kuat tangan berayun (simpangan baku getaran),</li><li><b>frekuensi langkah</b>: berapa kali ayunan per detik,</li><li><b>detak jantung</b>: dari sensor cahaya.</li></ul>\n<p>Ciri-ciri ringkas ini disebut <b>fitur</b>.</p>",
+     "tanya": [
+      "bagaimana menghitung berapa kali ayunan per detik?",
+      "Dengan alat yang memecah sinyal menjadi gelombang-gelombang sederhana, seperti di topik pengenal lagu. Gelombang yang paling kuat menunjukkan irama ayunan tanganmu."
+     ]
+    },
+    {
+     "label": "Bertanya",
+     "judul": "Tebak dengan rangkaian pertanyaan ya atau tidak",
+     "isi": "<p>Dalam tebak-tebakan, pertanyaan pertama membagi semua hewan menjadi dua kelompok, pertanyaan kedua membagi lagi, dan seterusnya sampai jawabannya jelas. Rangkaian pertanyaan yang bercabang-cabang ini terlihat seperti pohon terbalik, sehingga disebut <b>pohon keputusan</b>.</p>\n<p>Jam pintar bisa memakai pohon seperti ini: \"Apakah variasinya sangat kecil?\" Kalau ya, kamu sedang duduk. Kalau tidak, \"Apakah variasinya sangat besar?\" Kalau ya, kamu berlari. Kalau tidak, \"Apakah detak jantungmu tinggi?\" Kalau ya, bersepeda. Kalau tidak, berjalan.</p>",
+     "tanya": [
+      "siapa yang menyusun pertanyaan-pertanyaan itu?",
+      "Komputer, dari contoh. Ia diberi banyak potongan rekaman yang sudah diberi label (ini duduk, ini jalan, dan seterusnya), lalu mencari sendiri pertanyaan dan batas angka yang paling baik memisahkan semuanya."
+     ]
+    },
+    {
+     "label": "Pertanyaan terbaik",
+     "judul": "Pertanyaan yang baik membagi menjadi kelompok yang paling rapi",
+     "isi": "<p>Dalam tebak-tebakan, \"Apakah ia berwarna?\" adalah pertanyaan buruk, karena hampir semua hewan berwarna. \"Apakah ia bisa terbang?\" lebih baik, karena langsung memisahkan burung dari yang lain. Pertanyaan yang baik menghasilkan kelompok yang isinya seragam.</p>\n<p>Komputer mengukur keseragaman ini dengan angka. Kalau sebuah kelompok isinya satu aktivitas saja, nilainya 0, sangat rapi. Kalau isinya campur aduk, nilainya besar. Ukuran ini disebut <b>indeks Gini</b>. Komputer mencoba banyak pertanyaan dan batas angka, lalu memilih yang membuat kelompok-kelompoknya paling rapi.</p>",
+     "tanya": [
+      "kenapa pohonnya dibatasi hanya beberapa tingkat?",
+      "Pohon yang terlalu dalam akan menghafal contoh latihannya, termasuk keanehan-keanehan kecil, sehingga gagal untuk orang lain. Pohon yang pendek juga mudah dibaca dan ringan dijalankan di jam."
+     ]
+    },
+    {
+     "label": "Keliru",
+     "judul": "Aktivitas yang mirip bisa tertukar",
+     "isi": "<p>Kalau dua hewan sama-sama berkaki empat, berbulu, dan suka makan rumput, tebak-tebakan akan sulit. Jam pintar juga begitu. Berjalan dan bersepeda santai sama-sama punya ayunan tangan sedang. Yang membedakan hanya detak jantung, dan detak jantung bisa naik karena hal lain, misalnya cuaca panas atau naik tangga.</p>",
+     "tanya": [
+      "jadi jam bisa salah mencatat latihanku?",
+      "Bisa. Karena itu jam biasanya bertanya dulu \"Catat latihan?\" sebelum menyimpan. Ia juga menunggu beberapa menit sampai polanya cukup yakin."
+     ]
+    }
+   ],
+   "perlu": "<p>Jam pintar punya baterai kecil dan prosesor sederhana. Ia butuh cara menebak yang cepat, hemat, dan mudah diperiksa. Ekstraksi fitur meringkas ratusan angka menjadi beberapa ciri bermakna, dan pohon keputusan menjawab dengan beberapa pertanyaan ya atau tidak. Aturannya juga bisa dibaca manusia, sehingga mudah dicek apakah masuk akal.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita tebak-tebakan tadi punya nama resmi di statistika dan pembelajaran mesin: sinyal, ekstraksi fitur, simpangan baku, pohon keputusan, dan indeks Gini.",
+   "istilah": [
+    [
+     "Getaran tangan 50 kali per detik",
+     "sinyal akselerometer (50 Hz)",
+     "a(t)"
+    ],
+    [
+     "Ciri ringkas dari sinyal",
+     "fitur",
+     "x"
+    ],
+    [
+     "Seberapa kuat tangan berayun",
+     "simpangan baku sinyal",
+     "s"
+    ],
+    [
+     "Irama ayunan",
+     "frekuensi dominan (FFT)",
+     "f"
+    ],
+    [
+     "Rangkaian pertanyaan ya atau tidak",
+     "pohon keputusan",
+     "–"
+    ],
+    [
+     "Seberapa campur aduk isi kelompok",
+     "indeks Gini",
+     "G"
+    ],
+    [
+     "Ujung cabang yang memberi jawaban",
+     "daun",
+     "–"
+    ],
+    [
+     "Belajar dari contoh berlabel",
+     "supervised learning",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Empat aktivitas, empat bentuk getaran",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink thin\"><path d=\"M110 50 H430\"/><path d=\"M110 120 q20 -20 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0\"/><path d=\"M110 260 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0\"/></g>\n<g class=\"acc\"><path d=\"M110 190 q13 -50 26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0\"/></g>\n<text x=\"20\" y=\"57\" class=\"hand sm\">duduk</text><text x=\"20\" y=\"127\" class=\"hand sm\">jalan</text><text x=\"20\" y=\"197\" class=\"hand sm acc-t\">lari</text><text x=\"20\" y=\"267\" class=\"hand sm\">sepeda</text></svg></div>",
+     "ket": "Duduk hampir rata, berjalan berayun teratur, berlari berayun besar dan cepat, bersepeda berayun kecil. Bentuk-bentuk inilah yang diringkas menjadi fitur."
+    }
+   ],
+   "rumus": [
+    [
+     "Fitur variasi",
+     "\\[ s = \\sqrt{\\frac{1}{n-1}\\sum_{t=1}^{n}\\big(a_t - \\bar{a}\\big)^2} \\]",
+     "<p>Simpangan baku dari 200 angka percepatan dalam 4 detik. Di data simulasi bagian 07: duduk sekitar 0,08, bersepeda 0,19, berjalan 0,26, dan berlari 0,77.</p>"
+    ],
+    [
+     "Indeks Gini",
+     "\\[ G = 1 - \\sum_{k} p_k^2 \\]",
+     "<p>p<sub>k</sub> adalah bagian kelompok yang berisi aktivitas k. Kelompok yang isinya hanya duduk: G = 1 − 1² = 0. Kelompok berisi empat aktivitas sama banyak: G = 1 − 4 × 0,25² = 0,75. Makin kecil, makin rapi.</p>"
+    ],
+    [
+     "Memilih pertanyaan",
+     "\\[ \\text{pilih batas yang meminimalkan } \\frac{n_{\\text{kiri}}}{n}G_{\\text{kiri}} + \\frac{n_{\\text{kanan}}}{n}G_{\\text{kanan}} \\]",
+     "<p>Untuk setiap fitur dan setiap batas yang mungkin, hitung Gini rata-rata dari dua kelompok hasilnya, ditimbang dengan ukurannya. Pertanyaan pertama yang terpilih di simulasi kita: \"variasi ≤ 0,11?\", karena langsung memisahkan semua potongan duduk.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Jam dianggap dipakai di pergelangan tangan.",
+     "Jam di saku atau tas memberi getaran yang sama sekali berbeda."
+    ],
+    [
+     "Detak jantung dianggap karena aktivitas.",
+     "Cuaca panas, kopi, cemas, atau sakit juga menaikkan detak jantung."
+    ],
+    [
+     "Hanya empat aktivitas.",
+     "Kegiatan lain seperti menyapu, berenang, atau naik tangga akan dipaksa masuk ke salah satu dari empat label."
+    ],
+    [
+     "Data simulasi.",
+     "Setiap orang punya gaya berjalan dan detak jantung yang berbeda, sehingga batas angkanya perlu disesuaikan."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Ikuti jalur di pohon keputusan",
+   "lead": "Geser fitur gerakanmu dan lihat cabang mana yang dilalui. Pohon ini memakai aturan yang dipelajari dari data simulasi di bagian 07.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><svg aria-label=\"Pohon keputusan aktivitas\" class=\"sk\" id=\"tree\" viewbox=\"0 0 560 380\">\n<g class=\"ink thin\"><path d=\"M280 70 L130 150\" id=\"e1\"></path><path d=\"M280 70 L420 150\" id=\"e2\"></path><path d=\"M420 190 L300 260\" id=\"e3\"></path><path d=\"M420 190 L500 260\" id=\"e4\"></path><path d=\"M300 300 L210 340\" id=\"e5\"></path><path d=\"M300 300 L390 340\" id=\"e6\"></path></g>\n<g class=\"tree-n\" id=\"n0\"><rect fill=\"#fff\" height=\"40\" rx=\"10\" stroke=\"#3A3A3A\" stroke-width=\"2\" width=\"180\" x=\"190\" y=\"30\"></rect><text class=\"hand sm\" text-anchor=\"middle\" x=\"280\" y=\"57\">variasi ≤ 0,11?</text></g>\n<g class=\"tree-n\" id=\"nD\"><rect fill=\"#fff\" height=\"40\" rx=\"10\" stroke=\"#3A3A3A\" stroke-width=\"2\" width=\"120\" x=\"70\" y=\"150\"></rect><text class=\"hand sm\" text-anchor=\"middle\" x=\"130\" y=\"177\">🪑 duduk</text></g>\n<g class=\"tree-n\" id=\"n1\"><rect fill=\"#fff\" height=\"40\" rx=\"10\" stroke=\"#3A3A3A\" stroke-width=\"2\" width=\"180\" x=\"330\" y=\"150\"></rect><text class=\"hand sm\" text-anchor=\"middle\" x=\"420\" y=\"177\">variasi ≤ 0,44?</text></g>\n<g class=\"tree-n\" id=\"nL\"><rect fill=\"#fff\" height=\"40\" rx=\"10\" stroke=\"#3A3A3A\" stroke-width=\"2\" width=\"100\" x=\"450\" y=\"260\"></rect><text class=\"hand sm\" text-anchor=\"middle\" x=\"500\" y=\"287\">🏃 lari</text></g>\n<g class=\"tree-n\" id=\"n2\"><rect fill=\"#fff\" height=\"40\" rx=\"10\" stroke=\"#3A3A3A\" stroke-width=\"2\" width=\"170\" x=\"215\" y=\"260\"></rect><text class=\"hand sm\" text-anchor=\"middle\" x=\"300\" y=\"287\">detak ≤ 108?</text></g>\n<g class=\"tree-n\" id=\"nJ\"><rect fill=\"#fff\" height=\"40\" rx=\"10\" stroke=\"#3A3A3A\" stroke-width=\"2\" width=\"120\" x=\"150\" y=\"320\"></rect><text class=\"hand sm\" text-anchor=\"middle\" x=\"210\" y=\"347\">🚶 jalan</text></g>\n<g class=\"tree-n\" id=\"nS\"><rect fill=\"#fff\" height=\"40\" rx=\"10\" stroke=\"#3A3A3A\" stroke-width=\"2\" width=\"120\" x=\"330\" y=\"320\"></rect><text class=\"hand sm\" text-anchor=\"middle\" x=\"390\" y=\"347\">🚴 sepeda</text></g>\n<text class=\"hand sm\" x=\"190\" y=\"110\">ya</text><text class=\"hand sm\" x=\"360\" y=\"110\">tidak</text><text class=\"hand sm\" x=\"335\" y=\"225\">ya</text><text class=\"hand sm\" x=\"470\" y=\"225\">tidak</text><text class=\"hand sm\" x=\"230\" y=\"325\">ya</text><text class=\"hand sm\" x=\"355\" y=\"325\">tidak</text></svg></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Variasi gerak (kekuatan ayunan) <output id=\"vO\"></output><input id=\"v\" max=\"100\" min=\"2\" type=\"range\" value=\"26\"/></label>\n<label>Detak jantung (bpm) <output id=\"hO\"></output><input id=\"h\" max=\"185\" min=\"55\" type=\"range\" value=\"95\"/></label></div>\n<div class=\"verdict hm\"><div class=\"n\" id=\"dvn\">–</div><div id=\"dvt\"></div></div></div></div>",
+   "coba": [
+    [
+     "Biarkan variasi 0,26 dan detak 95.",
+     "Aktivitas apa yang ditebak, dan lewat berapa pertanyaan?",
+     "<p>Jalan. Jalurnya melewati tiga pertanyaan: variasi tidak sangat kecil, tidak sangat besar, lalu detak jantung tidak tinggi.</p><p><b>Artinya:</b> setiap tebakan bisa dijelaskan dengan rangkaian alasan yang jelas. Inilah kelebihan pohon keputusan dibanding banyak model lain.</p>"
+    ],
+    [
+     "Tetap variasi 0,26, naikkan detak jantung ke 130.",
+     "Ayunan tangannya sama. Apa yang berubah?",
+     "<p>Tebakan berubah menjadi sepeda, karena detak jantung melewati batas 108.</p><p><b>Artinya:</b> kalau satu fitur tidak cukup membedakan dua aktivitas, fitur lain yang menentukan. Tapi bayangkan kamu sedang naik tangga dengan napas terengah: jam bisa mengira kamu bersepeda, karena pohon ini tidak mengenal \"naik tangga\".</p>"
+    ],
+    [
+     "Atur variasi 0,08 dan detak jantung 150.",
+     "Jantung berdetak sangat cepat. Apakah jam akan mengira kamu berlari?",
+     "<p>Tidak. Tebakannya duduk, karena pertanyaan pertama hanya melihat variasi, dan variasinya sangat kecil.</p><p><b>Artinya:</b> pohon hanya bertanya hal yang dianggap penting di setiap cabang. Di cabang duduk, detak jantung tidak pernah ditanyakan. Ini bisa jadi kelebihan (cemas saat duduk tidak dicatat sebagai olahraga), tapi juga kelemahan (latihan beban yang tangannya diam tidak tercatat).</p>"
+    ],
+    [
+     "Atur variasi 0,60 dan detak jantung 70.",
+     "Detak jantungnya santai, tapi tangan bergerak sangat kuat. Apa tebakannya?",
+     "<p>Lari, karena variasinya di atas 0,44, dan di cabang itu detak jantung tidak ditanyakan.</p><p><b>Artinya:</b> mengayunkan tangan dengan kuat saat duduk, misalnya bertepuk tangan atau mengocok minuman, bisa membuat jam mengira kamu berlari. Karena itu jam sungguhan menunggu beberapa menit dan memakai lebih banyak fitur sebelum yakin.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke jam yang tahu kamu bersepeda tanpa diberi tahu. Ia meringkas getaran tanganmu menjadi beberapa angka, lalu menjawab beberapa pertanyaan ya atau tidak: ayunan tanganmu sedang, tapi jantungmu berdetak cepat, jadi kemungkinan besar bersepeda. Aturan seperti ini cukup sering benar, tapi bisa tertukar untuk aktivitas yang mirip. Periksa catatan latihanmu, dan hapus yang salah supaya ringkasan mingguanmu tetap akurat.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Sinyal mentah diringkas menjadi fitur",
+     "Ratusan angka getaran menjadi beberapa ciri: variasi, irama, dan detak jantung."
+    ],
+    [
+     "Pohon keputusan menebak dengan pertanyaan ya atau tidak",
+     "Setiap cabang membagi kelompok sampai jawabannya jelas di daun."
+    ],
+    [
+     "Pertanyaan terbaik membuat kelompok paling rapi",
+     "Kerapian diukur dengan indeks Gini, dan pertanyaan dipilih dari contoh berlabel."
+    ],
+    [
+     "Aktivitas yang mirip bisa tertukar",
+     "Berjalan dan bersepeda santai, atau naik tangga dan bersepeda, sulit dibedakan dari sedikit fitur."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🩺 Triase",
+     "Pertanyaan bertingkat untuk menentukan pasien mana yang ditangani lebih dulu."
+    ],
+    [
+     "🏦 Kredit",
+     "Aturan sederhana untuk menyaring pengajuan pinjaman."
+    ],
+    [
+     "📞 Layanan pelanggan",
+     "Menu \"tekan 1 untuk…\" adalah pohon keputusan."
+    ],
+    [
+     "🌱 Pertanian",
+     "Menentukan jenis hama dari gejala daun."
+    ],
+    [
+     "🎮 Game",
+     "Karakter komputer memilih aksi dari kondisi permainan."
+    ],
+    [
+     "📧 Email",
+     "Aturan filter otomatis di kotak masuk."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan dengan jam pintarmu",
+   "lakukan": [
+    "Pakai jam cukup rapat di pergelangan agar sensor detak membaca dengan baik.",
+    "Koreksi label jika jam salah menebak; sebagian aplikasi belajar dari koreksimu.",
+    "Untuk olahraga yang tangannya diam (sepeda statis), mulai sesi secara manual.",
+    "Anggap kalori dan zona detak sebagai perkiraan."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_22_jampintar.py",
+  "h1": "Kenali <span class=\"hl\">aktivitas olahraga</span> dengan pohon keputusan",
+  "sub": "Ubah sinyal akselerometer menjadi fitur (variasi gerak, frekuensi langkah lewat FFT, detak jantung), lalu biarkan pohon keputusan menyusun pertanyaan ya/tidak.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana mengenali aktivitas dari getaran di pergelangan tangan? Sekarang kita buat sendiri, secara sederhana, sinyal gerak empat aktivitas, meringkasnya menjadi fitur, lalu melatih pohon keputusan.",
+  "sederhana": "Jam sungguhan memakai akselerometer 3 sumbu, giroskop, GPS, dan model yang lebih besar. Kita memakai satu sumbu dan sinyal simulasi untuk 4 aktivitas.",
+  "alat": [
+   [
+    "numpy",
+    "sinyal dan FFT"
+   ],
+   [
+    "pandas",
+    "tabel fitur"
+   ],
+   [
+    "scikit-learn",
+    "DecisionTreeClassifier, export_text"
+   ],
+   [
+    "matplotlib",
+    "gambar pohon"
+   ]
+  ],
+  "data": "1.200 potongan sinyal 4 detik (50 Hz), 300 per aktivitas: duduk, jalan, lari, bersepeda. Setiap aktivitas punya frekuensi langkah, kekuatan ayunan, dan detak jantung khas, plus variasi acak.",
+  "data_singkat": "1.200 potongan sinyal 4 detik (50 Hz): duduk, jalan, lari, sepeda",
+  "ringkas": "Simulasikan 1.200 potongan sinyal empat aktivitas, hitung fitur, latih pohon keputusan sedalam 3 tingkat, lalu uji dengan data yang belum pernah dilihat.",
+  "alur": [
+   "sinyal",
+   "fitur + FFT",
+   "pohon keputusan",
+   "aktivitas"
+  ],
+  "asumsi": [
+   [
+    "Satu sumbu, empat aktivitas.",
+    "Aktivitas lain (naik tangga, berenang) akan dipaksa masuk ke salah satu dari empat kelas."
+   ],
+   [
+    "Detak jantung rata-rata.",
+    "Orang yang sangat bugar bisa berdetak rendah saat bersepeda, dan tertukar dengan jalan."
+   ],
+   [
+    "Pohon dangkal.",
+    "Pohon lebih dalam bisa lebih akurat tetapi rawan hafalan (overfitting); topik 28 memakai banyak pohon."
+   ],
+   [
+    "Prinsip umum.",
+    "Bukan algoritma jam merek tertentu."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Sinyal = gelombang sinus (ayunan) + noise. Frekuensi, kekuatan, dan detak diacak sedikit agar setiap potongan berbeda.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Empat fitur: rata-rata, <b>variasi</b> (simpangan baku), <b>frekuensi dominan</b> dari FFT (langkah per detik), dan detak jantung.</p>",
+    "keluaran": "           rata2  variasi  frek_dominan   detak\naktivitas                                      \nduduk       1.00     0.08         13.48   71.03\njalan       1.01     0.26          1.78   94.73\nlari        1.02     0.77          2.80  149.80\nsepeda      1.01     0.19          1.33  125.97",
+    "baca": "<p><b>Cara membacanya.</b> Rata-rata percepatan semua aktivitas sekitar 1 (gravitasi), jadi tidak berguna untuk membedakan. Variasi sangat berbeda: duduk 0,08, sepeda 0,19, jalan 0,26, lari 0,77. Detak jantung juga: jalan 95, sepeda 126. Frekuensi duduk terlihat aneh (13,5) karena tanpa ayunan, yang tersisa hanya getaran acak.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Pohon memilih pertanyaan yang paling memurnikan kelompok, diukur dengan <b>indeks Gini</b>. Kedalaman dibatasi 3 agar aturannya mudah dibaca.</p>",
+    "keluaran": "\nAturan yang dipelajari:\n|--- variasi <= 0.11\n|   |--- class: duduk\n|--- variasi >  0.11\n|   |--- variasi <= 0.44\n|   |   |--- detak <= 107.93\n|   |   |   |--- class: jalan\n|   |   |--- detak >  107.93\n|   |   |   |--- class: sepeda\n|   |--- variasi >  0.44\n|   |   |--- class: lari",
+    "baca": "<p><b>Cara membacanya.</b> Pohon belajar aturan yang masuk akal: variasi ≤ 0,11 berarti duduk. Variasi di atas 0,44 berarti lari. Di antaranya, detak ≤ 108 berarti jalan, selebihnya sepeda. Fitur frekuensi tidak terpakai, karena dua fitur lain sudah cukup.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Uji di 30% data yang belum pernah dilihat dan baca confusion matrix.</p>",
+    "keluaran": "Akurasi data uji: 97.5%\n        duduk  jalan  lari  sepeda\nduduk      90      0     0       0\njalan       0     83     0       7\nlari        0      0    90       0\nsepeda      0      2     0      88",
+    "baca": "<p><b>Cara membacanya.</b> Akurasi di data uji 97,5%. Semua kesalahan terjadi antara jalan dan sepeda: 7 potongan jalan dikira sepeda, 2 potongan sepeda dikira jalan. Duduk dan lari tidak pernah salah.</p>"
+   }
+  ],
+  "hasil": "<p>Pohon belajar aturan yang masuk akal: <b>variasi ≤ 0,11 → duduk</b>; variasi > 0,44 → lari; di antaranya, <b>detak ≤ 108 → jalan</b>, selebihnya sepeda. Akurasi data uji <b>97,5%</b>. Kesalahan hanya terjadi antara jalan dan sepeda (9 potongan), dua aktivitas yang gerakan tangannya mirip.</p>",
+  "keluaran_penuh": "           rata2  variasi  frek_dominan   detak\naktivitas                                      \nduduk       1.00     0.08         13.48   71.03\njalan       1.01     0.26          1.78   94.73\nlari        1.02     0.77          2.80  149.80\nsepeda      1.01     0.19          1.33  125.97\n\nAturan yang dipelajari:\n|--- variasi <= 0.11\n|   |--- class: duduk\n|--- variasi >  0.11\n|   |--- variasi <= 0.44\n|   |   |--- detak <= 107.93\n|   |   |   |--- class: jalan\n|   |   |--- detak >  107.93\n|   |   |   |--- class: sepeda\n|   |--- variasi >  0.44\n|   |   |--- class: lari\n\nAkurasi data uji: 97.5%\n        duduk  jalan  lari  sepeda\nduduk      90      0     0       0\njalan       0     83     0       7\nlari        0      0    90       0\nsepeda      0      2     0      88",
+  "waktu": "1,4",
+  "grafik": "grafik/grafik_22.png"
+ }
+}
