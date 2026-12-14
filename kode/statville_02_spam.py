@@ -3,7 +3,7 @@ import numpy as np
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.naive_bayes import MultinomialNB
 
-# --- Langkah 1: Siapkan email berlabel ---
+# %% 1 Siapkan email berlabel
 email = [
     ("selamat anda menang hadiah undian klik link ini", "spam"),
     ("hadiah gratis transfer biaya admin sekarang", "spam"),
@@ -17,12 +17,12 @@ email = [
 teks = [t for t, _ in email]
 label = [l for _, l in email]
 
-# --- Langkah 2: Ubah teks jadi hitungan kata ---
+# %% 2 Ubah teks jadi hitungan kata
 vec = CountVectorizer()
 X = vec.fit_transform(teks)
 print("Jumlah kata unik:", len(vec.vocabulary_))
 
-# --- Langkah 3: Latih Naive Bayes ---
+# %% 3 Latih Naive Bayes
 model = MultinomialNB(alpha=1.0)   # alpha = Laplace smoothing
 model.fit(X, label)
 prior = np.exp(model.class_log_prior_)
@@ -31,7 +31,7 @@ kata = vec.get_feature_names_out()
 log_rasio = model.feature_log_prob_[1] - model.feature_log_prob_[0]  # spam vs bukan
 print("Kata paling 'spam':", list(kata[np.argsort(log_rasio)[-4:][::-1]]))
 
-# --- Langkah 4: Uji email baru ---
+# %% 4 Uji email baru
 baru = ["anda menang hadiah klik link sekarang",
         "laporan rapat minggu depan"]
 p = model.predict_proba(vec.transform(baru))

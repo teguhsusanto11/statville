@@ -1,0 +1,348 @@
+{
+ "template": "standar",
+ "no": 1,
+ "judul": "Kenapa feed-mu terasa tahu segalanya?",
+ "bidang": "Ilmu informasi (sistem rekomendasi)",
+ "konsep": "Collaborative filtering + cosine similarity",
+ "title": "Kenapa Feed-mu Terasa Tahu Segalanya?",
+ "desc": "Kenapa feed media sosial seolah tahu apa yang kamu suka? Dijelaskan pelan-pelan lewat collaborative filtering dan cosine similarity, dengan coretan pensil dan eksperimen.",
+ "sumber": "Sumber angka: <a href=\"https://www.domo.com/news/press/domo-releases-12th-annual-data-never-sleeps-report\">Domo, Data Never Sleeps 12.0</a> · <a href=\"https://datareportal.com/reports/digital-2025-indonesia\">DataReportal, Digital 2025: Indonesia</a>. Data dalam semua demo adalah ilustrasi untuk pembelajaran.",
+ "kerja": {
+  "hook": {
+   "h1": "Baru sekali nonton video kucing, <span class=\"hl\">besoknya feed-mu penuh hewan</span>.",
+   "cerita": "<p>Semalam kamu tidak sengaja menonton satu video kucing yang kaget melihat timun sampai habis. Paginya kamu membuka aplikasi, dan feed-mu sudah berisi kucing lain, anjing yang menjemput majikannya, bahkan hamster yang makan biji bunga matahari.</p>\n<p>Padahal kamu tidak pernah menulis \"saya suka hewan\" di mana pun. Kamu juga tidak pernah mencari video anjing. Lalu dari mana aplikasinya tahu?</p>",
+   "hero_svg": "<g class=\"ink\">\n<!-- phone 1 -->\n<rect height=\"320\" rx=\"24\" width=\"170\" x=\"40\" y=\"40\"></rect>\n<rect height=\"150\" rx=\"10\" width=\"138\" x=\"56\" y=\"78\"></rect>\n<path class=\"thin\" d=\"M86 190 q 0 -40 30 -50 l 6 -22 l 12 18 h 18 l 12 -18 l 6 22 q 30 10 30 50\"></path>\n<circle class=\"dot\" cx=\"112\" cy=\"160\" r=\"3\"></circle><circle class=\"dot\" cx=\"148\" cy=\"160\" r=\"3\"></circle>\n<path class=\"thin\" d=\"M124 172 q 6 6 12 0\"></path>\n<path class=\"thin\" d=\"M60 250 h 120 M60 270 h 90 M60 290 h 110\"></path>\n<path d=\"M110 338 h 30\"></path>\n<!-- arrow -->\n<path d=\"M240 200 C 280 170, 310 170, 340 196\"></path>\n<path d=\"M328 184 l 14 13 l -18 6\"></path>\n<!-- phone 2 -->\n<rect height=\"320\" rx=\"24\" width=\"170\" x=\"360\" y=\"40\"></rect>\n<g class=\"thin\">\n<rect height=\"64\" rx=\"8\" width=\"64\" x=\"376\" y=\"70\"></rect><rect height=\"64\" rx=\"8\" width=\"64\" x=\"450\" y=\"70\"></rect>\n<rect height=\"64\" rx=\"8\" width=\"64\" x=\"376\" y=\"144\"></rect><rect height=\"64\" rx=\"8\" width=\"64\" x=\"450\" y=\"144\"></rect>\n<rect height=\"64\" rx=\"8\" width=\"64\" x=\"376\" y=\"218\"></rect><rect height=\"64\" rx=\"8\" width=\"64\" x=\"450\" y=\"218\"></rect>\n<path d=\"M392 120 l 4 -24 l 8 10 h 8 l 8 -10 l 4 24\"></path><path d=\"M466 120 l 4 -24 l 8 10 h 8 l 8 -10 l 4 24\"></path>\n<path d=\"M392 194 l 4 -24 l 8 10 h 8 l 8 -10 l 4 24\"></path><path d=\"M466 194 l 4 -24 l 8 10 h 8 l 8 -10 l 4 24\"></path>\n<path d=\"M392 268 l 4 -24 l 8 10 h 8 l 8 -10 l 4 24\"></path><path d=\"M466 268 l 4 -24 l 8 10 h 8 l 8 -10 l 4 24\"></path>\n</g>\n<path d=\"M430 338 h 30\"></path>\n</g>\n<g class=\"acc\">\n<circle cx=\"178\" cy=\"96\" r=\"22\"></circle>\n<path d=\"M178 82 v 14 l 9 6\"></path>\n</g>\n<text class=\"hand\" text-anchor=\"middle\" x=\"125\" y=\"400\">hari ini: 3 detik</text>\n<text class=\"hand\" text-anchor=\"middle\" x=\"445\" y=\"400\">besok: semua kucing</text>\n<text class=\"hand acc-t\" text-anchor=\"middle\" x=\"290\" y=\"150\">algoritma</text>",
+   "hero_alt": "Sketsa: hari ini kamu menonton satu video kucing selama 3 detik, besoknya feed penuh video kucing",
+   "stats": [
+    [
+     "16.000",
+     "video TikTok diunggah <b>setiap menit</b>",
+     "Domo, Data Never Sleeps 12.0 (2024)"
+    ],
+    [
+     "138,9 jt",
+     "Reels Facebook dan Instagram diputar <b>setiap menit</b>",
+     "Domo, Data Never Sleeps 12.0 (2024)"
+    ],
+    [
+     "143 jt",
+     "identitas pengguna media sosial di Indonesia (50,2% penduduk)",
+     "DataReportal, Digital 2025: Indonesia"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana aplikasi menebak seleramu, padahal kamu tidak pernah memberitahunya?",
+   "lead": "Setiap menit ada belasan ribu video baru, dan kamu hanya sempat menonton beberapa. Aplikasi harus memilih. Masalahnya, ia tidak bisa membaca pikiranmu. Yang ia punya hanya catatan kecil tentang apa yang kamu tonton sampai habis dan apa yang kamu lewati.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Bayangkan ada jutaan video dan jutaan pengguna. Untuk setiap pengguna, aplikasi perlu menebak video mana yang <b>belum pernah ia lihat</b> tapi kemungkinan besar akan ia sukai.</p>\n<p>Menebak dari isi video saja sulit, karena komputer tidak benar-benar paham bahwa kucing dan anjing sama-sama hewan lucu. Ternyata ada jalan yang lebih sederhana: bertanya kepada orang lain yang seleranya mirip denganmu. Cara ini disebut <b>collaborative filtering</b>, artinya menyaring bersama-sama.</p>\n<p class=\"note\">Halaman ini menjelaskan prinsipnya secara sederhana. Aplikasi sungguhan menggabungkan cara ini dengan banyak model lain.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa pendapat orang lain bisa dipakai untuk menebak seleraku?",
+     "t1"
+    ],
+    [
+     "Bagaimana mengukur seberapa mirip seleraku dengan selera orang lain?",
+     "t2"
+    ],
+    [
+     "Kalau sudah ketemu orang yang mirip, bagaimana menebak skornya?",
+     "t3"
+    ],
+    [
+     "Kenapa feed-ku lama-lama isinya itu-itu saja?",
+     "t4"
+    ],
+    [
+     "Apa yang terjadi kalau aku pengguna baru?",
+     "asumsi"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari cara kamu minta rekomendasi ke teman",
+   "lead": "Kita belum memakai rumus. Ingat saja bagaimana kamu biasanya mencari film atau tempat makan baru.",
+   "langkah": [
+    {
+     "label": "Ide dasarnya",
+     "judul": "Kamu lebih percaya rekomendasi dari teman yang seleranya sama",
+     "isi": "<p>Misalkan kamu suka film horor dan tidak suka drama romantis. Kamu punya dua teman. Rina juga suka horor dan bosan dengan drama. Budi justru penggemar drama dan takut horor.</p>\n<p>Kalau Rina bilang \"film X bagus banget\", kamu kemungkinan besar akan ikut suka. Kalau Budi yang bilang, kamu belum tentu setuju. Kamu tidak perlu tahu isi film X. Cukup tahu bahwa seleramu dan selera Rina sering sama.</p>\n<p>Aplikasi melakukan hal yang persis sama, hanya dengan jutaan \"teman\" sekaligus. Teman-teman ini tidak harus kamu kenal. Mereka cukup pernah menonton video yang sama denganmu.</p>",
+     "tanya": [
+      "bagaimana aplikasi tahu aku suka sebuah video, padahal aku tidak memberi like?",
+      "Dari kebiasaanmu. Video yang kamu tonton sampai habis atau kamu putar ulang dianggap disukai. Video yang langsung kamu lewati dianggap tidak disukai. Lama menonton sering menjadi petunjuk yang lebih jujur daripada tombol like."
+     ]
+    },
+    {
+     "label": "Mengukur kemiripan",
+     "judul": "Bandingkan daftar tontonanmu dengan daftar tontonan orang lain",
+     "isi": "<p>Tulis seleramu sebagai daftar skor 0 sampai 5 untuk beberapa jenis video, misalnya kucing 5, bola 0, masak 3. Lakukan hal yang sama untuk setiap orang lain.</p>\n<p>Lalu bandingkan polanya. Rina memberi skor tinggi untuk kucing dan masak, dan skor rendah untuk bola, sama seperti kamu. Polanya searah, jadi kalian mirip. Budi memberi skor tinggi justru untuk bola dan teknologi. Polanya berlawanan arah, jadi kalian tidak mirip.</p>\n<p>Yang dibandingkan adalah <b>pola naik turunnya</b>, bukan besar angkanya. Orang yang memberi skor kucing 5 dan orang yang hanya memberi 2 tetap dianggap mirip kalau sama-sama tidak suka bola dan sama-sama lebih suka kucing daripada yang lain.</p>",
+     "tanya": [
+      "kenapa tidak cukup menghitung berapa video yang sama-sama ditonton?",
+      "Karena orang yang menonton sangat banyak video akan terlihat mirip dengan semua orang. Dengan membandingkan pola, bukan jumlah, orang yang rajin menonton dan orang yang jarang menonton tetap bisa dibandingkan secara adil."
+     ]
+    },
+    {
+     "label": "Menebak skor",
+     "judul": "Tanyakan ke orang-orang yang mirip, lalu dengarkan yang paling mirip lebih keras",
+     "isi": "<p>Ada satu jenis video yang belum pernah kamu tonton, misalnya video travel. Untuk menebak apakah kamu akan suka, lihat skor travel dari setiap orang lain.</p>\n<p>Tapi jangan dirata-rata begitu saja. Pendapat Rina, yang sangat mirip denganmu, diberi bobot besar. Pendapat Budi, yang seleranya berbeda, diberi bobot kecil. Hasilnya adalah <b>rata-rata berbobot</b>. Kalau tebakannya tinggi, video travel masuk ke feed-mu.</p>",
+     "tanya": [
+      "berarti aplikasi hanya mendengarkan satu orang yang paling mirip?",
+      "Tidak. Semua orang tetap dihitung, hanya bobotnya berbeda. Mendengarkan banyak orang membuat tebakan lebih stabil. Kalau hanya satu orang, satu kebiasaan aneh orang itu bisa langsung mengacaukan feed-mu."
+     ]
+    },
+    {
+     "label": "Akibatnya",
+     "judul": "Kenapa feed bisa terasa sempit",
+     "isi": "<p>Setiap kali kamu menonton sesuatu sampai habis, profilmu makin mirip dengan orang-orang yang menyukai hal yang sama. Rekomendasi berikutnya datang dari mereka, kamu menontonnya lagi, dan profilmu makin mirip lagi. Lama-lama feed-mu berputar di sekitar satu tema.</p>\n<p>Inilah yang sering disebut <b>filter bubble</b>. Karena itu aplikasi biasanya sengaja menyelipkan sedikit konten di luar seleramu, untuk menguji apakah seleramu sudah berubah.</p>",
+     "tanya": [
+      "apakah aku bisa keluar dari gelembung itu?",
+      "Bisa. Karena tebakan dibuat dari kebiasaanmu, mengubah kebiasaan akan mengubah tebakannya. Menonton topik baru dengan sengaja, atau menekan tombol tidak tertarik, langsung mengubah siapa saja yang dianggap mirip denganmu."
+     ]
+    }
+   ],
+   "perlu": "<p>Aplikasi tidak bisa menanyai jutaan pengguna satu per satu tentang selera mereka, dan tidak bisa memahami isi setiap video seperti manusia. Collaborative filtering menyelesaikan dua masalah itu sekaligus. Ia hanya butuh catatan siapa menonton apa, lalu memanfaatkan kebiasaan banyak orang untuk menebak selera satu orang. Tanpa cara ini, feed hanya bisa diurutkan dari yang terbaru atau yang paling populer, dan keduanya belum tentu cocok untukmu.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Apa yang tadi kita ceritakan punya nama resmi. Di statistika dan machine learning, daftar skor seseorang disebut vektor, dan kemiripan polanya diukur dengan cosine similarity.",
+   "istilah": [
+    [
+     "Cara menebak selera dari kebiasaan orang yang mirip",
+     "collaborative filtering",
+     "–"
+    ],
+    [
+     "Daftar skor seseorang untuk setiap jenis video",
+     "vektor minat",
+     "u, v"
+    ],
+    [
+     "Tabel semua orang dan semua jenis video",
+     "matriks pengguna × item",
+     "R"
+    ],
+    [
+     "Seberapa searah pola dua orang",
+     "cosine similarity",
+     "sim(u, v)"
+    ],
+    [
+     "Orang yang paling mirip denganmu",
+     "tetangga terdekat",
+     "k-NN"
+    ],
+    [
+     "Tebakan skor untuk video yang belum kamu tonton",
+     "prediksi rata-rata berbobot",
+     "r̂"
+    ],
+    [
+     "Pengguna baru yang belum menonton apa pun",
+     "masalah cold start",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Kemiripan adalah soal arah, bukan panjang",
+     "html": "<svg viewBox=\"0 0 640 260\" class=\"sk\"><g class=\"ink thin\"><path d=\"M60 230 H600 M60 230 V20\"/></g>\n<g class=\"acc\"><path d=\"M60 230 L300 70\"/></g><g class=\"ink\"><path d=\"M60 230 L210 130\"/><path d=\"M60 230 L520 200\"/></g>\n<path d=\"M120 190 A 70 70 0 0 1 125 186\" class=\"ink thin\"/><text x=\"305\" y=\"64\" class=\"hand acc-t\">kamu</text><text x=\"215\" y=\"125\" class=\"hand sm\">Rina (searah, mirip)</text><text x=\"525\" y=\"196\" class=\"hand sm\">Budi (beda arah)</text>\n<text x=\"70\" y=\"252\" class=\"hand sm\">suka bola →</text><text x=\"20\" y=\"40\" class=\"hand sm\">suka kucing ↑</text></svg>",
+     "ket": "Panah Rina lebih pendek dari panahmu, tapi arahnya hampir sama. Sudutnya kecil, jadi kemiripannya tinggi. Panah Budi menunjuk ke arah lain."
+    }
+   ],
+   "rumus": [
+    [
+     "Cosine similarity: mengukur sudut antara dua daftar skor",
+     "\\[ \\text{sim}(\\mathbf{u},\\mathbf{v}) = \\cos\\theta = \\frac{u_1v_1 + u_2v_2 + \\dots + u_nv_n}{\\sqrt{u_1^2+\\dots+u_n^2}\\;\\sqrt{v_1^2+\\dots+v_n^2}} \\]",
+     "<p>Pembilangnya mengalikan skor kalian untuk setiap jenis video lalu menjumlahkannya. Hasilnya besar kalau kalian sama-sama memberi skor tinggi untuk video yang sama. Penyebutnya membagi dengan \"panjang\" masing-masing daftar, supaya orang yang memberi skor besar-besar tidak otomatis terlihat mirip dengan semua orang.</p>\n<p>Hasilnya antara 0 dan 1 untuk skor yang tidak negatif. Angka 1 berarti polanya persis searah. Angka 0 berarti tidak ada kesamaan sama sekali.</p>"
+    ],
+    [
+     "Contoh hitungan dengan tiga jenis video",
+     "\\[ \\mathbf{u}=(5,0,3),\\ \\mathbf{v}=(4,0,4):\\quad \\frac{5\\cdot4+0+3\\cdot4}{\\sqrt{34}\\,\\sqrt{32}} = \\frac{32}{32{,}98} \\approx 0{,}97 \\]",
+     "<p>Kamu memberi skor (kucing 5, bola 0, masak 3) dan Rina (4, 0, 4). Kemiripannya 0,97, hampir searah. Coba bandingkan dengan Budi (0, 5, 0): pembilangnya 0, jadi kemiripannya 0.</p>"
+    ],
+    [
+     "Menebak skor video yang belum ditonton",
+     "\\[ \\hat{r}_{\\text{kamu},\\,j} = \\frac{\\sum_{v} \\text{sim}(\\text{kamu}, v)\\; r_{v,j}}{\\sum_{v} \\lvert\\text{sim}(\\text{kamu}, v)\\rvert} \\]",
+     "<p>Untuk video j, kalikan skor setiap orang v dengan kemiripannya denganmu, jumlahkan, lalu bagi dengan total kemiripan. Inilah rata-rata berbobot dari langkah 3. Orang yang sangat mirip menyumbang paling banyak.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Selera di masa lalu meramalkan selera di masa depan.",
+     "Kalau seleramu berubah mendadak, rekomendasi butuh waktu untuk menyusul."
+    ],
+    [
+     "Lama menonton dianggap tanda suka.",
+     "Padahal kadang kamu menonton sampai habis karena penasaran atau kesal. Aplikasi sungguhan menggabungkan banyak sinyal."
+    ],
+    [
+     "Butuh data dari banyak orang.",
+     "Pengguna baru belum punya catatan, sehingga kemiripan tidak bisa dihitung. Ini disebut cold start, dan biasanya diatasi dengan konten populer."
+    ],
+    [
+     "Yang populer cenderung makin populer.",
+     "Video yang banyak ditonton punya lebih banyak data, jadi lebih sering direkomendasikan. Video bagus yang baru diunggah bisa tenggelam."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Ubah seleramu, lihat siapa yang jadi mirip",
+   "lead": "Baris <b>Kamu</b> berisi skor seleramu untuk lima jenis video. Klik angkanya untuk mengubah skor (0 sampai 5, lalu kembali ke 0). Kolom terakhir menghitung kemiripanmu dengan empat orang lain, lalu kalimat di bawah tabel menebak apakah video travel, yang belum pernah kamu tonton, layak masuk feed-mu.",
+   "demo": "<div class=\"card\"><div class=\"scroll\"><table id=\"cfTbl\" class=\"cf\"></table></div><p id=\"cfRec\" class=\"note\"></p><button class=\"btn\" id=\"cfReset\" type=\"button\">Kembalikan ke awal</button></div>",
+   "coba": [
+    [
+     "Lihat keadaan awal. Seleramu: kucing 5, bola 0, masak 3, musik 0, tekno 1.",
+     "Siapa yang paling mirip denganmu, Rina atau Sari? Dan apakah video travel akan masuk feed-mu?",
+     "<p>Sari (0,96) dan Rina (0,94) sama-sama sangat mirip. Rina memberi skor travel 5, Sari 2. Tebakannya sekitar 3 dari 5, sehingga travel masuk ke feed-mu.</p><p><b>Artinya:</b> kamu tidak pernah menonton video travel, tapi orang-orang yang seleranya sama denganmu menyukainya. Itulah inti collaborative filtering.</p>"
+    ],
+    [
+     "Ubah baris Kamu menjadi kebalikannya: kucing 0, bola 5, masak 0, musik 3, tekno 4.",
+     "Siapa yang sekarang jadi tetangga terdekatmu? Apa yang terjadi dengan tebakan travel?",
+     "<p>Budi melompat ke kemiripan 1,00 dan Dika 0,75, sedangkan Rina turun ke 0,07. Tebakan travel turun ke sekitar 0,9 dari 5, sehingga travel tidak lagi direkomendasikan.</p><p><b>Artinya:</b> video yang sama bisa direkomendasikan ke satu orang dan disembunyikan dari orang lain. Yang berubah hanya siapa yang dianggap mirip denganmu.</p>"
+    ],
+    [
+     "Kembalikan ke awal. Lalu ubah semua skormu menjadi sama, misalnya 5 untuk semua jenis video.",
+     "Kalau kamu suka semuanya, siapa yang paling mirip?",
+     "<p>Kemiripan dengan keempat orang menjadi hampir sama, sekitar 0,7 sampai 0,8. Tebakan travel menjadi sekitar 2 dari 5, rata-rata dari semua orang.</p><p><b>Artinya:</b> kalau seleramu tidak punya pola, aplikasi tidak punya petunjuk siapa yang harus didengarkan. Feed-mu jadi mirip feed orang rata-rata.</p>"
+    ],
+    [
+     "Ubah skor kucing menjadi 1 dan semua yang lain 0. Bandingkan dengan kucing 5 dan semua yang lain 0.",
+     "Apakah orang yang hanya agak suka kucing dianggap berbeda dari orang yang sangat suka kucing?",
+     "<p>Hasilnya sama persis. Kemiripan dan tebakan travel tidak berubah.</p><p><b>Artinya:</b> cosine similarity hanya melihat arah pola, bukan besar angkanya. Ini membuat orang yang pelit memberi skor dan orang yang royal memberi skor tetap bisa dibandingkan. Kekurangannya, kekuatan suka tidak ikut dihitung.</p>"
+    ]
+   ],
+   "refleksi": "<p>Ingat lagi video kucing yang kamu tonton semalam. Aplikasi tidak tahu bahwa kucing, anjing, dan hamster sama-sama hewan. Ia hanya melihat bahwa orang-orang yang menonton video kucing sampai habis juga sering menonton anjing dan hamster sampai habis. Satu video yang kamu tonton tuntas sudah cukup untuk menggeser siapa yang dianggap mirip denganmu, dan feed-mu ikut bergeser.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Feed dibuat dari kebiasaan orang yang mirip denganmu",
+     "Aplikasi tidak perlu memahami isi video. Cukup tahu siapa yang seleranya searah denganmu."
+    ],
+    [
+     "Kemiripan diukur dari arah pola",
+     "Cosine similarity membandingkan pola naik turunnya skor, bukan besarnya angka."
+    ],
+    [
+     "Tebakan adalah rata-rata berbobot",
+     "Orang yang paling mirip didengarkan paling keras, tapi semua orang tetap ikut dihitung."
+    ],
+    [
+     "Kebiasaanmu adalah kemudinya",
+     "Apa yang kamu tonton sampai habis dan apa yang kamu lewati langsung mengubah rekomendasi berikutnya."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "▶ Video & streaming",
+     "Rekomendasi video berikutnya dan baris \"karena kamu menonton…\" memakai kemiripan dan prediksi peluang tonton."
+    ],
+    [
+     "🛒 E-commerce",
+     "\"Produk serupa\" dan \"sering dibeli bersama\" adalah collaborative filtering plus analisis asosiasi."
+    ],
+    [
+     "🎵 Musik",
+     "Playlist mingguan otomatis menggabungkan embedding lagu dengan pola dengar pengguna yang mirip."
+    ],
+    [
+     "📣 Iklan tertarget",
+     "Setiap slot iklan dilelang berdasarkan prediksi peluang klik (CTR), model yang sama dengan langkah 04."
+    ],
+    [
+     "📰 Berita & pencarian",
+     "Urutan hasil pencarian dan berita juga diperingkat oleh model, lalu diuji A/B sebelum dirilis."
+    ],
+    [
+     "🤖 Asisten AI",
+     "Chatbot dilatih dengan umpan balik manusia, memakai prinsip yang sama: belajar dari sinyal suka dan tidak suka."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan dengan feed-mu",
+   "lakukan": [
+    "<b>Skip lebih cepat</b> konten yang tidak kamu mau. Durasi tonton adalah sinyal terkuat.",
+    "Gunakan tombol <b>\"Tidak tertarik\"</b>. Itu label negatif yang langsung dipakai model.",
+    "<b>Cari dan ikuti</b> topik baru dengan sengaja agar keluar dari filter bubble.",
+    "Cek dan bersihkan <b>riwayat tontonan/pencarian</b> jika rekomendasimu sudah melenceng."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_01_feed.py",
+  "h1": "Buat <span class=\"hl\">feed mini</span> dengan collaborative filtering",
+  "sub": "Kita akan menulis versi kecil dari mesin rekomendasi: tabel tontonan lima orang, ukur kemiripan selera dengan cosine similarity, lalu tebak video apa yang paling layak masuk ke feed-mu. Setiap langkah disertai keluarannya.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana aplikasi menebak seleramu padahal kamu tidak pernah memberitahunya? Sekarang kita buktikan dengan kode. Kamu hanya menonton satu video kucing sampai habis, dan kita lihat apa yang akan disarankan oleh orang-orang yang seleranya mirip denganmu.",
+  "sederhana": "Versi asli memakai jutaan pengguna, ratusan sinyal (like, share, lama menonton) dan model neural. Di sini cukup 5 orang, 6 jenis konten, dan satu sinyal: seberapa tuntas video ditonton.",
+  "alat": [
+   [
+    "numpy",
+    "hitung vektor dan cosine similarity"
+   ],
+   [
+    "pandas",
+    "tabel pengguna × konten"
+   ]
+  ],
+  "data": "Tidak perlu unduh apa pun. Datanya kita ketik langsung: setiap baris adalah satu orang, setiap kolom satu jenis konten, nilainya 0 sampai 1 (bagian video yang ditonton).",
+  "data_singkat": "tabel kecil 5 orang × 6 jenis video yang kita ketik sendiri",
+  "ringkas": "Dari tabel tontonan lima orang, cari siapa yang seleranya mirip denganmu, lalu susun feed dari apa yang mereka tonton.",
+  "alur": [
+   "tabel tontonan",
+   "kemiripan",
+   "skor berbobot",
+   "feed"
+  ],
+  "asumsi": [
+   [
+    "Satu sinyal saja.",
+    "Kita hanya memakai lama menonton. Platform asli menggabungkan like, komentar, share, waktu, dan lainnya."
+   ],
+   [
+    "Data sangat kecil.",
+    "Dengan 5 orang, satu orang bisa mengubah hasil. Di skala jutaan, rata-rata berbobot jauh lebih stabil."
+   ],
+   [
+    "Nilai 0 dianggap \"belum ditonton\".",
+    "Padahal bisa juga \"sudah dilihat lalu dilewati\". Membedakan keduanya penting di sistem nyata."
+   ],
+   [
+    "Masalah pengguna baru.",
+    "Kalau kamu belum menonton apa pun, kemiripan tidak bisa dihitung (cold start). Platform lalu memakai konten populer dulu."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Tulis tabel tontonan",
+    "isi": "<p>Setiap baris adalah satu orang, setiap kolom satu jenis video. Nilainya adalah bagian video yang ditonton: 1 berarti ditonton sampai habis, 0 berarti belum pernah atau langsung dilewati. Baris terakhir adalah kamu, yang baru menonton satu video kucing.</p>",
+    "keluaran": "       kucing  anjing  bola  otomotif  game  hamster\nAni       1.0     0.9   0.0       0.1   0.0      0.8\nBudi      0.9     1.0   0.2       0.0   0.1      0.9\nCitra     0.0     0.1   1.0       0.9   0.8      0.0\nDodi      0.1     0.0   0.9       1.0   0.9      0.2\nKamu      1.0     0.0   0.0       0.0   0.0      0.0",
+    "baca": "<p><b>Cara membacanya.</b> Ani dan Budi suka hewan (kucing, anjing, hamster). Citra dan Dodi suka bola, otomotif, dan game. Kamu baru punya satu angka 1, di kolom kucing.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "Ukur seberapa mirip seleramu dengan setiap orang",
+    "isi": "<p>Fungsi <code>cosine</code> menghitung sudut antara barismu dan baris orang lain, persis rumus di bagian 04. Hasilnya angka antara 0 dan 1.</p>",
+    "keluaran": "Kemiripan dengan Kamu:\n Ani      0.64\nBudi     0.55\nCitra    0.00\nDodi     0.06\ndtype: float64",
+    "baca": "<p><b>Cara membacanya.</b> Ani (0,64) dan Budi (0,55) mirip denganmu karena sama-sama menonton kucing. Citra hampir 0 karena ia tidak pernah menonton kucing. Ingat, kamu baru menonton satu video, jadi kemiripannya belum setinggi kalau datamu lebih banyak.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "Tebak skor video yang belum kamu tonton",
+    "isi": "<p>Untuk setiap jenis video yang nilainya masih 0 di barismu, kita hitung rata-rata berbobot: skor setiap orang dikali kemiripannya denganmu, dijumlahkan, lalu dibagi total kemiripan.</p>",
+    "keluaran": "Tebakan skor:\n anjing      0.90\nhamster     0.81\nbola        0.13\notomotif    0.10\ngame        0.09\ndtype: float64",
+    "baca": "<p><b>Cara membacanya.</b> Anjing (0,90) dan hamster (0,81) mendapat tebakan tertinggi, karena Ani dan Budi, orang yang paling mirip denganmu, menonton keduanya sampai habis. Bola, otomotif, dan game hampir 0, karena penggemarnya tidak mirip denganmu.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "Susun feed dari tebakan tertinggi",
+    "isi": "<p>Terakhir, urutkan tebakan dari yang tertinggi dan ambil tiga teratas. Itulah feed-mu.</p>",
+    "keluaran": "Feed untukmu: ['anjing', 'hamster', 'bola']",
+    "baca": "<p><b>Cara membacanya.</b> Feed-mu: anjing, hamster, lalu bola. Bola masuk karena kita selalu mengambil tiga teratas, padahal skornya hanya 0,13. Di aplikasi sungguhan biasanya ada batas skor minimal, atau slot ketiga diisi konten populer atau konten baru untuk eksplorasi.</p>"
+   }
+  ],
+  "hasil": "<p>Kamu hanya menonton satu video kucing, tetapi feed langsung menawarkan <b>anjing (0,90)</b> dan <b>hamster (0,81)</b>. Alasannya bukan karena komputer paham bahwa itu sama-sama hewan, melainkan karena orang yang menonton kucing (Ani dan Budi) juga menonton keduanya.</p><p>Inilah alasan feed terasa \"tahu segalanya\": setiap video yang kamu tonton tuntas langsung mengubah siapa yang dianggap mirip denganmu.</p>",
+  "keluaran_penuh": "       kucing  anjing  bola  otomotif  game  hamster\nAni       1.0     0.9   0.0       0.1   0.0      0.8\nBudi      0.9     1.0   0.2       0.0   0.1      0.9\nCitra     0.0     0.1   1.0       0.9   0.8      0.0\nDodi      0.1     0.0   0.9       1.0   0.9      0.2\nKamu      1.0     0.0   0.0       0.0   0.0      0.0 \n\nKemiripan dengan Kamu:\n Ani      0.64\nBudi     0.55\nCitra    0.00\nDodi     0.06\ndtype: float64 \n\nTebakan skor:\n anjing      0.90\nhamster     0.81\nbola        0.13\notomotif    0.10\ngame        0.09\ndtype: float64 \n\nFeed untukmu: ['anjing', 'hamster', 'bola']",
+  "waktu": "0,4",
+  "grafik": null
+ }
+}
