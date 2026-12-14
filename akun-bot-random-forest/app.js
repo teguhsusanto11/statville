@@ -11,14 +11,14 @@
     const p = +$("#p").value / 100, n = NS[+$("#n").value], r = +$("#r").value / 100;
     $("#pO").textContent = fmt(p * 100) + "%"; $("#nO").textContent = n; $("#rO").textContent = fmt(r * 100) + "%";
     const w = c.width, h = c.height; x.clearRect(0, 0, w, h);
-    const { X, Y } = axes(x, { w, h, L: 44, R: 14, T: 16, B: 34, x0: 0, x1: 7, y0: .5, y1: 1, xt: [0, 1, 2, 3, 4, 5, 6, 7], xf: v => NS[v], yt: [.5, .6, .7, .8, .9, 1], yf: v => fmt(v * 100) + "%" });
-    [[0, "#8DA9C4", "kesalahan bebas"], [r, "#2563EB", "kemiripan " + fmt(r * 100) + "%"]].forEach(([rr, col, nm], j) => {
-      x.strokeStyle = col; x.lineWidth = j ? 3.5 : 2; x.setLineDash(j ? [] : [6, 5]); x.beginPath(); NS.forEach((m, i) => { const v = acc(p, m, rr); i ? x.lineTo(X(i), Y(v)) : x.moveTo(X(i), Y(v)); }); x.stroke(); x.setLineDash([]);
+    const { X, Y } = axes(x, { w, h, L: 44, R: 14, T: 16, B: 34, x0: 0, x1: 6, y0: .5, y1: 1, xt: [0, 1, 2, 3, 4, 5, 6], xf: v => NS[v], yt: [.5, .6, .7, .8, .9, 1], yf: v => fmt(v * 100) + "%" });
+    [[0, "#8DA9C4", "kesalahan tidak terkait"], [r, "#2563EB", "kemiripan " + fmt(r * 100) + "%"]].forEach(([rr, col, nm], j) => {
+      x.strokeStyle = col; x.lineWidth = j ? 3.5 : 2; x.setLineDash(j ? [] : [6, 5]); x.beginPath(); NS.slice(0, 7).forEach((m, i) => { const v = acc(p, m, rr); i ? x.lineTo(X(i), Y(v)) : x.moveTo(X(i), Y(v)); }); x.stroke(); x.setLineDash([]);
       hand(x, "— " + nm, w - 200, 34 + j * 24, col, 19);
     });
     const a = acc(p, n, r); x.fillStyle = "#F59E0B"; x.beginPath(); x.arc(X(+$("#n").value), Y(a), 8, 0, 7); x.fill();
-    hand(x, "jumlah pohon (skala log)", w / 2, h - 2, "#6B7280", 18, "center");
-    $("#dK").innerHTML = `<div><b>${fmt(p * 100)}%</b><span>akurasi 1 pohon</span></div><div><b class="bl">${fmt(a * 100, 1)}%</b><span>akurasi ${n} pohon (suara terbanyak)</span></div>`;
+    hand(x, "jumlah penilai (skala log)", w / 2, h - 2, "#6B7280", 18, "center");
+    $("#dK").innerHTML = `<div><b>${fmt(p * 100)}%</b><span>ketepatan 1 penilai</span></div><div><b class="bl">${fmt(a * 100, 1)}%</b><span>ketepatan ${n} penilai (suara terbanyak)</span></div>`;
   }
   ["p", "n", "r"].forEach(id => $("#" + id).addEventListener("input", draw));
   fontsReady(draw);

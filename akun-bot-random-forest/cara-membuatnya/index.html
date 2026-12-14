@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cara membuatnya: Bagaimana platform mengenali akun bot dan buzzer? · StatVille</title>
-<meta name="description" content="Simulasikan 4.000 akun dengan ciri yang tumpang tindih, bandingkan satu pohon keputusan dengan 300 pohon yang memilih bersama, lalu lihat fitur mana yang paling membantu.">
+<meta name="description" content="Kita akan membuat 4.000 akun simulasi, melatih satu pohon keputusan dan sebuah hutan berisi 300 pohon, lalu membandingkan seberapa sering keduanya benar dan salah. Setiap langkah disertai keluarannya.">
 <link rel="icon" type="image/svg+xml" href="../../assets/statville-icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -35,8 +35,8 @@
 <header class="hero" id="hook">
   <div class="hero-txt">
     <p class="eyebrow">Topik 28 · Bagian 2 · Cara membuatnya · Ilmu komunikasi dan politik</p>
-    <h1>Kenali <span class="hl">akun bot</span> dengan random forest</h1>
-    <p class="sub">Simulasikan 4.000 akun dengan ciri yang tumpang tindih, bandingkan satu pohon keputusan dengan 300 pohon yang memilih bersama, lalu lihat fitur mana yang paling membantu.</p>
+    <h1>Bangun <span class="hl">detektor akun bot</span> sederhana dengan Python</h1>
+    <p class="sub">Kita akan membuat 4.000 akun simulasi, melatih satu pohon keputusan dan sebuah hutan berisi 300 pohon, lalu membandingkan seberapa sering keduanya benar dan salah. Setiap langkah disertai keluarannya.</p>
     <div class="btns"><a class="btn pri" href="#persiapan">Mulai membangun ↓</a><a class="btn" href="../">← Bagian 1: cara kerjanya</a></div>
   </div>
   <figure class="hero-fig">
@@ -60,7 +60,7 @@
   <span class="k" aria-hidden="true">01</span>
   <p class="eyebrow">Rencana</p>
   <h2>Yang akan kita bangun</h2>
-  <p class="lead">Secara sederhana, satu ciri saja tidak cukup untuk menandai bot: akun baru belum tentu bot, akun yang aktif malam belum tentu bot. Random forest melatih ratusan pohon keputusan pada potongan data dan fitur yang berbeda, lalu memutuskan lewat suara terbanyak.</p>
+  <p class="lead">Di bagian 1 kita bertanya: kenapa banyak penilai yang masing-masing tidak sempurna bisa lebih tepat daripada satu penilai yang paling teliti? Sekarang kita uji sendiri. Kita juga akan melihat berapa banyak orang sungguhan yang ikut tertuduh, karena itu sama pentingnya dengan berapa banyak bot yang tertangkap.</p>
 </section>
 <section class="band"><div class="wrap g2">
   <div class="card">
@@ -71,7 +71,7 @@
   </div>
   <div class="card paper">
     <h3>Versi sederhana, bukan versi pabrik</h3>
-    <p>Platform memakai pola jaringan, waktu posting bersamaan, dan isi pesan dengan model besar. Kita memakai enam fitur akun dan data simulasi, tanpa menuding akun, tokoh, atau kelompok mana pun.</p>
+    <p>Platform sungguhan memakai pola jaringan, waktu posting yang bersamaan, isi pesan, dan model yang jauh lebih besar. Kita hanya memakai enam ciri akun dan data simulasi, tanpa menunjuk akun, tokoh, atau kelompok mana pun.</p>
   </div>
 </div></section>
 
@@ -89,7 +89,7 @@
   </div>
   <div>
     <h3>2. Siapkan data</h3>
-    <p>4.000 akun: 3.400 asli dan 600 bot yang menyamar (15%). Bot rata-rata lebih muda, lebih sering posting, follower lebih sedikit, dan teksnya mirip akun lain, tetapi sebarannya tumpang tindih dengan akun asli.</p>
+    <p>Kita membuat 4.000 akun sendiri: 3.400 akun asli dan 600 bot yang menyamar (15%). Rata-rata bot lebih muda, lebih sering memposting, followernya lebih sedikit, dan tulisannya lebih mirip akun lain. Tapi sengaja kita buat tumpang tindih, sehingga banyak akun asli juga punya nilai yang mirip bot.</p>
     <h3 class="mt-s">3. Impor pustaka</h3>
     <p>Buat file <code>statville_28_akunbot.py</code> dan mulai dengan baris ini:</p>
     <div class="codebox"><div class="cb-bar"><span class="fn">statville_28_akunbot.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib</span><span class="p">;</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
@@ -112,7 +112,8 @@
   <article class="step">
     <aside><div class="nm">01</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 1 dari 4</div></aside>
     <div>
-      <h3>Simulasikan 4.000 akun: 85% asli, 15% bot (buzzer yang menyamar, jadi ciri saling tumpang tindih)</h3>
+      <h3>Buat 4.000 akun simulasi</h3>
+      <p>Setiap akun kita ringkas menjadi enam angka: umur akun, posting per hari, rasio follower, porsi aktivitas tengah malam, kemiripan tulisan dengan akun lain, dan ada tidaknya foto profil. Fungsi <code>akun</code> membuat angka-angka ini secara acak, dengan kecenderungan yang berbeda untuk bot dan akun asli.</p><p>Supaya kita bisa membandingkan, kode langsung mencetak nilai tengah (median) setiap ciri untuk kedua kelompok.</p>
       <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">akun</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">bot</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
         <span class="s2">"umur_akun_hari"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">150</span> <span class="k">if</span> <span class="n">bot</span> <span class="k">else</span> <span class="mi">400</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span>
@@ -124,40 +125,64 @@
         <span class="s2">"bot"</span><span class="p">:</span> <span class="n">bot</span><span class="p">})</span>
 <span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">akun</span><span class="p">(</span><span class="mi">3400</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">akun</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">1</span><span class="p">)],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"bot"</span><span class="p">)</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="s2">"asli"</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s2">"bot"</span><span class="p">})</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span></code></pre></div>
-      <p>Enam fitur per akun. Median bot dan asli berbeda, tetapi banyak akun asli punya nilai mirip bot.</p>
+      <div class="codebox"><div class="cb-bar"><span class="fn">keluaran langkah ini</span></div><pre class="out"><code>bot                asli     bot
+umur_akun_hari   672.70  263.66
+post_per_hari      1.82    3.86
+rasio_follower     1.01    0.57
+jam_aktif_malam    0.26    0.35
+kemiripan_teks     0.22    0.50
+ada_foto_profil    1.00    1.00</code></pre></div>
+      <p><b>Cara membacanya.</b> Median bot berumur sekitar 264 hari, sedangkan akun asli sekitar 673 hari. Bot memposting sekitar dua kali lebih sering, dan kemiripan tulisannya 0,50 dibanding 0,22. Tapi ingat, ini nilai tengah. Banyak akun asli yang lebih muda dari 264 hari, jadi satu ciri saja tidak cukup untuk menuduh. Foto profil bernilai 1 di kedua kelompok, artinya sebagian besar bot pun memasang foto.</p>
     </div>
   </article>
   <article class="step">
     <aside><div class="nm">02</div><div class="tg ml-t">Machine learning</div><div class="ds">Langkah 2 dari 4</div></aside>
     <div>
-      <h3>Bagi data latih dan uji</h3>
+      <h3>Sisihkan sebagian akun untuk ujian</h3>
+      <p>Kalau kita menguji penilai dengan akun yang sama dengan yang ia pelajari, ia bisa terlihat pintar hanya karena menghafal. Jadi 30% akun kita sisihkan dan tidak boleh dilihat selama belajar. Opsi <code>stratify</code> memastikan porsi bot di kedua bagian sama-sama 15%.</p><p>Langkah ini hanya membagi data, jadi belum ada keluaran.</p>
       <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"bot"</span><span class="p">),</span> <span class="n">data</span><span class="o">.</span><span class="n">bot</span>
 <span class="n">Xl</span><span class="p">,</span> <span class="n">Xu</span><span class="p">,</span> <span class="n">yl</span><span class="p">,</span> <span class="n">yu</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">.3</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">y</span><span class="p">)</span></code></pre></div>
-      <p>70% untuk latihan, 30% untuk ujian, dengan proporsi bot yang sama (<code>stratify</code>).</p>
     </div>
   </article>
   <article class="step">
     <aside><div class="nm">03</div><div class="tg ml-t">Machine learning</div><div class="ds">Langkah 3 dari 4</div></aside>
     <div>
-      <h3>Bandingkan satu pohon dalam vs 300 pohon yang memilih bersama</h3>
+      <h3>Bandingkan satu pohon dengan 300 pohon</h3>
+      <p>Ini inti percobaannya. Pertama kita latih <b>satu pohon keputusan</b> tanpa batas kedalaman, yaitu penilai yang sangat teliti dan rawan menghafal kebetulan. Lalu kita latih <b>random forest</b> berisi 300 pohon. Setiap pohon belajar dari tumpukan contoh yang diambil acak dan hanya boleh memilih dari sebagian ciri di setiap pertanyaan. Keduanya diuji dengan 1.200 akun yang tadi disisihkan.</p>
       <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">pohon</span> <span class="o">=</span> <span class="n">DecisionTreeClassifier</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xl</span><span class="p">,</span> <span class="n">yl</span><span class="p">)</span>
 <span class="n">hutan</span> <span class="o">=</span> <span class="n">RandomForestClassifier</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xl</span><span class="p">,</span> <span class="n">yl</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Akurasi 1 pohon : </span><span class="si">{</span><span class="n">pohon</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">Xu</span><span class="p">,</span><span class="w"> </span><span class="n">yu</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Akurasi 300 pohon: </span><span class="si">{</span><span class="n">hutan</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">Xu</span><span class="p">,</span><span class="w"> </span><span class="n">yu</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">classification_report</span><span class="p">(</span><span class="n">yu</span><span class="p">,</span> <span class="n">hutan</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Xu</span><span class="p">),</span> <span class="n">target_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"asli"</span><span class="p">,</span> <span class="s2">"bot"</span><span class="p">],</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span></code></pre></div>
-      <p>Satu pohon tanpa batas kedalaman cenderung menghafal. <b>300 pohon</b> masing-masing melihat sampel data dan fitur acak; keputusan akhir = suara terbanyak.</p>
+      <div class="codebox"><div class="cb-bar"><span class="fn">keluaran langkah ini</span></div><pre class="out"><code>Akurasi 1 pohon : 87.2%
+Akurasi 300 pohon: 92.3%
+              precision    recall  f1-score   support
+
+        asli       0.94      0.98      0.96      1020
+         bot       0.82      0.62      0.71       180
+
+    accuracy                           0.92      1200</code></pre></div>
+      <p><b>Cara membacanya.</b> Satu pohon benar untuk 87,2% akun ujian. Hutan 300 pohon benar 92,3%. Kenaikannya nyata, tapi tidak sampai mendekati 100% seperti di demo bagian 1, karena pohon-pohon ini belajar dari data yang sama sehingga kesalahan mereka masih saling mirip.</p><p>Lihat baris <b>bot</b>. <b>Precision 0,82</b>: dari setiap 100 akun yang ditandai bot, 82 memang bot dan 18 adalah orang sungguhan. <b>Recall 0,62</b>: dari 180 bot di data ujian, sekitar 62% tertangkap dan sisanya lolos. Akurasi 92% terdengar tinggi, padahal masih ada 38% bot yang lolos. Ini karena akun asli jauh lebih banyak, sehingga akurasi terdorong oleh akun asli yang mudah dikenali.</p>
     </div>
   </article>
   <article class="step">
     <aside><div class="nm">04</div><div class="tg ml-t">Machine learning</div><div class="ds">Langkah 4 dari 4</div></aside>
     <div>
-      <h3>Fitur mana yang paling membantu?</h3>
+      <h3>Cari tahu petunjuk mana yang paling membantu</h3>
+      <p>Terakhir kita tanyakan ke hutan itu: ciri mana yang paling sering membantu memisahkan bot dari akun asli? <code>feature_importances_</code> menjumlahkan sumbangan setiap ciri di semua pohon, dan totalnya 100%.</p>
       <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">pent</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">hutan</span><span class="o">.</span><span class="n">feature_importances_</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Pentingnya fitur:</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="p">(</span><span class="n">pent</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">" %"</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">));</span> <span class="n">pent</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">barh</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"kepentingan"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"grafik_28.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span></code></pre></div>
-      <p><b>Pentingnya fitur</b> = seberapa banyak setiap fitur membantu memurnikan kelompok di semua pohon.</p>
+      <div class="codebox"><div class="cb-bar"><span class="fn">keluaran langkah ini</span></div><pre class="out"><code>Pentingnya fitur:
+kemiripan_teks     34.0 %
+umur_akun_hari     22.4 %
+post_per_hari      17.0 %
+rasio_follower     12.3 %
+jam_aktif_malam    10.6 %
+ada_foto_profil     3.9 %</code></pre></div>
+      <p><b>Cara membacanya.</b> Kemiripan tulisan menyumbang 34% dan umur akun 22%. Foto profil hampir tidak membantu (3,9%). Ini cocok dengan ceritanya: yang paling membedakan bot adalah tulisannya yang seragam, bukan penampilan profilnya.</p>
     </div>
   </article>
 </div></section>
@@ -200,7 +225,7 @@ ada_foto_profil     3.9 %</code></pre></div>
   </div>
   <div class="card">
     <h3>Cara membacanya</h3>
-    <p>Akurasi naik dari <b>87,2%</b> (1 pohon) ke <b>92,3%</b> (300 pohon). Precision bot 0,82: dari akun yang ditandai, 82% memang bot. Recall 0,62: masih 38% bot lolos. Fitur terpenting adalah <b>kemiripan teks (34%)</b> dan umur akun (22%); foto profil hampir tidak membantu (4%).</p>
+    <p>Grafik di bawah adalah urutan petunjuk dari langkah 4. Kalau digabung dengan hasil langkah 3, ada tiga hal yang bisa kita simpulkan:</p><ul><li>Banyak pohon memang lebih tepat daripada satu pohon (92,3% dibanding 87,2%).</li><li>Akurasi saja menyesatkan. Precision dan recall menunjukkan berapa orang sungguhan yang tertuduh dan berapa bot yang lolos.</li><li>Petunjuk terkuat adalah kemiripan tulisan. Itu sebabnya kampanye yang menyalin kalimat yang sama mudah terlihat, sedangkan bot yang menulis kalimatnya sendiri lebih sulit dikenali.</li></ul>
   </div>
 </div><div class="wrap"><figure class="card grafik"><img src="grafik.png" alt="Grafik keluaran kode topik 28" loading="lazy"><figcaption class="small mute">Grafik yang disimpan kode sebagai <code>grafik_28.png</code>, dari keluaran yang sama.</figcaption></figure></div></section>
 
@@ -211,10 +236,10 @@ ada_foto_profil     3.9 %</code></pre></div>
   <p class="lead">Setiap model berdiri di atas asumsi. Mengetahuinya membuatmu tahu kapan hasilnya boleh dipercaya.</p>
 </section>
 <section class="band"><div class="wrap g2 assume">
-  <div class="card"><span class="an">1</span><h3>Label bot dianggap benar.</h3><p>Di dunia nyata label berasal dari peninjauan manusia yang juga bisa salah.</p></div>
-  <div class="card"><span class="an">2</span><h3>Bot tidak beradaptasi.</h3><p>Operator bot terus mengubah perilaku agar lolos.</p></div>
-  <div class="card"><span class="an">3</span><h3>Ambang 50%.</h3><p>Menandai akun asli sebagai bot punya dampak, jadi ambang sering dibuat lebih tinggi (lihat topik 08).</p></div>
-  <div class="card"><span class="an">4</span><h3>Tidak menuding siapa pun.</h3><p>Ini cara deteksi secara umum dengan data simulasi.</p></div>
+  <div class="card"><span class="an">1</span><h3>Label bot dianggap benar.</h3><p>Di dunia nyata label berasal dari pemeriksaan manusia, yang juga bisa keliru.</p></div>
+  <div class="card"><span class="an">2</span><h3>Bot tidak berubah.</h3><p>Operator bot terus mengubah perilaku supaya lolos, sehingga detektor harus dilatih ulang.</p></div>
+  <div class="card"><span class="an">3</span><h3>Batas suara 50%.</h3><p>Karena menuduh orang sungguhan punya dampak, platform sering memakai batas lebih tinggi atau pemeriksaan manusia. Lihat topik 08.</p></div>
+  <div class="card"><span class="an">4</span><h3>Tidak menunjuk siapa pun.</h3><p>Ini cara kerja deteksi secara umum dengan data simulasi.</p></div>
 </div></section>
 
 <section class="band demo" id="kode"><div class="wrap">
