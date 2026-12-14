@@ -112,7 +112,7 @@ dia membaca buku statistika di perpustakaan .`.split("\n").map(l => l.trim().spl
     [["datang", .34], ["membantu", .22], ["ikut", .18], ["pulang", .12], ["mengerjakan", .10], ["mematikan", .001]]
   ];
   const showCtx = i => bars($("#ctxOut"), CTX[i]);
-  $$("#isi ~ .band .seg button").forEach(b => b.addEventListener("click", () => { $$("#isi ~ .band .seg button").forEach(x => x.classList.toggle("on", x === b)); showCtx(+b.dataset.c); }));
+  $$("#ctxSeg button").forEach(b => b.addEventListener("click", () => { $$("#ctxSeg button").forEach(x => x.classList.toggle("on", x === b)); showCtx(+b.dataset.c); }));
   showCtx(0);
 
   /* ---------- 4. softmax ---------- */

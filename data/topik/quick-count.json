@@ -1,0 +1,354 @@
+{
+ "template": "standar",
+ "no": 4,
+ "judul": "Bagaimana quick count menebak hasil pemilu?",
+ "bidang": "Statistika survei",
+ "konsep": "Sampling acak + margin of error",
+ "title": "Bagaimana Quick Count Menebak Hasil Pemilu?",
+ "desc": "Bagaimana quick count bisa menebak hasil pemilu di sore hari hanya dari sebagian kecil TPS? Dijelaskan pelan-pelan lewat sampling acak dan margin of error.",
+ "sumber": "Sumber angka: <a href=\"https://megapolitan.antaranews.com/berita/249408/kpu-ri-tetapkan-204807222-dpt-baik-dalam-dan-luar-negeri-untuk-pemilu-2024\">ANTARA, KPU RI tetapkan 204.807.222 DPT Pemilu 2024</a>. Negara mini, pilihan A/B, dan semua simulasi adalah fiktif untuk pembelajaran dan tidak mewakili peserta pemilu mana pun.",
+ "kerja": {
+  "hook": {
+   "h1": "Sore hari pencoblosan, <span class=\"hl\">angkanya sudah muncul di TV</span>.",
+   "cerita": "<p>Hari pemilu. Kamu mencoblos pagi-pagi, lalu pulang. Sore harinya, televisi sudah menampilkan angka perkiraan: pilihan A sekian persen, pilihan B sekian persen. Padahal surat suara di ratusan ribu TPS belum selesai dihitung, dan hasil resmi baru keluar beberapa minggu kemudian.</p>\n<p>Lebih aneh lagi, angka sore itu biasanya hanya meleset sedikit dari hasil resmi. Bagaimana bisa, kalau yang dilihat hanya sebagian kecil TPS?</p>",
+   "hero_svg": "<g class=\"ink\">\n<path d=\"M40 150 h200 v150 q0 30 -30 30 h-140 q-30 0 -30 -30 z\"></path>\n<path d=\"M30 150 h220\"></path><path d=\"M40 170 h-18 M240 170 h18\"></path>\n<path d=\"M200 60 q 30 -10 40 30 l -40 80\"></path>\n<ellipse cx=\"256\" cy=\"72\" rx=\"22\" ry=\"12\"></ellipse>\n<path d=\"M290 230 C 320 230 330 230 350 230\"></path><path d=\"M340 220 l12 10 l-12 10\"></path>\n<path d=\"M370 320 C 410 320 420 170 455 170 C 490 170 500 320 540 320\"></path>\n<path class=\"thin\" d=\"M370 320 h170\"></path>\n</g>\n<g class=\"ink thin\">\n<circle cx=\"70\" cy=\"190\" r=\"4\"></circle><circle cx=\"95\" cy=\"215\" r=\"4\"></circle><circle cx=\"120\" cy=\"185\" r=\"4\"></circle><circle cx=\"150\" cy=\"210\" r=\"4\"></circle><circle cx=\"180\" cy=\"192\" r=\"4\"></circle><circle cx=\"210\" cy=\"220\" r=\"4\"></circle>\n<circle cx=\"75\" cy=\"250\" r=\"4\"></circle><circle cx=\"105\" cy=\"270\" r=\"4\"></circle><circle cx=\"135\" cy=\"245\" r=\"4\"></circle><circle cx=\"165\" cy=\"268\" r=\"4\"></circle><circle cx=\"195\" cy=\"250\" r=\"4\"></circle><circle cx=\"220\" cy=\"280\" r=\"4\"></circle>\n<circle cx=\"85\" cy=\"300\" r=\"4\"></circle><circle cx=\"125\" cy=\"305\" r=\"4\"></circle><circle cx=\"160\" cy=\"300\" r=\"4\"></circle><circle cx=\"200\" cy=\"308\" r=\"4\"></circle>\n</g>\n<g class=\"acc\"><circle cx=\"250\" cy=\"72\" r=\"4\"></circle><circle cx=\"262\" cy=\"70\" r=\"4\"></circle><path d=\"M455 170 V 320\"></path></g>\n<text class=\"hand\" text-anchor=\"middle\" x=\"140\" y=\"370\">823 ribu TPS</text>\n<text class=\"hand acc-t\" x=\"300\" y=\"45\">sedikit, tapi acak</text>\n<text class=\"hand\" text-anchor=\"middle\" x=\"455\" y=\"355\">perkiraan ± galat</text>",
+   "hero_alt": "Sketsa: panci berisi banyak titik, satu sendok mengambil sedikit titik secara acak, lalu terbentuk kurva lonceng",
+   "stats": [
+    [
+     "204,8 jt",
+     "pemilih dalam Daftar Pemilih Tetap <b>Pemilu 2024</b>",
+     "KPU, via ANTARA (Juli 2023)"
+    ],
+    [
+     "823.220",
+     "TPS, TPS luar negeri, kotak suara keliling, dan pos pemungutan suara",
+     "KPU, via ANTARA (Juli 2023)"
+    ],
+    [
+     "±2,2",
+     "poin persen: margin of error 95% untuk sampel acak <b>2.000 orang</b>, berapa pun besar populasinya",
+     "Hitungan rumus di langkah 04"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana sebagian kecil TPS bisa mewakili seluruh negeri?",
+   "lead": "Menunggu semua suara dihitung memakan waktu berminggu-minggu. Quick count menjawab pertanyaan yang lebih sederhana: kalau kita hanya melihat hasil di sebagian kecil TPS yang dipilih secara acak, seberapa dekat perkiraan kita dengan hasil sebenarnya?",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Ada ratusan ribu TPS. Kita ingin tahu persentase suara secara nasional secepat mungkin, tapi hanya sanggup mengumpulkan data dari sekitar 2.000 TPS. Pertanyaannya: TPS mana yang harus dipilih, dan seberapa besar kemungkinan tebakan kita meleset?</p>\n<p>Quick count bukan survei. Survei menanyakan niat memilih sebelum hari pencoblosan, sedangkan quick count mencatat hasil hitung nyata di TPS sampel pada hari pencoblosan. Dan quick count juga bukan hasil resmi. Hasil resmi hanya yang ditetapkan oleh KPU.</p>\n<p class=\"note\">Contoh di halaman ini memakai negara mini dan pilihan fiktif \"A\" dan \"B\", bukan peserta pemilu mana pun.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa mencicipi sedikit bisa mewakili semuanya?",
+     "t1"
+    ],
+    [
+     "Kenapa TPS harus dipilih secara acak?",
+     "t2"
+    ],
+    [
+     "Seberapa jauh tebakan dari sampel bisa meleset?",
+     "t3"
+    ],
+    [
+     "Kenapa 2.000 TPS cukup, padahal TPS-nya ratusan ribu?",
+     "t4"
+    ],
+    [
+     "Kapan kita boleh yakin siapa yang unggul?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari cara mencicipi sayur sop",
+   "lead": "Kita belum memakai rumus. Bayangkan kamu sedang memasak sop satu panci besar.",
+   "langkah": [
+    {
+     "label": "Mencicipi",
+     "judul": "Kamu tidak perlu menghabiskan satu panci untuk tahu rasanya",
+     "isi": "<p>Untuk tahu apakah sop sudah cukup asin, kamu cukup mencicipi satu sendok. Kamu tidak perlu menghabiskan satu panci. Satu sendok bisa mewakili seluruh panci, asalkan sopnya sudah diaduk rata.</p>\n<p>Quick count bekerja dengan cara yang sama. Panci adalah semua TPS, sendok adalah sebagian kecil TPS yang hasilnya kita catat. Di negara mini di bawah ini, setiap kotak adalah satu TPS. Tekan tombolnya untuk mengambil 100 TPS secara acak.</p><canvas aria-label=\"Peta 5.000 TPS, titik biru menandai TPS sampel\" height=\"250\" id=\"popC\" width=\"720\"></canvas>\n<div class=\"ctrl\"><button class=\"btn\" id=\"popDraw\">↻ Ambil 100 TPS acak</button><span class=\"small mute\" id=\"popTxt\"></span></div>\n<div class=\"bigres inl\"><span class=\"mute small\">Perkiraan dari sampel tadi:</span> <span class=\"n\" id=\"pHat\">–</span></div>",
+     "tanya": [
+      "bukankah lebih akurat kalau melihat lebih banyak TPS?",
+      "Ya, tapi tambahan akurasinya makin lama makin kecil. Dari 2.000 ke 4.000 TPS, tebakannya hanya sedikit lebih tepat, padahal biayanya dua kali lipat. Bagian 04 menunjukkan hitungannya."
+     ]
+    },
+    {
+     "label": "Mengaduk",
+     "judul": "Sendoknya harus diambil dari tempat yang diaduk rata",
+     "isi": "<p>Kalau garamnya mengendap di dasar panci dan kamu hanya mencicipi dari permukaan, sop akan terasa hambar, padahal di bawahnya keasinan. Kesalahan ini tidak bisa diperbaiki dengan mencicipi lebih banyak sendok dari permukaan.</p>\n<p>Hal yang sama terjadi pada TPS. Kalau kita hanya mengambil TPS di kota karena lebih mudah dijangkau, sementara orang kota dan orang desa cenderung memilih berbeda, tebakan kita akan miring. Karena itu setiap TPS harus punya peluang yang sama untuk terpilih. Inilah arti <b>acak</b>. Dalam praktiknya, pengacakan juga dilakukan per wilayah supaya setiap daerah terwakili sesuai porsinya.</p>",
+     "tanya": [
+      "apakah sampel yang sangat besar tapi tidak acak tetap bagus?",
+      "Tidak. Sampel besar yang dipilih dengan cara miring tetap akan meleset, dan malah terlihat meyakinkan karena jumlahnya banyak. Keacakan lebih penting daripada ukuran."
+     ]
+    },
+    {
+     "label": "Seberapa meleset",
+     "judul": "Setiap sendok rasanya sedikit berbeda",
+     "isi": "<p>Kalau kamu mencicipi dua kali, rasanya tidak akan persis sama. Begitu juga quick count: kalau 2.000 TPS lain yang terpilih, angkanya akan sedikit berbeda, misalnya 51,8% lalu 52,3%.</p>\n<p>Kalau pengambilan sampel diulang ratusan kali, tebakan-tebakan itu akan berkumpul di sekitar hasil asli dan membentuk kurva lonceng. Coba ulangi sendiri, lalu ubah jumlah TPS per sampel:</p><div class=\"ctrl\"><label class=\"inl\">TPS per sampel <output id=\"nO\"></output><input id=\"nS\" max=\"1000\" min=\"10\" step=\"10\" type=\"range\" value=\"100\"/></label><button class=\"btn\" id=\"cltRun\">▶ Ambil 500 sampel</button></div>\n<canvas aria-label=\"Histogram 500 perkiraan dari sampel acak\" height=\"260\" id=\"cltC\" width=\"720\"></canvas>\n<p class=\"small mute\" id=\"cltTxt\"></p>",
+     "tanya": [
+      "berarti quick count harus diulang ratusan kali?",
+      "Tidak. Di dunia nyata quick count hanya dilakukan sekali. Tapi lebar kurva lonceng itu bisa dihitung dari satu sampel saja, dengan rumus di bagian 04. Lebar itulah yang disebut margin of error."
+     ]
+    },
+    {
+     "label": "Ukuran panci tidak penting",
+     "judul": "Satu sendok cukup untuk panci kecil maupun panci besar",
+     "isi": "<p>Ini bagian yang paling mengejutkan. Satu sendok sop yang diaduk rata memberi gambaran rasa yang sama baiknya untuk panci kecil maupun panci raksasa. Yang menentukan ketepatan adalah ukuran sendoknya, bukan ukuran pancinya.</p>\n<p>Begitu juga sampel. 2.000 TPS acak memberi ketepatan yang hampir sama untuk negara kecil maupun negara besar. Yang menentukan seberapa jauh tebakan bisa meleset adalah <b>banyaknya sampel</b>, bukan banyaknya populasi.</p>"
+    },
+    {
+     "label": "Membaca hasil",
+     "judul": "Tebakan yang jujur selalu datang dengan rentangnya",
+     "isi": "<p>Quick count yang jujur tidak hanya mengatakan \"A 53,6%\". Ia mengatakan \"A 53,6%, plus minus 1 poin\". Artinya, hasil asli kemungkinan besar berada di antara 52,6% dan 54,6%.</p>\n<p>Kalau seluruh rentang itu berada di atas 50%, kita cukup yakin A unggul. Kalau rentangnya memotong 50%, misalnya 49,5% sampai 51,5%, hasilnya terlalu ketat untuk disimpulkan, dan kita harus menunggu hasil resmi.</p>",
+     "tanya": [
+      "apakah rentang itu selalu benar?",
+      "Tidak selalu. Rentang 95% berarti kira-kira 19 dari 20 quick count yang jujur akan memuat hasil asli. Satu dari 20 tetap meleset, dan itu bukan kecurangan, melainkan peluang."
+     ]
+    }
+   ],
+   "perlu": "<p>Menghitung semua suara itu wajib, tapi butuh waktu berminggu-minggu. Selama itu, masyarakat butuh gambaran yang bisa dipercaya, dan penyelenggara butuh alat kontrol untuk mendeteksi kejanggalan. Sampling acak memberi tebakan yang cepat dan murah, lengkap dengan ukuran seberapa jauh tebakan itu bisa meleset. Tanpa keacakan dan margin of error, angka quick count hanyalah tebakan tanpa jaminan.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita sop tadi punya nama resmi di statistika: populasi, sampel acak, proporsi sampel, galat baku, dan margin of error.",
+   "istilah": [
+    [
+     "Seluruh panci, yaitu semua TPS",
+     "populasi",
+     "N"
+    ],
+    [
+     "Sendok, yaitu TPS yang hasilnya dicatat",
+     "sampel",
+     "n"
+    ],
+    [
+     "Diaduk rata, setiap TPS punya peluang sama",
+     "sampel acak sederhana",
+     "–"
+    ],
+    [
+     "Diaduk per wilayah",
+     "sampel berstrata",
+     "–"
+    ],
+    [
+     "Persentase suara A di TPS sampel",
+     "proporsi sampel",
+     "p̂"
+    ],
+    [
+     "Kurva lonceng dari tebakan berulang",
+     "sebaran sampling, teorema limit pusat",
+     "–"
+    ],
+    [
+     "Seberapa jauh tebakan wajar meleset",
+     "margin of error",
+     "MoE"
+    ],
+    [
+     "Tebakan beserta rentangnya",
+     "selang kepercayaan 95%",
+     "p̂ ± MoE"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Hubungan ukuran sampel dan margin of error",
+     "html": "<div class=\"scroll\"><table class=\"tbl-sm\" id=\"moeTbl\"></table></div>",
+     "ket": "Untuk sampel acak individu dengan p̂ = 50%. Untuk membuat margin of error menjadi setengahnya, sampel harus diperbesar empat kali."
+    }
+   ],
+   "rumus": [
+    [
+     "Proporsi sampel",
+     "\\[ \\hat{p} = \\frac{\\text{suara A di TPS sampel}}{\\text{total suara sah di TPS sampel}} \\]",
+     "<p>Jumlahkan suara A di semua TPS sampel, lalu bagi dengan total suara sah di TPS sampel. Inilah satu tebakan. Angka ini sedikit berbeda setiap kali sampelnya diganti.</p>"
+    ],
+    [
+     "Margin of error 95%",
+     "\\[ MoE = 1{,}96\\times\\sqrt{\\frac{\\hat{p}\\,(1-\\hat{p})}{n}} \\]",
+     "<p>Bagian di dalam akar adalah galat baku, ukuran lebar kurva lonceng. Angka 1,96 berasal dari kurva lonceng: 95% tebakan berada dalam 1,96 galat baku dari tengahnya. Contoh: n = 2.000 orang dan p̂ = 0,5 memberi MoE = 1,96 × √(0,25/2.000) ≈ 0,022, yaitu ±2,2 poin.</p><p>Perhatikan, N (ukuran populasi) tidak muncul di rumus. Itu sebabnya ukuran negara hampir tidak berpengaruh.</p>"
+    ],
+    [
+     "Rentang 95%",
+     "\\[ \\text{rentang} = \\hat{p} - MoE \\;\\text{ sampai }\\; \\hat{p} + MoE \\]",
+     "<p>Quick count memilih TPS, bukan orang. Suara di satu TPS cenderung mirip, jadi dalam praktiknya galat baku dihitung dari variasi antar-TPS, seperti di demo dan di kode bagian 07.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Sampel benar-benar acak.",
+     "Kalau TPS yang mudah dijangkau lebih sering terpilih, hasilnya bisa miring berapa pun besar sampelnya."
+    ],
+    [
+     "Data TPS masuk lengkap dan benar.",
+     "Salah catat atau data yang terlambat masuk bisa menggeser tebakan."
+    ],
+    [
+     "Rentang 95% bukan 100%.",
+     "Kira-kira 1 dari 20 quick count yang jujur tetap meleset dari rentangnya."
+    ],
+    [
+     "Persaingan sangat ketat tidak bisa diputuskan.",
+     "Kalau selisihnya lebih kecil dari margin of error, quick count tidak bisa menentukan siapa yang unggul."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Jalankan quick count di negara mini",
+   "lead": "Negara mini ini punya ribuan TPS, sebagian di kota (abu tua) dan sebagian di desa (abu muda). Hasil aslinya disembunyikan. Pilih jumlah TPS sampel dan cara memilihnya, ambil sampel, lalu buka hasil aslinya untuk mengecek.",
+   "demo": "<div class=\"g2\">\n<div class=\"card\">\n<div class=\"ctrl col\">\n<label>Jumlah TPS sampel <output id=\"dnO\"></output><input id=\"dn\" max=\"2000\" min=\"20\" step=\"20\" type=\"range\" value=\"400\"/></label>\n</div>\n<p class=\"small mute\" style=\"margin-bottom:6px\">Cara memilih TPS</p>\n<div aria-label=\"Cara memilih TPS\" class=\"seg\" role=\"group\"><button class=\"on\" data-m=\"acak\">Acak (benar)</button><button data-m=\"kota\">Hanya kota (bias)</button></div>\n<div class=\"ctrl\"><button class=\"btn pri\" id=\"dRun\">▶ Ambil sampel</button><button class=\"btn\" id=\"dReveal\">Buka hasil asli</button><button class=\"btn\" id=\"dNew\">Negara baru</button></div>\n<canvas aria-label=\"Peta TPS negara mini, sampel ditandai\" height=\"200\" id=\"dMap\" width=\"560\"></canvas>\n<p class=\"small mute\">Abu tua = TPS kota, abu muda = TPS desa, biru = TPS sampel.</p>\n</div>\n<div class=\"card\">\n<p class=\"small mute\">Perkiraan suara A</p>\n<div class=\"bigres\"><div class=\"n\" id=\"dEst\">–</div><div class=\"small\" id=\"dMoe\"></div></div>\n<canvas aria-label=\"Rentang perkiraan dibanding garis 50% dan hasil asli\" height=\"130\" id=\"dCI\" width=\"560\"></canvas>\n<div class=\"note\" id=\"dVerdict\" style=\"margin-top:12px\">Ambil sampel untuk memulai.</div>\n<p class=\"small mute\" id=\"dHist\"></p>\n</div>\n</div>",
+   "coba": [
+    [
+     "Pakai cara Acak dengan 400 TPS. Tekan Ambil sampel lima kali, lalu Buka hasil asli.",
+     "Berapa kali dari lima rentangmu memuat hasil asli?",
+     "<p>Biasanya lima-limanya, atau empat dari lima. Tebakannya berbeda sedikit setiap kali, tapi selalu berkumpul di sekitar hasil asli.</p><p><b>Artinya:</b> inilah arti 95%. Kalau diulang sangat banyak kali, sekitar 95% rentang akan memuat hasil asli.</p>"
+    ],
+    [
+     "Geser jumlah TPS dari 400 ke 1.600, lalu ambil sampel lagi.",
+     "Kalau sampelnya empat kali lebih besar, apakah margin of error-nya juga empat kali lebih kecil?",
+     "<p>Tidak. Margin of error-nya kira-kira menjadi setengah, bukan seperempat.</p><p><b>Artinya:</b> ketepatan bertambah sebanding dengan akar ukuran sampel. Inilah sebabnya lembaga quick count berhenti di sekitar ribuan TPS: menambah lebih banyak lagi hanya sedikit menambah ketepatan.</p>"
+    ],
+    [
+     "Ganti cara memilih menjadi Hanya kota, tetap 1.600 TPS. Ambil sampel, lalu buka hasil asli.",
+     "Sampelnya besar. Apakah tebakannya tetap tepat?",
+     "<p>Tidak. Di negara mini ini dukungan A di desa lebih tinggi daripada di kota, jadi sampel kota saja menebak terlalu rendah, biasanya meleset beberapa poin. Rentangnya terlihat sempit dan meyakinkan, tapi tidak memuat hasil asli.</p><p><b>Artinya:</b> margin of error hanya mengukur kebetulan, bukan kemiringan cara memilih. Sampel besar yang bias tetap salah.</p>"
+    ],
+    [
+     "Tekan Negara baru beberapa kali sampai hasil aslinya dekat 50%. Ambil sampel acak 400 TPS.",
+     "Bisakah quick count menentukan pemenangnya?",
+     "<p>Sering kali tidak. Rentangnya memotong garis 50%, dan kotak keterangan akan mengatakan hasilnya terlalu ketat.</p><p><b>Artinya:</b> quick count yang jujur kadang harus mengatakan \"belum bisa disimpulkan\". Itu bukan kegagalan, melainkan kejujuran tentang ketidakpastian.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke angka di televisi sore hari pencoblosan. Angka itu bisa dipercaya bukan karena banyaknya TPS yang dilihat, tapi karena TPS-nya dipilih secara acak dan setiap daerah terwakili. Lain kali kamu melihat angka quick count, cari tiga hal: berapa TPS sampelnya, berapa margin of error-nya, dan apakah selisih antarpilihan lebih besar dari margin of error. Dan ingat, hasil resmi tetap yang ditetapkan oleh KPU.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Sedikit tapi acak mengalahkan banyak tapi miring",
+     "Keacakan membuat sampel kecil bisa mewakili seluruh negeri."
+    ],
+    [
+     "Yang menentukan adalah ukuran sampel",
+     "Margin of error bergantung pada n, bukan pada ukuran populasi."
+    ],
+    [
+     "Ketepatan tumbuh pelan",
+     "Empat kali lebih banyak sampel hanya membuat margin of error dua kali lebih kecil."
+    ],
+    [
+     "Selalu baca rentangnya",
+     "Selisih yang lebih kecil dari margin of error belum bisa disimpulkan."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📋 Survei & sensus",
+     "Survei sosial ekonomi nasional mewawancarai sampel rumah tangga, lalu menyimpulkan kondisi seluruh negeri."
+    ],
+    [
+     "🏭 Kontrol kualitas",
+     "Pabrik menguji sebagian kecil produk dari setiap batch untuk memperkirakan persentase barang cacat."
+    ],
+    [
+     "📺 Rating televisi",
+     "Rating acara diperkirakan dari panel rumah tangga sampel, bukan dari semua penonton."
+    ],
+    [
+     "🧪 Uji klinis",
+     "Efek obat diukur pada sampel pasien yang dipilih acak, lengkap dengan selang kepercayaannya."
+    ],
+    [
+     "🤖 Evaluasi AI",
+     "Akurasi model AI dihitung dari sampel data uji, dan selisih kecil antar-model perlu dicek margin of error-nya."
+    ],
+    [
+     "🌾 Perkiraan panen",
+     "Hasil panen diperkirakan dengan menimbang ubinan di petak sawah sampel."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan saat membaca angka quick count",
+   "lakukan": [
+    "Cari <b>margin of error</b> dan <b>jumlah sampel</b>. Hasil tanpa keduanya patut diragukan.",
+    "Tanyakan <b>bagaimana sampel dipilih</b>. Acak dan berstrata itu baik; jajak pendapat online terbuka tidak acak.",
+    "Jika selisih lebih kecil dari dua kali margin of error, anggap hasilnya <b>masih ketat</b>.",
+    "Tunggu dan rujuk <b>hasil resmi</b> untuk keputusan akhir."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_04_quickcount.py",
+  "h1": "Simulasikan <span class=\"hl\">quick count</span> dengan Python",
+  "sub": "Kita akan membuat negara simulasi dengan 800.000 TPS, mengambil 2.000 TPS acak, menghitung margin of error, lalu mengulang 1.000 kali untuk melihat apakah janji 95% benar-benar terpenuhi. Setiap langkah disertai keluarannya.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana sebagian kecil TPS bisa mewakili seluruh negeri? Sekarang kita buktikan dengan kode. Karena kita yang membuat negaranya, kita tahu hasil aslinya dan bisa mengecek seberapa dekat quick count kita.",
+  "sederhana": "Lembaga survei memakai sampling bertingkat per provinsi dan rumus yang lebih rinci. Di sini sampel acak sederhana dan satu pasangan calon (A vs lainnya).",
+  "alat": [
+   [
+    "numpy",
+    "membuat populasi, mengambil sampel, menghitung rentang"
+   ]
+  ],
+  "data": "Data dibuat oleh kode (simulasi). Setiap TPS punya 150-300 pemilih dan dukungan yang berbeda-beda di sekitar 52%. <code>default_rng(2024)</code> membuat hasilnya sama setiap kali dijalankan.",
+  "data_singkat": "800.000 TPS simulasi dengan pilihan fiktif A, hasil aslinya kita ketahui",
+  "ringkas": "Buat 800.000 TPS simulasi, ambil 2.000 TPS acak, hitung margin of error, lalu cek janji 95% dengan 1.000 percobaan.",
+  "alur": [
+   "populasi TPS",
+   "sampel acak",
+   "± MoE",
+   "cek 1.000×"
+  ],
+  "asumsi": [
+   [
+    "Sampel benar-benar acak.",
+    "Kalau TPS yang mudah dijangkau lebih sering dipilih, hasil bisa bias berapa pun besar sampelnya."
+   ],
+   [
+    "Data TPS masuk lengkap dan jujur.",
+    "Simulasi tidak punya salah input atau TPS yang terlambat melapor."
+   ],
+   [
+    "Pendekatan rasio sederhana.",
+    "Kita membagi simpangan per-TPS dengan √n. Rumus resmi memperhitungkan ukuran TPS dan strata."
+   ],
+   [
+    "95% bukan 100%.",
+    "Kira-kira 1 dari 20 quick count yang jujur tetap meleset dari rentangnya. Itu bukan kecurangan, itu peluang."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat negara simulasi dan hitung hasil aslinya",
+    "isi": "<p>Setiap TPS punya 150 sampai 300 pemilih. Dukungan untuk A berbeda-beda antar-TPS, rata-ratanya 52%. Lalu kita hitung hasil asli dengan menjumlahkan semua suara. Di dunia nyata angka ini baru diketahui beberapa minggu kemudian.</p>",
+    "keluaran": "Hasil asli (hitung semua TPS): 52.01%",
+    "baca": "<p><b>Cara membacanya.</b> Hasil asli 52,01%. Inilah angka yang ingin ditebak oleh quick count kita.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "Ambil 2.000 TPS acak",
+    "isi": "<p><code>rng.choice</code> memilih 2.000 TPS tanpa pengulangan, dan setiap TPS punya peluang yang sama. Lalu suara A di TPS sampel dibagi total pemilih di TPS sampel.</p>",
+    "keluaran": "Quick count dari 2000 TPS: 51.84%",
+    "baca": "<p><b>Cara membacanya.</b> Tebakannya 51,84%, hanya meleset 0,17 poin, padahal kita hanya melihat 0,25% dari semua TPS.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung margin of error",
+    "isi": "<p>Karena yang kita pilih adalah TPS, galat baku dihitung dari simpangan persentase antar-TPS dibagi √n. Lalu dikali 1,96 untuk rentang 95%.</p>",
+    "keluaran": "Margin of error: ±0.53%  ->  51.31% s.d. 52.36%",
+    "baca": "<p><b>Cara membacanya.</b> Margin of error ±0,53 poin, jadi rentangnya 51,31% sampai 52,36%. Hasil asli 52,01% ada di dalamnya.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "Ulangi 1.000 kali dan cek janji 95%",
+    "isi": "<p>Kita ulangi langkah 2 dan 3 sebanyak 1.000 kali dengan sampel acak yang berbeda, lalu hitung berapa kali rentangnya memuat hasil asli.</p>",
+    "keluaran": "Rentang memuat hasil asli: 94.1% dari 1.000 percobaan",
+    "baca": "<p><b>Cara membacanya.</b> 94,1% dari 1.000 rentang memuat hasil asli, sangat dekat dengan janji 95%. Sisanya, sekitar 6 dari 100, meleset hanya karena kebetulan.</p>"
+   }
+  ],
+  "hasil": "<p>Hanya dengan <b>0,25% TPS</b>, tebakan meleset 0,17 poin dari hasil asli, masih di dalam margin of error. Dari 1.000 percobaan, rentang ±MoE memuat hasil asli <b>94,1%</b> dari waktu. Itulah arti \"tingkat kepercayaan 95%\".</p><p>Coba ubah <code>n</code> menjadi 500 atau 8.000 dan jalankan lagi. Margin of error-nya akan berubah sebanding dengan 1/√n.</p>",
+  "keluaran_penuh": "Hasil asli (hitung semua TPS): 52.01%\nQuick count dari 2000 TPS: 51.84%\nMargin of error: ±0.53%  ->  51.31% s.d. 52.36%\nRentang memuat hasil asli: 94.1% dari 1.000 percobaan",
+  "waktu": "0,3",
+  "grafik": null
+ }
+}
