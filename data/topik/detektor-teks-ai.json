@@ -1,0 +1,367 @@
+{
+ "template": "standar",
+ "no": 20,
+ "judul": "Bagaimana detektor AI tahu esaimu ditulis ChatGPT?",
+ "bidang": "Ilmu sastra (stilometri)",
+ "konsep": "Stilometri, regresi logistik, false positive rate",
+ "title": "Bagaimana Detektor AI Tahu Esaimu Ditulis ChatGPT?",
+ "desc": "Bagaimana detektor teks AI menilai sebuah esai, dan kenapa ia bisa salah menuduh tulisan yang jujur? Dijelaskan pelan-pelan lewat stilometri, regresi logistik, dan false positive rate.",
+ "sumber": "Mosteller, F., & Wallace, D. L. (1964). Inference and Disputed Authorship: The Federalist. Sebaran ciri esai dan tingkat salah tuduh di halaman ini adalah simulasi, bukan data detektor mana pun.",
+ "kerja": {
+  "hook": {
+   "h1": "Esaimu ditulis sendiri, tapi detektor bilang <span class=\"hl\">\"87% buatan AI\"</span>.",
+   "cerita": "<p>Kamu begadang menulis esai tugas kuliah, kata demi kata, tanpa bantuan AI. Beberapa hari kemudian dosen memanggilmu: detektor AI menandai esaimu \"kemungkinan besar dibuat AI\". Kamu bingung harus membuktikan apa.</p>\n<p>Kejadian seperti ini bukan cerita langka. Bagaimana sebenarnya detektor itu menilai tulisan? Dan kenapa ia bisa salah menuduh orang yang jujur?</p>",
+   "hero_svg": "<g class=\"ink\"><rect height=\"250\" rx=\"8\" width=\"190\" x=\"60\" y=\"40\"></rect><circle cx=\"250\" cy=\"220\" r=\"45\"></circle><path d=\"M282 252 L330 300\"></path></g>\n<g class=\"ink thin\"><path d=\"M85 80 H220 M85 105 H180 M85 130 H225 M85 155 H150 M85 180 H210\"></path><path d=\"M300 380 C 340 380 360 260 390 260 C 420 260 440 380 480 380\"></path></g>\n<g class=\"acc\"><path d=\"M350 380 C 390 380 410 240 440 240 C 470 240 490 380 530 380\"></path></g>\n<text class=\"hand sm\" x=\"370\" y=\"245\">manusia</text><text class=\"hand sm acc-t\" x=\"460\" y=\"225\">AI</text><text class=\"hand sm\" text-anchor=\"middle\" x=\"415\" y=\"410\">tumpang tindih</text>",
+   "hero_alt": "Sketsa: kertas esai, kaca pembesar, dan dua kurva lonceng yang tumpang tindih",
+   "stats": [
+    [
+     "1964",
+     "Mosteller dan Wallace memakai statistik frekuensi kata untuk menebak penulis Federalist Papers",
+     "Mosteller & Wallace, 1964"
+    ],
+    [
+     "2 ciri",
+     "cukup untuk detektor sederhana: variasi panjang kalimat dan keragaman kata",
+     "Stilometri"
+    ],
+    [
+     "13,6%",
+     "esai manusia yang salah dituduh AI di simulasi bagian 2, meski akurasinya 89%",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana menebak siapa penulisnya hanya dari gaya tulisan, dan seberapa sering tebakan itu salah?",
+   "lead": "Detektor teks AI tidak tahu apa yang terjadi saat kamu menulis. Ia hanya bisa melihat teks akhirnya, lalu mengukur gayanya.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Menebak penulis dari gaya tulisan adalah bidang lama bernama stilometri. Sejak puluhan tahun lalu, ahli statistika sudah memakai frekuensi kata untuk menebak siapa penulis naskah yang tidak bertanda tangan. Detektor AI memakai ide yang sama: tulisan mesin cenderung punya gaya tertentu yang berbeda dari kebanyakan tulisan manusia.</p>\n<p>Kata pentingnya adalah \"cenderung\". Gaya manusia sangat beragam, dan sebagian manusia menulis dengan gaya yang mirip mesin. Jadi pertanyaan yang sama pentingnya dengan \"bagaimana ia menebak\" adalah \"seberapa sering ia salah menuduh\".</p>\n<p class=\"note\">Halaman ini bukan panduan mengakali detektor. Tujuannya memahami bahwa detektor bisa salah menuduh tulisan yang jujur, dan apa yang bisa dilakukan kalau itu terjadi.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang sebenarnya diukur dari sebuah tulisan?",
+     "t1"
+    ],
+    [
+     "Seberapa berbeda gaya manusia dan mesin?",
+     "t2"
+    ],
+    [
+     "Bagaimana ciri gaya diubah menjadi \"persen AI\"?",
+     "t3"
+    ],
+    [
+     "Kenapa akurasi tinggi tetap bisa menuduh banyak orang jujur?",
+     "t4"
+    ],
+    [
+     "Siapa yang paling berisiko salah dituduh?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari menebak pengirim pesan di grup WhatsApp",
+   "lead": "Kita belum memakai rumus. Bayangkan nama-nama di grup WhatsApp kelasmu disembunyikan, dan kamu harus menebak siapa pengirim setiap pesan.",
+   "langkah": [
+    {
+     "label": "Gaya",
+     "judul": "Setiap orang punya gaya menulis",
+     "isi": "<p>Tanpa melihat nama pun, kamu mungkin bisa menebak. Ada teman yang selalu menulis pendek-pendek: \"otw.\" \"bentar.\" \"wkwk\". Ada yang menulis panjang dengan tanda baca rapi. Ada yang suka mengulang kata yang sama. Kamu menebak dari gaya, bukan dari isinya.</p>\n<p>Detektor AI juga membaca gaya. Dua ciri yang paling sederhana: seberapa beragam panjang kalimatnya, dan seberapa beragam kata yang dipakai.</p>",
+     "tanya": [
+      "apakah detektor memahami isi tulisanku?",
+      "Detektor sederhana tidak. Ia hanya menghitung ciri seperti panjang kalimat dan pilihan kata. Detektor yang lebih canggih juga mengukur seberapa \"tertebak\" setiap kata oleh model bahasa, tapi tetap saja yang diukur adalah gaya."
+     ]
+    },
+    {
+     "label": "Ciri",
+     "judul": "Tulisan manusia cenderung naik-turun",
+     "isi": "<p>Manusia sering menulis seperti ini: \"Aku telat. Lagi. Bus pagi ini mogok di tengah jalan dan sopirnya malah turun beli kopi.\" Kalimat pendek, sangat pendek, lalu panjang. Variasi panjang kalimat ini disebut <b>burstiness</b>.</p>\n<p>Tulisan mesin sering lebih rata: setiap kalimat panjangnya mirip, strukturnya rapi, kata-katanya aman. Variasinya kecil.</p>",
+     "tanya": [
+      "berarti tulisan yang rapi pasti buatan mesin?",
+      "Tidak. Banyak orang memang menulis rapi dan seragam, misalnya karena terbiasa menulis laporan resmi, atau karena menulis dalam bahasa yang bukan bahasa ibunya. Mereka inilah yang paling berisiko salah dituduh."
+     ]
+    },
+    {
+     "label": "Tumpang tindih",
+     "judul": "Gaya manusia dan mesin saling bertumpuk",
+     "isi": "<p>Di grup WhatsApp, ada teman yang gaya menulisnya mirip sekali dengan teman lain. Tebakanmu pasti kadang salah. Begitu juga di sini. Kalau ciri ribuan esai manusia dan ribuan esai AI digambar, rata-ratanya memang berbeda, tapi kedua kelompok saling menumpuk di tengah.</p>\n<p>Di daerah tumpukan itu, tulisan manusia dan mesin terlihat sama. Tidak ada aturan apa pun yang bisa memisahkan mereka dengan sempurna.</p>",
+     "tanya": [
+      "tidak bisakah detektor dibuat lebih pintar sampai tidak ada tumpukan?",
+      "Bisa dikurangi, tapi sulit dihapus. Model bahasa juga terus berkembang dan makin mirip tulisan manusia, sehingga tumpukannya bisa makin besar, bukan makin kecil."
+     ]
+    },
+    {
+     "label": "Persen",
+     "judul": "Ciri diubah menjadi skor, lalu dipotong dengan ambang",
+     "isi": "<p>Detektor menggabungkan ciri-ciri itu menjadi satu angka antara 0 dan 100%, semacam \"seberapa mirip dengan tulisan mesin\". Lalu pembuat detektor memilih ambang: di atas ambang, tulisan ditandai \"AI\".</p>\n<p>Perhatikan bahwa angka \"87% AI\" bukan berarti 87% tulisanmu dibuat AI, dan bukan juga berarti 87% pasti kamu memakai AI. Itu hanya skor kemiripan gaya, dan maknanya bergantung pada bagaimana detektornya dilatih.</p>",
+     "tanya": [
+      "siapa yang menentukan ambangnya?",
+      "Pembuat detektor atau penggunanya. Ini pilihan manusia, sama seperti ambang filter moderasi di topik 08. Ambang yang rendah menangkap lebih banyak tulisan AI, tapi juga menuduh lebih banyak orang jujur."
+     ]
+    },
+    {
+     "label": "Salah tuduh",
+     "judul": "Hitung berapa penulis jujur yang ikut tertuduh",
+     "isi": "<p>Akurasi 89% terdengar bagus. Tapi coba tanya dengan cara lain: dari semua penulis yang jujur, berapa yang dituduh? Di simulasi kita, jawabannya sekitar 14%. Dalam kelas berisi 30 mahasiswa jujur, sekitar 4 orang bisa dituduh memakai AI.</p>\n<p>Angka \"dari yang jujur, berapa yang dituduh\" ini disebut <b>false positive rate</b>. Untuk alat yang bisa merugikan orang, angka inilah yang paling penting untuk dilihat, bukan akurasi.</p>",
+     "tanya": [
+      "lalu bagaimana kalau aku dituduh?",
+      "Tunjukkan proses menulismu: draf, riwayat versi dokumen, catatan, dan sumber. Minta penjelasan detektor apa yang dipakai dan berapa ambangnya. Skor detektor sebaiknya hanya menjadi alasan untuk bertanya, bukan bukti."
+     ]
+    }
+   ],
+   "perlu": "<p>Detektor AI dibuat karena pengajar butuh cara cepat untuk menilai ribuan tulisan. Statistika menjelaskan cara kerjanya, yaitu mengubah ciri gaya menjadi skor. Tapi statistika juga menunjukkan batasnya: selama gaya manusia dan mesin saling bertumpuk, kesalahan tidak bisa dihapus. Memahami false positive rate membantu kita memakai skor ini dengan adil, sebagai petunjuk awal, bukan vonis.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita grup WhatsApp tadi punya nama resmi di statistika dan ilmu sastra: stilometri, ciri gaya, regresi logistik, ambang, dan false positive rate.",
+   "istilah": [
+    [
+     "Menebak penulis dari gaya",
+     "stilometri",
+     "–"
+    ],
+    [
+     "Variasi panjang kalimat",
+     "burstiness (koefisien variasi)",
+     "s/x̄"
+    ],
+    [
+     "Seberapa beragam kata yang dipakai",
+     "rasio kata unik (type-token ratio)",
+     "TTR"
+    ],
+    [
+     "Mengubah ciri menjadi skor 0 sampai 100%",
+     "regresi logistik",
+     "p̂"
+    ],
+    [
+     "Batas untuk menandai \"AI\"",
+     "ambang",
+     "t"
+    ],
+    [
+     "Tulisan jujur yang dituduh AI",
+     "positif palsu",
+     "FP"
+    ],
+    [
+     "Dari yang jujur, berapa yang dituduh",
+     "false positive rate",
+     "FPR"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dua gaya panjang kalimat",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink thin\"><path d=\"M40 60 H90 M40 85 H250 M40 110 H120 M40 135 H200 M40 160 H70\"/></g>\n<g class=\"acc\"><path d=\"M260 60 H400 M260 85 H410 M260 110 H395 M260 135 H405 M260 160 H400\"/></g>\n<text x=\"140\" y=\"210\" class=\"hand sm\" text-anchor=\"middle\">manusia: naik turun</text><text x=\"335\" y=\"210\" class=\"hand sm acc-t\" text-anchor=\"middle\">AI: seragam</text></svg></div>",
+     "ket": "Setiap batang adalah panjang satu kalimat. Tulisan di atas naik-turun (burstiness tinggi), tulisan di bawah seragam (burstiness rendah). Tapi banyak penulis manusia juga menulis seragam."
+    }
+   ],
+   "rumus": [
+    [
+     "Burstiness",
+     "\\[ B = \\frac{s_{\\text{panjang kalimat}}}{\\bar{x}_{\\text{panjang kalimat}}} \\]",
+     "<p>Simpangan baku panjang kalimat dibagi rata-ratanya. Contoh teks manusia di bagian 07: B = 1,29. Contoh teks gaya mesin: B = 0,11. Dibagi rata-rata supaya tulisan berkalimat panjang dan pendek bisa dibandingkan.</p>"
+    ],
+    [
+     "Keragaman kata",
+     "\\[ \\text{TTR} = \\frac{\\text{banyak kata berbeda}}{\\text{banyak semua kata}} \\]",
+     "<p>Kalau semua kata berbeda, TTR = 1. Kalau banyak kata diulang, TTR lebih kecil. Perhatikan bahwa TTR juga turun dengan sendirinya untuk tulisan yang lebih panjang, sehingga harus dibandingkan dengan tulisan sepanjang yang sama.</p>"
+    ],
+    [
+     "Skor dengan regresi logistik",
+     "\\[ \\hat{p} = \\frac{1}{1 + e^{-(\\beta_0 + \\beta_1 B + \\beta_2\\,\\text{TTR})}} \\]",
+     "<p>Ciri-ciri digabung menjadi satu angka, lalu dimasukkan ke kurva S supaya hasilnya selalu di antara 0 dan 1. β dipelajari dari contoh tulisan manusia dan AI yang sudah diketahui.</p>"
+    ],
+    [
+     "False positive rate",
+     "\\[ \\text{FPR} = \\frac{FP}{FP + TN} \\]",
+     "<p>Dari semua tulisan manusia (FP + TN), berapa yang ditandai AI (FP). Di simulasi bagian 07: 42 dari 308 esai manusia, atau 13,6%, walaupun akurasi keseluruhannya 89%.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Gaya manusia sangat beragam.",
+     "Penulis yang memakai bahasa kedua, penulis teknis, dan penulis yang sangat rapi lebih sering salah dituduh."
+    ],
+    [
+     "Data latih menentukan.",
+     "Detektor yang dilatih dengan tulisan dari model lama bisa gagal mengenali model baru, atau sebaliknya salah menilai gaya manusia tertentu."
+    ],
+    [
+     "Teks pendek sangat tidak pasti.",
+     "Beberapa kalimat saja terlalu sedikit untuk mengukur gaya dengan andal."
+    ],
+    [
+     "Skor bukan bukti.",
+     "Skor hanya kemiripan gaya. Keputusan tentang kejujuran seseorang butuh bukti lain, seperti proses menulisnya."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Uji detektor sederhana",
+   "lead": "Tulis atau tempel paragrafmu sendiri (minimal 3 kalimat) dan lihat ciri gayanya. Lalu geser ambang detektor dan lihat berapa penulis jujur yang ikut tertuduh di antara 1.000 esai manusia simulasi.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><textarea class=\"mail\" id=\"txt\">Aku telat. Lagi. Bus pagi ini mogok di tengah jalan dan sopirnya malah turun beli kopi, padahal kami semua sudah gelisah melihat jam. Kesal sekali. Tapi ya sudahlah.</textarea>\n<div class=\"kv\" id=\"tK\"></div><canvas aria-label=\"Sebaran skor esai manusia dan AI dengan ambang\" height=\"300\" id=\"dC\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Ambang detektor: tandai AI jika skor di atas <output id=\"thO\"></output><input id=\"th\" max=\"95\" min=\"5\" type=\"range\" value=\"50\"/></label></div>\n<div class=\"kv\" id=\"dK\"></div><div class=\"verdict\" id=\"dv\"><div class=\"n\" id=\"dvn\">–</div><div id=\"dvt\"></div></div></div></div>",
+   "coba": [
+    [
+     "Biarkan contoh teks dan ambang 50%.",
+     "Dari 1.000 penulis jujur, berapa yang akan dituduh memakai AI?",
+     "<p>Sekitar 110 sampai 160 orang, atau 11 sampai 16% (angkanya sedikit berubah setiap halaman dimuat, karena esainya diacak). Pada saat yang sama, sekitar 93% esai AI tertangkap dan akurasinya sekitar 89 sampai 91%.</p><p><b>Artinya:</b> akurasi sekitar 90% terdengar tinggi, tapi tetap berarti lebih dari 1 dari 10 penulis jujur dituduh. Untuk alat yang bisa merugikan orang, angka ini sangat besar.</p>"
+    ],
+    [
+     "Naikkan ambang ke 90%.",
+     "Kalau detektor dibuat sangat hati-hati, apakah tuduhan salah hilang?",
+     "<p>Berkurang banyak, menjadi sekitar 1%, tapi tidak nol. Sebagai gantinya, esai AI yang tertangkap turun drastis menjadi sekitar 40 sampai 45%.</p><p><b>Artinya:</b> ini tarik-ulur yang sama dengan filter moderasi. Mengurangi tuduhan salah berarti meloloskan lebih banyak tulisan AI. Tidak ada ambang yang sempurna untuk keduanya.</p>"
+    ],
+    [
+     "Kembalikan ambang ke 50%. Ganti teks dengan tulisan jujurmu sendiri yang rapi, misalnya tiga kalimat yang panjangnya mirip dan tidak mengulang kata.",
+     "Apakah tulisan jujur yang rapi bisa mendapat skor AI tinggi?",
+     "<p>Bisa. Contohnya, empat kalimat laporan yang panjangnya hampir sama mendapat burstiness sekitar 0,06 dan skor AI sekitar 69%, di atas ambang. Skornya naik dan segitiga \"kamu\" bergeser ke wilayah esai AI.</p><p><b>Artinya:</b> detektor menilai gaya, bukan kejujuran. Penulis yang terbiasa menulis rapi dan seragam bisa dituduh, walaupun tidak memakai AI sama sekali.</p>"
+    ],
+    [
+     "Hapus teks sampai hanya tersisa dua kalimat.",
+     "Apakah detektor bisa menilai tulisan yang sangat pendek?",
+     "<p>Detektor menolak menilai dan meminta minimal 3 kalimat.</p><p><b>Artinya:</b> burstiness dihitung dari variasi panjang kalimat, dan dua kalimat terlalu sedikit untuk mengukur variasi. Detektor sungguhan juga jauh kurang andal untuk teks pendek, jadi skornya untuk teks pendek sebaiknya tidak dipercaya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke esai jujurmu yang mendapat \"87% AI\". Skor itu hanya mengatakan bahwa gaya tulisanmu mirip dengan gaya yang sering muncul di tulisan mesin. Karena gaya manusia dan mesin saling bertumpuk, sebagian penulis jujur pasti ikut tertuduh. Simpan draf dan riwayat versi tulisanmu sebagai bukti proses menulis, dan kalau kamu pengajar, perlakukan skor detektor sebagai alasan untuk berbicara dengan penulisnya, bukan sebagai bukti.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Detektor membaca gaya, bukan proses",
+     "Ia mengukur ciri seperti variasi panjang kalimat dan keragaman kata."
+    ],
+    [
+     "Gaya manusia dan mesin bertumpuk",
+     "Selama ada tumpukan, kesalahan tidak bisa dihapus, hanya bisa digeser."
+    ],
+    [
+     "Lihat false positive rate, bukan hanya akurasi",
+     "Akurasi 89% tetap bisa berarti 1 dari 7 penulis jujur dituduh."
+    ],
+    [
+     "Skor adalah petunjuk, bukan bukti",
+     "Keputusan tentang kejujuran seseorang butuh bukti lain, seperti draf dan riwayat menulis."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📜 Sejarah",
+     "Menebak penulis naskah anonim dari kebiasaan kata."
+    ],
+    [
+     "⚖️ Forensik",
+     "Membandingkan gaya surat ancaman dengan tersangka."
+    ],
+    [
+     "📚 Sastra",
+     "Memeriksa apakah sebuah novel ditulis satu atau banyak orang."
+    ],
+    [
+     "🎓 Plagiarisme",
+     "Mendeteksi perubahan gaya mendadak di tengah tugas."
+    ],
+    [
+     "📧 Penipuan",
+     "Mengenali email phishing dari gaya bahasanya."
+    ],
+    [
+     "🕵️ Akun palsu",
+     "Gaya tulisan seragam di banyak akun bisa jadi tanda bot (topik 28)."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan",
+   "lakukan": [
+    "Simpan draf dan riwayat versi dokumenmu sebagai bukti proses menulis.",
+    "Minta penjelasan: detektor apa dan berapa ambangnya.",
+    "Ingat bahwa skor detektor adalah peluang dengan tingkat salah tuduh, bukan bukti.",
+    "Tawarkan untuk menjelaskan isi tulisanmu secara lisan."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_20_detektorai.py",
+  "h1": "Bangun <span class=\"hl\">detektor teks AI</span>, lalu hitung salah tuduhnya",
+  "sub": "Ukur ciri gaya tulisan (burstiness dan keragaman kata), latih regresi logistik, dan hitung berapa esai manusia yang salah dituduh buatan AI.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana menebak penulis dari gaya tulisan, dan seberapa sering tebakan itu salah? Sekarang kita buat detektor sederhana dari dua ciri gaya, lalu menghitung berapa penulis jujur yang ikut tertuduh. Tujuannya memahami kesalahan detektor, bukan mengakalinya.",
+  "sederhana": "Detektor sungguhan memakai model bahasa untuk mengukur seberapa \"tertebak\" setiap kata (perplexity). Kita memakai dua ciri sederhana dan 2.000 esai simulasi.",
+  "alat": [
+   [
+    "re, numpy, pandas",
+    "memecah kalimat dan menghitung ciri"
+   ],
+   [
+    "scikit-learn",
+    "LogisticRegression, confusion_matrix"
+   ],
+   [
+    "matplotlib",
+    "sebaran ciri"
+   ]
+  ],
+  "data": "Dua teks nyata pendek (satu gaya manusia, satu gaya mesin) untuk melihat cirinya, dan 2.000 esai simulasi yang cirinya diambil dari sebaran yang tumpang tindih.",
+  "data_singkat": "dua teks contoh pendek dan 2.000 esai simulasi dengan ciri yang saling bertumpuk",
+  "ringkas": "Hitung burstiness dan keragaman kata, buat 2.000 esai simulasi, latih regresi logistik, lalu hitung false positive rate.",
+  "alur": [
+   "teks",
+   "ciri gaya",
+   "regresi logistik",
+   "P(AI)",
+   "salah tuduh"
+  ],
+  "asumsi": [
+   [
+    "Hanya dua ciri gaya.",
+    "Penulis yang memang berkalimat rapi dan seragam lebih mudah salah dituduh."
+   ],
+   [
+    "Data simulasi.",
+    "Angka 13,6% bukan angka detektor mana pun, tetapi menunjukkan bahwa salah tuduh selalu ada."
+   ],
+   [
+    "Peluang, bukan bukti.",
+    "Hasil detektor sebaiknya jadi alasan untuk bertanya, bukan untuk menghukum."
+   ],
+   [
+    "Bukan panduan mengakali.",
+    "Tujuannya memahami keterbatasan detektor, bukan menyamarkan teks AI."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p><b>Burstiness</b> = simpangan baku panjang kalimat / rata-ratanya. <b>Keragaman</b> = kata unik / total kata. Teks manusia contoh: 1,29; teks mesin: 0,11.</p>",
+    "keluaran": "Teks manusia: {'burstiness': 1.29, 'keragaman': 1.0}\nTeks mesin  : {'burstiness': 0.11, 'keragaman': 0.83}",
+    "baca": "<p><b>Cara membacanya.</b> Teks gaya manusia punya burstiness 1,29 karena kalimatnya naik-turun. Teks gaya mesin hanya 0,11 karena kalimatnya hampir sama panjang. Keragaman kata teks manusia 1,0 karena teksnya pendek dan tidak ada kata yang diulang.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>1.000 esai manusia dan 1.000 esai AI. Manusia rata-rata burstiness 0,65, AI 0,35, tetapi sebarannya saling menumpuk.</p>",
+    "keluaran": "",
+    "baca": ""
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Regresi logistik mengubah dua ciri menjadi peluang \"dibuat AI\". Uji di 30% data yang tidak dipakai melatih, lalu baca confusion matrix.</p>",
+    "keluaran": "\nAkurasi: 89.0%\nEsai manusia yang dituduh AI: 42 dari 308 (13.6%)\nEsai AI yang lolos          : 24 dari 292 (8.2%)",
+    "baca": "<p><b>Cara membacanya.</b> Akurasinya 89%, tapi 42 dari 308 esai manusia (13,6%) dituduh AI. Dalam kelas berisi 30 penulis jujur, itu sekitar 4 orang. Di sisi lain, 24 dari 292 esai AI (8,2%) lolos.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Hitung P(AI) untuk dua teks contoh tadi.</p>",
+    "keluaran": "P(AI) teks manusia: 0%\nP(AI) teks mesin: 84%",
+    "baca": "<p><b>Cara membacanya.</b> Teks contoh manusia mendapat skor 0%, teks gaya mesin 84%. Dua contoh ini sengaja dibuat ekstrem. Tulisan sungguhan kebanyakan berada di tengah, di daerah tumpukan, tempat detektor paling sering salah.</p>"
+   }
+  ],
+  "hasil": "<p>Akurasi <b>89,0%</b> terdengar tinggi, tetapi <b>42 dari 308 esai manusia (13,6%) dituduh buatan AI</b>. Itu false positive rate: dalam satu kelas berisi 30 siswa jujur, sekitar 4 bisa salah dituduh. Sementara 8,2% esai AI lolos. Teks contoh manusia mendapat P(AI) 0%, teks mesin 84%.</p>",
+  "keluaran_penuh": "Teks manusia: {'burstiness': 1.29, 'keragaman': 1.0}\nTeks mesin  : {'burstiness': 0.11, 'keragaman': 0.83}\n\nAkurasi: 89.0%\nEsai manusia yang dituduh AI: 42 dari 308 (13.6%)\nEsai AI yang lolos          : 24 dari 292 (8.2%)\nP(AI) teks manusia: 0%\nP(AI) teks mesin: 84%",
+  "waktu": "2,0",
+  "grafik": "grafik/grafik_20.png"
+ }
+}

@@ -6,7 +6,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import confusion_matrix
 rng = np.random.default_rng(20)
 
-# --- Langkah 1: Ukur dua ciri dari teks asli ---
+# %% 1 Ukur dua ciri dari teks asli
 def ciri(teks):
     kal = [k.split() for k in re.split(r"[.!?]+", teks) if k.strip()]
     pj = np.array([len(k) for k in kal]); kata = teks.lower().split()
@@ -20,14 +20,14 @@ mesin = ("Keterlambatan transportasi umum merupakan masalah yang sering terjadi.
 print("Teks manusia:", {k: round(v, 2) for k, v in ciri(manusia).items()})
 print("Teks mesin  :", {k: round(v, 2) for k, v in ciri(mesin).items()})
 
-# --- Langkah 2: Data latih simulasi: 1.000 esai manusia, 1.000 esai AI ---
+# %% 2 Data latih simulasi: 1.000 esai manusia, 1.000 esai AI
 n = 1000
 data = pd.DataFrame({
     "burstiness": np.r_[rng.normal(.65, .18, n), rng.normal(.35, .12, n)],
     "keragaman":  np.r_[rng.normal(.72, .07, n), rng.normal(.62, .06, n)],
     "AI": np.r_[np.zeros(n), np.ones(n)]})
 
-# --- Langkah 3: Latih regresi logistik dan uji pada data baru ---
+# %% 3 Latih regresi logistik dan uji pada data baru
 Xl, Xu, yl, yu = train_test_split(data[["burstiness", "keragaman"]], data.AI, test_size=.3, random_state=0)
 model = LogisticRegression().fit(Xl, yl)
 tebak = model.predict(Xu)
@@ -36,7 +36,7 @@ print(f"\nAkurasi: {(tebak == yu).mean():.1%}")
 print(f"Esai manusia yang dituduh AI: {fp} dari {tn + fp} ({fp / (tn + fp):.1%})")
 print(f"Esai AI yang lolos          : {fn} dari {fn + tp} ({fn / (fn + tp):.1%})")
 
-# --- Langkah 4: Peluang "dibuat AI" untuk dua contoh tadi ---
+# %% 4 Peluang "dibuat AI" untuk dua contoh tadi
 for nama, t in [("manusia", manusia), ("mesin", mesin)]:
     p = model.predict_proba(pd.DataFrame([ciri(t)]))[0, 1]
     print(f"P(AI) teks {nama}: {p:.0%}")

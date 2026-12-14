@@ -2,7 +2,7 @@
 import re, numpy as np
 from collections import Counter
 
-# --- Langkah 1: Kamus dan frekuensi kata dari kumpulan teks (di dunia nyata: jutaan pesan) ---
+# %% 1 Kamus dan frekuensi kata dari kumpulan teks (di dunia nyata: jutaan pesan)
 teks = """besok aku ke kampus pagi. kamu besok ada kelas? besok kita makan bareng ya.
 aku sudah sampai rumah. rumah kamu dekat pasar kan. jangan lupa bawa buku.
 nanti malam aku telepon. sudah makan belum? aku lagi di jalan, bentar lagi sampai.
@@ -15,7 +15,7 @@ frek = Counter(kata); total = sum(frek.values())
 P = lambda w: frek[w] / total
 print("Ukuran kamus:", len(frek), "kata | 5 terbanyak:", frek.most_common(5))
 
-# --- Langkah 2: Semua kandidat dengan jarak edit 1 (hapus, tukar, ganti, sisip) ---
+# %% 2 Semua kandidat dengan jarak edit 1 (hapus, tukar, ganti, sisip)
 huruf = "abcdefghijklmnopqrstuvwxyz"
 def edit1(w):
     pot = [(w[:i], w[i:]) for i in range(len(w) + 1)]
@@ -25,7 +25,7 @@ def edit1(w):
                [a + c + b for a, b in pot for c in huruf])
 def edit2(w): return {e2 for e1 in edit1(w) for e2 in edit1(e1)}
 
-# --- Langkah 3: Bobot letak tombol: salah tekan tombol tetangga lebih mungkin ---
+# %% 3 Bobot letak tombol: salah tekan tombol tetangga lebih mungkin
 baris = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
 pos = {c: (r, i) for r, b in enumerate(baris) for i, c in enumerate(b)}
 def dekat(a, b): return abs(pos[a][0] - pos[b][0]) <= 1 and abs(pos[a][1] - pos[b][1]) <= 1
@@ -34,7 +34,7 @@ def bobot_ketik(salah, benar):
     beda = [(x, y) for x, y in zip(salah, benar) if x != y]
     return 3.0 if len(beda) == 1 and dekat(*beda[0]) else 1.0
 
-# --- Langkah 4: Pilih kandidat dengan skor = P(kata) x peluang salah ketik ---
+# %% 4 Pilih kandidat dengan skor = P(kata) x peluang salah ketik
 def betulkan(w, tampil=False):
     if w in frek: return w
     calon = [c for c in edit1(w) if c in frek] or [c for c in edit2(w) if c in frek] or [w]
