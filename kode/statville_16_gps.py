@@ -3,18 +3,18 @@ import numpy as np, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 rng = np.random.default_rng(16)
 
-# --- Langkah 1: Jalur asli: berjalan 1,4 m/detik, berbelok di tengah (200 detik) ---
+# %% 1 Jalur asli: berjalan 1,4 m/detik, berbelok di tengah (200 detik)
 t = np.arange(200)
 vx = np.where(t < 100, 1.4, 0.3); vy = np.where(t < 100, 0.2, 1.3)
 asli = np.c_[np.cumsum(vx), np.cumsum(vy)]
 
-# --- Langkah 2: Pengukuran GPS: error +-6 m, kadang meloncat 30 m (pantulan gedung) ---
+# %% 2 Pengukuran GPS: error +-6 m, kadang meloncat 30 m (pantulan gedung)
 ukur = asli + rng.normal(0, 6, asli.shape)
 loncat = rng.random(200) < .05
 ukur[loncat] += rng.normal(0, 30, (loncat.sum(), 2))
 print("Jumlah titik yang meloncat:", loncat.sum())
 
-# --- Langkah 3: Filter Kalman: keadaan = [x, y, vx, vy], model kecepatan konstan ---
+# %% 3 Filter Kalman: keadaan = [x, y, vx, vy], model kecepatan konstan
 F = np.eye(4); F[0, 2] = F[1, 3] = 1          # posisi baru = posisi + kecepatan
 H = np.eye(2, 4)                              # GPS hanya mengukur posisi
 Q = np.diag([.1, .1, .3, .3])                 # ketidakpastian gerak
@@ -31,7 +31,7 @@ for z in ukur:
     hasil.append(x[:2])
 hasil = np.array(hasil)
 
-# --- Langkah 4: Bandingkan error rata-rata ---
+# %% 4 Bandingkan error rata-rata
 rmse = lambda a: np.sqrt(((a - asli) ** 2).sum(1).mean())
 print(f"Error GPS mentah   : {rmse(ukur):5.1f} m")
 print(f"Error setelah Kalman: {rmse(hasil):5.1f} m")

@@ -1,0 +1,357 @@
+{
+ "template": "standar",
+ "no": 13,
+ "judul": "Kenapa marketplace menawarkan casing saat kamu beli HP?",
+ "bidang": "Ilmu pemasaran",
+ "konsep": "Aturan asosiasi: support, confidence, lift",
+ "title": "Kenapa Marketplace Menawarkan Casing Saat Kamu Beli HP?",
+ "desc": "Kenapa begitu HP masuk keranjang, marketplace langsung menawarkan casing? Dijelaskan pelan-pelan lewat aturan asosiasi: support, confidence, dan lift.",
+ "sumber": "Agrawal, R., Imieliński, T., & Swami, A. (1993). Mining association rules between sets of items in large databases. SIGMOD. Angka keranjang di halaman ini adalah ilustrasi, bukan data marketplace mana pun.",
+ "kerja": {
+  "hook": {
+   "h1": "Baru masukkan HP ke keranjang, langsung ditawari <span class=\"hl\">casing</span>.",
+   "cerita": "<p>Kamu akhirnya membeli HP baru di marketplace. Begitu tombol \"Masukkan keranjang\" ditekan, muncul kotak kecil: \"Sering dibeli bersama: casing, anti gores, powerbank.\" Bukan kaus kaki, bukan kopi. Tawarannya terasa pas, seolah tokonya tahu HP baru butuh pelindung.</p>\n<p>Padahal komputer marketplace tidak tahu apa gunanya casing. Lalu dari mana ia tahu barang mana yang cocok ditawarkan?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M60 120 h50 l40 170 h230 l40 -130 H140\"></path><circle cx=\"190\" cy=\"330\" r=\"16\"></circle><circle cx=\"350\" cy=\"330\" r=\"16\"></circle></g>\n<g class=\"ink thin\"><rect height=\"110\" rx=\"10\" width=\"60\" x=\"190\" y=\"150\"></rect><path d=\"M205 240 h30\"></path><rect height=\"90\" rx=\"8\" width=\"70\" x=\"280\" y=\"170\"></rect></g>\n<g class=\"acc\"><path d=\"M440 110 C 470 80 500 90 510 60\"></path><rect height=\"50\" rx=\"10\" width=\"70\" x=\"455\" y=\"20\"></rect></g>\n<text class=\"hand\" text-anchor=\"middle\" x=\"220\" y=\"135\">HP</text><text class=\"hand acc-t\" text-anchor=\"middle\" x=\"490\" y=\"95\">casing?</text><text class=\"hand sm\" text-anchor=\"middle\" x=\"315\" y=\"300\">keranjang</text>",
+   "hero_alt": "Sketsa: keranjang belanja berisi HP, panah menuju casing dan anti gores",
+   "stats": [
+    [
+     "1993",
+     "tahun aturan asosiasi dirumuskan untuk data transaksi toko",
+     "Agrawal, Imieliński & Swami, 1993"
+    ],
+    [
+     "lift > 1",
+     "artinya dua barang dibeli bersama <b>lebih sering dari kebetulan</b>",
+     "Definisi lift"
+    ],
+    [
+     "2,40",
+     "lift HP → casing di simulasi 3.000 keranjang (bagian 2)",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana toko tahu barang mana yang cocok dipasangkan, tanpa memahami barangnya?",
+   "lead": "Setiap transaksi menyimpan daftar barang yang dibeli bersama. Dari ribuan daftar itu, toko bisa menemukan pasangan yang menarik tanpa ada orang yang menyusunnya satu per satu.",
+   "isi": "<h3>Masalah yang ingin diselesaikan</h3>\n<p>Toko punya ribuan jenis barang. Menyusun daftar \"barang ini cocok dengan barang itu\" secara manual tidak mungkin, apalagi tren belanja terus berubah. Yang dimiliki toko adalah catatan keranjang: keranjang nomor 1 berisi apa saja, keranjang nomor 2 berisi apa saja, dan seterusnya.</p>\n<p>Pertanyaannya: dari catatan itu, bagaimana menemukan pasangan barang yang dibeli bersama karena memang berkaitan, bukan sekadar karena keduanya laris?</p>\n<p class=\"note\">Algoritma marketplace bersifat rahasia dan jauh lebih rumit. Halaman ini menjelaskan prinsip umumnya secara sederhana, dengan angka ilustrasi.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang sebenarnya dicatat toko dari setiap belanja?",
+     "t1"
+    ],
+    [
+     "Seberapa sering sebuah barang dibeli?",
+     "t2"
+    ],
+    [
+     "Dari pembeli HP, berapa yang juga membeli casing?",
+     "t3"
+    ],
+    [
+     "Kenapa \"sering dibeli bersama\" bisa menipu?",
+     "t4"
+    ],
+    [
+     "Bagaimana tawaran akhirnya dipilih?",
+     "t5"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari pemilik warung kelontong",
+   "lead": "Kita belum memakai rumus. Bayangkan pemilik warung kelontong yang sudah bertahun-tahun melayani pembeli di kampungnya.",
+   "langkah": [
+    {
+     "label": "Catatan belanja",
+     "judul": "Setiap pembeli meninggalkan daftar belanja",
+     "isi": "<p>Pemilik warung tidak perlu kuliah pemasaran untuk tahu bahwa orang yang membeli mi instan sering juga membeli telur. Ia hanya melihat isi belanjaan orang setiap hari.</p>\n<p>Marketplace melakukan hal yang sama, tapi dengan catatan. Setiap keranjang ditulis sebagai satu baris: ada HP atau tidak, ada casing atau tidak, ada kopi atau tidak. Komputer tidak peduli apa barangnya. Ia hanya menghitung barang mana yang muncul bersama.</p>",
+     "tanya": [
+      "apakah toko melihat siapa yang membeli?",
+      "Untuk menghitung pasangan barang, yang diperlukan hanya isi keranjang. Siapa pembelinya tidak dibutuhkan untuk perhitungan dasar ini."
+     ]
+    },
+    {
+     "label": "Seberapa laris",
+     "judul": "Pertama, lihat seberapa sering setiap barang dibeli",
+     "isi": "<p>Pemilik warung tahu bahwa kantong plastik dibawa hampir semua pembeli, sedangkan obat nyamuk hanya sesekali. Seberapa sering sebuah barang muncul di keranjang adalah ukuran pertama. Misalnya dari 1.000 keranjang, HP ada di 300 keranjang. Artinya HP muncul di 30% keranjang.</p>",
+     "tanya": [
+      "kenapa perlu tahu seberapa laris?",
+      "Karena barang yang sangat laris akan sering muncul bersama apa saja. Kalau tidak diperhitungkan, semua barang akan tampak \"cocok\" dengan barang terlaris."
+     ]
+    },
+    {
+     "label": "Dari pembeli HP",
+     "judul": "Lalu, dari pembeli HP, berapa yang juga membeli casing?",
+     "isi": "<p>Sekarang pemilik warung hanya melihat pembeli mi instan. Dari 100 pembeli mi instan, ternyata 60 juga membeli telur. Jadi kalau seseorang membeli mi instan, peluangnya juga membeli telur sekitar 60%.</p>\n<p>Di marketplace: dari 300 pembeli HP, 180 juga membeli casing. Peluangnya 60%. Kedengarannya tinggi, tapi belum cukup untuk memutuskan.</p>",
+     "tanya": [
+      "60% itu sudah tinggi. Kenapa belum cukup?",
+      "Karena kita belum tahu angka pembandingnya. Kalau 60% dari semua pembeli, termasuk yang tidak membeli HP, juga membeli casing, maka membeli HP tidak menambah apa pun. Langkah berikutnya membahas ini."
+     ]
+    },
+    {
+     "label": "Dibanding kebetulan",
+     "judul": "Bandingkan dengan pembeli pada umumnya",
+     "isi": "<p>Kantong plastik dibawa 90% pembeli. Jadi dari pembeli mi instan, 90% juga membawa kantong plastik. Angkanya tinggi sekali, tapi tidak ada yang istimewa: pembeli lain pun 90% membawa kantong plastik.</p>\n<p>Yang menarik adalah ketika peluang di kelompok khusus jauh lebih tinggi dari peluang umum. Kalau casing hanya dibeli 24% dari semua pembeli, tapi 60% dari pembeli HP, maka pembeli HP membeli casing 2,5 kali lebih sering dari biasanya. Angka \"berapa kali lebih sering dari biasanya\" inilah yang paling menentukan.</p>",
+     "tanya": [
+      "kalau angkanya di bawah 1?",
+      "Artinya pembeli barang A justru lebih jarang membeli barang B dibanding pembeli pada umumnya. Pasangan seperti ini sebaiknya tidak ditawarkan bersama."
+     ]
+    },
+    {
+     "label": "Tawaran",
+     "judul": "Tawarkan pasangan yang paling \"lebih sering dari biasanya\"",
+     "isi": "<p>Saat HP masuk keranjang, sistem mencari semua barang yang pernah dibeli bersama HP. Pasangan yang terlalu jarang dibuang dulu, karena angkanya mudah menipu. Sisanya diurutkan dari yang paling \"lebih sering dari biasanya\", dan yang teratas ditampilkan sebagai tawaran.</p>\n<p>Karena semuanya dihitung dari catatan keranjang, daftar tawaran bisa diperbarui setiap hari tanpa ada orang yang menyusunnya.</p>",
+     "tanya": [
+      "berarti casing ditawarkan karena HP menyebabkan orang membeli casing?",
+      "Hitungan ini hanya menunjukkan bahwa keduanya sering dibeli bersama, bukan sebab-akibat. Untuk HP dan casing alasannya jelas, tapi untuk pasangan lain bisa saja kebetulan musiman atau karena promo."
+     ]
+    }
+   ],
+   "perlu": "<p>Toko tidak mungkin memahami setiap barang dan menyusun pasangan secara manual. Aturan asosiasi memberi cara otomatis untuk menemukan pasangan yang menarik langsung dari catatan keranjang. Yang terpenting, ia tidak tertipu oleh barang yang sekadar laris, karena selalu membandingkan dengan kebiasaan pembeli pada umumnya.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita warung kelontong tadi punya nama resmi di statistika dan ilmu pemasaran: analisis keranjang belanja, support, confidence, dan lift.",
+   "istilah": [
+    [
+     "Melihat isi belanjaan",
+     "analisis keranjang belanja (market basket analysis)",
+     "–"
+    ],
+    [
+     "\"Kalau beli A, sering juga beli B\"",
+     "aturan asosiasi",
+     "A → B"
+    ],
+    [
+     "Seberapa laris",
+     "support",
+     "supp(A)"
+    ],
+    [
+     "Dari pembeli A, berapa yang beli B",
+     "confidence, peluang bersyarat",
+     "P(B | A)"
+    ],
+    [
+     "Berapa kali lebih sering dari biasanya",
+     "lift",
+     "lift"
+    ],
+    [
+     "Batas minimal agar tidak tertipu pasangan langka",
+     "support minimum",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Catatan keranjang sebagai tabel ada atau tidak",
+     "html": "<div style=\"max-width:520px;margin:0 auto\"><svg viewBox=\"0 0 460 300\" class=\"sk draw\">\n<g class=\"ink thin\"><rect x=\"40\" y=\"30\" width=\"380\" height=\"240\" rx=\"10\"/><path d=\"M40 80 H420 M40 130 H420 M40 180 H420 M40 230 H420 M150 30 V270 M240 30 V270 M330 30 V270\"/></g>\n<g class=\"acc\"><path d=\"M180 105 l10 10 l20 -22 M270 105 l10 10 l20 -22 M180 155 l10 10 l20 -22 M270 205 l10 10 l20 -22 M180 205 l10 10 l20 -22\"/></g>\n<text x=\"195\" y=\"62\" class=\"hand sm\" text-anchor=\"middle\">HP</text><text x=\"285\" y=\"62\" class=\"hand sm\" text-anchor=\"middle\">casing</text><text x=\"375\" y=\"62\" class=\"hand sm\" text-anchor=\"middle\">kopi</text>\n<text x=\"95\" y=\"112\" class=\"hand sm\" text-anchor=\"middle\">#1</text><text x=\"95\" y=\"162\" class=\"hand sm\" text-anchor=\"middle\">#2</text><text x=\"95\" y=\"212\" class=\"hand sm\" text-anchor=\"middle\">#3</text></svg></div>",
+     "ket": "Setiap baris adalah satu keranjang, setiap kolom satu barang. Centang berarti barang itu ada di keranjang. Semua angka support, confidence, dan lift dihitung dari tabel seperti ini."
+    }
+   ],
+   "rumus": [
+    [
+     "Support",
+     "\\[ \\text{support}(A) = \\frac{\\text{keranjang berisi } A}{\\text{semua keranjang}} \\]",
+     "<p>Porsi keranjang yang memuat A. Support pasangan {A, B} adalah porsi keranjang yang memuat keduanya. Contoh: HP di 300 dari 1.000 keranjang, support(HP) = 0,30. HP dan casing bersama di 180 keranjang, support(HP, casing) = 0,18.</p>"
+    ],
+    [
+     "Confidence",
+     "\\[ \\text{confidence}(A \\to B) = \\frac{\\text{support}(A, B)}{\\text{support}(A)} = P(B \\mid A) \\]",
+     "<p>Dari pembeli A, berapa bagian yang juga membeli B. Contoh: 0,18 ÷ 0,30 = 0,60. Ini peluang bersyarat, sama seperti di topik filter spam.</p>"
+    ],
+    [
+     "Lift",
+     "\\[ \\text{lift}(A \\to B) = \\frac{\\text{confidence}(A \\to B)}{\\text{support}(B)} \\]",
+     "<p>Confidence dibagi peluang umum membeli B. Contoh: casing dibeli 24% pembeli, jadi lift = 0,60 ÷ 0,24 = 2,5. Lift = 1 berarti tidak ada kaitan, di atas 1 berarti saling menarik, di bawah 1 berarti saling menjauh.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Bersama bukan berarti sebab.",
+     "Lift tinggi hanya menunjukkan barang sering dibeli bersama, bukan bahwa satu menyebabkan yang lain."
+    ],
+    [
+     "Pasangan langka mudah menipu.",
+     "Dua barang yang masing-masing hanya dibeli 5 kali bisa punya lift sangat tinggi karena kebetulan. Karena itu dipakai batas support minimum."
+    ],
+    [
+     "Pola belanja berubah.",
+     "Musim, promo, dan tren membuat aturan lama cepat usang, jadi perlu dihitung ulang secara berkala."
+    ],
+    [
+     "Hanya melihat pasangan.",
+     "Aturan seperti {HP, casing} → anti gores butuh algoritma yang lebih lengkap, misalnya Apriori."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Hitung sendiri lift-nya",
+   "lead": "Bayangkan 1.000 keranjang. Atur berapa yang berisi barang A, berapa yang berisi barang B, dan berapa yang berisi keduanya. Lihat kapan sebuah pasangan layak ditawarkan.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas aria-label=\"Diagram keranjang A, B, dan keduanya\" height=\"300\" id=\"dC\" width=\"560\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Keranjang berisi A (misal HP) <output id=\"aO\"></output><input id=\"a\" max=\"800\" min=\"20\" type=\"range\" value=\"300\"/></label>\n<label>Keranjang berisi B (misal casing) <output id=\"bO\"></output><input id=\"b\" max=\"800\" min=\"20\" type=\"range\" value=\"240\"/></label>\n<label>Keranjang berisi A dan B <output id=\"abO\"></output><input id=\"ab\" max=\"800\" min=\"0\" type=\"range\" value=\"180\"/></label></div>\n<div class=\"kv\" id=\"dK\"></div><div class=\"verdict\" id=\"dv\"><div class=\"n\" id=\"dvn\">–</div><div id=\"dvt\"></div></div></div></div>",
+   "coba": [
+    [
+     "Biarkan pengaturan awal: A = 300, B = 240, A dan B = 180.",
+     "Apakah B layak ditawarkan ke pembeli A?",
+     "<p>Layak. Confidence 60% dan lift 2,50. Pembeli A membeli B 2,5 kali lebih sering dari pembeli pada umumnya.</p><p><b>Artinya:</b> ini pola HP dan casing. Pembeli HP jauh lebih mungkin membeli casing dibanding orang lain.</p>"
+    ],
+    [
+     "Ubah B menjadi 800 (seperti kantong plastik yang dibawa hampir semua orang), lalu atur A dan B = 240.",
+     "Confidence-nya 80%. Apakah ini pasangan yang hebat?",
+     "<p>Tidak. Lift-nya hanya 1,00, persis seperti kebetulan.</p><p><b>Artinya:</b> confidence tinggi bisa menipu kalau B memang dibeli hampir semua orang. Lift membersihkan efek itu dengan membandingkannya dengan kebiasaan umum.</p>"
+    ],
+    [
+     "Kembalikan B ke 240. Turunkan A dan B menjadi 60.",
+     "Bagaimana kalau pembeli A justru jarang membeli B?",
+     "<p>Confidence turun ke 20% dan lift menjadi sekitar 0,83, di bawah 1. Sistem menyarankan jangan dipasangkan.</p><p><b>Artinya:</b> lift di bawah 1 berarti kedua barang saling menjauh. Contohnya bisa dua merek yang bersaing: pembeli satu merek jarang membeli merek lainnya.</p>"
+    ],
+    [
+     "Atur A = 20, B = 20, A dan B = 5.",
+     "Lift-nya sangat tinggi. Apakah pasangan ini pasti layak ditawarkan?",
+     "<p>Lift-nya 12,5, tapi sistem menolak menilai karena pasangan ini hanya muncul di 5 dari 1.000 keranjang (support di bawah 1%).</p><p><b>Artinya:</b> pasangan yang sangat jarang bisa terlihat hebat hanya karena kebetulan. Karena itu toko selalu memasang batas support minimum sebelum percaya pada lift.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke kotak \"Sering dibeli bersama\" yang muncul saat HP masuk keranjang. Komputer marketplace tidak tahu bahwa casing melindungi HP. Ia hanya menghitung bahwa pembeli HP membeli casing jauh lebih sering dari pembeli lain. Tawaran itu dihitung dari keranjang orang lain, bukan dari kebutuhanmu. Jadi tetap pertimbangkan apakah kamu memang membutuhkannya.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Tiga angka, tiga pertanyaan",
+     "Support: seberapa laris. Confidence: dari pembeli A, berapa yang beli B. Lift: berapa kali lebih sering dari biasanya."
+    ],
+    [
+     "Lift yang paling menentukan",
+     "Barang yang sangat laris punya confidence tinggi dengan apa saja. Lift membersihkan efek itu."
+    ],
+    [
+     "Waspadai pasangan langka",
+     "Pasangan yang jarang muncul bisa punya lift tinggi karena kebetulan, jadi perlu batas support minimum."
+    ],
+    [
+     "Bersama bukan sebab-akibat",
+     "Aturan asosiasi menunjukkan pola belanja, bukan alasan di baliknya."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🛒 Supermarket",
+     "Menata rak: barang yang sering dibeli bersama diletakkan berdekatan, atau justru berjauhan agar pembeli melewati lebih banyak rak."
+    ],
+    [
+     "📦 Paket bundling",
+     "Paket HP + casing + anti gores dibuat dari pasangan dengan lift tinggi."
+    ],
+    [
+     "🎬 Streaming",
+     "Film yang sering ditonton berurutan dijadikan rekomendasi \"tonton berikutnya\"."
+    ],
+    [
+     "🏥 Kesehatan",
+     "Menemukan kombinasi gejala atau obat yang sering muncul bersama di rekam medis."
+    ],
+    [
+     "📚 Perpustakaan",
+     "Buku yang sering dipinjam bersama disarankan kepada peminjam."
+    ],
+    [
+     "🌐 Situs web",
+     "Halaman yang sering dikunjungi berurutan dipakai untuk menata menu."
+    ]
+   ],
+   "lakukan_judul": "Yang bisa kamu lakukan saat melihat \"sering dibeli bersama\"",
+   "lakukan": [
+    "Ingat bahwa tawaran itu dihitung dari <b>keranjang orang lain</b>, bukan kebutuhanmu.",
+    "Bandingkan harga paket dengan harga satuan; bundling tidak selalu lebih murah.",
+    "Tawaran yang muncul berarti <b>banyak orang</b> membelinya bersama, bukan bahwa barang itu wajib.",
+    "Cek apakah barang yang ditawarkan memang cocok dengan tipe barangmu."
+   ]
+  }
+ },
+ "buat": {
+  "file": "statville_13_keranjang.py",
+  "h1": "Bangun mesin <span class=\"hl\">\"sering dibeli bersama\"</span>",
+  "sub": "Dari 3.000 keranjang belanja, hitung support, confidence, dan lift untuk setiap pasangan barang, lalu pilih tawaran yang pantas untuk pembeli HP.",
+  "rencana": "Di bagian cara kerjanya kita bertanya: bagaimana toko tahu barang mana yang cocok dipasangkan, tanpa memahami barangnya? Sekarang kita buat sendiri mesin \"sering dibeli bersama\" dari 3.000 keranjang simulasi.",
+  "sederhana": "Marketplace memakai jutaan transaksi, riwayat klik, dan algoritma seperti Apriori atau FP-Growth agar cepat. Kita menghitung semua pasangan dari 12 barang secara langsung, karena datanya kecil.",
+  "alat": [
+   [
+    "numpy, pandas",
+    "simulasi keranjang dan tabel"
+   ],
+   [
+    "itertools",
+    "membuat semua pasangan barang"
+   ],
+   [
+    "matplotlib",
+    "grafik aturan"
+   ]
+  ],
+  "data": "3.000 keranjang disimulasikan dengan pola yang mirip kenyataan: seperempat pembeli membeli HP (dan sering casing serta anti gores), ada pembeli pakaian, sepatu, kopi, plus belanja acak. Seed tetap, jadi hasilnya sama setiap kali dijalankan.",
+  "data_singkat": "3.000 keranjang simulasi berisi 12 jenis barang",
+  "ringkas": "Simulasikan 3.000 keranjang, hitung support, confidence, dan lift untuk setiap pasangan, lalu pilih tawaran untuk pembeli HP.",
+  "alur": [
+   "keranjang",
+   "support",
+   "confidence",
+   "lift",
+   "tawaran"
+  ],
+  "asumsi": [
+   [
+    "Bersama bukan berarti sebab.",
+    "Lift tinggi hanya menunjukkan barang sering dibeli bersama, bukan bahwa satu menyebabkan yang lain."
+   ],
+   [
+    "Batas support 1%.",
+    "Pasangan yang terlalu jarang dibuang karena lift-nya mudah meleset di data kecil."
+   ],
+   [
+    "Hanya pasangan dua barang.",
+    "Aturan seperti {HP, casing} → anti gores butuh algoritma Apriori."
+   ],
+   [
+    "Data simulasi.",
+    "Pola belanja diatur oleh kita; di toko nyata polanya berubah per musim dan promo."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Setiap keranjang jadi satu baris berisi True/False untuk 12 barang. Tabel True/False inilah bahan semua perhitungan berikutnya.</p>",
+    "keluaran": "Contoh 3 keranjang: [['charger'], ['kaus', 'powerbank'], ['kaus', 'sepatu']]",
+    "baca": "<p><b>Cara membacanya.</b> Keranjang pertama hanya berisi charger, keranjang kedua kaus dan powerbank. Ada juga belanja acak yang tidak mengikuti pola, seperti di toko sungguhan.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p><b>Support</b> = porsi keranjang yang memuat barang itu. HP muncul di 31% keranjang, casing 24%. Barang yang sangat populer akan sering muncul bersama apa saja, jadi support saja tidak cukup.</p>",
+    "keluaran": "\nSupport tiap barang (porsi keranjang):\n HP            0.312\ncasing        0.238\nkaus          0.235\nanti gores    0.217\nkopi          0.212\nkaus kaki     0.166",
+    "baca": "<p><b>Cara membacanya.</b> HP muncul di 31% keranjang, casing 24%. Angka ini nanti menjadi pembanding \"kebiasaan umum\" saat menghitung lift.</p>"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p><b>Confidence</b> A→B = P(B | A): dari pembeli A, berapa yang juga membeli B. <b>Lift</b> = confidence / support(B): berapa kali lebih sering dibanding kebetulan. Lift 1 berarti tidak ada kaitan.</p>",
+    "keluaran": "\n5 aturan dengan lift tertinggi:\n              aturan  support  confidence  lift\n       kopi -> gula    0.083        0.39  2.86\n       gula -> kopi    0.083        0.61  2.86\nkaus kaki -> sepatu    0.074        0.44  2.76\nsepatu -> kaus kaki    0.074        0.46  2.76\n     celana -> kaus    0.083        0.60  2.53",
+    "baca": "<p><b>Cara membacanya.</b> Pasangan terkuat di seluruh toko adalah kopi dan gula (lift 2,86). Perhatikan bahwa lift kopi → gula dan gula → kopi sama, tapi confidence-nya berbeda: 61% pembeli gula membeli kopi, tapi hanya 39% pembeli kopi membeli gula.</p>"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Ambil aturan yang dimulai dari HP, urutkan menurut lift, dan tawarkan hanya yang lift-nya jelas di atas 1. Grafik menyimpan semua aturan: titik di atas garis putus-putus layak ditawarkan.</p>",
+    "keluaran": "\nAturan untuk pembeli HP:\n           aturan  support  confidence  lift\n    HP -> casing    0.178        0.57  2.40\nHP -> anti gores    0.158        0.51  2.33\n HP -> powerbank    0.080        0.26  2.00\n HP -> kaus kaki    0.044        0.14  0.86\n-> tawarkan: casing, anti gores, powerbank\nAturan lift < 1 (jangan ditawarkan bersama): 78 aturan",
+    "baca": "<p><b>Cara membacanya.</b> Untuk pembeli HP, casing (lift 2,40), anti gores (2,33), dan powerbank (2,00) layak ditawarkan. Kaus kaki punya lift 0,86, jadi pembeli HP justru sedikit lebih jarang membelinya. Ada 78 aturan dengan lift di bawah 1 yang sebaiknya tidak dipasangkan.</p>"
+   }
+  ],
+  "hasil": "<p>Untuk pembeli HP, <b>casing (lift 2,40)</b>, <b>anti gores (2,33)</b>, dan <b>powerbank (2,00)</b> layak ditawarkan. Kaus kaki punya lift 0,86, artinya pembeli HP malah sedikit lebih jarang membelinya. Pasangan terkuat di seluruh toko justru kopi dan gula (lift 2,86). Ada 78 aturan dengan lift di bawah 1 yang sebaiknya tidak dipasangkan.</p>",
+  "keluaran_penuh": "Contoh 3 keranjang: [['charger'], ['kaus', 'powerbank'], ['kaus', 'sepatu']]\n\nSupport tiap barang (porsi keranjang):\n HP            0.312\ncasing        0.238\nkaus          0.235\nanti gores    0.217\nkopi          0.212\nkaus kaki     0.166\n\n5 aturan dengan lift tertinggi:\n              aturan  support  confidence  lift\n       kopi -> gula    0.083        0.39  2.86\n       gula -> kopi    0.083        0.61  2.86\nkaus kaki -> sepatu    0.074        0.44  2.76\nsepatu -> kaus kaki    0.074        0.46  2.76\n     celana -> kaus    0.083        0.60  2.53\n\nAturan untuk pembeli HP:\n           aturan  support  confidence  lift\n    HP -> casing    0.178        0.57  2.40\nHP -> anti gores    0.158        0.51  2.33\n HP -> powerbank    0.080        0.26  2.00\n HP -> kaus kaki    0.044        0.14  0.86\n-> tawarkan: casing, anti gores, powerbank\nAturan lift < 1 (jangan ditawarkan bersama): 78 aturan",
+  "waktu": "1,6",
+  "grafik": "grafik/grafik_13.png"
+ }
+}

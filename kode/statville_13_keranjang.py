@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 from itertools import combinations
 rng = np.random.default_rng(13)
 
-# --- Langkah 1: Simulasikan 3.000 keranjang belanja ---
+# %% 1 Simulasikan 3.000 keranjang belanja
 barang = ["HP", "casing", "anti gores", "charger", "powerbank", "earphone",
           "kaus", "celana", "kaus kaki", "sepatu", "kopi", "gula"]
 def satu_keranjang():
@@ -27,11 +27,11 @@ keranjang = [satu_keranjang() for _ in range(3000)]
 tabel = pd.DataFrame([[b in k for b in barang] for k in keranjang], columns=barang)
 print("Contoh 3 keranjang:", [sorted(k) for k in keranjang[:3]])
 
-# --- Langkah 2: Support: seberapa sering barang muncul ---
+# %% 2 Support: seberapa sering barang muncul
 support = tabel.mean().sort_values(ascending=False)
 print("\nSupport tiap barang (porsi keranjang):\n", support.round(3).head(6).to_string())
 
-# --- Langkah 3: Hitung confidence dan lift untuk setiap pasangan A -> B ---
+# %% 3 Hitung confidence dan lift untuk setiap pasangan A -> B
 aturan = []
 for a, b in combinations(barang, 2):
     for x, y in [(a, b), (b, a)]:
@@ -44,7 +44,7 @@ aturan = pd.DataFrame(aturan, columns=["aturan", "support", "confidence", "lift"
 print("\n5 aturan dengan lift tertinggi:\n",
       aturan.sort_values("lift", ascending=False).head(5).to_string(index=False))
 
-# --- Langkah 4: Rekomendasi saat pembeli memasukkan HP ke keranjang ---
+# %% 4 Rekomendasi saat pembeli memasukkan HP ke keranjang
 rek = aturan[aturan.aturan.str.startswith("HP ->")].sort_values("lift", ascending=False)
 print("\nAturan untuk pembeli HP:\n", rek.head(4).to_string(index=False))
 print("-> tawarkan:", ", ".join(rek[rek.lift > 1.2].aturan.str[6:]))
