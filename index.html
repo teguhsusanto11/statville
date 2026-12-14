@@ -30,7 +30,7 @@
   <div>
     <p class="eyebrow">Statistika &amp; AI di sekitarmu</p>
     <h1>Teknologi terasa ajaib. <span class="hl">Isinya statistika.</span></h1>
-    <p class="sub">Setiap topik di StatVille mengambil satu fenomena yang kamu alami setiap hari, lalu membongkarnya lewat <b>satu</b> konsep statistika atau machine learning. Alurnya digambar dengan coretan pensil, dan kamu bisa mencobanya sendiri.</p>
+    <p class="sub">Setiap topik di StatVille mengambil satu fenomena yang kamu alami setiap hari, lalu membongkarnya lewat <b>satu</b> konsep statistika atau machine learning, dalam dua bagian: <b>cara kerjanya</b> dan <b>cara membuatnya</b> dengan Python.</p>
     <a class="btn pri" href="#topik">Pilih topik ↓</a>
   </div>
   <figure class="hero-fig" aria-label="Sketsa: rumah StatVille dengan jaringan data yang keluar ke berbagai topik">
@@ -58,7 +58,7 @@
   <div><b>1 fenomena</b><span>Sesuatu yang kamu alami: feed, spam, rating, quick count.</span></div>
   <div><b>1 konsep</b><span>Satu ide statistika atau ML, tidak lebih, supaya benar-benar paham.</span></div>
   <div><b>1 alur</b><span>Dari data mentah sampai keputusan, digambar langkah demi langkah.</span></div>
-  <div><b>Coba sendiri</b><span>Setiap halaman punya demo interaktif yang bisa kamu geser dan klik.</span></div>
+  <div><b>2 bagian</b><span>Cara kerjanya (konsep &amp; demo), lalu cara membuatnya dengan Python.</span></div>
 </section>
 
 <section class="band" id="topik"><div class="wrap">
@@ -72,68 +72,67 @@
   </div>
 
   <div class="topics" id="topics">
-    <a class="topic" href="feed-media-sosial/" data-k="ml live">
+    <article class="topic" data-k="ml live">
       <div class="art"><svg viewBox="0 0 200 120" class="sk"><g class="ink thin"><rect x="30" y="10" width="60" height="100" rx="10"/><path d="M42 30 h36 M42 45 h28 M42 60 h36"/><circle cx="140" cy="35" r="9"/><circle cx="170" cy="70" r="9"/><circle cx="130" cy="90" r="9"/><path d="M140 35 L170 70 L130 90 L140 35"/></g><g class="acc"><path d="M95 60 Q 110 50 122 60"/></g></svg></div>
       <div class="bd"><span class="no">01</span><h3>Kenapa feed-mu terasa tahu segalanya?</h3><p>Bagaimana satu tontonan mengubah isi feed-mu, lewat collaborative filtering dan kemiripan.</p>
-        <div class="meta"><span class="badge-live">Terbit</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 2</span></div><span class="go">Baca &amp; coba →</span></div>
-    </a>
-    <a class="topic" href="spam-naive-bayes/" data-k="s ml live">
+        <div class="meta"><span class="badge-live">Terbit</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 2</span></div><div class="parts"><a href="feed-media-sosial/">1 · Cara kerjanya<small>konsep &amp; demo</small></a><a class="b2" href="feed-media-sosial/cara-membuatnya/">2 · Cara membuatnya<small>kode Python</small></a></div></div>
+    </article>
+    <article class="topic" data-k="s ml live">
       <div class="art"><svg viewBox="0 0 200 120" class="sk"><g class="ink thin"><rect x="20" y="30" width="70" height="50" rx="6"/><path d="M20 32 L55 60 L90 32"/><rect x="130" y="15" width="50" height="34" rx="5"/><rect x="130" y="72" width="50" height="34" rx="5"/></g><g class="acc"><path d="M95 55 C 110 55 115 40 126 34"/><path d="M95 58 C 110 60 115 80 126 88"/></g><text x="155" y="37" class="hand sm" text-anchor="middle">inbox</text><text x="155" y="94" class="hand sm acc-t" text-anchor="middle">spam</text></svg></div>
       <div class="bd"><span class="no">02</span><h3>Bagaimana email spam tersaring sendiri?</h3><p>Bagaimana kotak masuk tahu email itu penipuan, lewat Naive Bayes dan peluang bersyarat.</p>
-        <div class="meta"><span class="badge-live">Terbit</span><span class="stat-t">Statistika</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 2</span></div><span class="go">Baca &amp; coba →</span></div>
-    </a>
-    <a class="topic" href="rating-bayes/" data-k="s live">
+        <div class="meta"><span class="badge-live">Terbit</span><span class="stat-t">Statistika</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 2</span></div><div class="parts"><a href="spam-naive-bayes/">1 · Cara kerjanya<small>konsep &amp; demo</small></a><a class="b2" href="spam-naive-bayes/cara-membuatnya/">2 · Cara membuatnya<small>kode Python</small></a></div></div>
+    </article>
+    <article class="topic" data-k="s live">
       <div class="art"><svg viewBox="0 0 200 120" class="sk"><g class="ink thin"><path d="M40 40 l8 -16 l8 16 l18 2 l-13 12 l4 18 l-17 -9 l-17 9 l4 -18 l-13 -12 z"/><path d="M110 90 h70 M120 90 v-30 M140 90 v-50 M160 90 v-20"/></g></svg></div>
-      <div class="bd"><span class="no">03</span><h3>Kenapa rating 4,9 belum tentu lebih bagus dari 4,6?</h3><p>Ukuran sampel, selang kepercayaan, dan rata-rata Bayes.</p><div class="meta"><span class="badge-live">Terbit</span><span class="stat-t">Statistika</span><span class="lvl">Tingkat 1</span></div><span class="go">Baca &amp; coba →</span></div>
-    </a>
-    <a class="topic" href="quick-count/" data-k="s live">
+      <div class="bd"><span class="no">03</span><h3>Kenapa rating 4,9 belum tentu lebih bagus dari 4,6?</h3><p>Ukuran sampel, selang kepercayaan, dan rata-rata Bayes.</p><div class="meta"><span class="badge-live">Terbit</span><span class="stat-t">Statistika</span><span class="lvl">Tingkat 1</span></div><div class="parts"><a href="rating-bayes/">1 · Cara kerjanya<small>konsep &amp; demo</small></a><a class="b2" href="rating-bayes/cara-membuatnya/">2 · Cara membuatnya<small>kode Python</small></a></div></div>
+    </article>
+    <article class="topic" data-k="s live">
       <div class="art"><svg viewBox="0 0 200 120" class="sk"><g class="ink thin"><path d="M30 100 C 70 100 80 20 100 20 C 120 20 130 100 170 100"/><path d="M80 100 v-35 M120 100 v-35" /></g></svg></div>
-      <div class="bd"><span class="no">04</span><h3>Bagaimana quick count menebak hasil pemilu?</h3><p>Sampling acak, margin of error, dan teorema limit pusat.</p><div class="meta"><span class="badge-live">Terbit</span><span class="stat-t">Statistika</span><span class="lvl">Tingkat 2</span></div><span class="go">Baca &amp; coba →</span></div>
-    </a>
-    <a class="topic" href="chatgpt-kata-berikutnya/" data-k="ml live">
+      <div class="bd"><span class="no">04</span><h3>Bagaimana quick count menebak hasil pemilu?</h3><p>Sampling acak, margin of error, dan teorema limit pusat.</p><div class="meta"><span class="badge-live">Terbit</span><span class="stat-t">Statistika</span><span class="lvl">Tingkat 2</span></div><div class="parts"><a href="quick-count/">1 · Cara kerjanya<small>konsep &amp; demo</small></a><a class="b2" href="quick-count/cara-membuatnya/">2 · Cara membuatnya<small>kode Python</small></a></div></div>
+    </article>
+    <article class="topic" data-k="ml live">
       <div class="art"><svg viewBox="0 0 200 120" class="sk"><g class="ink thin"><rect x="25" y="35" width="40" height="22" rx="5"/><rect x="72" y="35" width="40" height="22" rx="5"/><path d="M120 46 h20"/><rect x="146" y="20" width="36" height="16" rx="4"/><rect x="146" y="40" width="36" height="16" rx="4"/><rect x="146" y="60" width="36" height="16" rx="4"/></g></svg></div>
-      <div class="bd"><span class="no">05</span><h3>Bagaimana ChatGPT menyusun kalimat?</h3><p>Model bahasa dan peluang kata berikutnya.</p><div class="meta"><span class="badge-live">Terbit</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 2</span></div><span class="go">Baca &amp; coba →</span></div>
-    </a>
-    <a class="topic" href="pengenalan-wajah/" data-k="ml live">
+      <div class="bd"><span class="no">05</span><h3>Bagaimana ChatGPT menyusun kalimat?</h3><p>Model bahasa dan peluang kata berikutnya.</p><div class="meta"><span class="badge-live">Terbit</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 2</span></div><div class="parts"><a href="chatgpt-kata-berikutnya/">1 · Cara kerjanya<small>konsep &amp; demo</small></a><a class="b2" href="chatgpt-kata-berikutnya/cara-membuatnya/">2 · Cara membuatnya<small>kode Python</small></a></div></div>
+    </article>
+    <article class="topic" data-k="ml live">
       <div class="art"><svg viewBox="0 0 200 120" class="sk"><g class="ink thin"><circle cx="70" cy="60" r="36"/><circle cx="58" cy="52" r="3"/><circle cx="82" cy="52" r="3"/><path d="M60 74 q10 8 20 0"/><path d="M130 25 h50 v50 h-50 z M130 42 h50 M130 58 h50 M147 25 v50 M163 25 v50"/></g></svg></div>
-      <div class="bd"><span class="no">06</span><h3>Bagaimana HP mengenali wajahmu?</h3><p>Convolutional neural network dan embedding wajah.</p><div class="meta"><span class="badge-live">Terbit</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 3</span></div><span class="go">Baca &amp; coba →</span></div>
-    </a>
-    <a class="topic" href="transaksi-mencurigakan/" data-k="s live">
+      <div class="bd"><span class="no">06</span><h3>Bagaimana HP mengenali wajahmu?</h3><p>Convolutional neural network dan embedding wajah.</p><div class="meta"><span class="badge-live">Terbit</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 3</span></div><div class="parts"><a href="pengenalan-wajah/">1 · Cara kerjanya<small>konsep &amp; demo</small></a><a class="b2" href="pengenalan-wajah/cara-membuatnya/">2 · Cara membuatnya<small>kode Python</small></a></div></div>
+    </article>
+    <article class="topic" data-k="s live">
       <div class="art"><svg viewBox="0 0 200 120" class="sk"><g class="ink thin"><circle cx="40" cy="70" r="4"/><circle cx="55" cy="62" r="4"/><circle cx="70" cy="74" r="4"/><circle cx="85" cy="66" r="4"/><circle cx="100" cy="70" r="4"/><path d="M30 90 h150"/></g><g class="acc"><circle cx="160" cy="25" r="7"/></g></svg></div>
-      <div class="bd"><span class="no">07</span><h3>Bagaimana bank tahu transaksimu mencurigakan?</h3><p>Deteksi anomali dengan z-score.</p><div class="meta"><span class="badge-live">Terbit</span><span class="stat-t">Statistika</span><span class="lvl">Tingkat 1</span></div><span class="go">Baca &amp; coba →</span></div>
-    </a>
-    <a class="topic" href="filter-ai-confusion-matrix/" data-k="s ml live">
+      <div class="bd"><span class="no">07</span><h3>Bagaimana bank tahu transaksimu mencurigakan?</h3><p>Deteksi anomali dengan z-score.</p><div class="meta"><span class="badge-live">Terbit</span><span class="stat-t">Statistika</span><span class="lvl">Tingkat 1</span></div><div class="parts"><a href="transaksi-mencurigakan/">1 · Cara kerjanya<small>konsep &amp; demo</small></a><a class="b2" href="transaksi-mencurigakan/cara-membuatnya/">2 · Cara membuatnya<small>kode Python</small></a></div></div>
+    </article>
+    <article class="topic" data-k="s ml live">
       <div class="art"><svg viewBox="0 0 200 120" class="sk"><g class="ink thin"><rect x="55" y="15" width="90" height="90"/><path d="M100 15 v90 M55 60 h90"/></g><text x="77" y="45" class="hand sm" text-anchor="middle">TP</text><text x="123" y="45" class="hand sm" text-anchor="middle">FP</text><text x="77" y="90" class="hand sm" text-anchor="middle">FN</text><text x="123" y="90" class="hand sm" text-anchor="middle">TN</text></svg></div>
-      <div class="bd"><span class="no">08</span><h3>Kenapa filter AI salah menghapus postinganmu?</h3><p>Confusion matrix, precision, dan recall.</p><div class="meta"><span class="badge-live">Terbit</span><span class="stat-t">Statistika</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 2</span></div><span class="go">Baca &amp; coba →</span></div>
-    </a>
-    <a class="topic" href="spotify-kmeans/" data-k="ml live">
+      <div class="bd"><span class="no">08</span><h3>Kenapa filter AI salah menghapus postinganmu?</h3><p>Confusion matrix, precision, dan recall.</p><div class="meta"><span class="badge-live">Terbit</span><span class="stat-t">Statistika</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 2</span></div><div class="parts"><a href="filter-ai-confusion-matrix/">1 · Cara kerjanya<small>konsep &amp; demo</small></a><a class="b2" href="filter-ai-confusion-matrix/cara-membuatnya/">2 · Cara membuatnya<small>kode Python</small></a></div></div>
+    </article>
+    <article class="topic" data-k="ml live">
       <div class="art"><svg viewBox="0 0 200 120" class="sk"><g class="ink thin"><circle cx="50" cy="40" r="3"/><circle cx="60" cy="50" r="3"/><circle cx="45" cy="55" r="3"/><circle cx="140" cy="40" r="3"/><circle cx="150" cy="30" r="3"/><circle cx="135" cy="50" r="3"/><circle cx="95" cy="90" r="3"/><circle cx="105" cy="95" r="3"/><circle cx="90" cy="100" r="3"/><circle cx="52" cy="48" r="20"/><circle cx="142" cy="40" r="20"/><circle cx="97" cy="95" r="18"/></g></svg></div>
-      <div class="bd"><span class="no">09</span><h3>Bagaimana Spotify mengelompokkan selera musikmu?</h3><p>Clustering K-means.</p><div class="meta"><span class="badge-live">Terbit</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 2</span></div><span class="go">Baca &amp; coba →</span></div>
-    </a>
-    <a class="topic" href="maps-regresi/" data-k="s ml live">
+      <div class="bd"><span class="no">09</span><h3>Bagaimana Spotify mengelompokkan selera musikmu?</h3><p>Clustering K-means.</p><div class="meta"><span class="badge-live">Terbit</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 2</span></div><div class="parts"><a href="spotify-kmeans/">1 · Cara kerjanya<small>konsep &amp; demo</small></a><a class="b2" href="spotify-kmeans/cara-membuatnya/">2 · Cara membuatnya<small>kode Python</small></a></div></div>
+    </article>
+    <article class="topic" data-k="s ml live">
       <div class="art"><svg viewBox="0 0 200 120" class="sk"><g class="ink thin"><path d="M30 100 h150 M30 100 v-85"/><circle cx="50" cy="85" r="3"/><circle cx="75" cy="72" r="3"/><circle cx="100" cy="66" r="3"/><circle cx="125" cy="48" r="3"/><circle cx="150" cy="40" r="3"/></g><g class="acc"><path d="M40 92 L165 30"/></g></svg></div>
-      <div class="bd"><span class="no">10</span><h3>Bagaimana Google Maps menebak waktu tiba?</h3><p>Regresi dari data perjalanan.</p><div class="meta"><span class="badge-live">Terbit</span><span class="stat-t">Statistika</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 2</span></div><span class="go">Baca &amp; coba →</span></div>
-    </a>
-    <a class="topic" href="uji-ab-tiktok/" data-k="s live">
+      <div class="bd"><span class="no">10</span><h3>Bagaimana Google Maps menebak waktu tiba?</h3><p>Regresi dari data perjalanan.</p><div class="meta"><span class="badge-live">Terbit</span><span class="stat-t">Statistika</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 2</span></div><div class="parts"><a href="maps-regresi/">1 · Cara kerjanya<small>konsep &amp; demo</small></a><a class="b2" href="maps-regresi/cara-membuatnya/">2 · Cara membuatnya<small>kode Python</small></a></div></div>
+    </article>
+    <article class="topic" data-k="s live">
       <div class="art"><svg viewBox="0 0 200 120" class="sk"><g class="ink thin"><rect x="40" y="40" width="40" height="60" rx="5"/><rect x="120" y="25" width="40" height="75" rx="5"/></g><text x="60" y="30" class="hand sm" text-anchor="middle">A</text><text x="140" y="18" class="hand sm acc-t" text-anchor="middle">B</text></svg></div>
-      <div class="bd"><span class="no">11</span><h3>Bagaimana TikTok tahu fitur baru lebih disukai?</h3><p>Uji A/B dan p-value.</p><div class="meta"><span class="badge-live">Terbit</span><span class="stat-t">Statistika</span><span class="lvl">Tingkat 2</span></div><span class="go">Baca &amp; coba →</span></div>
-    </a>
-    <a class="topic" href="ai-gambar-difusi/" data-k="ml live">
+      <div class="bd"><span class="no">11</span><h3>Bagaimana TikTok tahu fitur baru lebih disukai?</h3><p>Uji A/B dan p-value.</p><div class="meta"><span class="badge-live">Terbit</span><span class="stat-t">Statistika</span><span class="lvl">Tingkat 2</span></div><div class="parts"><a href="uji-ab-tiktok/">1 · Cara kerjanya<small>konsep &amp; demo</small></a><a class="b2" href="uji-ab-tiktok/cara-membuatnya/">2 · Cara membuatnya<small>kode Python</small></a></div></div>
+    </article>
+    <article class="topic" data-k="ml live">
       <div class="art"><svg viewBox="0 0 200 120" class="sk"><g class="ink thin"><rect x="20" y="25" width="60" height="70" rx="6"/><rect x="120" y="25" width="60" height="70" rx="6"/><circle cx="35" cy="40" r="2"/><circle cx="60" cy="55" r="2"/><circle cx="45" cy="75" r="2"/><circle cx="68" cy="82" r="2"/><path d="M135 80 l15 -25 l10 15 l8 -10 l10 20"/><circle cx="165" cy="42" r="6"/></g><g class="acc"><path d="M86 60 h28"/></g></svg></div>
-      <div class="bd"><span class="no">12</span><h3>Bagaimana AI membuat gambar dari teks?</h3><p>Model difusi: noise yang dihapus bertahap.</p><div class="meta"><span class="badge-live">Terbit</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 3</span></div><span class="go">Baca &amp; coba →</span></div>
-    </a>
+      <div class="bd"><span class="no">12</span><h3>Bagaimana AI membuat gambar dari teks?</h3><p>Model difusi: noise yang dihapus bertahap.</p><div class="meta"><span class="badge-live">Terbit</span><span class="ml-t">Machine learning</span><span class="lvl">Tingkat 3</span></div><div class="parts"><a href="ai-gambar-difusi/">1 · Cara kerjanya<small>konsep &amp; demo</small></a><a class="b2" href="ai-gambar-difusi/cara-membuatnya/">2 · Cara membuatnya<small>kode Python</small></a></div></div>
+    </article>
   </div>
 </div></section>
 
 <section class="band" id="cara" style="padding-top:0"><div class="wrap">
   <p class="eyebrow">Cara belajar</p>
-  <h2>Setiap topik punya alur yang sama</h2>
-  <div class="how">
-    <div><b>Hook</b><br>Fenomena yang pernah kamu alami.</div>
-    <div><b>Konteks</b><br>Masalah apa yang dipecahkan, data apa yang ada.</div>
-    <div><b>Isi</b><br>Alur konsep langkah demi langkah, dengan satu rumus inti.</div>
-    <div><b>Kesimpulan</b><br>Satu kalimat untuk diingat, plus keterbatasannya.</div>
-    <div><b>Aplikasi</b><br>Di mana lagi konsep yang sama dipakai.</div>
+  <h2>Setiap topik punya dua bagian</h2>
+  <div class="how2">
+    <div class="card"><span class="tag ml-t">Bagian 1</span><h3>Cara kerjanya</h3><p>Kenapa fenomenanya terjadi, digambar dengan coretan pensil dan dicoba lewat demo interaktif.</p>
+      <ol><li><b>Hook</b>: fenomena yang pernah kamu alami</li><li><b>Konteks</b>: masalah dan datanya</li><li><b>Isi</b>: alur konsep dengan satu rumus inti</li><li><b>Kesimpulan</b> dan <b>aplikasi</b></li></ol></div>
+    <div class="card"><span class="tag stat-t">Bagian 2</span><h3>Cara membuatnya</h3><p>Versi sederhananya dibangun dengan Python. Kodenya sudah dijalankan, keluarannya ditampilkan apa adanya.</p>
+      <ol><li><b>Rencana</b>: apa yang dibangun, apa yang disederhanakan</li><li><b>Persiapan</b>: pustaka dan data</li><li><b>Langkah</b>: kode per langkah, terhubung ke konsepnya</li><li><b>Hasil</b>, <b>asumsi</b>, dan kode lengkap</li></ol></div>
   </div>
 </div></section>
 

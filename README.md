@@ -7,8 +7,11 @@ Situs statis tanpa build. Buka `index.html` di browser, atau lewat GitHub Pages 
 
 ## Struktur
 - `index.html` · beranda dengan 12 kartu topik dan filter
-- `assets/` · `style.css`, `sv-common.js` (utilitas bersama), logo, favicon
-- Satu folder per topik, masing-masing berisi `index.html` (Hook → Konteks → Isi → Demo → Kesimpulan → Aplikasi) dan `app.js` (demo interaktif):
+- `assets/` · `style.css`, `sv-common.js` (utilitas bersama), `sv-build.js` (tombol salin kode), logo, favicon
+- Satu folder per topik, dengan dua bagian yang saling bertaut:
+  - Bagian 1, cara kerjanya: `index.html` (Hook → Konteks → Isi → Demo → Kesimpulan → Aplikasi) dan `app.js` (demo interaktif)
+  - Bagian 2, cara membuatnya: `cara-membuatnya/index.html` (Hook → Rencana → Persiapan → Langkah → Hasil → Asumsi → Kode lengkap) dan skrip Python yang bisa diunduh. Kode sudah dijalankan; keluaran di halaman adalah hasil aslinya.
+- Topik:
   1. `feed-media-sosial/` · collaborative filtering
   2. `spam-naive-bayes/` · Naive Bayes
   3. `rating-bayes/` · ukuran sampel dan rata-rata Bayes
