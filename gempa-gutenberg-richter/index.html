@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenapa Notifikasi Gempa Kecil Sering Muncul, tapi Gempa Besar Jarang? · StatVille</title>
+<meta name="description" content="Hukum Gutenberg-Richter: hubungan jumlah gempa dan magnitudo, dijelaskan dengan coretan pensil dan demo interaktif.">
+<link rel="icon" type="image/svg+xml" href="../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../" class="brand" aria-label="StatVille, ke beranda"><img src="../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../#topik" class="home-link">← Semua topik</a>
+  <div class="part-sw" role="group" aria-label="Bagian topik"><a href="./" class="on" aria-current="page">Cara kerjanya</a><a href="cara-membuatnya/">Cara membuatnya</a></div>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#konteks" data-nav>Konteks</a>
+  <a href="#isi" data-nav>Isi</a>
+  <a href="#demo" data-nav>Demo</a>
+  <a href="#kesimpulan" data-nav>Kesimpulan</a>
+  <a href="#aplikasi" data-nav>Aplikasi</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">StatVille · Topik 15 · Geofisika · Hukum Gutenberg-Richter</p>
+    <h1>Gempa kecil hampir tiap hari. Gempa besar? <span class="hl">Jarang sekali.</span></h1>
+    <p class="sub">Notifikasi gempa M3 dan M4 datang silih berganti, sedangkan M7 hanya sesekali. Para ahli gempa menemukan polanya: setiap naik 1 magnitudo, jumlah gempa turun sekitar <b>10 kali</b>. Inilah <b>hukum Gutenberg-Richter</b>.</p>
+    <a class="btn pri" href="#konteks">Bongkar caranya ↓</a>
+  </div>
+  <figure class="hero-fig" aria-label="Sketsa: seismograf dan tangga menurun dari banyak gempa kecil ke sedikit gempa besar">
+    <svg viewBox="0 0 560 420" class="sk draw"><g class="ink"><path d="M40 120 H130 l10 -40 l12 80 l12 -110 l12 130 l12 -90 l10 30 H 520"/><path d="M60 380 H 500 M60 380 V 200"/></g>
+<g class="ink thin"><rect x="80" y="210" width="60" height="170"/><rect x="160" y="300" width="60" height="80"/><rect x="240" y="350" width="60" height="30"/><rect x="320" y="370" width="60" height="10"/></g>
+<g class="acc"><path d="M110 205 C 200 260 260 340 420 375"/></g>
+<text x="110" y="200" class="hand sm" text-anchor="middle">M3</text><text x="190" y="290" class="hand sm" text-anchor="middle">M4</text><text x="270" y="340" class="hand sm" text-anchor="middle">M5</text><text x="350" y="360" class="hand sm" text-anchor="middle">M6</text><text x="440" y="330" class="hand acc-t">÷10</text></svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Angka kunci">
+  <div class="stat"><div class="n">1944</div><div class="l">tahun Beno Gutenberg dan Charles Richter menerbitkan pola ini dari gempa California</div><div class="src">Gutenberg &amp; Richter, 1944</div></div>
+  <div class="stat"><div class="n">b ≈ 1</div><div class="l">nilai kemiringan yang umum ditemukan di banyak wilayah: <b>naik 1 magnitudo, 10× lebih jarang</b></div><div class="src">Seismologi umum</div></div>
+  <div class="stat"><div class="n">0</div><div class="l">jumlah metode yang bisa memprediksi <b>kapan</b> gempa terjadi; yang bisa dihitung hanya seberapa sering</div><div class="src">USGS, FAQ prediksi gempa</div></div>
+</section>
+
+<section class="chapter ch2" id="konteks">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Konteks</p>
+  <h2>Bumi bergetar setiap hari</h2>
+  <p class="lead">Lempeng bumi terus bergerak dan melepaskan energi dalam bentuk gempa. Sebagian besar terlalu kecil untuk dirasakan, tetapi alat seismograf mencatat semuanya. Dari catatan itu muncul pola jumlah per magnitudo yang hampir selalu sama.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div><h3>Katalog gempa</h3><p>Setiap gempa tercatat dengan waktu, lokasi, kedalaman, dan <b>magnitudo</b>. Magnitudo memakai skala logaritma: M6 melepaskan energi sekitar 32 kali M5.</p>
+<p>Konsep yang dibahas: <b>hukum Gutenberg-Richter</b>, garis lurus di skala log, dan peluang gempa besar dalam setahun.</p>
+<p class="note">Halaman ini tidak memprediksi kapan atau di mana gempa terjadi. Untuk informasi resmi, ikuti BMKG.</p></div>
+  <figure class="card paper" aria-label="Sketsa: grafik skala log berbentuk garis lurus menurun"><svg viewBox="0 0 460 300" class="sk draw">
+<g class="ink thin"><path d="M50 260 H430 M50 260 V30"/><circle cx="80" cy="60" r="5"/><circle cx="150" cy="105" r="5"/><circle cx="220" cy="148" r="5"/><circle cx="290" cy="195" r="5"/><circle cx="360" cy="236" r="5"/></g>
+<g class="acc"><path d="M60 48 L400 255"/></g><text x="240" y="290" class="hand sm" text-anchor="middle">magnitudo →</text><text x="300" y="120" class="hand sm acc-t">log₁₀ N</text></svg></figure>
+</div></section>
+
+<section class="chapter ch3" id="isi">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Isi</p>
+  <h2>Dari katalog ke peluang gempa besar</h2>
+  <p class="lead">Contoh memakai katalog simulasi 10 tahun dari bagian 2.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Hitung</div><div class="ds">Frekuensi</div></aside>
+    <div>
+      <h3>Hitung jumlah gempa per magnitudo</h3>
+      <p>Dalam 10 tahun simulasi: 53.214 gempa M3-an, 6.124 M4-an, 600 M5-an, 58 M6-an, dan hanya 4 di atas M7. Setiap kelas sekitar sepersepuluh kelas sebelumnya.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Kumulatif</div><div class="ds">N(≥M)</div></aside>
+    <div>
+      <h3>Hitung gempa dengan magnitudo minimal M</h3>
+      <p>N(≥M) = jumlah gempa per tahun yang magnitudonya M atau lebih. Grafik biasanya turun sangat curam sehingga gempa besar tidak terlihat.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg stat-t">Skala log</div><div class="ds">Logaritma</div></aside>
+    <div>
+      <h3>Pakai skala log, kurva jadi garis lurus</h3>
+      <p>Ambil log₁₀ dari N. Kurva yang curam berubah menjadi garis lurus. Garis lurus mudah dicocokkan dan mudah dibaca.</p><div class="eq">\[ \log_{10} N = a - bM \]</div>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg stat-t">Kemiringan b</div><div class="ds">Regresi</div></aside>
+    <div>
+      <h3>Ukur kemiringan garis</h3>
+      <p>b = 1 berarti setiap naik 1 magnitudo, gempa 10<sup>1</sup> = 10 kali lebih jarang. Wilayah dengan b lebih kecil punya porsi gempa besar yang lebih banyak. a menunjukkan seberapa aktif wilayah itu secara keseluruhan.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">05</div><div class="tg stat-t">Peluang</div><div class="ds">Poisson</div></aside>
+    <div>
+      <h3>Ubah menjadi peluang dalam setahun</h3>
+      <p>Garis memberi rata-rata λ gempa per tahun. Jika gempa besar dianggap acak (Poisson, seperti topik 14), peluang minimal satu dalam setahun adalah:</p><div class="eq">\[ P(\ge 1) = 1 - e^{-\lambda} \]</div>
+    </div>
+  </article>
+</div></section>
+
+<section class="band demo" id="demo"><div class="wrap">
+  <p class="eyebrow">Coba sendiri</p>
+  <h2>Jelajahi garis Gutenberg-Richter</h2>
+  <p class="lead">Atur seberapa aktif wilayahnya (a) dan kemiringannya (b), lalu pilih magnitudo dan rentang tahun. Angka ini untuk wilayah tiruan.</p>
+  <div class="g2"><div class="card"><canvas id="dC" width="560" height="340" aria-label="Garis Gutenberg-Richter di skala log"></canvas></div>
+<div class="card"><div class="ctrl col"><label>Aktivitas wilayah (a) <output id="aO"></output><input type="range" id="a" min="40" max="80" value="69"></label>
+<label>Kemiringan (b) <output id="bO"></output><input type="range" id="b" min="70" max="140" value="103"></label>
+<label>Magnitudo minimal <output id="mO"></output><input type="range" id="m" min="40" max="85" value="70"></label>
+<label>Dalam berapa tahun <output id="yO"></output><input type="range" id="y" min="1" max="50" value="1"></label></div>
+<div class="kv" id="dK"></div></div></div>
+</div></section>
+
+<section class="chapter ch4" id="kesimpulan">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Kesimpulan</p>
+  <h2>Sering atau jarang bisa dihitung, kapan tidak</h2>
+</section>
+<section class="band"><div class="wrap g3">
+  <div class="card"><h3>Intinya</h3><p>Jumlah gempa turun secara eksponensial terhadap magnitudo. Di skala log, polanya garis lurus log₁₀N = a − bM.</p></div>
+  <div class="card"><h3>Dari garis ke peluang</h3><p>Garis memberi laju per tahun, dan Poisson mengubahnya menjadi peluang dalam rentang waktu tertentu.</p></div>
+  <div class="card"><h3>Gempa kecil bukan pelepas tekanan</h3><p>Gempa M3 sepuluh ribu kali tidak menggantikan satu gempa M7, karena energinya jauh lebih kecil.</p></div>
+  <div class="card warn"><h3>Keterbatasannya</h3><p>Rumus ini tidak bisa menjawab kapan dan di mana. Gempa susulan berkelompok, dan katalog gempa kecil sering tidak lengkap.</p></div>
+</div></section>
+
+<section class="chapter ch5" id="aplikasi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Aplikasi</p>
+  <h2>Pola serupa di tempat lain</h2>
+</section>
+<section class="band"><div class="wrap">
+  <div class="g3">
+    <div class="card"><h3>🏗️ Bangunan tahan gempa</h3><p>Peluang guncangan besar dalam 50 tahun dipakai untuk standar bangunan.</p></div>
+    <div class="card"><h3>🛡️ Asuransi</h3><p>Premi asuransi gempa dihitung dari peluang kejadian besar.</p></div>
+    <div class="card"><h3>🌪️ Bencana lain</h3><p>Banjir dan longsor juga punya pola banyak kecil, sedikit besar.</p></div>
+    <div class="card"><h3>🌐 Internet</h3><p>Banyak situs kecil, sedikit situs raksasa: pola pangkat yang mirip.</p></div>
+    <div class="card"><h3>📈 Pasar saham</h3><p>Penurunan kecil sering, kejatuhan besar jarang tetapi tetap terjadi.</p></div>
+    <div class="card"><h3>🏙️ Kota</h3><p>Banyak kota kecil, sedikit kota besar (hukum Zipf).</p></div>
+  </div>
+  <h3 class="mt">Saat menerima notifikasi gempa</h3>
+  <ol class="tips">
+    <li>Gunakan sumber resmi seperti <b>BMKG</b>, bukan pesan berantai.</li>
+    <li>Waspadai pesan yang "meramal" tanggal gempa: tidak ada metode ilmiah yang bisa melakukannya.</li>
+    <li>Ketahui jalur evakuasi dan titik kumpul di rumah, sekolah, dan kantor.</li>
+    <li>Gempa kecil yang sering adalah pengingat untuk bersiap, bukan tanda pasti akan ada gempa besar.</li>
+  </ol>
+</div></section>
+
+<section class="band part-cta" id="cara-membuatnya"><div class="wrap g2">
+  <div>
+    <p class="eyebrow">Bagian 2 · Cara membuatnya</p>
+    <h2>Sudah paham cara kerjanya? Sekarang bangun sendiri.</h2>
+    <p class="lead">Buat versi sederhananya dengan Python, dari persiapan sampai hasil, lengkap dengan asumsi, keluaran asli, dan kode yang sudah diuji.</p>
+    <a class="btn pri" href="cara-membuatnya/">Buka cara membuatnya →</a>
+  </div>
+  <div class="card"><h3>Yang akan kamu bangun</h3><div class="flowchips"><span>katalog</span><i>→</i><span>N(≥M)</span><i>→</i><span>skala log</span><i>→</i><span>garis b</span><i>→</i><span>peluang</span></div><p class="mute small">Konsep inti: <b>Hukum Gutenberg-Richter: log₁₀N = a − bM</b></p></div>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../">← Kembali ke semua topik</a></p>
+      <p class="small">Gutenberg, B., &amp; Richter, C. F. (1944). Frequency of earthquakes in California. Bulletin of the Seismological Society of America. USGS: "Can you predict earthquakes?" Angka katalog dan peluang di halaman ini untuk wilayah simulasi.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/sv-common.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bagaimana Jam Pintar Tahu Kamu Sedang Jalan, Lari, atau Bersepeda? · StatVille</title>
+<meta name="description" content="Fitur sinyal gerak dan pohon keputusan (decision tree) di balik deteksi olahraga otomatis, dijelaskan dengan coretan pensil dan demo interaktif.">
+<link rel="icon" type="image/svg+xml" href="../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../" class="brand" aria-label="StatVille, ke beranda"><img src="../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../#topik" class="home-link">← Semua topik</a>
+  <div class="part-sw" role="group" aria-label="Bagian topik"><a href="./" class="on" aria-current="page">Cara kerjanya</a><a href="cara-membuatnya/">Cara membuatnya</a></div>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#konteks" data-nav>Konteks</a>
+  <a href="#isi" data-nav>Isi</a>
+  <a href="#demo" data-nav>Demo</a>
+  <a href="#kesimpulan" data-nav>Kesimpulan</a>
+  <a href="#aplikasi" data-nav>Aplikasi</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">StatVille · Topik 22 · Kesehatan dan fisiologi olahraga · Pohon keputusan</p>
+    <h1>Kamu belum menekan tombol apa pun, jam sudah tahu kamu <span class="hl">sedang lari</span>.</h1>
+    <p class="sub">Secara sederhana, jam pintar membaca gerakan pergelangan tangan puluhan kali per detik, meringkasnya menjadi beberapa angka, lalu menjawab serangkaian pertanyaan ya/tidak. Rangkaian pertanyaan itu disebut <b>pohon keputusan</b>.</p>
+    <a class="btn pri" href="#konteks">Bongkar caranya ↓</a>
+  </div>
+  <figure class="hero-fig" aria-label="Sketsa: jam tangan, gelombang sinyal, dan pohon keputusan bercabang">
+    <svg viewBox="0 0 560 420" class="sk draw"><g class="ink"><rect x="70" y="120" width="100" height="120" rx="24"/><path d="M95 120 V70 H145 V120 M95 240 V290 H145 V240"/></g>
+<g class="ink thin"><path d="M200 180 q15 -40 30 0 t30 0 t30 0 t30 0"/><rect x="360" y="60" width="110" height="40" rx="10"/><rect x="300" y="170" width="100" height="40" rx="10"/><rect x="430" y="170" width="100" height="40" rx="10"/><path d="M415 100 L350 170 M415 100 L480 170"/></g>
+<g class="acc"><rect x="300" y="280" width="100" height="40" rx="10"/><path d="M350 210 V280"/></g>
+<text x="415" y="87" class="hand sm" text-anchor="middle">variasi?</text><text x="350" y="197" class="hand sm" text-anchor="middle">detak?</text><text x="480" y="197" class="hand sm" text-anchor="middle">lari</text><text x="350" y="307" class="hand sm acc-t" text-anchor="middle">jalan</text></svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Angka kunci">
+  <div class="stat"><div class="n">50×</div><div class="l">per detik: frekuensi pembacaan sensor gerak di simulasi kita (50 Hz)</div><div class="src">Simulasi StatVille</div></div>
+  <div class="stat"><div class="n">3 tingkat</div><div class="l">pertanyaan ya/tidak sudah cukup untuk membedakan 4 aktivitas di bagian 2</div><div class="src">Simulasi StatVille</div></div>
+  <div class="stat"><div class="n">97,5%</div><div class="l">akurasi pohon keputusan pada data uji simulasi</div><div class="src">Simulasi StatVille</div></div>
+</section>
+
+<section class="chapter ch2" id="konteks">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Konteks</p>
+  <h2>Gerakan punya sidik jarinya sendiri</h2>
+  <p class="lead">Duduk hampir tanpa getaran. Jalan mengayun pelan sekitar 2 langkah per detik. Lari mengayun kuat dan cepat. Bersepeda menggoyang tangan sedikit, tetapi jantung berdetak kencang. Perbedaan ini bisa diukur.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div><h3>Masalah fisiologi olahraga</h3><p>Ilmu olahraga mengenal pola khas setiap aktivitas: frekuensi langkah, kekuatan ayunan, dan respons detak jantung. Jam pintar menerjemahkan pola itu menjadi <b>fitur</b> angka.</p>
+<p>Konsep yang dibahas: <b>ekstraksi fitur</b> dan <b>pohon keputusan</b> dengan indeks Gini.</p>
+<p class="note">Algoritma jam pintar setiap merek berbeda dan rahasia. Halaman ini menjelaskan prinsip umum secara sederhana.</p></div>
+  <figure class="card paper" aria-label="Sketsa: empat sinyal gerak dengan bentuk berbeda"><svg viewBox="0 0 460 300" class="sk draw">
+<g class="ink thin"><path d="M110 50 H430"/><path d="M110 120 q20 -20 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/><path d="M110 260 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0"/></g>
+<g class="acc"><path d="M110 190 q13 -50 26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0"/></g>
+<text x="20" y="57" class="hand sm">duduk</text><text x="20" y="127" class="hand sm">jalan</text><text x="20" y="197" class="hand sm acc-t">lari</text><text x="20" y="267" class="hand sm">sepeda</text></svg></figure>
+</div></section>
+
+<section class="chapter ch3" id="isi">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Isi</p>
+  <h2>Dari getaran ke label aktivitas</h2>
+  <p class="lead">Contoh memakai potongan sinyal 4 detik. Semua angka ilustrasi.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Sinyal</div><div class="ds">Data mentah</div></aside>
+    <div>
+      <h3>Baca akselerometer 50 kali per detik</h3>
+      <p>Dalam 4 detik ada 200 angka percepatan. Angka mentah ini terlalu banyak dan terlalu acak untuk langsung dibandingkan.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Fitur</div><div class="ds">Ringkasan</div></aside>
+    <div>
+      <h3>Ringkas menjadi beberapa fitur</h3>
+      <p><b>Variasi</b> (simpangan baku) mengukur kekuatan ayunan. <b>Frekuensi dominan</b> dicari dengan transformasi Fourier (FFT) dan menunjukkan langkah per detik. <b>Detak jantung</b> dari sensor optik di bawah jam.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg ml-t">Pertanyaan</div><div class="ds">Pohon keputusan</div></aside>
+    <div>
+      <h3>Susun pertanyaan ya/tidak</h3>
+      <p>Pohon keputusan memilih satu fitur dan satu batas, misalnya "variasi ≤ 0,11?". Jika ya, kemungkinan besar duduk. Jika tidak, ajukan pertanyaan berikutnya.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg stat-t">Gini</div><div class="ds">Kemurnian</div></aside>
+    <div>
+      <h3>Pilih pertanyaan yang paling memisahkan</h3>
+      <p>Pertanyaan terbaik menghasilkan kelompok yang paling "murni" (isinya satu aktivitas saja). Kemurnian diukur dengan <b>indeks Gini</b>: 0 berarti murni sempurna.</p><div class="eq">\[ \text{Gini} = 1 - \sum_{k} p_k^2 \]</div>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">05</div><div class="tg ml-t">Label</div><div class="ds">Prediksi</div></aside>
+    <div>
+      <h3>Ikuti cabang sampai daun</h3>
+      <p>Data baru menyusuri pohon dari atas sampai daun, dan daun memberi label. Aturan yang dipelajari di bagian 2: variasi kecil → duduk; variasi besar → lari; di antaranya, detak ≤ 108 → jalan, selebihnya sepeda.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="band demo" id="demo"><div class="wrap">
+  <p class="eyebrow">Coba sendiri</p>
+  <h2>Jadi pohon keputusan</h2>
+  <p class="lead">Geser fitur gerakanmu dan lihat cabang mana yang dilalui. Pohon ini memakai aturan yang dipelajari di bagian 2.</p>
+  <div class="g2"><div class="card"><svg viewBox="0 0 560 380" class="sk" id="tree" aria-label="Pohon keputusan aktivitas">
+<g class="ink thin"><path id="e1" d="M280 70 L130 150"/><path id="e2" d="M280 70 L420 150"/><path id="e3" d="M420 190 L300 260"/><path id="e4" d="M420 190 L500 260"/><path id="e5" d="M300 300 L210 340"/><path id="e6" d="M300 300 L390 340"/></g>
+<g class="tree-n" id="n0"><rect x="190" y="30" width="180" height="40" rx="10" fill="#fff" stroke="#3A3A3A" stroke-width="2"/><text x="280" y="57" class="hand sm" text-anchor="middle">variasi ≤ 0,11?</text></g>
+<g class="tree-n" id="nD"><rect x="70" y="150" width="120" height="40" rx="10" fill="#fff" stroke="#3A3A3A" stroke-width="2"/><text x="130" y="177" class="hand sm" text-anchor="middle">🪑 duduk</text></g>
+<g class="tree-n" id="n1"><rect x="330" y="150" width="180" height="40" rx="10" fill="#fff" stroke="#3A3A3A" stroke-width="2"/><text x="420" y="177" class="hand sm" text-anchor="middle">variasi ≤ 0,44?</text></g>
+<g class="tree-n" id="nL"><rect x="450" y="260" width="100" height="40" rx="10" fill="#fff" stroke="#3A3A3A" stroke-width="2"/><text x="500" y="287" class="hand sm" text-anchor="middle">🏃 lari</text></g>
+<g class="tree-n" id="n2"><rect x="215" y="260" width="170" height="40" rx="10" fill="#fff" stroke="#3A3A3A" stroke-width="2"/><text x="300" y="287" class="hand sm" text-anchor="middle">detak ≤ 108?</text></g>
+<g class="tree-n" id="nJ"><rect x="150" y="320" width="120" height="40" rx="10" fill="#fff" stroke="#3A3A3A" stroke-width="2"/><text x="210" y="347" class="hand sm" text-anchor="middle">🚶 jalan</text></g>
+<g class="tree-n" id="nS"><rect x="330" y="320" width="120" height="40" rx="10" fill="#fff" stroke="#3A3A3A" stroke-width="2"/><text x="390" y="347" class="hand sm" text-anchor="middle">🚴 sepeda</text></g>
+<text x="190" y="110" class="hand sm">ya</text><text x="360" y="110" class="hand sm">tidak</text><text x="335" y="225" class="hand sm">ya</text><text x="470" y="225" class="hand sm">tidak</text><text x="230" y="325" class="hand sm">ya</text><text x="355" y="325" class="hand sm">tidak</text></svg></div>
+<div class="card"><div class="ctrl col"><label>Variasi gerak (kekuatan ayunan) <output id="vO"></output><input type="range" id="v" min="2" max="100" value="26"></label>
+<label>Detak jantung (bpm) <output id="hO"></output><input type="range" id="h" min="55" max="185" value="95"></label></div>
+<div class="verdict hm"><div class="n" id="dvn">–</div><div id="dvt"></div></div></div></div>
+</div></section>
+
+<section class="chapter ch4" id="kesimpulan">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Kesimpulan</p>
+  <h2>Pohon keputusan: aturan yang bisa dibaca</h2>
+</section>
+<section class="band"><div class="wrap g3">
+  <div class="card"><h3>Intinya</h3><p>Sinyal mentah diringkas jadi fitur, lalu pohon keputusan mengajukan pertanyaan ya/tidak sampai tiba di label.</p></div>
+  <div class="card"><h3>Mudah dijelaskan</h3><p>Berbeda dengan banyak model lain, aturan pohon bisa dibaca dan diperiksa manusia.</p></div>
+  <div class="card"><h3>Fitur lebih penting dari model</h3><p>Tanpa fitur yang tepat (variasi, frekuensi, detak), model secanggih apa pun kesulitan.</p></div>
+  <div class="card warn"><h3>Keterbatasannya</h3><p>Satu pohon mudah keliru di perbatasan (jalan vs sepeda) dan rawan menghafal jika terlalu dalam. Topik 28 menggabungkan ratusan pohon.</p></div>
+</div></section>
+
+<section class="chapter ch5" id="aplikasi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Aplikasi</p>
+  <h2>Pohon keputusan di tempat lain</h2>
+</section>
+<section class="band"><div class="wrap">
+  <div class="g3">
+    <div class="card"><h3>🩺 Triase</h3><p>Pertanyaan bertingkat untuk menentukan pasien mana yang ditangani lebih dulu.</p></div>
+    <div class="card"><h3>🏦 Kredit</h3><p>Aturan sederhana untuk menyaring pengajuan pinjaman.</p></div>
+    <div class="card"><h3>📞 Layanan pelanggan</h3><p>Menu "tekan 1 untuk…" adalah pohon keputusan.</p></div>
+    <div class="card"><h3>🌱 Pertanian</h3><p>Menentukan jenis hama dari gejala daun.</p></div>
+    <div class="card"><h3>🎮 Game</h3><p>Karakter komputer memilih aksi dari kondisi permainan.</p></div>
+    <div class="card"><h3>📧 Email</h3><p>Aturan filter otomatis di kotak masuk.</p></div>
+  </div>
+  <h3 class="mt">Agar data olahragamu akurat</h3>
+  <ol class="tips">
+    <li>Pakai jam cukup rapat di pergelangan agar sensor detak membaca dengan baik.</li>
+    <li>Koreksi label jika jam salah menebak; sebagian aplikasi belajar dari koreksimu.</li>
+    <li>Untuk olahraga yang tangannya diam (sepeda statis), mulai sesi secara manual.</li>
+    <li>Anggap kalori dan zona detak sebagai perkiraan.</li>
+  </ol>
+</div></section>
+
+<section class="band part-cta" id="cara-membuatnya"><div class="wrap g2">
+  <div>
+    <p class="eyebrow">Bagian 2 · Cara membuatnya</p>
+    <h2>Sudah paham cara kerjanya? Sekarang bangun sendiri.</h2>
+    <p class="lead">Buat versi sederhananya dengan Python, dari persiapan sampai hasil, lengkap dengan asumsi, keluaran asli, dan kode yang sudah diuji.</p>
+    <a class="btn pri" href="cara-membuatnya/">Buka cara membuatnya →</a>
+  </div>
+  <div class="card"><h3>Yang akan kamu bangun</h3><div class="flowchips"><span>sinyal</span><i>→</i><span>fitur + FFT</span><i>→</i><span>pohon keputusan</span><i>→</i><span>aktivitas</span></div><p class="mute small">Konsep inti: <b>Ekstraksi fitur + decision tree (indeks Gini)</b></p></div>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../">← Kembali ke semua topik</a></p>
+      <p class="small">Pohon keputusan dan indeks Gini: Breiman dkk. (1984), Classification and Regression Trees. Sinyal dan akurasi di halaman ini berasal dari simulasi bagian 2, bukan jam merek tertentu.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/sv-common.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

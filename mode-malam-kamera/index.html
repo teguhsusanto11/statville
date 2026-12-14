@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bagaimana Mode Malam Kamera HP Membuat Foto Gelap Jadi Jernih? · StatVille</title>
+<meta name="description" content="Rata-rata banyak frame (noise turun σ/√n) dan median di balik mode malam kamera HP, dijelaskan dengan coretan pensil dan demo interaktif.">
+<link rel="icon" type="image/svg+xml" href="../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../" class="brand" aria-label="StatVille, ke beranda"><img src="../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../#topik" class="home-link">← Semua topik</a>
+  <div class="part-sw" role="group" aria-label="Bagian topik"><a href="./" class="on" aria-current="page">Cara kerjanya</a><a href="cara-membuatnya/">Cara membuatnya</a></div>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#konteks" data-nav>Konteks</a>
+  <a href="#isi" data-nav>Isi</a>
+  <a href="#demo" data-nav>Demo</a>
+  <a href="#kesimpulan" data-nav>Kesimpulan</a>
+  <a href="#aplikasi" data-nav>Aplikasi</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">StatVille · Topik 17 · Optik dan fotografi · Rata-rata dan σ/√n</p>
+    <h1>"Tahan diam 3 detik." Sebenarnya HP-mu sedang <span class="hl">menghitung rata-rata</span>.</h1>
+    <p class="sub">Foto malam penuh bintik karena sensor menangkap sedikit cahaya. Secara sederhana, mode malam mengambil <b>banyak foto sekaligus</b> lalu merata-ratakannya. Noise yang acak saling meniadakan, pemandangan yang tetap justru makin jelas.</p>
+    <a class="btn pri" href="#konteks">Bongkar caranya ↓</a>
+  </div>
+  <figure class="hero-fig" aria-label="Sketsa: tumpukan foto berbintik menjadi satu foto jernih">
+    <svg viewBox="0 0 560 420" class="sk draw"><g class="ink thin"><rect x="60" y="90" width="170" height="130" rx="8"/><rect x="75" y="105" width="170" height="130" rx="8"/><rect x="90" y="120" width="170" height="130" rx="8"/>
+<circle cx="120" cy="160" r="2"/><circle cx="160" cy="190" r="2"/><circle cx="200" cy="150" r="2"/><circle cx="140" cy="220" r="2"/><circle cx="230" cy="210" r="2"/><circle cx="185" cy="230" r="2"/></g>
+<g class="ink"><rect x="340" y="110" width="180" height="140" rx="8"/><path d="M360 250 V190 H390 V250 M400 250 V160 H430 V250 M440 250 V200 H470 V250"/></g>
+<g class="acc"><path d="M280 180 H 325"/><circle cx="500" cy="135" r="10"/></g>
+<text x="160" y="290" class="hand" text-anchor="middle">64 frame</text><text x="430" y="290" class="hand acc-t" text-anchor="middle">rata-rata</text></svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Angka kunci">
+  <div class="stat"><div class="n">½</div><div class="l">noise yang tersisa jika 4 frame dirata-ratakan, karena turun sebesar <b>1/√n</b></div><div class="src">Sifat rata-rata sampel</div></div>
+  <div class="stat"><div class="n">¼</div><div class="l">noise yang tersisa dengan 16 frame; makin banyak frame makin jernih, tapi makin lama</div><div class="src">Sifat rata-rata sampel</div></div>
+  <div class="stat"><div class="n">25 → 3,4</div><div class="l">noise 1 frame dibanding 64 frame dirata-ratakan di simulasi bagian 2</div><div class="src">Simulasi StatVille</div></div>
+</section>
+
+<section class="chapter ch2" id="konteks">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Konteks</p>
+  <h2>Gelap berarti sedikit cahaya, sedikit cahaya berarti berisik</h2>
+  <p class="lead">Sensor kamera menghitung partikel cahaya (foton) di setiap piksel. Di tempat gelap jumlahnya sedikit dan sangat acak, sehingga piksel yang seharusnya sama terang terlihat berbeda-beda. Itulah noise.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div><h3>Masalah optik dan fotografi</h3><p>Fotografer biasa memakai tripod dan membuka rana lama. HP tidak punya tripod, jadi ia mengambil banyak foto singkat lalu menggabungkannya. Ini persis ide statistika: <b>rata-rata banyak pengukuran lebih tepat daripada satu pengukuran</b>.</p>
+<p>Konsep yang dibahas: rata-rata, <b>σ/√n</b>, dan median.</p>
+<p class="note">Mode malam sungguhan juga menyejajarkan frame dan memakai model AI. Halaman ini menjelaskan prinsip umum secara sederhana.</p></div>
+  <figure class="card paper" aria-label="Sketsa: satu piksel diukur berkali-kali, nilainya menyebar di sekitar nilai asli"><svg viewBox="0 0 460 300" class="sk draw">
+<g class="ink thin"><path d="M40 250 H420"/><circle cx="120" cy="120" r="5"/><circle cx="180" cy="200" r="5"/><circle cx="240" cy="90" r="5"/><circle cx="300" cy="170" r="5"/><circle cx="360" cy="130" r="5"/><circle cx="90" cy="180" r="5"/></g>
+<g class="acc"><path d="M50 150 H 410" stroke-dasharray="10 8"/></g><text x="400" y="140" class="hand sm acc-t" text-anchor="end">nilai asli</text><text x="230" y="285" class="hand sm" text-anchor="middle">frame ke-1, 2, 3 …</text></svg></figure>
+</div></section>
+
+<section class="chapter ch3" id="isi">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Isi</p>
+  <h2>Dari satu foto berisik ke foto jernih</h2>
+  <p class="lead">Contoh: satu piksel jendela yang kecerahan aslinya 90, diambil berkali-kali.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Foto</div><div class="ds">Pengukuran</div></aside>
+    <div>
+      <h3>Setiap foto adalah pengukuran berisik</h3>
+      <p>Gambar hanyalah tabel angka kecerahan. Di tempat gelap, setiap piksel = nilai asli + noise acak. Satu foto bisa memberi 72 untuk piksel jendela, foto berikutnya 110.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Banyak frame</div><div class="ds">Sampel</div></aside>
+    <div>
+      <h3>Ambil banyak frame berturut-turut</h3>
+      <p>Saat kamu diminta diam, HP mengambil puluhan frame singkat. Pemandangannya sama di setiap frame, noise-nya berbeda.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg stat-t">Rata-rata</div><div class="ds">σ/√n</div></aside>
+    <div>
+      <h3>Rata-ratakan setiap piksel</h3>
+      <p>Noise yang acak kadang positif kadang negatif, sehingga saling meniadakan. Sebaran rata-rata menyempit sebesar akar jumlah frame.</p><div class="eq">\[ \sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}} \]</div><p>Butuh 4 frame untuk memotong noise jadi setengah, dan 16 frame untuk jadi seperempat.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg stat-t">Median</div><div class="ds">Tahan pencilan</div></aside>
+    <div>
+      <h3>Median membuang lampu yang lewat</h3>
+      <p>Jika satu frame terkena lampu motor lewat, rata-rata ikut tercemar. <b>Median</b> (nilai tengah) mengabaikan nilai ekstrem itu, mirip median gaji yang tidak terpengaruh satu orang superkaya.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">05</div><div class="tg ml-t">Hasil</div><div class="ds">Kejernihan</div></aside>
+    <div>
+      <h3>Ukur kejernihan dengan PSNR</h3>
+      <p>PSNR (peak signal-to-noise ratio) mengukur seberapa dekat gambar dengan aslinya, dalam desibel. Di simulasi bagian 2, 1 frame memberi 20,1 dB, 16 frame dirata-ratakan 29,6 dB, dan median 16 frame 30,5 dB.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="band demo" id="demo"><div class="wrap">
+  <p class="eyebrow">Coba sendiri</p>
+  <h2>Jadi kamera HP</h2>
+  <p class="lead">Atur jumlah frame dan cara menggabungkannya. Satu frame terkena lampu motor lewat (garis terang). Perhatikan angka noise.</p>
+  <div class="g2"><div class="card"><canvas id="dC" width="560" height="420" aria-label="Foto malam hasil gabungan frame"></canvas></div>
+<div class="card"><div class="ctrl col"><label>Jumlah frame <output id="nO"></output><input type="range" id="n" min="0" max="6" value="0"></label></div>
+<div class="ctrl"><button class="btn pri" id="mMean">Rata-rata</button><button class="btn" id="mMed">Median</button></div>
+<div class="kv" id="dK"></div><p class="small mute">Teori: noise rata-rata = 25/√n. Lampu motor muncul di frame ke-2.</p></div></div>
+</div></section>
+
+<section class="chapter ch4" id="kesimpulan">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Kesimpulan</p>
+  <h2>Banyak pengukuran mengalahkan satu pengukuran</h2>
+</section>
+<section class="band"><div class="wrap g3">
+  <div class="card"><h3>Intinya</h3><p>Rata-rata n pengukuran yang berisik acak mengurangi noise sebesar √n. Itulah alasan HP memintamu diam.</p></div>
+  <div class="card"><h3>√n itu mahal</h3><p>Untuk noise setengahnya butuh 4× frame, seperempatnya 16×. Makin lama memotret, makin besar risiko goyang.</p></div>
+  <div class="card"><h3>Median untuk pencilan</h3><p>Lampu kendaraan atau orang lewat hanya ada di sedikit frame, sehingga median membuangnya.</p></div>
+  <div class="card warn"><h3>Keterbatasannya</h3><p>Objek yang bergerak membuat bayangan ganda, dan noise yang sama di setiap frame tidak bisa dihilangkan dengan rata-rata.</p></div>
+</div></section>
+
+<section class="chapter ch5" id="aplikasi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Aplikasi</p>
+  <h2>Rata-rata banyak pengukuran di tempat lain</h2>
+</section>
+<section class="band"><div class="wrap">
+  <div class="g3">
+    <div class="card"><h3>🔭 Astronomi</h3><p>Ratusan foto langit ditumpuk untuk melihat galaksi redup.</p></div>
+    <div class="card"><h3>🩺 Medis</h3><p>MRI dan USG merata-ratakan banyak sinyal untuk gambar yang jelas.</p></div>
+    <div class="card"><h3>🗳️ Survei</h3><p>Rata-rata banyak responden lebih stabil daripada satu orang (topik 04).</p></div>
+    <div class="card"><h3>⚖️ Timbangan lab</h3><p>Menimbang berkali-kali lalu mengambil rata-rata.</p></div>
+    <div class="card"><h3>🎧 Audio</h3><p>Peredam bising menggabungkan banyak mikrofon.</p></div>
+    <div class="card"><h3>🌡️ Suhu</h3><p>Stasiun cuaca merata-ratakan pengukuran per menit.</p></div>
+  </div>
+  <h3 class="mt">Supaya foto malammu jernih</h3>
+  <ol class="tips">
+    <li>Tahan HP sediam mungkin, atau sandarkan ke benda.</li>
+    <li>Minta objek manusia juga diam selama hitungan.</li>
+    <li>Bersihkan lensa; noda membuat cahaya lampu melebar.</li>
+    <li>Hindari zoom digital di tempat gelap karena memperbesar noise.</li>
+  </ol>
+</div></section>
+
+<section class="band part-cta" id="cara-membuatnya"><div class="wrap g2">
+  <div>
+    <p class="eyebrow">Bagian 2 · Cara membuatnya</p>
+    <h2>Sudah paham cara kerjanya? Sekarang bangun sendiri.</h2>
+    <p class="lead">Buat versi sederhananya dengan Python, dari persiapan sampai hasil, lengkap dengan asumsi, keluaran asli, dan kode yang sudah diuji.</p>
+    <a class="btn pri" href="cara-membuatnya/">Buka cara membuatnya →</a>
+  </div>
+  <div class="card"><h3>Yang akan kamu bangun</h3><div class="flowchips"><span>1 frame berisik</span><i>→</i><span>64 frame</span><i>→</i><span>rata-rata</span><i>→</i><span>median</span><i>→</i><span>jernih</span></div><p class="mute small">Konsep inti: <b>Rata-rata banyak pengukuran: noise turun σ/√n, median tahan pencilan</b></p></div>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../">← Kembali ke semua topik</a></p>
+      <p class="small">Prinsip σ/√n berasal dari sifat rata-rata sampel yang saling bebas. Gambar dan noise di halaman ini adalah simulasi, bukan algoritma kamera merek tertentu.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/sv-common.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

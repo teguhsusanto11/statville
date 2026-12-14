@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bagaimana Aplikasi Pengenal Lagu Tahu Judul Lagu dalam 5 Detik? · StatVille</title>
+<meta name="description" content="Transformasi Fourier, spektrogram, dan sidik jari audio di balik aplikasi pengenal lagu, dijelaskan dengan coretan pensil dan demo interaktif.">
+<link rel="icon" type="image/svg+xml" href="../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../" class="brand" aria-label="StatVille, ke beranda"><img src="../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../#topik" class="home-link">← Semua topik</a>
+  <div class="part-sw" role="group" aria-label="Bagian topik"><a href="./" class="on" aria-current="page">Cara kerjanya</a><a href="cara-membuatnya/">Cara membuatnya</a></div>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#konteks" data-nav>Konteks</a>
+  <a href="#isi" data-nav>Isi</a>
+  <a href="#demo" data-nav>Demo</a>
+  <a href="#kesimpulan" data-nav>Kesimpulan</a>
+  <a href="#aplikasi" data-nav>Aplikasi</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">StatVille · Topik 27 · Fisika (gelombang dan bunyi) · Fourier dan sidik jari audio</p>
+    <h1>Kafe ramai, musiknya pelan. Lima detik kemudian: <span class="hl">judul lagunya muncul</span>.</h1>
+    <p class="sub">Secara sederhana, aplikasi pengenal lagu tidak "mendengarkan" seperti kita. Ia memecah suara menjadi frekuensi dengan <b>transformasi Fourier</b>, mengambil puncak-puncak terkuatnya sebagai <b>sidik jari</b>, lalu mencocokkannya dengan jutaan sidik jari di database.</p>
+    <a class="btn pri" href="#konteks">Bongkar caranya ↓</a>
+  </div>
+  <figure class="hero-fig" aria-label="Sketsa: gelombang suara, spektrogram dengan bintang puncak, dan kaca pembesar">
+    <svg viewBox="0 0 560 420" class="sk draw"><g class="ink"><path d="M40 120 q15 -60 30 0 t30 0 t30 0 q15 -30 30 0 t30 0 t30 0"/></g>
+<g class="ink thin"><rect x="260" y="180" width="260" height="190" rx="8"/><path d="M260 230 H520 M260 280 H520 M260 330 H520 M310 180 V370 M360 180 V370 M410 180 V370 M460 180 V370"/></g>
+<g class="acc"><path d="M285 300 l6 -10 l6 10 l-12 -6 h12 z M335 250 l6 -10 l6 10 l-12 -6 h12 z M385 320 l6 -10 l6 10 l-12 -6 h12 z M435 210 l6 -10 l6 10 l-12 -6 h12 z M485 270 l6 -10 l6 10 l-12 -6 h12 z"/><path d="M291 296 L341 246 L391 316 L441 206 L491 266" stroke-dasharray="6 5"/></g>
+<text x="130" y="200" class="hand">suara</text><text x="390" y="165" class="hand acc-t" text-anchor="middle">sidik jari</text></svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Angka kunci">
+  <div class="stat"><div class="n">2003</div><div class="l">tahun algoritma sidik jari audio Shazam dipublikasikan oleh Avery Wang</div><div class="src">Wang, ISMIR 2003</div></div>
+  <div class="stat"><div class="n">20-20.000 Hz</div><div class="l">rentang frekuensi yang bisa didengar manusia; Fourier memecah suara ke frekuensi-frekuensi ini</div><div class="src">Fisika bunyi</div></div>
+  <div class="stat"><div class="n">411 vs ≤ 69</div><div class="l">sidik jari yang cocok untuk lagu yang benar vs lagu lain di simulasi bagian 2, meski bising lebih keras dari lagunya</div><div class="src">Simulasi StatVille</div></div>
+</section>
+
+<section class="chapter ch2" id="konteks">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Konteks</p>
+  <h2>Setiap lagu punya pola frekuensi yang unik</h2>
+  <p class="lead">Suara adalah gelombang tekanan udara. Gelombang yang rumit sebenarnya gabungan banyak gelombang sederhana dengan frekuensi berbeda. Transformasi Fourier membongkar gabungan itu, dan pola frekuensi sepanjang waktu adalah ciri khas sebuah lagu.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div><h3>Masalah fisika bunyi</h3><p>Nada A memiliki frekuensi 440 Hz, nada C tinggi sekitar 523 Hz. Lagu adalah deretan nada yang berubah setiap saat. <b>Spektrogram</b> menggambarkan frekuensi mana yang kuat di setiap potongan waktu.</p>
+<p>Konsep yang dibahas: intuisi <b>transformasi Fourier</b>, spektrogram, dan <b>sidik jari pasangan puncak</b>.</p>
+<p class="note">Algoritma aplikasi pengenal lagu sungguhan jauh lebih lengkap. Halaman ini menjelaskan prinsip umum secara sederhana.</p></div>
+  <figure class="card paper" aria-label="Sketsa: gelombang rumit dipecah menjadi dua gelombang sederhana"><svg viewBox="0 0 460 300" class="sk draw">
+<g class="ink"><path d="M30 70 q12 -40 25 0 q8 20 16 0 q12 -40 25 0 q8 20 16 0 q12 -40 25 0 q8 20 16 0 q12 -40 25 0 q8 20 16 0 q12 -40 25 0 q8 20 16 0"/></g>
+<g class="ink thin"><path d="M30 170 q20 -40 41 0 t41 0 t41 0 t41 0 t41 0"/></g><g class="acc"><path d="M30 250 q10 -20 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/></g>
+<text x="300" y="75" class="hand sm">suara gabungan</text><text x="300" y="175" class="hand sm">= nada rendah</text><text x="300" y="255" class="hand sm acc-t">+ nada tinggi</text></svg></figure>
+</div></section>
+
+<section class="chapter ch3" id="isi">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Isi</p>
+  <h2>Dari rekaman bising ke judul lagu</h2>
+  <p class="lead">Contoh: kamu merekam 5 detik di kafe yang ramai.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Gelombang</div><div class="ds">Sampel</div></aside>
+    <div>
+      <h3>Rekam suara sebagai deretan angka</h3>
+      <p>Mikrofon mengukur tekanan udara ribuan kali per detik. Hasilnya deretan angka naik turun, ditambah bising kafe.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Fourier</div><div class="ds">Frekuensi</div></aside>
+    <div>
+      <h3>Pecah setiap potongan menjadi frekuensi</h3>
+      <p>Transformasi Fourier menjawab: seberapa kuat setiap frekuensi di potongan suara ini? Bising tersebar di semua frekuensi, sedangkan nada lagu menumpuk di frekuensi tertentu sehingga muncul sebagai <b>puncak</b>.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg stat-t">Puncak</div><div class="ds">Bertahan dari bising</div></aside>
+    <div>
+      <h3>Ambil puncak terkuat</h3>
+      <p>Spektrogram dipindai dan hanya puncak terkuat yang disimpan. Puncak ini tetap terlihat meski ada orang mengobrol, karena energinya terkonsentrasi.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg ml-t">Sidik jari</div><div class="ds">Hash</div></aside>
+    <div>
+      <h3>Pasangkan puncak menjadi sidik jari</h3>
+      <p>Setiap puncak dipasangkan dengan beberapa puncak sesudahnya: (frekuensi 1, frekuensi 2, jarak waktu). Pasangan ini disebut hash dan sangat khas untuk satu lagu.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">05</div><div class="tg ml-t">Cocokkan</div><div class="ds">Konsistensi waktu</div></aside>
+    <div>
+      <h3>Cari lagu yang hash-nya cocok secara berurutan</h3>
+      <p>Hash rekaman dicari di database. Lagu yang benar tidak hanya punya banyak hash cocok, tetapi semuanya dengan <b>selisih waktu yang sama</b> (rekamanmu dimulai di detik tertentu lagu itu). Kecocokan kebetulan tersebar acak.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="band demo" id="demo"><div class="wrap">
+  <p class="eyebrow">Coba sendiri</p>
+  <h2>Lihat Fourier bekerja</h2>
+  <p class="lead">Suara di bawah adalah gabungan dua nada ditambah bising. Fourier (grafik kanan) tetap menemukan kedua nada sebagai puncak, bahkan saat gelombangnya terlihat berantakan.</p>
+  <div class="g2"><div class="card"><canvas id="wC" width="560" height="220" aria-label="Gelombang suara"></canvas><canvas id="fC" width="560" height="240" aria-label="Spektrum frekuensi" style="margin-top:12px"></canvas></div>
+<div class="card"><div class="ctrl col"><label>Nada 1 (Hz) <output id="aO"></output><input type="range" id="a" min="100" max="900" value="440"></label>
+<label>Nada 2 (Hz) <output id="bO"></output><input type="range" id="b" min="100" max="900" value="660"></label>
+<label>Bising kafe <output id="nO"></output><input type="range" id="n" min="0" max="300" value="100"></label></div>
+<div class="kv" id="dK"></div></div></div>
+</div></section>
+
+<section class="chapter ch4" id="kesimpulan">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Kesimpulan</p>
+  <h2>Puncak frekuensi adalah sidik jari lagu</h2>
+</section>
+<section class="band"><div class="wrap g3">
+  <div class="card"><h3>Intinya</h3><p>Fourier mengubah suara menjadi frekuensi, puncak terkuat dijadikan sidik jari, dan lagu dikenali dari sidik jari yang cocok dengan selisih waktu konsisten.</p></div>
+  <div class="card"><h3>Tahan bising</h3><p>Bising tersebar di semua frekuensi, sedangkan nada lagu terkumpul di puncak.</p></div>
+  <div class="card"><h3>Cepat karena hash</h3><p>Mencari hash di database jauh lebih cepat daripada membandingkan rekaman detik demi detik.</p></div>
+  <div class="card warn"><h3>Keterbatasannya</h3><p>Versi live, cover, atau lagu yang dipercepat menggeser puncak dan selisih waktu sehingga sering gagal dikenali. Menyenandungkan lagu butuh metode lain.</p></div>
+</div></section>
+
+<section class="chapter ch5" id="aplikasi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Aplikasi</p>
+  <h2>Transformasi Fourier di tempat lain</h2>
+</section>
+<section class="band"><div class="wrap">
+  <div class="g3">
+    <div class="card"><h3>🎚️ Equalizer</h3><p>Menaikkan bass atau treble adalah mengatur frekuensi.</p></div>
+    <div class="card"><h3>🗜️ MP3 dan JPEG</h3><p>Kompresi membuang frekuensi yang hampir tidak terdengar atau terlihat.</p></div>
+    <div class="card"><h3>🩺 Medis</h3><p>EKG dan MRI memakai analisis frekuensi.</p></div>
+    <div class="card"><h3>⌚ Jam pintar</h3><p>Frekuensi langkah kaki dicari dengan FFT (topik 22).</p></div>
+    <div class="card"><h3>📡 Sinyal HP</h3><p>Wi-Fi dan 4G membagi data ke banyak frekuensi.</p></div>
+    <div class="card"><h3>🌋 Gempa</h3><p>Seismograf dianalisis frekuensinya untuk mengenali jenis getaran.</p></div>
+  </div>
+  <h3 class="mt">Agar lagu cepat dikenali</h3>
+  <ol class="tips">
+    <li>Dekatkan HP ke sumber suara, jauhkan dari orang yang mengobrol.</li>
+    <li>Rekam bagian lagu yang instrumennya jelas, bukan jeda sunyi.</li>
+    <li>Jika gagal, coba lagi di bagian lain lagu.</li>
+    <li>Ingat bahwa aplikasi mengirim potongan sidik jari rekamanmu ke server.</li>
+  </ol>
+</div></section>
+
+<section class="band part-cta" id="cara-membuatnya"><div class="wrap g2">
+  <div>
+    <p class="eyebrow">Bagian 2 · Cara membuatnya</p>
+    <h2>Sudah paham cara kerjanya? Sekarang bangun sendiri.</h2>
+    <p class="lead">Buat versi sederhananya dengan Python, dari persiapan sampai hasil, lengkap dengan asumsi, keluaran asli, dan kode yang sudah diuji.</p>
+    <a class="btn pri" href="cara-membuatnya/">Buka cara membuatnya →</a>
+  </div>
+  <div class="card"><h3>Yang akan kamu bangun</h3><div class="flowchips"><span>gelombang</span><i>→</i><span>Fourier</span><i>→</i><span>puncak</span><i>→</i><span>sidik jari</span><i>→</i><span>cocokkan</span></div><p class="mute small">Konsep inti: <b>Transformasi Fourier, spektrogram, sidik jari pasangan puncak</b></p></div>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../">← Kembali ke semua topik</a></p>
+      <p class="small">Wang, A. (2003). An industrial-strength audio search algorithm. ISMIR. Fourier, J. (1822). Théorie analytique de la chaleur. Lagu dan bising di halaman ini disintesis.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/sv-common.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

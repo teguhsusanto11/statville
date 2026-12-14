@@ -6,7 +6,7 @@ Situs edukasi statistika dan AI bergaya coretan pensil. Setiap topik membongkar 
 Situs statis tanpa build. Buka `index.html` di browser, atau lewat GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
 
 ## Struktur
-- `index.html` · beranda dengan 12 kartu topik dan filter
+- `index.html` · beranda dengan 30 kartu topik dan filter
 - `assets/` · `style.css`, `sv-common.js` (utilitas bersama), `sv-build.js` (tombol salin kode), logo, favicon
 - Satu folder per topik, dengan dua bagian yang saling bertaut:
   - Bagian 1, cara kerjanya: `index.html` (Hook → Konteks → Isi → Demo → Kesimpulan → Aplikasi) dan `app.js` (demo interaktif)
@@ -24,3 +24,21 @@ Situs statis tanpa build. Buka `index.html` di browser, atau lewat GitHub Pages 
   10. `maps-regresi/` · regresi linear
   11. `uji-ab-tiktok/` · uji A/B dan p-value
   12. `ai-gambar-difusi/` · model difusi
+  13. `keranjang-belanja-asosiasi/` · Aturan asosiasi: support, confidence, lift (ilmu pemasaran)
+  14. `tarif-ojol-poisson/` · Distribusi Poisson dan peluang kekurangan driver (riset operasi)
+  15. `gempa-gutenberg-richter/` · Hukum Gutenberg-Richter: log₁₀N = a − bM (geofisika)
+  16. `gps-filter-kalman/` · Filter Kalman: tebak, timbang (Kalman gain), perbarui (fisika dan geodesi)
+  17. `mode-malam-kamera/` · Rata-rata banyak pengukuran: noise turun σ/√n, median tahan pencilan (optik dan fotografi)
+  18. `aplikasi-tidur-hmm/` · Hidden Markov Model + algoritma Viterbi (neurosains (ilmu tidur))
+  19. `peta-banjir-kde/` · Kernel density estimation (KDE) dan bandwidth (geografi)
+  20. `detektor-teks-ai/` · Stilometri, regresi logistik, false positive rate (ilmu sastra (stilometri))
+  21. `autocorrect-keyboard/` · Jarak edit (Levenshtein) + frekuensi kata + letak tombol (linguistik)
+  22. `jam-pintar-pohon-keputusan/` · Ekstraksi fitur + decision tree (indeks Gini) (kesehatan dan fisiologi olahraga)
+  23. `paylater-regresi-logistik/` · Regresi logistik, fungsi sigmoid, rasio odds, AUC (ekonomi dan keuangan)
+  24. `kuis-kepribadian-pca/` · Analisis komponen utama (PCA) dan variansi terjelaskan (psikologi (psikometri))
+  25. `hoaks-model-sir/` · Model SIR dan angka reproduksi R0 (epidemiologi)
+  26. `saran-teman-graf/` · Graf sosial, teman bersama, kemiripan Jaccard (sosiologi (analisis jaringan sosial))
+  27. `pengenal-lagu-fourier/` · Transformasi Fourier, spektrogram, sidik jari pasangan puncak (fisika (gelombang dan bunyi))
+  28. `akun-bot-random-forest/` · Random forest: banyak pohon, suara terbanyak (ilmu komunikasi dan politik)
+  29. `matchmaking-elo/` · Rating Elo: peluang menang dan pembaruan skor (teori permainan dan olahraga (catur))
+  30. `kurva-lupa/` · Kurva lupa R = e^(−t/S) dan pengulangan berjarak (pendidikan dan psikologi kognitif)

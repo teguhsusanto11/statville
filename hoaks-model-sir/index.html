@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenapa Hoaks Menyebar Secepat Virus di Grup WhatsApp? · StatVille</title>
+<meta name="description" content="Model SIR dan angka reproduksi R0 dari epidemiologi untuk memahami penyebaran hoaks, dijelaskan dengan coretan pensil dan demo interaktif.">
+<link rel="icon" type="image/svg+xml" href="../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../" class="brand" aria-label="StatVille, ke beranda"><img src="../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../#topik" class="home-link">← Semua topik</a>
+  <div class="part-sw" role="group" aria-label="Bagian topik"><a href="./" class="on" aria-current="page">Cara kerjanya</a><a href="cara-membuatnya/">Cara membuatnya</a></div>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#konteks" data-nav>Konteks</a>
+  <a href="#isi" data-nav>Isi</a>
+  <a href="#demo" data-nav>Demo</a>
+  <a href="#kesimpulan" data-nav>Kesimpulan</a>
+  <a href="#aplikasi" data-nav>Aplikasi</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">StatVille · Topik 25 · Epidemiologi · Model SIR dan R0</p>
+    <h1>Satu pesan berantai, sehari kemudian <span class="hl">sampai ke mana-mana</span>.</h1>
+    <p class="sub">Hoaks menyebar seperti virus: satu orang meneruskan ke beberapa orang, yang masing-masing meneruskan lagi. Epidemiologi punya alat untuk menghitungnya: <b>model SIR</b> dan <b>angka reproduksi R0</b>. Kabar baiknya, alat yang sama menunjukkan cara menghentikannya.</p>
+    <a class="btn pri" href="#konteks">Bongkar caranya ↓</a>
+  </div>
+  <figure class="hero-fig" aria-label="Sketsa: satu ponsel bercabang ke banyak ponsel, dan kurva wabah">
+    <svg viewBox="0 0 560 420" class="sk draw"><g class="ink"><rect x="80" y="170" width="50" height="80" rx="8"/></g>
+<g class="ink thin"><rect x="200" y="90" width="36" height="58" rx="6"/><rect x="200" y="190" width="36" height="58" rx="6"/><rect x="200" y="290" width="36" height="58" rx="6"/><path d="M130 210 L200 120 M130 210 L200 220 M130 210 L200 320"/>
+<path d="M236 120 l50 -40 M236 120 l50 0 M236 220 l50 -10 M236 220 l50 30 M236 320 l50 0 M236 320 l50 40"/><circle cx="295" cy="78" r="7"/><circle cx="295" cy="120" r="7"/><circle cx="295" cy="208" r="7"/><circle cx="295" cy="252" r="7"/><circle cx="295" cy="320" r="7"/><circle cx="295" cy="362" r="7"/></g>
+<g class="acc"><path d="M340 360 C 380 360 390 120 420 120 C 450 120 460 360 520 360"/></g>
+<text x="420" y="105" class="hand acc-t" text-anchor="middle">puncak</text><text x="105" y="280" class="hand sm" text-anchor="middle">1 pesan</text></svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Angka kunci">
+  <div class="stat"><div class="n">6×</div><div class="l">berita palsu di Twitter mencapai 1.500 orang sekitar enam kali lebih cepat daripada berita benar</div><div class="src">Vosoughi, Roy &amp; Aral, Science, 2018</div></div>
+  <div class="stat"><div class="n">1927</div><div class="l">tahun Kermack dan McKendrick menerbitkan model SIR untuk wabah</div><div class="src">Kermack &amp; McKendrick, 1927</div></div>
+  <div class="stat"><div class="n">R0 &lt; 1</div><div class="l">syarat agar sebaran berhenti sendiri: setiap penyebar menularkan ke kurang dari satu orang</div><div class="src">Epidemiologi dasar</div></div>
+</section>
+
+<section class="chapter ch2" id="konteks">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Konteks</p>
+  <h2>Informasi menular seperti penyakit</h2>
+  <p class="lead">Seseorang yang menerima hoaks bisa percaya dan meneruskannya, persis seperti tertular. Setelah beberapa waktu ia berhenti, karena bosan atau tahu itu hoaks, persis seperti sembuh. Struktur ini sama dengan wabah.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div><h3>Masalah epidemiologi</h3><p>Epidemiologi mempelajari bagaimana penyakit menyebar di populasi. Model SIR membagi orang menjadi tiga kelompok: <b>S</b> (rentan, belum menerima), <b>I</b> (sedang ikut menyebar), dan <b>R</b> (sudah berhenti menyebar).</p>
+<p>Konsep yang dibahas: <b>model SIR</b>, <b>R0</b>, dan ambang kawanan.</p>
+<p class="note">Angka sebaran hoaks di halaman ini adalah simulasi, bukan data lembaga mana pun.</p></div>
+  <figure class="card paper" aria-label="Sketsa: tiga kotak S, I, R dengan panah"><svg viewBox="0 0 460 300" class="sk draw">
+<g class="ink thin"><rect x="30" y="110" width="110" height="80" rx="14"/><rect x="320" y="110" width="110" height="80" rx="14"/><path d="M140 150 H 170 M290 150 H 320"/></g>
+<g class="acc"><rect x="175" y="110" width="110" height="80" rx="14"/></g>
+<text x="85" y="158" class="hand" text-anchor="middle">S rentan</text><text x="230" y="158" class="hand acc-t" text-anchor="middle">I menyebar</text><text x="375" y="158" class="hand" text-anchor="middle">R berhenti</text>
+<text x="155" y="95" class="hand sm" text-anchor="middle">β</text><text x="305" y="95" class="hand sm" text-anchor="middle">γ</text></svg></figure>
+</div></section>
+
+<section class="chapter ch3" id="isi">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Isi</p>
+  <h2>Dari satu pesan ke jutaan penerima</h2>
+  <p class="lead">Contoh: satu hoaks dilepas ke grup-grup percakapan. Semua angka ilustrasi.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Kelompok</div><div class="ds">S, I, R</div></aside>
+    <div>
+      <h3>Bagi orang menjadi tiga kelompok</h3>
+      <p>Di awal hampir semua orang rentan (S), sedikit sekali yang menyebar (I). Setiap hari sebagian S menjadi I, dan sebagian I menjadi R.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Laju</div><div class="ds">β dan γ</div></aside>
+    <div>
+      <h3>Atur laju menular dan laju berhenti</h3>
+      <p><b>β</b> = laju penularan per kontak, <b>γ</b> = laju berhenti. Jika orang rata-rata menyebar selama 2 hari, γ = 1/2.</p><div class="eq">\[ \frac{dS}{dt} = -\beta S I \quad \frac{dI}{dt} = \beta S I - \gamma I \quad \frac{dR}{dt} = \gamma I \]</div>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg stat-t">R0</div><div class="ds">Angka reproduksi</div></aside>
+    <div>
+      <h3>Hitung angka reproduksi</h3>
+      <p><b>R0 = β/γ</b>: rata-rata orang baru yang ikut menyebar karena satu penyebar, di populasi yang masih rentan semua. R0 = 3 berarti setiap penyebar "menularkan" ke 3 orang.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg stat-t">Puncak</div><div class="ds">Kurva wabah</div></aside>
+    <div>
+      <h3>Sebaran naik, memuncak, lalu turun</h3>
+      <p>Saat orang rentan makin sedikit, penyebaran melambat dan mencapai puncak. Dengan R0 = 3, 94% orang pernah ikut menyebar dalam simulasi bagian 2.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">05</div><div class="tg ml-t">Cek fakta</div><div class="ds">Intervensi</div></aside>
+    <div>
+      <h3>Turunkan R0 dengan cek fakta</h3>
+      <p>Cek fakta dan literasi digital menurunkan peluang orang meneruskan, sehingga R0 turun. Di bawah 1, hoaks padam sendiri. <b>Ambang kawanan</b> = 1 − 1/R0: untuk R0 = 3, 67% orang perlu sudah "kebal" agar hoaks berhenti.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="band demo" id="demo"><div class="wrap">
+  <p class="eyebrow">Coba sendiri</p>
+  <h2>Hentikan hoaks</h2>
+  <p class="lead">Atur berapa orang yang meneruskan pesan dari satu penyebar (R0) dan berapa hari orang ikut menyebar. Lihat dampak cek fakta.</p>
+  <div class="g2"><div class="card"><canvas id="dC" width="560" height="340" aria-label="Kurva penyebaran hoaks"></canvas></div>
+<div class="card"><div class="ctrl col"><label>R0 (orang yang ikut menyebar per penyebar) <output id="rO"></output><input type="range" id="r" min="5" max="50" value="30"></label>
+<label>Lama orang ikut menyebar (hari) <output id="dO"></output><input type="range" id="d" min="1" max="7" value="2"></label>
+<label>Sudah kebal sejak awal (literasi digital) <output id="kO"></output><input type="range" id="k" min="0" max="90" value="0"></label></div>
+<div class="kv" id="dK"></div></div></div>
+</div></section>
+
+<section class="chapter ch4" id="kesimpulan">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Kesimpulan</p>
+  <h2>R0 di bawah 1, hoaks padam</h2>
+</section>
+<section class="band"><div class="wrap g3">
+  <div class="card"><h3>Intinya</h3><p>Hoaks menyebar seperti wabah: S → I → R. R0 menentukan apakah sebaran meledak atau padam.</p></div>
+  <div class="card"><h3>Puncak datang cepat</h3><p>Dengan R0 tinggi, sebagian besar orang sudah menerima hoaks sebelum klarifikasi terbit.</p></div>
+  <div class="card"><h3>Kekebalan kawanan berlaku</h3><p>Jika cukup banyak orang tidak meneruskan, hoaks berhenti meski sebagian orang tetap percaya.</p></div>
+  <div class="card warn"><h3>Keterbatasannya</h3><p>SIR dasar menganggap semua orang bisa bertemu semua orang. Jaringan nyata berkelompok, dan hoaks versi baru bisa menipu orang yang sama lagi.</p></div>
+</div></section>
+
+<section class="chapter ch5" id="aplikasi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Aplikasi</p>
+  <h2>Model SIR di tempat lain</h2>
+</section>
+<section class="band"><div class="wrap">
+  <div class="g3">
+    <div class="card"><h3>🦠 Wabah</h3><p>Asal-usul model ini: menghitung puncak dan dampak vaksinasi.</p></div>
+    <div class="card"><h3>📈 Tren viral</h3><p>Lagu atau tantangan viral naik dan turun dengan pola serupa.</p></div>
+    <div class="card"><h3>💻 Virus komputer</h3><p>Penyebaran malware di jaringan.</p></div>
+    <div class="card"><h3>🛍️ Pemasaran</h3><p>Pemasaran dari mulut ke mulut.</p></div>
+    <div class="card"><h3>🏦 Kepanikan bank</h3><p>Penyebaran rumor penarikan dana.</p></div>
+    <div class="card"><h3>🌱 Pertanian</h3><p>Penyebaran hama dan penyakit tanaman antarladang.</p></div>
+  </div>
+  <h3 class="mt">Menurunkan R0 hoaks</h3>
+  <ol class="tips">
+    <li>Jangan teruskan pesan sebelum mengecek sumbernya.</li>
+    <li>Cek di situs pemeriksa fakta resmi atau komunitas cek fakta.</li>
+    <li>Balas dengan klarifikasi yang sopan di grup yang sama.</li>
+    <li>Waspadai pesan yang memancing emosi dan menyuruh "sebarkan segera".</li>
+  </ol>
+</div></section>
+
+<section class="band part-cta" id="cara-membuatnya"><div class="wrap g2">
+  <div>
+    <p class="eyebrow">Bagian 2 · Cara membuatnya</p>
+    <h2>Sudah paham cara kerjanya? Sekarang bangun sendiri.</h2>
+    <p class="lead">Buat versi sederhananya dengan Python, dari persiapan sampai hasil, lengkap dengan asumsi, keluaran asli, dan kode yang sudah diuji.</p>
+    <a class="btn pri" href="cara-membuatnya/">Buka cara membuatnya →</a>
+  </div>
+  <div class="card"><h3>Yang akan kamu bangun</h3><div class="flowchips"><span>S → I → R</span><i>→</i><span>R0</span><i>→</i><span>puncak</span><i>→</i><span>ambang kawanan</span><i>→</i><span>jaringan</span></div><p class="mute small">Konsep inti: <b>Model SIR dan angka reproduksi R0</b></p></div>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../">← Kembali ke semua topik</a></p>
+      <p class="small">Vosoughi, S., Roy, D., &amp; Aral, S. (2018). The spread of true and false news online. Science 359. Kermack, W. O., &amp; McKendrick, A. G. (1927). A contribution to the mathematical theory of epidemics. Kurva dan persentase di halaman ini adalah simulasi.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/sv-common.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

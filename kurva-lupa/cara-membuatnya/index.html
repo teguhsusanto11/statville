@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara membuatnya: Bagaimana aplikasi belajar bahasa tahu kapan kamu akan lupa? · StatVille</title>
+<meta name="description" content="Taksir kurva lupa dari data kuis dengan curve_fit, lalu bandingkan dua strategi belajar 100 kata selama 30 hari: mengulang tiap 3 hari atau mengulang tepat sebelum lupa.">
+<link rel="icon" type="image/svg+xml" href="../../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="build">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../../" class="brand" aria-label="StatVille, ke beranda"><img src="../../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../../#topik" class="home-link">← Semua topik</a>
+  <div class="part-sw" role="group" aria-label="Bagian topik"><a href="../">Cara kerjanya</a><a href="./" class="on" aria-current="page">Cara membuatnya</a></div>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#rencana" data-nav>Rencana</a>
+  <a href="#persiapan" data-nav>Persiapan</a>
+  <a href="#langkah" data-nav>Langkah</a>
+  <a href="#hasil" data-nav>Hasil</a>
+  <a href="#asumsi" data-nav>Asumsi</a>
+  <a href="#kode" data-nav>Kode</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">Topik 30 · Bagian 2 · Cara membuatnya · Pendidikan dan psikologi kognitif</p>
+    <h1>Jadwalkan hafalan dengan <span class="hl">kurva lupa</span></h1>
+    <p class="sub">Taksir kurva lupa dari data kuis dengan curve_fit, lalu bandingkan dua strategi belajar 100 kata selama 30 hari: mengulang tiap 3 hari atau mengulang tepat sebelum lupa.</p>
+    <div class="btns"><a class="btn pri" href="#persiapan">Mulai membangun ↓</a><a class="btn" href="../">← Bagian 1: cara kerjanya</a></div>
+  </div>
+  <figure class="hero-fig">
+    <svg viewBox="0 0 560 340" class="sk draw" role="img" aria-label="Sketsa terminal yang menjalankan statville_30_kurvalupa.py">
+  <g class="ink"><rect x="14" y="20" width="532" height="300" rx="16"/><path d="M14 58 H546"/></g>
+  <g class="ink thin"><circle cx="40" cy="39" r="6"/><circle cx="62" cy="39" r="6"/><circle cx="84" cy="39" r="6"/></g>
+  <g class="acc"><path d="M40 108 h40"/></g>
+  <text x="40" y="96" class="term">$ python statville_30_kurvalupa.py</text><text x="40" y="132" class="term out" xml:space="preserve">10.00    0.03</text><text x="40" y="162" class="term out" xml:space="preserve">14.00    0.00</text><text x="40" y="192" class="term out" xml:space="preserve">Kekuatan ingatan ditaksir: S = 2.22 hari (asli 2…</text><text x="40" y="222" class="term out" xml:space="preserve">Peluang masih ingat setelah 7 hari: 4%</text><text x="40" y="252" class="term out" xml:space="preserve">tiap 3 hari              :  1000 kali mengulang,…</text><text x="40" y="282" class="term out last" xml:space="preserve">saat peluang ingat &lt; 80% :   644 kali mengulang,…</text>
+  <text x="520" y="44" class="hand sm" text-anchor="end">hasil asli</text>
+</svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Ringkasan proyek">
+  <div class="stat"><div class="n">31</div><div class="l">baris kode Python (tanpa komentar)</div><div class="src">4 langkah</div></div>
+  <div class="stat"><div class="n">4</div><div class="l">pustaka: numpy, pandas, matplotlib, scipy</div><div class="src">semua gratis, dipasang dengan pip</div></div>
+  <div class="stat"><div class="n">&lt; 1 dtk</div><div class="l">waktu jalan di laptop biasa</div><div class="src">diukur saat kode diuji</div></div>
+</section>
+
+<section class="chapter ch2" id="rencana">
+  <span class="k" aria-hidden="true">01</span>
+  <p class="eyebrow">Rencana</p>
+  <h2>Yang akan kita bangun</h2>
+  <p class="lead">Peluang mengingat sebuah kata turun seiring waktu, cepat di awal lalu melambat. Setiap kali berhasil mengingat, ingatan menjadi lebih awet (S membesar). Aplikasi belajar memanfaatkannya: kata diulang saat peluang ingat hampir turun ke ambang, tidak lebih cepat dan tidak lebih lambat.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div class="card">
+    <h3>Alurnya</h3>
+    <div class="flowchips"><span>data kuis</span><i>→</i><span>kurva lupa</span><i>→</i><span>taksir S</span><i>→</i><span>jadwal ulang</span><i>→</i><span>ingat lebih lama</span></div>
+    <p class="mute small">Konsep inti: <b>Kurva lupa R = e^(−t/S) dan pengulangan berjarak</b></p>
+    <p class="small">Belum paham kenapa alur ini bekerja? <a href="../">Baca bagian 1: cara kerjanya →</a></p>
+  </div>
+  <div class="card paper">
+    <h3>Versi sederhana, bukan versi pabrik</h3>
+    <p>Aplikasi sungguhan menaksir kekuatan ingatan untuk setiap kata dan setiap pengguna dengan model yang lebih kaya. Kita memakai satu kurva untuk semua kata dan simulasi.</p>
+  </div>
+</div></section>
+
+<section class="chapter ch3" id="persiapan">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Persiapan</p>
+  <h2>Siapkan alat dan datanya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <h3>1. Pasang pustaka</h3>
+    <p>Butuh Python 3.9 atau lebih baru. Jalankan di terminal:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span><button class="copy" type="button">Salin</button></div><pre class="shell"><code>pip install numpy pandas matplotlib scipy</code></pre></div>
+    <div class="scroll"><table class="libs"><tr><th>Pustaka</th><th>Dipakai untuk</th></tr><tr><td class="mono">numpy, pandas</td><td>simulasi kuis dan belajar</td></tr><tr><td class="mono">scipy.optimize.curve_fit</td><td>menaksir S</td></tr><tr><td class="mono">matplotlib</td><td>kurva lupa</td></tr></table></div>
+  </div>
+  <div>
+    <h3>2. Siapkan data</h3>
+    <p>400 hasil kuis: setiap pengguna diuji satu kata setelah t hari tanpa mengulang, dengan kekuatan ingatan asli S = 2,5 hari.</p>
+    <h3 class="mt-s">3. Impor pustaka</h3>
+    <p>Buat file <code>statville_30_kurvalupa.py</code> dan mulai dengan baris ini:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">statville_30_kurvalupa.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib</span><span class="p">;</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">curve_fit</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span></code></pre></div>
+  </div>
+</div></section>
+
+<section class="chapter ch4" id="langkah">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Langkah demi langkah</p>
+  <h2>Dari data sampai keputusan</h2>
+  <p class="lead">Salin setiap blok secara berurutan ke file yang sama. Setiap langkah dipasangkan dengan konsep yang dijelaskan di bagian cara kerjanya.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 1 dari 4</div></aside>
+    <div>
+      <h3>Data kuis simulasi: 400 pengguna diuji 1 kata setelah t hari (tanpa mengulang)</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">t</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="mf">0.04</span><span class="p">,</span> <span class="mf">.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span> <span class="mi">400</span><span class="p">)</span>
+<span class="n">S_asli</span> <span class="o">=</span> <span class="mf">2.5</span>                                       <span class="c1"># "kekuatan ingatan" (hari)</span>
+<span class="n">ingat</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">400</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">t</span> <span class="o">/</span> <span class="n">S_asli</span><span class="p">)</span>
+<span class="n">kuis</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"hari"</span><span class="p">:</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"ingat"</span><span class="p">:</span> <span class="n">ingat</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">kuis</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"hari"</span><span class="p">)</span><span class="o">.</span><span class="n">ingat</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span></code></pre></div>
+      <p>Porsi yang masih ingat per jarak hari: 100% di awal, 60% setelah 1 hari, hampir 0 setelah seminggu.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 2 dari 4</div></aside>
+    <div>
+      <h3>Cocokkan kurva lupa R(t) = e^(-t/S) untuk menaksir S</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">R</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">t</span><span class="p">,</span> <span class="n">S</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">t</span> <span class="o">/</span> <span class="n">S</span><span class="p">)</span>
+<span class="n">rata</span> <span class="o">=</span> <span class="n">kuis</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"hari"</span><span class="p">)</span><span class="o">.</span><span class="n">ingat</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="p">(</span><span class="n">S_taksir</span><span class="p">,),</span> <span class="n">_</span> <span class="o">=</span> <span class="n">curve_fit</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">rata</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">rata</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">p0</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Kekuatan ingatan ditaksir: S = </span><span class="si">{</span><span class="n">S_taksir</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> hari (asli </span><span class="si">{</span><span class="n">S_asli</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Peluang masih ingat setelah 7 hari: </span><span class="si">{</span><span class="n">R</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">S_taksir</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre></div>
+      <p><code>curve_fit</code> mencari S yang membuat kurva e^(−t/S) paling pas dengan data kuis.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg ml-t">Machine learning</div><div class="ds">Langkah 3 dari 4</div></aside>
+    <div>
+      <h3>Simulasikan 30 hari belajar 100 kata, dua strategi</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">belajar</span><span class="p">(</span><span class="n">strategi</span><span class="p">,</span> <span class="n">kata</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">hari</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">kali_S</span><span class="o">=</span><span class="mf">2.2</span><span class="p">):</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">kata</span><span class="p">,</span> <span class="n">S_taksir</span><span class="p">);</span> <span class="n">terakhir</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">kata</span><span class="p">);</span> <span class="n">ulang</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">hari</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">R</span><span class="p">(</span><span class="n">h</span> <span class="o">-</span> <span class="n">terakhir</span><span class="p">,</span> <span class="n">S</span><span class="p">)</span>
+        <span class="n">jadwal</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">kata</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="k">if</span> <span class="n">strategi</span> <span class="o">==</span> <span class="s2">"tiap 3 hari"</span> <span class="k">else</span> <span class="n">r</span> <span class="o">&lt;</span> <span class="mf">.8</span>
+        <span class="n">ulang</span> <span class="o">+=</span> <span class="n">jadwal</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">sukses</span> <span class="o">=</span> <span class="n">jadwal</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">kata</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">r</span><span class="p">)</span>
+        <span class="n">S</span><span class="p">[</span><span class="n">sukses</span><span class="p">]</span> <span class="o">*=</span> <span class="n">kali_S</span>                         <span class="c1"># berhasil diingat -&gt; makin awet</span>
+        <span class="n">terakhir</span><span class="p">[</span><span class="n">jadwal</span><span class="p">]</span> <span class="o">=</span> <span class="n">h</span>
+    <span class="k">return</span> <span class="n">ulang</span><span class="p">,</span> <span class="n">R</span><span class="p">(</span><span class="n">hari</span> <span class="o">+</span> <span class="mi">7</span> <span class="o">-</span> <span class="n">terakhir</span><span class="p">,</span> <span class="n">S</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>   <span class="c1"># dites seminggu setelah selesai</span></code></pre></div>
+      <p>Simulasikan 30 hari belajar 100 kata. Setiap kali berhasil diingat, S dikali 2,2. Strategi A: ulang semua kata tiap 3 hari. Strategi B: ulang hanya kata yang peluang ingatnya &lt; 80%.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 4 dari 4</div></aside>
+    <div>
+      <h3>Bandingkan jumlah pengulangan dan hasil akhir</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"tiap 3 hari"</span><span class="p">,</span> <span class="s2">"saat peluang ingat &lt; 80%"</span><span class="p">]:</span>
+    <span class="n">u</span><span class="p">,</span> <span class="n">ingat_akhir</span> <span class="o">=</span> <span class="n">belajar</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">25s</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">u</span><span class="si">:</span><span class="s2">5d</span><span class="si">}</span><span class="s2"> kali mengulang, ingat </span><span class="si">{</span><span class="n">ingat_akhir</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> seminggu kemudian"</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">));</span> <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rata</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">rata</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"data kuis"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">R</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">S_taksir</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"e^(-t/</span><span class="si">{</span><span class="n">S_taksir</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">)"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"hari"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"peluang ingat"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"grafik_30.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span></code></pre></div>
+      <p>Bandingkan jumlah pengulangan dan persentase kata yang masih diingat seminggu setelah selesai.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="chapter ch5" id="hasil">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Hasil</p>
+  <h2>Jalankan, dan inilah keluarannya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span></div><pre class="shell"><code>python statville_30_kurvalupa.py</code></pre></div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">keluaran</span></div><pre class="out"><code>hari
+0.04     1.00
+0.50     0.81
+1.00     0.60
+2.00     0.39
+3.00     0.27
+5.00     0.17
+7.00     0.00
+10.00    0.03
+14.00    0.00
+
+Kekuatan ingatan ditaksir: S = 2.22 hari (asli 2.5)
+Peluang masih ingat setelah 7 hari: 4%
+tiap 3 hari              :  1000 kali mengulang, ingat 83% seminggu kemudian
+saat peluang ingat &lt; 80% :   644 kali mengulang, ingat 85% seminggu kemudian</code></pre></div>
+    <p class="mute small">Keluaran asli dari menjalankan kode di halaman ini.</p>
+  </div>
+  <div class="card">
+    <h3>Cara membacanya</h3>
+    <p>S ditaksir <b>2,22 hari</b> (asli 2,5): tanpa mengulang, peluang ingat setelah 7 hari tinggal 4%. Strategi "ulang saat hampir lupa" butuh <b>644</b> pengulangan dan mempertahankan <b>85%</b> kata, sedangkan "tiap 3 hari" butuh 1.000 pengulangan untuk 83%. Lebih sedikit usaha, hasil sedikit lebih baik.</p>
+  </div>
+</div><div class="wrap"><figure class="card grafik"><img src="grafik.png" alt="Grafik keluaran kode topik 30" loading="lazy"><figcaption class="small mute">Grafik yang disimpan kode sebagai <code>grafik_30.png</code>, dari keluaran yang sama.</figcaption></figure></div></section>
+
+<section class="chapter ch2" id="asumsi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Asumsi &amp; batasan</p>
+  <h2>Yang kita anggap benar</h2>
+  <p class="lead">Setiap model berdiri di atas asumsi. Mengetahuinya membuatmu tahu kapan hasilnya boleh dipercaya.</p>
+</section>
+<section class="band"><div class="wrap g2 assume">
+  <div class="card"><span class="an">1</span><h3>Semua kata sama sulit.</h3><p>Kata yang mirip bahasa ibu lebih mudah diingat.</p></div>
+  <div class="card"><span class="an">2</span><h3>Pengali 2,2 tetap.</h3><p>Seberapa awet ingatan bertambah berbeda untuk setiap orang.</p></div>
+  <div class="card"><span class="an">3</span><h3>Kurva eksponensial.</h3><p>Beberapa penelitian menemukan bentuk lain, misalnya hukum pangkat.</p></div>
+  <div class="card"><span class="an">4</span><h3>Simulasi.</h3><p>Bukan data aplikasi belajar tertentu.</p></div>
+</div></section>
+
+<section class="band demo" id="kode"><div class="wrap">
+  <p class="eyebrow">Kode lengkap</p>
+  <h2>Semua langkah dalam satu file</h2>
+  <p class="lead">Salin, atau <a href="statville_30_kurvalupa.py" download>unduh statville_30_kurvalupa.py</a>, lalu jalankan dengan <code>python statville_30_kurvalupa.py</code>.</p>
+  <div class="codebox"><div class="cb-bar"><span class="fn">statville_30_kurvalupa.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="c1"># StatVille 30 · Kapan kamu akan lupa: kurva lupa + pengulangan berjarak</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib</span><span class="p">;</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">curve_fit</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+
+<span class="c1"># --- Langkah 1: Data kuis simulasi: 400 pengguna diuji 1 kata setelah t hari (tanpa mengulang) ---</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="mf">0.04</span><span class="p">,</span> <span class="mf">.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span> <span class="mi">400</span><span class="p">)</span>
+<span class="n">S_asli</span> <span class="o">=</span> <span class="mf">2.5</span>                                       <span class="c1"># "kekuatan ingatan" (hari)</span>
+<span class="n">ingat</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">400</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">t</span> <span class="o">/</span> <span class="n">S_asli</span><span class="p">)</span>
+<span class="n">kuis</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"hari"</span><span class="p">:</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"ingat"</span><span class="p">:</span> <span class="n">ingat</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">kuis</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"hari"</span><span class="p">)</span><span class="o">.</span><span class="n">ingat</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+
+<span class="c1"># --- Langkah 2: Cocokkan kurva lupa R(t) = e^(-t/S) untuk menaksir S ---</span>
+<span class="n">R</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">t</span><span class="p">,</span> <span class="n">S</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">t</span> <span class="o">/</span> <span class="n">S</span><span class="p">)</span>
+<span class="n">rata</span> <span class="o">=</span> <span class="n">kuis</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"hari"</span><span class="p">)</span><span class="o">.</span><span class="n">ingat</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="p">(</span><span class="n">S_taksir</span><span class="p">,),</span> <span class="n">_</span> <span class="o">=</span> <span class="n">curve_fit</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">rata</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">rata</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">p0</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Kekuatan ingatan ditaksir: S = </span><span class="si">{</span><span class="n">S_taksir</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> hari (asli </span><span class="si">{</span><span class="n">S_asli</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Peluang masih ingat setelah 7 hari: </span><span class="si">{</span><span class="n">R</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">S_taksir</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># --- Langkah 3: Simulasikan 30 hari belajar 100 kata, dua strategi ---</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">belajar</span><span class="p">(</span><span class="n">strategi</span><span class="p">,</span> <span class="n">kata</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">hari</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">kali_S</span><span class="o">=</span><span class="mf">2.2</span><span class="p">):</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">kata</span><span class="p">,</span> <span class="n">S_taksir</span><span class="p">);</span> <span class="n">terakhir</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">kata</span><span class="p">);</span> <span class="n">ulang</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">hari</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">R</span><span class="p">(</span><span class="n">h</span> <span class="o">-</span> <span class="n">terakhir</span><span class="p">,</span> <span class="n">S</span><span class="p">)</span>
+        <span class="n">jadwal</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">kata</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="k">if</span> <span class="n">strategi</span> <span class="o">==</span> <span class="s2">"tiap 3 hari"</span> <span class="k">else</span> <span class="n">r</span> <span class="o">&lt;</span> <span class="mf">.8</span>
+        <span class="n">ulang</span> <span class="o">+=</span> <span class="n">jadwal</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">sukses</span> <span class="o">=</span> <span class="n">jadwal</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">kata</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">r</span><span class="p">)</span>
+        <span class="n">S</span><span class="p">[</span><span class="n">sukses</span><span class="p">]</span> <span class="o">*=</span> <span class="n">kali_S</span>                         <span class="c1"># berhasil diingat -&gt; makin awet</span>
+        <span class="n">terakhir</span><span class="p">[</span><span class="n">jadwal</span><span class="p">]</span> <span class="o">=</span> <span class="n">h</span>
+    <span class="k">return</span> <span class="n">ulang</span><span class="p">,</span> <span class="n">R</span><span class="p">(</span><span class="n">hari</span> <span class="o">+</span> <span class="mi">7</span> <span class="o">-</span> <span class="n">terakhir</span><span class="p">,</span> <span class="n">S</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>   <span class="c1"># dites seminggu setelah selesai</span>
+
+<span class="c1"># --- Langkah 4: Bandingkan jumlah pengulangan dan hasil akhir ---</span>
+<span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"tiap 3 hari"</span><span class="p">,</span> <span class="s2">"saat peluang ingat &lt; 80%"</span><span class="p">]:</span>
+    <span class="n">u</span><span class="p">,</span> <span class="n">ingat_akhir</span> <span class="o">=</span> <span class="n">belajar</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">25s</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">u</span><span class="si">:</span><span class="s2">5d</span><span class="si">}</span><span class="s2"> kali mengulang, ingat </span><span class="si">{</span><span class="n">ingat_akhir</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> seminggu kemudian"</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">));</span> <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rata</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">rata</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"data kuis"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">R</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">S_taksir</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"e^(-t/</span><span class="si">{</span><span class="n">S_taksir</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">)"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"hari"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"peluang ingat"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"grafik_30.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span></code></pre></div>
+</div></section>
+
+<section class="band xlink"><div class="wrap g2">
+  <a class="card xcard" href="../">
+    <p class="eyebrow">Bagian 1 · Cara kerjanya</p>
+    <h3>Bagaimana aplikasi belajar bahasa tahu kapan kamu akan lupa?</h3>
+    <p>Pahami konsepnya lewat sketsa, rumus, dan demo interaktif.</p>
+    <span class="go">← Baca cara kerjanya</span>
+  </a>
+  <a class="card xcard" href="../../feed-media-sosial/cara-membuatnya/">
+    <p class="eyebrow">Topik berikutnya · 01 · Cara membuatnya</p>
+    <h3>Kenapa feed-mu terasa tahu segalanya?</h3>
+    <p>Collaborative filtering + cosine similarity</p>
+    <span class="go">Bangun berikutnya →</span>
+  </a>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../../">← Kembali ke semua topik</a></p>
+      <p class="small">Kode di halaman ini versi sederhana untuk belajar, sudah dijalankan dan keluarannya ditampilkan apa adanya. Sistem asli di platform jauh lebih besar dan rinciannya bersifat rahasia.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../../assets/sv-common.js"></script>
+<script defer src="../../assets/sv-build.js"></script>
+</body>
+</html>
