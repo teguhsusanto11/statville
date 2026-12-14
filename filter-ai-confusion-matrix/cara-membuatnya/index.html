@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara membuatnya: Kenapa filter AI salah menghapus postinganmu? · StatVille</title>
+<meta name="description" content="Kita simulasikan 1.000 postingan beserta skor dari model, pilih ambang, lalu hitung TP, FP, FN, TN serta precision dan recall di tiga ambang berbeda.">
+<link rel="icon" type="image/svg+xml" href="../../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="build">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../../" class="brand" aria-label="StatVille, ke beranda"><img src="../../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../../#topik" class="home-link">← Semua topik</a>
+  <div class="part-sw" role="group" aria-label="Bagian topik"><a href="../">Cara kerjanya</a><a href="./" class="on" aria-current="page">Cara membuatnya</a></div>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#rencana" data-nav>Rencana</a>
+  <a href="#persiapan" data-nav>Persiapan</a>
+  <a href="#langkah" data-nav>Langkah</a>
+  <a href="#hasil" data-nav>Hasil</a>
+  <a href="#asumsi" data-nav>Asumsi</a>
+  <a href="#kode" data-nav>Kode</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">Topik 08 · Bagian 2 · Cara membuatnya</p>
+    <h1>Ukur <span class="hl">filter AI</span> dengan confusion matrix</h1>
+    <p class="sub">Kita simulasikan 1.000 postingan beserta skor dari model, pilih ambang, lalu hitung TP, FP, FN, TN serta precision dan recall di tiga ambang berbeda.</p>
+    <div class="btns"><a class="btn pri" href="#persiapan">Mulai membangun ↓</a><a class="btn" href="../">← Bagian 1: cara kerjanya</a></div>
+  </div>
+  <figure class="hero-fig">
+    <svg viewBox="0 0 560 280" class="sk draw" role="img" aria-label="Sketsa terminal yang menjalankan statville_08_confusion.py">
+  <g class="ink"><rect x="14" y="20" width="532" height="240" rx="16"/><path d="M14 58 H546"/></g>
+  <g class="ink thin"><circle cx="40" cy="39" r="6"/><circle cx="62" cy="39" r="6"/><circle cx="84" cy="39" r="6"/></g>
+  <g class="acc"><path d="M40 108 h40"/></g>
+  <text x="40" y="96" class="term">$ python statville_08_confusion.py</text><text x="40" y="132" class="term out" xml:space="preserve">TP=94  FP=50  FN=6  TN=850</text><text x="40" y="162" class="term out" xml:space="preserve">ambang 0.3: precision 0.25, recall 1.00</text><text x="40" y="192" class="term out" xml:space="preserve">ambang 0.5: precision 0.65, recall 0.94</text><text x="40" y="222" class="term out last" xml:space="preserve">ambang 0.7: precision 0.96, recall 0.66</text>
+  <text x="520" y="44" class="hand sm" text-anchor="end">hasil asli</text>
+</svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Ringkasan proyek">
+  <div class="stat"><div class="n">14</div><div class="l">baris kode Python (tanpa komentar)</div><div class="src">4 langkah</div></div>
+  <div class="stat"><div class="n">2</div><div class="l">pustaka: numpy, scikit-learn</div><div class="src">semua gratis, dipasang dengan pip</div></div>
+  <div class="stat"><div class="n">&lt; 1 dtk</div><div class="l">waktu jalan di laptop biasa</div><div class="src">diukur saat kode diuji</div></div>
+</section>
+
+<section class="chapter ch2" id="rencana">
+  <span class="k" aria-hidden="true">01</span>
+  <p class="eyebrow">Rencana</p>
+  <h2>Yang akan kita bangun</h2>
+  <p class="lead">Model moderasi tidak berkata "melanggar" atau "aman". Ia memberi skor, dan manusialah yang memilih ambang. Pilihan ambang itu menentukan berapa postingan jujur yang ikut terhapus. Kita akan mengukurnya.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div class="card">
+    <h3>Alurnya</h3>
+    <div class="flowchips"><span>skor</span><i>→</i><span>ambang</span><i>→</i><span>TP FP FN TN</span><i>→</i><span>precision &amp; recall</span></div>
+    <p class="mute small">Konsep inti: <b>Confusion matrix, precision, recall</b></p>
+    <p class="small">Belum paham kenapa alur ini bekerja? <a href="../">Baca bagian 1: cara kerjanya →</a></p>
+  </div>
+  <div class="card paper">
+    <h3>Versi sederhana, bukan versi pabrik</h3>
+    <p>Kita tidak melatih modelnya; skornya disimulasikan dari distribusi Beta. Fokusnya adalah cara mengevaluasi model, yang sama persis untuk model apa pun.</p>
+  </div>
+</div></section>
+
+<section class="chapter ch3" id="persiapan">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Persiapan</p>
+  <h2>Siapkan alat dan datanya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <h3>1. Pasang pustaka</h3>
+    <p>Butuh Python 3.9 atau lebih baru. Jalankan di terminal:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span><button class="copy" type="button">Salin</button></div><pre class="shell"><code>pip install numpy scikit-learn</code></pre></div>
+    <div class="scroll"><table class="libs"><tr><th>Pustaka</th><th>Dipakai untuk</th></tr><tr><td class="mono">numpy</td><td>simulasi skor</td></tr><tr><td class="mono">scikit-learn</td><td>confusion_matrix, precision_score, recall_score</td></tr></table></div>
+  </div>
+  <div>
+    <h3>2. Siapkan data</h3>
+    <p>900 postingan aman dan 100 yang melanggar (10%). Skor postingan aman cenderung rendah, yang melanggar cenderung tinggi, tetapi keduanya tumpang tindih, persis seperti model sungguhan.</p>
+    <h3 class="mt-s">3. Impor pustaka</h3>
+    <p>Buat file <code>statville_08_confusion.py</code> dan mulai dengan baris ini:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">statville_08_confusion.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">confusion_matrix</span><span class="p">,</span> <span class="n">precision_score</span><span class="p">,</span> <span class="n">recall_score</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span></code></pre></div>
+  </div>
+</div></section>
+
+<section class="chapter ch4" id="langkah">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Langkah demi langkah</p>
+  <h2>Dari data sampai keputusan</h2>
+  <p class="lead">Salin setiap blok secara berurutan ke file yang sama. Setiap langkah dipasangkan dengan konsep yang dijelaskan di bagian cara kerjanya.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg ml-t">Machine learning</div><div class="ds">Langkah 1 dari 4</div></aside>
+    <div>
+      <h3>Siapkan skor model dan label asli</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="c1"># 1 = melanggar, 0 = aman. Skor = keyakinan model bahwa postingan melanggar.</span>
+<span class="n">n_aman</span><span class="p">,</span> <span class="n">n_langgar</span> <span class="o">=</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">100</span>
+<span class="n">label</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_aman</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n_langgar</span><span class="p">)]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">skor</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">n_aman</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n_langgar</span><span class="p">)]</span></code></pre></div>
+      <p>Label asli (0 aman, 1 melanggar) dan skor model. Skornya tidak sempurna: sebagian postingan aman mendapat skor cukup tinggi.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg ml-t">Machine learning</div><div class="ds">Langkah 2 dari 4</div></aside>
+    <div>
+      <h3>Pilih ambang, ubah skor jadi keputusan</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">AMBANG</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="n">hapus</span> <span class="o">=</span> <span class="p">(</span><span class="n">skor</span> <span class="o">&gt;=</span> <span class="n">AMBANG</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span></code></pre></div>
+      <p>Ambang mengubah skor jadi keputusan: skor ≥ 0,5 dihapus.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 3 dari 4</div></aside>
+    <div>
+      <h3>Hitung confusion matrix</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">tn</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">tp</span> <span class="o">=</span> <span class="n">confusion_matrix</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">hapus</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"TP=</span><span class="si">{</span><span class="n">tp</span><span class="si">}</span><span class="s2">  FP=</span><span class="si">{</span><span class="n">fp</span><span class="si">}</span><span class="s2">  FN=</span><span class="si">{</span><span class="n">fn</span><span class="si">}</span><span class="s2">  TN=</span><span class="si">{</span><span class="n">tn</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre></div>
+      <p><code>confusion_matrix</code> menghitung empat kemungkinan: <b>TP</b> pelanggaran yang dihapus, <b>FP</b> postingan aman yang ikut dihapus, <b>FN</b> pelanggaran yang lolos, <b>TN</b> postingan aman yang dibiarkan.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 4 dari 4</div></aside>
+    <div>
+      <h3>Precision, recall, dan tarik-ulurnya</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">]:</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">skor</span> <span class="o">&gt;=</span> <span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ambang </span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">: precision </span><span class="si">{</span><span class="n">precision_score</span><span class="p">(</span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, "</span>
+          <span class="sa">f</span><span class="s2">"recall </span><span class="si">{</span><span class="n">recall_score</span><span class="p">(</span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre></div>
+      <p><b>Precision</b> = TP / (TP + FP): dari yang dihapus, berapa yang memang melanggar. <b>Recall</b> = TP / (TP + FN): dari semua pelanggaran, berapa yang tertangkap. Coba tiga ambang.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="chapter ch5" id="hasil">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Hasil</p>
+  <h2>Jalankan, dan inilah keluarannya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span></div><pre class="shell"><code>python statville_08_confusion.py</code></pre></div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">keluaran</span></div><pre class="out"><code>TP=94  FP=50  FN=6  TN=850
+ambang 0.3: precision 0.25, recall 1.00
+ambang 0.5: precision 0.65, recall 0.94
+ambang 0.7: precision 0.96, recall 0.66</code></pre></div>
+    <p class="mute small">Keluaran asli dari menjalankan kode di halaman ini.</p>
+  </div>
+  <div class="card">
+    <h3>Cara membacanya</h3>
+    <p>Pada ambang 0,5 filter menangkap 94 dari 100 pelanggaran (<b>recall 0,94</b>), tetapi juga menghapus <b>50 postingan aman</b> (precision 0,65). Naikkan ambang ke 0,7: precision jadi 0,96, tetapi recall turun ke 0,66. Tidak ada ambang yang membuat keduanya sempurna.</p>
+  </div>
+</div></section>
+
+<section class="chapter ch2" id="asumsi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Asumsi &amp; batasan</p>
+  <h2>Yang kita anggap benar</h2>
+  <p class="lead">Setiap model berdiri di atas asumsi. Mengetahuinya membuatmu tahu kapan hasilnya boleh dipercaya.</p>
+</section>
+<section class="band"><div class="wrap g2 assume">
+  <div class="card"><span class="an">1</span><h3>Skor disimulasikan.</h3><p>Di dunia nyata skor datang dari model yang dilatih; cara mengukurnya tetap sama.</p></div>
+  <div class="card"><span class="an">2</span><h3>Label asli dianggap benar.</h3><p>Padahal manusia yang memberi label pun bisa tidak sepakat.</p></div>
+  <div class="card"><span class="an">3</span><h3>Proporsi 10% pelanggaran.</h3><p>Jika pelanggaran makin jarang, precision ikut turun pada ambang yang sama.</p></div>
+  <div class="card"><span class="an">4</span><h3>Biaya kesalahan tidak sama.</h3><p>Menghapus postingan jujur dan meloloskan ujaran kebencian punya dampak berbeda, dan itu keputusan kebijakan, bukan statistika.</p></div>
+</div></section>
+
+<section class="band demo" id="kode"><div class="wrap">
+  <p class="eyebrow">Kode lengkap</p>
+  <h2>Semua langkah dalam satu file</h2>
+  <p class="lead">Salin, atau <a href="statville_08_confusion.py" download>unduh statville_08_confusion.py</a>, lalu jalankan dengan <code>python statville_08_confusion.py</code>.</p>
+  <div class="codebox"><div class="cb-bar"><span class="fn">statville_08_confusion.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="c1"># StatVille 08 · Mengukur filter AI: confusion matrix, precision, recall</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">confusion_matrix</span><span class="p">,</span> <span class="n">precision_score</span><span class="p">,</span> <span class="n">recall_score</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="c1"># --- Langkah 1: Siapkan skor model dan label asli ---</span>
+<span class="c1"># 1 = melanggar, 0 = aman. Skor = keyakinan model bahwa postingan melanggar.</span>
+<span class="n">n_aman</span><span class="p">,</span> <span class="n">n_langgar</span> <span class="o">=</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">100</span>
+<span class="n">label</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_aman</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n_langgar</span><span class="p">)]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">skor</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">n_aman</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n_langgar</span><span class="p">)]</span>
+
+<span class="c1"># --- Langkah 2: Pilih ambang, ubah skor jadi keputusan ---</span>
+<span class="n">AMBANG</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="n">hapus</span> <span class="o">=</span> <span class="p">(</span><span class="n">skor</span> <span class="o">&gt;=</span> <span class="n">AMBANG</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="c1"># --- Langkah 3: Hitung confusion matrix ---</span>
+<span class="n">tn</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">tp</span> <span class="o">=</span> <span class="n">confusion_matrix</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">hapus</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"TP=</span><span class="si">{</span><span class="n">tp</span><span class="si">}</span><span class="s2">  FP=</span><span class="si">{</span><span class="n">fp</span><span class="si">}</span><span class="s2">  FN=</span><span class="si">{</span><span class="n">fn</span><span class="si">}</span><span class="s2">  TN=</span><span class="si">{</span><span class="n">tn</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># --- Langkah 4: Precision, recall, dan tarik-ulurnya ---</span>
+<span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">]:</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">skor</span> <span class="o">&gt;=</span> <span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ambang </span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">: precision </span><span class="si">{</span><span class="n">precision_score</span><span class="p">(</span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, "</span>
+          <span class="sa">f</span><span class="s2">"recall </span><span class="si">{</span><span class="n">recall_score</span><span class="p">(</span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre></div>
+</div></section>
+
+<section class="band xlink"><div class="wrap g2">
+  <a class="card xcard" href="../">
+    <p class="eyebrow">Bagian 1 · Cara kerjanya</p>
+    <h3>Kenapa filter AI salah menghapus postinganmu?</h3>
+    <p>Pahami konsepnya lewat sketsa, rumus, dan demo interaktif.</p>
+    <span class="go">← Baca cara kerjanya</span>
+  </a>
+  <a class="card xcard" href="../../spotify-kmeans/cara-membuatnya/">
+    <p class="eyebrow">Topik berikutnya · 09 · Cara membuatnya</p>
+    <h3>Bagaimana Spotify mengelompokkan selera musikmu?</h3>
+    <p>Clustering K-means + standardisasi</p>
+    <span class="go">Bangun berikutnya →</span>
+  </a>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../../">← Kembali ke semua topik</a></p>
+      <p class="small">Kode di halaman ini versi sederhana untuk belajar, sudah dijalankan dan keluarannya ditampilkan apa adanya. Sistem asli di platform jauh lebih besar dan rinciannya bersifat rahasia.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../../assets/sv-common.js"></script>
+<script defer src="../../assets/sv-build.js"></script>
+</body>
+</html>

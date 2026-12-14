@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara membuatnya: Bagaimana email spam tersaring sendiri? · StatVille</title>
+<meta name="description" content="Delapan email berlabel sudah cukup untuk melatih penyaring pertamamu. Kita ubah teks jadi hitungan kata, lalu biarkan Teorema Bayes menghitung peluang spam.">
+<link rel="icon" type="image/svg+xml" href="../../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="build">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../../" class="brand" aria-label="StatVille, ke beranda"><img src="../../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../../#topik" class="home-link">← Semua topik</a>
+  <div class="part-sw" role="group" aria-label="Bagian topik"><a href="../">Cara kerjanya</a><a href="./" class="on" aria-current="page">Cara membuatnya</a></div>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#rencana" data-nav>Rencana</a>
+  <a href="#persiapan" data-nav>Persiapan</a>
+  <a href="#langkah" data-nav>Langkah</a>
+  <a href="#hasil" data-nav>Hasil</a>
+  <a href="#asumsi" data-nav>Asumsi</a>
+  <a href="#kode" data-nav>Kode</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">Topik 02 · Bagian 2 · Cara membuatnya</p>
+    <h1>Bangun <span class="hl">penyaring spam</span> dengan Naive Bayes</h1>
+    <p class="sub">Delapan email berlabel sudah cukup untuk melatih penyaring pertamamu. Kita ubah teks jadi hitungan kata, lalu biarkan Teorema Bayes menghitung peluang spam.</p>
+    <div class="btns"><a class="btn pri" href="#persiapan">Mulai membangun ↓</a><a class="btn" href="../">← Bagian 1: cara kerjanya</a></div>
+  </div>
+  <figure class="hero-fig">
+    <svg viewBox="0 0 560 310" class="sk draw" role="img" aria-label="Sketsa terminal yang menjalankan statville_02_spam.py">
+  <g class="ink"><rect x="14" y="20" width="532" height="270" rx="16"/><path d="M14 58 H546"/></g>
+  <g class="ink thin"><circle cx="40" cy="39" r="6"/><circle cx="62" cy="39" r="6"/><circle cx="84" cy="39" r="6"/></g>
+  <g class="acc"><path d="M40 108 h40"/></g>
+  <text x="40" y="96" class="term">$ python statville_02_spam.py</text><text x="40" y="132" class="term out" xml:space="preserve">Jumlah kata unik: 42</text><text x="40" y="162" class="term out" xml:space="preserve">Peluang awal (prior): {&#x27;bukan&#x27;: 0.5, &#x27;spam&#x27;: 0.5}</text><text x="40" y="192" class="term out" xml:space="preserve">Kata paling &#x27;spam&#x27;: [&#x27;hadiah&#x27;, &#x27;transfer&#x27;, &#x27;link…</text><text x="40" y="222" class="term out" xml:space="preserve">&#x27;anda menang hadiah klik link sekarang&#x27;: P(spam)…</text><text x="40" y="252" class="term out last" xml:space="preserve">&#x27;laporan rapat minggu depan&#x27;: P(spam) = 0.04 -&gt; …</text>
+  <text x="520" y="44" class="hand sm" text-anchor="end">hasil asli</text>
+</svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Ringkasan proyek">
+  <div class="stat"><div class="n">31</div><div class="l">baris kode Python (tanpa komentar)</div><div class="src">4 langkah</div></div>
+  <div class="stat"><div class="n">2</div><div class="l">pustaka: numpy, scikit-learn</div><div class="src">semua gratis, dipasang dengan pip</div></div>
+  <div class="stat"><div class="n">± 1 dtk</div><div class="l">waktu jalan di laptop biasa</div><div class="src">diukur saat kode diuji</div></div>
+</section>
+
+<section class="chapter ch2" id="rencana">
+  <span class="k" aria-hidden="true">01</span>
+  <p class="eyebrow">Rencana</p>
+  <h2>Yang akan kita bangun</h2>
+  <p class="lead">Penyaring spam belajar dari contoh: email yang sudah ditandai spam atau bukan. Dari contoh itu ia menghitung seberapa sering setiap kata muncul di masing-masing kelompok, lalu memakai hitungan itu untuk menilai email baru.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div class="card">
+    <h3>Alurnya</h3>
+    <div class="flowchips"><span>email berlabel</span><i>→</i><span>hitung kata</span><i>→</i><span>P(kata | spam)</span><i>→</i><span>Bayes</span><i>→</i><span>spam?</span></div>
+    <p class="mute small">Konsep inti: <b>Naive Bayes + peluang bersyarat</b></p>
+    <p class="small">Belum paham kenapa alur ini bekerja? <a href="../">Baca bagian 1: cara kerjanya →</a></p>
+  </div>
+  <div class="card paper">
+    <h3>Versi sederhana, bukan versi pabrik</h3>
+    <p>Penyedia email melatih modelnya dengan miliaran email dan juga melihat pengirim, tautan, dan lampiran. Di sini cukup 8 email pendek berbahasa Indonesia dan isi teksnya saja.</p>
+  </div>
+</div></section>
+
+<section class="chapter ch3" id="persiapan">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Persiapan</p>
+  <h2>Siapkan alat dan datanya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <h3>1. Pasang pustaka</h3>
+    <p>Butuh Python 3.9 atau lebih baru. Jalankan di terminal:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span><button class="copy" type="button">Salin</button></div><pre class="shell"><code>pip install numpy scikit-learn</code></pre></div>
+    <div class="scroll"><table class="libs"><tr><th>Pustaka</th><th>Dipakai untuk</th></tr><tr><td class="mono">scikit-learn</td><td>CountVectorizer dan MultinomialNB</td></tr><tr><td class="mono">numpy</td><td>mengubah log-peluang jadi peluang</td></tr></table></div>
+  </div>
+  <div>
+    <h3>2. Siapkan data</h3>
+    <p>Data latih ditulis langsung di kode: 4 email spam dan 4 email biasa. Kamu bisa menambah contohmu sendiri, makin banyak makin baik.</p>
+    <h3 class="mt-s">3. Impor pustaka</h3>
+    <p>Buat file <code>statville_02_spam.py</code> dan mulai dengan baris ini:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">statville_02_spam.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_extraction.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">CountVectorizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.naive_bayes</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultinomialNB</span></code></pre></div>
+  </div>
+</div></section>
+
+<section class="chapter ch4" id="langkah">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Langkah demi langkah</p>
+  <h2>Dari data sampai keputusan</h2>
+  <p class="lead">Salin setiap blok secara berurutan ke file yang sama. Setiap langkah dipasangkan dengan konsep yang dijelaskan di bagian cara kerjanya.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 1 dari 4</div></aside>
+    <div>
+      <h3>Siapkan email berlabel</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">email</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"selamat anda menang hadiah undian klik link ini"</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"hadiah gratis transfer biaya admin sekarang"</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"klik link untuk klaim hadiah pulsa gratis"</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"promo menang jutaan rupiah segera transfer"</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"rapat tim dipindah ke jam dua siang"</span><span class="p">,</span> <span class="s2">"bukan"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"tolong kirim laporan keuangan bulan ini"</span><span class="p">,</span> <span class="s2">"bukan"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"jadwal kuliah statistika minggu depan"</span><span class="p">,</span> <span class="s2">"bukan"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"terima kasih sudah datang ke rapat kemarin"</span><span class="p">,</span> <span class="s2">"bukan"</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">teks</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">email</span><span class="p">]</span>
+<span class="n">label</span> <span class="o">=</span> <span class="p">[</span><span class="n">l</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">email</span><span class="p">]</span></code></pre></div>
+      <p>Setiap email diberi label <code>spam</code> atau <code>bukan</code>. Tanpa label, model tidak tahu mana yang harus dihindari. Ini disebut <b>supervised learning</b>.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 2 dari 4</div></aside>
+    <div>
+      <h3>Ubah teks jadi hitungan kata</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">vec</span> <span class="o">=</span> <span class="n">CountVectorizer</span><span class="p">()</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">vec</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">teks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Jumlah kata unik:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">vec</span><span class="o">.</span><span class="n">vocabulary_</span><span class="p">))</span></code></pre></div>
+      <p><code>CountVectorizer</code> memecah kalimat jadi kata lalu menghitungnya. Hasilnya tabel 8 email × 42 kata unik. Urutan kata dibuang, yang tersisa hanya "kantong kata".</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg ml-t">Machine learning</div><div class="ds">Langkah 3 dari 4</div></aside>
+    <div>
+      <h3>Latih Naive Bayes</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">model</span> <span class="o">=</span> <span class="n">MultinomialNB</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>   <span class="c1"># alpha = Laplace smoothing</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+<span class="n">prior</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">class_log_prior_</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Peluang awal (prior):"</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">classes_</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">prior</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())))</span>
+<span class="n">kata</span> <span class="o">=</span> <span class="n">vec</span><span class="o">.</span><span class="n">get_feature_names_out</span><span class="p">()</span>
+<span class="n">log_rasio</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">feature_log_prob_</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">feature_log_prob_</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># spam vs bukan</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Kata paling 'spam':"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">kata</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">log_rasio</span><span class="p">)[</span><span class="o">-</span><span class="mi">4</span><span class="p">:][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]]))</span></code></pre></div>
+      <p><code>MultinomialNB</code> menghitung peluang awal (prior) dan <b>P(kata | spam)</b> untuk setiap kata. <code>alpha=1</code> adalah <b>Laplace smoothing</b>: setiap kata diberi hitungan tambahan 1, supaya kata yang belum pernah muncul tidak membuat peluang jadi nol. Kata yang paling "berbau" spam: hadiah, transfer, link, klik.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg ml-t">Machine learning</div><div class="ds">Langkah 4 dari 4</div></aside>
+    <div>
+      <h3>Uji email baru</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">baru</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"anda menang hadiah klik link sekarang"</span><span class="p">,</span>
+        <span class="s2">"laporan rapat minggu depan"</span><span class="p">]</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">vec</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">baru</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">pr</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">baru</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="n">ps</span> <span class="o">=</span> <span class="n">pr</span><span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">classes_</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"spam"</span><span class="p">)]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">t</span><span class="si">!r}</span><span class="s2">: P(spam) = </span><span class="si">{</span><span class="n">ps</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> -&gt;"</span><span class="p">,</span> <span class="s2">"SPAM"</span> <span class="k">if</span> <span class="n">ps</span> <span class="o">&gt;</span> <span class="mf">0.5</span> <span class="k">else</span> <span class="s2">"inbox"</span><span class="p">)</span></code></pre></div>
+      <p>Untuk email baru, model mengalikan prior dengan peluang setiap katanya (Teorema Bayes), lalu membandingkan spam dan bukan. Di atas 0,5 masuk folder spam.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="chapter ch5" id="hasil">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Hasil</p>
+  <h2>Jalankan, dan inilah keluarannya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span></div><pre class="shell"><code>python statville_02_spam.py</code></pre></div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">keluaran</span></div><pre class="out"><code>Jumlah kata unik: 42
+Peluang awal (prior): {&#x27;bukan&#x27;: 0.5, &#x27;spam&#x27;: 0.5}
+Kata paling &#x27;spam&#x27;: [&#x27;hadiah&#x27;, &#x27;transfer&#x27;, &#x27;link&#x27;, &#x27;klik&#x27;]
+&#x27;anda menang hadiah klik link sekarang&#x27;: P(spam) = 1.00 -&gt; SPAM
+&#x27;laporan rapat minggu depan&#x27;: P(spam) = 0.04 -&gt; inbox</code></pre></div>
+    <p class="mute small">Keluaran asli dari menjalankan kode di halaman ini.</p>
+  </div>
+  <div class="card">
+    <h3>Cara membacanya</h3>
+    <p>Email <i>"anda menang hadiah klik link sekarang"</i> mendapat <b>P(spam) = 1,00</b> karena hampir semua katanya hanya muncul di spam. Email <i>"laporan rapat minggu depan"</i> hanya <b>0,04</b>, jadi tetap masuk inbox. Peluang setinggi 1,00 wajar di data sekecil ini; di data nyata angkanya lebih hati-hati.</p>
+  </div>
+</div></section>
+
+<section class="chapter ch2" id="asumsi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Asumsi &amp; batasan</p>
+  <h2>Yang kita anggap benar</h2>
+  <p class="lead">Setiap model berdiri di atas asumsi. Mengetahuinya membuatmu tahu kapan hasilnya boleh dipercaya.</p>
+</section>
+<section class="band"><div class="wrap g2 assume">
+  <div class="card"><span class="an">1</span><h3>Kata dianggap saling bebas.</h3><p>Itulah arti &quot;naive&quot;. &quot;Klik&quot; dan &quot;link&quot; sering muncul bersama, tetapi model menghitungnya terpisah. Anehnya, hasilnya tetap bagus.</p></div>
+  <div class="card"><span class="an">2</span><h3>Data latih terlalu sedikit.</h3><p>8 email hanya untuk belajar alurnya. Penyaring sungguhan butuh ribuan contoh dari pengguna nyata.</p></div>
+  <div class="card"><span class="an">3</span><h3>Hanya isi teks.</h3><p>Pengirim, tautan, dan lampiran diabaikan, padahal itu sinyal kuat di penyaring asli.</p></div>
+  <div class="card"><span class="an">4</span><h3>Ambang 0,5 belum tentu pas.</h3><p>Salah menyaring email penting lebih merugikan daripada lolosnya satu spam, jadi ambang biasanya dibuat lebih tinggi.</p></div>
+</div></section>
+
+<section class="band demo" id="kode"><div class="wrap">
+  <p class="eyebrow">Kode lengkap</p>
+  <h2>Semua langkah dalam satu file</h2>
+  <p class="lead">Salin, atau <a href="statville_02_spam.py" download>unduh statville_02_spam.py</a>, lalu jalankan dengan <code>python statville_02_spam.py</code>.</p>
+  <div class="codebox"><div class="cb-bar"><span class="fn">statville_02_spam.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="c1"># StatVille 02 · Penyaring spam dengan Naive Bayes</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_extraction.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">CountVectorizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.naive_bayes</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultinomialNB</span>
+
+<span class="c1"># --- Langkah 1: Siapkan email berlabel ---</span>
+<span class="n">email</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"selamat anda menang hadiah undian klik link ini"</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"hadiah gratis transfer biaya admin sekarang"</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"klik link untuk klaim hadiah pulsa gratis"</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"promo menang jutaan rupiah segera transfer"</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"rapat tim dipindah ke jam dua siang"</span><span class="p">,</span> <span class="s2">"bukan"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"tolong kirim laporan keuangan bulan ini"</span><span class="p">,</span> <span class="s2">"bukan"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"jadwal kuliah statistika minggu depan"</span><span class="p">,</span> <span class="s2">"bukan"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"terima kasih sudah datang ke rapat kemarin"</span><span class="p">,</span> <span class="s2">"bukan"</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">teks</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">email</span><span class="p">]</span>
+<span class="n">label</span> <span class="o">=</span> <span class="p">[</span><span class="n">l</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">email</span><span class="p">]</span>
+
+<span class="c1"># --- Langkah 2: Ubah teks jadi hitungan kata ---</span>
+<span class="n">vec</span> <span class="o">=</span> <span class="n">CountVectorizer</span><span class="p">()</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">vec</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">teks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Jumlah kata unik:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">vec</span><span class="o">.</span><span class="n">vocabulary_</span><span class="p">))</span>
+
+<span class="c1"># --- Langkah 3: Latih Naive Bayes ---</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">MultinomialNB</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>   <span class="c1"># alpha = Laplace smoothing</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+<span class="n">prior</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">class_log_prior_</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Peluang awal (prior):"</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">classes_</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">prior</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())))</span>
+<span class="n">kata</span> <span class="o">=</span> <span class="n">vec</span><span class="o">.</span><span class="n">get_feature_names_out</span><span class="p">()</span>
+<span class="n">log_rasio</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">feature_log_prob_</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">feature_log_prob_</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># spam vs bukan</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Kata paling 'spam':"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">kata</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">log_rasio</span><span class="p">)[</span><span class="o">-</span><span class="mi">4</span><span class="p">:][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]]))</span>
+
+<span class="c1"># --- Langkah 4: Uji email baru ---</span>
+<span class="n">baru</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"anda menang hadiah klik link sekarang"</span><span class="p">,</span>
+        <span class="s2">"laporan rapat minggu depan"</span><span class="p">]</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">vec</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">baru</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">pr</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">baru</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="n">ps</span> <span class="o">=</span> <span class="n">pr</span><span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">classes_</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"spam"</span><span class="p">)]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">t</span><span class="si">!r}</span><span class="s2">: P(spam) = </span><span class="si">{</span><span class="n">ps</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> -&gt;"</span><span class="p">,</span> <span class="s2">"SPAM"</span> <span class="k">if</span> <span class="n">ps</span> <span class="o">&gt;</span> <span class="mf">0.5</span> <span class="k">else</span> <span class="s2">"inbox"</span><span class="p">)</span></code></pre></div>
+</div></section>
+
+<section class="band xlink"><div class="wrap g2">
+  <a class="card xcard" href="../">
+    <p class="eyebrow">Bagian 1 · Cara kerjanya</p>
+    <h3>Bagaimana email spam tersaring sendiri?</h3>
+    <p>Pahami konsepnya lewat sketsa, rumus, dan demo interaktif.</p>
+    <span class="go">← Baca cara kerjanya</span>
+  </a>
+  <a class="card xcard" href="../../rating-bayes/cara-membuatnya/">
+    <p class="eyebrow">Topik berikutnya · 03 · Cara membuatnya</p>
+    <h3>Kenapa rating 4,9 belum tentu lebih bagus dari 4,6?</h3>
+    <p>Selang kepercayaan + rata-rata Bayes</p>
+    <span class="go">Bangun berikutnya →</span>
+  </a>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../../">← Kembali ke semua topik</a></p>
+      <p class="small">Kode di halaman ini versi sederhana untuk belajar, sudah dijalankan dan keluarannya ditampilkan apa adanya. Sistem asli di platform jauh lebih besar dan rinciannya bersifat rahasia.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../../assets/sv-common.js"></script>
+<script defer src="../../assets/sv-build.js"></script>
+</body>
+</html>

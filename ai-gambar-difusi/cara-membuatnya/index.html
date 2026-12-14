@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara membuatnya: Bagaimana AI membuat gambar dari teks? · StatVille</title>
+<meta name="description" content="Gambar asli terlalu besar untuk dicoba di laptop, jadi &quot;gambar&quot; kita adalah titik-titik yang membentuk lingkaran. Alurnya sama: rusak dengan noise, latih penebak noise, lalu hapus noise sedikit demi sedikit.">
+<link rel="icon" type="image/svg+xml" href="../../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="build">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../../" class="brand" aria-label="StatVille, ke beranda"><img src="../../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../../#topik" class="home-link">← Semua topik</a>
+  <div class="part-sw" role="group" aria-label="Bagian topik"><a href="../">Cara kerjanya</a><a href="./" class="on" aria-current="page">Cara membuatnya</a></div>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#rencana" data-nav>Rencana</a>
+  <a href="#persiapan" data-nav>Persiapan</a>
+  <a href="#langkah" data-nav>Langkah</a>
+  <a href="#hasil" data-nav>Hasil</a>
+  <a href="#asumsi" data-nav>Asumsi</a>
+  <a href="#kode" data-nav>Kode</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">Topik 12 · Bagian 2 · Cara membuatnya</p>
+    <h1>Bangun <span class="hl">model difusi mini</span> dari noise ke bentuk</h1>
+    <p class="sub">Gambar asli terlalu besar untuk dicoba di laptop, jadi "gambar" kita adalah titik-titik yang membentuk lingkaran. Alurnya sama: rusak dengan noise, latih penebak noise, lalu hapus noise sedikit demi sedikit.</p>
+    <div class="btns"><a class="btn pri" href="#persiapan">Mulai membangun ↓</a><a class="btn" href="../">← Bagian 1: cara kerjanya</a></div>
+  </div>
+  <figure class="hero-fig">
+    <svg viewBox="0 0 560 220" class="sk draw" role="img" aria-label="Sketsa terminal yang menjalankan statville_12_difusi.py">
+  <g class="ink"><rect x="14" y="20" width="532" height="180" rx="16"/><path d="M14 58 H546"/></g>
+  <g class="ink thin"><circle cx="40" cy="39" r="6"/><circle cx="62" cy="39" r="6"/><circle cx="84" cy="39" r="6"/></g>
+  <g class="acc"><path d="M40 108 h40"/></g>
+  <text x="40" y="96" class="term">$ python statville_12_difusi.py</text><text x="40" y="132" class="term out" xml:space="preserve">awal (noise): jari-jari rata-rata 1.23, sd 0.67,…</text><text x="40" y="162" class="term out last" xml:space="preserve">akhir (hasil): jari-jari rata-rata 1.00, sd 0.04…</text>
+  <text x="520" y="44" class="hand sm" text-anchor="end">hasil asli</text>
+</svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Ringkasan proyek">
+  <div class="stat"><div class="n">28</div><div class="l">baris kode Python (tanpa komentar)</div><div class="src">4 langkah</div></div>
+  <div class="stat"><div class="n">2</div><div class="l">pustaka: numpy, scikit-learn</div><div class="src">semua gratis, dipasang dengan pip</div></div>
+  <div class="stat"><div class="n">± 24 dtk</div><div class="l">waktu jalan di laptop biasa</div><div class="src">diukur saat kode diuji</div></div>
+</section>
+
+<section class="chapter ch2" id="rencana">
+  <span class="k" aria-hidden="true">01</span>
+  <p class="eyebrow">Rencana</p>
+  <h2>Yang akan kita bangun</h2>
+  <p class="lead">Generator gambar AI dilatih untuk satu tugas: menebak noise yang ditambahkan ke gambar. Setelah pandai, ia bisa mulai dari noise murni dan menghapusnya bertahap sampai muncul gambar. Kita akan membuktikan alur ini bekerja pada data 2D.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div class="card">
+    <h3>Alurnya</h3>
+    <div class="flowchips"><span>data</span><i>→</i><span>+ noise</span><i>→</i><span>tebak noise</span><i>→</i><span>hapus bertahap</span></div>
+    <p class="mute small">Konsep inti: <b>Model difusi (DDPM) versi 2D</b></p>
+    <p class="small">Belum paham kenapa alur ini bekerja? <a href="../">Baca bagian 1: cara kerjanya →</a></p>
+  </div>
+  <div class="card paper">
+    <h3>Versi sederhana, bukan versi pabrik</h3>
+    <p>Model asli memproses jutaan piksel dengan jaringan U-Net raksasa dan diarahkan oleh teks. Data kita 2.000 titik 2D, penebaknya jaringan saraf kecil dari scikit-learn, dan tanpa teks. Waktu jalan sekitar 20-30 detik.</p>
+  </div>
+</div></section>
+
+<section class="chapter ch3" id="persiapan">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Persiapan</p>
+  <h2>Siapkan alat dan datanya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <h3>1. Pasang pustaka</h3>
+    <p>Butuh Python 3.9 atau lebih baru. Jalankan di terminal:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span><button class="copy" type="button">Salin</button></div><pre class="shell"><code>pip install numpy scikit-learn</code></pre></div>
+    <div class="scroll"><table class="libs"><tr><th>Pustaka</th><th>Dipakai untuk</th></tr><tr><td class="mono">numpy</td><td>jadwal noise dan proses difusi</td></tr><tr><td class="mono">scikit-learn</td><td>MLPRegressor sebagai penebak noise</td></tr></table></div>
+  </div>
+  <div>
+    <h3>2. Siapkan data</h3>
+    <p>Datanya dibuat kode: 2.000 titik di lingkaran berjari-jari 1. Lingkaran adalah "gambar" yang harus dipelajari. Setelah selesai, kita cek apakah titik hasil buatan model juga jatuh di lingkaran.</p>
+    <h3 class="mt-s">3. Impor pustaka</h3>
+    <p>Buat file <code>statville_12_difusi.py</code> dan mulai dengan baris ini:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">statville_12_difusi.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="c1"># "Gambar" di sini = 2.000 titik yang membentuk lingkaran (versi 2D yang mudah dilihat).</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neural_network</span><span class="w"> </span><span class="kn">import</span> <span class="n">MLPRegressor</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span></code></pre></div>
+  </div>
+</div></section>
+
+<section class="chapter ch4" id="langkah">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Langkah demi langkah</p>
+  <h2>Dari data sampai keputusan</h2>
+  <p class="lead">Salin setiap blok secara berurutan ke file yang sama. Setiap langkah dipasangkan dengan konsep yang dijelaskan di bagian cara kerjanya.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg ml-t">Machine learning</div><div class="ds">Langkah 1 dari 4</div></aside>
+    <div>
+      <h3>Siapkan data asli</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">sudut</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">x0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">sudut</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">sudut</span><span class="p">)]</span>          <span class="c1"># titik di lingkaran jari-jari 1</span></code></pre></div>
+      <p>Setiap titik (x, y) di lingkaran adalah satu contoh data. Bayangkan seperti satu piksel gambar yang sangat sederhana.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 2 dari 4</div></aside>
+    <div>
+      <h3>Rusak dengan noise, sedikit demi sedikit</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">T</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="n">beta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">1e-3</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>                  <span class="c1"># jadwal noise</span>
+<span class="n">abar</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumprod</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">beta</span><span class="p">)</span>                       <span class="c1"># sisa sinyal di langkah t</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">rusak</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">eps</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">abar</span><span class="p">[</span><span class="n">t</span><span class="p">])[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">x0</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">abar</span><span class="p">[</span><span class="n">t</span><span class="p">])[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">eps</span></code></pre></div>
+      <p><b>Jadwal noise</b> β naik dari 0,001 ke 0,2 dalam T = 50 langkah. Rumus <code>rusak</code> langsung melompat ke langkah t mana pun: √ᾱₜ × data + √(1−ᾱₜ) × noise. Di langkah terakhir, data hampir seluruhnya noise.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg ml-t">Machine learning</div><div class="ds">Langkah 3 dari 4</div></aside>
+    <div>
+      <h3>Latih model untuk menebak noise-nya</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">25</span><span class="p">):</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">x0</span><span class="p">))</span>
+    <span class="n">eps</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">x0</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">X</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">rusak</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">eps</span><span class="p">),</span> <span class="n">t</span> <span class="o">/</span> <span class="n">T</span><span class="p">])</span>
+    <span class="n">Y</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">eps</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">MLPRegressor</span><span class="p">(</span><span class="n">hidden_layer_sizes</span><span class="o">=</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">),</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+                     <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">Y</span><span class="p">))</span></code></pre></div>
+      <p>Buat banyak contoh: titik yang sudah dirusak plus nomor langkahnya sebagai input, noise yang dipakai sebagai jawaban. <code>MLPRegressor</code> belajar menebak noise itu. Ini satu-satunya bagian yang "belajar".</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg ml-t">Machine learning</div><div class="ds">Langkah 4 dari 4</div></aside>
+    <div>
+      <h3>Mulai dari noise murni, hapus sedikit demi sedikit</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">jari</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">cincin</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">jari</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">.8</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">jari</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1.2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"awal (noise): jari-jari rata-rata </span><span class="si">{</span><span class="n">jari</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, sd </span><span class="si">{</span><span class="n">jari</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, di cincin </span><span class="si">{</span><span class="n">cincin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">T</span><span class="p">)):</span>
+    <span class="n">eps_tebak</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">t</span> <span class="o">/</span> <span class="n">T</span><span class="p">)])</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">beta</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">abar</span><span class="p">[</span><span class="n">t</span><span class="p">])</span> <span class="o">*</span> <span class="n">eps_tebak</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">beta</span><span class="p">[</span><span class="n">t</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">t</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">beta</span><span class="p">[</span><span class="n">t</span><span class="p">])</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"akhir (hasil): jari-jari rata-rata </span><span class="si">{</span><span class="n">jari</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, sd </span><span class="si">{</span><span class="n">jari</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, di cincin </span><span class="si">{</span><span class="n">cincin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre></div>
+      <p>Mulai dari 1.000 titik noise acak. Di setiap langkah, model menebak noise lalu kita kurangi sedikit, mundur dari t = 49 ke 0. Sedikit noise baru ditambahkan agar hasilnya beragam.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="chapter ch5" id="hasil">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Hasil</p>
+  <h2>Jalankan, dan inilah keluarannya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span></div><pre class="shell"><code>python statville_12_difusi.py</code></pre></div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">keluaran</span></div><pre class="out"><code>awal (noise): jari-jari rata-rata 1.23, sd 0.67, di cincin 24%
+akhir (hasil): jari-jari rata-rata 1.00, sd 0.04, di cincin 100%</code></pre></div>
+    <p class="mute small">Keluaran asli dari menjalankan kode di halaman ini.</p>
+  </div>
+  <div class="card">
+    <h3>Cara membacanya</h3>
+    <p>Awalnya titik acak tersebar ke mana-mana: hanya <b>24%</b> yang kebetulan ada di cincin 0,8-1,2. Setelah 50 langkah penghapusan noise, <b>100%</b> titik jatuh di cincin, dengan jari-jari rata-rata <b>1,00</b> (sd 0,04). Model berhasil "menggambar" lingkaran dari noise murni.</p>
+  </div>
+</div></section>
+
+<section class="chapter ch2" id="asumsi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Asumsi &amp; batasan</p>
+  <h2>Yang kita anggap benar</h2>
+  <p class="lead">Setiap model berdiri di atas asumsi. Mengetahuinya membuatmu tahu kapan hasilnya boleh dipercaya.</p>
+</section>
+<section class="band"><div class="wrap g2 assume">
+  <div class="card"><span class="an">1</span><h3>Data 2D, bukan gambar.</h3><p>Gambar 512×512 berarti sekitar 786.000 angka per contoh. Prinsipnya sama, skalanya jauh berbeda.</p></div>
+  <div class="card"><span class="an">2</span><h3>Tanpa teks.</h3><p>Model asli menerima teks (lewat encoder seperti CLIP) sebagai input tambahan untuk mengarahkan hasil.</p></div>
+  <div class="card"><span class="an">3</span><h3>Penebak noise kecil.</h3><p>MLP 2 lapis cukup untuk lingkaran. Bentuk rumit butuh jaringan lebih besar dan latihan lebih lama.</p></div>
+  <div class="card"><span class="an">4</span><h3>Hasil acak.</h3><p>Seed berbeda memberi titik berbeda, dan angka persisnya bisa sedikit bergeser.</p></div>
+</div></section>
+
+<section class="band demo" id="kode"><div class="wrap">
+  <p class="eyebrow">Kode lengkap</p>
+  <h2>Semua langkah dalam satu file</h2>
+  <p class="lead">Salin, atau <a href="statville_12_difusi.py" download>unduh statville_12_difusi.py</a>, lalu jalankan dengan <code>python statville_12_difusi.py</code>.</p>
+  <div class="codebox"><div class="cb-bar"><span class="fn">statville_12_difusi.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="c1"># StatVille 12 · Model difusi mini: dari noise ke "gambar"</span>
+<span class="c1"># "Gambar" di sini = 2.000 titik yang membentuk lingkaran (versi 2D yang mudah dilihat).</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neural_network</span><span class="w"> </span><span class="kn">import</span> <span class="n">MLPRegressor</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="c1"># --- Langkah 1: Siapkan data asli ---</span>
+<span class="n">sudut</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">x0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">sudut</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">sudut</span><span class="p">)]</span>          <span class="c1"># titik di lingkaran jari-jari 1</span>
+
+<span class="c1"># --- Langkah 2: Rusak dengan noise, sedikit demi sedikit ---</span>
+<span class="n">T</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="n">beta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">1e-3</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>                  <span class="c1"># jadwal noise</span>
+<span class="n">abar</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumprod</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">beta</span><span class="p">)</span>                       <span class="c1"># sisa sinyal di langkah t</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">rusak</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">eps</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">abar</span><span class="p">[</span><span class="n">t</span><span class="p">])[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">x0</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">abar</span><span class="p">[</span><span class="n">t</span><span class="p">])[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">eps</span>
+
+<span class="c1"># --- Langkah 3: Latih model untuk menebak noise-nya ---</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">25</span><span class="p">):</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">x0</span><span class="p">))</span>
+    <span class="n">eps</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">x0</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">X</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">rusak</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">eps</span><span class="p">),</span> <span class="n">t</span> <span class="o">/</span> <span class="n">T</span><span class="p">])</span>
+    <span class="n">Y</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">eps</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">MLPRegressor</span><span class="p">(</span><span class="n">hidden_layer_sizes</span><span class="o">=</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">),</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+                     <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">Y</span><span class="p">))</span>
+
+<span class="c1"># --- Langkah 4: Mulai dari noise murni, hapus sedikit demi sedikit ---</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">jari</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">cincin</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">jari</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">.8</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">jari</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1.2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"awal (noise): jari-jari rata-rata </span><span class="si">{</span><span class="n">jari</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, sd </span><span class="si">{</span><span class="n">jari</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, di cincin </span><span class="si">{</span><span class="n">cincin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">T</span><span class="p">)):</span>
+    <span class="n">eps_tebak</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">t</span> <span class="o">/</span> <span class="n">T</span><span class="p">)])</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">beta</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">abar</span><span class="p">[</span><span class="n">t</span><span class="p">])</span> <span class="o">*</span> <span class="n">eps_tebak</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">beta</span><span class="p">[</span><span class="n">t</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">t</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">beta</span><span class="p">[</span><span class="n">t</span><span class="p">])</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"akhir (hasil): jari-jari rata-rata </span><span class="si">{</span><span class="n">jari</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, sd </span><span class="si">{</span><span class="n">jari</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, di cincin </span><span class="si">{</span><span class="n">cincin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre></div>
+</div></section>
+
+<section class="band xlink"><div class="wrap g2">
+  <a class="card xcard" href="../">
+    <p class="eyebrow">Bagian 1 · Cara kerjanya</p>
+    <h3>Bagaimana AI membuat gambar dari teks?</h3>
+    <p>Pahami konsepnya lewat sketsa, rumus, dan demo interaktif.</p>
+    <span class="go">← Baca cara kerjanya</span>
+  </a>
+  <a class="card xcard" href="../../feed-media-sosial/cara-membuatnya/">
+    <p class="eyebrow">Topik berikutnya · 01 · Cara membuatnya</p>
+    <h3>Kenapa feed-mu terasa tahu segalanya?</h3>
+    <p>Collaborative filtering + cosine similarity</p>
+    <span class="go">Bangun berikutnya →</span>
+  </a>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../../">← Kembali ke semua topik</a></p>
+      <p class="small">Kode di halaman ini versi sederhana untuk belajar, sudah dijalankan dan keluarannya ditampilkan apa adanya. Sistem asli di platform jauh lebih besar dan rinciannya bersifat rahasia.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../../assets/sv-common.js"></script>
+<script defer src="../../assets/sv-build.js"></script>
+</body>
+</html>

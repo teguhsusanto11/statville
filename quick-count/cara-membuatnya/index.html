@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara membuatnya: Bagaimana quick count menebak hasil pemilu? · StatVille</title>
+<meta name="description" content="Kita buat negara tiruan dengan 800.000 TPS, ambil 2.000 secara acak, hitung margin of error, lalu buktikan sendiri bahwa rentangnya benar kira-kira 95% dari waktu.">
+<link rel="icon" type="image/svg+xml" href="../../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="build">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <a href="../../" class="brand" aria-label="StatVille, ke beranda"><img src="../../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../../#topik" class="home-link">← Semua topik</a>
+  <div class="part-sw" role="group" aria-label="Bagian topik"><a href="../">Cara kerjanya</a><a href="./" class="on" aria-current="page">Cara membuatnya</a></div>
+  <a href="#hook" data-nav>Hook</a>
+  <a href="#rencana" data-nav>Rencana</a>
+  <a href="#persiapan" data-nav>Persiapan</a>
+  <a href="#langkah" data-nav>Langkah</a>
+  <a href="#hasil" data-nav>Hasil</a>
+  <a href="#asumsi" data-nav>Asumsi</a>
+  <a href="#kode" data-nav>Kode</a>
+</nav>
+
+<header class="hero" id="hook">
+  <div class="hero-txt">
+    <p class="eyebrow">Topik 04 · Bagian 2 · Cara membuatnya</p>
+    <h1>Simulasikan <span class="hl">quick count</span> dari 800.000 TPS</h1>
+    <p class="sub">Kita buat negara tiruan dengan 800.000 TPS, ambil 2.000 secara acak, hitung margin of error, lalu buktikan sendiri bahwa rentangnya benar kira-kira 95% dari waktu.</p>
+    <div class="btns"><a class="btn pri" href="#persiapan">Mulai membangun ↓</a><a class="btn" href="../">← Bagian 1: cara kerjanya</a></div>
+  </div>
+  <figure class="hero-fig">
+    <svg viewBox="0 0 560 280" class="sk draw" role="img" aria-label="Sketsa terminal yang menjalankan statville_04_quickcount.py">
+  <g class="ink"><rect x="14" y="20" width="532" height="240" rx="16"/><path d="M14 58 H546"/></g>
+  <g class="ink thin"><circle cx="40" cy="39" r="6"/><circle cx="62" cy="39" r="6"/><circle cx="84" cy="39" r="6"/></g>
+  <g class="acc"><path d="M40 108 h40"/></g>
+  <text x="40" y="96" class="term">$ python statville_04_quickcount.py</text><text x="40" y="132" class="term out" xml:space="preserve">Hasil asli (hitung semua TPS): 52.01%</text><text x="40" y="162" class="term out" xml:space="preserve">Quick count dari 2000 TPS: 51.84%</text><text x="40" y="192" class="term out" xml:space="preserve">Margin of error: ±0.53%  -&gt;  51.31% s.d. 52.36%</text><text x="40" y="222" class="term out last" xml:space="preserve">Rentang memuat hasil asli: 94.1% dari 1.000 perc…</text>
+  <text x="520" y="44" class="hand sm" text-anchor="end">hasil asli</text>
+</svg>
+  </figure>
+</header>
+
+<section class="stats" aria-label="Ringkasan proyek">
+  <div class="stat"><div class="n">23</div><div class="l">baris kode Python (tanpa komentar)</div><div class="src">4 langkah</div></div>
+  <div class="stat"><div class="n">1</div><div class="l">pustaka: numpy</div><div class="src">semua gratis, dipasang dengan pip</div></div>
+  <div class="stat"><div class="n">&lt; 1 dtk</div><div class="l">waktu jalan di laptop biasa</div><div class="src">diukur saat kode diuji</div></div>
+</section>
+
+<section class="chapter ch2" id="rencana">
+  <span class="k" aria-hidden="true">01</span>
+  <p class="eyebrow">Rencana</p>
+  <h2>Yang akan kita bangun</h2>
+  <p class="lead">Quick count tidak menunggu semua suara dihitung. Ia mengambil sebagian kecil TPS secara acak dan memakai statistika untuk menebak hasil keseluruhan, lengkap dengan rentang ketidakpastiannya. Dengan simulasi, kita bisa memeriksa tebakan itu karena kita tahu jawabannya.</p>
+</section>
+<section class="band"><div class="wrap g2">
+  <div class="card">
+    <h3>Alurnya</h3>
+    <div class="flowchips"><span>populasi TPS</span><i>→</i><span>sampel acak</span><i>→</i><span>± MoE</span><i>→</i><span>cek 1.000×</span></div>
+    <p class="mute small">Konsep inti: <b>Sampling acak + margin of error</b></p>
+    <p class="small">Belum paham kenapa alur ini bekerja? <a href="../">Baca bagian 1: cara kerjanya →</a></p>
+  </div>
+  <div class="card paper">
+    <h3>Versi sederhana, bukan versi pabrik</h3>
+    <p>Lembaga survei memakai sampling bertingkat per provinsi dan rumus yang lebih rinci. Di sini sampel acak sederhana dan satu pasangan calon (A vs lainnya).</p>
+  </div>
+</div></section>
+
+<section class="chapter ch3" id="persiapan">
+  <span class="k" aria-hidden="true">02</span>
+  <p class="eyebrow">Persiapan</p>
+  <h2>Siapkan alat dan datanya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <h3>1. Pasang pustaka</h3>
+    <p>Butuh Python 3.9 atau lebih baru. Jalankan di terminal:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span><button class="copy" type="button">Salin</button></div><pre class="shell"><code>pip install numpy</code></pre></div>
+    <div class="scroll"><table class="libs"><tr><th>Pustaka</th><th>Dipakai untuk</th></tr><tr><td class="mono">numpy</td><td>membuat populasi, mengambil sampel, menghitung rentang</td></tr></table></div>
+  </div>
+  <div>
+    <h3>2. Siapkan data</h3>
+    <p>Data dibuat oleh kode (simulasi). Setiap TPS punya 150-300 pemilih dan dukungan yang berbeda-beda di sekitar 52%. <code>default_rng(2024)</code> membuat hasilnya sama setiap kali dijalankan.</p>
+    <h3 class="mt-s">3. Impor pustaka</h3>
+    <p>Buat file <code>statville_04_quickcount.py</code> dan mulai dengan baris ini:</p>
+    <div class="codebox"><div class="cb-bar"><span class="fn">statville_04_quickcount.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2024</span><span class="p">)</span></code></pre></div>
+  </div>
+</div></section>
+
+<section class="chapter ch4" id="langkah">
+  <span class="k" aria-hidden="true">03</span>
+  <p class="eyebrow">Langkah demi langkah</p>
+  <h2>Dari data sampai keputusan</h2>
+  <p class="lead">Salin setiap blok secara berurutan ke file yang sama. Setiap langkah dipasangkan dengan konsep yang dijelaskan di bagian cara kerjanya.</p>
+</section>
+<section class="band"><div class="wrap">
+  <article class="step">
+    <aside><div class="nm">01</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 1 dari 4</div></aside>
+    <div>
+      <h3>Buat populasi TPS (anggap kita &quot;tahu&quot; hasil aslinya)</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">N_TPS</span> <span class="o">=</span> <span class="mi">800_000</span>
+<span class="n">pemilih</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="n">N_TPS</span><span class="p">)</span>            <span class="c1"># pemilih per TPS</span>
+<span class="n">dukungan</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.52</span><span class="p">,</span> <span class="mf">0.12</span><span class="p">,</span> <span class="n">N_TPS</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">suara_A</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">binomial</span><span class="p">(</span><span class="n">pemilih</span><span class="p">,</span> <span class="n">dukungan</span><span class="p">)</span>
+<span class="n">asli</span> <span class="o">=</span> <span class="n">suara_A</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">pemilih</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Hasil asli (hitung semua TPS): </span><span class="si">{</span><span class="n">asli</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre></div>
+      <p>Kita bertindak seperti KPU yang tahu semuanya: <b>800.000 TPS</b> dengan hasil asli 52,01%. Di dunia nyata angka ini baru diketahui berminggu-minggu kemudian.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">02</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 2 dari 4</div></aside>
+    <div>
+      <h3>Ambil sampel acak 2.000 TPS</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">n</span> <span class="o">=</span> <span class="mi">2000</span>
+<span class="n">idx</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">N_TPS</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">p_hat</span> <span class="o">=</span> <span class="n">suara_A</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">pemilih</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Quick count dari </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> TPS: </span><span class="si">{</span><span class="n">p_hat</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre></div>
+      <p><code>rng.choice(..., replace=False)</code> memilih 2.000 TPS <b>secara acak</b>, setiap TPS punya peluang sama. Hasilnya 51,84%, sudah dekat dengan aslinya.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">03</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 3 dari 4</div></aside>
+    <div>
+      <h3>Hitung margin of error (95%)</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">p_tps</span> <span class="o">=</span> <span class="n">suara_A</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">/</span> <span class="n">pemilih</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+<span class="n">se</span> <span class="o">=</span> <span class="n">p_tps</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="n">moe</span> <span class="o">=</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Margin of error: ±</span><span class="si">{</span><span class="n">moe</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">  -&gt;  </span><span class="si">{</span><span class="n">p_hat</span><span class="o">-</span><span class="n">moe</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2"> s.d. </span><span class="si">{</span><span class="n">p_hat</span><span class="o">+</span><span class="n">moe</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre></div>
+      <p>Galat baku = simpangan baku antar-TPS / √n. Kalikan <b>1,96</b> untuk rentang 95%. Margin of error-nya ±0,53%, jadi rentangnya 51,31% sampai 52,36%.</p>
+    </div>
+  </article>
+  <article class="step">
+    <aside><div class="nm">04</div><div class="tg stat-t">Statistika</div><div class="ds">Langkah 4 dari 4</div></aside>
+    <div>
+      <h3>Ulangi 1.000 kali: seberapa sering rentangnya kena?</h3>
+      <div class="codebox"><div class="cb-bar"><span></span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="n">kena</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">N_TPS</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">ph</span> <span class="o">=</span> <span class="n">suara_A</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">pemilih</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="p">(</span><span class="n">suara_A</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">pemilih</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">kena</span> <span class="o">+=</span> <span class="p">(</span><span class="n">ph</span> <span class="o">-</span> <span class="n">m</span> <span class="o">&lt;=</span> <span class="n">asli</span> <span class="o">&lt;=</span> <span class="n">ph</span> <span class="o">+</span> <span class="n">m</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Rentang memuat hasil asli: </span><span class="si">{</span><span class="n">kena</span><span class="o">/</span><span class="mi">10</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">% dari 1.000 percobaan"</span><span class="p">)</span></code></pre></div>
+      <p>Bagian terbaik dari simulasi: ulangi seluruh quick count 1.000 kali dan hitung berapa kali rentangnya memuat hasil asli. Kalau rumusnya benar, harusnya sekitar 95%.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="chapter ch5" id="hasil">
+  <span class="k" aria-hidden="true">04</span>
+  <p class="eyebrow">Hasil</p>
+  <h2>Jalankan, dan inilah keluarannya</h2>
+</section>
+<section class="band"><div class="wrap g2">
+  <div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">terminal</span></div><pre class="shell"><code>python statville_04_quickcount.py</code></pre></div>
+    <div class="codebox"><div class="cb-bar"><span class="fn">keluaran</span></div><pre class="out"><code>Hasil asli (hitung semua TPS): 52.01%
+Quick count dari 2000 TPS: 51.84%
+Margin of error: ±0.53%  -&gt;  51.31% s.d. 52.36%
+Rentang memuat hasil asli: 94.1% dari 1.000 percobaan</code></pre></div>
+    <p class="mute small">Keluaran asli dari menjalankan kode di halaman ini.</p>
+  </div>
+  <div class="card">
+    <h3>Cara membacanya</h3>
+    <p>Hanya dengan <b>0,25% TPS</b>, tebakan meleset 0,17 poin dari hasil asli, masih di dalam margin of error. Dari 1.000 percobaan, rentang ±MoE memuat hasil asli <b>94,1%</b> dari waktu, sangat dekat dengan janji 95%. Itulah arti "tingkat kepercayaan 95%".</p>
+  </div>
+</div></section>
+
+<section class="chapter ch2" id="asumsi">
+  <span class="k" aria-hidden="true">05</span>
+  <p class="eyebrow">Asumsi &amp; batasan</p>
+  <h2>Yang kita anggap benar</h2>
+  <p class="lead">Setiap model berdiri di atas asumsi. Mengetahuinya membuatmu tahu kapan hasilnya boleh dipercaya.</p>
+</section>
+<section class="band"><div class="wrap g2 assume">
+  <div class="card"><span class="an">1</span><h3>Sampel benar-benar acak.</h3><p>Kalau TPS yang mudah dijangkau lebih sering dipilih, hasil bisa bias berapa pun besar sampelnya.</p></div>
+  <div class="card"><span class="an">2</span><h3>Data TPS masuk lengkap dan jujur.</h3><p>Simulasi tidak punya salah input atau TPS yang terlambat melapor.</p></div>
+  <div class="card"><span class="an">3</span><h3>Pendekatan rasio sederhana.</h3><p>Kita membagi simpangan per-TPS dengan √n. Rumus resmi memperhitungkan ukuran TPS dan strata.</p></div>
+  <div class="card"><span class="an">4</span><h3>95% bukan 100%.</h3><p>Kira-kira 1 dari 20 quick count yang jujur tetap meleset dari rentangnya. Itu bukan kecurangan, itu peluang.</p></div>
+</div></section>
+
+<section class="band demo" id="kode"><div class="wrap">
+  <p class="eyebrow">Kode lengkap</p>
+  <h2>Semua langkah dalam satu file</h2>
+  <p class="lead">Salin, atau <a href="statville_04_quickcount.py" download>unduh statville_04_quickcount.py</a>, lalu jalankan dengan <code>python statville_04_quickcount.py</code>.</p>
+  <div class="codebox"><div class="cb-bar"><span class="fn">statville_04_quickcount.py</span><button class="copy" type="button">Salin</button></div><pre class="code"><code><span class="c1"># StatVille 04 · Simulasi quick count</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2024</span><span class="p">)</span>
+
+<span class="c1"># --- Langkah 1: Buat populasi TPS (anggap kita "tahu" hasil aslinya) ---</span>
+<span class="n">N_TPS</span> <span class="o">=</span> <span class="mi">800_000</span>
+<span class="n">pemilih</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="n">N_TPS</span><span class="p">)</span>            <span class="c1"># pemilih per TPS</span>
+<span class="n">dukungan</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.52</span><span class="p">,</span> <span class="mf">0.12</span><span class="p">,</span> <span class="n">N_TPS</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">suara_A</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">binomial</span><span class="p">(</span><span class="n">pemilih</span><span class="p">,</span> <span class="n">dukungan</span><span class="p">)</span>
+<span class="n">asli</span> <span class="o">=</span> <span class="n">suara_A</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">pemilih</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Hasil asli (hitung semua TPS): </span><span class="si">{</span><span class="n">asli</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># --- Langkah 2: Ambil sampel acak 2.000 TPS ---</span>
+<span class="n">n</span> <span class="o">=</span> <span class="mi">2000</span>
+<span class="n">idx</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">N_TPS</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">p_hat</span> <span class="o">=</span> <span class="n">suara_A</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">pemilih</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Quick count dari </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> TPS: </span><span class="si">{</span><span class="n">p_hat</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># --- Langkah 3: Hitung margin of error (95%) ---</span>
+<span class="n">p_tps</span> <span class="o">=</span> <span class="n">suara_A</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">/</span> <span class="n">pemilih</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+<span class="n">se</span> <span class="o">=</span> <span class="n">p_tps</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="n">moe</span> <span class="o">=</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Margin of error: ±</span><span class="si">{</span><span class="n">moe</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">  -&gt;  </span><span class="si">{</span><span class="n">p_hat</span><span class="o">-</span><span class="n">moe</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2"> s.d. </span><span class="si">{</span><span class="n">p_hat</span><span class="o">+</span><span class="n">moe</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># --- Langkah 4: Ulangi 1.000 kali: seberapa sering rentangnya kena? ---</span>
+<span class="n">kena</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">N_TPS</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">ph</span> <span class="o">=</span> <span class="n">suara_A</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">pemilih</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="p">(</span><span class="n">suara_A</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">pemilih</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">kena</span> <span class="o">+=</span> <span class="p">(</span><span class="n">ph</span> <span class="o">-</span> <span class="n">m</span> <span class="o">&lt;=</span> <span class="n">asli</span> <span class="o">&lt;=</span> <span class="n">ph</span> <span class="o">+</span> <span class="n">m</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Rentang memuat hasil asli: </span><span class="si">{</span><span class="n">kena</span><span class="o">/</span><span class="mi">10</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">% dari 1.000 percobaan"</span><span class="p">)</span></code></pre></div>
+</div></section>
+
+<section class="band xlink"><div class="wrap g2">
+  <a class="card xcard" href="../">
+    <p class="eyebrow">Bagian 1 · Cara kerjanya</p>
+    <h3>Bagaimana quick count menebak hasil pemilu?</h3>
+    <p>Pahami konsepnya lewat sketsa, rumus, dan demo interaktif.</p>
+    <span class="go">← Baca cara kerjanya</span>
+  </a>
+  <a class="card xcard" href="../../chatgpt-kata-berikutnya/cara-membuatnya/">
+    <p class="eyebrow">Topik berikutnya · 05 · Cara membuatnya</p>
+    <h3>Bagaimana ChatGPT menyusun kalimat?</h3>
+    <p>Model bigram + softmax + suhu</p>
+    <span class="go">Bangun berikutnya →</span>
+  </a>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../../">← Kembali ke semua topik</a></p>
+      <p class="small">Kode di halaman ini versi sederhana untuk belajar, sudah dijalankan dan keluarannya ditampilkan apa adanya. Sistem asli di platform jauh lebih besar dan rinciannya bersifat rahasia.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../../assets/sv-common.js"></script>
+<script defer src="../../assets/sv-build.js"></script>
+</body>
+</html>

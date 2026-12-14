@@ -303,3 +303,63 @@ select.sel{font:inherit;min-height:42px;border-radius:12px;border:1px solid var(
 .cm .tp{background:rgba(4,120,87,.10);color:#065F46}.cm .tn{background:rgba(19,49,92,.07);color:var(--navy)}
 .cm .fp{background:rgba(245,158,11,.15);color:#92400E}.cm .fn{background:rgba(220,38,38,.10);color:#991B1B}
 .cm b{display:block;font:800 26px "Inter Tight"}
+/* ===== Dua bagian per topik: cara kerjanya & cara membuatnya ===== */
+nav.top .part-sw{display:inline-flex;flex:none;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px;margin:0 8px}
+nav.top .part-sw a{color:var(--gray);text-decoration:none;font:600 13.5px Inter;padding:6px 12px;border-radius:99px;white-space:nowrap}
+nav.top .part-sw a.on{background:var(--navy);color:#fff}
+nav.top .part-sw a:not(.on):hover{color:var(--navy)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.mt-s{margin-top:28px}
+code{font:500 .9em "JetBrains Mono",monospace;background:rgba(19,49,92,.06);padding:1px 6px;border-radius:6px;color:var(--navy)}
+.codebox{margin:16px 0;border:1.5px solid var(--graph);border-radius:16px;overflow:hidden;background:#fff;box-shadow:4px 4px 0 #C9D3DF}
+.cb-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 16px;border-bottom:1px solid var(--line);background:var(--paper2)}
+.cb-bar .fn{font:500 12.5px "JetBrains Mono";color:var(--gray)}
+.cb-bar .copy{font:600 12.5px Inter;min-height:32px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.cb-bar .copy.ok{background:var(--blue);color:#fff;border-color:var(--blue)}
+.codebox pre{margin:0;padding:14px 18px;overflow-x:auto;font:400 14px/1.6 "JetBrains Mono",monospace;color:var(--navy);font-variant-ligatures:none}
+.codebox pre code{background:none;padding:0;font:inherit;color:inherit}
+.codebox pre.shell{color:var(--navy)}
+.codebox pre.shell code::before{content:"$ ";color:var(--sky)}
+.codebox:has(pre.out){background:var(--navy);border-color:var(--navy)}
+.codebox:has(pre.out) .cb-bar{background:#0E2647;border-color:#1E3A66}
+.codebox pre.out{color:#E6EEF9;white-space:pre}
+.code .c1,.code .c,.code .ch,.code .cm{color:#6B7280;font-style:italic}
+.code .k,.code .kn,.code .kc,.code .ow{color:#7C3AED;font-weight:500}
+.code .s,.code .s1,.code .s2,.code .sa,.code .si,.code .sd,.code .se{color:#2563EB}
+.code .mi,.code .mf,.code .m{color:#C2410C}
+.code .nb,.code .bp{color:#0F766E}
+.code .nf,.code .fm{color:#13315C;font-weight:700}
+.flowchips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 16px}
+.flowchips span{font:700 21px Caveat,cursive;color:var(--graph);border:2px solid var(--graph);border-radius:12px;padding:2px 12px;background:#fff;filter:url(#pencil)}
+.flowchips span:last-child{border-color:var(--blue);color:var(--blue)}
+.flowchips i{font-style:normal;color:var(--sky);font-weight:700}
+table.libs{margin-top:8px}
+.folders{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.fold{flex:1 1 160px;background:#fff;border:1.5px solid var(--graph);border-radius:6px 16px 16px 16px;padding:12px 14px;filter:url(#pencil)}
+.fold .mono{display:block;font-weight:700;color:var(--blue)}
+.fold small{color:var(--gray)}
+.assume .card{position:relative;padding-left:64px}
+.assume .an{position:absolute;left:20px;top:22px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font:800 16px "Inter Tight";display:grid;place-items:center}
+.xlink{border-top:1px solid var(--line)}
+a.xcard{text-decoration:none;color:inherit;display:block;transition:transform .25s,box-shadow .25s}
+a.xcard:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(19,49,92,.12)}
+a.xcard .go,.part-cta .go{font-weight:600;color:var(--blue)}
+.sk .term{font:500 15px "JetBrains Mono",monospace;fill:var(--navy)}
+.sk .term.out{fill:#4B5563;font-size:13.5px}
+.sk .term.out.last{fill:var(--blue);font-weight:700}
+/* CTA di halaman cara kerjanya */
+.part-cta{background:linear-gradient(135deg,rgba(37,99,235,.08),rgba(141,169,196,.18));border-top:1px solid var(--line)}
+.part-cta .g2{align-items:center}
+.part-cta h2{font-size:clamp(30px,4.4vw,48px)}
+/* kartu topik beranda: dua bagian */
+.topic .parts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.topic .parts a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:9px 12px;color:var(--navy);font:600 14px Inter;transition:background .2s,border-color .2s}
+.topic .parts a small{font:500 11.5px Inter;color:var(--gray)}
+.topic .parts a:hover{border-color:var(--blue);background:rgba(37,99,235,.05)}
+.topic .parts a.b2{background:var(--navy);border-color:var(--navy);color:#fff}
+.topic .parts a.b2 small{color:#B6C6DA}
+.topic .parts a.b2:hover{background:var(--blue);border-color:var(--blue)}
+article.topic:hover{box-shadow:0 18px 40px rgba(19,49,92,.10)}
+.how2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:22px}
+.how2 .card ol{margin:0;padding-left:20px;color:#374151}
+.how2 .card .tag{display:inline-block;font:600 12px Inter;padding:3px 10px;border-radius:99px;margin-bottom:10px}
