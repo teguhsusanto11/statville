@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 75,
+ "judul": "Bagaimana air got bisa memberi tahu wabah sebelum rumah sakit penuh?",
+ "bidang": "Kesehatan lingkungan",
+ "konsep": "Korelasi silang dengan jeda waktu (lag) pada deret waktu",
+ "title": "Bagaimana air got bisa memberi tahu wabah sebelum rumah sakit penuh?",
+ "desc": "Kenapa beberapa kota memantau penyakit lewat air limbah? Dijelaskan dengan menggeser dua kurva dan mencari korelasi tertinggi.",
+ "sumber": "Peccia, J., dkk. (2020). Measurement of SARS-CoV-2 RNA in wastewater tracks community infection dynamics, Nature Biotechnology. Kota, kadar virus, dan jumlah pasien di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Rumah sakitnya masih sepi. <span class=\"hl\">Air gotnya sudah tahu.</span>",
+   "cerita": "<p>Di kotamu semuanya tampak biasa. Sekolah buka, pasar ramai, ruang gawat darurat tenang. Tetapi seorang petugas di instalasi pengolahan air limbah mengambil sebotol air keruh, mengirimnya ke laboratorium, dan hasilnya naik tiga kali lipat dari minggu lalu.</p>\n<p>Beberapa hari kemudian, rumah sakit mulai penuh. Bagaimana air bekas mandi dan kakus bisa tahu lebih dulu?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M60 180 v-60 l45 -36 l45 36 v60 z M190 180 v-60 l45 -36 l45 36 v60 z\"/><path d=\"M400 180 V80 h100 v100 z M436 100 h28 M450 86 v28\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M40 180 H520\"/><path style=\"fill:none\" d=\"M105 180 v60 M235 180 v60\"/></g><g class=\"acc\"><path d=\"M60 240 H430 q26 0 26 26 v44 h-34 v-34 H60 z\"/><circle cx=\"130\" cy=\"258\" r=\"5\"/><circle cx=\"190\" cy=\"260\" r=\"5\"/><circle cx=\"250\" cy=\"256\" r=\"5\"/><circle cx=\"310\" cy=\"260\" r=\"5\"/><circle cx=\"370\" cy=\"257\" r=\"5\"/></g><g class=\"ink\"><path d=\"M420 330 h38 l8 44 h-54 z\"/></g><text x=\"230\" y=\"312\" class=\"hand acc-t\" text-anchor=\"middle\">jejak virus lewat sini dulu</text><text x=\"340\" y=\"150\" class=\"hand sm\" text-anchor=\"middle\">beberapa hari</text><path style=\"fill:none\" class=\"ink thin\" d=\"M300 162 H384 M374 154 l12 8 l-12 8\"/>",
+   "hero_alt": "Sketsa: dua rumah tersambung ke pipa air limbah berisi titik-titik, dan sebuah rumah sakit di kejauhan",
+   "stats": [
+    [
+     "1–4 hari",
+     "Air limbah lebih cepat daripada jumlah pasien masuk rumah sakit di New Haven, Amerika Serikat, awal 2020.",
+     "Peccia dkk., 2020"
+    ],
+    [
+     "200.000 orang",
+     "Penduduk yang terwakili oleh satu tempat pengambilan sampel dalam penelitian itu.",
+     "Peccia dkk., 2020"
+    ],
+    [
+     "11,7 → 3,8",
+     "Rata-rata meleset ramalan jumlah pasien di simulasi, tanpa dan dengan data air limbah.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kenapa air lebih dulu tahu daripada dokter?",
+   "lead": "Tubuh orang yang tertular mengeluarkan jejak virus sebelum ia merasa cukup sakit untuk berobat.",
+   "isi": "<h3>Bau masakan dan bel makan</h3>\n<p>Dari kamar, kamu mencium bawang goreng. Setengah jam kemudian ibumu memanggil: makan siang siap. Setelah beberapa minggu kamu hafal: bau bawang, lalu setengah jam, lalu makan. Kamu tidak perlu melihat dapurnya untuk tahu kapan harus keluar kamar.</p>\n<p>Air limbah adalah bau bawangnya. Panggilan ibu adalah pasien yang masuk rumah sakit. Yang perlu kita cari adalah <b>berapa lama jarak</b> di antara keduanya.</p>\n<p>Air limbah punya kelebihan lain: ia tidak bergantung pada siapa yang mau dites. Orang tanpa gejala, orang yang jauh dari klinik, dan orang yang enggan berobat, semuanya memakai kakus.</p>\n<p class=\"note\">Jeda di simulasi ini 7 hari supaya mudah dilihat. Di New Haven keunggulannya terhadap pasien rawat inap hanya 1–4 hari. Jedanya berbeda menurut penyakit, kota, dan cara pencatatannya.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana menemukan jedanya?",
+     "t1"
+    ],
+    [
+     "Seberapa sejalan dua kurva itu?",
+     "t2"
+    ],
+    [
+     "Bagaimana memakainya untuk meramal?",
+     "t3"
+    ],
+    [
+     "Kapan cara ini salah?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Dua lembar plastik bening",
+   "lead": "Gambar kurva air limbah di satu plastik dan kurva pasien di plastik lain. Lalu tumpuk.",
+   "langkah": [
+    {
+     "judul": "Geser sampai berimpit",
+     "label": "Mencari jeda",
+     "isi": "<p>Saat ditumpuk begitu saja, bukitnya tidak bertemu. Bukit air limbah lebih ke kiri.</p>\n<p>Geser plastik air limbah satu hari ke kanan. Lebih dekat. Dua hari, tiga hari, dan seterusnya. Pada suatu geseran, kedua bukit hampir berimpit. Kalau digeser lagi, keduanya menjauh.</p>\n<p>Geseran yang paling berimpit itulah <b>jedanya</b>.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Ganti \"tampak berimpit\" dengan angka",
+     "label": "Korelasi",
+     "isi": "<p>Matamu dan mataku bisa berbeda pendapat tentang \"berimpit\". Jadi setiap geseran diberi nilai: apakah pada hari-hari ketika air limbahnya di atas rata-rata, pasiennya juga di atas rata-rata?</p>\n<p>Kalau selalu begitu, nilainya mendekati 1. Kalau tidak ada hubungannya, mendekati 0. Di simulasi, tanpa digeser nilainya 0,74. Setelah digeser 8 hari, nilainya <b>0,96</b>.</p>",
+     "tanya": [
+      "kenapa 8, padahal jeda yang ditanam 7?",
+      "Karena kedua kurva bergoyang oleh hujan, pengenceran, dan kebetulan. Nilai di jeda 7, 8, dan 9 hampir sama tinggi: 0,95, 0,96, dan 0,95. Bacalah jawabannya sebagai \"sekitar seminggu\", bukan \"tepat 8 hari\"."
+     ]
+    },
+    {
+     "judul": "Pakai yang hari ini untuk minggu depan",
+     "label": "Meramal",
+     "isi": "<p>Kalau jedanya sekitar seminggu, kadar virus <b>hari ini</b> bercerita tentang pasien <b>minggu depan</b>. Dari gelombang pertama kita pelajari satu aturan: berapa pasien untuk setiap satuan kadar virus.</p>\n<p>Aturan itu lalu dipakai pada gelombang kedua. Rata-rata meleset 3,8 pasien per hari. Kalau kita hanya menebak \"minggu depan sama seperti hari ini\", melesetnya 11,7.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Botol yang bisa menipu",
+     "label": "Keterbatasan",
+     "isi": "<p>Hujan deras mengencerkan sampel. Pabrik membuang air lebih banyak di hari kerja. Rumah yang memakai tangki septik tidak tersambung ke saluran kota, dan di Indonesia rumah seperti ini sangat banyak.</p>\n<p>Air limbah juga tidak menyebut nama siapa pun. Ia memberi tahu <b>ada</b> dan <b>naik atau turun</b>, bukan siapa yang sakit.</p>",
+     "tanya": [
+      "dua kurva yang sejalan berarti yang satu menyebabkan yang lain?",
+      "Tidak otomatis. Es krim dan orang tenggelam sama-sama naik di musim panas. Di sini kita punya alasan biologis yang kuat, dan alasan itulah yang membuat jedanya layak dipercaya."
+     ]
+    }
+   ],
+   "perlu": "<p>Dengan mata, orang mudah menemukan kecocokan yang ia harapkan. Menghitung korelasi untuk setiap geseran memaksa kita membandingkan semua kemungkinan dengan aturan yang sama.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Menghitung korelasi sambil menggeser salah satu deret bernama korelasi silang. Besar gesernya bernama lag.",
+   "istilah": [
+    [
+     "Kadar virus di hari t",
+     "deret pertama",
+     "x<sub>t</sub>"
+    ],
+    [
+     "Pasien masuk di hari t",
+     "deret kedua",
+     "y<sub>t</sub>"
+    ],
+    [
+     "Berapa hari digeser",
+     "jeda (lag)",
+     "k"
+    ],
+    [
+     "Seberapa sejalan setelah digeser",
+     "korelasi silang",
+     "r<sub>k</sub>"
+    ],
+    [
+     "Tanda yang datang lebih dulu",
+     "indikator pendahulu",
+     "–"
+    ],
+    [
+     "Aturan dari kadar ke pasien",
+     "regresi linear",
+     "a, b"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Delapan hari, digeser dua hari",
+     "html": "<svg viewBox=\"0 0 640 260\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 215 H600\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M80 183 L150 151 L220 71 L290 119 L360 167 L430 183 L500 183 L570 183\"/><circle cx=\"220\" cy=\"71\" r=\"7\"/></g><g class=\"ink\"><path style=\"fill:none\" d=\"M80 199 L150 199 L220 183 L290 151 L360 71 L430 119 L500 167 L570 183\"/><circle cx=\"360\" cy=\"71\" r=\"7\"/></g><path style=\"fill:none\" class=\"ink thin\" d=\"M236 52 H342 M332 44 l12 8 l-12 8\"/><text x=\"290\" y=\"40\" class=\"hand\" text-anchor=\"middle\">geser 2 hari</text><text x=\"130\" y=\"110\" class=\"hand acc-t\" text-anchor=\"middle\">air limbah</text><text x=\"450\" y=\"90\" class=\"hand\" text-anchor=\"middle\">pasien</text><text x=\"80\" y=\"240\" class=\"hand sm\" text-anchor=\"middle\">hari 1</text><text x=\"570\" y=\"240\" class=\"hand sm\" text-anchor=\"middle\">hari 8</text></svg>",
+     "ket": "Air limbah: 2, 4, 9, 6, 3, 2, 2, 2. Pasien: 1, 1, 2, 4, 9, 6, 3, 2. Tanpa digeser korelasinya −0,16. Digeser satu hari 0,45. Digeser dua hari tepat 1."
+    }
+   ],
+   "rumus": [
+    [
+     "Korelasi pada jeda k",
+     "\\[ r_k = \\frac{\\sum_t (x_t - \\bar{x})(y_{t+k} - \\bar{y})}{\\sqrt{\\sum_t (x_t - \\bar{x})^2}\\,\\sqrt{\\sum_t (y_{t+k} - \\bar{y})^2}} \\]",
+     "<p>Baca pembilangnya: kadar air <b>hari t</b> dipasangkan dengan pasien <b>hari t + k</b>. Kalau keduanya sama-sama di atas rata-rata, atau sama-sama di bawah, hasil kalinya positif dan r naik. Penyebutnya hanya membuat hasilnya selalu di antara −1 dan 1.</p>"
+    ],
+    [
+     "Pilih jeda terbaik",
+     "\\[ \\hat{k} = \\arg\\max_k \\; r_k \\qquad r_0 = 0{,}74,\\;\\; r_7 = 0{,}95,\\;\\; r_8 = 0{,}96,\\;\\; r_{14} = 0{,}75 \\]",
+     "<p>arg max berarti \"nilai k yang membuat r paling tinggi\". Di simulasi jawabannya 8, padahal yang ditanam 7. Puncaknya landai, jadi meleset satu hari itu biasa.</p>"
+    ],
+    [
+     "Ramal pasien",
+     "\\[ \\hat{y}_{t} = a + b\\,x_{t-8} = 0{,}7 + 0{,}122\\,x_{t-8} \\]",
+     "<p>Angka 0,7 dan 0,122 dipelajari dari gelombang pertama. Kalau kadar hari ini 300, ramalan delapan hari lagi 0,7 + 0,122 × 300 = <b>37 pasien</b> per hari.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Jedanya tetap.",
+     "Varian virus baru atau perubahan kebiasaan berobat bisa mengubahnya."
+    ],
+    [
+     "Porsi yang dirawat tetap.",
+     "Vaksinasi membuat kadar virus tinggi tidak lagi berarti pasien banyak."
+    ],
+    [
+     "Sampelnya mewakili kota.",
+     "Rumah bertangki septik tidak terhitung."
+    ],
+    [
+     "Hubungannya lurus.",
+     "Dua kali kadar virus dianggap dua kali pasien."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Geser kurvanya sendiri",
+   "lead": "Garis biru adalah air limbah, garis oranye pasien rumah sakit. Batang di bawah menunjukkan korelasi untuk setiap geseran.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"400\" aria-label=\"Kadar virus di air limbah dan pasien rumah sakit\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Geser kurva air limbah ke kanan <output id=\"gO\"></output><input type=\"range\" id=\"g\" min=\"0\" max=\"14\" value=\"0\" step=\"1\"></label><label>Jeda sebenarnya <output id=\"jO\"></output><input type=\"range\" id=\"j\" min=\"0\" max=\"14\" value=\"7\" step=\"1\"></label><label>Goyangan pengukuran <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"0\" max=\"60\" value=\"16\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Geser kurva air limbah perlahan dari 0 ke 7.",
+     "Kapan kedua bukit paling berimpit?",
+     "<p>Di sekitar 6 atau 7 hari. Korelasinya naik dari 0,76 menjadi 0,92.</p>\n<p><b>Artinya:</b> matamu dan angka korelasi menemukan tempat yang hampir sama.</p>"
+    ],
+    [
+     "Teruskan gesernya sampai 14.",
+     "Apakah makin jauh makin baik?",
+     "<p>Tidak. Korelasinya turun lagi menjadi 0,72.</p>\n<p><b>Artinya:</b> ada satu jeda yang cocok, dan melewatinya sama buruknya dengan belum sampai.</p>"
+    ],
+    [
+     "Kembalikan ke 7, lalu naikkan goyangan pengukuran menjadi 60%.",
+     "Apakah jeda yang ditemukan masih benar?",
+     "<p>Tidak lagi. Puncaknya pindah ke 3 hari, dan batang-batangnya hampir rata.</p>\n<p><b>Artinya:</b> kalau semua batang mirip tingginya, jangan percaya pada pemenangnya. Kota-kota mengambil sampel berkali-kali untuk mengurangi goyangan ini.</p>"
+    ],
+    [
+     "Kembalikan goyangan ke 16%, lalu ubah jeda sebenarnya menjadi 3 hari.",
+     "Masih bergunakah peringatan tiga hari?",
+     "<p>Korelasi tertingginya pindah ke 3 hari.</p>\n<p><b>Artinya:</b> tiga hari terdengar singkat, tetapi cukup untuk menambah tempat tidur dan jadwal perawat.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke botol air keruh tadi. Ia tidak meramal masa depan. Ia menunjukkan masa kini yang belum sampai ke pintu rumah sakit. Korelasi dengan jeda hanya memberi tahu berapa lama lagi kabar itu tiba.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Tubuh memberi tanda lebih awal",
+     "Jejak virus keluar sebelum orang berobat."
+    ],
+    [
+     "Geser, hitung, bandingkan",
+     "Jeda terbaik adalah geseran dengan korelasi tertinggi."
+    ],
+    [
+     "Baca puncaknya dengan longgar",
+     "Puncak yang landai berarti jawabannya \"sekitar\"."
+    ],
+    [
+     "Pendahulu bukan penyebab",
+     "Harus ada alasan yang masuk akal di baliknya."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🌊 Peringatan banjir",
+     "Tinggi air di hulu mendahului banjir di hilir."
+    ],
+    [
+     "📈 Ekonomi",
+     "Izin bangunan mendahului penjualan semen."
+    ],
+    [
+     "🛒 Toko daring",
+     "Pencarian mendahului pembelian."
+    ],
+    [
+     "🎵 Musik",
+     "Video pendek mendahului lagu masuk tangga lagu."
+    ],
+    [
+     "🌾 Harga pangan",
+     "Curah hujan mendahului harga cabai."
+    ],
+    [
+     "⚡ Listrik",
+     "Suhu siang mendahului beban puncak malam."
+    ]
+   ],
+   "lakukan_judul": "Saat melihat dua grafik yang tampak sejalan",
+   "lakukan": [
+    "Tanyakan mana yang bergerak lebih dulu, dan berapa lama.",
+    "Cari alasan yang masuk akal, bukan hanya kemiripan bentuk.",
+    "Curigai grafik yang sumbunya digeser tanpa penjelasan.",
+    "Saat ada peringatan wabah di daerahmu, ikuti anjuran dinas kesehatan walaupun rumah sakit terlihat sepi."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Temukan <span class=\"hl\">jeda peringatan dini</span> dengan Python",
+  "sub": "Kita buat sebuah kota dengan dua gelombang wabah, menggeser dua deret datanya, lalu memakai jedanya untuk meramal pasien.",
+  "rencana": "Jeda yang ditanam 7 hari, jadi kita bisa menilai apakah metodenya menemukannya.",
+  "sederhana": "Laboratorium sungguhan juga menyesuaikan debit air dan jumlah penduduk sebelum membandingkan kadar virus.",
+  "alat": [
+   [
+    "numpy",
+    "deret harian dan korelasi"
+   ],
+   [
+    "matplotlib",
+    "dua kurva dan batang korelasi"
+   ]
+  ],
+  "data": "150 hari simulasi: kadar virus harian yang bergoyang sekitar 16%, dan jumlah pasien yang menyusul 7 hari kemudian.",
+  "data_singkat": "150 hari simulasi di satu kota",
+  "ringkas": "Buat dua deret, hitung korelasi untuk jeda 0 sampai 14, ramal gelombang kedua, lalu bandingkan waktu alarmnya.",
+  "alur": [
+   "dua deret",
+   "geser 0–14 hari",
+   "ramal pasien",
+   "waktu alarm"
+  ],
+  "asumsi": [
+   [
+    "Jedanya tetap 7 hari.",
+    "Sama di kedua gelombang."
+   ],
+   [
+    "12 pasien untuk setiap 100 satuan kadar.",
+    "Porsi karangan."
+   ],
+   [
+    "Setiap hari ada sampel.",
+    "Banyak kota hanya mengambil dua kali seminggu."
+   ],
+   [
+    "Kedua gelombang disebabkan virus yang sama.",
+    "Varian baru bisa mengubah hubungannya."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat dua deret harian",
+    "isi": "<p>Fungsi <code>gelombang</code> membuat dua bukit. Pasien dihitung dari gelombang tujuh hari <b>sebelumnya</b>, lalu diundi dengan Poisson.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Lihat hari 55 dan 60: kadar air sudah turun dari 283 ke 106, tetapi pasien masih di 37.</p>",
+    "keluaran": "Hari          :   30   35   40   45   50   55   60\nKadar di air  :   65  110  219  257  304  283  106\nPasien masuk  :    4    5   10   19   26   37   37"
+   },
+   {
+    "tag": "s",
+    "judul": "Geser dan hitung korelasinya",
+    "isi": "<p><code>air[:150 - k]</code> membuang k hari terakhir, dan <code>rs[k:]</code> membuang k hari pertama. Pasangannya jadi bergeser k hari.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Nilainya naik dari 0,74 ke 0,96 lalu turun lagi. Puncaknya di 8 hari, meleset satu hari dari kenyataan.</p>",
+    "keluaran": "Jeda (hari) :    0    1    2    3    4    5    6    7    8    9   10   11   12   13   14\nKorelasi    : 0.74 0.79 0.85 0.88 0.91 0.93 0.93 0.95 0.96 0.95 0.92 0.89 0.86 0.82 0.75\nKorelasi tertinggi di jeda 8 hari"
+   },
+   {
+    "tag": "ml",
+    "judul": "Ramal gelombang kedua",
+    "isi": "<p><code>np.polyfit</code> mencari garis lurus terbaik dari gelombang pertama. Gelombang kedua tidak pernah dilihat saat belajar.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Meleset 3,8 pasien per hari, lawan 11,7 kalau hanya menebak sama seperti hari ini.</p>",
+    "keluaran": "Pasien(t) = 0.7 + 0.122 x kadar(t - 8)\nMeleset rata-rata, memakai air limbah        : 3.8 pasien\nMeleset rata-rata, 'sama seperti hari ini'   : 11.7 pasien"
+   },
+   {
+    "tag": "s",
+    "judul": "Bandingkan waktu alarmnya",
+    "isi": "<p>Alarm berbunyi kalau rata-rata 3 hari melewati dua kali kondisi tenang, dua hari berturut-turut.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Air limbah berbunyi di hari 91 dan rumah sakit di hari 95. Keuntungannya 4 hari, lebih pendek dari jeda 7 hari, karena aturan alarm perlu waktu untuk yakin.</p>",
+    "keluaran": "Alarm gelombang kedua: air limbah hari 91, rumah sakit hari 95, selisih 4 hari"
+   }
+  ],
+  "hasil": "<p>Kiri adalah kedua deret, kanan adalah korelasi untuk setiap jeda.</p>\n<ul><li><b>Kiri</b>: garis biru selalu mendahului garis oranye, baik saat naik maupun saat turun.</li><li><b>Kanan</b>: batang tertinggi, yang berwarna biru, ada di 8 hari. Tetangganya hampir sama tinggi.</li><li>Bukit yang landai ini adalah pesan penting: datanya mendukung \"sekitar seminggu\", bukan satu hari tertentu.</li></ul>",
+  "file": "statville_75_limbah.py",
+  "keluaran_penuh": "Hari          :   30   35   40   45   50   55   60\nKadar di air  :   65  110  219  257  304  283  106\nPasien masuk  :    4    5   10   19   26   37   37\n\nJeda (hari) :    0    1    2    3    4    5    6    7    8    9   10   11   12   13   14\nKorelasi    : 0.74 0.79 0.85 0.88 0.91 0.93 0.93 0.95 0.96 0.95 0.92 0.89 0.86 0.82 0.75\nKorelasi tertinggi di jeda 8 hari\n\nPasien(t) = 0.7 + 0.122 x kadar(t - 8)\nMeleset rata-rata, memakai air limbah        : 3.8 pasien\nMeleset rata-rata, 'sama seperti hari ini'   : 11.7 pasien\n\nAlarm gelombang kedua: air limbah hari 91, rumah sakit hari 95, selisih 4 hari",
+  "waktu": "0,7",
+  "grafik": "grafik/grafik_75.png"
+ }
+}

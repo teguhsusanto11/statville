@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 73,
+ "judul": "Kenapa gula darah melonjak setelah makan nasi putih, dan kenapa reaksinya beda tiap orang?",
+ "bidang": "Endokrinologi (diabetes)",
+ "konsep": "Luas di bawah kurva (AUC), indeks glikemik, dan variasi antarindividu",
+ "title": "Kenapa gula darah melonjak setelah makan nasi putih, dan kenapa reaksinya beda tiap orang?",
+ "desc": "Kenapa sepiring nasi yang sama memberi kurva gula darah yang berbeda? Dijelaskan dengan luas di bawah kurva dan indeks glikemik.",
+ "sumber": "Atkinson, F. S., Foster-Powell, K., &amp; Brand-Miller, J. C. (2008). International tables of glycemic index and glycemic load values, Diabetes Care. Wu, Y., dkk. (2025). Individual variations in glycemic responses to carbohydrates and underlying metabolic physiology, Nature Medicine. Shukla, A. P., dkk. (2015). Food order has a significant impact on postprandial glucose and insulin levels, Diabetes Care. Kurva dan 50 orang di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Sepiring nasi yang sama, <span class=\"hl\">dua kurva yang berbeda.</span>",
+   "cerita": "<p>Makan siang di warung yang sama, menu yang sama. Satu jam kemudian matamu berat di depan laptop. Temanmu masih segar dan bercerita panjang lebar.</p>\n<p>Kamu lalu melihat video orang yang menempelkan sensor gula darah di lengannya. Setelah makan nasi putih, garisnya menanjak tajam. Apakah garis di tubuhmu dan di tubuh temanmu juga berbeda?</p>",
+   "hero_svg": "<g class=\"ink thin\"><path style=\"fill:none\" d=\"M70 330 H510 M70 330 V70\"/></g><g class=\"acc\"><path d=\"M70 330 C 120 150 170 90 215 100 C 280 116 330 250 500 300 V330 Z\"/></g><g class=\"ink\"><path style=\"fill:none\" d=\"M70 330 C 130 260 180 214 235 216 C 310 220 380 290 500 312\"/></g><g class=\"ink thin\"><path d=\"M420 120 h90 q-6 46 -45 46 q-39 0 -45 -46 z M430 120 q35 -44 70 0\"/></g><text x=\"212\" y=\"78\" class=\"hand acc-t\" text-anchor=\"middle\">kamu</text><text x=\"235\" y=\"275\" class=\"hand\" text-anchor=\"middle\">temanmu</text><text x=\"290\" y=\"370\" class=\"hand sm\" text-anchor=\"middle\">dua jam setelah makan</text><text x=\"465\" y=\"200\" class=\"hand sm\" text-anchor=\"middle\">nasi yang sama</text>",
+   "hero_alt": "Sketsa: dua kurva gula darah setelah makan nasi yang sama, satu menjulang dan satu landai",
+   "stats": [
+    [
+     "73",
+     "Indeks glikemik rata-rata nasi putih. Nasi merah 68, roti tawar putih 75, dengan glukosa sekitar 100.",
+     "Atkinson dkk., 2008"
+    ],
+    [
+     "55 orang",
+     "Diberi tujuh makanan berkarbohidrat yang sama. Nasi paling menaikkan gula secara rata-rata, tetapi pemicu tertinggi tiap orang berbeda.",
+     "Wu dkk., 2025"
+    ],
+    [
+     "46–168",
+     "Rentang indeks glikemik nasi putih pada 50 orang di simulasi kita.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apa yang terjadi setelah suapan terakhir?",
+   "lead": "Nasi diubah menjadi gula, masuk ke darah, lalu disimpan. Yang kita lihat adalah lalu lintasnya.",
+   "isi": "<h3>Air di bak mandi</h3>\n<p>Keran dibuka, air naik. Lubang pembuangan ikut bekerja, air turun lagi. Setinggi apa airnya tergantung <b>seberapa deras kerannya</b> dan <b>seberapa lancar pembuangannya</b>.</p>\n<p>Kerannya adalah pencernaan yang mengubah nasi menjadi glukosa. Pembuangannya adalah insulin yang membantu sel mengambil glukosa itu. Nasi putih mudah dicerna, jadi kerannya deras. Kelancaran pembuangan berbeda pada setiap orang.</p>\n<p>Gula darah yang naik setelah makan itu wajar dan terjadi pada semua orang. Kantuk setelah makan siang juga punya banyak sebab lain, misalnya kurang tidur, porsi besar, dan jam tubuh yang memang melemah di siang hari.</p>\n<p class=\"note\">Halaman ini tidak bisa menilai apakah gula darahmu normal. Kalau kamu sering haus, sering kencing, atau punya keluarga dengan diabetes, periksakan gula darahmu.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana membandingkan dua kurva?",
+     "t1"
+    ],
+    [
+     "Dari mana angka indeks glikemik?",
+     "t2"
+    ],
+    [
+     "Kenapa tubuh setiap orang berbeda?",
+     "t3"
+    ],
+    [
+     "Kenapa sayur dan lauk mengubah kurvanya?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Mengukur bukit, bukan hanya puncaknya",
+   "lead": "Kurva gula darah berbentuk seperti bukit. Bagaimana caranya mengatakan bukit mana yang lebih besar?",
+   "langkah": [
+    {
+     "judul": "Ukur luasnya",
+     "label": "Dari titik menjadi luas",
+     "isi": "<p>Ujung jari ditusuk setiap 15 menit selama dua jam. Hasilnya sembilan titik. Kalau hanya melihat puncaknya, bukit yang tinggi sebentar dianggap sama dengan bukit yang tinggi dan lama.</p>\n<p>Jadi yang diukur adalah <b>luas tanah di bawah bukit</b>. Potong bukitnya menjadi delapan irisan tegak. Setiap irisan mirip trapesium, dan luas trapesium mudah dihitung. Jumlahkan semuanya.</p>",
+     "tanya": [
+      "dari ketinggian mana dihitungnya?",
+      "Dari gula darah sebelum makan, misalnya 90 mg/dL. Yang dihitung hanya kenaikannya, karena 90 itu memang sudah ada sebelum kamu menyuap nasi."
+     ]
+    },
+    {
+     "judul": "Pakai pembanding yang sama",
+     "label": "Indeks glikemik",
+     "isi": "<p>Luas bukitmu 3.776. Besar atau kecil? Belum bisa dijawab, sebab tubuhmu punya bak dan pembuangan sendiri.</p>\n<p>Maka orang yang sama minum glukosa murni di hari lain, dengan jumlah karbohidrat yang sama. Misalkan luasnya 5.182. Bukit nasi berarti <b>73%</b> dari bukit glukosa. Itulah indeks glikemik: 73.</p>\n<p>Karena pembandingnya tubuh sendiri, perbedaan antarorang sebagian besar tercoret.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Tidak semuanya tercoret",
+     "label": "Tiap orang berbeda",
+     "isi": "<p>Angka 73 adalah <b>rata-rata</b> dari beberapa orang. Di simulasi kita, ada yang mendapat 46 dan ada yang 168.</p>\n<p>Dalam penelitian pada 55 orang, nasi memang paling menaikkan gula secara rata-rata. Tetapi ada peserta yang lonjakan tertingginya justru dari kentang, dari roti, atau dari anggur. Kepekaan insulin mereka juga berbeda.</p>",
+     "tanya": [
+      "apakah orang yang sama selalu mendapat hasil yang sama?",
+      "Tidak persis. Tidur, olahraga, stres, dan makanan sebelumnya ikut menggeser kurvanya. Karena itu pengukurannya diulang."
+     ]
+    },
+    {
+     "judul": "Teman makan mengubah bukitnya",
+     "label": "Nasi jarang sendirian",
+     "isi": "<p>Serat, protein, dan lemak memperlambat pengosongan lambung. Kerannya mengecil, dan bukitnya menjadi landai.</p>\n<p>Dalam sebuah penelitian kecil pada 11 orang dengan diabetes tipe 2, sayur dan protein yang dimakan <b>lebih dulu</b> membuat luas kurvanya 73% lebih kecil daripada saat karbohidrat dimakan lebih dulu. Makanannya sama, hanya urutannya dibalik.</p>",
+     "tanya": null
+    }
+   ],
+   "perlu": "<p>Mengira-ngira bukit mana yang lebih besar dengan mata mudah keliru. Luas memberi satu angka dari sembilan titik, dan pembanding yang sama membuat angka dari dua orang bisa disandingkan.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Luas tanah di bawah bukit bernama luas di bawah kurva, atau AUC. Memotongnya menjadi irisan bernama aturan trapesium.",
+   "istilah": [
+    [
+     "Kenaikan gula di menit ke-i",
+     "kenaikan di atas gula puasa",
+     "g<sub>i</sub>"
+    ],
+    [
+     "Jarak antarpengukuran",
+     "selang waktu",
+     "Δt"
+    ],
+    [
+     "Luas bukit",
+     "luas di bawah kurva",
+     "AUC"
+    ],
+    [
+     "Dibanding glukosa murni",
+     "indeks glikemik",
+     "GI"
+    ],
+    [
+     "Setiap orang berbeda",
+     "variasi antarindividu",
+     "–"
+    ],
+    [
+     "Porsi ikut dihitung",
+     "beban glikemik",
+     "GL"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Bukit dipotong menjadi trapesium",
+     "html": "<svg viewBox=\"0 0 640 250\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M70 205 H600 M70 205 V30\"/></g><g class=\"acc\"><path d=\"M70 205 L135 101 V205 Z\"/><path d=\"M135 205 V101 L200 56 V205 Z\"/><path d=\"M200 205 V56 L265 45 V205 Z\"/><path d=\"M265 205 V45 L330 52 V205 Z\"/><path d=\"M330 205 V52 L395 68 V205 Z\"/><path d=\"M395 205 V68 L460 87 V205 Z\"/><path d=\"M460 205 V87 L525 107 V205 Z\"/><path d=\"M525 205 V107 L590 124 V205 Z\"/></g><text x=\"135\" y=\"92\" class=\"hand sm\" text-anchor=\"middle\">27,3</text><text x=\"196\" y=\"46\" class=\"hand sm\" text-anchor=\"middle\">39,1</text><text x=\"268\" y=\"35\" class=\"hand sm\" text-anchor=\"middle\">42,0</text><text x=\"70\" y=\"230\" class=\"hand sm\" text-anchor=\"middle\">0</text><text x=\"200\" y=\"230\" class=\"hand sm\" text-anchor=\"middle\">30</text><text x=\"330\" y=\"230\" class=\"hand sm\" text-anchor=\"middle\">60</text><text x=\"590\" y=\"230\" class=\"hand sm\" text-anchor=\"middle\">120 menit</text><text x=\"168\" y=\"170\" class=\"hand sm acc-t\" text-anchor=\"middle\">498</text><text x=\"233\" y=\"170\" class=\"hand sm acc-t\" text-anchor=\"middle\">608</text><text x=\"114\" y=\"190\" class=\"hand sm acc-t\" text-anchor=\"middle\">205</text></svg>",
+     "ket": "Angka di atas adalah kenaikan gula. Angka biru adalah luas tiga irisan pertama."
+    }
+   ],
+   "rumus": [
+    [
+     "Luas satu irisan",
+     "\\[ L_i = \\frac{g_i + g_{i+1}}{2} \\times \\Delta t \\qquad L_2 = \\frac{27{,}3 + 39{,}1}{2} \\times 15 = 498 \\]",
+     "<p>Trapesium adalah rata-rata dua sisi tegaknya dikali lebarnya. Di menit ke-15 kenaikannya 27,3 dan di menit ke-30 sebesar 39,1. Rata-ratanya 33,2. Dikali 15 menit menjadi 498.</p>"
+    ],
+    [
+     "Luas seluruh bukit",
+     "\\[ \\text{AUC} = \\sum_{i=1}^{8} L_i = 205 + 498 + 608 + \\dots = 3.776 \\]",
+     "<p>Tanda Σ berarti jumlahkan kedelapan irisan. Satuannya mg/dL × menit, karena tinggi dikali lebar.</p>"
+    ],
+    [
+     "Bandingkan dengan glukosa",
+     "\\[ \\text{GI} = \\frac{\\text{AUC}_{\\text{nasi}}}{\\text{AUC}_{\\text{glukosa}}} \\times 100 = \\frac{3.776}{5.182} \\times 100 = 73 \\]",
+     "<p>Keduanya diukur pada orang yang sama dan dengan karbohidrat yang sama banyak. Glukosa dibandingkan dengan dirinya sendiri menghasilkan 100. Angka di tabel adalah rata-rata GI dari beberapa orang.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Kurva mulus di antara dua pengukuran.",
+     "Puncak yang jatuh di antara dua tusukan jari bisa terlewat."
+    ],
+    [
+     "Jumlah karbohidratnya sama.",
+     "Sepiring besar dan sepiring kecil punya GI yang sama, tetapi lonjakannya tidak."
+    ],
+    [
+     "Dua jam sudah cukup.",
+     "Pada sebagian orang kurvanya belum turun penuh."
+    ],
+    [
+     "Kurva di halaman ini simulasi.",
+     "Bentuknya meniru pola umum, bukan rekaman dari orang sungguhan."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur piringnya, lalu atur tubuhnya",
+   "lead": "Garis biru adalah makanan yang kamu pilih. Garis abu-abu putus-putus adalah glukosa murni pada tubuh yang sama.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"380\" aria-label=\"Kurva gula darah dua jam setelah makan\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"mk\"><button type=\"button\" class=\"on\" data-v=\"p\">Nasi putih</button><button type=\"button\" data-v=\"m\">Nasi merah</button><button type=\"button\" data-v=\"r\">Roti putih</button><button type=\"button\" data-v=\"s\">Nasi, sayur, lauk</button></div></div><div class=\"ctrl col\"><label>Porsi <output id=\"pO\"></output><input type=\"range\" id=\"p\" min=\"50\" max=\"200\" value=\"100\" step=\"10\"></label><label>Reaksi tubuh dibanding orang rata-rata <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"50\" max=\"200\" value=\"100\" step=\"10\"></label><label>Diukur setiap <output id=\"dO\"></output><input type=\"range\" id=\"d\" min=\"0\" max=\"3\" value=\"1\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Naikkan \"reaksi tubuh\" dari 100% menjadi 150%.",
+     "Luasnya berubah. Apakah indeks glikemiknya ikut berubah?",
+     "<p>Luasnya naik dari 3.776 menjadi 5.664, tetapi indeksnya tetap 73, karena luas glukosanya juga naik.</p>\n<p><b>Artinya:</b> indeks glikemik menggambarkan makanannya, bukan tubuhmu. Dua orang bisa memakan makanan ber-GI sama dan mendapat lonjakan yang jauh berbeda.</p>"
+    ],
+    [
+     "Kembalikan ke 100%, lalu pilih \"Nasi merah\".",
+     "Seberapa jauh bedanya dengan nasi putih?",
+     "<p>Dari 73 menjadi 69.</p>\n<p><b>Artinya:</b> untuk gula darah, bedanya kecil. Keunggulan nasi merah lebih pada serat dan vitaminnya.</p>"
+    ],
+    [
+     "Pilih \"Nasi, sayur, lauk\".",
+     "Apa yang terjadi pada bentuk bukitnya?",
+     "<p>Bukitnya lebih landai dan puncaknya mundur. Luasnya turun dari 3.776 menjadi 2.370, padahal porsi nasinya sama.</p>\n<p><b>Artinya:</b> yang menentukan bukan hanya nasinya, tetapi juga teman makannya.</p>"
+    ],
+    [
+     "Kembali ke nasi putih, lalu ukur setiap 60 menit saja.",
+     "Apa yang hilang kalau jarang mengukur?",
+     "<p>Luasnya terbaca 3.042, padahal yang mendekati sebenarnya sekitar 3.800.</p>\n<p><b>Artinya:</b> dengan tiga titik saja, puncaknya terpotong garis lurus. Itulah alasan jarinya ditusuk setiap 15 menit.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke meja makan siang. Bukitmu dan bukit temanmu bisa berbeda walaupun nasinya sama, sebab pembuangan di bak kalian tidak sama. Angka 73 di tabel berguna untuk membandingkan makanan, tetapi tidak meramalkan kurvamu.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Lihat luasnya, bukan hanya puncaknya",
+     "Tinggi dan lamanya kenaikan sama-sama dihitung."
+    ],
+    [
+     "GI membandingkan makanan",
+     "Pembandingnya glukosa pada orang yang sama."
+    ],
+    [
+     "Angka tabel adalah rata-rata",
+     "Reaksi tiap orang menyebar lebar di sekitarnya."
+    ],
+    [
+     "Porsi dan teman makan ikut menentukan",
+     "Sayur dan lauk melandaikan bukitnya."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "💊 Penyerapan obat",
+     "Luas di bawah kurva kadar obat dipakai membandingkan obat generik dan bermerek."
+    ],
+    [
+     "🔋 Daya baterai",
+     "Luas di bawah kurva arus adalah muatan yang terpakai."
+    ],
+    [
+     "🌧️ Curah hujan",
+     "Luas di bawah kurva debit adalah jumlah air banjir."
+    ],
+    [
+     "🤖 Menilai model AI",
+     "Luas di bawah kurva ROC merangkum kemampuannya."
+    ],
+    [
+     "🏃 Beban latihan",
+     "Detak jantung dikali lamanya."
+    ],
+    [
+     "☀️ Panel surya",
+     "Luas di bawah kurva daya adalah energi seharian."
+    ]
+   ],
+   "lakukan_judul": "Kalau ingin bukit yang lebih landai",
+   "lakukan": [
+    "Isi separuh piring dengan sayur, dan makan sayur serta lauknya lebih dulu.",
+    "Kurangi porsi nasi sedikit demi sedikit. Itu lebih terasa daripada mengganti warnanya.",
+    "Jalan kaki santai setelah makan.",
+    "Kalau punya diabetes, bicarakan perubahan makan dengan dokter, terutama bila memakai insulin."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Ukur <span class=\"hl\">bukit gula darah</span> dengan Python",
+  "sub": "Kita hitung luas satu kurva dengan tangan, lalu mengulanginya pada 50 orang dan lima makanan untuk melihat seberapa lebar sebarannya.",
+  "rencana": "Kepekaan tubuh setiap orang kita tentukan sendiri, jadi kita bisa melihat perbedaan mana yang tercoret oleh indeks glikemik dan mana yang tidak.",
+  "sederhana": "Bentuk kurvanya satu rumus sederhana: naik cepat lalu turun perlahan. Tubuh sungguhan melibatkan insulin dan banyak hormon lain.",
+  "alat": [
+   [
+    "numpy",
+    "kurva dan orang simulasi"
+   ],
+   [
+    "matplotlib",
+    "kurva dan diagram kotak"
+   ]
+  ],
+  "data": "50 orang simulasi. Masing-masing mencoba glukosa dan empat makanan, dan diukur setiap 15 menit selama dua jam.",
+  "data_singkat": "50 orang simulasi × 5 makanan",
+  "ringkas": "Buat satu kurva, hitung luasnya dengan trapesium, ulangi untuk 50 orang, lalu bagi dengan luas glukosa.",
+  "alur": [
+   "satu kurva",
+   "luas trapesium",
+   "50 orang",
+   "indeks glikemik"
+  ],
+  "asumsi": [
+   [
+    "Tinggi puncak tiap makanan ditentukan sendiri.",
+    "Dipilih supaya indeksnya mirip tabel yang diterbitkan."
+   ],
+   [
+    "Kepekaan tubuh menyebar sekitar 30%.",
+    "Angka pengandaian."
+   ],
+   [
+    "Setiap makan ada naik turun acak 15%.",
+    "Meniru pengaruh tidur dan aktivitas."
+   ],
+   [
+    "Tidak ada peserta dengan diabetes.",
+    "Kurva mereka akan lebih tinggi dan lebih lama."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat satu kurva",
+    "isi": "<p>Rumusnya t/puncak dikali e pangkat (1 − t/puncak). Nilainya tepat 1 di menit puncak, lalu dikalikan tinggi kenaikannya, yaitu 42.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Naik sampai 42,0 di menit ke-45, lalu turun menjadi 21,2 di menit ke-120.</p>",
+    "keluaran": "Menit   :     0    15    30    45    60    75    90   105   120\nKenaikan:   0.0  27.3  39.1  42.0  40.1  35.9  30.9  25.8  21.2"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung luasnya",
+    "isi": "<p>Fungsi <code>luas</code> menjumlahkan delapan trapesium. Tiga yang pertama dicetak supaya bisa kamu periksa dengan kalkulator.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 205, 498, 608, dan seterusnya, sehingga jumlahnya 3.776.</p>",
+    "keluaran": "Menit  0-15: (0.0 + 27.3) / 2 x 15 = 205\nMenit 15-30: (27.3 + 39.1) / 2 x 15 = 498\nMenit 30-45: (39.1 + 42.0) / 2 x 15 = 608\nJumlah 8 trapesium = 3776 mg/dL x menit"
+   },
+   {
+    "tag": "s",
+    "judul": "Ulangi pada 50 orang",
+    "isi": "<p>Setiap orang punya kepekaan sendiri, yang dipakai untuk semua makanannya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Luas nasi putih membentang dari 1.503 sampai 7.690. Orang yang paling peka mendapat lonjakan lima kali lipat dari yang paling tidak peka.</p>",
+    "keluaran": "Makanan            | luas rata-rata | paling rendah - paling tinggi\nglukosa            |           5433 | 2443 - 9972\nnasi putih         |           4060 | 1503 - 7690\nnasi merah         |           3846 | 1649 - 6816\nroti putih         |           4027 | 2099 - 7446\nnasi + sayur, lauk |           2536 | 1284 - 4729"
+   },
+   {
+    "tag": "s",
+    "judul": "Bagi dengan glukosa",
+    "isi": "<p>Pembagian dilakukan per orang, baru dirata-ratakan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Nasi putih 78, nasi merah 73, roti 77, dan nasi dengan sayur serta lauk 49. Roti dan nasi hampir seri: pada 56% orang lonjakan nasi lebih rendah, pada 44% lebih tinggi. Hampir seperti lempar koin.</p>",
+    "keluaran": "Makanan            | indeks glikemik | rentang 50 orang\nnasi putih         |              78 | 46 - 168\nnasi merah         |              73 | 38 - 127\nroti putih         |              77 | 46 - 121\nnasi + sayur, lauk |              49 | 24 - 86\n\nLonjakan nasi putih lebih rendah daripada roti: 56% orang, lebih tinggi: 44%\nNasi + sayur dan lauk lebih rendah daripada nasi putih saja: 94% orang"
+   }
+  ],
+  "hasil": "<p>Kiri adalah kurva khas tiap makanan, kanan adalah sebaran luasnya pada 50 orang.</p>\n<ul><li><b>Kiri</b>: glukosa paling tinggi. Nasi putih, roti, dan nasi merah berdekatan. Nasi dengan sayur dan lauk paling landai.</li><li><b>Kanan</b>: garis di tengah kotak adalah nilai tengah. Perbedaan nilai tengah nasi putih dan nasi merah jauh lebih kecil daripada tinggi kotaknya.</li><li>Jadi perbedaan <b>antarorang</b> di sini lebih besar daripada perbedaan <b>antarmakanan</b>, kecuali untuk piring yang lengkap.</li></ul>",
+  "file": "statville_73_gula.py",
+  "keluaran_penuh": "Menit   :     0    15    30    45    60    75    90   105   120\nKenaikan:   0.0  27.3  39.1  42.0  40.1  35.9  30.9  25.8  21.2\nMenit  0-15: (0.0 + 27.3) / 2 x 15 = 205\nMenit 15-30: (27.3 + 39.1) / 2 x 15 = 498\nMenit 30-45: (39.1 + 42.0) / 2 x 15 = 608\nJumlah 8 trapesium = 3776 mg/dL x menit\n\nMakanan            | luas rata-rata | paling rendah - paling tinggi\nglukosa            |           5433 | 2443 - 9972\nnasi putih         |           4060 | 1503 - 7690\nnasi merah         |           3846 | 1649 - 6816\nroti putih         |           4027 | 2099 - 7446\nnasi + sayur, lauk |           2536 | 1284 - 4729\n\nMakanan            | indeks glikemik | rentang 50 orang\nnasi putih         |              78 | 46 - 168\nnasi merah         |              73 | 38 - 127\nroti putih         |              77 | 46 - 121\nnasi + sayur, lauk |              49 | 24 - 86\n\nLonjakan nasi putih lebih rendah daripada roti: 56% orang, lebih tinggi: 44%\nNasi + sayur dan lauk lebih rendah daripada nasi putih saja: 94% orang",
+  "waktu": "1,0",
+  "grafik": "grafik/grafik_73.png"
+ }
+}

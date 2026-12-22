@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 79,
+ "judul": "Apakah kita benar-benar harus jalan 10.000 langkah sehari?",
+ "bidang": "Kedokteran olahraga",
+ "konsep": "Kurva dosis-respons: manfaat yang naik lalu mendatar",
+ "title": "Apakah kita benar-benar harus jalan 10.000 langkah sehari?",
+ "desc": "Dari mana angka 10.000 langkah, dan berapa yang sebenarnya cukup? Dijelaskan dengan kurva dosis-respons.",
+ "sumber": "Paluch, A. E., dkk. (2022). Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts, The Lancet Public Health. Ding, D., dkk. (2025). Daily steps and health outcomes in adults, The Lancet Public Health. Lee, I-M., dkk. (2019). Association of step volume and intensity with all-cause mortality in older women, JAMA Internal Medicine; asal angka 10.000 dari Harvard Health Publishing (2019). Kohort 20.000 orang di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Jam 11 malam, <span class=\"hl\">8.214 langkah.</span> Mondar-mandir di kamar?",
+   "cerita": "<p>Jam pintarmu bergetar: kurang 1.786 langkah lagi. Kamu sudah memakai piyama, tetapi lingkarannya belum penuh. Jadi kamu berjalan bolak-balik dari kasur ke pintu.</p>\n<p>Siapa yang menentukan angka 10.000 itu? Apakah tubuhmu tahu bedanya 8.214 dan 10.000?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"70\" y=\"110\" width=\"150\" height=\"150\" rx=\"34\"/><path style=\"fill:none\" d=\"M96 110 l10 -54 h78 l10 54 M96 260 l10 54 h78 l10 -54\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M145 136 a49 49 0 1 1 -46 32\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M280 330 H510 M280 330 V120\"/><path style=\"fill:none\" d=\"M430 120 V330\" stroke-dasharray=\"7 7\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M280 140 C 320 240 350 278 400 286 C 440 291 480 293 510 293\"/></g><text x=\"145\" y=\"192\" class=\"hand\" text-anchor=\"middle\">8.214</text><text x=\"430\" y=\"108\" class=\"hand\" text-anchor=\"middle\">10.000?</text><text x=\"395\" y=\"364\" class=\"hand sm\" text-anchor=\"middle\">langkah per hari</text><text x=\"330\" y=\"205\" class=\"hand acc-t\">risiko</text>",
+   "hero_alt": "Sketsa: jam pintar dengan lingkaran yang hampir penuh di angka 8.214, dan kurva risiko yang turun lalu mendatar sebelum 10.000",
+   "stats": [
+    [
+     "1965",
+     "Tahun sebuah perusahaan Jepang menjual alat penghitung langkah bernama Manpo-kei. Angka 10.000 berawal dari pemasarannya.",
+     "Harvard Health, 2019"
+    ],
+    [
+     "−40%",
+     "Risiko kematian kelompok sekitar 5.800 langkah dibanding sekitar 3.550 langkah sehari.",
+     "Paluch dkk., 2022"
+    ],
+    [
+     "6.000–8.000",
+     "Langkah per hari tempat manfaatnya mulai mendatar pada usia 60 tahun ke atas. Di bawah 60 tahun: 8.000–10.000.",
+     "Paluch dkk., 2022"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Dari mana angka 10.000 berasal?",
+   "lead": "Bukan dari laboratorium, melainkan dari nama sebuah alat.",
+   "isi": "<h3>Garam di dalam sup</h3>\n<p>Sup tanpa garam hambar. Sejumput garam membuatnya jauh lebih enak. Sejumput lagi masih menolong. Sejumput kelima hampir tidak terasa bedanya.</p>\n<p>Banyak hal di tubuh bekerja seperti itu. Tambahan pertama memberi manfaat paling besar, lalu manfaatnya mengecil, lalu mendatar. Pertanyaan yang baik bukan \"berapa angka ajaibnya?\", melainkan \"<b>dari tempatku sekarang</b>, berapa hasil dari tambahan berikutnya?\"</p>\n<p>Angka 10.000 berawal dari alat penghitung langkah Jepang tahun 1965 bernama Manpo-kei. I-Min Lee, peneliti Harvard yang menelusuri asalnya, menyebut nama itu alat pemasaran. Angkanya bulat, mudah diingat, dan bertahan enam puluh tahun.</p>\n<p class=\"note\">Halaman ini membahas hubungan langkah dan risiko pada banyak orang. Kalau kamu punya penyakit jantung, sendi, atau baru sembuh, tanyakan dulu ke dokter sebelum menambah aktivitas.</p>",
+   "pertanyaan": [
+    [
+     "Berapa manfaat tambahan pertama?",
+     "t1"
+    ],
+    [
+     "Di mana manfaatnya mendatar?",
+     "t2"
+    ],
+    [
+     "Kenapa usia mengubah jawabannya?",
+     "t3"
+    ],
+    [
+     "Apakah langkahnya yang membuat sehat?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Empat kelompok pejalan",
+   "lead": "Penelitian gabungan tahun 2022 mengumpulkan 47.471 orang dari 15 penelitian, lalu membaginya menjadi empat kelompok menurut langkah hariannya.",
+   "langkah": [
+    {
+     "judul": "Tambahan pertama paling berharga",
+     "label": "Dari 3.500 ke 5.800",
+     "isi": "<p>Kelompok yang paling sedikit berjalan sekitar 3.553 langkah sehari. Risiko mereka dijadikan patokan: 100%.</p>\n<p>Kelompok berikutnya, 5.801 langkah, risikonya 60%. Selisih 2.248 langkah itu menurunkan 40 poin, atau hampir <b>18 poin untuk setiap 1.000 langkah</b>.</p>\n<p>Seribu langkah kira-kira sepuluh menit berjalan.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Lalu melandai",
+     "label": "Dari 5.800 ke 10.900",
+     "isi": "<p>Kelompok ketiga, 7.842 langkah, risikonya 55%. Kelompok keempat, 10.901 langkah, 47%.</p>\n<p>Tambahannya masih menolong, tetapi hanya sekitar <b>2,5 poin untuk setiap 1.000 langkah</b>. Tujuh kali lebih kecil daripada tambahan pertama.</p>",
+     "tanya": [
+      "jadi 10.000 langkah itu sia-sia?",
+      "Tidak. Tidak ada tanda bahwa berjalan lebih banyak merugikan. Yang keliru adalah merasa gagal di angka 7.000. Penelitian gabungan tahun 2025 menemukan 7.000 langkah sudah berkaitan dengan risiko kematian 47% lebih rendah dibanding 2.000 langkah, hampir sama dengan 10.000."
+     ]
+    },
+    {
+     "judul": "Titik mendatarnya berbeda menurut usia",
+     "label": "60 tahun ke atas",
+     "isi": "<p>Pada usia 60 tahun ke atas, kurvanya mendatar lebih cepat, di sekitar 6.000 sampai 8.000 langkah. Pada usia di bawah 60, sekitar 8.000 sampai 10.000.</p>\n<p>Salah satu dugaan: langkah yang sama terasa lebih berat bagi tubuh yang lebih tua, jadi manfaat penuhnya tercapai lebih awal.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Yang sakit memang lebih jarang berjalan",
+     "label": "Hati-hati dengan sebab",
+     "isi": "<p>Orang yang sedang sakit berat berjalan lebih sedikit <b>karena</b> sakit. Sebagian risiko tinggi di kelompok 3.500 langkah bisa berasal dari sana, bukan dari kurangnya langkah.</p>\n<p>Peneliti mengurangi masalah ini dengan memperhitungkan usia dan riwayat penyakit, dan sebagian mengabaikan kematian di tahun-tahun pertama. Sisanya tetap mungkin ada.</p>",
+     "tanya": [
+      "jadi apakah berjalan benar-benar menolong?",
+      "Ada banyak bukti lain, termasuk uji coba yang menunjukkan aktivitas fisik memperbaiki tekanan darah, gula darah, dan suasana hati. Yang belum pasti adalah besarnya yang tepat, bukan arahnya."
+     ]
+    }
+   ],
+   "perlu": "<p>Target tunggal membagi hari menjadi berhasil dan gagal. Kurva menunjukkan sesuatu yang lebih berguna: berapa hasil dari sepuluh menit berikutnya, dimulai dari kebiasaanmu sendiri.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Hubungan antara banyaknya paparan dan akibatnya bernama kurva dosis-respons. Kurva mulus yang disambung dari beberapa potongan bernama spline.",
+   "istilah": [
+    [
+     "Langkah per hari",
+     "dosis",
+     "x"
+    ],
+    [
+     "Risiko dibanding kelompok terendah",
+     "risiko relatif",
+     "RR"
+    ],
+    [
+     "Hasil dari tambahan 1.000 langkah",
+     "manfaat marginal",
+     "ΔRR"
+    ],
+    [
+     "Tempat manfaatnya habis",
+     "titik mendatar (plateau)",
+     "x*"
+    ],
+    [
+     "Titik sambung kurva",
+     "simpul (knot)",
+     "κ"
+    ],
+    [
+     "Yang sakit jadi jarang berjalan",
+     "sebab terbalik",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Empat titik dari penelitian 2022",
+     "html": "<svg viewBox=\"0 0 640 260\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M70 220 H610 M70 220 V30\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M212 40 L324 112 L426 121 L579 135\"/><circle cx=\"212\" cy=\"40\" r=\"8\"/><circle cx=\"324\" cy=\"112\" r=\"8\"/><circle cx=\"426\" cy=\"121\" r=\"8\"/><circle cx=\"579\" cy=\"135\" r=\"8\"/></g><text x=\"230\" y=\"36\" class=\"hand\">100%</text><text x=\"324\" y=\"96\" class=\"hand\" text-anchor=\"middle\">60%</text><text x=\"426\" y=\"105\" class=\"hand\" text-anchor=\"middle\">55%</text><text x=\"579\" y=\"119\" class=\"hand\" text-anchor=\"middle\">47%</text><text x=\"212\" y=\"244\" class=\"hand sm\" text-anchor=\"middle\">3.553</text><text x=\"324\" y=\"244\" class=\"hand sm\" text-anchor=\"middle\">5.801</text><text x=\"426\" y=\"244\" class=\"hand sm\" text-anchor=\"middle\">7.842</text><text x=\"579\" y=\"244\" class=\"hand sm\" text-anchor=\"middle\">10.901</text><text x=\"205\" y=\"100\" class=\"hand sm acc-t\" text-anchor=\"middle\">curam</text><text x=\"500\" y=\"160\" class=\"hand sm acc-t\" text-anchor=\"middle\">landai</text></svg>",
+     "ket": "Risiko kematian dibanding kelompok pertama. Yang penting bukan tinggi titiknya, melainkan kemiringan garis di antaranya."
+    }
+   ],
+   "rumus": [
+    [
+     "Risiko relatif satu kelompok",
+     "\\[ \\text{RR}_j = \\frac{\\text{risiko kelompok } j}{\\text{risiko kelompok terendah}} \\]",
+     "<p>Kelompok terendah dibagi dirinya sendiri menghasilkan 1. Di penelitian aslinya dipakai rasio hazard, yang juga memperhitungkan <b>kapan</b> seseorang meninggal, tetapi cara membacanya mirip.</p>"
+    ],
+    [
+     "Hasil dari setiap 1.000 langkah",
+     "\\[ \\frac{\\text{RR}_1 - \\text{RR}_2}{x_2 - x_1} = \\frac{1{,}00 - 0{,}60}{5{,}801 - 3{,}553} = \\frac{0{,}40}{2{,}248} = 0{,}178 \\]",
+     "<p>Selisih risiko dibagi selisih langkah dalam ribuan: <b>17,8 poin</b> per 1.000 langkah. Untuk pasangan berikutnya: (0,60 − 0,55) / (7,842 − 5,801) = 0,05 / 2,041 = <b>2,4 poin</b>. Inilah kemiringan kurvanya.</p>"
+    ],
+    [
+     "Kurva mulus dan titik mendatarnya",
+     "\\[ \\ln\\frac{p}{1-p} = \\beta_0 + \\beta_1 x + \\beta_2 s_1(x) + \\beta_3 s_2(x) \\]",
+     "<p>p adalah peluang meninggal. β₁x adalah garis lurus. s₁ dan s₂ adalah potongan melengkung yang mulai bekerja setelah melewati simpul di 3, 6, 9, dan 13 ribu langkah, sehingga garisnya boleh berbelok. Titik mendatar di simulasi adalah langkah pertama dengan tambahan 1.000 langkah menurunkan risiko <b>kurang dari 2 poin</b>.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Langkah diukur beberapa hari saja.",
+     "Kebiasaan setahun bisa berbeda dari satu minggu saat alatnya dipakai."
+    ],
+    [
+     "Batas 2 poin adalah pilihan.",
+     "Dengan batas lain, titik mendatarnya bergeser."
+    ],
+    [
+     "Hanya kematian yang dihitung.",
+     "Tidur, suasana hati, dan kekuatan otot punya kurvanya sendiri."
+    ],
+    [
+     "Semua langkah dianggap sama.",
+     "Berjalan cepat dan menanjak tentu lebih berat, tetapi penelitian ini terutama menghitung jumlahnya."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Mulai dari langkahmu sendiri",
+   "lead": "Geser langkahmu sekarang, lalu tambahkan sedikit. Kurvanya meniru pola penelitian 2022 dan dimulai dari 2.000 langkah.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"380\" aria-label=\"Risiko menurut langkah per hari\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"um\"><button type=\"button\" class=\"on\" data-v=\"m\">Di bawah 60 tahun</button><button type=\"button\" data-v=\"t\">60 tahun ke atas</button></div></div><div class=\"ctrl col\"><label>Langkahmu sekarang <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"2\" max=\"14\" value=\"3\" step=\"1\"></label><label>Tambahan <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"0\" max=\"8\" value=\"2\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Lihat setelan awal: 3.000 langkah, ditambah 1.000.",
+     "Berapa poin hasilnya?",
+     "<p>10,9 poin, dari 88% menjadi 77%.</p>\n<p><b>Artinya:</b> untuk orang yang jarang berjalan, sepuluh menit sehari sudah terlihat hasilnya.</p>"
+    ],
+    [
+     "Ubah langkah sekarang menjadi 8.000.",
+     "Tambahannya sama, 1.000 langkah. Berapa hasilnya?",
+     "<p>2,4 poin.</p>\n<p><b>Artinya:</b> tambahan yang sama nilainya bergantung pada tempatmu berdiri.</p>"
+    ],
+    [
+     "Atur 7.000 langkah dan tambahkan 3.000.",
+     "Seberapa besar yang hilang kalau kamu tidak sampai 10.000?",
+     "<p>Dari 52% menjadi 45%, atau 7,4 poin.</p>\n<p><b>Artinya:</b> masih ada manfaatnya, tetapi sebagian besar sudah kamu dapatkan di 7.000.</p>"
+    ],
+    [
+     "Pilih usia 60 tahun ke atas, dengan 7.000 langkah dan tambahan 1.000.",
+     "Apa bedanya dengan yang lebih muda?",
+     "<p>Tambahannya 0 poin. Di model ini kurvanya sudah mendatar di 7.000.</p>\n<p><b>Artinya:</b> memberi target yang sama kepada kakek dan cucunya tidak masuk akal.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke kamar jam 11 malam. Di angka 8.214 kamu sudah mendapat hampir semua manfaat yang bisa dijelaskan oleh jumlah langkah. Tidur mungkin tambahan yang lebih berharga daripada 1.786 langkah terakhir itu.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "10.000 berawal dari pemasaran",
+     "Bukan batas yang ditemukan penelitian."
+    ],
+    [
+     "Tambahan pertama paling berharga",
+     "Dari 3.500 ke 5.800 langkah manfaatnya paling besar."
+    ],
+    [
+     "Kurvanya mendatar",
+     "Sekitar 6.000–8.000 untuk 60 tahun ke atas, dan 8.000–10.000 untuk yang lebih muda."
+    ],
+    [
+     "Hubungan belum tentu sebab",
+     "Sebagian orang berjalan sedikit karena sudah sakit."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "💊 Dosis obat",
+     "Setelah titik tertentu, menambah dosis hanya menambah efek samping."
+    ],
+    [
+     "🌾 Pupuk",
+     "Hasil panen naik, lalu mendatar."
+    ],
+    [
+     "📚 Jam belajar",
+     "Jam kelima tidak seefektif jam pertama."
+    ],
+    [
+     "📣 Anggaran iklan",
+     "Tayangan kesepuluh jarang mengubah pikiran."
+    ],
+    [
+     "🤖 Data latih AI",
+     "Menggandakan data memberi tambahan yang makin kecil."
+    ],
+    [
+     "😴 Tidur",
+     "Kurang tidur merugikan, dan tambahan setelah cukup tidak banyak menolong."
+    ]
+   ],
+   "lakukan_judul": "Memakai penghitung langkah dengan santai",
+   "lakukan": [
+    "Lihat rata-rata langkahmu minggu ini, lalu tambahkan 1.000 dari sana.",
+    "Pecah menjadi jalan 10 menit setelah makan.",
+    "Ubah target di aplikasinya. 10.000 hanya setelan bawaan.",
+    "Kalau tidak bisa banyak berjalan, bersepeda, berenang, atau latihan di kursi juga dihitung sebagai gerak."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Cari <span class=\"hl\">titik mendatar</span> dengan Python",
+  "sub": "Kita mulai dari angka penelitian 2022, membuat 20.000 orang yang meniru polanya, lalu mencocokkan kurva mulus untuk menemukan tempat ia mendatar.",
+  "rencana": "Letak titik mendatar yang sebenarnya kita tentukan sendiri, yaitu 9.000 dan 7.000 langkah, jadi kita bisa menilai tebakan kurvanya.",
+  "sederhana": "Penelitian aslinya memakai rasio hazard dan memperhitungkan usia, jenis kelamin, serta penyakit. Kode ini hanya memisahkan dua kelompok usia.",
+  "alat": [
+   [
+    "numpy",
+    "kohort, spline, dan regresi logistik"
+   ],
+   [
+    "matplotlib",
+    "dua kurva dosis-respons"
+   ]
+  ],
+  "data": "Langkah 1 memakai angka yang diterbitkan Paluch dkk. (2022). Langkah 2 sampai 4 memakai 20.000 orang simulasi.",
+  "data_singkat": "angka Paluch dkk. (2022) dan 20.000 orang simulasi",
+  "ringkas": "Hitung manfaat per 1.000 langkah, buat kohortnya, kelompokkan, lalu cocokkan spline.",
+  "alur": [
+   "angka penelitian",
+   "buat kohort",
+   "kelompokkan",
+   "kurva spline"
+  ],
+  "asumsi": [
+   [
+    "Titik mendatar yang ditanam 9.000 dan 7.000.",
+    "Untuk usia di bawah 60 dan 60 ke atas."
+   ],
+   [
+    "Kebiasaan langkahnya tidak berubah.",
+    "Satu angka untuk seluruh pengamatan."
+   ],
+   [
+    "Tidak ada orang yang berjalan sedikit karena sakit.",
+    "Di dunia nyata ada, dan ini membesarkan manfaatnya."
+   ],
+   [
+    "Mendatar berarti kurang dari 2 poin per 1.000 langkah.",
+    "Batas yang dipilih untuk halaman ini."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Baca angka penelitiannya",
+    "isi": "<p>Setiap baris membagi selisih risiko dengan selisih langkah.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 17,8 poin, lalu 2,4 dan 2,6 poin. Patahan antara baris kedua dan ketiga adalah inti topik ini.</p>",
+    "keluaran": "Langkah per hari | risiko dibanding kelompok terendah | turun per 1.000 langkah tambahan\n            3553 |                               1.00 | -\n            5801 |                               0.60 | 17.8 poin\n            7842 |                               0.55 | 2.4 poin\n           10901 |                               0.47 | 2.6 poin"
+   },
+   {
+    "tag": "s",
+    "judul": "Buat 20.000 orang",
+    "isi": "<p>Langkah harian diundi dari distribusi gamma, yang condong ke kanan. Peluang meninggal mengikuti <code>kurva_asli</code>.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 3,7% di kelompok muda dan 15,8% di kelompok tua meninggal selama pengamatan.</p>",
+    "keluaran": "Meninggal selama pengamatan: usia di bawah 60 3.7%, 60 ke atas 15.8%"
+   },
+   {
+    "tag": "s",
+    "judul": "Kelompokkan per 2.000 langkah",
+    "isi": "<p>Risiko setiap kelompok dibagi risiko kelompok di bawah 4.000 langkah.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Turun cepat, lalu berputar di sekitar 0,4 dan 0,5. Angkanya naik turun, misalnya 0,41 lalu 0,45, karena kematian di tiap kelompok sedikit.</p>",
+    "keluaran": "Langkah (ribu) | di bawah 60 | 60 ke atas\n 0 sampai  4   |        1.00 | 1.00\n 4 sampai  6   |        0.65 | 0.73\n 6 sampai  8   |        0.61 | 0.54\n 8 sampai 10   |        0.41 | 0.54\n10 sampai 12   |        0.45 | 0.50\n12 sampai 19   |        0.38 | 0.53"
+   },
+   {
+    "tag": "ml",
+    "judul": "Cocokkan kurva mulus",
+    "isi": "<p><code>basis</code> membuat potongan spline, dan <code>cocokkan</code> mencari koefisiennya dengan metode Newton. <code>datar</code> mencari langkah pertama dengan manfaat di bawah 2 poin.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 9.250 dan 6.800 langkah, dekat dengan 9.000 dan 7.000 yang ditanam. Kurvanya berhasil membaca pola dari data yang berisik.</p>",
+    "keluaran": "Usia di bawah 60: mulai mendatar sekitar 9.250 langkah\nUsia 60 ke atas : mulai mendatar sekitar 6.800 langkah"
+   }
+  ],
+  "hasil": "<p>Dua kurva risiko dibanding orang yang berjalan 2.500 langkah.</p>\n<ul><li><b>Bagian kiri</b> curam untuk kedua usia. Di sanalah manfaat terbesar.</li><li><b>Titik bulat</b> menandai tempat kurvanya mulai mendatar: sekitar 6.800 untuk usia 60 ke atas dan 9.250 untuk yang lebih muda.</li><li><b>Garis putus-putus</b> di 10.000 berada di sebelah kanan kedua titik. Tidak ada yang istimewa di sana.</li></ul>",
+  "file": "statville_79_langkah.py",
+  "keluaran_penuh": "Langkah per hari | risiko dibanding kelompok terendah | turun per 1.000 langkah tambahan\n            3553 |                               1.00 | -\n            5801 |                               0.60 | 17.8 poin\n            7842 |                               0.55 | 2.4 poin\n           10901 |                               0.47 | 2.6 poin\n\nMeninggal selama pengamatan: usia di bawah 60 3.7%, 60 ke atas 15.8%\n\nLangkah (ribu) | di bawah 60 | 60 ke atas\n 0 sampai  4   |        1.00 | 1.00\n 4 sampai  6   |        0.65 | 0.73\n 6 sampai  8   |        0.61 | 0.54\n 8 sampai 10   |        0.41 | 0.54\n10 sampai 12   |        0.45 | 0.50\n12 sampai 19   |        0.38 | 0.53\n\nUsia di bawah 60: mulai mendatar sekitar 9.250 langkah\nUsia 60 ke atas : mulai mendatar sekitar 6.800 langkah",
+  "waktu": "0,8",
+  "grafik": "grafik/grafik_79.png"
+ }
+}

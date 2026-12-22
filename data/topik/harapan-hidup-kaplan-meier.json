@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 74,
+ "judul": "Apa arti \"angka harapan hidup 5 tahun\" pada pasien kanker?",
+ "bidang": "Onkologi",
+ "konsep": "Analisis kesintasan (kurva Kaplan-Meier) dan data tersensor",
+ "title": "Apa arti \"angka harapan hidup 5 tahun\" pada pasien kanker?",
+ "desc": "Kenapa angka itu bukan ramalan untuk satu orang, dan bagaimana menghitungnya padahal banyak pasien belum selesai diamati? Dijelaskan dengan kurva Kaplan-Meier.",
+ "sumber": "Kaplan, E. L., &amp; Meier, P. (1958). Nonparametric estimation from incomplete observations, Journal of the American Statistical Association. Gould, S. J. (1985). The median isn't the message, Discover; dimuat ulang di AMA Journal of Ethics (2013). Pasien dan terapi di halaman ini simulasi, bukan data kanker tertentu.",
+ "kerja": {
+  "hook": {
+   "h1": "\"Lima tahun: 55%.\" <span class=\"hl\">Itu tentang siapa?</span>",
+   "cerita": "<p>Seseorang yang kamu sayangi baru didiagnosis. Malam itu kamu membuka internet dan menemukan kalimat pendek: angka harapan hidup 5 tahun, 55%.</p>\n<p>Kamu membacanya sebagai ramalan. Lima tahun lagi. Atau 55% kemungkinan. Atau sisa waktunya lima tahun. Tidak satu pun dari ketiganya tepat. Lalu apa yang sebenarnya dikatakan angka itu?</p>",
+   "hero_svg": "<g class=\"ink thin\"><path style=\"fill:none\" d=\"M80 340 H510 M80 340 V60\"/><path style=\"fill:none\" d=\"M345 60 V340\" stroke-dasharray=\"8 8\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M80 80 H133 V106 H186 V132 H239 V162 H292 V198 H500\"/></g><g class=\"ink\"><path style=\"fill:none\" d=\"M212 122 v20 M266 152 v20 M345 188 v20 M398 188 v20 M470 188 v20\"/></g><text x=\"345\" y=\"372\" class=\"hand\" text-anchor=\"middle\">5 tahun</text><text x=\"436\" y=\"172\" class=\"hand acc-t\" text-anchor=\"middle\">55% masih hidup</text><text x=\"205\" y=\"262\" class=\"hand sm\" text-anchor=\"middle\">garis kecil: masih hidup</text><text x=\"205\" y=\"286\" class=\"hand sm\" text-anchor=\"middle\">saat terakhir dilihat</text>",
+   "hero_alt": "Sketsa: kurva berbentuk tangga menurun dengan garis kecil di beberapa tempat dan garis putus-putus di tahun kelima",
+   "stats": [
+    [
+     "226 dari 400",
+     "Pasien simulasi yang masih hidup atau tidak bisa diikuti lagi saat studinya berakhir.",
+     "Simulasi StatVille"
+    ],
+    [
+     "45% → 29%",
+     "Kesintasan yang sebenarnya, dan yang terbaca kalau pasien yang belum selesai diamati dibuang begitu saja.",
+     "Rata-rata 300 studi simulasi"
+    ],
+    [
+     "8 bulan → 20 tahun",
+     "Nilai tengah yang dibaca Stephen Jay Gould saat didiagnosis, dan lamanya ia hidup sesudahnya.",
+     "Gould, 1985"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apa yang dihitung, dan apa yang tidak diketahui?",
+   "lead": "Istilah yang lebih tepat adalah kesintasan 5 tahun: bagian pasien yang masih hidup lima tahun setelah titik awal.",
+   "isi": "<h3>Para pelari dan penonton yang harus pulang</h3>\n<p>Kamu ingin tahu berapa pelari yang sanggup berlari sampai kilometer 5. Tetapi pelarinya berangkat pada waktu yang berbeda, dan kamu harus pulang pukul lima sore. Sebagian pelari baru sampai kilometer 3 saat kamu pergi. Mereka masih berlari.</p>\n<p>Apakah mereka gagal? Belum tentu. Apakah mereka berhasil? Kamu juga tidak tahu. Yang pasti: <b>mereka sanggup berlari setidaknya 3 kilometer</b>. Informasi itu setengah, tetapi berharga.</p>\n<p>Penelitian kanker penuh dengan pelari seperti ini. Pasien masuk di tahun yang berbeda, dan penelitiannya berakhir di hari yang sama.</p>\n<p class=\"note\">Halaman ini menjelaskan cara menghitung sebuah angka. Untuk memahami keadaan seseorang, dokter yang merawat punya informasi yang jauh lebih lengkap daripada angka rata-rata.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa pasien yang belum selesai tidak dibuang saja?",
+     "t1"
+    ],
+    [
+     "Bagaimana memakai informasi yang setengah?",
+     "t2"
+    ],
+    [
+     "Kenapa kurvanya berbentuk tangga?",
+     "t3"
+    ],
+    [
+     "Apakah angka ini meramalkan nasib satu orang?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Sepuluh pasien, dihitung dengan jari",
+   "lead": "Empat orang meninggal di tahun ke-1, 2, 3, dan 4. Dua orang pindah kota pada tahun 2,5 dan 3,5 dalam keadaan hidup. Empat orang lagi diamati sampai tahun ke-5 atau lebih.",
+   "langkah": [
+    {
+     "judul": "Dua jalan pintas yang keliru",
+     "label": "Dibuang atau dianggap meninggal",
+     "isi": "<p>Yang pasti hidup di tahun ke-5 ada 4 orang. Bagaimana dengan dua orang yang pindah?</p>\n<ul><li><b>Dianggap meninggal</b>: 4 dari 10, yaitu 40%. Terlalu suram, karena mereka masih hidup saat terakhir dilihat.</li><li><b>Dibuang</b>: 4 dari 8, yaitu 50%. Masih terlalu suram. Mereka sudah bertahan 2,5 dan 3,5 tahun, dan keterangan itu ikut terbuang.</li></ul>",
+     "tanya": null
+    },
+    {
+     "judul": "Pakai setiap orang selama ia terlihat",
+     "label": "Kaplan dan Meier, 1958",
+     "isi": "<p>Pecah pertanyaan besar menjadi pertanyaan kecil. Bukan \"berapa yang bertahan 5 tahun?\", melainkan \"dari yang masih terlihat <b>hari ini</b>, berapa yang bertahan melewati hari ini?\"</p>\n<p>Pada tahun ke-3, orang yang pindah di tahun 2,5 sudah tidak terlihat. Yang masih diamati 7 orang, dan 1 meninggal. Jadi yang bertahan 6 dari 7.</p>\n<p>Orang yang pindah tetap dihitung di tahun ke-1 dan ke-2, lalu keluar dengan sopan.</p>",
+     "tanya": [
+      "bukankah ia bisa saja meninggal setelah pindah?",
+      "Bisa. Cara ini menganggap orang yang pergi punya peluang yang sama dengan yang tinggal. Kalau pasien pergi justru karena keadaannya memburuk, hasilnya menjadi terlalu cerah."
+     ]
+    },
+    {
+     "judul": "Kalikan peluang kecilnya",
+     "label": "Kenapa berbentuk tangga",
+     "isi": "<p>Untuk bertahan empat tahun, seseorang harus melewati tahun pertama, <b>lalu</b> kedua, <b>lalu</b> ketiga, <b>lalu</b> keempat. Peluang yang berurutan dikalikan:</p>\n<p class=\"mono\">0,900 × 0,889 × 0,857 × 0,800 = 0,549</p>\n<p>Jadi sekitar <b>55%</b>. Kurvanya datar selama tidak ada yang meninggal, lalu turun satu anak tangga setiap kali ada yang meninggal.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Angka kelompok, bukan jam pasir",
+     "label": "Untuk satu orang",
+     "isi": "<p>55% berarti: dari 100 orang yang mirip dengan pasien di penelitian itu, sekitar 55 masih hidup setelah lima tahun. Ia tidak mengatakan <b>siapa</b> yang 55 itu.</p>\n<p>Ia juga bukan batas waktu. Kurvanya tidak berhenti di tahun ke-5. Pada terapi lama di simulasi kita, separuh pasien meninggal sebelum tahun ke-4,4, tetapi 18% hidup lebih dari sepuluh tahun.</p>\n<p>Stephen Jay Gould, seorang ilmuwan, membaca bahwa nilai tengah penyakitnya delapan bulan. Ia melihat ekor kurva yang panjang di sebelah kanan, dan hidup sekitar dua puluh tahun lagi.</p>",
+     "tanya": [
+      "apakah angkanya masih berlaku untuk pasien hari ini?",
+      "Untuk mengetahui kesintasan 5 tahun, pasiennya harus didiagnosis lebih dari lima tahun lalu. Pengobatan sejak itu mungkin sudah membaik, jadi angkanya cenderung tertinggal."
+     ]
+    }
+   ],
+   "perlu": "<p>Menunggu semua pasien selesai diamati bisa memakan puluhan tahun. Membuang yang belum selesai membuat hasilnya terlalu suram. Kaplan dan Meier menemukan cara memakai setiap keterangan, termasuk yang baru setengah.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Orang yang masih hidup saat terakhir dilihat bernama data tersensor. Peluang bertahan bernama fungsi kesintasan.",
+   "istilah": [
+    [
+     "Bagian yang masih hidup sampai waktu t",
+     "fungsi kesintasan",
+     "S(t)"
+    ],
+    [
+     "Masih terlihat saat itu",
+     "jumlah berisiko",
+     "n<sub>i</sub>"
+    ],
+    [
+     "Meninggal saat itu",
+     "jumlah kejadian",
+     "d<sub>i</sub>"
+    ],
+    [
+     "Belum selesai diamati",
+     "tersensor",
+     "|"
+    ],
+    [
+     "Waktu saat separuh sudah meninggal",
+     "median kesintasan",
+     "–"
+    ],
+    [
+     "Menguji beda dua kurva",
+     "uji log-rank",
+     "χ²"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Sepuluh pasien sebagai sepuluh garis",
+     "html": "<svg viewBox=\"0 0 640 290\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M70 250 H600 M70 40 V250\"/><path style=\"fill:none\" d=\"M490 30 V250\" stroke-dasharray=\"7 7\"/></g><g class=\"ink\"><path style=\"fill:none\" d=\"M70 50 H154 M70 70 H238 M70 110 H322 M70 150 H406\"/><path style=\"fill:none\" d=\"M148 44 l12 12 M160 44 l-12 12 M232 64 l12 12 M244 64 l-12 12 M316 104 l12 12 M328 104 l-12 12 M400 144 l12 12 M412 144 l-12 12\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M70 90 H280 M70 130 H364 M70 170 H490 M70 190 H574 M70 210 H574 M70 230 H574\"/><circle cx=\"280\" cy=\"90\" r=\"6\"/><circle cx=\"364\" cy=\"130\" r=\"6\"/><circle cx=\"490\" cy=\"170\" r=\"6\"/><circle cx=\"574\" cy=\"190\" r=\"6\"/><circle cx=\"574\" cy=\"210\" r=\"6\"/><circle cx=\"574\" cy=\"230\" r=\"6\"/></g><text x=\"154\" y=\"274\" class=\"hand sm\" text-anchor=\"middle\">1</text><text x=\"238\" y=\"274\" class=\"hand sm\" text-anchor=\"middle\">2</text><text x=\"322\" y=\"274\" class=\"hand sm\" text-anchor=\"middle\">3</text><text x=\"406\" y=\"274\" class=\"hand sm\" text-anchor=\"middle\">4</text><text x=\"490\" y=\"274\" class=\"hand sm\" text-anchor=\"middle\">5 tahun</text><text x=\"425\" y=\"70\" class=\"hand sm\" text-anchor=\"middle\">× meninggal</text><text x=\"425\" y=\"96\" class=\"hand sm acc-t\" text-anchor=\"middle\">○ masih hidup</text></svg>",
+     "ket": "Tarik garis tegak di tahun ke-3 dan hitung garis yang dilewatinya: ada 7. Itulah jumlah berisiko pada tahun itu."
+    }
+   ],
+   "rumus": [
+    [
+     "Bertahan melewati satu kejadian",
+     "\\[ p_i = 1 - \\frac{d_i}{n_i} \\qquad p_3 = 1 - \\frac{1}{7} = 0{,}857 \\]",
+     "<p>Pada tahun ke-3 ada 7 orang yang masih terlihat, dan 1 meninggal. Asal angka 7: mulai dari 10, dikurangi 2 yang meninggal dan 1 yang pindah.</p>"
+    ],
+    [
+     "Kalikan semuanya",
+     "\\[ \\hat{S}(t) = \\prod_{t_i \\le t} \\left(1 - \\frac{d_i}{n_i}\\right) = \\frac{9}{10} \\times \\frac{8}{9} \\times \\frac{6}{7} \\times \\frac{4}{5} = 0{,}549 \\]",
+     "<p>Tanda Π berarti kalikan semua, seperti Σ berarti jumlahkan semua. Penyebutnya 10, 9, 7, lalu 5. Lompatan dari 9 ke 7 dan dari 7 ke 5 adalah jejak dua orang yang pindah.</p>"
+    ],
+    [
+     "Apakah dua kurva sungguh berbeda?",
+     "\\[ \\chi^2 = \\frac{(O - E)^2}{V} \\qquad O = 80,\\; E = 93{,}5 \\;\\Rightarrow\\; \\chi^2 = 4{,}2 \\]",
+     "<p>O adalah jumlah yang meninggal di kelompok terapi baru. E adalah jumlah yang <b>diharapkan</b> kalau kedua terapi sama saja, dihitung pada setiap hari kematian menurut porsi pasien yang masih terlihat. V adalah ukuran goyangan kebetulannya. Nilai di atas 3,84 jarang muncul kalau tidak ada perbedaan, kurang dari 5% kejadian.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Yang pergi mirip dengan yang tinggal.",
+     "Kalau pasien yang memburuk lebih sering menghilang, kurvanya terlalu cerah."
+    ],
+    [
+     "Titik awalnya sama.",
+     "Dihitung sejak diagnosis dan sejak mulai terapi bisa memberi angka berbeda."
+    ],
+    [
+     "Pasien lama dan baru dianggap sama.",
+     "Padahal pengobatan membaik dari tahun ke tahun."
+    ],
+    [
+     "Semua sebab kematian dihitung sama.",
+     "Ada juga ukuran kesintasan relatif, yang memperhitungkan kematian karena sebab lain."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Jalankan penelitianmu sendiri",
+   "lead": "Garis biru dihitung dari pasien yang kamu amati. Garis putus-putus adalah kenyataan yang tidak pernah diketahui peneliti sungguhan.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"380\" aria-label=\"Kurva kesintasan Kaplan-Meier\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Pasien yang meninggal per tahun <output id=\"lO\"></output><input type=\"range\" id=\"l\" min=\"5\" max=\"40\" value=\"15\" step=\"1\"></label><label>Lama studi <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"3\" max=\"12\" value=\"8\" step=\"1\"></label><label>Banyak pasien <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"20\" max=\"500\" value=\"200\" step=\"10\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Ulangi studinya</button></div></div></div>",
+   "coba": [
+    [
+     "Tekan \"Ulangi studinya\" beberapa kali.",
+     "Seberapa jauh hasil Kaplan-Meier bergoyang dari 44%?",
+     "<p>Pada tiga studi pertama hasilnya 48%, 40%, dan 43%.</p>\n<p><b>Artinya:</b> dengan 200 pasien, angka yang terbit bisa meleset beberapa poin hanya karena kebetulan siapa yang ikut.</p>"
+    ],
+    [
+     "Turunkan banyak pasien menjadi 20, lalu ulangi beberapa kali.",
+     "Seberapa parah goyangannya?",
+     "<p>Bisa 22%, bisa 38%. Kurvanya menjadi beberapa anak tangga besar.</p>\n<p><b>Artinya:</b> untuk penyakit yang langka, angka harapan hidupnya jauh kurang pasti daripada kelihatannya.</p>"
+    ],
+    [
+     "Kembalikan ke 200 pasien. Bandingkan angka biru dan angka oranye.",
+     "Apa akibatnya kalau pasien tersensor dibuang?",
+     "<p>Angka oranye selalu jauh lebih rendah, sekitar 20 sampai 30%.</p>\n<p><b>Artinya:</b> membuang yang belum selesai berarti menyisakan lebih banyak yang sudah meninggal.</p>"
+    ],
+    [
+     "Perpendek lama studi menjadi 4 tahun.",
+     "Bisakah kita tahu kesintasan 5 tahunnya?",
+     "<p>Belum bisa. Tidak ada pasien yang diamati selama itu.</p>\n<p><b>Artinya:</b> karena itulah angka 5 tahun untuk pengobatan baru selalu datang terlambat.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke malam itu. \"55%\" adalah cerita tentang ratusan orang di masa lalu, dirangkum menjadi satu angka. Orang yang kamu sayangi punya usia, stadium, dan pengobatannya sendiri. Pertanyaan yang lebih berguna untuk dokternya: \"apa yang membuat keadaannya berbeda dari rata-rata itu?\"</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Angka kelompok, bukan ramalan",
+     "55 dari 100 orang yang mirip, tanpa tahu siapa."
+    ],
+    [
+     "Bukan batas waktu",
+     "Kurvanya berlanjut setelah tahun ke-5, dan ekornya bisa panjang."
+    ],
+    [
+     "Yang belum selesai tetap berguna",
+     "Setiap orang dihitung selama ia masih terlihat."
+    ],
+    [
+     "Selalu sedikit tertinggal",
+     "Datanya berasal dari pasien yang diobati bertahun-tahun lalu."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📱 Pelanggan aplikasi",
+     "Berapa lama sampai mereka berhenti berlangganan."
+    ],
+    [
+     "💡 Umur lampu",
+     "Sebagian masih menyala saat pengujian selesai."
+    ],
+    [
+     "💼 Mencari kerja",
+     "Berapa bulan sampai mendapat pekerjaan."
+    ],
+    [
+     "🔧 Mesin pabrik",
+     "Menentukan jadwal servis sebelum rusak."
+    ],
+    [
+     "🏠 Cicilan rumah",
+     "Kapan nasabah mulai menunggak."
+    ],
+    [
+     "🎓 Masa studi",
+     "Mahasiswa yang belum lulus termasuk data tersensor."
+    ]
+   ],
+   "lakukan_judul": "Kalau kamu atau keluargamu bertemu angka ini",
+   "lakukan": [
+    "Tanyakan stadium, usia, dan tahun data yang dipakai.",
+    "Minta dokter menjelaskan rentangnya, bukan hanya satu angka.",
+    "Ingat bahwa separuh orang hidup lebih lama daripada nilai tengah.",
+    "Kamu boleh memilih untuk tidak membaca angkanya. Dukungan keluarga, teman, atau psikolog juga bagian dari perawatan."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Hitung <span class=\"hl\">Kaplan-Meier</span> dari nol dengan Python",
+  "sub": "Kita mulai dari sepuluh pasien yang bisa dihitung dengan jari, lalu 400 pasien dengan dua terapi, dan memeriksa seberapa keliru jalan pintasnya.",
+  "rencana": "Karena lama hidup setiap pasien simulasi kita ketahui, ketiga cara menghitung bisa dibandingkan dengan kenyataan.",
+  "sederhana": "Untuk penelitian sungguhan, pakai pustaka seperti <code>lifelines</code>. Di sini rumusnya ditulis sendiri supaya setiap angka kelihatan asalnya.",
+  "alat": [
+   [
+    "numpy",
+    "pasien simulasi dan perhitungan"
+   ],
+   [
+    "matplotlib",
+    "kurva tangga"
+   ]
+  ],
+  "data": "400 pasien simulasi yang masuk selama enam tahun, dan studinya berakhir di tahun ke-8. Separuh mendapat terapi lama, separuh terapi baru.",
+  "data_singkat": "400 pasien simulasi, dua terapi",
+  "ringkas": "Hitung sepuluh pasien, buat 400 pasien, bandingkan tiga cara, lalu uji beda kedua terapi.",
+  "alur": [
+   "10 pasien",
+   "400 pasien",
+   "tiga cara",
+   "uji log-rank"
+  ],
+  "asumsi": [
+   [
+    "Laju kematian tetap setiap tahun.",
+    "16% per tahun untuk terapi lama dan 10% untuk terapi baru, dalam bentuk laju."
+   ],
+   [
+    "Pasien pergi tanpa kaitan dengan penyakitnya.",
+    "Ini syarat penting Kaplan-Meier."
+   ],
+   [
+    "Terapi dibagi berselang-seling.",
+    "Penelitian sungguhan mengundinya."
+   ],
+   [
+    "Angkanya bukan milik jenis kanker tertentu.",
+    "Hanya untuk menunjukkan caranya."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Hitung sepuluh pasien",
+    "isi": "<p>Fungsi <code>kaplan</code> berjalan dari satu waktu kematian ke waktu kematian berikutnya, menghitung yang masih diamati, lalu mengalikan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Bacalah kolom kedua: 10, 9, 7, 5. Kolom terakhir adalah hasil kalinya, yang berhenti di 0,549.</p>",
+    "keluaran": "Tahun | masih diamati | meninggal | peluang bertahan  | kurva\n    1 |            10 |         1 | 1 - 1/10 = 0.900 | 0.900\n    2 |             9 |         1 | 1 - 1/9  = 0.889 | 0.800\n    3 |             7 |         1 | 1 - 1/7  = 0.857 | 0.686\n    4 |             5 |         1 | 1 - 1/5  = 0.800 | 0.549"
+   },
+   {
+    "tag": "s",
+    "judul": "Buat 400 pasien",
+    "isi": "<p>Untuk setiap pasien ada dua waktu: lama hidup sesungguhnya dan lama ia bisa diamati. Yang tercatat adalah yang lebih pendek.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Hanya 174 yang meninggal selama studi. Lebih dari separuh pasien tersensor. Membuang mereka berarti membuang sebagian besar data.</p>",
+    "keluaran": "Meninggal selama studi: 174 | belum selesai diamati (tersensor): 226"
+   },
+   {
+    "tag": "s",
+    "judul": "Bandingkan tiga cara",
+    "isi": "<p>Baris \"studi ini\" berasal dari satu penelitian. Baris \"rata-rata 300x\" mengulang penelitiannya 300 kali untuk melihat cara mana yang memang berat sebelah.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-rata Kaplan-Meier 45% dan 61%, sama dengan kenyataannya. Dua cara lain selalu terlalu rendah. Dalam satu studi Kaplan-Meier pun bisa meleset: 54% padahal sebenarnya 61%.</p>",
+    "keluaran": "Terapi               | sebenarnya | anggap tersensor meninggal | buang yang tersensor | Kaplan-Meier\nlama, studi ini      |        45% |                        20% |                  31% | 48%\nlama, rata-rata 300x |        45% |                        19% |                  29% | 45%\nbaru, studi ini      |        61% |                        20% |                  35% | 54%\nbaru, rata-rata 300x |        61% |                        25% |                  44% | 61%"
+   },
+   {
+    "tag": "s",
+    "judul": "Uji beda kedua kurva",
+    "isi": "<p>Pada setiap kematian dihitung berapa yang diharapkan berasal dari terapi baru kalau keduanya sama saja.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 80 yang meninggal, padahal diharapkan 93,5. Nilainya 4,2, sedikit di atas batas 3,84. Perbedaannya terlihat, tetapi buktinya belum kuat sekali.</p>",
+    "keluaran": "Meninggal di terapi baru: 80 orang, padahal kalau tidak ada bedanya 93.5 | chi-kuadrat = 4.2 (batas 3.84)\nTerapi lama: separuh meninggal sebelum tahun 4.4, tetapi 18% hidup lebih dari 10 tahun"
+   }
+  ],
+  "hasil": "<p>Dua kurva tangga, satu untuk tiap terapi.</p>\n<ul><li><b>Setiap anak tangga</b> adalah satu pasien yang meninggal.</li><li><b>Garis kecil</b> adalah pasien tersensor. Makin ke kanan makin banyak, dan anak tangganya makin tinggi karena yang tersisa makin sedikit. Ujung kanan kurva selalu paling tidak pasti.</li><li><b>Garis putus-putus</b> di tahun ke-5 memotong kurva di 48% dan 54%. Dua angka itulah yang biasanya ditulis di berita.</li></ul>",
+  "file": "statville_74_kaplan.py",
+  "keluaran_penuh": "Tahun | masih diamati | meninggal | peluang bertahan  | kurva\n    1 |            10 |         1 | 1 - 1/10 = 0.900 | 0.900\n    2 |             9 |         1 | 1 - 1/9  = 0.889 | 0.800\n    3 |             7 |         1 | 1 - 1/7  = 0.857 | 0.686\n    4 |             5 |         1 | 1 - 1/5  = 0.800 | 0.549\n\nMeninggal selama studi: 174 | belum selesai diamati (tersensor): 226\n\nTerapi               | sebenarnya | anggap tersensor meninggal | buang yang tersensor | Kaplan-Meier\nlama, studi ini      |        45% |                        20% |                  31% | 48%\nlama, rata-rata 300x |        45% |                        19% |                  29% | 45%\nbaru, studi ini      |        61% |                        20% |                  35% | 54%\nbaru, rata-rata 300x |        61% |                        25% |                  44% | 61%\n\nMeninggal di terapi baru: 80 orang, padahal kalau tidak ada bedanya 93.5 | chi-kuadrat = 4.2 (batas 3.84)\nTerapi lama: separuh meninggal sebelum tahun 4.4, tetapi 18% hidup lebih dari 10 tahun",
+  "waktu": "1,1",
+  "grafik": "grafik/grafik_74.png"
+ }
+}

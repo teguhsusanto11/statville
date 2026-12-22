@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 80,
+ "judul": "Kenapa berita bilang kopi menyehatkan, lalu minggu depannya berbahaya?",
+ "bidang": "Kedokteran berbasis bukti",
+ "konsep": "Meta-analisis dan forest plot",
+ "title": "Kenapa berita bilang kopi menyehatkan, lalu minggu depannya berbahaya?",
+ "desc": "Kenapa satu penelitian saja tidak cukup untuk percaya klaim kesehatan? Dijelaskan dengan pembobotan, efek gabungan, dan forest plot.",
+ "sumber": "Schoenfeld, J. D., &amp; Ioannidis, J. P. A. (2013). Is everything we eat associated with cancer? A systematic cookbook review, American Journal of Clinical Nutrition. Poole, R., dkk. (2017). Coffee consumption and health: umbrella review of meta-analyses of multiple health outcomes, BMJ. DerSimonian, R., &amp; Laird, N. (1986). Meta-analysis in clinical trials. Kedua puluh lima penelitian di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Senin menyehatkan, <span class=\"hl\">Kamis berbahaya.</span>",
+   "cerita": "<p>Senin pagi: \"Kopi menurunkan risiko penyakit jantung.\" Kamu menuang cangkir kedua dengan tenang. Kamis sore: \"Peneliti memperingatkan bahaya kopi.\" Cangkir kedua itu tiba-tiba terasa seperti kesalahan.</p>\n<p>Kopinya tidak berubah dalam tiga hari. Apakah salah satu penelitinya berbohong? Kemungkinan besar tidak.</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M200 200 h130 v80 q0 50 -65 50 q-65 0 -65 -50 z M330 220 q46 -4 40 36 q-6 30 -46 26\"/><path style=\"fill:none\" d=\"M170 350 h190\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M235 180 q-14 -22 0 -42 q14 -20 0 -42 M275 180 q-14 -22 0 -42 q14 -20 0 -42\"/></g><g class=\"acc\"><rect x=\"40\" y=\"70\" width=\"140\" height=\"80\" rx=\"6\"/><rect x=\"385\" y=\"70\" width=\"140\" height=\"80\" rx=\"6\"/></g><text x=\"110\" y=\"104\" class=\"hand\" text-anchor=\"middle\">SENIN</text><text x=\"110\" y=\"132\" class=\"hand acc-t\" text-anchor=\"middle\">menyehatkan!</text><text x=\"455\" y=\"104\" class=\"hand\" text-anchor=\"middle\">KAMIS</text><text x=\"455\" y=\"132\" class=\"hand acc-t\" text-anchor=\"middle\">berbahaya!</text><text x=\"265\" y=\"390\" class=\"hand\" text-anchor=\"middle\">kopinya masih sama</text>",
+   "hero_alt": "Sketsa: secangkir kopi di antara dua potongan koran, yang satu menulis menyehatkan dan yang lain menulis berbahaya",
+   "stats": [
+    [
+     "40 dari 50",
+     "Bahan masakan dari buku resep yang pernah diteliti kaitannya dengan kanker.",
+     "Schoenfeld &amp; Ioannidis, 2013"
+    ],
+    [
+     "2,20 dan 0,52 → 0,96",
+     "Risiko relatif khas di penelitian tunggal yang menyebut bahaya dan manfaat, lalu di meta-analisisnya. Hampir 1, artinya hampir tidak ada pengaruh.",
+     "Schoenfeld &amp; Ioannidis, 2013"
+    ],
+    [
+     "22 dari 25",
+     "Penelitian simulasi yang hasilnya tidak jelas kalau dibaca sendirian.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kenapa penelitian yang jujur bisa berbeda pendapat?",
+   "lead": "Setiap penelitian hanya melihat sebagian kecil orang, dan sebagian kecil itu selalu kebetulan.",
+   "isi": "<h3>Mencicipi sup dengan sendok yang berbeda</h3>\n<p>Satu panci besar sup. Dua puluh lima orang masing-masing mengambil satu sendok dan menilai asinnya. Yang memakai sendok teh kadang mendapat garam yang menggumpal, kadang hanya air. Yang memakai sendok sayur mendapat rasa yang lebih mewakili.</p>\n<p>Kalau setiap orang langsung berteriak dari dapur, kamu mendengar \"keasinan!\" lalu \"hambar!\". Supnya sama. Yang berbeda adalah ukuran sendok dan keberuntungannya.</p>\n<p>Cara yang lebih baik: kumpulkan semua penilaian, dengarkan yang sendoknya besar lebih sungguh-sungguh, lalu ambil kesimpulan. Itulah meta-analisis.</p>\n<p class=\"note\">Angka di simulasi ini bukan kesimpulan tentang kopi. Tinjauan besar tahun 2017 di BMJ menemukan minum tiga sampai empat cangkir sehari lebih sering berkaitan dengan manfaat daripada kerugian, dengan pengecualian penting pada kehamilan. Kalau sedang hamil, tanyakan batas kafein ke dokter atau bidan.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana satu penelitian bisa meleset?",
+     "t1"
+    ],
+    [
+     "Siapa yang lebih didengar?",
+     "t2"
+    ],
+    [
+     "Bagaimana membaca forest plot?",
+     "t3"
+    ],
+    [
+     "Apakah gabungan selalu benar?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Dua puluh lima sendok dari panci yang sama",
+   "lead": "Di simulasi, kopi menurunkan risiko sedikit: menjadi 0,90 kali. Dua puluh lima penelitian mencoba menemukannya.",
+   "langkah": [
+    {
+     "judul": "Baca satu per satu",
+     "label": "Judul berita",
+     "isi": "<p>Dari 25 penelitian, 20 kebetulan mendapat angka di bawah 1 dan 5 di atas 1. Kalau yang di atas 1 masuk koran hari Kamis, judulnya \"kopi berbahaya\".</p>\n<p>Tetapi setiap angka punya <b>rentang</b>, yaitu nilai-nilai yang masih masuk akal. Pada 22 penelitian, rentangnya mencakup 1. Artinya mereka sendiri belum bisa memastikan arahnya. Dua jelas menulis \"menyehatkan\", dan satu jelas menulis \"berbahaya\".</p>",
+     "tanya": [
+      "kenapa ada yang jelas berbahaya, padahal sebenarnya bermanfaat?",
+      "Penduduk tiap negara sedikit berbeda, dan kebetulan selalu ada. Kalau cukup banyak penelitian dilakukan, satu yang meleset jauh pasti muncul. Lalu yang mengejutkan itulah yang diberitakan."
+     ]
+    },
+    {
+     "judul": "Beri suara menurut ketelitiannya",
+     "label": "Pembobotan",
+     "isi": "<p>Penelitian dengan 27 orang sakit bergoyang jauh lebih hebat daripada yang memiliki 1.500. Kalau semua diberi satu suara, sendok teh sama berkuasanya dengan sendok sayur.</p>\n<p>Jadi suara setiap penelitian dibagi dengan <b>kuadrat goyangannya</b>. Goyangan dua kali lebih kecil berarti suaranya empat kali lebih besar.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Gambar semuanya di satu halaman",
+     "label": "Forest plot",
+     "isi": "<p>Setiap penelitian menjadi satu baris: kotak untuk hasilnya, garis mendatar untuk rentangnya. Kotak yang besar berarti suaranya besar.</p>\n<p>Garis tegak di angka 1 berarti \"tidak ada pengaruh\". Belah ketupat di paling bawah adalah gabungannya. <b>Lebarnya</b> adalah rentang gabungan, dan jauh lebih sempit daripada garis penelitian mana pun.</p>\n<p>Di simulasi, gabungannya 0,91 dengan rentang 0,86 sampai 0,97. Dekat dengan 0,90 yang kita tanam, dan tidak menyentuh 1.</p>",
+     "tanya": [
+      "kenapa bukan rata-rata biasa saja?",
+      "Rata-rata biasa memberi 0,87, sedikit terlalu jauh. Penelitian yang kecil dan bergoyang menariknya."
+     ]
+    },
+    {
+     "judul": "Gabungan pun punya kelemahan",
+     "label": "Sampah masuk, sampah keluar",
+     "isi": "<p>Kalau semua penelitian punya kesalahan yang sama, menggabungkannya tidak menghapus kesalahan itu. Misalnya, dulu banyak peminum kopi juga perokok. Kopi kelihatan jahat karena <a href=\"../topik/?t=vape-kasus-kontrol\">rokok yang menumpang</a>.</p>\n<p>Penelitian yang hasilnya membosankan juga sering tidak diterbitkan, sehingga yang bisa dikumpulkan hanya <a href=\"../topik/?t=krisis-replikasi\">yang mengejutkan</a>.</p>",
+     "tanya": null
+    }
+   ],
+   "perlu": "<p>Kita mengingat judul terakhir, dan judul terakhir biasanya yang paling mengejutkan. Meta-analisis memaksa kita melihat semua penelitian sekaligus, termasuk yang tidak pernah masuk berita.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Goyangan hasil sebuah penelitian bernama galat baku. Rata-rata yang memperhitungkannya bernama rata-rata berbobot varians terbalik.",
+   "istilah": [
+    [
+     "Hasil penelitian ke-i, dalam logaritma",
+     "efek",
+     "y<sub>i</sub>"
+    ],
+    [
+     "Seberapa bergoyang",
+     "galat baku",
+     "SE<sub>i</sub>"
+    ],
+    [
+     "Suara yang didapat",
+     "bobot",
+     "w<sub>i</sub>"
+    ],
+    [
+     "Hasil gabungan",
+     "efek gabungan",
+     "ŷ"
+    ],
+    [
+     "Perbedaan nyata antarpenelitian",
+     "heterogenitas",
+     "τ², I²"
+    ],
+    [
+     "Gambar semua penelitian",
+     "forest plot",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Cara membaca forest plot",
+     "html": "<svg viewBox=\"0 0 640 270\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M340 30 V225\"/><path style=\"fill:none\" d=\"M120 60 H500 M210 105 H390 M255 150 H345\"/></g><g class=\"ink\"><rect x=\"304\" y=\"54\" width=\"12\" height=\"12\"/><rect x=\"290\" y=\"95\" width=\"20\" height=\"20\"/><rect x=\"285\" y=\"135\" width=\"30\" height=\"30\"/></g><g class=\"acc\"><path d=\"M272 200 L300 186 L328 200 L300 214 Z\"/></g><text x=\"20\" y=\"66\" class=\"hand sm\">studi kecil</text><text x=\"20\" y=\"111\" class=\"hand sm\">studi sedang</text><text x=\"20\" y=\"156\" class=\"hand sm\">studi besar</text><text x=\"20\" y=\"206\" class=\"hand acc-t\">gabungan</text><text x=\"340\" y=\"250\" class=\"hand sm\" text-anchor=\"middle\">1 = tidak ada pengaruh</text><text x=\"210\" y=\"24\" class=\"hand sm\" text-anchor=\"middle\">← risiko turun</text><text x=\"470\" y=\"24\" class=\"hand sm\" text-anchor=\"middle\">risiko naik →</text></svg>",
+     "ket": "Ketiga studi menyentuh garis 1, jadi tidak satu pun yakin sendirian. Belah ketupatnya tidak menyentuh."
+    }
+   ],
+   "rumus": [
+    [
+     "Bobot sebuah penelitian",
+     "\\[ w_i = \\frac{1}{\\text{SE}_i^2} \\qquad \\text{SE}_1 \\approx \\sqrt{\\frac{4}{273}} = 0{,}121 \\;\\Rightarrow\\; w_1 = \\frac{273}{4} = 68 \\]",
+     "<p>Studi 1 punya 273 orang sakit di kedua kelompok. Galat bakunya kira-kira akar dari 4 dibagi jumlah kasus. Asal angka 4: kasusnya terbagi di dua kelompok, sehingga 1/136,5 + 1/136,5 = 4/273. Studi 2 dengan 232 kasus mendapat bobot 232 / 4 = 58.</p>"
+    ],
+    [
+     "Gabungkan dua penelitian pertama",
+     "\\[ \\hat{y} = \\frac{\\sum w_i y_i}{\\sum w_i} = \\frac{68\\ln 0{,}80 + 58\\ln 0{,}70}{68 + 58} = -0{,}285 \\;\\Rightarrow\\; e^{-0{,}285} = 0{,}75 \\]",
+     "<p>Risiko relatif 0,80 dan 0,70 diubah ke logaritma dulu, supaya turun separuh dan naik dua kali lipat sama jauhnya dari nol. Hasil akhirnya dikembalikan dengan eksponensial. Letaknya sedikit lebih dekat ke 0,80, yang bobotnya lebih besar.</p>"
+    ],
+    [
+     "Kalau penelitiannya memang berbeda",
+     "\\[ w_i^{*} = \\frac{1}{\\text{SE}_i^2 + \\tau^2} \\qquad \\hat{y} \\pm \\frac{1{,}96}{\\sqrt{\\sum w_i^{*}}} \\]",
+     "<p>τ² adalah perbedaan nyata antarpenelitian, ditaksir dari seberapa jauh hasilnya menyebar melebihi goyangan kebetulan. Menambahkannya membuat bobot lebih merata dan rentangnya lebih lebar. Di simulasi: 0,91 dengan rentang 0,86 sampai 0,97. I² sebesar <b>51%</b> berarti kira-kira separuh sebarannya berasal dari perbedaan nyata.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Penelitiannya mengukur hal yang mirip.",
+     "Kopi tubruk dan kopi susu manis belum tentu bisa disatukan."
+    ],
+    [
+     "Semua penelitian ditemukan.",
+     "Yang tidak terbit tidak ikut terhitung."
+    ],
+    [
+     "Setiap penelitian dilakukan dengan baik.",
+     "Bobot hanya menilai ukurannya, bukan mutunya."
+    ],
+    [
+     "Peserta tidak dihitung dua kali.",
+     "Kadang satu kelompok orang muncul di beberapa makalah."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Kumpulkan penelitianmu",
+   "lead": "Setiap baris adalah satu penelitian. Biru jelas menyebut risiko turun, oranye jelas menyebut naik, abu-abu tidak jelas.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"460\" aria-label=\"Forest plot dan hasil gabungan\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Risiko relatif yang sebenarnya <output id=\"eO\"></output><input type=\"range\" id=\"e\" min=\"70\" max=\"130\" value=\"90\" step=\"5\"></label><label>Perbedaan antarnegara <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"0\" max=\"40\" value=\"13\" step=\"1\"></label><label>Banyak studi <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"1\" max=\"40\" value=\"20\" step=\"1\"></label><label>Ukuran studi <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"0\" max=\"2\" value=\"0\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Kumpulkan studi lain</button></div></div></div>",
+   "coba": [
+    [
+     "Lihat setelan awal, lalu tekan \"Kumpulkan studi lain\" beberapa kali.",
+     "Seberapa sering kesimpulan gabungannya berubah?",
+     "<p>Gabungannya di antara 0,88 dan 0,96, sedangkan baris-barisnya berpindah ke mana-mana.</p>\n<p><b>Artinya:</b> penelitian satu per satu seperti cuaca, dan gabungannya seperti iklim.</p>"
+    ],
+    [
+     "Turunkan banyak studi menjadi 1, lalu naikkan perlahan sampai 40.",
+     "Apa yang terjadi pada belah ketupatnya?",
+     "<p>Makin ramping. Pada satu studi rentangnya 0,71 sampai 1,10. Pada 40 studi 0,86 sampai 0,99.</p>\n<p><b>Artinya:</b> kepastian datang dari pengulangan, bukan dari satu judul yang meyakinkan.</p>"
+    ],
+    [
+     "Atur risiko yang sebenarnya menjadi 1,00, tidak ada pengaruh sama sekali. Ulangi beberapa kali.",
+     "Apakah masih muncul studi berwarna?",
+     "<p>Sesekali masih ada satu atau dua.</p>\n<p><b>Artinya:</b> judul \"menyehatkan\" dan \"berbahaya\" bisa lahir dari sesuatu yang tidak berpengaruh.</p>"
+    ],
+    [
+     "Kembalikan ke 0,90, lalu besarkan ukuran studinya.",
+     "Apakah masih ada yang berselisih?",
+     "<p>Garisnya memendek dan lebih banyak yang biru, tetapi kadang masih ada satu yang oranye.</p>\n<p><b>Artinya:</b> sebagian perbedaan memang nyata, karena penduduk dan kebiasaannya berbeda. Bukan semuanya kebetulan.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke cangkir keduamu. Senin dan Kamis adalah dua baris di gambar yang sama. Pertanyaan yang lebih berguna daripada \"mana yang benar?\" adalah \"seperti apa belah ketupatnya?\"</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Satu penelitian adalah satu baris",
+     "Arahnya bisa kebetulan, terutama kalau kecil."
+    ],
+    [
+     "Yang teliti lebih didengar",
+     "Bobotnya satu dibagi kuadrat galat baku."
+    ],
+    [
+     "Lihat apakah rentangnya menyentuh 1",
+     "Kalau ya, arahnya belum pasti."
+    ],
+    [
+     "Gabungan mewarisi kelemahan bahannya",
+     "Perancu dan penelitian yang tidak terbit tetap menipu."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏫 Pendidikan",
+     "Menggabungkan hasil uji metode mengajar dari banyak sekolah."
+    ],
+    [
+     "🗳️ Rata-rata survei",
+     "Banyak survei digabung menurut ukurannya."
+    ],
+    [
+     "⭐ Rating barang",
+     "Seribu ulasan lebih dipercaya daripada lima."
+    ],
+    [
+     "🌡️ Suhu Bumi",
+     "Ribuan stasiun digabung dengan bobot."
+    ],
+    [
+     "🤖 Uji A/B",
+     "Hasil dari beberapa negara disatukan."
+    ],
+    [
+     "🏃 Pelacak GPS",
+     "Beberapa sensor digabung menurut ketelitiannya."
+    ]
+   ],
+   "lakukan_judul": "Saat ada berita kesehatan yang mengejutkan",
+   "lakukan": [
+    "Cari kata \"meta-analisis\" atau \"tinjauan sistematis\" di sumbernya.",
+    "Lihat berapa orang yang diteliti dan seberapa lebar rentangnya.",
+    "Tunggu seminggu sebelum mengubah kebiasaan karena satu berita.",
+    "Untuk keputusan pengobatan, tanyakan ke dokter apa yang dikatakan pedoman terbaru."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Buat <span class=\"hl\">forest plot</span> dengan Python",
+  "sub": "Kita buat 25 penelitian yang mempelajari hal yang sama, membaca judul berita yang mungkin lahir dari masing-masing, lalu menggabungkannya.",
+  "rencana": "Pengaruh yang sebenarnya kita tentukan 0,90, jadi kita bisa melihat siapa yang lebih dekat: penelitian tunggal, rata-rata biasa, atau gabungan berbobot.",
+  "sederhana": "Meta-analisis sungguhan juga menilai mutu setiap penelitian dan mencari yang tidak diterbitkan.",
+  "alat": [
+   [
+    "numpy",
+    "membuat penelitian dan menghitung bobot"
+   ],
+   [
+    "matplotlib",
+    "forest plot"
+   ]
+  ],
+  "data": "25 penelitian simulasi dengan 25 sampai 2.000 kasus. Pengaruh yang sebenarnya 0,90 dan sedikit berbeda antarnegara.",
+  "data_singkat": "25 penelitian simulasi",
+  "ringkas": "Buat penelitiannya, baca judul beritanya, gabungkan dengan bobot, lalu lihat kapan jawabannya stabil.",
+  "alur": [
+   "25 studi",
+   "judul berita",
+   "gabung berbobot",
+   "kumulatif"
+  ],
+  "asumsi": [
+   [
+    "Pengaruh rata-rata 0,90.",
+    "Pengandaian, bukan angka tentang kopi."
+   ],
+   [
+    "Perbedaan antarnegara 0,13 dalam skala logaritma.",
+    "Membuat sebagian penelitian memang berbeda."
+   ],
+   [
+    "Semua penelitian terbit.",
+    "Tidak ada yang disimpan di laci."
+   ],
+   [
+    "Benih acaknya dipilih.",
+    "Supaya muncul studi yang jelas ke dua arah. Dengan benih lain, studi \"berbahaya\" kadang tidak ada."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat 25 penelitian",
+    "isi": "<p>Jumlah kasus diundi supaya banyak yang kecil. Galat bakunya dihitung dari jumlah kasus, lalu hasilnya diundi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Studi 2 mendapat 0,70 dan studi 5 mendapat 1,11, padahal keduanya mempelajari hal yang sama.</p>",
+    "keluaran": "Studi | kasus | risiko relatif | rentang 95%\n    1 |   273 |           0.80 | 0.63 sampai 1.02\n    2 |   232 |           0.70 | 0.54 sampai 0.90\n    3 |   140 |           0.98 | 0.70 sampai 1.36\n    4 |   523 |           0.89 | 0.75 sampai 1.06\n    5 |   469 |           1.11 | 0.93 sampai 1.33\n    6 |    65 |           0.64 | 0.40 sampai 1.05"
+   },
+   {
+    "tag": "s",
+    "judul": "Baca judul beritanya",
+    "isi": "<p>Sebuah penelitian disebut jelas kalau seluruh rentangnya di satu sisi angka 1.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dua \"menyehatkan\", satu \"berbahaya\", dan 22 tidak jelas. Yang masuk berita biasanya yang tiga.</p>",
+    "keluaran": "Terlihat menurunkan risiko: 20 | terlihat menaikkan: 5\n'Kopi menyehatkan' (seluruh rentang di bawah 1): 2 | 'kopi berbahaya' (di atas 1): 1 | tidak jelas: 22"
+   },
+   {
+    "tag": "s",
+    "judul": "Gabungkan dengan bobot",
+    "isi": "<p>Fungsi <code>gabung</code> dipakai dua kali: tanpa τ² (efek tetap) dan dengan τ² (efek acak).</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-rata biasa 0,872. Efek acak 0,913, dengan rentang 0,855 sampai 0,975, yang mencakup 0,90 yang ditanam. Rentang efek acak lebih lebar daripada efek tetap karena mengakui adanya perbedaan antarnegara.</p>",
+    "keluaran": "Rata-rata biasa tanpa bobot : 0.872\nEfek tetap (fixed)          : 0.928, rentang 95% 0.892 sampai 0.966\nEfek acak (random)          : 0.913, rentang 95% 0.855 sampai 0.975\nPerbedaan antarstudi (I2): 51% | bobot studi terbesar 8%, terkecil 1.0%"
+   },
+   {
+    "tag": "s",
+    "judul": "Tambahkan satu per satu",
+    "isi": "<p><code>y[:j]</code> mengambil j penelitian pertama, seolah-olah kita hidup di masa ketika baru sebanyak itu yang terbit.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Setelah dua studi jawabannya 0,75. Setelah lima 0,89. Dari studi ke-10 dan seterusnya hanya bergerak dari 0,89 ke 0,91, sementara rentangnya terus menyempit.</p>",
+    "keluaran": "Setelah studi ke- | risiko gabungan | rentang 95%\n                1 |            0.80 | 0.58 sampai 1.10\n                2 |            0.75 | 0.60 sampai 0.94\n                3 |            0.80 | 0.66 sampai 0.98\n                5 |            0.89 | 0.78 sampai 1.03\n               10 |            0.89 | 0.80 sampai 0.99\n               15 |            0.89 | 0.82 sampai 0.97\n               25 |            0.91 | 0.86 sampai 0.97"
+   }
+  ],
+  "hasil": "<p>Forest plot dari 25 penelitian, diurutkan dari yang terkecil di atas.</p>\n<ul><li><b>Baris atas</b> garisnya panjang dan kotaknya berloncatan ke kiri dan ke kanan.</li><li><b>Baris bawah</b> garisnya pendek dan berkumpul di sekitar garis tegak.</li><li><b>Biru</b> berarti jelas menurunkan risiko, <b>oranye</b> jelas menaikkan, <b>abu-abu</b> belum jelas.</li><li><b>Belah ketupat</b> di dasar adalah gabungannya, seluruhnya di sebelah kiri angka 1.</li></ul>",
+  "file": "statville_80_kopi.py",
+  "keluaran_penuh": "Studi | kasus | risiko relatif | rentang 95%\n    1 |   273 |           0.80 | 0.63 sampai 1.02\n    2 |   232 |           0.70 | 0.54 sampai 0.90\n    3 |   140 |           0.98 | 0.70 sampai 1.36\n    4 |   523 |           0.89 | 0.75 sampai 1.06\n    5 |   469 |           1.11 | 0.93 sampai 1.33\n    6 |    65 |           0.64 | 0.40 sampai 1.05\n\nTerlihat menurunkan risiko: 20 | terlihat menaikkan: 5\n'Kopi menyehatkan' (seluruh rentang di bawah 1): 2 | 'kopi berbahaya' (di atas 1): 1 | tidak jelas: 22\n\nRata-rata biasa tanpa bobot : 0.872\nEfek tetap (fixed)          : 0.928, rentang 95% 0.892 sampai 0.966\nEfek acak (random)          : 0.913, rentang 95% 0.855 sampai 0.975\nPerbedaan antarstudi (I2): 51% | bobot studi terbesar 8%, terkecil 1.0%\n\nSetelah studi ke- | risiko gabungan | rentang 95%\n                1 |            0.80 | 0.58 sampai 1.10\n                2 |            0.75 | 0.60 sampai 0.94\n                3 |            0.80 | 0.66 sampai 0.98\n                5 |            0.89 | 0.78 sampai 1.03\n               10 |            0.89 | 0.80 sampai 0.99\n               15 |            0.89 | 0.82 sampai 0.97\n               25 |            0.91 | 0.86 sampai 0.97",
+  "waktu": "0,8",
+  "grafik": "grafik/grafik_80.png"
+ }
+}

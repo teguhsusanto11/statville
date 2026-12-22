@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 72,
+ "judul": "Kenapa klaim \"menurunkan risiko 50%\" di iklan suplemen bisa menyesatkan?",
+ "bidang": "Farmasi dan uji klinis",
+ "konsep": "Risiko relatif, risiko absolut, dan number needed to treat (NNT)",
+ "title": "Kenapa klaim \"menurunkan risiko 50%\" di iklan suplemen bisa menyesatkan?",
+ "desc": "Kenapa angka yang sama bisa terdengar dahsyat atau biasa saja? Dijelaskan dengan risiko relatif, risiko absolut, dan NNT.",
+ "sumber": "Gigerenzer, G., dkk. (2008). Helping doctors and patients make sense of health statistics, Psychological Science in the Public Interest. Gigerenzer, G., Wegwarth, O., &amp; Feufel, M. (2010). Misleading communication of risk, BMJ. Bulletin of the World Health Organization (2009), Knowing your chances. Suplemen, obat, dan uji klinis di halaman ini fiktif.",
+ "kerja": {
+  "hook": {
+   "h1": "\"Menurunkan risiko <span class=\"hl\">50%!</span>\" Lima puluh persen dari berapa?",
+   "cerita": "<p>Video iklan suplemen lewat di feed. \"Terbukti menurunkan risiko serangan jantung hingga 50%!\" Kamu membayangkan ada seratus orang, lalu lima puluh di antaranya diselamatkan. Harganya jadi terasa murah.</p>\n<p>Di bawah video ada tulisan kecil: dari 2% menjadi 1%. Kedua kalimat itu benar. Kenapa rasanya jauh berbeda?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"70\" y=\"110\" width=\"150\" height=\"220\" rx=\"20\"/><rect x=\"92\" y=\"66\" width=\"106\" height=\"44\" rx=\"10\"/><path style=\"fill:none\" d=\"M70 170 h150 M70 270 h150\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M320 300 a10 10 0 1 0 .1 0 M350 300 a10 10 0 1 0 .1 0 M380 300 a10 10 0 1 0 .1 0 M410 300 a10 10 0 1 0 .1 0 M440 300 a10 10 0 1 0 .1 0 M470 300 a10 10 0 1 0 .1 0 M320 260 a10 10 0 1 0 .1 0 M350 260 a10 10 0 1 0 .1 0 M380 260 a10 10 0 1 0 .1 0 M410 260 a10 10 0 1 0 .1 0 M440 260 a10 10 0 1 0 .1 0 M470 260 a10 10 0 1 0 .1 0 M350 220 a10 10 0 1 0 .1 0 M380 220 a10 10 0 1 0 .1 0 M410 220 a10 10 0 1 0 .1 0 M440 220 a10 10 0 1 0 .1 0 M470 220 a10 10 0 1 0 .1 0\"/></g><g class=\"acc\"><circle cx=\"320\" cy=\"230\" r=\"13\"/></g><text x=\"145\" y=\"215\" class=\"hand acc-t\" text-anchor=\"middle\" style=\"font-size:44px\">−50%</text><text x=\"145\" y=\"250\" class=\"hand sm\" text-anchor=\"middle\">terbukti!</text><path class=\"ink thin\" style=\"fill:none\" d=\"M312 206 C 300 170 320 150 344 140\"/><text x=\"425\" y=\"128\" class=\"hand acc-t\" text-anchor=\"middle\">satu yang terbantu</text><text x=\"395\" y=\"360\" class=\"hand\" text-anchor=\"middle\">… dan 83 orang lagi</text>",
+   "hero_alt": "Sketsa: botol suplemen bertuliskan minus 50 persen di samping barisan orang dengan hanya satu yang terbantu",
+   "stats": [
+    [
+     "100 orang",
+     "Yang harus minum supaya satu orang terbantu, kalau risikonya turun dari 2% menjadi 1%.",
+     "Hitungan StatVille"
+    ],
+    [
+     "1 → 2 per 7.000",
+     "Kejadian sebenarnya di balik berita \"risiko pembekuan darah naik 100%\" tentang pil KB di Inggris.",
+     "Gigerenzer dkk."
+    ],
+    [
+     "13.000",
+     "Perkiraan tambahan aborsi di Inggris dan Wales setahun setelah kabar itu, karena banyak yang berhenti minum pil.",
+     "Gigerenzer dkk."
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kapan 50% itu besar, dan kapan kecil?",
+   "lead": "Persen selalu persen dari sesuatu. Iklan sering tidak menyebut sesuatu itu.",
+   "isi": "<h3>Diskon 50% untuk permen dan untuk motor</h3>\n<p>Diskon 50% untuk permen Rp1.000 menghemat Rp500. Diskon 50% untuk motor Rp20 juta menghemat Rp10 juta. Persennya sama, tetapi tidak ada orang yang menyebut keduanya setara.</p>\n<p>Klaim kesehatan bekerja dengan cara yang sama. Harga awalnya adalah <b>risiko sebelum minum obat</b>. Kalau risiko awalnya besar, separuhnya juga besar. Kalau risiko awalnya kecil, separuhnya hampir tidak terasa.</p>\n<p>Pada 1995, Inggris memperingatkan bahwa pil KB jenis baru menaikkan risiko pembekuan darah dua kali lipat. Yang jarang disebut: naiknya dari 1 menjadi 2 di antara 7.000 perempuan. Banyak yang panik dan berhenti minum.</p>\n<p class=\"note\">Halaman ini membahas cara membaca klaim, bukan menilai produk atau obat tertentu. Jangan menghentikan obat dari dokter karena sebuah angka. Tanyakan dulu.</p>",
+   "pertanyaan": [
+    [
+     "50% dari berapa?",
+     "t1"
+    ],
+    [
+     "Berapa orang yang benar-benar terbantu?",
+     "t2"
+    ],
+    [
+     "Bagaimana dengan efek sampingnya?",
+     "t3"
+    ],
+    [
+     "Bagaimana kalau hasilnya hanya kebetulan?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Seratus orang di dalam satu ruangan",
+   "lead": "Ganti persen dengan orang. Bayangkan seratus orang yang mirip denganmu duduk di sebuah ruangan.",
+   "langkah": [
+    {
+     "judul": "Hitung orangnya, bukan persennya",
+     "label": "Harga awal",
+     "isi": "<p>Tanpa suplemen, dalam sepuluh tahun <b>2</b> dari 100 orang itu akan sakit. Dengan suplemen, <b>1</b> orang.</p>\n<p>Dari 2 ke 1 memang turun separuh. Itulah angka 50% di iklan. Tetapi kalau dihitung dari seluruh ruangan, yang nasibnya berubah hanya <b>satu orang</b>.</p>",
+     "tanya": [
+      "jadi iklannya bohong?",
+      "Tidak. Kedua angka benar. Iklan memilih angka yang terdengar paling besar, dan tidak menyebut harga awalnya."
+     ]
+    },
+    {
+     "judul": "Berapa yang minum supaya satu terbantu",
+     "label": "Seratus banding satu",
+     "isi": "<p>Kita tidak tahu siapa satu orang yang beruntung itu, jadi semuanya harus minum. Seratus orang membeli dan menelan pilnya setiap hari, supaya satu orang terhindar dari sakit.</p>\n<p>Dari 99 yang lain, 98 memang tidak akan sakit, dan 1 tetap sakit walaupun sudah minum.</p>\n<p>Bandingkan dengan orang yang risikonya 20%. Turun separuh menjadi 10%, berarti 10 dari 100 orang terbantu. Cukup <b>10 orang</b> yang minum untuk menolong satu.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Efek samping tidak ikut diskon",
+     "label": "Sisi yang lain",
+     "isi": "<p>Efek samping biasanya mengenai semua peminum dengan peluang yang mirip, tidak peduli risikonya tinggi atau rendah. Misalkan 5 dari 1.000 orang mengalaminya.</p>\n<p>Pada kelompok berisiko 20%, dari 1.000 peminum ada 100 yang terbantu dan 5 yang terkena efek samping. Layak. Pada kelompok berisiko 0,2%, hanya <b>1</b> yang terbantu dan tetap <b>5</b> yang terkena efek samping.</p>",
+     "tanya": [
+      "karena itukah dokter memberi obat ke tetanggaku tetapi tidak ke aku?",
+      "Sering kali begitu. Obatnya sama, tetapi risiko awal kalian berbeda, jadi untung ruginya juga berbeda."
+     ]
+    },
+    {
+     "judul": "Kejadian langka mudah menipu",
+     "label": "Kebetulan",
+     "isi": "<p>Pada kelompok berisiko 0,2%, simulasi kita menghitung 14 orang sakit di antara 5.000 yang minum pil kosong, dan 4 di antara 5.000 yang minum obatnya. Turun <b>71%</b>! Padahal khasiat yang kita tanam hanya 50%.</p>\n<p>Selisihnya cuma sepuluh orang. Kalau kejadiannya sedikit, persennya mudah melompat ke mana-mana.</p>",
+     "tanya": null
+    }
+   ],
+   "perlu": "<p>Otak kita mudah terkesan pada persen dan sulit membayangkan seratus orang. Dengan tiga angka kecil, yaitu risiko awal, risiko akhir, dan selisihnya, klaim apa pun bisa diterjemahkan kembali menjadi orang.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Selisih kedua risiko bernama penurunan risiko absolut. Kebalikannya bernama number needed to treat.",
+   "istilah": [
+    [
+     "Risiko tanpa obat",
+     "risiko dasar (kelompok kontrol)",
+     "R<sub>0</sub>"
+    ],
+    [
+     "Risiko dengan obat",
+     "risiko kelompok obat",
+     "R<sub>1</sub>"
+    ],
+    [
+     "Turun berapa persen dari awalnya",
+     "penurunan risiko relatif",
+     "RRR"
+    ],
+    [
+     "Turun berapa poin",
+     "penurunan risiko absolut",
+     "ARR"
+    ],
+    [
+     "Yang minum supaya satu terbantu",
+     "number needed to treat",
+     "NNT"
+    ],
+    [
+     "Pil kosong untuk pembanding",
+     "plasebo",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Penurunan relatifnya sama, isinya berbeda",
+     "html": "<svg viewBox=\"0 0 640 250\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 205 H600\"/><rect x=\"90\" y=\"45\" width=\"50\" height=\"160\"/><rect x=\"270\" y=\"189\" width=\"50\" height=\"16\"/><rect x=\"450\" y=\"203\" width=\"50\" height=\"2\"/></g><g class=\"acc\"><rect x=\"150\" y=\"125\" width=\"50\" height=\"80\"/><rect x=\"330\" y=\"197\" width=\"50\" height=\"8\"/><rect x=\"510\" y=\"204\" width=\"50\" height=\"1\"/></g><text x=\"115\" y=\"38\" class=\"hand sm\" text-anchor=\"middle\">20%</text><text x=\"175\" y=\"117\" class=\"hand sm acc-t\" text-anchor=\"middle\">10%</text><text x=\"295\" y=\"180\" class=\"hand sm\" text-anchor=\"middle\">2%</text><text x=\"355\" y=\"188\" class=\"hand sm acc-t\" text-anchor=\"middle\">1%</text><text x=\"475\" y=\"193\" class=\"hand sm\" text-anchor=\"middle\">0,2%</text><text x=\"535\" y=\"193\" class=\"hand sm acc-t\" text-anchor=\"middle\">0,1%</text><text x=\"145\" y=\"232\" class=\"hand\" text-anchor=\"middle\">NNT 10</text><text x=\"325\" y=\"232\" class=\"hand\" text-anchor=\"middle\">NNT 100</text><text x=\"505\" y=\"232\" class=\"hand\" text-anchor=\"middle\">NNT 1.000</text></svg>",
+     "ket": "Abu-abu tanpa obat, biru dengan obat. Ketiganya boleh ditulis \"turun 50%\" di iklan."
+    }
+   ],
+   "rumus": [
+    [
+     "Penurunan relatif, angka di iklan",
+     "\\[ \\text{RRR} = \\frac{R_0 - R_1}{R_0} = \\frac{2\\% - 1\\%}{2\\%} = 50\\% \\]",
+     "<p>Selisihnya dibagi <b>risiko awal</b>. Karena pembaginya kecil, hasilnya terlihat besar. Untuk 20% menjadi 10%, hasilnya juga 50%.</p>"
+    ],
+    [
+     "Penurunan absolut, angka untuk kamu",
+     "\\[ \\text{ARR} = R_0 - R_1 = 2\\% - 1\\% = 1 \\text{ poin persen} \\]",
+     "<p>Hanya selisih, tanpa dibagi apa pun. Inilah bagian ruangan yang nasibnya berubah: 1 dari 100 orang.</p>"
+    ],
+    [
+     "Berapa orang yang harus minum",
+     "\\[ \\text{NNT} = \\frac{1}{\\text{ARR}} = \\frac{1}{0{,}02 - 0{,}01} = \\frac{1}{0{,}01} = 100 \\]",
+     "<p>Kalau 1 dari 100 orang terbantu, berarti perlu 100 orang untuk mendapat satu. Dengan risiko awal 20%: 1 / (0,20 − 0,10) = <b>10</b>. Dengan 0,2%: 1 / (0,002 − 0,001) = <b>1.000</b>. Khasiatnya tidak berubah, yang berubah risiko awalnya.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Penurunan relatifnya sama di semua kelompok.",
+     "Sering mendekati benar, tetapi tidak selalu."
+    ],
+    [
+     "Jangka waktunya sama.",
+     "NNT 100 selama sepuluh tahun berbeda dari NNT 100 selama sebulan."
+    ],
+    [
+     "Sakit hanya ya atau tidak.",
+     "Mencegah kematian dan mencegah pilek dihitung sama, padahal nilainya berbeda."
+    ],
+    [
+     "Uji klinisnya dilakukan dengan baik.",
+     "Peserta diundi, dan ada kelompok pembanding. Banyak suplemen belum pernah diuji seperti ini."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Coba jadi penulis iklan, lalu jadi dokter",
+   "lead": "Seribu titik adalah seribu orang. Biru terbantu, oranye tetap sakit, abu-abu memang tidak akan sakit.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"400\" aria-label=\"Seribu orang, siapa yang terbantu obat\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Risiko sakit tanpa obat <output id=\"rO\"></output><input type=\"range\" id=\"r\" min=\"1\" max=\"400\" value=\"20\" step=\"1\"></label><label>Penurunan relatif di iklan <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"10\" max=\"90\" value=\"50\" step=\"5\"></label><label>Peminum yang kena efek samping <output id=\"eO\"></output><input type=\"range\" id=\"e\" min=\"0\" max=\"50\" value=\"5\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Lihat setelan awal: risiko 2%, turun 50%.",
+     "Berapa titik biru yang kamu temukan?",
+     "<p>Sepuluh dari seribu.</p>\n<p><b>Artinya:</b> \"menurunkan risiko 50%\" di sini berarti 990 orang minum tanpa merasakan bedanya.</p>"
+    ],
+    [
+     "Naikkan risiko tanpa obat menjadi 20%.",
+     "Iklannya tidak berubah. Apa yang berubah?",
+     "<p>Yang terbantu menjadi 100 orang, dan NNT turun dari 100 menjadi 10.</p>\n<p><b>Artinya:</b> obat yang sama jauh lebih berguna untuk orang yang risikonya tinggi.</p>"
+    ],
+    [
+     "Turunkan risikonya menjadi 0,2%.",
+     "Lihat perbandingan terbantu dan efek samping.",
+     "<p>1 banding 5. Yang terkena efek samping lebih banyak daripada yang terbantu.</p>\n<p><b>Artinya:</b> obat yang bagus pun bisa merugikan kalau diminum orang yang tidak membutuhkannya.</p>"
+    ],
+    [
+     "Kembali ke risiko 2%, lalu naikkan penurunan relatifnya menjadi 90%.",
+     "Seberapa dahsyat obat dengan khasiat 90%?",
+     "<p>NNT-nya 56. Yang terbantu 18 dari 1.000 orang.</p>\n<p><b>Artinya:</b> bahkan khasiat 90% dibatasi oleh risiko awal. Tidak mungkin menolong lebih banyak orang daripada yang akan sakit.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke video iklan tadi. Kalimatnya tidak salah, hanya kurang satu: lima puluh persen dari 2%. Setelah melihat ruangan berisi seratus orang, kamu bisa memutuskan sendiri apakah satu di antara seratus sepadan dengan harganya.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Tanya \"dari berapa?\"",
+     "Penurunan relatif tidak berarti tanpa risiko awal."
+    ],
+    [
+     "Terjemahkan menjadi orang",
+     "\"1 dari 100 orang terbantu\" lebih jujur daripada \"50%\"."
+    ],
+    [
+     "NNT merangkum manfaat",
+     "Makin kecil makin baik, dan selalu dalam jangka waktu tertentu."
+    ],
+    [
+     "Bandingkan dengan efek samping",
+     "Pakai satuan yang sama untuk untung dan rugi."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "💉 Vaksin",
+     "Berapa yang divaksin supaya satu kasus tercegah."
+    ],
+    [
+     "🔍 Skrining",
+     "Berapa yang diperiksa supaya satu nyawa tertolong."
+    ],
+    [
+     "📣 Iklan daring",
+     "Berapa tayangan untuk satu pembeli tambahan."
+    ],
+    [
+     "🚗 Sabuk pengaman",
+     "Manfaatnya kecil per perjalanan, besar untuk satu negara."
+    ],
+    [
+     "🏦 Kenaikan bunga",
+     "Naik 100% dari 0,1% hanya menjadi 0,2%."
+    ],
+    [
+     "📰 Berita kejahatan",
+     "\"Naik dua kali lipat\" bisa berarti dari 1 menjadi 2."
+    ]
+   ],
+   "lakukan_judul": "Saat membaca klaim kesehatan",
+   "lakukan": [
+    "Cari angka sebelum dan sesudahnya. Kalau tidak ada, anggap klaimnya belum lengkap.",
+    "Tanyakan jangka waktunya: per tahun, atau per sepuluh tahun?",
+    "Cek izin edar produknya di situs BPOM.",
+    "Bertanya kepada dokter: \"kalau 100 orang seperti saya minum ini, berapa yang terbantu?\""
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Bongkar klaim <span class=\"hl\">\"turun 50%\"</span> dengan Python",
+  "sub": "Kita jalankan tiga uji klinis dengan obat yang sama persis, lalu melihat bagaimana angka iklannya tetap sementara manfaatnya berubah seratus kali lipat.",
+  "rencana": "Khasiat obatnya kita tentukan 50% untuk semua orang, jadi setiap perbedaan hasil berasal dari risiko awal dan kebetulan.",
+  "sederhana": "Uji klinis sungguhan juga mengurus peserta yang berhenti di tengah jalan dan menilai banyak hasil sekaligus.",
+  "alat": [
+   [
+    "numpy",
+    "mengundi siapa yang sakit"
+   ],
+   [
+    "matplotlib",
+    "gambar seratus orang"
+   ]
+  ],
+  "data": "Tiga uji klinis simulasi. Masing-masing 5.000 orang minum pil kosong dan 5.000 minum obat berkhasiat 50%.",
+  "data_singkat": "tiga uji klinis simulasi, 2 × 5.000 orang",
+  "ringkas": "Hitung tiga ukuran, jalankan uji klinisnya, ukur kepastiannya, lalu timbang dengan efek samping.",
+  "alur": [
+   "tiga ukuran",
+   "uji klinis",
+   "rentang 95%",
+   "efek samping"
+  ],
+  "asumsi": [
+   [
+    "Khasiat 50% untuk semua orang.",
+    "Tidak peduli risiko awalnya."
+   ],
+   [
+    "Peserta dibagi secara acak.",
+    "Kedua kelompok sama dalam segala hal lain."
+   ],
+   [
+    "Efek samping 5 dari 1.000 peminum.",
+    "Angka karangan untuk menunjukkan cara menimbang."
+   ],
+   [
+    "Tidak ada yang berhenti di tengah jalan.",
+    "Dalam kenyataan selalu ada."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Tulis ketiga ukuran",
+    "isi": "<p>Fungsi <code>ukur</code> menerima empat angka: yang sakit dan jumlah orang di kedua kelompok.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Penurunan relatifnya 50% di ketiga baris. NNT-nya 10, 100, dan 1.000.</p>",
+    "keluaran": "Tanpa -> dengan   | turun relatif | turun absolut | NNT\n  20% ->   10%    |           50% |     10.0 poin | 10 orang\n   2% ->    1%    |           50% |      1.0 poin | 100 orang\n 0.2% ->  0.1%    |           50% |      0.1 poin | 1000 orang"
+   },
+   {
+    "tag": "s",
+    "judul": "Jalankan uji klinisnya",
+    "isi": "<p><code>rng.binomial(5000, risiko)</code> mengundi 5.000 orang dan menghitung yang sakit.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pada risiko 20% hasilnya 49%, dekat dengan 50%. Pada risiko 0,2% muncul 71%, karena hanya 14 lawan 4 orang yang sakit. Hasil yang paling hebat justru yang paling rapuh.</p>",
+    "keluaran": "Kelompok             | sakit tanpa | sakit dengan | relatif | absolut | NNT\nsering sakit (20%)   |        1001 |          509 |     49% |  9.84% | 10\njarang sakit (2%)    |          85 |           47 |     45% |  0.76% | 132\nsangat jarang (0,2%) |          14 |            4 |     71% |  0.20% | 500"
+   },
+   {
+    "tag": "s",
+    "judul": "Ukur kepastiannya",
+    "isi": "<p>Galat baku dihitung dari kedua risiko, lalu dikalikan 1,96 untuk mendapat rentang 95%.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Untuk risiko 0,2%, penurunannya 0,20 poin dengan rentang 0,03 sampai 0,37. NNT-nya bisa sekitar 270, bisa juga lebih dari 3.000.</p>",
+    "keluaran": "sering sakit (20%)   | turun 9.84 poin, rentang 95%: 8.45 sampai 11.23\njarang sakit (2%)    | turun 0.76 poin, rentang 95%: 0.31 sampai 1.21\nsangat jarang (0,2%) | turun 0.20 poin, rentang 95%: 0.03 sampai 0.37"
+   },
+   {
+    "tag": "s",
+    "judul": "Timbang efek sampingnya",
+    "isi": "<p>Bandingkan dengan satuan yang sama: orang dari 10.000 peminum.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 1.000 lawan 50, 100 lawan 50, dan 10 lawan 50. Di baris terakhir obatnya lebih banyak merugikan.</p>",
+    "keluaran": "Dari 10.000 orang yang minum | terbantu | kena efek samping\nsering sakit (20%)           |     1000 | 50\njarang sakit (2%)            |      100 | 50\nsangat jarang (0,2%)         |       10 | 50"
+   }
+  ],
+  "hasil": "<p>Setiap kotak adalah 100 orang yang sama-sama minum obat berkhasiat 50%.</p>\n<ul><li><b>Kiri</b>: 20 orang akan sakit tanpa obat. Dengan obat, 10 terbantu (biru) dan 10 tetap sakit (oranye).</li><li><b>Tengah</b>: hanya 2 orang yang akan sakit. Satu terbantu.</li><li><b>Kanan</b>: di antara 100 orang bahkan belum tentu ada satu pun yang akan sakit, jadi tidak ada titik berwarna. Perlu 1.000 orang untuk melihat satu titik biru.</li></ul>",
+  "file": "statville_72_nnt.py",
+  "keluaran_penuh": "Tanpa -> dengan   | turun relatif | turun absolut | NNT\n  20% ->   10%    |           50% |     10.0 poin | 10 orang\n   2% ->    1%    |           50% |      1.0 poin | 100 orang\n 0.2% ->  0.1%    |           50% |      0.1 poin | 1000 orang\n\nKelompok             | sakit tanpa | sakit dengan | relatif | absolut | NNT\nsering sakit (20%)   |        1001 |          509 |     49% |  9.84% | 10\njarang sakit (2%)    |          85 |           47 |     45% |  0.76% | 132\nsangat jarang (0,2%) |          14 |            4 |     71% |  0.20% | 500\n\nsering sakit (20%)   | turun 9.84 poin, rentang 95%: 8.45 sampai 11.23\njarang sakit (2%)    | turun 0.76 poin, rentang 95%: 0.31 sampai 1.21\nsangat jarang (0,2%) | turun 0.20 poin, rentang 95%: 0.03 sampai 0.37\n\nDari 10.000 orang yang minum | terbantu | kena efek samping\nsering sakit (20%)           |     1000 | 50\njarang sakit (2%)            |      100 | 50\nsangat jarang (0,2%)         |       10 | 50",
+  "waktu": "0,8",
+  "grafik": "grafik/grafik_72.png"
+ }
+}

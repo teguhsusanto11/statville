@@ -1112,5 +1112,161 @@
    "Sosial",
    "Media sosial"
   ]
+ },
+ {
+  "no": 71,
+  "slug": "bmi-lemak-tubuh",
+  "judul": "Kenapa BMI \"normal\" belum tentu sehat, dan kenapa batas untuk orang Asia berbeda?",
+  "konsep": "Indeks sebagai ukuran pengganti (proxy), korelasi, dan salah golongan",
+  "bidang": "Gizi klinis",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"30\" y=\"78\" width=\"64\" height=\"26\" rx=\"6\"/><path style=\"fill:none\" d=\"M50 78 a12 12 0 0 1 24 0 M62 78 l6 -8\"/><circle cx=\"62\" cy=\"26\" r=\"9\"/><path style=\"fill:none\" d=\"M62 35 V60 M46 46 h32\"/></g><g class=\"acc\"><path d=\"M120 60 q34 -22 60 0 v14 q-30 -20 -60 0 z M132 57 v8 M146 51 v9 M160 52 v8\"/></g></svg>",
+  "tema": [
+   "Kesehatan"
+  ]
+ },
+ {
+  "no": 72,
+  "slug": "risiko-relatif-nnt",
+  "judul": "Kenapa klaim \"menurunkan risiko 50%\" di iklan suplemen bisa menyesatkan?",
+  "konsep": "Risiko relatif, risiko absolut, dan number needed to treat (NNT)",
+  "bidang": "Farmasi dan uji klinis",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"38\" y=\"34\" width=\"50\" height=\"70\" rx=\"8\"/><rect x=\"44\" y=\"18\" width=\"38\" height=\"16\" rx=\"4\"/><path style=\"fill:none\" d=\"M46 58 h34 M46 70 h34\"/></g><g class=\"acc\"><circle cx=\"118\" cy=\"36\" r=\"7\"/></g><g class=\"ink thin\"><circle cx=\"138\" cy=\"36\" r=\"7\"/><circle cx=\"158\" cy=\"36\" r=\"7\"/><circle cx=\"178\" cy=\"36\" r=\"7\"/><circle cx=\"118\" cy=\"60\" r=\"7\"/><circle cx=\"138\" cy=\"60\" r=\"7\"/><circle cx=\"158\" cy=\"60\" r=\"7\"/><circle cx=\"178\" cy=\"60\" r=\"7\"/><circle cx=\"118\" cy=\"84\" r=\"7\"/><circle cx=\"138\" cy=\"84\" r=\"7\"/><circle cx=\"158\" cy=\"84\" r=\"7\"/><circle cx=\"178\" cy=\"84\" r=\"7\"/></g></svg>",
+  "tema": [
+   "Ekonomi dan belanja",
+   "Kesehatan"
+  ]
+ },
+ {
+  "no": 73,
+  "slug": "gula-darah-auc",
+  "judul": "Kenapa gula darah melonjak setelah makan nasi putih, dan kenapa reaksinya beda tiap orang?",
+  "konsep": "Luas di bawah kurva (AUC), indeks glikemik, dan variasi antarindividu",
+  "bidang": "Endokrinologi (diabetes)",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M24 72 h64 q-4 32 -32 32 q-28 0 -32 -32 z M30 72 q26 -34 52 0\"/><path style=\"fill:none\" d=\"M112 100 H188 M112 100 V22\"/></g><g class=\"acc\"><path d=\"M112 100 C 124 40 140 28 150 44 C 160 62 170 78 186 84 V100 Z\"/></g></svg>",
+  "tema": [
+   "Kesehatan"
+  ]
+ },
+ {
+  "no": 74,
+  "slug": "harapan-hidup-kaplan-meier",
+  "judul": "Apa arti \"angka harapan hidup 5 tahun\" pada pasien kanker?",
+  "konsep": "Analisis kesintasan (kurva Kaplan-Meier) dan data tersensor",
+  "bidang": "Onkologi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M26 104 H184 M26 104 V16\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M26 24 H52 V38 H78 V52 H100 V66 H138 V78 H180\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M66 32 v12 M118 60 v12 M160 72 v12\"/></g></svg>",
+  "tema": [
+   "Kesehatan"
+  ]
+ },
+ {
+  "no": 75,
+  "slug": "air-limbah-lag",
+  "judul": "Bagaimana air got bisa memberi tahu wabah sebelum rumah sakit penuh?",
+  "konsep": "Korelasi silang dengan jeda waktu (lag) pada deret waktu",
+  "bidang": "Kesehatan lingkungan",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"acc\"><path style=\"fill:none\" d=\"M22 78 C 44 74 52 22 74 22 C 98 22 104 76 128 78\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 78 C 82 74 92 30 114 30 C 138 30 146 76 172 78\"/><path style=\"fill:none\" d=\"M16 92 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 M16 106 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0\"/></g></svg>",
+  "tema": [
+   "Kesehatan",
+   "Alam dan lingkungan"
+  ]
+ },
+ {
+  "no": 76,
+  "slug": "antibiotik-seleksi",
+  "judul": "Kenapa antibiotik tidak boleh diminum sembarangan, dan kenapa lamanya mengikuti resep dokter?",
+  "konsep": "Seleksi alam sebagai simulasi populasi stokastik",
+  "bidang": "Mikrobiologi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"24\" y=\"30\" width=\"36\" height=\"16\" rx=\"8\"/><rect x=\"44\" y=\"72\" width=\"36\" height=\"16\" rx=\"8\"/><rect x=\"86\" y=\"40\" width=\"36\" height=\"16\" rx=\"8\"/><path style=\"fill:none\" d=\"M30 24 l24 28 M54 24 l-24 28 M50 66 l24 28 M74 66 l-24 28\"/></g><g class=\"acc\"><rect x=\"136\" y=\"26\" width=\"40\" height=\"18\" rx=\"9\"/><rect x=\"118\" y=\"78\" width=\"40\" height=\"18\" rx=\"9\"/><rect x=\"146\" y=\"54\" width=\"40\" height=\"18\" rx=\"9\"/></g></svg>",
+  "tema": [
+   "Kesehatan"
+  ]
+ },
+ {
+  "no": 77,
+  "slug": "jadwal-obat-waktu-paruh",
+  "judul": "Kenapa obat diminum tiap 8 jam, bukan sekaligus tiga butir?",
+  "konsep": "Farmakokinetik: peluruhan eksponensial, waktu paruh, dan kadar tunak",
+  "bidang": "Farmakologi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M22 104 H184 M22 38 H184 M22 84 H184\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M22 104 V64 Q34 84 52 88 V48 Q66 72 86 76 V44 Q100 70 120 74 V43 Q134 69 154 73 V43 Q166 62 182 68\"/></g></svg>",
+  "tema": [
+   "Kesehatan"
+  ]
+ },
+ {
+  "no": 78,
+  "slug": "vape-kasus-kontrol",
+  "judul": "Bagaimana membuktikan vape berbahaya tanpa eksperimen pada manusia?",
+  "konsep": "Studi kasus-kontrol, odds ratio, dan variabel perancu",
+  "bidang": "Epidemiologi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"26\" y=\"70\" width=\"70\" height=\"16\" rx=\"8\"/><path style=\"fill:none\" d=\"M40 70 v16 M96 78 h12\"/></g><g class=\"acc\"><path d=\"M112 74 q10 -20 26 -12 q4 -22 26 -14 q20 4 14 24 q8 18 -14 18 h-40 q-16 0 -12 -16 z\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M30 104 h140\"/></g></svg>",
+  "tema": [
+   "Kesehatan"
+  ]
+ },
+ {
+  "no": 79,
+  "slug": "sepuluh-ribu-langkah",
+  "judul": "Apakah kita benar-benar harus jalan 10.000 langkah sehari?",
+  "konsep": "Kurva dosis-respons: manfaat yang naik lalu mendatar",
+  "bidang": "Kedokteran olahraga",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M24 104 H184 M24 104 V18\"/><path style=\"fill:none\" d=\"M130 18 V104\" stroke-dasharray=\"5 5\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M24 26 C 50 66 74 80 104 83 C 134 85 160 86 184 86\"/><circle cx=\"104\" cy=\"83\" r=\"6\"/></g></svg>",
+  "tema": [
+   "Kesehatan",
+   "HP dan foto",
+   "Olahraga dan hiburan"
+  ]
+ },
+ {
+  "no": 80,
+  "slug": "kopi-meta-analisis",
+  "judul": "Kenapa berita bilang kopi menyehatkan, lalu minggu depannya berbahaya?",
+  "konsep": "Meta-analisis dan forest plot",
+  "bidang": "Kedokteran berbasis bukti",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M100 14 V94\"/><path style=\"fill:none\" d=\"M52 24 H140 M66 40 H112 M84 56 H168 M58 72 H104\"/><rect x=\"90\" y=\"19\" width=\"10\" height=\"10\"/><rect x=\"84\" y=\"35\" width=\"10\" height=\"10\"/><rect x=\"120\" y=\"51\" width=\"10\" height=\"10\"/><rect x=\"76\" y=\"67\" width=\"10\" height=\"10\"/></g><g class=\"acc\"><path d=\"M72 98 L88 90 L104 98 L88 106 Z\"/></g></svg>",
+  "tema": [
+   "Kesehatan",
+   "Pendidikan dan sains"
+  ]
  }
 ]

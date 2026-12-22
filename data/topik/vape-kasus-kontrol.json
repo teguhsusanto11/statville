@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 78,
+ "judul": "Bagaimana membuktikan vape berbahaya tanpa eksperimen pada manusia?",
+ "bidang": "Epidemiologi",
+ "konsep": "Studi kasus-kontrol, odds ratio, dan variabel perancu",
+ "title": "Bagaimana membuktikan vape berbahaya tanpa eksperimen pada manusia?",
+ "desc": "Kenapa peneliti bisa menduga sebab-akibat hanya dari data pengamatan? Dijelaskan dengan studi kasus-kontrol, rasio odds, dan perancu.",
+ "sumber": "Doll, R., &amp; Hill, A. B. (1950). Smoking and carcinoma of the lung, BMJ. Blount, B. C., dkk. (2020). Vitamin E acetate in bronchoalveolar-lavage fluid associated with EVALI, New England Journal of Medicine. Glantz, S. A., dkk. (2024). Population-based disease odds for e-cigarettes and dual use versus cigarettes, NEJM Evidence. Hill, A. B. (1965). The environment and disease: association or causation? Populasi dan angka OR 1,4 di simulasi adalah pengandaian.",
+ "kerja": {
+  "hook": {
+   "h1": "Tidak ada yang boleh <span class=\"hl\">menyuruhmu menghirup racun.</span>",
+   "cerita": "<p>Cara terbaik menguji obat adalah mengundi: separuh orang minum obat, separuh lagi pil kosong. Untuk vape, bayangkan peneliti berkata kepada seribu remaja: \"Kalian terpilih untuk mengisap vape selama dua puluh tahun. Nanti kita lihat siapa yang sakit.\"</p>\n<p>Tentu tidak boleh. Lalu bagaimana peneliti bisa tahu sesuatu berbahaya, tanpa pernah menyuruh siapa pun mencobanya?</p>",
+   "hero_svg": "<g class=\"ink\"><circle cx=\"120\" cy=\"120\" r=\"24\"/><circle cx=\"190\" cy=\"120\" r=\"24\"/><circle cx=\"155\" cy=\"190\" r=\"24\"/><circle cx=\"85\" cy=\"190\" r=\"24\"/><circle cx=\"225\" cy=\"190\" r=\"24\"/></g><g class=\"acc\"><circle cx=\"360\" cy=\"120\" r=\"24\"/><circle cx=\"430\" cy=\"120\" r=\"24\"/><circle cx=\"395\" cy=\"190\" r=\"24\"/><circle cx=\"325\" cy=\"190\" r=\"24\"/><circle cx=\"465\" cy=\"190\" r=\"24\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M280 80 V240\" stroke-dasharray=\"7 7\"/><path style=\"fill:none\" d=\"M155 238 C 155 290 220 310 250 318 M395 238 C 395 290 340 310 310 318 M240 308 l12 10 l-14 6 M320 308 l-12 10 l14 6\"/></g><text x=\"155\" y=\"76\" class=\"hand\" text-anchor=\"middle\">sakit</text><text x=\"395\" y=\"76\" class=\"hand acc-t\" text-anchor=\"middle\">sehat</text><text x=\"280\" y=\"352\" class=\"hand\" text-anchor=\"middle\">\"apa kebiasaanmu dulu?\"</text>",
+   "hero_alt": "Sketsa: sekelompok orang sakit dan sekelompok orang sehat, keduanya ditanya tentang kebiasaan masa lalu",
+   "stats": [
+    [
+     "14 kali",
+     "Rasio odds merokok pada penderita kanker paru dibanding pasien lain, dalam penelitian tahun 1950.",
+     "Dihitung dari Doll &amp; Hill, 1950"
+    ],
+    [
+     "48 dari 51 vs 0 dari 99",
+     "Cairan paru yang mengandung vitamin E asetat: pasien cedera paru akibat vape, dibanding orang sehat.",
+     "Blount dkk., 2020"
+    ],
+    [
+     "3,26 → 1,53",
+     "Rasio odds vape di simulasi, sebelum dan sesudah kebiasaan merokok diperhitungkan.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana bekerja mundur dari penyakitnya?",
+   "lead": "Kalau tidak boleh membuat orang sakit, mulailah dari orang yang sudah sakit.",
+   "isi": "<h3>Detektif keracunan makanan</h3>\n<p>Dua puluh tamu pernikahan sakit perut. Detektif tidak menyuruh tamu lain mencicipi semua hidangan. Ia bertanya kepada yang sakit: tadi makan apa? Lalu ia bertanya hal yang sama kepada <b>tamu yang sehat</b>.</p>\n<p>Kalau 18 dari 20 yang sakit makan udang, sedangkan hanya 3 dari 20 yang sehat memakannya, udangnya mencurigakan. Tanpa bertanya kepada yang sehat, ia tidak tahu apa-apa. Barangkali semua orang di pesta itu makan udang.</p>\n<p>Inilah studi kasus-kontrol. Dengan cara ini Doll dan Hill pada 1950 menunjukkan kaitan rokok dengan kanker paru.</p>\n<p class=\"note\">Angka pengaruh vape di simulasi ini, yaitu 1,4, adalah pengandaian. Penelitian pada populasi umumnya menemukan rasio odds sekitar 1,2 sampai 1,5 untuk vape saja dibanding tidak memakai apa-apa, tergantung penyakitnya (Glantz dkk., 2024). Penelitian jangka panjangnya masih terbatas karena vape masih baru.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa harus ada pembanding?",
+     "t1"
+    ],
+    [
+     "Bagaimana mengubahnya menjadi angka?",
+     "t2"
+    ],
+    [
+     "Bagaimana kalau pelakunya rokok, bukan vape?",
+     "t3"
+    ],
+    [
+     "Kapan boleh menyebutnya sebab?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Tiga ribu yang sakit, tiga ribu yang sehat",
+   "lead": "Di kota simulasi, 300.000 orang hidup dengan kebiasaan masing-masing. Peneliti hanya datang dan bertanya.",
+   "langkah": [
+    {
+     "judul": "Tanya kedua kelompok",
+     "label": "Kasus dan kontrol",
+     "isi": "<p>Dari 3.000 orang yang sakit, 1.153 memakai vape. Dari 3.000 orang yang tidak sakit, hanya 482.</p>\n<p>Vape jauh lebih umum di antara yang sakit. Tetapi peneliti memilih sendiri 3.000 yang sakit dan 3.000 yang sehat, jadi ia <b>tidak bisa</b> berkata \"sekian persen pemakai vape akan sakit\".</p>",
+     "tanya": [
+      "lalu apa yang bisa dikatakan?",
+      "Perbandingannya. Untungnya ada satu ukuran yang tidak rusak walaupun kedua kelompok diambil dengan jumlah sesuka peneliti. Namanya rasio odds."
+     ]
+    },
+    {
+     "judul": "Bandingkan perbandingannya",
+     "label": "Rasio odds",
+     "isi": "<p>Di antara yang sakit: 1.153 memakai vape dan 1.847 tidak. Perbandingannya 0,62.</p>\n<p>Di antara yang sehat: 482 dan 2.518. Perbandingannya 0,19.</p>\n<p>Bagi keduanya: 0,62 / 0,19 = <b>3,26</b>. Kelihatannya vape membuat orang tiga kali lebih mungkin sakit. Judul beritanya sudah siap. Tunggu dulu.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Ada orang ketiga di ruangan",
+     "label": "Variabel perancu",
+     "isi": "<p>Di kota ini, 68% pemakai vape juga <b>merokok</b>. Di antara yang tidak memakai vape, hanya 22%. Rokok sendiri menaikkan risiko sampai enam kali.</p>\n<p>Jadi sebagian penyakit yang kita tuduhkan pada vape sebenarnya ulah rokok yang menumpang.</p>\n<p>Pisahkan ruangannya. Bandingkan pemakai vape yang tidak merokok dengan bukan pemakai vape yang juga tidak merokok. Lakukan hal yang sama pada perokok. Hasil gabungannya turun menjadi <b>1,53</b>, dekat dengan 1,4 yang kita tanam.</p>",
+     "tanya": [
+      "jadi vape aman?",
+      "Bukan itu artinya. Angka 1,53 masih di atas 1. Yang berubah adalah besarnya, dan sekarang kita tahu bagian mana yang milik vape."
+     ]
+    },
+    {
+     "judul": "Dari berkaitan menjadi menyebabkan",
+     "label": "Kumpulkan alasannya",
+     "isi": "<p>Satu penelitian pengamatan tidak cukup. Peneliti mengumpulkan beberapa petunjuk, seperti yang dirangkum Hill pada 1965:</p>\n<ul><li>hubungannya kuat dan muncul di banyak penelitian,</li><li>paparan datang <b>lebih dulu</b> daripada penyakitnya,</li><li>makin banyak paparan, makin besar risikonya,</li><li>ada penjelasan biologis yang masuk akal.</li></ul>\n<p>Pada wabah cedera paru akibat vape tahun 2019, petunjuknya datang dari laboratorium. Vitamin E asetat ditemukan di cairan paru 48 dari 51 pasien, dan tidak ada pada satu pun dari 99 orang sehat.</p>",
+     "tanya": null
+    }
+   ],
+   "perlu": "<p>Tanpa pengundian, kelompok yang kita bandingkan hampir selalu berbeda dalam banyak hal. Statistika menyediakan cara memisahkan perbedaan yang kita ketahui, dan memaksa kita jujur tentang yang tidak kita ketahui.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Peluang terjadi dibagi peluang tidak terjadi bernama odds. Faktor ketiga yang berkaitan dengan keduanya bernama perancu.",
+   "istilah": [
+    [
+     "Yang sakit",
+     "kasus",
+     "–"
+    ],
+    [
+     "Yang tidak sakit, untuk pembanding",
+     "kontrol",
+     "–"
+    ],
+    [
+     "Memakai banding tidak memakai",
+     "odds",
+     "a/b"
+    ],
+    [
+     "Odds kasus dibagi odds kontrol",
+     "rasio odds",
+     "OR"
+    ],
+    [
+     "Faktor ketiga yang menumpang",
+     "variabel perancu",
+     "–"
+    ],
+    [
+     "Dihitung per ruangan lalu digabung",
+     "Mantel-Haenszel",
+     "OR<sub>MH</sub>"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Rokok menunjuk ke dua arah",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink\"><rect x=\"250\" y=\"25\" width=\"140\" height=\"50\" rx=\"12\"/><rect x=\"60\" y=\"155\" width=\"140\" height=\"50\" rx=\"12\"/><rect x=\"440\" y=\"155\" width=\"140\" height=\"50\" rx=\"12\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M262 78 L166 148 M176 132 l-12 18 l20 -4 M378 78 L474 148 M464 132 l12 18 l-20 -4\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M206 180 H430 M418 172 l14 8 l-14 8\"/></g><text x=\"320\" y=\"57\" class=\"hand\" text-anchor=\"middle\">rokok</text><text x=\"130\" y=\"187\" class=\"hand\" text-anchor=\"middle\">vape</text><text x=\"510\" y=\"187\" class=\"hand\" text-anchor=\"middle\">sakit</text><text x=\"320\" y=\"170\" class=\"hand acc-t\" text-anchor=\"middle\">yang ingin diketahui</text><text x=\"140\" y=\"104\" class=\"hand sm\" text-anchor=\"middle\">sering bersamaan</text><text x=\"482\" y=\"108\" class=\"hand sm\" text-anchor=\"middle\">OR 6</text></svg>",
+     "ket": "Sebagian hubungan vape dan sakit mengalir lewat rokok. Memisahkan perokok dan bukan perokok menutup jalan memutar itu."
+    }
+   ],
+   "rumus": [
+    [
+     "Rasio odds",
+     "\\[ \\text{OR} = \\frac{a/b}{c/d} = \\frac{a\\,d}{b\\,c} = \\frac{1.153 \\times 2.518}{1.847 \\times 482} = 3{,}26 \\]",
+     "<p>a dan b adalah orang sakit yang memakai dan tidak memakai vape. c dan d adalah orang sehat yang memakai dan tidak. OR = 1 berarti tidak ada hubungan. Untuk data Doll dan Hill: (647 × 27) / (2 × 622) = <b>14,0</b>.</p>"
+    ],
+    [
+     "Pisahkan ruangannya",
+     "\\[ \\text{OR}_{\\text{bukan perokok}} = \\frac{78 \\times 1.980}{732 \\times 156} = 1{,}35 \\qquad \\text{OR}_{\\text{perokok}} = \\frac{1.075 \\times 538}{1.115 \\times 326} = 1{,}59 \\]",
+     "<p>Di dalam satu ruangan semua orang sama dalam hal merokok, jadi rokok tidak bisa lagi menjelaskan perbedaannya. Kedua hasilnya jauh di bawah 3,26.</p>"
+    ],
+    [
+     "Gabungkan kedua ruangan",
+     "\\[ \\text{OR}_{MH} = \\frac{\\sum a_i d_i / n_i}{\\sum b_i c_i / n_i} = \\frac{52{,}4 + 189{,}4}{38{,}8 + 119{,}0} = 1{,}53 \\]",
+     "<p>nᵢ adalah jumlah orang di ruangan itu: 2.946 bukan perokok dan 3.054 perokok. Angka 52,4 berasal dari 78 × 1.980 / 2.946. Pembagian dengan n membuat ruangan yang lebih besar lebih didengar.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Orang mengingat kebiasaannya dengan benar.",
+     "Yang sakit sering mengingat lebih teliti daripada yang sehat."
+    ],
+    [
+     "Kontrolnya berasal dari penduduk yang sama.",
+     "Kalau diambil dari pusat kebugaran, pembandingnya terlalu sehat."
+    ],
+    [
+     "Hanya rokok perancunya.",
+     "Usia, pekerjaan, polusi, dan lama merokok juga berperan."
+    ],
+    [
+     "Penyakitnya jarang.",
+     "Hanya kalau jarang, rasio odds mendekati berapa kali lipat risikonya."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Tentukan sendiri kenyataannya",
+   "lead": "Kamu menentukan pengaruh vape dan rokok yang sebenarnya. Demo ini menghitung apa yang akan terbaca kalau rokok diabaikan, tanpa undian, jadi angkanya sedikit berbeda dari sampel di kode Python.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"330\" aria-label=\"Rasio odds vape sebelum dan sesudah rokok dipisahkan\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Pengaruh vape yang sebenarnya (OR) <output id=\"vO\"></output><input type=\"range\" id=\"v\" min=\"10\" max=\"30\" value=\"14\" step=\"1\"></label><label>Pengaruh rokok (OR) <output id=\"rO\"></output><input type=\"range\" id=\"r\" min=\"1\" max=\"10\" value=\"6\" step=\"1\"></label><label>Perokok yang juga memakai vape <output id=\"pO\"></output><input type=\"range\" id=\"p\" min=\"8\" max=\"80\" value=\"40\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Atur pengaruh vape menjadi 1,0, artinya tidak berpengaruh sama sekali.",
+     "Berapa rasio odds yang terbaca kalau semua dicampur?",
+     "<p>2,11. Vape yang tidak bersalah kelihatan melipatduakan odds sakit.</p>\n<p><b>Artinya:</b> perancu bisa menciptakan hubungan dari ketiadaan.</p>"
+    ],
+    [
+     "Kembalikan ke 1,4. Turunkan perokok yang juga memakai vape dari 40% menjadi 8%.",
+     "Apa yang terjadi pada jarak kedua titik?",
+     "<p>Hilang. Keduanya 1,40.</p>\n<p><b>Artinya:</b> kalau pemakai vape dan bukan pemakai sama-sama jarang merokok, rokok tidak lagi mengacaukan hasilnya. Keadaan inilah yang diciptakan oleh pengundian.</p>"
+    ],
+    [
+     "Naikkan menjadi 80%.",
+     "Seberapa parah salahnya?",
+     "<p>Yang terbaca 4,97, padahal sebenarnya 1,40.</p>\n<p><b>Artinya:</b> makin erat dua kebiasaan itu menempel, makin menyesatkan angka kasarnya.</p>"
+    ],
+    [
+     "Kembalikan ke 40%, lalu turunkan pengaruh rokok menjadi 1.",
+     "Apakah kebiasaan yang bersamaan masih menjadi masalah?",
+     "<p>Tidak. Kedua titik kembali di 1,40.</p>\n<p><b>Artinya:</b> perancu harus punya dua kaki: berkaitan dengan vape <b>dan</b> memengaruhi penyakitnya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke pertanyaan awal. Tidak seorang pun perlu disuruh menghirup apa pun. Peneliti membandingkan yang sakit dengan yang sehat, menyingkirkan penjelasan lain satu per satu, lalu melihat apakah kecurigaannya masih berdiri. Belum adanya bukti jangka panjang juga tidak sama dengan bukti bahwa vape aman.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Mulai dari yang sakit",
+     "Lalu cari orang sehat dari penduduk yang sama."
+    ],
+    [
+     "Rasio odds membandingkan perbandingan",
+     "Angka 1 berarti tidak ada hubungan."
+    ],
+    [
+     "Perancu punya dua kaki",
+     "Berkaitan dengan paparan dan dengan penyakitnya."
+    ],
+    [
+     "Sebab butuh banyak petunjuk",
+     "Urutan waktu, dosis, pengulangan, dan penjelasan biologis."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🦐 Keracunan makanan",
+     "Hidangan apa yang dimakan oleh yang sakit."
+    ],
+    [
+     "🚗 Kecelakaan",
+     "Apakah pengemudinya memakai ponsel."
+    ],
+    [
+     "📱 Uninstall aplikasi",
+     "Membandingkan yang pergi dan yang bertahan."
+    ],
+    [
+     "🎒 Putus sekolah",
+     "Mencari faktor yang paling membedakan."
+    ],
+    [
+     "🏭 Barang cacat",
+     "Mesin dan shift mana yang sering muncul."
+    ],
+    [
+     "💻 Peretasan",
+     "Kebiasaan apa yang sama pada akun yang diretas."
+    ]
+   ],
+   "lakukan_judul": "Saat membaca \"X berkaitan dengan Y\"",
+   "lakukan": [
+    "Tanyakan: siapa pembandingnya?",
+    "Cari orang ketiga: apa lagi yang berbeda di antara kedua kelompok?",
+    "Lihat apakah beberapa penelitian dari tempat berbeda sepakat.",
+    "Kalau kamu ingin berhenti merokok atau memakai vape, puskesmas dan dokter bisa membantu."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Lacak <span class=\"hl\">pelaku yang sebenarnya</span> dengan Python",
+  "sub": "Kita buat kota berisi 300.000 orang, melakukan studi kasus-kontrol, lalu memisahkan perokok untuk melihat pengaruh vape yang sesungguhnya.",
+  "rencana": "Pengaruh vape kita tanam sebesar 1,4, jadi kita tahu jawaban yang seharusnya muncul.",
+  "sederhana": "Penelitian sungguhan mengendalikan banyak perancu sekaligus dengan regresi logistik, misalnya lewat <code>statsmodels</code>. Di sini rumusnya ditulis sendiri supaya kelihatan asal angkanya.",
+  "alat": [
+   [
+    "numpy",
+    "membuat kota dan mengambil sampel"
+   ],
+   [
+    "matplotlib",
+    "rasio odds dan rentangnya"
+   ]
+  ],
+  "data": "300.000 orang simulasi. 30% merokok. Vape dipakai 40% perokok dan 8% bukan perokok.",
+  "data_singkat": "300.000 orang simulasi, lalu 3.000 kasus dan 3.000 kontrol",
+  "ringkas": "Hitung OR dari data 1950, buat kotanya, ambil kasus dan kontrol, lalu pisahkan menurut kebiasaan merokok.",
+  "alur": [
+   "data 1950",
+   "buat kota",
+   "kasus-kontrol",
+   "pisahkan rokok"
+  ],
+  "asumsi": [
+   [
+    "Pengaruh vape OR 1,4 dan rokok OR 6.",
+    "Pengandaian, bukan hasil penelitian."
+   ],
+   [
+    "Merokok hanya ya atau tidak.",
+    "Padahal jumlah batang dan lamanya penting."
+   ],
+   [
+    "Semua orang menjawab jujur.",
+    "Tidak ada yang lupa atau malu."
+   ],
+   [
+    "Sampelnya diundi dari seluruh kota.",
+    "Tidak ada orang yang menolak ikut."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Hitung dari data 1950",
+    "isi": "<p>Satu fungsi pendek: kali silang lalu bagi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 14,0. Pada 1950 hampir semua pria di penelitian itu merokok, termasuk pembandingnya. Yang membedakan adalah sedikitnya bukan perokok di antara penderita kanker: 2 lawan 27.</p>",
+    "keluaran": "Kanker paru: 647 perokok, 2 bukan | pembanding: 622 perokok, 27 bukan\nOR = (647 x 27) / (2 x 622) = 14.0"
+   },
+   {
+    "tag": "s",
+    "judul": "Buat kotanya",
+    "isi": "<p><code>np.where</code> memberi peluang memakai vape yang berbeda untuk perokok dan bukan perokok. Di sinilah perancunya dibuat.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 68% pemakai vape juga merokok, dibanding 22% pada yang bukan pemakai.</p>",
+    "keluaran": "Sakit: 3223 dari 300000 | pengaruh vape yang ditanam: OR 1,4 | pengaruh rokok: OR 6\nPemakai vape yang juga merokok: 68% | bukan pemakai vape yang merokok: 22%"
+   },
+   {
+    "tag": "s",
+    "judul": "Lakukan studi kasus-kontrol",
+    "isi": "<p>Ambil 3.000 dari yang sakit dan 3.000 dari yang tidak, lalu hitung tabel 2 × 2.</p>",
+    "baca": "<p><b>Cara membacanya.</b> OR kasar 3,26 dengan rentang 2,89 sampai 3,68. Rentangnya sempit dan jauh dari 1,4. Sampel besar membuat jawaban yang salah terlihat meyakinkan.</p>",
+    "keluaran": "         | vape | tidak\nSakit    | 1153 | 1847\nTidak    |  482 | 2518\nOR kasar = 3.26, rentang 95% 2.89 sampai 3.68"
+   },
+   {
+    "tag": "s",
+    "judul": "Pisahkan perokok",
+    "isi": "<p>Pengulangan <code>for</code> membuat tabel terpisah untuk setiap ruangan, sambil menjumlahkan bagian atas dan bawah rumus Mantel-Haenszel.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 1,35 pada bukan perokok dan 1,59 pada perokok, digabung menjadi 1,53. Belum tepat 1,40 karena hanya sampel, tetapi rentang kedua ruangan mencakupnya.</p>",
+    "keluaran": "bukan perokok  |   78  732  156 1980 | OR 1.35, rentang 95% 1.02 sampai 1.80\nperokok        | 1075 1115  326  538 | OR 1.59, rentang 95% 1.35 sampai 1.87\nOR setelah rokok dikendalikan = 1.53 (yang ditanam 1.40)"
+   }
+  ],
+  "hasil": "<p>Setiap baris adalah satu cara menghitung. Kotak adalah rasio oddsnya, garis mendatar adalah rentang 95%.</p>\n<ul><li><b>Oranye, semua dicampur</b>: jauh di kanan, di atas 3.</li><li><b>Biru, dipisah menurut rokok</b>: keduanya bergeser ke kiri dan menyentuh garis hijau 1,4.</li><li>Garis untuk bukan perokok lebih panjang, karena pemakai vape yang tidak merokok hanya sedikit di antara yang sakit: 78 orang.</li></ul>",
+  "file": "statville_78_vape.py",
+  "keluaran_penuh": "Kanker paru: 647 perokok, 2 bukan | pembanding: 622 perokok, 27 bukan\nOR = (647 x 27) / (2 x 622) = 14.0\n\nSakit: 3223 dari 300000 | pengaruh vape yang ditanam: OR 1,4 | pengaruh rokok: OR 6\nPemakai vape yang juga merokok: 68% | bukan pemakai vape yang merokok: 22%\n\n         | vape | tidak\nSakit    | 1153 | 1847\nTidak    |  482 | 2518\nOR kasar = 3.26, rentang 95% 2.89 sampai 3.68\n\nbukan perokok  |   78  732  156 1980 | OR 1.35, rentang 95% 1.02 sampai 1.80\nperokok        | 1075 1115  326  538 | OR 1.59, rentang 95% 1.35 sampai 1.87\nOR setelah rokok dikendalikan = 1.53 (yang ditanam 1.40)",
+  "waktu": "0,6",
+  "grafik": "grafik/grafik_78.png"
+ }
+}
