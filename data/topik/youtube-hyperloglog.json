@@ -1,0 +1,338 @@
+{
+ "template": "standar",
+ "no": 48,
+ "judul": "Bagaimana YouTube menghitung jutaan penonton unik tanpa mencatat semua nama?",
+ "bidang": "Ilmu komputer",
+ "konsep": "HyperLogLog: menaksir dari kejadian yang langka",
+ "title": "Bagaimana YouTube menghitung jutaan penonton unik tanpa mencatat semua nama?",
+ "desc": "Bagaimana menghitung jutaan penonton berbeda dengan memori 2 KB? Dijelaskan dengan hash, kejadian langka, dan HyperLogLog.",
+ "sumber": "Flajolet, P., Fusy, É., Gandouet, O., &amp; Meunier, F. (2007). HyperLogLog: the analysis of a near-optimal cardinality estimation algorithm. Heule, S., Nunkesser, M., &amp; Hall, A. (2013). HyperLogLog in practice (Google). YouTube tidak menjelaskan cara persisnya menghitung penonton unik; halaman ini membahas metode yang umum dipakai untuk masalah seperti ini.",
+ "kerja": {
+  "hook": {
+   "h1": "1 juta penonton. Kamu menonton 5 kali. <span class=\"hl\">Dihitung berapa?</span>",
+   "cerita": "<p>Video kucing itu sudah kamu putar lima kali. Temanmu tiga kali. Di dasbor pembuatnya ada dua angka: jumlah tayangan, dan <b>penonton unik</b>. Lima putaranmu harus dihitung sebagai satu orang.</p>\n<p>Untuk tahu kamu sudah pernah menonton, mesin harus mengingatmu. Dan mengingat sejuta orang lain. Untuk setiap video. Dari miliaran video. Apakah daftarnya benar-benar disimpan?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"55\" y=\"100\" width=\"190\" height=\"120\" rx=\"16\"/><path d=\"M130 135 l45 25 l-45 25 z\"/></g><g class=\"ink thin\"><rect x=\"330\" y=\"60\" width=\"70\" height=\"250\"/><path style=\"fill:none\" d=\"M340 80 h50 M340 98 h50 M340 116 h50 M340 134 h50 M340 152 h50 M340 170 h50 M340 188 h50 M340 206 h50 M340 224 h50 M340 242 h50 M340 260 h50 M340 278 h50\"/></g><g class=\"acc\"><rect x=\"455\" y=\"280\" width=\"30\" height=\"30\" rx=\"4\"/></g><text x=\"365\" y=\"345\" class=\"hand sm\" text-anchor=\"middle\">daftar nama</text><text x=\"470\" y=\"345\" class=\"hand acc-t\" text-anchor=\"middle\">2 KB</text><text x=\"150\" y=\"260\" class=\"hand sm\" text-anchor=\"middle\">andi, budi, andi, citra, andi ...</text>",
+   "hero_alt": "Sketsa: layar video dengan tumpukan daftar nama yang tinggi di samping satu kotak kecil 2 KB",
+   "stats": [
+    [
+     "84 MB → 2 KB",
+     "Memori untuk mencatat sejuta nama dibanding memori HyperLogLog di simulasi.",
+     "Simulasi StatVille"
+    ],
+    [
+     "±2%",
+     "Kesalahan umum untuk menghitung lebih dari satu miliar benda berbeda dengan memori 1,5 KB.",
+     "Flajolet dkk., 2007"
+    ],
+    [
+     "2013",
+     "Tahun peneliti Google menerbitkan versi yang disempurnakan untuk dipakai di sistem mereka.",
+     "Heule dkk., 2013"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kenapa menghitung orang yang berbeda itu sulit?",
+   "lead": "Menghitung tayangan mudah: tambah satu setiap video diputar. Menghitung orang yang berbeda butuh ingatan.",
+   "isi": "<h3>Masalahnya ada di ingatan</h3>\n<p>Penjaga pintu bioskop dengan alat pencacah di tangan bisa menghitung berapa kali pintunya dilewati. Tapi kalau kamu bertanya, \"Berapa <b>orang berbeda</b> yang lewat?\", ia harus mengingat setiap wajah.</p>\n<p>Untuk satu video dengan sejuta penonton, daftar namanya butuh sekitar 84 MB di simulasi. Kelihatannya kecil. Kalikan dengan jutaan video, dengan hitungan per hari, per negara, dan per usia. Tiba-tiba menjadi masalah besar.</p>\n<p class=\"note\">YouTube tidak menjelaskan cara persisnya. Yang dibahas di sini adalah metode terkenal untuk masalah seperti ini, yang juga dipakai di banyak basis data.</p>",
+   "pertanyaan": [
+    [
+     "Bisakah menebak jumlah orang tanpa daftar?",
+     "t1"
+    ],
+    [
+     "Kenapa penonton yang sama tidak terhitung dua kali?",
+     "t2"
+    ],
+    [
+     "Bagaimana kalau kebetulan?",
+     "t3"
+    ],
+    [
+     "Seberapa meleset hasilnya?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Menebak dari satu cerita langka",
+   "lead": "Temanmu melempar koin seharian. Kamu ingin tahu berapa kali ia mencoba, tanpa ada catatan.",
+   "langkah": [
+    {
+     "judul": "Rekor membocorkan jumlah percobaan",
+     "label": "Gagasan dasarnya",
+     "isi": "<p>Kamu bertanya, \"Berapa kali gambar berturut-turut yang paling panjang?\" Ia menjawab, \"Dua.\" Mungkin ia hanya mencoba beberapa kali. Kalau jawabannya \"<b>sepuluh</b>\", ia pasti sudah mencoba lama sekali.</p>\n<p>Sepuluh gambar berturut-turut punya peluang 1 dari 1.024. Jadi tebakan yang masuk akal: ia mencoba sekitar seribu kali.</p>\n<p>Lihat apa yang terjadi. Kita menebak jumlah yang besar hanya dari <b>satu angka kecil</b>, yaitu rekornya.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Setiap orang punya koinnya sendiri",
+     "label": "Kenapa tidak dobel",
+     "isi": "<p>Ubah nama setiap penonton menjadi deretan 0 dan 1 yang tampak acak, dengan resep yang tetap. \"andi\" selalu menjadi 1100010011000101. Hari ini, besok, kapan pun.</p>\n<p>Deretan itu adalah lemparan koinnya. Kita hitung berapa angka 0 di depannya, lalu simpan rekor terpanjang.</p>\n<p>Kalau Andi menonton lagi, deretannya <b>sama persis</b>. Rekornya tidak mungkin berubah. Jadi lima putaran Andi tetap dihitung sebagai satu orang, tanpa kita perlu mengingat bahwa Andi pernah datang.</p>",
+     "tanya": [
+      "jadi namaku tidak disimpan?",
+      "Untuk hitungan ini tidak perlu. Yang tersisa hanya rekor angka nol, dan dari sana nama siapa pun tidak bisa dikembalikan. Tapi itu tidak berarti riwayat tontonanmu tidak disimpan untuk keperluan lain."
+     ]
+    },
+    {
+     "judul": "Banyak keranjang, satu keberuntungan tidak menipu",
+     "label": "Mengurangi kebetulan",
+     "isi": "<p>Ada masalah. Bisa saja penonton pertama kebetulan punya sepuluh angka nol di depan. Mesin akan mengira penontonnya seribu, padahal baru satu.</p>\n<p>Jalan keluarnya: bagi penonton ke <b>2.048 keranjang</b>. Setiap keranjang punya rekor sendiri. Lalu semua rekor dirata-ratakan. Satu keranjang yang beruntung tidak lagi bisa mengacaukan semuanya.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Tukar ketepatan dengan memori",
+     "label": "Hasilnya",
+     "isi": "<p>Setelah sejuta penonton, simulasi menebak 1.016.524. Meleset 1,7%. Memorinya hanya <b>2 KB</b>, sekitar seukuran satu paragraf tulisan ini.</p>\n<p>Bagi pembuat video, apakah penontonnya 1.000.000 atau 1.016.524 tidak mengubah keputusan apa pun. Kesalahan kecil itu ditukar dengan memori yang puluhan ribu kali lebih hemat.</p>",
+     "tanya": [
+      "kapan tidak boleh dipakai?",
+      "Kalau setiap satuan penting, misalnya jumlah suara pemilu atau saldo uang. Untuk itu harus dihitung satu per satu."
+     ]
+    }
+   ],
+   "perlu": "<p>Hitungan tepat menuntut ingatan yang tumbuh seiring jumlah penonton. Taksiran statistik menuntut ingatan yang tetap, berapa pun penontonnya. Ketika jumlahnya miliaran, perbedaan itulah yang menentukan apakah sesuatu bisa dibuat atau tidak.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Metode ini bernama HyperLogLog. Namanya datang dari log log n: untuk menyimpan rekor sampai miliaran, cukup angka yang sangat kecil.",
+   "istilah": [
+    [
+     "Banyak penonton berbeda",
+     "kardinalitas",
+     "n"
+    ],
+    [
+     "Resep nama menjadi 0 dan 1",
+     "fungsi hash",
+     "h(x)"
+    ],
+    [
+     "Rekor angka nol ditambah satu",
+     "isi register",
+     "M<sub>j</sub>"
+    ],
+    [
+     "Banyak keranjang",
+     "register",
+     "m"
+    ],
+    [
+     "Rata-rata yang tahan nilai ekstrem",
+     "rata-rata harmonik",
+     "–"
+    ],
+    [
+     "Besarnya meleset",
+     "galat baku",
+     "1,04/√m"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dari nama menjadi rekor",
+     "html": "<svg viewBox=\"0 0 640 220\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"70\" width=\"90\" height=\"44\" rx=\"10\"/><path style=\"fill:none\" d=\"M122 92 h40 M152 84 l10 8 l-10 8\"/><rect x=\"172\" y=\"70\" width=\"215\" height=\"44\" rx=\"10\"/><path style=\"fill:none\" d=\"M394 92 h40 M424 84 l10 8 l-10 8\"/></g><g class=\"acc\"><rect x=\"444\" y=\"70\" width=\"170\" height=\"44\" rx=\"10\"/></g><text x=\"70\" y=\"99\" class=\"hand\" text-anchor=\"middle\">budi</text><text x=\"280\" y=\"99\" class=\"hand\" text-anchor=\"middle\"><tspan class=\"acc-t\">000</tspan>1010010000010</text><text x=\"529\" y=\"99\" class=\"hand acc-t\" text-anchor=\"middle\">3 nol di depan</text><text x=\"142\" y=\"58\" class=\"hand sm\" text-anchor=\"middle\">hash</text><text x=\"320\" y=\"165\" class=\"hand sm\" text-anchor=\"middle\">simpan hanya kalau memecahkan rekor keranjangnya</text></svg>",
+     "ket": "Nama yang sama selalu menghasilkan deretan yang sama."
+    }
+   ],
+   "rumus": [
+    [
+     "Kelangkaan deretan nol",
+     "\\[ P(k \\text{ nol di depan}) = \\frac{1}{2^k} \\;\\Rightarrow\\; n \\approx 2^k \\]",
+     "<p>Tiga nol di depan muncul sekali dalam 8 orang. Rekor 10 nol berarti kira-kira 2¹⁰ = <b>1.024</b> orang.</p>"
+    ],
+    [
+     "Menggabungkan semua keranjang",
+     "\\[ \\hat{n} = \\alpha_m\\, m^2 \\left(\\sum_{j=1}^{m} 2^{-M_j}\\right)^{-1} \\]",
+     "<p>Ini rata-rata harmonik, yang tidak mudah tertarik satu nilai besar. Contoh kecil dengan 4 keranjang berisi 3, 4, 3, dan 5: jumlah 2<sup>−M</sup> adalah 0,34. Tanpa faktor koreksi hasilnya 16 / 0,34 ≈ 47. α adalah faktor koreksi, sekitar 0,72 untuk keranjang yang banyak.</p>"
+    ],
+    [
+     "Seberapa meleset",
+     "\\[ \\text{galat} \\approx \\frac{1{,}04}{\\sqrt{m}} \\]",
+     "<p>Untuk m = 2.048: 1,04 / 45,3 = <b>2,3%</b>. Kalau keranjangnya empat kali lebih banyak, melesetnya tinggal separuh.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Hash-nya benar-benar seperti acak.",
+     "Kalau resepnya buruk, rekornya menipu."
+    ],
+    [
+     "Satu akun sama dengan satu orang.",
+     "Orang dengan dua perangkat tanpa masuk akun bisa terhitung dua kali."
+    ],
+    [
+     "Kesalahan beberapa persen bisa diterima.",
+     "Tidak cocok untuk hitungan uang atau suara."
+    ],
+    [
+     "Hanya bisa bertambah.",
+     "Penonton yang sudah masuk tidak bisa dikurangi dari hitungan."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Hitung penonton dengan keranjang",
+   "lead": "Setiap kotak adalah satu keranjang, makin gelap makin panjang rekornya. Atur banyak penonton dan banyak keranjang.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"330\" aria-label=\"Rekor nol terpanjang di setiap keranjang\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Penonton unik sebenarnya <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"0\" max=\"6\" value=\"4\" step=\"1\"></label><label>Jumlah keranjang <output id=\"mO\"></output><input type=\"range\" id=\"m\" min=\"4\" max=\"14\" value=\"8\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Ulangi dengan penonton lain</button></div></div></div>",
+   "coba": [
+    [
+     "Pakai 1 juta penonton dengan 256 keranjang.",
+     "Hanya 192 byte memori. Seberapa jauh melesetnya?",
+     "<p>Taksirannya 1.023.191, meleset 2,3%. Secara teori, melesetnya biasanya sampai sekitar 6,5%.</p>\n<p><b>Artinya:</b> pesan singkat di HP-mu saja sering lebih besar daripada memori yang dipakai di sini.</p>"
+    ],
+    [
+     "Turunkan keranjangnya menjadi 16, lalu tekan \"Ulangi dengan penonton lain\" beberapa kali.",
+     "Dengan sedikit keranjang, apakah hasilnya konsisten?",
+     "<p>Tidak. Bisa meleset +9,5%, lalu −8,3%, lalu +0,2%.</p>\n<p><b>Artinya:</b> dengan sedikit keranjang, hasilnya bergantung pada keberuntungan. Kadang tepat, tapi kamu tidak tahu kapan.</p>"
+    ],
+    [
+     "Naikkan ke 2.048 keranjang. Lalu ubah penonton dari 1 juta ke 100 juta.",
+     "Penontonnya seratus kali lipat. Apakah melesetnya ikut membesar?",
+     "<p>Tidak. Untuk 100 juta penonton, taksirannya 99.562.266, meleset 0,4%.</p>\n<p><b>Artinya:</b> ketepatannya hanya bergantung pada banyaknya keranjang. Itulah sebabnya cara ini cocok untuk angka raksasa.</p>"
+    ],
+    [
+     "Naikkan lagi ke 16.384 keranjang.",
+     "Keranjangnya delapan kali lebih banyak. Apakah melesetnya delapan kali lebih kecil?",
+     "<p>Tidak. Secara teori turun dari 2,3% ke 0,8%, kira-kira hampir sepertiga, dengan memori 12 KB.</p>\n<p><b>Artinya:</b> ketepatan tambahan makin lama makin mahal, mengikuti akar banyaknya keranjang.</p>"
+    ]
+   ],
+   "refleksi": "<p>Jadi lima putaranmu tadi tidak perlu diingat. Nama yang sama menghasilkan lemparan koin yang sama, dan rekor yang sudah tercatat tidak bisa dipecahkan dua kali. Mesin itu tidak tahu kamu siapa. Ia hanya tahu bahwa ruangannya kira-kira sebanyak apa.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Yang langka membocorkan jumlah",
+     "Makin panjang rekornya, makin banyak yang mencoba."
+    ],
+    [
+     "Hash membuat pengulangan tidak berarti",
+     "Penonton yang sama tidak bisa mengubah rekor."
+    ],
+    [
+     "Banyak keranjang mengusir kebetulan",
+     "Rata-rata 2.048 rekor jauh lebih stabil daripada satu."
+    ],
+    [
+     "Sedikit salah, jauh lebih hemat",
+     "Meleset sekitar 2% ditukar dengan memori 2 KB."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🗄️ Basis data",
+     "Menghitung nilai berbeda tanpa membaca ulang semuanya."
+    ],
+    [
+     "🌐 Situs web",
+     "Menghitung pengunjung unik harian."
+    ],
+    [
+     "🛡️ Keamanan jaringan",
+     "Mendeteksi banyaknya alamat berbeda yang menyerang."
+    ],
+    [
+     "📣 Iklan",
+     "Menaksir jangkauan di beberapa situs sekaligus."
+    ],
+    [
+     "🧬 Genomika",
+     "Membandingkan keragaman potongan DNA."
+    ],
+    [
+     "🐟 Ekologi",
+     "Menaksir jumlah hewan tanpa menghitung satu per satu."
+    ]
+   ],
+   "lakukan_judul": "Membaca angka penonton dengan bijak",
+   "lakukan": [
+    "Bedakan tayangan dan penonton unik. Rasio keduanya menunjukkan berapa kali orang kembali.",
+    "Jangan khawatir kalau angka uniknya bergeser sedikit. Itu mungkin taksiran.",
+    "Bandingkan angka besar dalam persen, bukan selisih satuannya.",
+    "Saat butuh tahu \"kira-kira berapa\", tanyakan apakah hitungan tepat memang diperlukan."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Hitung <span class=\"hl\">1 juta penonton dengan 2 KB</span>",
+  "sub": "Kita tulis HyperLogLog dari nol, memutar video untuk sejuta penonton yang sebagian menonton berulang, lalu membandingkannya dengan daftar nama lengkap.",
+  "rencana": "Kita mulai dari hash, membuat 2.048 keranjang, lalu mencatat hasilnya di setiap tonggak: 100, 1.000, sampai 1 juta penonton.",
+  "sederhana": "Versi yang dipakai di basis data punya koreksi yang lebih halus dan memori yang lebih rapat. Gagasannya sama.",
+  "alat": [
+   [
+    "hashlib",
+    "mengubah nama menjadi deretan bit"
+   ],
+   [
+    "numpy",
+    "menyimpan keranjang"
+   ],
+   [
+    "matplotlib",
+    "grafik kesalahan"
+   ]
+  ],
+  "data": "1 juta penonton simulasi bernama user1 sampai user1000000, dengan tambahan 100.000 tontonan ulang.",
+  "data_singkat": "1 juta penonton simulasi dan 100.000 tontonan ulang",
+  "ringkas": "Tulis HyperLogLog dari nol dan bandingkan dengan mencatat semua nama.",
+  "alur": [
+   "nama",
+   "hash",
+   "pilih keranjang",
+   "simpan rekor",
+   "taksir"
+  ],
+  "asumsi": [
+   [
+    "Hash blake2b seperti acak.",
+    "Fungsi ini memang dirancang begitu."
+   ],
+   [
+    "2.048 keranjang.",
+    "Masing-masing satu byte supaya kodenya sederhana."
+   ],
+   [
+    "Koreksi untuk jumlah kecil.",
+    "Kalau banyak keranjang kosong, dipakai rumus lain."
+   ],
+   [
+    "Satu nama satu orang.",
+    "Tidak ada yang memakai dua akun."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Ubah nama menjadi lemparan koin",
+    "isi": "<p><code>blake2b</code> mengubah teks apa pun menjadi 64 angka 0 dan 1. Kita lihat 16 angka pertamanya dan menghitung nol di depan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> \"andi\" muncul dua kali dengan deretan yang sama persis. \"budi\" kebetulan punya tiga nol di depan.</p>",
+    "keluaran": "penonton   | 16 bit pertama   | nol di depan\nandi       | 1100010011000101 | 0\nbudi       | 0001010010000010 | 3\ncitra      | 1111101100101101 | 0\nandi       | 1100010011000101 | 0"
+   },
+   {
+    "tag": "s",
+    "judul": "Siapkan keranjang dan taksirannya",
+    "isi": "<p>Sebelas bit pertama memilih keranjang, sisanya dipakai untuk menghitung nol. <code>catat</code> hanya menyimpan kalau rekornya pecah.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Langkah ini hanya mendefinisikan fungsi, jadi belum ada keluaran. Perhatikan bahwa tidak ada satu baris pun yang menyimpan nama.</p>",
+    "keluaran": ""
+   },
+   {
+    "tag": "s",
+    "judul": "Putar video untuk sejuta penonton",
+    "isi": "<p>Setiap sepuluh penonton baru, satu penonton lama menonton lagi. Taksirannya diperiksa di beberapa tonggak.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Melesetnya antara 1,3% dan 3,8%, dari seratus sampai sejuta penonton. Tontonan ulang tidak menambah hitungan.</p>",
+    "keluaran": "Penonton unik | taksiran  | meleset\n          100 |        96 | -3.8%\n         1000 |      1013 | +1.3%\n        10000 |      9736 | -2.6%\n       100000 |     98574 | -1.4%\n      1000000 |   1016524 | +1.7%"
+   },
+   {
+    "tag": "s",
+    "judul": "Bandingkan memorinya",
+    "isi": "<p>Simpan semua nama dalam <code>set</code> Python, lalu ukur besarnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Daftar lengkap 84 MB dan hasilnya tepat. HyperLogLog 2 KB dengan meleset sekitar 2,3% menurut teori. Pilihannya bergantung pada kebutuhan.</p>",
+    "keluaran": "Daftar nama lengkap : 84 MB, hitungan pasti 1000000\nHyperLogLog         : 2 KB, meleset sekitar 2.3% menurut teori"
+   }
+  ],
+  "hasil": "<p>Garis biru adalah besarnya meleset seiring penonton bertambah, dan garis putus-putus adalah batas teorinya, sekitar 2,3% ke atas dan ke bawah.</p>\n<ul><li><b>Melesetnya tidak membesar</b> walaupun penontonnya bertambah ribuan kali lipat.</li><li><b>Garisnya berkelok pelan</b>, bukan melompat, karena satu penonton hanya bisa mengubah satu keranjang.</li><li><b>Sesekali bisa melewati batas</b>, karena batas itu menunjukkan besarnya meleset yang umum, bukan maksimal.</li></ul>",
+  "file": "statville_48_hyperloglog.py",
+  "keluaran_penuh": "penonton   | 16 bit pertama   | nol di depan\nandi       | 1100010011000101 | 0\nbudi       | 0001010010000010 | 3\ncitra      | 1111101100101101 | 0\nandi       | 1100010011000101 | 0\n\nPenonton unik | taksiran  | meleset\n          100 |        96 | -3.8%\n         1000 |      1013 | +1.3%\n        10000 |      9736 | -2.6%\n       100000 |     98574 | -1.4%\n      1000000 |   1016524 | +1.7%\n\nDaftar nama lengkap : 84 MB, hitungan pasti 1000000\nHyperLogLog         : 2 KB, meleset sekitar 2.3% menurut teori",
+  "waktu": "2,8",
+  "grafik": "grafik/grafik_48.png"
+ }
+}

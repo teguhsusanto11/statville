@@ -1,0 +1,339 @@
+{
+ "template": "standar",
+ "no": 46,
+ "judul": "Kenapa investasi \"pasti untung 10% per bulan\" itu mustahil?",
+ "bidang": "Ekonomi keuangan",
+ "konsep": "Random walk, volatilitas, dan diversifikasi",
+ "title": "Kenapa investasi \"pasti untung 10% per bulan\" itu mustahil?",
+ "desc": "Apa arti janji untung 10% per bulan kalau dihitung? Dijelaskan dengan bunga berbunga, random walk, dan sebaran hasil investasi.",
+ "sumber": "Bachelier, L. (1900). Théorie de la spéculation. Markowitz, H. (1952). Portfolio selection. Otoritas Jasa Keuangan dan Satgas PASTI, data kerugian masyarakat akibat investasi ilegal 2017–2025 (dikutip lewat Infobank). Harga saham di halaman ini simulasi. Halaman ini bukan saran investasi.",
+ "kerja": {
+  "hook": {
+   "h1": "\"Dijamin untung 10% tiap bulan.\" <span class=\"hl\">Coba dihitung.</span>",
+   "cerita": "<p>Pesan itu datang dari teman lama. Ada tangkapan layar saldo yang naik terus, ada testimoni, ada logo yang meyakinkan. \"Modal Rp10 juta, tiap bulan dapat Rp1 juta. Pasti. Aku sudah tiga bulan.\"</p>\n<p>Sepuluh persen terdengar tidak terlalu serakah. Diskon toko saja bisa lebih besar. Tapi kalau janji itu benar dan uangnya dibiarkan berputar selama sepuluh tahun, Rp10 juta tadi akan menjadi <b>Rp927 miliar</b>. Ada yang janggal di sini.</p>",
+   "hero_svg": "<g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 330 H510 M60 330 V60\"/><path style=\"fill:none\" d=\"M65 290 l25 -14 l20 18 l28 -30 l22 26 l26 -16 l24 28 l26 -40 l28 18 l24 -26 l30 22 l26 -30 l30 14 l26 -18 l34 10 l36 -20\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M65 290 C 220 280 360 220 480 65\" stroke-dasharray=\"10 8\"/></g><text x=\"330\" y=\"90\" class=\"hand acc-t\" text-anchor=\"middle\">janji: selalu naik</text><text x=\"380\" y=\"300\" class=\"hand sm\" text-anchor=\"middle\">pasar: naik turun</text>",
+   "hero_alt": "Sketsa: garis janji yang naik mulus dibandingkan garis harga pasar yang bergerigi",
+   "stats": [
+    [
+     "Rp142,22 T",
+     "Kerugian masyarakat akibat investasi ilegal, 2017 sampai kuartal III 2025.",
+     "Satgas PASTI, dikutip Infobank"
+    ],
+    [
+     "0",
+     "Dari 10.000 masa depan simulasi, yang untung 10% di setiap bulan selama setahun.",
+     "Simulasi StatVille"
+    ],
+    [
+     "43%",
+     "Peluang rugi setelah setahun, walaupun rata-ratanya untung 10%.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apa yang salah dengan kata \"pasti\"?",
+   "lead": "Untung besar itu mungkin. Untung kecil yang aman juga ada. Yang tidak ada adalah besar dan pasti sekaligus.",
+   "isi": "<h3>Uji janji dengan kalkulator</h3>\n<p>Sepuluh persen per bulan, kalau hasilnya ikut diputar, bukan 120% setahun. Itu <b>214%</b>. Modalmu menjadi tiga kali lipat lebih setiap tahun.</p>\n<p>Kalau ada orang yang benar-benar bisa melakukannya, ia tidak perlu mengajakmu. Cukup pinjam Rp10 juta dari bank, tunggu sepuluh tahun, dan ia termasuk orang kaya raya. Kenapa ia repot-repot mencari modal di grup keluarga?</p>\n<p class=\"note\">Halaman ini menjelaskan cara kerja ketidakpastian, bukan saran membeli atau menjual apa pun. Untuk memeriksa izin suatu penawaran, tanyakan langsung ke OJK.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa harga naik turun?",
+     "t1"
+    ],
+    [
+     "Seberapa lebar kemungkinan hasilnya?",
+     "t2"
+    ],
+    [
+     "Kenapa untung tiap bulan hampir mustahil?",
+     "t3"
+    ],
+    [
+     "Bagaimana mengurangi risikonya?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Berjalan sambil terdorong angin",
+   "lead": "Bayangkan seseorang berjalan di pantai saat angin kencang.",
+   "langkah": [
+    {
+     "judul": "Setiap hari satu dorongan",
+     "label": "Gerak harga",
+     "isi": "<p>Ia ingin berjalan ke utara. Setiap langkah membawanya sedikit ke sana. Tapi angin mendorongnya ke kiri atau kanan, kadang mundur, dengan arah yang tidak bisa ditebak.</p>\n<p>Harga saham mirip itu. Ada kecenderungan kecil untuk naik karena perusahaannya bekerja. Tapi setiap hari ada kabar baru yang tidak diduga siapa pun. Dalam sehari, <b>anginnya jauh lebih besar daripada langkahnya</b>.</p>",
+     "tanya": [
+      "kenapa kabarnya tidak bisa ditebak?",
+      "Kalau semua orang tahu harga akan naik besok, mereka membelinya hari ini, dan harganya naik hari ini juga. Yang tersisa untuk besok hanya yang belum diketahui."
+     ]
+    },
+    {
+     "judul": "Satu orang, sepuluh ribu masa depan",
+     "label": "Sebaran hasil",
+     "isi": "<p>Kita tidak bisa tahu masa depan mana yang akan terjadi. Tapi kita bisa menyimulasikan banyak sekali.</p>\n<p>Ambil saham yang rata-rata untung 10% <b>setahun</b>, bukan sebulan. Mainkan 10.000 kali. Sebagian besar hasilnya jatuh di antara rugi 41% dan untung 87%. Di 43% masa depan, kamu rugi.</p>\n<p>Jadi \"rata-rata untung 10%\" dan \"hampir separuh kemungkinan rugi\" bisa sama-sama benar.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Untung dua belas kali berturut-turut",
+     "label": "Menguji janji",
+     "isi": "<p>Seberapa sering saham itu untung 10% atau lebih dalam satu bulan? Sekitar 15%. Cukup sering! Teman yang menunjukkan bulan bagusnya mungkin tidak berbohong.</p>\n<p>Tapi janjinya <b>setiap</b> bulan. Itu seperti melempar dadu dan harus mendapat angka enam dua belas kali berturut-turut. Dari 10.000 masa depan, yang mencapai enam bulan saja hanya 0,42%. Yang mencapai dua belas: tidak ada.</p>",
+     "tanya": [
+      "tapi temanku benar-benar sudah dibayar tiga bulan",
+      "Skema tipuan memang membayar di awal, memakai uang orang yang baru bergabung. Itu yang membuatnya dipercaya, dan ia runtuh ketika orang baru habis."
+     ]
+    },
+    {
+     "judul": "Banyak angin saling meniadakan",
+     "label": "Mengurangi risiko",
+     "isi": "<p>Kalau modalmu dibagi ke 10 saham, kabar buruk di satu perusahaan bisa ditutup kabar baik di perusahaan lain. Di simulasi, peluang rugi lebih dari 20% turun dari 18% ke 5%.</p>\n<p>Rata-rata untungnya tetap 10%. Yang mengecil adalah goyangannya. Tapi ia tidak pernah menjadi nol, karena ada angin yang mengenai semua orang sekaligus, seperti krisis.</p>",
+     "tanya": null
+    }
+   ],
+   "perlu": "<p>Kita mudah terpikat satu cerita sukses, karena yang rugi jarang bercerita. Dengan melihat seluruh kemungkinan sekaligus, kita bisa menilai janji tanpa perlu menebak apakah orangnya jujur. Cukup bertanya: seberapa mungkin angka ini?</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Jalan yang terdorong angin bernama random walk. Seberapa kencang anginnya disebut volatilitas.",
+   "istilah": [
+    [
+     "Untung atau rugi satu periode",
+     "imbal hasil (return)",
+     "r"
+    ],
+    [
+     "Kecenderungan naik",
+     "imbal hasil harapan",
+     "μ"
+    ],
+    [
+     "Seberapa kencang goyangannya",
+     "volatilitas",
+     "σ"
+    ],
+    [
+     "Langkah acak yang bertumpuk",
+     "random walk",
+     "–"
+    ],
+    [
+     "Untung yang ikut diputar",
+     "bunga berbunga",
+     "(1+r)<sup>n</sup>"
+    ],
+    [
+     "Membagi modal",
+     "diversifikasi",
+     "n"
+    ],
+    [
+     "Gerak bersama antar saham",
+     "korelasi",
+     "ρ"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Makin jauh ke depan, makin lebar kemungkinannya",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 200 H600 M60 200 V30\"/><path style=\"fill:none\" d=\"M60 130 C 180 85 380 50 590 30 M60 130 C 180 160 380 178 590 185\"/><path style=\"fill:none\" d=\"M60 130 l30 -14 l24 18 l28 -20 l30 26 l26 -30 l32 14 l28 -26 l30 34 l30 -12 l32 -24 l30 20 l34 -30 l32 18 l34 -22 l34 12 l36 -16\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M60 130 L590 98\"/></g><text x=\"585\" y=\"122\" class=\"hand sm acc-t\" text-anchor=\"end\">rata-rata: naik pelan</text><text x=\"250\" y=\"25\" class=\"hand sm\" text-anchor=\"middle\">95% kemungkinan ada di dalam corong</text><text x=\"600\" y=\"225\" class=\"hand sm\" text-anchor=\"end\">setahun</text></svg>",
+     "ket": "Garis bergerigi hanyalah satu dari ribuan jalan yang mungkin."
+    }
+   ],
+   "rumus": [
+    [
+     "Bunga berbunga",
+     "\\[ M_n = M_0 (1 + r)^n \\]",
+     "<p>Dengan r = 10% per bulan selama 12 bulan: 10 × 1,1¹² = <b>Rp31 juta</b>. Selama 120 bulan: 10 × 1,1¹²⁰ = <b>Rp927 miliar</b>.</p>"
+    ],
+    [
+     "Random walk harga",
+     "\\[ P_t = P_{t-1}(1 + \\mu + \\sigma z_t) \\]",
+     "<p>Setiap hari harga berubah sebesar kecenderungan kecil μ ditambah goyangan acak σz. Untuk saham contoh, μ sekitar 0,04% per hari, sedangkan σ sekitar 1,9%. Goyangannya hampir <b>lima puluh kali</b> lebih besar.</p>"
+    ],
+    [
+     "Volatilitas setelah dibagi",
+     "\\[ \\sigma_{\\text{gabungan}} = \\sigma\\sqrt{\\rho + \\frac{1-\\rho}{n}} \\]",
+     "<p>Untuk σ = 30%, ρ = 0,3, dan 10 saham: 30% × √(0,3 + 0,07) = <b>18%</b>. Sebanyak apa pun sahamnya, ia tidak akan turun di bawah 30% × √0,3 = 16%. Itulah angin yang mengenai semua orang.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Goyangannya berbentuk lonceng.",
+     "Pasar sungguhan lebih liar. Kejatuhan besar lebih sering terjadi daripada di simulasi ini."
+    ],
+    [
+     "Volatilitasnya tetap.",
+     "Kenyataannya ada masa tenang dan masa badai."
+    ],
+    [
+     "Tanpa biaya dan pajak.",
+     "Keduanya mengurangi hasil."
+    ],
+    [
+     "Rata-rata 10% hanyalah anggapan.",
+     "Tidak ada yang menjamin angka itu untuk masa depan."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Mainkan 3.000 masa depan",
+   "lead": "Garis putus-putus oranye adalah janji 10% per bulan. Garis biru adalah kemungkinan yang sebenarnya.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"360\" aria-label=\"Sembilan puluh kemungkinan masa depan investasi\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Rata-rata keuntungan setahun <output id=\"mO\"></output><input type=\"range\" id=\"m\" min=\"-10\" max=\"40\" value=\"10\" step=\"1\"></label><label>Volatilitas setahun <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"0\" max=\"80\" value=\"30\" step=\"1\"></label><label>Modal disebar ke <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"1\" max=\"20\" value=\"1\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Pakai pengaturan awal: rata-rata 10% setahun, volatilitas 30%, 1 saham.",
+     "Dari 3.000 masa depan, berapa yang untung 10% di setiap bulan?",
+     "<p>Nol. Dan 41% di antaranya rugi setelah setahun, padahal rata-ratanya untung.</p>\n<p><b>Artinya:</b> rata-rata positif tidak melindungimu dari hasil buruk dalam satu tahun tertentu.</p>"
+    ],
+    [
+     "Naikkan jumlah saham dari 1 ke 10.",
+     "Apa yang berubah: rata-ratanya, atau lebarnya?",
+     "<p>Lebarnya. Kemungkinannya menyempit dari −40% sampai 94%, menjadi −24% sampai 54%.</p>\n<p><b>Artinya:</b> membagi modal mengurangi hari terburuk, sekaligus mengurangi hari terbaik.</p>"
+    ],
+    [
+     "Turunkan volatilitas ke 0%.",
+     "Seperti apa investasi yang benar-benar pasti?",
+     "<p>Garisnya lurus: 10% setahun, tanpa kejutan.</p>\n<p><b>Artinya:</b> kalau ada yang benar-benar pasti, garisnya memang mulus, tapi hasilnya kecil. Di dunia nyata, simpanan yang aman memberi bunga jauh di bawah 10% per bulan.</p>"
+    ],
+    [
+     "Naikkan rata-rata ke 40% setahun, jauh di atas saham pada umumnya.",
+     "Dengan saham luar biasa seperti itu, apakah janjinya bisa tercapai?",
+     "<p>Tetap nol dari 3.000.</p>\n<p><b>Artinya:</b> masalahnya bukan pada pintarnya memilih saham. Yang mustahil adalah hasil besar tanpa satu bulan pun yang buruk.</p>"
+    ]
+   ],
+   "refleksi": "<p>Sekarang baca lagi pesan dari teman lama itu. Kamu tidak perlu membuktikan bahwa ia berbohong, dan mungkin ia sendiri korbannya. Cukup katakan: tidak ada yang bisa menjanjikan angka ini. Kalau ada tulisan \"pasti\" dan \"besar\" dalam satu kalimat, itu saja sudah jawaban.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "10% per bulan bukan angka kecil",
+     "Setahun menjadi 214%, sepuluh tahun mengubah Rp10 juta menjadi Rp927 miliar."
+    ],
+    [
+     "Harga adalah langkah acak",
+     "Dalam jangka pendek goyangannya jauh lebih besar daripada arahnya."
+    ],
+    [
+     "Lihat sebarannya, bukan hanya rata-ratanya",
+     "Rata-rata untung 10% tetap menyimpan peluang rugi 43%."
+    ],
+    [
+     "Risiko bisa dikurangi, tidak dihapus",
+     "Membagi modal mengecilkan goyangan, tapi badai bersama tetap ada."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🛡️ Asuransi",
+     "Menghitung cadangan untuk tahun yang buruk."
+    ],
+    [
+     "🏗️ Proyek",
+     "Menyusun anggaran dengan rentang, bukan satu angka."
+    ],
+    [
+     "🌾 Pertanian",
+     "Menanam beberapa jenis supaya gagal panen tidak total."
+    ],
+    [
+     "🧪 Fisika",
+     "Gerak butiran debu di air juga random walk."
+    ],
+    [
+     "⚡ Energi",
+     "Menggabungkan surya dan angin supaya listriknya stabil."
+    ],
+    [
+     "🎮 Gim",
+     "Memeriksa apakah keberuntungan pemain masih wajar."
+    ]
+   ],
+   "lakukan_judul": "Sebelum mentransfer satu rupiah pun",
+   "lakukan": [
+    "Hitung janjinya untuk setahun dan sepuluh tahun. Kalau hasilnya tidak masuk akal, berhenti di sana.",
+    "Periksa izinnya langsung di OJK, bukan dari tautan yang dikirim penawarnya.",
+    "Curigai kata \"pasti\", batas waktu mendesak, dan bonus untuk mengajak orang.",
+    "Kalau keluargamu sudah terlanjur ikut, jangan mempermalukan mereka. Ajak menghitung bersama."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Simulasikan <span class=\"hl\">10.000 masa depan</span> investasi",
+  "sub": "Kita hitung arti janji 10% per bulan, lalu menjalankan 10.000 kemungkinan harga saham selama setahun untuk melihat apakah janji itu pernah tercapai.",
+  "rencana": "Kita mulai dari kalkulator sederhana, lanjut ke simulasi harga harian, lalu membandingkan satu saham dengan sepuluh saham.",
+  "sederhana": "Pasar sungguhan punya krisis, berita, dan biaya. Goyangan di simulasi ini lebih jinak daripada kenyataan.",
+  "alat": [
+   [
+    "numpy",
+    "simulasi harga harian"
+   ],
+   [
+    "matplotlib",
+    "grafik jalan dan sebaran"
+   ]
+  ],
+  "data": "10.000 masa depan simulasi, masing-masing 252 hari bursa. Anggapannya: rata-rata naik 10% setahun, volatilitas 30%, dan saham bergerak sebagian bersama-sama.",
+  "data_singkat": "10.000 masa depan simulasi untuk satu dan sepuluh saham",
+  "ringkas": "Hitung arti janjinya, simulasikan 10.000 masa depan, lalu cari yang memenuhi janji itu.",
+  "alur": [
+   "hitung janji",
+   "langkah acak harian",
+   "10.000 masa depan",
+   "cek 12 bulan",
+   "bagi modal"
+  ],
+  "asumsi": [
+   [
+    "Rata-rata naik 10% setahun.",
+    "Anggapan, bukan ramalan."
+   ],
+   [
+    "Volatilitas 30%.",
+    "Wajar untuk satu saham, dan bisa lebih tinggi."
+   ],
+   [
+    "Korelasi antar saham 0,3.",
+    "Saat krisis biasanya naik mendekati 1."
+   ],
+   [
+    "Tanpa biaya.",
+    "Pajak dan komisi tidak dihitung."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Hitung janjinya",
+    "isi": "<p>Pangkatkan 1,1 dengan jumlah bulannya. Tidak perlu simulasi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Setahun Rp31 juta, lima tahun Rp3 miliar, sepuluh tahun Rp927 miliar. Janji ini sudah runtuh di langkah pertama.</p>",
+    "keluaran": "Modal Rp10 juta dengan 10% per bulan, tanpa pernah gagal:\n   1 tahun: Rp31 juta\n   2 tahun: Rp98 juta\n   5 tahun: Rp3 045 juta\n  10 tahun: Rp927 091 juta"
+   },
+   {
+    "tag": "s",
+    "judul": "Jalankan 10.000 masa depan",
+    "isi": "<p>Setiap hari harga bergerak sedikit ke atas ditambah dorongan acak. <code>cumprod</code> mengalikan semua perubahan harian.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-ratanya +10%, tapi nilai tengahnya hanya +5%. Beberapa masa depan yang sangat beruntung menarik rata-ratanya ke atas. Peluang ruginya 43%.</p>",
+    "keluaran": "Setelah setahun: rata-rata +10%, tengah +5%\n95% masa depan ada di antara -41% dan +87%\nPeluang rugi: 43%"
+   },
+   {
+    "tag": "s",
+    "judul": "Cari yang memenuhi janji",
+    "isi": "<p>Potong setahun menjadi 12 bulan, lalu hitung berapa bulan yang untung 10% atau lebih.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Satu bulan bagus itu biasa: 85% masa depan mengalaminya. Enam bulan hanya 0,42%. Dua belas bulan: tidak satu pun dari 10.000.</p>",
+    "keluaran": "Peluang untung 10% di satu bulan tertentu: 15%\n  minimal  1 dari 12 bulan: 84.78%\n  minimal  3 dari 12 bulan: 24.80%\n  minimal  6 dari 12 bulan: 0.42%\n  minimal 12 dari 12 bulan: 0.00%"
+   },
+   {
+    "tag": "s",
+    "judul": "Sebar modalnya",
+    "isi": "<p>Ulangi dengan modal dibagi rata ke 10 saham yang bergerak sebagian bersama.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-ratanya sama. Simpangannya turun dari 33% ke 20%, dan peluang rugi lebih dari 20% turun dari 18% ke 5%.</p>",
+    "keluaran": "Modal di  | rata-rata | simpangan | peluang rugi | peluang rugi > 20%\n1 saham   |       10% |       33% |          43% | 18%\n10 saham  |       10% |       20% |          32% | 5%"
+   }
+  ],
+  "hasil": "<p>Gambar kiri: 60 masa depan dan garis janji.</p>\n<ul><li><b>Garis oranye putus-putus</b> terbang meninggalkan semuanya. Tidak ada garis biru yang mengikutinya dengan mulus.</li><li><b>Garis biru</b> melebar seperti corong. Makin lama, makin tidak pasti.</li></ul>\n<p>Gambar kanan: sebaran hasil setahun. <b>Sepuluh saham</b> menghasilkan bukit yang lebih ramping daripada satu saham, dengan puncak yang lebih dekat ke nilai tengah. Ujung kirinya, yaitu kerugian besar, jauh berkurang.</p>",
+  "file": "statville_46_investasi.py",
+  "keluaran_penuh": "Modal Rp10 juta dengan 10% per bulan, tanpa pernah gagal:\n   1 tahun: Rp31 juta\n   2 tahun: Rp98 juta\n   5 tahun: Rp3 045 juta\n  10 tahun: Rp927 091 juta\n\nSetelah setahun: rata-rata +10%, tengah +5%\n95% masa depan ada di antara -41% dan +87%\nPeluang rugi: 43%\n\nPeluang untung 10% di satu bulan tertentu: 15%\n  minimal  1 dari 12 bulan: 84.78%\n  minimal  3 dari 12 bulan: 24.80%\n  minimal  6 dari 12 bulan: 0.42%\n  minimal 12 dari 12 bulan: 0.00%\n\nModal di  | rata-rata | simpangan | peluang rugi | peluang rugi > 20%\n1 saham   |       10% |       33% |          43% | 18%\n10 saham  |       10% |       20% |          32% | 5%",
+  "waktu": "1,5",
+  "grafik": "grafik/grafik_46.png"
+ }
+}

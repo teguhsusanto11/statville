@@ -31,5 +31,24 @@
   }
   const hand = (x, t, px, py, col = "#3A3A3A", size = 18, align = "left") => { x.font = `700 ${size}px Caveat, cursive`; x.fillStyle = col; x.textAlign = align; x.fillText(t, px, py); };
   const fontsReady = fn => { fn(); if (document.fonts) document.fonts.ready.then(fn); };
-  window.SV = { $, $$, fmt, pct, esc, gauss, clamp, axes, hand, fontsReady };
+  /* angka acak berbenih: hasil demo sama setiap kali halaman dibuka */
+  function rng(seed) {
+    let a = seed >>> 0;
+    const u = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    u.n = () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+    u.i = n => Math.floor(u() * n);
+    return u;
+  }
+  /* hubungkan penggeser: {id: v => teks}; nilai terbaru dikirim ke gambar(v) */
+  function geser(def, gambar) {
+    const ids = Object.keys(def);
+    const jalan = () => { const v = {}; ids.forEach(i => { v[i] = +$("#" + i).value; $("#" + i + "O").textContent = def[i](v[i]); }); gambar(v); };
+    ids.forEach(i => $("#" + i).addEventListener("input", jalan));
+    fontsReady(jalan); return jalan;
+  }
+  /* kotak angka: [[nilai, keterangan, warna]] */
+  const kv = (isi, el = "#dK") => { $(el).innerHTML = isi.map(([n, t, c]) => `<div><b class="${c || ""}">${n}</b><span>${t}</span></div>`).join(""); };
+  /* tombol pilihan .seg; memanggil fn(nilai) */
+  function seg(el, fn) { $$(el + " button").forEach(b => b.addEventListener("click", () => { $$(el + " button").forEach(x => x.classList.toggle("on", x === b)); fn(b.dataset.v); })); }
+  window.SV = { $, $$, fmt, pct, esc, gauss, clamp, axes, hand, fontsReady, rng, geser, kv, seg };
 })();

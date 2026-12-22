@@ -1,0 +1,334 @@
+{
+ "template": "standar",
+ "no": 43,
+ "judul": "Kenapa media sosial bikin kita makin terkotak-kotak?",
+ "bidang": "Psikologi sosial",
+ "konsep": "Model opini berbasis agen (bounded confidence)",
+ "title": "Kenapa media sosial bikin kita makin terkotak-kotak?",
+ "desc": "Bagaimana echo chamber terbentuk walau tidak ada yang berniat? Dijelaskan dengan simulasi opini 500 orang dan feed yang disaring.",
+ "sumber": "Hegselmann, R., &amp; Krause, U. (2002). Opinion dynamics and bounded confidence. Cinelli, M., dkk. (2021). The echo chamber effect on social media. PNAS 118. Orang dan opini di halaman ini simulasi; rumus feed tiap platform dirahasiakan.",
+ "kerja": {
+  "hook": {
+   "h1": "Semua orang di feed-ku setuju. <span class=\"hl\">Kenapa hasilnya beda?</span>",
+   "cerita": "<p>Seminggu ini linimasamu penuh dengan orang yang berpendapat sama tentang sebuah film. Semua bilang jelek. Kamu yakin film itu gagal total. Lalu kamu membuka berita: film itu memecahkan rekor penonton.</p>\n<p>Siapa jutaan penonton itu? Kenapa tidak satu pun muncul di layarmu? Dan apakah ada yang sengaja menyembunyikan mereka darimu?</p>",
+   "hero_svg": "<g class=\"ink\"><circle cx=\"155\" cy=\"210\" r=\"115\"/></g><g class=\"acc\"><circle cx=\"410\" cy=\"210\" r=\"115\"/></g><g class=\"ink thin\"><circle cx=\"110\" cy=\"170\" r=\"14\"/><circle cx=\"190\" cy=\"160\" r=\"14\"/><circle cx=\"145\" cy=\"235\" r=\"14\"/><circle cx=\"205\" cy=\"250\" r=\"14\"/><path style=\"fill:none\" d=\"M123 171 h53 M120 180 l19 43 M185 173 l-33 50 M193 174 l9 62\"/><circle cx=\"370\" cy=\"165\" r=\"14\"/><circle cx=\"445\" cy=\"180\" r=\"14\"/><circle cx=\"385\" cy=\"250\" r=\"14\"/><circle cx=\"455\" cy=\"255\" r=\"14\"/><path style=\"fill:none\" d=\"M384 167 l47 10 M373 179 l9 57 M399 251 h42 M447 194 l6 47\"/></g><text x=\"155\" y=\"360\" class=\"hand\" text-anchor=\"middle\">\"semua setuju\"</text><text x=\"410\" y=\"360\" class=\"hand acc-t\" text-anchor=\"middle\">\"semua setuju\"</text>",
+   "hero_alt": "Sketsa: dua gelembung berisi kelompok orang yang saling terhubung tetapi terpisah satu sama lain",
+   "stats": [
+    [
+     ">100 juta",
+     "Konten yang diteliti Cinelli dkk. di beberapa media sosial tentang topik yang diperdebatkan.",
+     "Cinelli dkk., PNAS, 2021"
+    ],
+    [
+     "1 → 6",
+     "Jumlah kubu di simulasi, sebelum dan sesudah feed hanya menampilkan 50 opini yang paling mirip.",
+     "Simulasi StatVille"
+    ],
+    [
+     "2002",
+     "Tahun Hegselmann dan Krause menerbitkan model opini yang dipakai di halaman ini.",
+     "Hegselmann &amp; Krause, 2002"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apakah harus ada niat jahat supaya kita terpecah?",
+   "lead": "Banyak yang membayangkan ada tangan yang sengaja memecah belah. Mari lihat apa yang terjadi kalau semua orang berniat baik.",
+   "isi": "<h3>Dua kebiasaan yang wajar</h3>\n<p>Pertama, kita lebih mudah mendengarkan orang yang pendapatnya <b>tidak terlalu jauh</b> dari kita. Kalau bedanya sedikit, kita berpikir ulang. Kalau terlalu jauh, kita menutup telinga.</p>\n<p>Kedua, aplikasi ingin kita betah. Secara sederhana, ia menampilkan apa yang mungkin kita sukai, dan kita biasanya menyukai yang sejalan. Tidak ada satu pun dari keduanya yang jahat. Penelitian terhadap lebih dari 100 juta konten menemukan bahwa di Facebook dan Twitter, orang memang cenderung berkumpul dengan yang sependapat.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana pendapat berubah?",
+     "t1"
+    ],
+    [
+     "Kenapa bisa terbentuk kubu?",
+     "t2"
+    ],
+    [
+     "Apa peran feed?",
+     "t3"
+    ],
+    [
+     "Apakah selalu begitu di dunia nyata?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Sebuah ruangan berisi 500 orang",
+   "lead": "Mintalah mereka berdiri di sepanjang garis. Ujung kiri sangat tidak setuju, ujung kanan sangat setuju.",
+   "langkah": [
+    {
+     "judul": "Bergeser ke arah teman bicara",
+     "label": "Cara opini berubah",
+     "isi": "<p>Setiap hari, setiap orang mendengarkan orang-orang di dekatnya, lalu bergeser ke tengah-tengah mereka. Hanya itu aturannya.</p>\n<p>Kamu berdiri di 0,50. Orang yang kamu dengar ada di 0,35, 0,60, dan 0,75. Rata-rata mereka bersamamu adalah 0,55. Besok kamu berdiri di <b>0,55</b>. Tidak ada yang memaksamu.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Celah kecil menjadi jurang",
+     "label": "Lahirnya kubu",
+     "isi": "<p>Kalau setiap orang mau mendengar cukup jauh ke kiri dan kanan, semua pelan-pelan bertemu di tengah. Satu ruangan, satu kesepakatan.</p>\n<p>Kalau jangkauannya pendek, kelompok-kelompok kecil merapat di tempat masing-masing. Ruang di antara mereka mengosong. Setelah celahnya lebih lebar daripada jangkauan pendengaran, <b>tidak ada lagi yang saling mendengar</b>. Sejak itu, kubu tidak bisa bersatu kembali.</p>",
+     "tanya": [
+      "tapi mereka semua kan bergerak ke tengah?",
+      "Ke tengah kelompoknya sendiri, bukan ke tengah ruangan. Setiap langkah terasa seperti kompromi, padahal hasilnya perpisahan."
+     ]
+    },
+    {
+     "judul": "Feed memperpendek pendengaran",
+     "label": "Yang dilakukan saringan",
+     "isi": "<p>Sekarang ambil orang-orang yang <b>toleran</b>. Tanpa saringan mereka selalu bersatu. Lalu pasang feed yang hanya menampilkan 50 pendapat yang paling mirip dengan mereka.</p>\n<p>Orangnya sama, sifatnya sama. Tapi kali ini terbentuk <b>6 kubu</b>. Mereka mau mendengar yang berbeda. Hanya saja yang berbeda tidak pernah muncul di layar.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Model ini penyederhanaan",
+     "label": "Kejujuran",
+     "isi": "<p>Manusia sungguhan tidak hanya bergeser ke rata-rata. Kita punya keluarga, pengalaman, dan prinsip. Kadang melihat pendapat berlawanan justru membuat kita makin yakin pada pendapat sendiri.</p>\n<p>Para peneliti juga masih berdebat seberapa besar peran algoritma dibanding pilihan kita sendiri. Simulasi ini hanya menunjukkan satu hal: saringan <b>bisa</b> memecah orang, walaupun tidak ada yang berniat.</p>",
+     "tanya": [
+      "jadi salah siapa?",
+      "Sering kali bukan salah satu pihak. Ini hasil gabungan dari kebiasaan kecil banyak orang, yang diperkuat oleh saringan."
+     ]
+    }
+   ],
+   "perlu": "<p>Kita tidak bisa mengulang masyarakat sungguhan dengan dan tanpa feed untuk melihat bedanya. Dengan simulasi, kita bisa mengubah satu aturan saja dan menahan yang lain tetap sama, lalu melihat apa akibatnya.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Kebiasaan hanya mendengar yang dekat bernama bounded confidence, atau keterbukaan yang terbatas.",
+   "istilah": [
+    [
+     "Orang di simulasi",
+     "agen",
+     "i"
+    ],
+    [
+     "Letak pendapat",
+     "opini, dari 0 sampai 1",
+     "x<sub>i</sub>"
+    ],
+    [
+     "Sejauh mana mau mendengar",
+     "toleransi",
+     "ε (epsilon)"
+    ],
+    [
+     "Orang yang didengar",
+     "tetangga",
+     "N<sub>i</sub>"
+    ],
+    [
+     "Hanya menampilkan yang mirip",
+     "saringan feed",
+     "k"
+    ],
+    [
+     "Kelompok dengan opini yang menyatu",
+     "klaster (kubu)",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Yang di luar jangkauan tidak terdengar",
+     "html": "<svg viewBox=\"0 0 640 190\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M50 110 H600 M50 100 v20 M600 100 v20\"/><circle cx=\"242\" cy=\"110\" r=\"9\"/><circle cx=\"380\" cy=\"110\" r=\"9\"/><circle cx=\"462\" cy=\"110\" r=\"9\"/><circle cx=\"572\" cy=\"110\" r=\"9\"/></g><g class=\"acc\"><circle cx=\"325\" cy=\"110\" r=\"12\"/><path style=\"fill:none\" d=\"M160 72 H490 M160 64 v16 M490 64 v16\"/></g><text x=\"325\" y=\"52\" class=\"hand acc-t\" text-anchor=\"middle\">jangkauanku</text><text x=\"325\" y=\"150\" class=\"hand\" text-anchor=\"middle\">aku</text><text x=\"572\" y=\"150\" class=\"hand sm\" text-anchor=\"middle\">tidak terdengar</text><text x=\"50\" y=\"150\" class=\"hand sm\">tidak setuju</text></svg>",
+     "ket": "Pendapat paling kanan tidak ikut dihitung, sebanyak apa pun alasannya."
+    }
+   ],
+   "rumus": [
+    [
+     "Aturan bergeser",
+     "\\[ x_i(t+1) = \\frac{1}{|N_i|}\\sum_{j \\in N_i} x_j(t) \\]",
+     "<p>Opini besok adalah rata-rata opini semua yang didengar hari ini, termasuk diri sendiri. Contoh tadi: (0,50 + 0,35 + 0,60 + 0,75) / 4 = <b>0,55</b>.</p>"
+    ],
+    [
+     "Siapa yang didengar",
+     "\\[ N_i = \\{\\, j : |x_i - x_j| \\le \\varepsilon \\,\\} \\]",
+     "<p>Dengan ε = 0,30, orang di 0,50 mendengar dari 0,20 sampai 0,80. Orang di 0,95 tidak masuk hitungan.</p>"
+    ],
+    [
+     "Kalau ada feed",
+     "\\[ N_i^{\\text{feed}} = N_i \\cap \\{k \\text{ opini termirip}\\} \\]",
+     "<p>Feed menambah satu syarat lagi. Walaupun ada 300 orang dalam jangkauanmu, kalau k = 50, hanya 50 yang paling mirip yang sampai kepadamu.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Pendapat bisa ditulis sebagai satu angka.",
+     "Kenyataannya jauh lebih kaya, dan dua orang bisa setuju dengan alasan yang berlawanan."
+    ],
+    [
+     "Semua orang sama terbukanya.",
+     "Di dunia nyata toleransi tiap orang berbeda, dan berbeda pula untuk tiap topik."
+    ],
+    [
+     "Mendengar selalu mendekatkan.",
+     "Kadang pendapat berlawanan justru membuat orang menjauh."
+    ],
+    [
+     "Tidak ada kejadian dari luar.",
+     "Berita besar bisa menggeser semua orang sekaligus."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur seberapa terbuka mereka",
+   "lead": "Setiap garis adalah satu orang. Dari kiri ke kanan adalah hari-hari yang berlalu.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"360\" aria-label=\"Perubahan opini 300 orang\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Toleransi: beda opini yang masih mau didengar <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"3\" max=\"50\" value=\"30\" step=\"1\"></label><label>Yang ditampilkan feed <output id=\"fO\"></output><input type=\"range\" id=\"f\" min=\"10\" max=\"300\" value=\"300\" step=\"10\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Mulai dari toleransi 0,30 dan feed menampilkan semua orang. Turunkan toleransi ke 0,20, lalu 0,10.",
+     "Berapa kubu yang akan terbentuk?",
+     "<p>Dari 1 kubu menjadi 2, lalu 3. Di toleransi 0,05 menjadi 8.</p>\n<p><b>Artinya:</b> perpecahan tidak butuh kebencian. Cukup orang yang malas mendengar yang sedikit berbeda.</p>"
+    ],
+    [
+     "Kembalikan toleransi ke 0,30. Ubah feed menjadi 50 opini termirip.",
+     "Orangnya tetap toleran. Apakah mereka tetap bersatu?",
+     "<p>Tidak. Terbentuk 5 kubu, dan yang terbesar hanya 28%.</p>\n<p><b>Artinya:</b> saringan memberi akibat yang sama dengan sifat tidak toleran, padahal sifat orangnya tidak berubah.</p>"
+    ],
+    [
+     "Tetap dengan feed 50, naikkan toleransi ke 0,50.",
+     "Kalau orang dibuat jauh lebih terbuka, apakah feed-nya terkalahkan?",
+     "<p>Tidak juga. Tetap 5 kubu.</p>\n<p><b>Artinya:</b> niat baik saja tidak cukup kalau pendapat yang berbeda tidak pernah sampai. Yang harus berubah adalah apa yang ditampilkan.</p>"
+    ],
+    [
+     "Ubah feed ke 100, lalu perhatikan beberapa hari pertama.",
+     "Kapan perpecahan itu terjadi: pelan-pelan atau cepat?",
+     "<p>Cepat, dalam beberapa hari pertama. Setelah itu garisnya lurus dan tidak bergerak lagi. Hasilnya 2 kubu.</p>\n<p><b>Artinya:</b> lebih mudah mencegah celah daripada menutupnya. Setelah kubu terbentuk, tidak ada lagi yang mendengar dari seberang.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke film tadi. Tidak ada yang menyembunyikan jutaan penonton itu darimu. Mereka punya linimasa sendiri, dan di sana semua orang bilang filmnya bagus. Mereka mungkin juga heran kenapa ada yang tidak suka.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Terpecah tidak butuh niat jahat",
+     "Dua kebiasaan wajar sudah cukup: mendengar yang mirip, dan menampilkan yang disukai."
+    ],
+    [
+     "Setiap langkah terasa kompromi",
+     "Orang bergeser ke tengah kelompoknya, bukan ke tengah masyarakat."
+    ],
+    [
+     "Saringan meniru sifat tertutup",
+     "Orang yang toleran pun terpecah kalau yang berbeda tidak pernah terlihat."
+    ],
+    [
+     "Simulasi menunjukkan kemungkinan",
+     "Ia bukan bukti bahwa dunia nyata pasti begitu."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🗳️ Ilmu politik",
+     "Memahami terbentuknya kelompok pendukung."
+    ],
+    [
+     "🏘️ Tata kota",
+     "Model serupa menjelaskan pemisahan permukiman."
+    ],
+    [
+     "🦠 Epidemiologi",
+     "Mengikuti penularan dari orang ke orang."
+    ],
+    [
+     "📈 Pasar",
+     "Memahami bagaimana tren dan kepanikan menyebar."
+    ],
+    [
+     "🐦 Kawanan burung",
+     "Pola besar dari aturan kecil tiap burung."
+    ],
+    [
+     "🚗 Lalu lintas",
+     "Macet tanpa sebab yang muncul dari jarak antarmobil."
+    ]
+   ],
+   "lakukan_judul": "Melonggarkan saringanmu sendiri",
+   "lakukan": [
+    "Ikuti dua atau tiga akun yang sopan tetapi sering tidak sependapat denganmu.",
+    "Sesekali buka linimasa urut waktu, bukan yang disarankan.",
+    "Sebelum berkata \"semua orang juga bilang begitu\", ingat dari mana daftar orang itu berasal.",
+    "Saat berdebat, mulai dari hal yang masih kalian sepakati. Celah kecil lebih mudah dijembatani."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Simulasikan <span class=\"hl\">500 orang dan pendapatnya</span>",
+  "sub": "Kita buat 500 orang dengan pendapat acak, memberi mereka satu aturan sederhana, lalu melihat kubu terbentuk dengan sendirinya.",
+  "rencana": "Pertama kita ubah seberapa toleran orangnya. Lalu kita biarkan mereka tetap toleran dan memasang feed yang menyaring.",
+  "sederhana": "Platform sungguhan memakai ratusan sinyal, dan manusia tidak mengikuti rata-rata. Kita hanya menguji satu saringan: yang mirip ditampilkan lebih dulu.",
+  "alat": [
+   [
+    "numpy",
+    "menghitung jarak dan rata-rata opini"
+   ],
+   [
+    "matplotlib",
+    "menggambar jejak opini"
+   ]
+  ],
+  "data": "500 orang dengan opini awal acak merata antara 0 dan 1.",
+  "data_singkat": "500 orang simulasi dengan opini acak",
+  "ringkas": "Beri 500 orang aturan sederhana, ubah toleransi dan feed-nya, lalu hitung berapa kubu yang terbentuk.",
+  "alur": [
+   "opini acak",
+   "dengar yang mirip",
+   "bergeser",
+   "ulangi 60 hari",
+   "hitung kubu"
+  ],
+  "asumsi": [
+   [
+    "Opini awal merata.",
+    "Tidak ada kubu di hari pertama."
+   ],
+   [
+    "Semua bergeser bersamaan.",
+    "Setiap hari sekali."
+   ],
+   [
+    "Kubu minimal 10 orang.",
+    "Kelompok yang lebih kecil tidak dihitung."
+   ],
+   [
+    "Feed murni memilih yang termirip.",
+    "Tidak ada iklan, viral, atau pertemanan."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Beri opini awal",
+    "isi": "<p><code>rng.random(500)</code> membagikan angka antara 0 dan 1 secara merata.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Enam orang pertama ada di 0,65, 0,04, 0,02, 0,84, dan seterusnya. Belum ada kelompok apa pun.</p>",
+    "keluaran": "Opini 6 orang pertama: [0.65, 0.04, 0.02, 0.84, 0.59, 0.22]\nSebaran awal: paling kecil 0.00, tengah 0.49, paling besar 1.00"
+   },
+   {
+    "tag": "s",
+    "judul": "Tulis aturannya",
+    "isi": "<p>Fungsi <code>jalan</code> menghitung jarak semua pasangan, menentukan siapa yang didengar, lalu memindahkan setiap orang ke rata-ratanya. Kalau <code>feed</code> diisi, hanya beberapa yang termirip yang lolos.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Langkah ini belum mencetak apa-apa. Perhatikan bahwa tidak ada satu baris pun yang berisi perintah untuk berpisah.</p>",
+    "keluaran": ""
+   },
+   {
+    "tag": "s",
+    "judul": "Ubah toleransinya",
+    "isi": "<p>Jalankan 60 hari dengan empat tingkat toleransi, lalu hitung kelompok yang menyatu.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Toleransi 0,30 menghasilkan satu kubu di 0,49. Di 0,20 pecah menjadi dua: 290 orang dan 210 orang. Di 0,05 menjadi tujuh.</p>",
+    "keluaran": "Toleransi | jumlah kubu | (letak opini, jumlah orang)\n     0.30 |           1 | [(0.49, 500)]\n     0.20 |           2 | [(0.36, 290), (0.68, 210)]\n     0.10 |           4 | [(0.1, 92), (0.3, 95), (0.51, 157), (0.83, 150)]\n     0.05 |           7 | [(0.08, 85), (0.27, 96), (0.43, 57), (0.56, 102), (0.73, 49)] ..."
+   },
+   {
+    "tag": "s",
+    "judul": "Pasang feed pada orang yang toleran",
+    "isi": "<p>Toleransinya ditahan di 0,30. Yang berubah hanya berapa opini yang ditampilkan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dari 1 kubu menjadi 2, 3, 6, dan 10 saat feed makin sempit. Orangnya tidak pernah menjadi kurang toleran.</p>",
+    "keluaran": "Toleransi 0.30, feed menampilkan | jumlah kubu\n                     semua orang | 1\n              200 opini termirip | 2\n              100 opini termirip | 3\n               50 opini termirip | 6\n               25 opini termirip | 10"
+   }
+  ],
+  "hasil": "<p>Dua gambar, orang yang sama, sifat yang sama.</p>\n<ul><li><b>Kiri, tanpa saringan.</b> Semua garis bertemu di tengah dalam beberapa hari.</li><li><b>Kanan, feed 50 opini termirip.</b> Garis-garisnya mengumpul menjadi beberapa berkas yang sejajar dan tidak pernah bertemu lagi.</li></ul>\n<p>Perpecahannya terjadi di awal sekali. Setelah itu tidak ada yang berubah, karena di dalam setiap berkas semua orang sudah sependapat.</p>",
+  "file": "statville_43_echochamber.py",
+  "keluaran_penuh": "Opini 6 orang pertama: [0.65, 0.04, 0.02, 0.84, 0.59, 0.22]\nSebaran awal: paling kecil 0.00, tengah 0.49, paling besar 1.00\n\nToleransi | jumlah kubu | (letak opini, jumlah orang)\n     0.30 |           1 | [(0.49, 500)]\n     0.20 |           2 | [(0.36, 290), (0.68, 210)]\n     0.10 |           4 | [(0.1, 92), (0.3, 95), (0.51, 157), (0.83, 150)]\n     0.05 |           7 | [(0.08, 85), (0.27, 96), (0.43, 57), (0.56, 102), (0.73, 49)] ...\n\nToleransi 0.30, feed menampilkan | jumlah kubu\n                     semua orang | 1\n              200 opini termirip | 2\n              100 opini termirip | 3\n               50 opini termirip | 6\n               25 opini termirip | 10",
+  "waktu": "1,7",
+  "grafik": "grafik/grafik_43.png"
+ }
+}

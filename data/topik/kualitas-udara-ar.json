@@ -1,0 +1,343 @@
+{
+ "template": "standar",
+ "no": 49,
+ "judul": "Bagaimana aplikasi kualitas udara menebak polusi besok?",
+ "bidang": "Ilmu lingkungan",
+ "konsep": "Autoregresi: hari ini mewarisi kemarin",
+ "title": "Bagaimana aplikasi kualitas udara menebak polusi besok?",
+ "desc": "Bagaimana polusi besok bisa ditebak dari hari ini, dan kenapa ramalannya makin kabur? Dijelaskan dengan autokorelasi dan model autoregresi.",
+ "sumber": "World Health Organization (2021). WHO global air quality guidelines. Yule, G. U. (1927). On a method of investigating periodicities in disturbed series. Box, G. E. P., &amp; Jenkins, G. M. (1970). Time series analysis. Data PM2.5 di halaman ini simulasi. Untuk keputusan kesehatan, ikuti data resmi dan saran dokter.",
+ "kerja": {
+  "hook": {
+   "h1": "Hari ini langitnya abu-abu. <span class=\"hl\">Besok aman untuk lari pagi?</span>",
+   "cerita": "<p>Sudah tiga hari tenggorokanmu gatal. Gedung di kejauhan hilang di balik kabut kecokelatan. Kamu membuka aplikasi kualitas udara: merah. Lalu kamu melihat baris bawahnya: besok oranye, lusa kuning.</p>\n<p>Belum ada yang mengukur udara besok. Tidak ada alat yang bisa. Jadi angka besok itu datang dari mana, dan seberapa jauh ia boleh dipercaya?</p>",
+   "hero_svg": "<g class=\"ink\"><path style=\"fill:none\" d=\"M40 320 H520 M70 320 V180 h60 V320 M150 320 V130 h55 V320 M225 320 V210 h65 V320\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M85 200 h12 M85 225 h12 M108 200 h12 M108 225 h12 M165 155 h10 M165 180 h10 M185 155 h10 M185 180 h10\"/><rect x=\"370\" y=\"90\" width=\"110\" height=\"200\" rx=\"16\"/><path style=\"fill:none\" d=\"M385 165 h80 M385 205 h80 M385 245 h80\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M50 105 q25 -20 50 0 t50 0 t50 0 t50 0 M80 75 q25 -20 50 0 t50 0 t50 0\"/></g><text x=\"425\" y=\"145\" class=\"hand\" text-anchor=\"middle\">156</text><text x=\"425\" y=\"192\" class=\"hand sm\" text-anchor=\"middle\">besok: ?</text><text x=\"425\" y=\"232\" class=\"hand sm\" text-anchor=\"middle\">lusa: ?</text>",
+   "hero_alt": "Sketsa: gedung di balik kabut polusi dan layar HP yang menampilkan ramalan untuk besok",
+   "stats": [
+    [
+     "15 µg/m³",
+     "Batas PM2.5 rata-rata 24 jam menurut pedoman WHO. Batas tahunannya 5.",
+     "WHO, 2021"
+    ],
+    [
+     "0,64",
+     "Kemiripan polusi hari ini dan kemarin di data simulasi. Nilai 1 berarti sama persis polanya.",
+     "Simulasi StatVille"
+    ],
+    [
+     "1927",
+     "Tahun George Udny Yule memakai autoregresi untuk mempelajari bintik matahari.",
+     "Yule, 1927"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana menebak sesuatu yang belum terjadi?",
+   "lead": "Untungnya, udara punya ingatan. Asap kemarin tidak hilang begitu saja saat tengah malam.",
+   "isi": "<h3>Apa yang diukur</h3>\n<p>PM2.5 adalah butiran yang lebarnya kurang dari 2,5 mikrometer, kira-kira 30 kali lebih tipis daripada rambut. Karena kecil sekali, ia bisa masuk jauh ke dalam paru-paru. Satuannya mikrogram per meter kubik udara.</p>\n<p>Butiran ini datang dari kendaraan, pabrik, dan pembakaran. Ia pergi kalau terbawa angin atau jatuh bersama hujan. Kalau tidak ada angin dan tidak ada hujan, ia <b>menumpuk</b>.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa hari ini mirip dengan kemarin?",
+     "t1"
+    ],
+    [
+     "Bagaimana memasukkan hujan dan akhir pekan?",
+     "t2"
+    ],
+    [
+     "Kenapa ramalan minggu depan lebih kabur?",
+     "t3"
+    ],
+    [
+     "Seberapa baik tebakannya?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Bak mandi yang keran dan salurannya terbuka",
+   "lead": "Bayangkan udara kota sebagai bak mandi. Asap adalah airnya.",
+   "langkah": [
+    {
+     "judul": "Sebagian sisa kemarin masih ada",
+     "label": "Ingatan udara",
+     "isi": "<p>Setiap hari sebagian air keluar lewat saluran, dan sebagian baru masuk dari keran. Kalau kemarin baknya hampir penuh, hari ini kemungkinan besar masih tinggi.</p>\n<p>Misalnya setiap hari tersisa 70%, dan keran menambah 10,5. Kemarin 80, jadi hari ini 0,7 × 80 + 10,5 = <b>66,5</b>. Besoknya 57. Pelan-pelan ia turun menuju <b>35</b>, titik ketika air yang masuk sama dengan yang keluar.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Hujan dan akhir pekan mengubah kerannya",
+     "label": "Menambah petunjuk",
+     "isi": "<p>Kalau hujan turun, sebagian asap ikut jatuh. Kalau akhir pekan, lebih sedikit kendaraan yang lewat. Kedua hal ini bisa diketahui lebih dulu: kalender sudah pasti, dan hujan ada ramalannya.</p>\n<p>Komputer belajar besarnya pengaruh dari catatan lama. Di simulasi, ia menemukan hujan mengurangi sekitar 8,6 dan akhir pekan sekitar 6,9 mikrogram.</p>",
+     "tanya": [
+      "siapa yang memberi tahu angka itu?",
+      "Tidak ada. Model mencari angka yang membuat tebakannya paling dekat dengan 300 hari data. Kebetulan kita tahu jawaban aslinya, 8 dan 6, karena datanya kita buat sendiri."
+     ]
+    },
+    {
+     "judul": "Ingatannya memudar",
+     "label": "Kenapa makin kabur",
+     "isi": "<p>Untuk menebak besok, kita memakai data hari ini. Untuk menebak lusa, kita memakai tebakan besok. Kesalahan kecil di besok ikut terbawa, lalu ditambah kejutan yang baru.</p>\n<p>Setelah seminggu, pengaruh hari ini hampir habis. Ramalannya kembali ke <b>rata-rata biasa</b>, dengan rentang yang lebar. Model tidak menjadi bodoh. Ia jujur mengakui bahwa ia tidak tahu.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Menang tipis dari cara malas",
+     "label": "Menguji",
+     "isi": "<p>Cara paling malas adalah berkata \"besok sama seperti hari ini\". Di simulasi cara itu meleset 5,7. Selalu menyebut rata-rata meleset 7,4. Model kita meleset <b>4,5</b>.</p>\n<p>Lebih baik, tapi bukan sihir. Kebakaran lahan atau angin yang berbalik mendadak tetap bisa mengejutkannya.</p>",
+     "tanya": [
+      "kenapa harus dibandingkan dengan cara malas?",
+      "Karena angka 4,5 sendirian tidak berarti apa-apa. Model yang rumit baru berguna kalau mengalahkan yang gratis."
+     ]
+    }
+   ],
+   "perlu": "<p>Menunggu alat ukur berarti selalu terlambat. Orang dengan asma, sekolah, dan penyelenggara lari perlu tahu sehari sebelumnya. Model yang memakai ingatan data memberi tebakan yang masuk akal, sekaligus rentang yang jujur.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Kemiripan dengan masa lalunya sendiri disebut autokorelasi. Model yang memakainya disebut autoregresi, disingkat AR.",
+   "istilah": [
+    [
+     "Polusi hari ini",
+     "nilai deret waktu",
+     "y<sub>t</sub>"
+    ],
+    [
+     "Kemiripan dengan k hari lalu",
+     "autokorelasi",
+     "r<sub>k</sub>"
+    ],
+    [
+     "Porsi yang tersisa dari kemarin",
+     "koefisien autoregresi",
+     "φ (phi)"
+    ],
+    [
+     "Tambahan harian",
+     "konstanta",
+     "c"
+    ],
+    [
+     "Hujan dan akhir pekan",
+     "peubah luar (eksogen)",
+     "x"
+    ],
+    [
+     "Yang tidak bisa diduga",
+     "galat (kejutan)",
+     "ε"
+    ],
+    [
+     "Batas yang memuat 95% kemungkinan",
+     "interval prediksi",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Kembali ke rata-rata, dengan rentang yang melebar",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 205 H600 M60 205 V25\"/><path style=\"fill:none\" d=\"M75 90 l35 -18 l35 30 l35 -38 l35 -18\"/><path style=\"fill:none\" d=\"M60 150 H600\" stroke-dasharray=\"6 6\"/><path style=\"fill:none\" d=\"M215 46 C 270 40 400 62 595 85 M215 46 C 260 120 400 195 595 198\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M215 46 C 270 105 380 145 595 149\"/><circle cx=\"215\" cy=\"46\" r=\"7\"/></g><text x=\"215\" y=\"30\" class=\"hand sm\" text-anchor=\"middle\">hari ini</text><text x=\"430\" y=\"125\" class=\"hand acc-t\" text-anchor=\"middle\">ramalan</text><text x=\"125\" y=\"172\" class=\"hand sm\" text-anchor=\"middle\">rata-rata biasa</text><text x=\"600\" y=\"228\" class=\"hand sm\" text-anchor=\"end\">7 hari lagi</text></svg>",
+     "ket": "Makin jauh dari hari ini, makin kecil pengaruh hari ini."
+    }
+   ],
+   "rumus": [
+    [
+     "Model autoregresi",
+     "\\[ y_t = c + \\varphi\\, y_{t-1} + \\beta_1\\, \\text{akhir pekan}_t + \\beta_2\\, \\text{hujan}_t + \\varepsilon_t \\]",
+     "<p>Hasil latihannya: c = 16,3, φ = 0,62, akhir pekan −6,9, hujan −8,6. Kalau hari ini 40 dan besok hari kerja yang hujan: 16,3 + 24,8 − 8,6 = <b>32,5</b>.</p>"
+    ],
+    [
+     "Titik tenangnya",
+     "\\[ \\mu = \\frac{c}{1-\\varphi} \\]",
+     "<p>Dengan contoh bak mandi, c = 10,5 dan φ = 0,7: 10,5 / 0,3 = <b>35</b>. Ke sanalah semua ramalan jangka panjang menuju.</p>"
+    ],
+    [
+     "Ramalan h hari ke depan",
+     "\\[ \\hat{y}_{t+h} = \\mu + \\varphi^{h}(y_t - \\mu) \\]",
+     "<p>Dari 80 dengan φ = 0,7: besok 35 + 0,7 × 45 = <b>67</b>. Tujuh hari lagi 35 + 0,08 × 45 = <b>39</b>. Yang tersisa dari hari ini tinggal 8%.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Polanya tidak berubah.",
+     "Musim kemarau, kebijakan baru, atau kebakaran lahan bisa mengubah segalanya."
+    ],
+    [
+     "Pengaruhnya garis lurus.",
+     "Hujan lebat dan gerimis dianggap sama."
+    ],
+    [
+     "Ramalan hujannya benar.",
+     "Kalau ramalan hujan meleset, ramalan polusi ikut meleset."
+    ],
+    [
+     "Hanya satu tempat.",
+     "Asap kiriman dari kota tetangga tidak diketahui model ini."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Ramal tujuh hari ke depan",
+   "lead": "Garis biru adalah ramalan, daerah biru muda adalah rentang 95%. Rata-rata jangka panjangnya 35.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"340\" aria-label=\"Ramalan PM2.5 tujuh hari\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"hj\"><button type=\"button\" class=\"on\" data-v=\"0\">Besok kering</button><button type=\"button\" data-v=\"1\">Besok hujan</button></div></div><div class=\"ctrl col\"><label>PM2.5 hari ini <output id=\"hO\"></output><input type=\"range\" id=\"h\" min=\"5\" max=\"100\" value=\"80\" step=\"1\"></label><label>Seberapa kuat pengaruh kemarin (φ) <output id=\"pO\"></output><input type=\"range\" id=\"p\" min=\"0\" max=\"98\" value=\"70\" step=\"1\"></label><label>Kejutan harian yang tak terduga <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"1\" max=\"15\" value=\"5\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Mulai dari hari ini 80 dengan ingatan 0,70.",
+     "Udara buruk hari ini. Ke mana ramalannya pergi?",
+     "<p>Besok 67, tujuh hari lagi 39. Pelan-pelan kembali ke sekitar 35.</p>\n<p><b>Artinya:</b> hari yang ekstrem biasanya diikuti hari yang lebih biasa, tanpa perlu ada yang memperbaiki apa pun.</p>"
+    ],
+    [
+     "Ubah ingatan menjadi 0, lalu 0,98.",
+     "Kalau udara tidak punya ingatan, apa ramalan terbaik untuk besok?",
+     "<p>Dengan 0, ramalannya langsung 35, berapa pun nilai hari ini. Dengan 0,98, besok 79 dan seminggu lagi masih 74, tapi rentangnya melebar sampai 50 sampai 99.</p>\n<p><b>Artinya:</b> makin kuat ingatannya, makin berguna data hari ini, tapi kejutan juga lebih lama menempel.</p>"
+    ],
+    [
+     "Kembalikan ingatan ke 0,70, lalu naikkan kejutan harian ke 15.",
+     "Apakah ramalan tengahnya berubah?",
+     "<p>Tidak, tetap 67 untuk besok. Tapi rentangnya melebar dari 57–76 menjadi 37–96.</p>\n<p><b>Artinya:</b> dua kota bisa punya ramalan yang sama dengan keyakinan yang sangat berbeda. Angka tengah saja tidak cukup.</p>"
+    ],
+    [
+     "Kembalikan kejutan ke 5, lalu pilih \"Besok hujan\".",
+     "Berapa besar bantuan satu hari hujan, dan berapa lama terasa?",
+     "<p>Besok turun dari 67 menjadi 59. Tapi tujuh hari lagi hampir tidak ada bedanya, 38 dibanding 39.</p>\n<p><b>Artinya:</b> hujan membersihkan udara untuk sebentar. Selama sumber asapnya tetap, baknya akan terisi lagi.</p>"
+    ]
+   ],
+   "refleksi": "<p>Jadi, lari pagi besok atau tidak? Lihat angkanya, lalu lihat rentangnya. Kalau batas atasnya pun masih aman, silakan. Kalau rentangnya lebar, periksa lagi besok pagi, karena ramalan satu jam lebih baik daripada ramalan satu hari.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Udara punya ingatan",
+     "Sebagian polusi kemarin masih ada hari ini."
+    ],
+    [
+     "Autoregresi memakai ingatan itu",
+     "Hari ini sama dengan sebagian kemarin, ditambah yang baru."
+    ],
+    [
+     "Makin jauh, makin kabur",
+     "Ramalan jangka panjang kembali ke rata-rata dengan rentang yang lebar."
+    ],
+    [
+     "Bandingkan dengan cara malas",
+     "Model berguna kalau mengalahkan tebakan \"sama seperti hari ini\"."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "⚡ Beban listrik",
+     "Menebak pemakaian besok dari hari ini."
+    ],
+    [
+     "🛒 Penjualan",
+     "Menyiapkan stok untuk minggu depan."
+    ],
+    [
+     "🌊 Tinggi sungai",
+     "Memberi peringatan sebelum banjir."
+    ],
+    [
+     "🏥 Rumah sakit",
+     "Menebak jumlah pasien untuk mengatur jadwal."
+    ],
+    [
+     "💹 Inflasi",
+     "Menebak bulan depan dari bulan-bulan sebelumnya."
+    ],
+    [
+     "💬 Model bahasa",
+     "Juga autoregresif: kata berikutnya ditebak dari kata sebelumnya."
+    ]
+   ],
+   "lakukan_judul": "Memakai ramalan kualitas udara",
+   "lakukan": [
+    "Lihat rentang atau tingkat keyakinannya kalau tersedia, bukan hanya warnanya.",
+    "Percayai ramalan besok lebih daripada ramalan minggu depan.",
+    "Kalau merah, pindahkan olahraga ke dalam ruangan dan pakai masker yang menyaring partikel saat keluar.",
+    "Kalau kamu punya asma atau penyakit jantung, ikuti rencana dari doktermu."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Ramal <span class=\"hl\">polusi tujuh hari</span> dengan Python",
+  "sub": "Kita buat catatan PM2.5 selama setahun, mengukur ingatannya, melatih model autoregresi, lalu meramal seminggu ke depan.",
+  "rencana": "Kita juga akan membandingkannya dengan dua tebakan malas, supaya tahu apakah modelnya benar-benar berguna.",
+  "sederhana": "Aplikasi sungguhan menggabungkan banyak stasiun, satelit, dan model cuaca. Kita memakai satu stasiun dengan dua petunjuk tambahan.",
+  "alat": [
+   [
+    "statsmodels",
+    "model autoregresi"
+   ],
+   [
+    "numpy",
+    "membuat data simulasi"
+   ],
+   [
+    "matplotlib",
+    "grafik ramalan"
+   ]
+  ],
+  "data": "365 hari PM2.5 simulasi. Setiap hari mewarisi 70% dari kemarin, berkurang saat akhir pekan dan hujan, lalu ditambah kejutan acak.",
+  "data_singkat": "365 hari PM2.5 simulasi",
+  "ringkas": "Ukur ingatan polusi, latih model AR dengan 300 hari, lalu ramal tujuh hari berikutnya.",
+  "alur": [
+   "data harian",
+   "autokorelasi",
+   "latih 300 hari",
+   "ramal 7 hari",
+   "bandingkan"
+  ],
+  "asumsi": [
+   [
+    "Hujan besok sudah diketahui.",
+    "Di dunia nyata hanya ada ramalannya."
+   ],
+   [
+    "Peluang hujan 30% tiap hari.",
+    "Tidak ada musim kemarau dan musim hujan."
+   ],
+   [
+    "Kejutannya sama besar tiap hari.",
+    "Kebakaran lahan jauh lebih besar daripada ini."
+   ],
+   [
+    "Hanya satu hari ke belakang.",
+    "Model sungguhan bisa memakai lebih banyak."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat data setahun",
+    "isi": "<p>Baris <code>pm[t] = ...</code> adalah aturan bak mandi: 70% dari kemarin, ditambah 13, dikurangi saat akhir pekan dan hujan, ditambah kejutan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-ratanya 31, terendah 3, tertinggi 51. Lihat hari keenam yang turun dari 44 ke 20.</p>",
+    "keluaran": "PM2.5 tujuh hari pertama: [40, 46, 38, 44, 44, 20, 25]\nRata-rata 31, terendah 3, tertinggi 51 mikrogram/m3"
+   },
+   {
+    "tag": "s",
+    "judul": "Ukur ingatannya",
+    "isi": "<p>Geser data satu hari, dua hari, dan seterusnya, lalu hitung korelasinya dengan data asli.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Kemiripannya 0,64 untuk satu hari, 0,39 untuk dua hari, dan 0,19 untuk tiga hari. Di jarak 7 dan 14 hari masih ada sekitar 0,2, jejak dari pola akhir pekan.</p>",
+    "keluaran": "Jarak hari | korelasi\n         1 | 0.64\n         2 | 0.39\n         3 | 0.19\n         7 | 0.20\n        14 | 0.18"
+   },
+   {
+    "tag": "ml",
+    "judul": "Latih modelnya",
+    "isi": "<p><code>AutoReg</code> mencari angka yang paling cocok untuk 300 hari pertama. <code>exog</code> berisi dua petunjuk: akhir pekan dan hujan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pengaruh kemarin +0,62, akhir pekan −6,87, dan hujan −8,62. Dekat dengan angka yang dipakai untuk membuat data: 0,7, −6, dan −8.</p>",
+    "keluaran": "dasar            : +16.33\npengaruh kemarin : +0.62\nakhir pekan      : -6.87\nhujan            : -8.62"
+   },
+   {
+    "tag": "ml",
+    "judul": "Uji, lalu ramal seminggu",
+    "isi": "<p>Bandingkan dengan dua cara malas di 65 hari yang belum pernah dilihat. Lalu ramal tujuh hari berturut-turut.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Model meleset 4,5, cara \"sama seperti hari ini\" 5,7. Ketujuh nilai sebenarnya jatuh di dalam rentang 95%, walaupun hari ketiga meleset 8.</p>",
+    "keluaran": "Rata-rata meleset: model 4.5, 'besok sama dengan hari ini' 5.7, 'selalu rata-rata' 7.4\n\nHari ke | ramalan | rentang 95% | sebenarnya\n      1 |      25 |   15 -   34 | 26\n      2 |      31 |   21 -   42 | 30\n      3 |      27 |   16 -   38 | 19\n      4 |      24 |   13 -   36 | 27\n      5 |      31 |   20 -   43 | 32\n      6 |      27 |   16 -   39 | 24\n      7 |      26 |   15 -   38 | 24"
+   }
+  ],
+  "hasil": "<p>Garis biru tua adalah data 30 hari terakhir, garis biru adalah ramalannya.</p>\n<ul><li><b>Daerah biru muda melebar</b> di beberapa hari pertama, lalu lebarnya tetap. Artinya ketidakpastiannya sudah mencapai batas biasa.</li><li><b>Tanda silang oranye</b> adalah yang benar-benar terjadi. Semuanya masih di dalam daerah biru.</li><li><b>Naik turun kecil di ramalan</b> datang dari hujan dan akhir pekan, bukan dari data hari ini.</li></ul>",
+  "file": "statville_49_udara.py",
+  "keluaran_penuh": "PM2.5 tujuh hari pertama: [40, 46, 38, 44, 44, 20, 25]\nRata-rata 31, terendah 3, tertinggi 51 mikrogram/m3\n\nJarak hari | korelasi\n         1 | 0.64\n         2 | 0.39\n         3 | 0.19\n         7 | 0.20\n        14 | 0.18\ndasar            : +16.33\npengaruh kemarin : +0.62\nakhir pekan      : -6.87\nhujan            : -8.62\n\nRata-rata meleset: model 4.5, 'besok sama dengan hari ini' 5.7, 'selalu rata-rata' 7.4\n\nHari ke | ramalan | rentang 95% | sebenarnya\n      1 |      25 |   15 -   34 | 26\n      2 |      31 |   21 -   42 | 30\n      3 |      27 |   16 -   38 | 19\n      4 |      24 |   13 -   36 | 27\n      5 |      31 |   20 -   43 | 32\n      6 |      27 |   16 -   39 | 24\n      7 |      26 |   15 -   38 | 24",
+  "waktu": "1,7",
+  "grafik": "grafik/grafik_49.png"
+ }
+}

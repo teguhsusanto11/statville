@@ -1,0 +1,341 @@
+{
+ "template": "standar",
+ "no": 34,
+ "judul": "Bagaimana harga ribuan barang di toko online diringkas jadi satu angka inflasi?",
+ "bidang": "Ekonomi makro",
+ "konsep": "Angka indeks tertimbang (Laspeyres)",
+ "title": "Bagaimana harga ribuan barang di toko online diringkas jadi satu angka inflasi?",
+ "desc": "Kenapa cabai naik 50% tapi inflasi hanya sekitar 3%? Dijelaskan lewat keranjang belanja, bobot, dan indeks Laspeyres.",
+ "sumber": "BPS, Survei Biaya Hidup 2022 dan IHK tahun dasar 2022 = 100 (150 kabupaten/kota, 847 komoditas, porsi makanan 38,04%), diberitakan Media Indonesia, Desember 2023. Laspeyres, É. (1871). Porsi belanja dan kenaikan harga di simulasi adalah karangan dan bukan angka BPS.",
+ "kerja": {
+  "hook": {
+   "h1": "Cabai naik 50%. Kok inflasi <span class=\"hl\">cuma 3%</span>?",
+   "cerita": "<p>Bulan ini kamu belanja bahan sambal dan kaget: cabai yang dulu Rp40.000 sekarang Rp60.000 sekilo. Bawang ikut naik. Malamnya kamu membaca berita: \"Inflasi tahunan 3 persen.\"</p>\n<p>Tiga persen dari mana? Rasanya jauh sekali dari yang kamu alami di pasar. Apakah angkanya salah, atau ada yang belum kita pahami dari cara menghitungnya?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M90 170 h240 l-30 140 h-180 z\"/><path style=\"fill:none\" d=\"M130 170 q80 -130 160 0\"/></g><g class=\"ink thin\"><circle cx=\"150\" cy=\"215\" r=\"18\"/><circle cx=\"200\" cy=\"225\" r=\"26\"/><circle cx=\"262\" cy=\"212\" r=\"14\"/><rect x=\"140\" y=\"255\" width=\"54\" height=\"36\" rx=\"6\"/><rect x=\"210\" y=\"262\" width=\"70\" height=\"30\" rx=\"6\"/><path style=\"fill:none\" d=\"M345 240 h50\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M410 300 L500 150 M476 152 l26 -4 l4 26\"/></g><text x=\"455\" y=\"340\" class=\"hand acc-t\" text-anchor=\"middle\">satu angka</text><text x=\"210\" y=\"345\" class=\"hand sm\" text-anchor=\"middle\">ribuan harga</text>",
+   "hero_alt": "Sketsa: keranjang belanja berisi banyak barang yang diringkas menjadi satu panah naik",
+   "stats": [
+    [
+     "847",
+     "Barang dan jasa yang harganya dipantau untuk menghitung inflasi Indonesia, di 150 kabupaten/kota.",
+     "BPS, SBH 2022"
+    ],
+    [
+     "38%",
+     "Porsi belanja rumah tangga untuk makanan, menurut survei biaya hidup yang sama.",
+     "BPS, SBH 2022"
+    ],
+    [
+     "1871",
+     "Tahun Étienne Laspeyres mengusulkan cara menghitung indeks harga yang masih dipakai sampai sekarang.",
+     "Laspeyres, 1871"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana cara adil meringkas ribuan harga menjadi satu angka?",
+   "lead": "Harga cabai naik, harga pulsa turun, sewa rumah hampir tetap. Semuanya terjadi bersamaan. Kita butuh satu angka yang menggambarkan semuanya.",
+   "isi": "<h3>Kenapa tidak dirata-rata saja?</h3>\n<p>Itu ide pertama yang muncul. Jumlahkan semua kenaikan, lalu bagi dengan banyaknya barang. Masalahnya, cara itu menganggap cabai sama pentingnya dengan sewa rumah.</p>\n<p>Padahal coba lihat pengeluaranmu sebulan. Berapa untuk cabai? Mungkin beberapa puluh ribu. Berapa untuk sewa atau cicilan rumah? Bisa jutaan. Kalau sewa naik sedikit saja, dampaknya bisa lebih terasa daripada cabai naik separuh.</p>\n<p class=\"note\">Contoh harga dan porsi belanja di halaman ini karangan. Angka resmi dihitung BPS dari survei harga dan survei biaya hidup.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa cabai naik 50% tidak membuat inflasi 50%?",
+     "t2"
+    ],
+    [
+     "Barang apa saja yang dihitung?",
+     "t1"
+    ],
+    [
+     "Kenapa inflasi terasa lebih tinggi daripada beritanya?",
+     "t4"
+    ],
+    [
+     "Bagaimana rumusnya?",
+     "r1"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Isi keranjang, lalu beli lagi tahun depan",
+   "lead": "Lupakan dulu persen. Bayangkan kamu mendorong satu keranjang belanja.",
+   "langkah": [
+    {
+     "judul": "Buat satu keranjang yang mewakili",
+     "label": "Memilih isi",
+     "isi": "<p>Catat semua yang dibeli sebuah keluarga dalam sebulan: beras, sewa, bensin, pulsa, sabun, cabai. Masukkan ke satu keranjang, lengkap dengan <b>jumlahnya</b>. Dua puluh kilo beras, satu kilo cabai, satu bulan sewa.</p>\n<p>Total harganya, misalkan, Rp5.000.000. Keranjang inilah yang akan kita ikuti.</p>",
+     "tanya": [
+      "siapa yang menentukan isi keranjangnya?",
+      "Untuk angka resmi, BPS melakukan Survei Biaya Hidup. Ribuan rumah tangga mencatat belanjanya, lalu dari situ diketahui barang apa saja yang dibeli dan berapa porsinya."
+     ]
+    },
+    {
+     "judul": "Beli keranjang yang sama setahun kemudian",
+     "label": "Membandingkan",
+     "isi": "<p>Setahun kemudian, beli lagi <b>isi yang sama persis</b>. Cabainya tetap satu kilo, sewanya tetap satu bulan. Hanya harganya yang berubah.</p>\n<p>Cabai naik 50%, dari Rp100.000 menjadi Rp150.000. Keranjangmu bertambah Rp50.000. Dari total Rp5.000.000, itu hanya 1%.</p>\n<p>Jadi cabai yang naik 50% hanya menaikkan seluruh keranjang <b>1%</b>, karena cabai memang hanya 2% dari belanja.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Jumlahkan sumbangan setiap barang",
+     "label": "Dari banyak jadi satu",
+     "isi": "<p>Lakukan hal yang sama untuk semua barang. Beras naik 4% dan porsinya 12%, jadi sumbangannya sekitar 0,5%. Pulsa turun 3% dengan porsi 6%, sumbangannya minus 0,2%.</p>\n<p>Jumlahkan semuanya. Di simulasi bagian 2 hasilnya <b>3,2%</b>. Itulah angka inflasinya: seberapa banyak lebih mahal keranjang yang sama.</p>",
+     "tanya": [
+      "kalau dirata-rata biasa, hasilnya berapa?",
+      "Di simulasi yang sama hasilnya 5,2%. Lebih tinggi, karena cabai dan bawang dianggap sama pentingnya dengan sewa dan beras."
+     ]
+    },
+    {
+     "judul": "Keranjangmu mungkin berbeda",
+     "label": "Kenapa terasa lain",
+     "isi": "<p>Angka 3,2% itu untuk keranjang <b>rata-rata</b>. Pemilik warung sambal belanja cabai jauh lebih banyak, jadi baginya harga naik 10,8%. Anak kos yang jarang masak hanya merasakan 1,3%.</p>\n<p>Ketiganya tinggal di kota yang sama dan melihat harga yang sama. Yang berbeda adalah isi keranjangnya.</p>",
+     "tanya": [
+      "jadi angka resminya salah?",
+      "Tidak. Ia menjawab pertanyaan tentang rumah tangga secara umum, bukan tentang kamu. Selain itu, kita lebih ingat harga yang melonjak dan sering dibeli, dan jarang memperhatikan harga yang diam."
+     ]
+    }
+   ],
+   "perlu": "<p>Pemerintah, bank, perusahaan, dan pekerja sama-sama butuh satu angka untuk mengambil keputusan: berapa kenaikan upah, berapa suku bunga, apakah harga sedang terkendali. Ribuan harga tidak bisa dibicarakan satu per satu. Indeks tertimbang meringkasnya tanpa melupakan mana yang penting.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Keranjang yang isinya dibekukan itu adalah gagasan Laspeyres. Hasilnya disebut angka indeks.",
+   "istilah": [
+    [
+     "Keranjang belanja",
+     "paket komoditas",
+     "–"
+    ],
+    [
+     "Waktu keranjang pertama dibeli",
+     "tahun dasar",
+     "0"
+    ],
+    [
+     "Porsi belanja sebuah barang",
+     "bobot",
+     "w"
+    ],
+    [
+     "Harga sekarang dibagi harga dulu",
+     "relatif harga",
+     "p<sub>t</sub> / p<sub>0</sub>"
+    ],
+    [
+     "Harga keranjang, dengan awal = 100",
+     "indeks harga konsumen",
+     "IHK"
+    ],
+    [
+     "Kenaikan indeks",
+     "laju inflasi",
+     "%"
+    ],
+    [
+     "Sumbangan satu barang",
+     "andil inflasi",
+     "w × kenaikan"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Naik banyak belum tentu berpengaruh banyak",
+     "html": "<svg viewBox=\"0 0 640 230\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M40 190 H600\"/><rect x=\"70\" y=\"50\" width=\"22\" height=\"140\"/><rect x=\"250\" y=\"162\" width=\"130\" height=\"28\"/></g><g class=\"acc\"><rect x=\"470\" y=\"110\" width=\"40\" height=\"80\"/><rect x=\"540\" y=\"150\" width=\"40\" height=\"40\"/></g><text x=\"82\" y=\"38\" class=\"hand sm\" text-anchor=\"middle\">+50%</text><text x=\"82\" y=\"215\" class=\"hand sm\" text-anchor=\"middle\">cabai (2%)</text><text x=\"315\" y=\"150\" class=\"hand sm\" text-anchor=\"middle\">+4%</text><text x=\"315\" y=\"215\" class=\"hand sm\" text-anchor=\"middle\">beras (12%)</text><text x=\"490\" y=\"100\" class=\"hand sm acc-t\" text-anchor=\"middle\">1,0</text><text x=\"560\" y=\"140\" class=\"hand sm acc-t\" text-anchor=\"middle\">0,5</text><text x=\"525\" y=\"215\" class=\"hand sm\" text-anchor=\"middle\">andil keduanya</text></svg>",
+     "ket": "Tinggi kotak adalah kenaikan harga, lebarnya porsi belanja. Yang masuk ke inflasi adalah luasnya."
+    }
+   ],
+   "rumus": [
+    [
+     "Indeks Laspeyres",
+     "\\[ I_t = \\frac{\\sum_i p_{i,t}\\, q_{i,0}}{\\sum_i p_{i,0}\\, q_{i,0}} \\times 100 \\]",
+     "<p>p adalah harga, q adalah jumlah barang. Perhatikan q-nya selalu berindeks 0: jumlahnya <b>dibekukan</b> di tahun dasar. Jadi rumus ini hanya bertanya, berapa harga keranjang lama dengan harga sekarang?</p>"
+    ],
+    [
+     "Bentuk yang lebih mudah dihitung",
+     "\\[ I_t = 100 \\sum_i w_i\\, \\frac{p_{i,t}}{p_{i,0}} \\qquad \\text{inflasi} = \\sum_i w_i \\times \\text{kenaikan}_i \\]",
+     "<p>Kalau w adalah porsi belanja di tahun dasar, rumusnya menjadi rata-rata tertimbang. Contoh dua barang: cabai 0,02 × 50% = 1,0% dan beras 0,12 × 4% = 0,48%. Dari dua barang itu saja inflasinya sudah 1,48%.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Isi keranjang tidak berubah.",
+     "Kalau cabai mahal, orang mengurangi cabai. Laspeyres tidak melihat itu, jadi ia cenderung sedikit melebihkan kenaikan biaya hidup."
+    ],
+    [
+     "Kualitas barang tetap.",
+     "HP tahun ini lebih canggih dengan harga sama. Menghitungnya dengan adil butuh penyesuaian khusus."
+    ],
+    [
+     "Satu keranjang untuk semua.",
+     "Rumah tangga miskin membelanjakan porsi lebih besar untuk makanan, jadi merasakan inflasi yang berbeda."
+    ],
+    [
+     "Keranjang perlu diperbarui.",
+     "Karena kebiasaan berubah, BPS memperbarui tahun dasarnya secara berkala."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Ubah harga dan porsi belanjanya",
+   "lead": "Panjang batang adalah sumbangan setiap kelompok barang ke inflasi. Kelompok selain cabai dan beras kenaikannya dibuat tetap.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"336\" aria-label=\"Sumbangan setiap kelompok barang ke inflasi\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Kenaikan harga cabai setahun <output id=\"cnO\"></output><input type=\"range\" id=\"cn\" min=\"-20\" max=\"100\" value=\"50\" step=\"1\"></label><label>Porsi belanja untuk cabai <output id=\"cpO\"></output><input type=\"range\" id=\"cp\" min=\"0\" max=\"20\" value=\"2\" step=\"0.5\"></label><label>Kenaikan harga beras setahun <output id=\"bnO\"></output><input type=\"range\" id=\"bn\" min=\"-5\" max=\"30\" value=\"4\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Lihat keadaan awal: cabai naik 50% dengan porsi 2%.",
+     "Kelompok mana yang sumbangannya paling besar?",
+     "<p>Bukan cabai, tapi makanan lain, dengan 1,30 poin. Cabai menyumbang 1,00 poin dari inflasi 3,6%.</p>\n<p><b>Artinya:</b> barang yang naik paling tajam belum tentu paling berpengaruh.</p>"
+    ],
+    [
+     "Naikkan porsi cabai dari 2% ke 20%.",
+     "Harga tidak berubah sama sekali. Apakah inflasinya berubah?",
+     "<p>Naik dari 3,6% ke 12,1%.</p>\n<p><b>Artinya:</b> inilah yang dirasakan pemilik warung sambal. Harganya sama, tapi keranjangnya berbeda.</p>"
+    ],
+    [
+     "Kembalikan porsi ke 2%, lalu buat kenaikan cabai 0% dan kenaikan beras 15%.",
+     "Beras hanya naik 15%, jauh di bawah 50%. Mana yang lebih berat bagi inflasi?",
+     "<p>Inflasinya 3,9%, lebih tinggi daripada saat cabai naik 50%.</p>\n<p><b>Artinya:</b> beras porsinya enam kali cabai, sehingga kenaikan kecil pun terasa. Karena itu harga beras dijaga ketat.</p>"
+    ],
+    [
+     "Kembalikan cabai naik 50%, tapi buat porsinya 0%.",
+     "Apa yang terjadi pada rata-rata biasa dan pada inflasi tertimbang?",
+     "<p>Inflasi tertimbang turun ke 2,6%, sedangkan rata-rata biasa tetap 10,5%.</p>\n<p><b>Artinya:</b> rata-rata biasa tidak tahu apa yang benar-benar kamu beli.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke cabai Rp60.000 tadi. Kenaikannya nyata dan inflasinya juga benar. Keduanya menjawab pertanyaan yang berbeda: yang satu tentang satu barang, yang lain tentang seluruh keranjang. Kalau inflasi terasa jauh lebih tinggi bagimu, kemungkinan keranjangmu berisi lebih banyak barang yang sedang naik.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Inflasi adalah harga keranjang",
+     "Yang dibandingkan adalah harga isi yang sama di dua waktu, bukan harga satu barang."
+    ],
+    [
+     "Bobot menentukan pengaruh",
+     "Cabai naik 50% hanya menyumbang 1 poin karena porsinya 2%."
+    ],
+    [
+     "Rata-rata biasa menyesatkan",
+     "Di simulasi hasilnya 5,2%, padahal keranjangnya hanya naik 3,2%."
+    ],
+    [
+     "Inflasimu bisa berbeda",
+     "Warung sambal merasakan 10,8% dan anak kos 1,3%, pada harga yang sama."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📈 Indeks saham",
+     "IHSG meringkas ratusan saham dengan bobot nilai pasarnya."
+    ],
+    [
+     "🎓 IPK",
+     "Nilai mata kuliah ditimbang dengan SKS."
+    ],
+    [
+     "🏭 Indeks produksi",
+     "Mengukur kegiatan pabrik dari banyak barang."
+    ],
+    [
+     "🌍 Indeks pembangunan",
+     "Menggabungkan kesehatan, pendidikan, dan pengeluaran."
+    ],
+    [
+     "🛒 Biaya logistik toko",
+     "Memantau ongkos kirim dari banyak rute."
+    ],
+    [
+     "⭐ Nilai akhir produk",
+     "Beberapa aspek ulasan digabung dengan bobot berbeda."
+    ]
+   ],
+   "lakukan_judul": "Hitung inflasi versimu sendiri",
+   "lakukan": [
+    "Catat pengeluaran sebulan, lalu hitung porsi tiap kelompok.",
+    "Bandingkan harga barang yang sama dengan setahun lalu, misalnya dari riwayat belanja online.",
+    "Kalikan porsi dengan kenaikannya, lalu jumlahkan.",
+    "Pakai angka itu saat membahas anggaran, karena ia lebih mewakili hidupmu daripada angka nasional."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Hitung <span class=\"hl\">inflasi dari 20 barang</span> dengan Python",
+  "sub": "Kita susun keranjang belanja, ikuti harganya selama 12 bulan, lalu bandingkan rata-rata biasa dengan indeks tertimbang.",
+  "rencana": "Kita akan membuktikan dengan angka bahwa cabai yang naik 50% tidak membuat inflasi 50%, lalu menghitung inflasi yang dirasakan tiga rumah tangga berbeda.",
+  "sederhana": "BPS memantau 847 komoditas di 150 kabupaten/kota dan memakai Laspeyres yang dimodifikasi. Kita memakai 20 barang dan rumus dasarnya.",
+  "alat": [
+   [
+    "pandas",
+    "tabel keranjang dan harga"
+   ],
+   [
+    "numpy",
+    "membuat harga bulanan"
+   ],
+   [
+    "matplotlib",
+    "grafik indeks"
+   ]
+  ],
+  "data": "Dua puluh barang dengan porsi belanja dan kenaikan harga karangan. Harga bulanannya naik bertahap dengan sedikit goyangan acak.",
+  "data_singkat": "20 barang dengan porsi belanja dan harga karangan",
+  "ringkas": "Susun keranjang 20 barang, hitung indeks tertimbang, lalu bandingkan inflasi tiga rumah tangga.",
+  "alur": [
+   "keranjang",
+   "bobot",
+   "harga 12 bulan",
+   "indeks",
+   "inflasi"
+  ],
+  "asumsi": [
+   [
+    "Porsi belanja karangan.",
+    "Dibuat mirip rumah tangga kota, tapi bukan angka BPS."
+   ],
+   [
+    "Isi keranjang tetap setahun.",
+    "Orang tidak mengurangi cabai meski harganya naik."
+   ],
+   [
+    "Harga dasar disamakan 100.",
+    "Supaya kenaikannya mudah dibandingkan."
+   ],
+   [
+    "Goyangan bulanan acak.",
+    "Hanya supaya grafiknya tidak terlalu lurus."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Isi keranjangnya",
+    "isi": "<p>Setiap barang punya porsi belanja dan kenaikan harga setahun. Porsinya lalu diubah menjadi bobot yang jumlahnya 1.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Cabai naik paling tajam, 50%, tapi porsinya hanya 2%. Ingat pasangan angka ini.</p>",
+    "keluaran": "        porsi belanja %  naik %\nbarang                         \ncabai               2.0      50\nbawang              2.0      18\nkopi                1.5       8\ntelur               4.0       6"
+   },
+   {
+    "tag": "s",
+    "judul": "Ikuti harganya 12 bulan",
+    "isi": "<p>Harga bulan 0 dibuat 100 untuk semua barang, lalu naik bertahap sampai bulan ke-12.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Cabai berjalan dari 100 ke 150. Beras dari 100 ke 104.</p>",
+    "keluaran": "Harga cabai : [100, 104, 108, 112, 116, 120, 125, 129, 134, 137, 142, 146, 150]\nHarga beras : [100, 100, 100, 103, 102, 102, 102, 102, 103, 103, 103, 104, 104]"
+   },
+   {
+    "tag": "s",
+    "judul": "Rata-rata biasa lawan rata-rata tertimbang",
+    "isi": "<p><code>harga @ d.bobot</code> mengalikan setiap harga dengan bobotnya lalu menjumlahkannya. Itulah indeks Laspeyres.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-rata biasa berkata harga naik 5,2%, sedangkan indeks tertimbang berkata 3,2%. Cabai tetap penyumbang terbesar dengan 1,00 poin, tapi beras yang hanya naik 4% menyumbang hampir setengahnya.</p>",
+    "keluaran": "Rata-rata biasa      : 105.15 -> naik 5.2%\nRata-rata tertimbang : 103.20 -> naik 3.2%\n\nPenyumbang inflasi terbesar (poin persen):\nbarang\ncabai     1.00\nberas     0.48\nbawang    0.36\nayam      0.30"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung untuk rumah tangga yang berbeda",
+    "isi": "<p>Kita ubah porsi belanjanya, sementara harganya dibiarkan sama.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Warung sambal merasakan 10,8% dan anak kos 1,3%. Perbedaannya datang sepenuhnya dari isi keranjang.</p>",
+    "keluaran": "Rumah tangga rata-rata      : 3.2%\nPemilik warung sambal       : 10.8%\nAnak kos yang jarang masak  : 1.3%"
+   }
+  ],
+  "hasil": "<p>Garis oranye adalah cabai, garis biru tebal adalah indeks tertimbang.</p>\n<ul><li><b>Cabai melesat</b>, tapi indeksnya hampir datar karena porsinya kecil.</li><li><b>Garis putus-putus (rata-rata biasa) selalu di atas indeks</b>, karena barang yang naik tajam kebetulan barang yang porsinya kecil.</li></ul>\n<p>Satu angka inflasi memang tidak bercerita tentang setiap barang. Ia bercerita tentang keranjangnya.</p>",
+  "file": "statville_34_inflasi.py",
+  "keluaran_penuh": "        porsi belanja %  naik %\nbarang                         \ncabai               2.0      50\nbawang              2.0      18\nkopi                1.5       8\ntelur               4.0       6\n\nHarga cabai : [100, 104, 108, 112, 116, 120, 125, 129, 134, 137, 142, 146, 150]\nHarga beras : [100, 100, 100, 103, 102, 102, 102, 102, 103, 103, 103, 104, 104]\n\nRata-rata biasa      : 105.15 -> naik 5.2%\nRata-rata tertimbang : 103.20 -> naik 3.2%\n\nPenyumbang inflasi terbesar (poin persen):\nbarang\ncabai     1.00\nberas     0.48\nbawang    0.36\nayam      0.30\n\nRumah tangga rata-rata      : 3.2%\nPemilik warung sambal       : 10.8%\nAnak kos yang jarang masak  : 1.3%",
+  "waktu": "0,8",
+  "grafik": "grafik/grafik_34.png"
+ }
+}

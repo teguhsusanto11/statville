@@ -1,0 +1,345 @@
+{
+ "template": "standar",
+ "no": 33,
+ "judul": "Bagaimana marketplace mencium ulasan bintang lima palsu?",
+ "bidang": "Hukum perlindungan konsumen",
+ "konsep": "Kemiripan teks TF-IDF dan pola waktu",
+ "title": "Bagaimana marketplace mencium ulasan bintang lima palsu?",
+ "desc": "Kenapa ulasan yang mirip-mirip dan muncul bersamaan dicurigai? Dijelaskan dengan TF-IDF, kemiripan kosinus, dan pola waktu.",
+ "sumber": "Amazon (2025), lebih dari 275 juta ulasan yang diduga palsu diblokir sepanjang 2024. Spärck Jones, K. (1972). A statistical interpretation of term specificity and its application in retrieval. Undang-Undang No. 8 Tahun 1999 tentang Perlindungan Konsumen. Data ulasan di halaman ini simulasi; aturan tiap marketplace bersifat rahasia.",
+ "kerja": {
+  "hook": {
+   "h1": "Bintang lima semua. Tapi kok <span class=\"hl\">kalimatnya sama</span>?",
+   "cerita": "<p>Kamu mau beli blender. Ada toko dengan ratusan ulasan bintang lima. Kamu mulai membaca: \"Barang bagus, seller ramah, pengiriman cepat.\" Lalu: \"Barang bagus banget, seller ramah, pengiriman cepat.\" Lalu: \"Seller ramah, barang bagus, mantap, pengiriman cepat sekali.\"</p>\n<p>Tidak ada yang menyebut blender. Dan setelah dilihat lagi, semuanya ditulis di malam yang sama. Kamu jadi ragu. Bagaimana marketplace menemukan hal seperti ini di antara jutaan ulasan?</p>",
+   "hero_svg": "<g class=\"ink thin\"><rect x=\"60\" y=\"50\" width=\"200\" height=\"70\" rx=\"12\"/><rect x=\"60\" y=\"150\" width=\"200\" height=\"70\" rx=\"12\"/><rect x=\"60\" y=\"250\" width=\"200\" height=\"70\" rx=\"12\"/><path style=\"fill:none\" d=\"M80 95 h150 M80 195 h160 M80 295 h140\"/><path style=\"fill:none\" d=\"M260 85 L360 180 M260 185 H360 M260 285 L360 200\"/></g><g class=\"acc\"><circle cx=\"420\" cy=\"190\" r=\"58\"/><path style=\"fill:none\" d=\"M462 232 L510 285\"/></g><text x=\"160\" y=\"80\" class=\"hand sm\" text-anchor=\"middle\">★★★★★</text><text x=\"160\" y=\"180\" class=\"hand sm\" text-anchor=\"middle\">★★★★★</text><text x=\"160\" y=\"280\" class=\"hand sm\" text-anchor=\"middle\">★★★★★</text><text x=\"420\" y=\"186\" class=\"hand sm acc-t\" text-anchor=\"middle\">kembar</text><text x=\"420\" y=\"210\" class=\"hand sm acc-t\" text-anchor=\"middle\">semua?</text>",
+   "hero_alt": "Sketsa: tiga ulasan bintang lima yang isinya mirip dilihat dengan kaca pembesar",
+   "stats": [
+    [
+     "275 juta",
+     "Lebih dari 275 juta ulasan yang diduga palsu diblokir Amazon sepanjang 2024.",
+     "Amazon, 2025"
+    ],
+    [
+     "1972",
+     "Tahun Karen Spärck Jones menulis ide bahwa kata yang langka lebih berharga sebagai petunjuk.",
+     "Spärck Jones, 1972"
+    ],
+    [
+     "41 → 1",
+     "Pembeli asli yang salah tertuduh, setelah petunjuk waktu ditambahkan ke petunjuk teks.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana mesin membedakan pujian tulus dari pujian pesanan?",
+   "lead": "Mesin tidak bisa membaca niat. Yang bisa ia lihat hanya jejaknya: kata apa yang ditulis, dan kapan.",
+   "isi": "<h3>Kenapa ini penting</h3>\n<p>Ulasan adalah pengganti sentuhan. Kita tidak bisa memegang barangnya, jadi kita percaya pada orang yang sudah membelinya. Ulasan pesanan merusak kepercayaan itu, dan pembeli berhak atas informasi yang benar serta jujur.</p>\n<h3>Kenapa ini sulit</h3>\n<p>Pembeli tulus pun sering malas mengetik. \"Barang bagus\" ditulis oleh ribuan orang sungguhan setiap hari. Kalau semua ulasan pendek dan mirip langsung dihapus, banyak orang jujur ikut dibungkam.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana mesin tahu dua ulasan mirip?",
+     "t2"
+    ],
+    [
+     "Kenapa kata \"bagus\" kurang berguna sebagai petunjuk?",
+     "t1"
+    ],
+    [
+     "Bagaimana dengan pembeli asli yang malas mengetik?",
+     "t3"
+    ],
+    [
+     "Kenapa waktu ulasan ikut dilihat?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Jadi detektif ulasan",
+   "lead": "Bayangkan kamu diberi 500 kertas berisi ulasan dan diminta mencari yang mencurigakan.",
+   "langkah": [
+    {
+     "judul": "Lingkari kata yang memberi petunjuk",
+     "label": "Menimbang kata",
+     "isi": "<p>Kata \"bagus\" ada di hampir semua kertas, jadi menemukannya tidak memberi tahu apa-apa. Tapi kalimat \"suaranya agak berisik\" hanya ada di beberapa kertas. Itu khas, dan kemungkinan besar ditulis orang yang benar-benar memakai barangnya.</p>\n<p>Jadi sebelum membandingkan, beri nilai setiap kata: <b>makin jarang, makin besar nilainya</b>.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Bandingkan dua kertas",
+     "label": "Mengukur kemiripan",
+     "isi": "<p>Ambil dua ulasan, lalu lihat kata bernilai tinggi apa yang sama-sama mereka pakai.</p>\n<ul><li>\"kipas suaranya agak berisik lumayan\" dan \"blender buat kado ibu puas\": tidak ada yang sama. Kemiripan mendekati 0.</li><li>\"barang bagus seller ramah pengiriman cepat\" dan \"seller ramah barang bagus mantap pengiriman cepat\": hampir semuanya sama, hanya urutannya ditukar. Kemiripan mendekati 1.</li></ul>\n<p>Menukar urutan kata tidak menolong penulis pesanan, karena yang dihitung adalah kata apa saja yang dipakai.</p>",
+     "tanya": [
+      "bagaimana kalau dua pembeli kebetulan menulis kalimat yang sama?",
+      "Itu wajar terjadi satu atau dua kali. Yang mencurigakan adalah kalau satu ulasan punya puluhan kembaran."
+     ]
+    },
+    {
+     "judul": "Kumpulkan yang punya banyak kembaran",
+     "label": "Mencari rombongan",
+     "isi": "<p>Sekarang untuk setiap kertas, hitung berapa kertas lain yang hampir sama. Kebanyakan ulasan punya nol atau satu kembaran. Beberapa punya puluhan.</p>\n<p>Tumpukan yang berisi puluhan kembaran itu dicurigai. Tapi setelah dilihat, di dalamnya juga ada pembeli asli yang hanya menulis \"barang bagus\". Mereka ikut tertuduh.</p>",
+     "tanya": [
+      "jadi harus bagaimana supaya mereka tidak kena?",
+      "Kita butuh petunjuk kedua yang berbeda jenisnya, bukan memperketat petunjuk yang sama."
+     ]
+    },
+    {
+     "judul": "Lihat jam di pojok kertas",
+     "label": "Petunjuk kedua",
+     "isi": "<p>Pembeli asli yang malas mengetik tidak saling kenal. Mereka menulis di hari yang berbeda-beda, tersebar sepanjang bulan. Ulasan pesanan dikerjakan sekaligus: 60 ulasan dalam 3 jam.</p>\n<p>Jadi pertanyaannya kita ubah: berapa kembaran yang muncul <b>di jam yang berdekatan</b>? Pembeli malas hampir tidak punya. Ulasan pesanan punya puluhan. Kedua kelompok yang tadi tercampur sekarang terpisah.</p>",
+     "tanya": [
+      "kalau penulis pesanan sengaja menyebar waktunya?",
+      "Mereka memang melakukannya. Karena itu platform memakai lebih banyak petunjuk: umur akun, riwayat belanja, perangkat, dan apakah barangnya benar-benar dibeli."
+     ]
+    }
+   ],
+   "perlu": "<p>Manusia tidak sanggup membaca jutaan ulasan, dan membaca satu ulasan saja tidak akan menunjukkan apa-apa. Ulasan pesanan baru terlihat aneh ketika dibandingkan dengan ribuan ulasan lain. Mengubah teks menjadi angka membuat perbandingan sebesar itu mungkin dilakukan.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Memberi nilai lebih pada kata langka punya nama yang sering kamu temui di dunia pencarian dan pengolahan teks: TF-IDF.",
+   "istilah": [
+    [
+     "Seberapa sering kata muncul di ulasan ini",
+     "term frequency",
+     "tf"
+    ],
+    [
+     "Seberapa langka kata itu di semua ulasan",
+     "inverse document frequency",
+     "idf"
+    ],
+    [
+     "Ulasan sebagai deretan nilai kata",
+     "vektor TF-IDF",
+     "x"
+    ],
+    [
+     "Seberapa mirip dua ulasan",
+     "kemiripan kosinus",
+     "cos θ"
+    ],
+    [
+     "Batas dianggap kembar",
+     "ambang kemiripan",
+     "0,8"
+    ],
+    [
+     "Pembeli asli yang tertuduh",
+     "positif palsu",
+     "FP"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dua petunjuk, empat kelompok",
+     "html": "<svg viewBox=\"0 0 640 250\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M110 20 V215 H610\"/><path style=\"fill:none\" d=\"M360 20 V215 M110 117 H610\" stroke-dasharray=\"6 6\"/></g><g class=\"acc\"><rect x=\"372\" y=\"28\" width=\"225\" height=\"80\" rx=\"14\"/></g><text x=\"485\" y=\"64\" class=\"hand acc-t\" text-anchor=\"middle\">pesanan</text><text x=\"485\" y=\"90\" class=\"hand sm\" text-anchor=\"middle\">mirip dan serentak</text><text x=\"235\" y=\"64\" class=\"hand\" text-anchor=\"middle\">hari promo</text><text x=\"235\" y=\"90\" class=\"hand sm\" text-anchor=\"middle\">serentak, isinya beda</text><text x=\"485\" y=\"162\" class=\"hand\" text-anchor=\"middle\">pembeli malas ketik</text><text x=\"485\" y=\"188\" class=\"hand sm\" text-anchor=\"middle\">mirip, waktunya acak</text><text x=\"235\" y=\"162\" class=\"hand\" text-anchor=\"middle\">ulasan biasa</text><text x=\"235\" y=\"188\" class=\"hand sm\" text-anchor=\"middle\">beda isi, beda waktu</text><text x=\"360\" y=\"240\" class=\"hand sm\" text-anchor=\"middle\">kemiripan teks makin tinggi ke kanan</text><text x=\"100\" y=\"70\" class=\"hand sm\" text-anchor=\"end\">serentak</text><text x=\"100\" y=\"170\" class=\"hand sm\" text-anchor=\"end\">tersebar</text></svg>",
+     "ket": "Satu petunjuk saja mencampur dua kelompok. Kalau keduanya digabung, hanya satu sudut yang benar-benar mencurigakan."
+    }
+   ],
+   "rumus": [
+    [
+     "Nilai sebuah kata",
+     "\\[ \\text{tf-idf}(t,d) = \\text{tf}(t,d) \\times \\left(\\ln\\frac{1+N}{1+n_t} + 1\\right) \\]",
+     "<p>N adalah jumlah semua ulasan, n<sub>t</sub> adalah jumlah ulasan yang memuat kata itu. Dari 500 ulasan, kata yang ada di 145 ulasan bernilai ln(501/146) + 1 ≈ 2,2. Kata yang hanya ada di 29 ulasan bernilai ln(501/30) + 1 ≈ 3,8. Kata yang lebih langka mendapat nilai lebih besar.</p>"
+    ],
+    [
+     "Kemiripan dua ulasan",
+     "\\[ \\cos\\theta = \\frac{\\sum_t x_t\\, y_t}{\\sqrt{\\sum_t x_t^2}\\,\\sqrt{\\sum_t y_t^2}} \\]",
+     "<p>Kalikan nilai kata yang sama-sama dipakai, jumlahkan, lalu bagi dengan panjang kedua ulasan supaya ulasan panjang tidak otomatis menang. Hasilnya 0 kalau tidak ada kata yang sama, dan 1 kalau katanya sama persis.</p>"
+    ],
+    [
+     "Kembaran yang serentak",
+     "\\[ k_i = \\#\\{\\, j \\neq i : \\cos\\theta_{ij} > 0{,}8 \\;\\text{ dan }\\; |t_i - t_j| < 3\\text{ jam} \\,\\} \\]",
+     "<p>Untuk ulasan ke-i, hitung ulasan lain yang mirip <b>dan</b> muncul dalam 3 jam yang sama. Kalau hasilnya 5 atau lebih, ulasan itu ditandai untuk diperiksa.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Ulasan pesanan disalin dari naskah.",
+     "Kalau setiap ulasan ditulis berbeda, misalnya dengan bantuan AI, kemiripan kata tidak lagi cukup."
+    ],
+    [
+     "Dikerjakan berdekatan.",
+     "Pelaku yang sabar bisa menyebarnya berhari-hari."
+    ],
+    [
+     "Makna tidak dibaca.",
+     "TF-IDF hanya mencocokkan kata. \"Bagus\" dan \"keren\" dianggap tidak mirip."
+    ],
+    [
+     "Ditandai bukan berarti bersalah.",
+     "Hasilnya sebaiknya menjadi bahan pemeriksaan, bukan hukuman otomatis."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur detektornya sendiri",
+   "lead": "Ada 340 ulasan simulasi: 60 pesanan (oranye) dan 280 asli. Garis putus-putus adalah batas jumlah kembaran. Titik di atasnya akan ditandai.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"340\" aria-label=\"Ulasan menurut hari dan jumlah kembarannya\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Dianggap kembar kalau kemiripannya minimal <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"40\" max=\"100\" value=\"80\" step=\"1\"></label><label>Kembaran harus muncul dalam jarak <output id=\"wO\"></output><input type=\"range\" id=\"w\" min=\"1\" max=\"720\" value=\"720\" step=\"1\"></label><label>Ditandai kalau punya minimal <output id=\"mO\"></output><input type=\"range\" id=\"m\" min=\"1\" max=\"50\" value=\"10\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Biarkan pengaturan awal: hanya kemiripan teks, tanpa batas waktu.",
+     "Apakah semua ulasan pesanan tertangkap? Siapa lagi yang kena?",
+     "<p>Semua 60 tertangkap, tapi 40 pembeli asli ikut tertuduh. Mereka orang-orang yang hanya menulis \"barang bagus\".</p>\n<p><b>Artinya:</b> menangkap semuanya itu mudah. Yang sulit adalah menangkap tanpa salah tuduh.</p>"
+    ],
+    [
+     "Naikkan batas kemiripan ke 98%.",
+     "Apakah aturan yang lebih ketat melindungi pembeli asli?",
+     "<p>Ya, tapi ulasan pesanan juga lolos semua. Mereka memakai naskah yang sedikit divariasikan, jadi tidak pernah sama persis.</p>\n<p><b>Artinya:</b> memperketat satu petunjuk sering hanya menukar satu masalah dengan masalah lain.</p>"
+    ],
+    [
+     "Kembalikan kemiripan ke 80%, lalu turunkan jarak waktu ke 3 jam.",
+     "Berapa pembeli asli yang masih tertuduh?",
+     "<p>Nol, dan 60 ulasan pesanan tetap tertangkap.</p>\n<p><b>Artinya:</b> dua petunjuk yang berbeda jenis lebih berharga daripada satu petunjuk yang dipertajam.</p>"
+    ],
+    [
+     "Tetap di 3 jam, turunkan batas kembaran ke 3. Lalu lepas batas waktunya lagi.",
+     "Petunjuk mana yang sebenarnya melindungi pembeli asli?",
+     "<p>Dengan batas waktu, tetap nol yang salah tuduh. Begitu dilepas, 40 orang tertuduh lagi.</p>\n<p><b>Artinya:</b> yang menolong adalah informasi waktunya, bukan angka batasnya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Ingat toko blender tadi. Kamu curiga karena dua hal: kalimatnya kembar, dan semuanya ditulis di malam yang sama. Tanpa sadar kamu sudah memakai dua petunjuk yang sama dengan mesin. Bedanya, mesin melakukannya untuk semua toko sekaligus.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Kata langka lebih berharga",
+     "TF-IDF memberi nilai kecil pada kata yang ada di mana-mana dan nilai besar pada kata yang khas."
+    ],
+    [
+     "Kecurigaan muncul dari perbandingan",
+     "Satu ulasan terlihat biasa. Puluhan ulasan kembar baru terlihat aneh."
+    ],
+    [
+     "Mirip belum tentu palsu",
+     "Banyak pembeli asli yang malas mengetik dan menulis hal yang sama."
+    ],
+    [
+     "Gabungkan petunjuk yang berbeda",
+     "Teks ditambah waktu menurunkan salah tuduh dari 41 menjadi 1 orang di simulasi."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🎓 Cek plagiarisme",
+     "Mencari tugas yang kalimatnya terlalu mirip."
+    ],
+    [
+     "🔎 Mesin pencari",
+     "Menilai dokumen mana yang paling cocok dengan kata kunci."
+    ],
+    [
+     "📰 Pengelompok berita",
+     "Menyatukan berita dari peristiwa yang sama."
+    ],
+    [
+     "📨 Layanan pelanggan",
+     "Mengelompokkan keluhan yang isinya sama."
+    ],
+    [
+     "📣 Kampanye terkoordinasi",
+     "Menemukan unggahan salinan yang muncul serentak."
+    ],
+    [
+     "⚖️ Penyelidikan",
+     "Mencari surat atau laporan yang memakai naskah yang sama."
+    ]
+   ],
+   "lakukan_judul": "Cara membaca ulasan dengan lebih jeli",
+   "lakukan": [
+    "Cari ulasan yang menyebut detail barang: ukuran, warna, bunyi, atau kekurangannya.",
+    "Baca bintang tiga dan empat. Biasanya di sana ceritanya paling jujur.",
+    "Lihat tanggalnya. Lonjakan bintang lima dalam satu malam patut dicurigai.",
+    "Utamakan ulasan berfoto dari pembeli yang transaksinya terverifikasi."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Bangun <span class=\"hl\">pencium ulasan palsu</span> dengan Python",
+  "sub": "Kita buat 500 ulasan, 60 di antaranya pesanan, lalu melatih mata komputer untuk menemukannya tanpa menuduh terlalu banyak orang jujur.",
+  "rencana": "Kita mengubah ulasan menjadi angka dengan TF-IDF, menghitung kembaran setiap ulasan, lalu menambahkan petunjuk waktu dan melihat berapa salah tuduh yang hilang.",
+  "sederhana": "Marketplace sungguhan juga melihat akun, perangkat, dan riwayat transaksi. Di sini kita hanya memakai dua petunjuk supaya perannya masing-masing terlihat.",
+  "alat": [
+   [
+    "scikit-learn",
+    "TF-IDF dan kemiripan kosinus"
+   ],
+   [
+    "pandas",
+    "tabel ulasan"
+   ],
+   [
+    "numpy",
+    "data simulasi dan hitungan waktu"
+   ],
+   [
+    "matplotlib",
+    "grafik kembaran"
+   ]
+  ],
+  "data": "500 ulasan simulasi: 400 ulasan dengan cerita sendiri, 40 ulasan asli yang sangat singkat, dan 60 ulasan pesanan dari tiga naskah yang ditulis dalam 3 jam.",
+  "data_singkat": "500 ulasan simulasi, 60 di antaranya pesanan",
+  "ringkas": "Ubah ulasan jadi angka, hitung kembarannya, lalu tambahkan petunjuk waktu untuk mengurangi salah tuduh.",
+  "alur": [
+   "ulasan",
+   "TF-IDF",
+   "kemiripan",
+   "kembaran",
+   "+ waktu"
+  ],
+  "asumsi": [
+   [
+    "Naskah pesanannya hanya tiga.",
+    "Pelaku sungguhan bisa memakai lebih banyak variasi."
+   ],
+   [
+    "Ditulis dalam 3 jam.",
+    "Kalau disebar berhari-hari, petunjuk waktu melemah."
+   ],
+   [
+    "Batas 0,8 dan 5 kembaran dipilih manual.",
+    "Di dunia nyata batas ini dicari dari data yang sudah diperiksa."
+   ],
+   [
+    "Semua ulasan buatan.",
+    "Tidak ada toko atau pembeli sungguhan di data ini."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat ulasan asli dan ulasan pesanan",
+    "isi": "<p>Ulasan asli memadukan nama barang, cerita, dan kesan. Kita sengaja memasukkan 40 pembeli asli yang hanya menulis singkat, karena merekalah yang paling mudah salah tertuduh.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Ada 440 ulasan asli dan 60 pesanan. Mesin tidak diberi tahu yang mana, labelnya hanya dipakai untuk menilai di akhir.</p>",
+    "keluaran": "palsu\nasli       440\npesanan     60"
+   },
+   {
+    "tag": "s",
+    "judul": "Beri nilai pada setiap kata",
+    "isi": "<p><code>TfidfVectorizer</code> menghitung di berapa ulasan sebuah kata muncul, lalu memberi nilai besar pada kata yang langka.</p>",
+    "baca": "<p><b>Cara membacanya.</b> \"Bagus\" bernilai 2,23 karena ada di mana-mana, sedangkan \"kipas\" bernilai 3,82. Dua ulasan yang sama-sama menyebut kipas akan dianggap lebih mirip daripada dua ulasan yang sama-sama menulis bagus.</p>",
+    "keluaran": "Bobot kelangkaan kata:\nbarang    2.60\nseller    2.89\nbagus     2.23\nkipas     3.82\npenyok    3.11"
+   },
+   {
+    "tag": "ml",
+    "judul": "Hitung kembaran setiap ulasan",
+    "isi": "<p>Bandingkan setiap ulasan dengan semua ulasan lain. Kalau kemiripannya di atas 0,8, keduanya dianggap kembar. Yang punya lima kembaran atau lebih ditandai.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Semua 60 ulasan pesanan tertangkap, tapi <b>41 pembeli asli ikut tertuduh</b>. Dari 101 yang ditandai, hanya 6 dari 10 yang benar.</p>",
+    "keluaran": "Hanya kemiripan teks  : 101 ditandai, 60 benar pesanan, 41 pembeli asli ikut tertuduh"
+   },
+   {
+    "tag": "s",
+    "judul": "Tambahkan petunjuk waktu",
+    "isi": "<p>Aturannya diubah sedikit: kembaran hanya dihitung kalau ditulis dalam selisih kurang dari 3 jam.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Salah tuduh turun dari 41 menjadi <b>1 orang</b>, dan tidak ada ulasan pesanan yang lolos. Satu orang itu kebetulan menulis kalimat yang sama di malam yang sama. Mesin sebagus apa pun tetap butuh jalan untuk mengajukan keberatan.</p>",
+    "keluaran": "Teks + waktu          :  61 ditandai, 60 benar pesanan, 1 pembeli asli ikut tertuduh"
+   }
+  ],
+  "hasil": "<p>Setiap titik adalah satu ulasan. Sumbu tegaknya jumlah kembaran.</p>\n<ul><li><b>Titik oranye menumpuk di satu garis tegak</b> di hari ke-16. Itu ulasan pesanan yang ditulis sekaligus.</li><li><b>Titik biru yang tinggi tersebar rata</b> sepanjang bulan. Itu pembeli asli yang menulis singkat.</li><li><b>Hampir semua titik lain ada di bawah</b>, karena punya cerita sendiri.</li></ul>\n<p>Kalau hanya melihat tingginya, dua kelompok itu tercampur. Begitu waktunya dilihat, bedanya jelas.</p>",
+  "file": "statville_33_ulasanpalsu.py",
+  "keluaran_penuh": "palsu\nasli       440\npesanan     60\n\nBobot kelangkaan kata:\nbarang    2.60\nseller    2.89\nbagus     2.23\nkipas     3.82\npenyok    3.11\n\nHanya kemiripan teks  : 101 ditandai, 60 benar pesanan, 41 pembeli asli ikut tertuduh\nTeks + waktu          :  61 ditandai, 60 benar pesanan, 1 pembeli asli ikut tertuduh",
+  "waktu": "1,6",
+  "grafik": "grafik/grafik_33.png"
+ }
+}
