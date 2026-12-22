@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 69,
+ "judul": "Kenapa kisah \"drop out lalu jadi miliarder\" menyesatkan?",
+ "bidang": "Sosiologi dan statistika",
+ "konsep": "Survivorship bias dan pembobotan balik",
+ "title": "Kenapa kisah \"drop out lalu jadi miliarder\" menyesatkan?",
+ "desc": "Kenapa kisah sukses di feed tidak bisa dijadikan peta? Dijelaskan dengan survivorship bias: yang gagal tidak ikut bercerita.",
+ "sumber": "Wald, A. (1943, dicetak ulang 1980). A method of estimating plane vulnerability based on damage of survivors. Wai, J., &amp; Rindermann, H. (2017). What goes into high educational and occupational achievement?, High Ability Studies. Horvitz, D. G., &amp; Thompson, D. J. (1952). A generalization of sampling without replacement, JASA. Semua orang dan penghasilan di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "\"Dia berhenti kuliah dan jadi miliarder.\" <span class=\"hl\">Bagaimana dengan yang lain?</span>",
+   "cerita": "<p>Feed-mu penuh dengan mereka. Berhenti kuliah, tidur di garasi, sekarang punya perusahaan. Tiga kisah dalam satu malam. Kamu mulai berpikir, jangan-jangan kuliah yang menghambat.</p>\n<p>Coba ingat satu kisah tentang orang yang berhenti kuliah, mencoba berbisnis, gagal, lalu bekerja seperti biasa. Tidak ada? Mereka ada. Mereka hanya tidak diundang ke podcast.</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"90\" y=\"60\" width=\"380\" height=\"140\" rx=\"14\"/></g><g class=\"acc\"><circle cx=\"180\" cy=\"112\" r=\"20\"/><path style=\"fill:none\" d=\"M150 176 q30 -44 60 0\"/><circle cx=\"280\" cy=\"112\" r=\"20\"/><path style=\"fill:none\" d=\"M250 176 q30 -44 60 0\"/><circle cx=\"380\" cy=\"112\" r=\"20\"/><path style=\"fill:none\" d=\"M350 176 q30 -44 60 0\"/></g><g class=\"ink thin\"><circle cx=\"70\" cy=\"262\" r=\"10\"/><circle cx=\"112\" cy=\"262\" r=\"10\"/><circle cx=\"154\" cy=\"262\" r=\"10\"/><circle cx=\"196\" cy=\"262\" r=\"10\"/><circle cx=\"238\" cy=\"262\" r=\"10\"/><circle cx=\"280\" cy=\"262\" r=\"10\"/><circle cx=\"322\" cy=\"262\" r=\"10\"/><circle cx=\"364\" cy=\"262\" r=\"10\"/><circle cx=\"406\" cy=\"262\" r=\"10\"/><circle cx=\"448\" cy=\"262\" r=\"10\"/><circle cx=\"490\" cy=\"262\" r=\"10\"/><circle cx=\"91\" cy=\"296\" r=\"10\"/><circle cx=\"133\" cy=\"296\" r=\"10\"/><circle cx=\"175\" cy=\"296\" r=\"10\"/><circle cx=\"217\" cy=\"296\" r=\"10\"/><circle cx=\"259\" cy=\"296\" r=\"10\"/><circle cx=\"301\" cy=\"296\" r=\"10\"/><circle cx=\"343\" cy=\"296\" r=\"10\"/><circle cx=\"385\" cy=\"296\" r=\"10\"/><circle cx=\"427\" cy=\"296\" r=\"10\"/><circle cx=\"469\" cy=\"296\" r=\"10\"/></g><text x=\"280\" y=\"48\" class=\"hand acc-t\" text-anchor=\"middle\">yang masuk feed</text><text x=\"280\" y=\"345\" class=\"hand\" text-anchor=\"middle\">yang tidak diceritakan</text>",
+   "hero_alt": "Sketsa: tiga orang sukses di dalam layar, dan banyak orang di luar layar yang tidak diceritakan",
+   "stats": [
+    [
+     "1% → 72%",
+     "Orang sukses di antara semua yang mencoba, dan di antara yang tampil di feed.",
+     "Simulasi StatVille"
+    ],
+    [
+     "Sekitar 94%",
+     "Dari 11.745 pemimpin di Amerika Serikat, seperti CEO, hakim, dan miliarder, yang pernah kuliah.",
+     "Wai &amp; Rindermann, 2017"
+    ],
+    [
+     "1943",
+     "Abraham Wald menganalisis pesawat perang dan bertanya tentang pesawat yang tidak kembali.",
+     "Wald, 1943"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Siapa yang tidak ada di ruangan?",
+   "lead": "Sebelum menyimpulkan dari kisah yang kamu lihat, tanyakan kisah mana yang tidak bisa kamu lihat.",
+   "isi": "<h3>Lubang peluru di pesawat yang pulang</h3>\n<p>Pada Perang Dunia Kedua, pesawat yang pulang dari pertempuran diperiksa. Lubang pelurunya banyak di sayap dan badan, sedikit di mesin. Kelihatannya sayap yang perlu dilapisi baja.</p>\n<p>Ahli statistika Abraham Wald melihatnya dari sisi lain. Yang diperiksa hanya pesawat yang <b>berhasil pulang</b>. Lubang di mesin jarang terlihat bukan karena mesin jarang tertembak, melainkan karena pesawat yang tertembak mesinnya tidak pernah pulang.</p>\n<p>Kisah di feed juga hanya berisi pesawat yang pulang.</p>",
+   "pertanyaan": [
+    [
+     "Berapa yang sebenarnya berhasil?",
+     "t1"
+    ],
+    [
+     "Bagaimana feed mengubah gambarnya?",
+     "t2"
+    ],
+    [
+     "Bisakah gambarnya diluruskan?",
+     "t3"
+    ],
+    [
+     "Jadi jangan mengambil risiko?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Seratus ribu orang nekat",
+   "lead": "Mereka semua mengambil jalan yang sama. Sebagai contoh, satu dari seratus berhasil besar.",
+   "langkah": [
+    {
+     "judul": "Lihat dulu semuanya",
+     "label": "Kenyataan",
+     "isi": "<p>Dari 100.000 orang, sekitar 1.000 berpenghasilan 200 juta sebulan. Sisanya, 99.000 orang, berpenghasilan 4 juta.</p>\n<p>Rata-ratanya sekitar 6 juta. Terdengar lumayan, tetapi rata-rata itu tidak dimiliki siapa pun. Orang yang <b>di tengah</b> berpenghasilan 4 juta. Pada jalan biasa di simulasi ini, yang di tengah berpenghasilan 8 juta.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Lalu pasang saringannya",
+     "label": "Feed",
+     "isi": "<p>Dari seribu orang sukses, separuh kisahnya beredar: 500 kisah. Dari 99.000 yang lain, hanya 2 dari seribu yang bercerita: sekitar 200 kisah.</p>\n<p>Di feed ada 700 kisah, dan 500 di antaranya sukses. Tujuh dari sepuluh! Tidak ada yang berbohong. Setiap kisahnya benar.</p>",
+     "tanya": [
+      "apakah algoritma yang salah?",
+      "Sebagian saja. Orang yang gagal memang lebih jarang bercerita, wartawan lebih jarang mewawancarainya, dan kita lebih jarang menontonnya. Saringannya dipasang banyak orang bersama-sama."
+     ]
+    },
+    {
+     "judul": "Beri bobot pada yang jarang terlihat",
+     "label": "Meluruskan",
+     "isi": "<p>Kalau kita tahu orang yang gagal hanya tampil 2 dari 1.000, setiap satu kisah gagal mewakili <b>500 orang</b>. Setiap kisah sukses, yang tampil 1 dari 2, mewakili 2 orang.</p>\n<p>Hitung ulang feed itu dengan bobot tersebut, dan porsi suksesnya kembali menjadi 1%.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kisahnya boleh menginspirasi, asal bukan peta",
+     "label": "Yang bisa diambil",
+     "isi": "<p>Bukan berarti jangan pernah mengambil risiko. Artinya, jangan menghitung peluangnya dari feed.</p>\n<p>Kisah sukses bagus untuk menjawab \"apa yang mungkin?\" Untuk menjawab \"seberapa mungkin?\", kamu perlu mendengar juga yang tidak berhasil.</p>",
+     "tanya": [
+      "bukankah pengusaha itu bilang rahasianya kerja keras?",
+      "Mungkin mereka memang bekerja keras. Pertanyaannya, apakah yang gagal kurang bekerja keras? Kalau tidak pernah ditanya, kita tidak tahu apakah itu rahasianya atau sekadar ciri semua orang yang mencoba."
+     ]
+    }
+   ],
+   "perlu": "<p>Setiap kisah sukses itu benar, jadi memeriksa faktanya tidak menolong. Yang menyesatkan adalah kumpulannya. Untuk melihatnya, kita harus menghitung peluang sebuah kisah <b>muncul</b>, bukan hanya membaca isinya.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Kesalahan karena hanya melihat yang bertahan bernama survivorship bias.",
+   "istilah": [
+    [
+     "Porsi yang sebenarnya sukses",
+     "tingkat dasar",
+     "s"
+    ],
+    [
+     "Peluang kisah sukses tampil",
+     "peluang terpilih",
+     "a"
+    ],
+    [
+     "Peluang kisah gagal tampil",
+     "peluang terpilih",
+     "b"
+    ],
+    [
+     "Porsi sukses di feed",
+     "peluang bersyarat",
+     "P(sukses | tampil)"
+    ],
+    [
+     "Satu kisah mewakili berapa orang",
+     "bobot kebalikan peluang",
+     "w = 1/a atau 1/b"
+    ],
+    [
+     "Yang di tengah",
+     "median",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dari semua yang mencoba sampai ke layar",
+     "html": "<svg viewBox=\"0 0 640 250\" class=\"sk\"><g class=\"ink thin\"><rect x=\"60\" y=\"40\" width=\"520\" height=\"54\"/><path style=\"fill:none\" d=\"M60 94 L200 156 M580 94 L440 156\"/><rect x=\"200\" y=\"156\" width=\"240\" height=\"54\"/></g><g class=\"acc\"><rect x=\"60\" y=\"40\" width=\"8\" height=\"54\"/><rect x=\"200\" y=\"156\" width=\"173\" height=\"54\"/></g><text x=\"320\" y=\"74\" class=\"hand\" text-anchor=\"middle\">99% tidak sukses besar</text><text x=\"60\" y=\"30\" class=\"hand sm acc-t\">1% sukses</text><text x=\"286\" y=\"190\" class=\"hand acc-t\" text-anchor=\"middle\">72% sukses</text><text x=\"406\" y=\"190\" class=\"hand sm\" text-anchor=\"middle\">28%</text><text x=\"320\" y=\"132\" class=\"hand sm\" text-anchor=\"middle\">saringan: siapa yang bercerita</text><text x=\"320\" y=\"238\" class=\"hand sm\" text-anchor=\"middle\">yang tampil di feed</text></svg>",
+     "ket": "Kotak atas adalah kenyataan, kotak bawah adalah yang kamu lihat."
+    }
+   ],
+   "rumus": [
+    [
+     "Porsi sukses di feed",
+     "\\[ P(\\text{sukses}\\mid\\text{tampil}) = \\frac{s\\,a}{s\\,a + (1-s)\\,b} = \\frac{0{,}01 \\times 0{,}5}{0{,}01 \\times 0{,}5 + 0{,}99 \\times 0{,}002} = 0{,}72 \\]",
+     "<p>Pembilangnya kisah sukses yang tampil: 0,005, atau 500 dari 100.000. Penyebutnya semua kisah yang tampil: 0,005 + 0,00198 = 0,00698. Ini aturan <a href=\"../topik/?t=tes-antigen-bayes\">Bayes</a>.</p>"
+    ],
+    [
+     "Kapan feed itu jujur",
+     "\\[ a = b \\;\\Rightarrow\\; P(\\text{sukses}\\mid\\text{tampil}) = s \\]",
+     "<p>Kalau yang sukses dan yang gagal sama seringnya bercerita, a dan b saling menghapus, dan feed menunjukkan porsi yang sebenarnya. Masalahnya bukan sedikitnya kisah, melainkan <b>perbedaan</b> peluangnya.</p>"
+    ],
+    [
+     "Meluruskan dengan bobot",
+     "\\[ \\hat{s} = \\frac{\\sum_{\\text{sukses}} 1/a}{\\sum_{\\text{sukses}} 1/a + \\sum_{\\text{gagal}} 1/b} = \\frac{500 \\times 2}{500 \\times 2 + 198 \\times 500} = 1\\% \\]",
+     "<p>Setiap kisah dikalikan banyaknya orang yang ia wakili. 500 kisah sukses mewakili 1.000 orang, 198 kisah gagal mewakili 99.000 orang.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Kita tahu peluang tampilnya.",
+     "Di dunia nyata a dan b hampir tidak pernah diketahui. Koreksinya jarang bisa sebersih ini."
+    ],
+    [
+     "Satu persen sukses adalah pengandaian.",
+     "Angka sebenarnya tergantung bidang dan arti suksesnya."
+    ],
+    [
+     "Kedua jalan berisi orang yang sama.",
+     "Orang yang berani berhenti kuliah sering punya tabungan atau keluarga yang bisa menolong."
+    ],
+    [
+     "Sukses hanya soal uang.",
+     "Banyak orang bahagia dengan penghasilan biasa."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur saringan feed-nya",
+   "lead": "Setiap titik adalah satu orang dari seribu orang yang nekat. Yang berwarna terang adalah yang kisahnya tampil.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"380\" aria-label=\"Seribu orang yang memilih jalan nekat\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Peluang sukses besar <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"1\" max=\"100\" value=\"10\" step=\"1\"></label><label>Yang sukses tampil di feed <output id=\"aO\"></output><input type=\"range\" id=\"a\" min=\"1\" max=\"100\" value=\"50\" step=\"1\"></label><label>Yang gagal tampil di feed <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"0\" max=\"5\" value=\"1\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Biarkan pengaturan awalnya.",
+     "Dari kisah yang tampil, berapa yang sukses?",
+     "<p>72%, padahal dari semua yang mencoba hanya 1%. Rata-rata penghasilan yang terlihat 144 juta, sebenarnya 6 juta.</p>\n<p><b>Artinya:</b> dua angka yang berbeda jauh itu berasal dari orang yang sama.</p>"
+    ],
+    [
+     "Naikkan peluang yang gagal tampil sampai sama dengan yang sukses, yaitu 50%.",
+     "Apakah feed-nya menjadi jujur?",
+     "<p>Ya, porsi suksesnya turun menjadi 1%.</p>\n<p><b>Artinya:</b> feed menyesatkan karena perbedaannya, bukan karena kisah suksesnya palsu.</p>"
+    ],
+    [
+     "Kembalikan ke 0,2%, lalu turunkan peluang sukses menjadi 0,1%.",
+     "Kalau suksesnya sepuluh kali lebih langka, seberapa langka ia di feed?",
+     "<p>Masih 20%, atau satu dari lima kisah.</p>\n<p><b>Artinya:</b> sesuatu yang hampir mustahil tetap terlihat biasa kalau hanya itu yang diceritakan.</p>"
+    ],
+    [
+     "Turunkan yang gagal tampil sampai 0.",
+     "Apa yang kamu lihat kalau tidak ada satu pun kisah gagal?",
+     "<p>100% sukses.</p>\n<p><b>Artinya:</b> kalau di sebuah seminar kamu hanya melihat orang yang berhasil, kamu belum belajar apa pun tentang peluangnya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke tiga kisah malam itu. Kisah itu benar, dan orangnya mungkin memang hebat. Tetapi untuk memutuskan apakah kamu akan berhenti kuliah, tiga kisah itu hampir tidak berisi informasi. Yang berisi informasi adalah orang yang tidak muncul.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Yang terlihat sudah tersaring",
+     "Yang gagal jarang bercerita."
+    ],
+    [
+     "Kisahnya benar, kumpulannya menyesatkan",
+     "Memeriksa fakta satu per satu tidak cukup."
+    ],
+    [
+     "Sebabnya perbedaan peluang tampil",
+     "Kalau sama, feed-nya jujur."
+    ],
+    [
+     "Tanyakan yang tidak ada",
+     "Pesawat yang tidak kembali, usaha yang tutup."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📈 Reksa dana",
+     "Produk yang rugi ditutup, jadi rata-rata yang tersisa tampak bagus."
+    ],
+    [
+     "🏛️ Bangunan tua",
+     "\"Bangunan zaman dulu kuat\", karena yang lemah sudah roboh."
+    ],
+    [
+     "🎵 Lagu lama",
+     "Yang masih diputar hanya yang terbaik."
+    ],
+    [
+     "💊 Uji obat",
+     "Pasien yang berhenti di tengah jalan harus tetap dihitung."
+    ],
+    [
+     "📚 Buku rahasia sukses",
+     "Perusahaan yang gagal dengan strategi yang sama tidak dibahas."
+    ],
+    [
+     "⭐ Ulasan kursus",
+     "Yang menyerah di minggu kedua jarang menulis ulasan."
+    ]
+   ],
+   "lakukan_judul": "Saat mendengar kisah sukses",
+   "lakukan": [
+    "Tanyakan: berapa orang melakukan hal yang sama, dan apa yang terjadi pada mereka?",
+    "Cari satu orang yang mencoba dan gagal, lalu dengarkan ceritanya.",
+    "Bedakan inspirasi dan peluang. Keduanya berguna, tetapi untuk keputusan yang berbeda.",
+    "Kalau mau mengambil risiko, siapkan jalan pulangnya: tabungan, cuti kuliah, atau batas waktu."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Bangun <span class=\"hl\">feed yang menyesatkan</span> dengan Python",
+  "sub": "Kita buat 100.000 orang yang mengambil jalan nekat, menyaring siapa yang tampil di feed, lalu mencoba meluruskan gambarnya.",
+  "rencana": "Karena seluruh orangnya ada di komputer kita, yang gagal pun tetap bisa dihitung.",
+  "sederhana": "Semua angkanya pengandaian. Tujuannya menunjukkan cara saringan bekerja, bukan mengukur peluang usaha di Indonesia.",
+  "alat": [
+   [
+    "numpy",
+    "membuat orang dan saringannya"
+   ],
+   [
+    "matplotlib",
+    "perbandingan dua batang"
+   ]
+  ],
+  "data": "100.000 orang simulasi di jalan nekat, 1% berpenghasilan 200 juta sebulan, dan 100.000 orang di jalan biasa.",
+  "data_singkat": "200.000 orang simulasi",
+  "ringkas": "Buat dua jalan hidup, saring yang tampil di feed, bandingkan dengan kenyataan, lalu koreksi dengan bobot.",
+  "alur": [
+   "dua jalan",
+   "saringan feed",
+   "bandingkan",
+   "beri bobot"
+  ],
+  "asumsi": [
+   [
+    "Hanya ada dua hasil di tiap jalan.",
+    "Supaya mudah dihitung."
+   ],
+   [
+    "Peluang tampil 50% dan 0,2%.",
+    "Pengandaian yang bisa kamu ubah."
+   ],
+   [
+    "Peluang tampilnya diketahui.",
+    "Syarat supaya koreksinya tepat."
+   ],
+   [
+    "Orangnya diambil acak.",
+    "Tidak ada bakat atau modal yang berbeda."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat dua jalan hidup",
+    "isi": "<p><code>np.where</code> memberi penghasilan menurut undian.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-rata jalan nekat 6,0 juta, tetapi nilai tengahnya hanya 4 juta. Rata-ratanya ditarik oleh segelintir orang.</p>",
+    "keluaran": "Jalan nekat: rata-rata 6.0 juta, nilai tengah 4 juta\nJalan biasa: rata-rata 7.7 juta, nilai tengah 8 juta"
+   },
+   {
+    "tag": "s",
+    "judul": "Saring siapa yang tampil",
+    "isi": "<p>Peluang tampilnya 0,50 untuk yang sukses dan 0,002 untuk yang lain.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Hanya 695 kisah dari 100.000 orang, dan sebagian besar yang pertama kamu lihat bernilai 200 juta.</p>",
+    "keluaran": "Kisah jalan nekat yang tampil: 695 dari 100.000 orang\nSepuluh kisah pertama di feed (juta): [200, 200, 4, 200, 200, 200, 4, 200, 200, 200]"
+   },
+   {
+    "tag": "s",
+    "judul": "Bandingkan dengan kenyataan",
+    "isi": "<p>Porsi suksesnya dihitung dua kali, pada semua orang dan pada yang tampil.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 1,0% menjadi 72%, dan rata-rata 6,0 juta menjadi 145 juta. Rumus Bayes juga memberi 72%.</p>",
+    "keluaran": "                    | semua orang | yang tampil di feed\nporsi yang sukses   |        1.0% | 72% (rumus 72%)\nrata-rata penghasilan |     6.0 jt | 145 jt"
+   },
+   {
+    "tag": "s",
+    "judul": "Luruskan dengan bobot",
+    "isi": "<p>Setiap kisah diberi bobot 1 dibagi peluang tampilnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Porsi suksesnya kembali ke 1,0% dan rata-ratanya ke 6,0 juta. Tabel terakhir menunjukkan bahwa makin jarang yang gagal bercerita, makin parah biasnya.</p>",
+    "keluaran": "Setelah dikoreksi: porsi sukses 1.0%, rata-rata 6.0 juta\n\nPeluang yang gagal ikut bercerita | porsi sukses di feed\n                            0.02% | 96%\n                            0.20% | 72%\n                            2.00% | 20%\n                           50.00% | 1%"
+   }
+  ],
+  "hasil": "<p>Dua batang ini menggambarkan orang-orang yang sama.</p>\n<ul><li><b>Semua yang nekat</b>: birunya hampir tidak terlihat, hanya 1%.</li><li><b>Yang tampil di feed</b>: birunya memenuhi hampir tiga perempat batang.</li></ul>\n<p>Tidak ada penghasilan yang diubah di antara kedua batang. Yang berubah hanya siapa yang boleh bercerita.</p>",
+  "file": "statville_69_selamat.py",
+  "keluaran_penuh": "Jalan nekat: rata-rata 6.0 juta, nilai tengah 4 juta\nJalan biasa: rata-rata 7.7 juta, nilai tengah 8 juta\n\nKisah jalan nekat yang tampil: 695 dari 100.000 orang\nSepuluh kisah pertama di feed (juta): [200, 200, 4, 200, 200, 200, 4, 200, 200, 200]\n\n                    | semua orang | yang tampil di feed\nporsi yang sukses   |        1.0% | 72% (rumus 72%)\nrata-rata penghasilan |     6.0 jt | 145 jt\n\nSetelah dikoreksi: porsi sukses 1.0%, rata-rata 6.0 juta\n\nPeluang yang gagal ikut bercerita | porsi sukses di feed\n                            0.02% | 96%\n                            0.20% | 72%\n                            2.00% | 20%\n                           50.00% | 1%",
+  "waktu": "0,7",
+  "grafik": "grafik/grafik_69.png"
+ }
+}

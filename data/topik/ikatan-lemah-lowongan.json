@@ -1,0 +1,337 @@
+{
+ "template": "standar",
+ "no": 67,
+ "judul": "Kenapa info lowongan kerja lebih sering datang dari kenalan jauh?",
+ "bidang": "Sosiologi (kekuatan ikatan lemah)",
+ "konsep": "Ikatan lemah dan betweenness di jaringan",
+ "title": "Kenapa info lowongan kerja lebih sering datang dari kenalan jauh?",
+ "desc": "Kenapa teman lama yang jarang mengobrol malah membawa kabar baru? Dijelaskan dengan jembatan antarlingkaran pertemanan.",
+ "sumber": "Granovetter, M. S. (1973). The strength of weak ties, American Journal of Sociology. Rajkumar, K., Saint-Jacques, G., Bojinov, I., Brynjolfsson, E., &amp; Aral, S. (2022). A causal test of the strength of weak ties, Science. Freeman, L. C. (1977). A set of measures of centrality based on betweenness, Sociometry. Jejaring di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Sahabatmu sudah mencari. <span class=\"hl\">Yang membawa kabar malah teman SMP.</span>",
+   "cerita": "<p>Tiga bulan mencari kerja. Sahabat-sahabatmu ikut membantu, dan setiap minggu mereka mengirim lowongan. Anehnya, lowongannya itu-itu saja, dan sudah kamu lihat.</p>\n<p>Lalu teman SMP yang terakhir kamu temui di sebuah pernikahan mengirim pesan pendek: \"Kantorku cari orang. Kamu masih di bidang itu?\" Kenapa orang yang jarang mengingatmu justru membawa kabar yang tidak dimiliki siapa pun?</p>",
+   "hero_svg": "<g class=\"ink thin\"><circle cx=\"100\" cy=\"150\" r=\"14\"/><circle cx=\"160\" cy=\"120\" r=\"14\"/><circle cx=\"110\" cy=\"230\" r=\"14\"/><circle cx=\"180\" cy=\"210\" r=\"14\"/><path d=\"M100 150 L160 120 L180 210 L110 230 Z M100 150 L180 210 M160 120 L110 230\"/><circle cx=\"390\" cy=\"130\" r=\"14\"/><circle cx=\"450\" cy=\"160\" r=\"14\"/><circle cx=\"400\" cy=\"220\" r=\"14\"/><circle cx=\"470\" cy=\"240\" r=\"14\"/><path d=\"M390 130 L450 160 L470 240 L400 220 Z M390 130 L470 240 M450 160 L400 220\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M194 208 C 250 180 320 190 386 218\"/><rect x=\"262\" y=\"140\" width=\"56\" height=\"38\" rx=\"4\"/><path style=\"fill:none\" d=\"M262 144 l28 20 l28 -20\"/></g><text x=\"140\" y=\"290\" class=\"hand\" text-anchor=\"middle\">lingkaranmu</text><text x=\"430\" y=\"290\" class=\"hand\" text-anchor=\"middle\">lingkaran lain</text><text x=\"290\" y=\"118\" class=\"hand acc-t\" text-anchor=\"middle\">kabar baru</text>",
+   "hero_alt": "Sketsa: dua lingkaran pertemanan yang rapat, dihubungkan satu garis yang membawa kabar",
+   "stats": [
+    [
+     "83%",
+     "Orang yang mendapat pekerjaan lewat kenalan, dan kenalan itu hanya kadang-kadang atau jarang mereka temui.",
+     "Granovetter, 1973"
+    ],
+    [
+     "20 juta",
+     "Pengguna LinkedIn dalam percobaan yang menguji gagasan ini lima puluh tahun kemudian.",
+     "Rajkumar dkk., Science, 2022"
+    ],
+    [
+     "0% → 65%",
+     "Lowongan dari lingkaran lain yang sampai kepadamu: lewat sahabat saja, dan ditambah kenalan jauh.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kenapa sahabat tidak punya kabar baru?",
+   "lead": "Bukan karena mereka kurang peduli. Mereka justru terlalu dekat denganmu.",
+   "isi": "<h3>Grup yang isinya sama</h3>\n<p>Kamu punya lima sahabat, dan mereka juga saling bersahabat. Kalau salah satu mendengar kabar, malam itu semua sudah tahu. Kabar kedua yang sampai kepadamu adalah kabar yang sama, dari orang lain.</p>\n<p>Teman SMP-mu hidup di lingkaran yang berbeda. Kabar yang basi di lingkarannya adalah <b>kabar baru</b> di lingkaranmu.</p>\n<p>Jadi ada dua hal yang harus dipisahkan: seberapa besar seseorang mau membantumu, dan seberapa berbeda yang ia ketahui.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang membuat sahabat saling kenal?",
+     "t1"
+    ],
+    [
+     "Apa istimewanya jembatan?",
+     "t2"
+    ],
+    [
+     "Bagaimana mengukur pentingnya?",
+     "t3"
+    ],
+    [
+     "Apakah makin jauh makin baik?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Enam kampung dan beberapa jembatan",
+   "lead": "Bayangkan setiap lingkaran pertemanan sebagai kampung. Di dalamnya banyak jalan. Antarkampung hanya ada beberapa jembatan.",
+   "langkah": [
+    {
+     "judul": "Sahabat dari sahabat menjadi sahabat",
+     "label": "Di dalam kampung",
+     "isi": "<p>Kalau kamu dekat dengan Dina dan dekat dengan Bima, lama-lama Dina dan Bima saling kenal. Kalian bertemu di acara yang sama.</p>\n<p>Karena itu di dalam kampung selalu ada banyak jalan. Satu jalan ditutup, ada jalan lain. Di simulasi, dua sahabat rata-rata punya <b>3,3 teman bersama</b>.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kenalan jauh menjadi jembatan",
+     "label": "Antar kampung",
+     "isi": "<p>Kamu dan teman SMP-mu tidak punya teman bersama. Kalau kalian berdua putus hubungan, kedua kampung itu mungkin tidak terhubung lagi.</p>\n<p>Hubungannya lemah: jarang mengobrol, tidak saling curhat. Tetapi <b>letaknya</b> istimewa.</p>",
+     "tanya": [
+      "kenapa jembatannya jarang berupa sahabat dekat?",
+      "Karena kalau kalian sangat dekat, temanmu dan temannya akan berkenalan juga. Jembatannya dikelilingi jalan baru, dan bukan jembatan satu-satunya lagi."
+     ]
+    },
+    {
+     "judul": "Hitung siapa yang lewat",
+     "label": "Mengukur",
+     "isi": "<p>Suruh setiap orang mengirim surat ke setiap orang lain lewat jalan tersingkat. Lalu hitung berapa surat yang melewati setiap ikatan.</p>\n<p>Jalan di dalam kampung dilewati sedikit. Jembatan dilewati hampir semua surat antarkampung. Di simulasi, kenalan jauh dilewati <b>14 kali</b> lebih banyak. Sepuluh ikatan yang paling ramai semuanya ikatan lemah.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Agak jauh, bukan paling jauh",
+     "label": "Yang ditemukan di LinkedIn",
+     "isi": "<p>Peneliti mengubah saran \"orang yang mungkin kamu kenal\" secara acak untuk 20 juta pengguna. Hasilnya: kenalan yang <b>agak lemah</b>, dengan sekitar sepuluh teman bersama, paling membantu orang mendapat pekerjaan. Yang terlalu dekat kurang membantu, dan yang hampir tidak dikenal juga kurang.</p>\n<p>Masuk akal. Orang harus cukup jauh untuk punya kabar baru, dan cukup dekat untuk mau meneruskannya.</p>",
+     "tanya": [
+      "jadi aku harus menambah koneksi sebanyak-banyaknya?",
+      "Tidak perlu. Menyapa beberapa orang yang pernah kamu kenal, dari lingkaran yang berbeda, lebih berarti daripada ratusan nama yang tidak pernah berbicara denganmu."
+     ]
+    }
+   ],
+   "perlu": "<p>Kita menilai hubungan dari kedekatannya, dan itu wajar. Jaringan melihat hal yang tidak kita rasakan: letak. Sebuah hubungan bisa terasa sepele dan tetap menjadi satu-satunya jalan bagi sebuah kabar.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Seberapa sering sebuah ikatan dilewati jalur terpendek bernama betweenness.",
+   "istilah": [
+    [
+     "Orang di jaringan",
+     "simpul",
+     "s, t"
+    ],
+    [
+     "Hubungan antara dua orang",
+     "sisi",
+     "e"
+    ],
+    [
+     "Sahabat dan kenalan jauh",
+     "ikatan kuat dan lemah",
+     "–"
+    ],
+    [
+     "Jalan tersingkat antara dua orang",
+     "jalur terpendek",
+     "σ<sub>st</sub>"
+    ],
+    [
+     "Yang melewati ikatan e",
+     "–",
+     "σ<sub>st</sub>(e)"
+    ],
+    [
+     "Jumlah surat yang lewat",
+     "edge betweenness",
+     "B(e)"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dua kampung berisi tiga orang, satu jembatan",
+     "html": "<svg viewBox=\"0 0 640 220\" class=\"sk\"><g class=\"ink thin\"><path d=\"M120 50 L120 160 L220 105 Z M520 50 L520 160 L420 105 Z\"/><circle cx=\"120\" cy=\"50\" r=\"15\"/><circle cx=\"120\" cy=\"160\" r=\"15\"/><circle cx=\"220\" cy=\"105\" r=\"15\"/><circle cx=\"520\" cy=\"50\" r=\"15\"/><circle cx=\"520\" cy=\"160\" r=\"15\"/><circle cx=\"420\" cy=\"105\" r=\"15\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M235 105 H405\"/></g><text x=\"320\" y=\"92\" class=\"hand acc-t\" text-anchor=\"middle\">9 surat</text><text x=\"180\" y=\"66\" class=\"hand sm\">4</text><text x=\"180\" y=\"160\" class=\"hand sm\">4</text><text x=\"96\" y=\"110\" class=\"hand sm\">1</text><text x=\"452\" y=\"66\" class=\"hand sm\">4</text><text x=\"452\" y=\"160\" class=\"hand sm\">4</text><text x=\"534\" y=\"110\" class=\"hand sm\">1</text></svg>",
+     "ket": "Hitung sendiri: setiap angka adalah banyaknya pasangan orang yang suratnya lewat di sana."
+    }
+   ],
+   "rumus": [
+    [
+     "Betweenness sebuah ikatan",
+     "\\[ B(e) = \\sum_{s < t} \\frac{\\sigma_{st}(e)}{\\sigma_{st}} \\]",
+     "<p>Untuk setiap pasangan orang, lihat jalur terpendeknya. Kalau semuanya lewat e, tambahkan 1. Kalau ada dua jalur sama pendek dan satu lewat e, tambahkan ½.</p>"
+    ],
+    [
+     "Hitung jembatan di gambar",
+     "\\[ B(\\text{jembatan}) = 3 \\times 3 = 9 \\]",
+     "<p>Tiga orang di kiri, tiga di kanan. Setiap pasangan kiri dan kanan harus lewat jembatan, jadi 3 × 3 = <b>9</b> surat. Ikatan antara dua orang di pojok kiri hanya dilewati surat mereka berdua, jadi 1.</p>"
+    ],
+    [
+     "Dibagi semua pasangan",
+     "\\[ \\tilde{B}(e) = \\frac{B(e)}{n(n-1)/2}, \\qquad \\frac{0{,}0603}{0{,}0043} \\approx 14 \\]",
+     "<p>Dengan 150 orang ada 11.175 pasangan. Rata-rata kenalan jauh dilewati 6% dari semua pasangan, sahabat hanya 0,4%.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Kabar lewat jalan terpendek.",
+     "Kenyataannya kabar menyebar ke mana-mana dan sering berhenti di tengah."
+    ],
+    [
+     "Semua ikatan sama mudah dilewati.",
+     "Sahabat lebih mau berusaha untukmu daripada kenalan."
+    ],
+    [
+     "Lingkarannya terpisah jelas.",
+     "Kehidupan sungguhan lebih tumpang tindih."
+    ],
+    [
+     "Lemah selalu berarti jembatan.",
+     "Banyak kenalan jauh ternyata berada di lingkaran yang sama juga."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Lepaskan sebuah info lowongan",
+   "lead": "Garis oranye adalah kenalan jauh. Klik seseorang untuk menjadikannya sumber info, lalu tambah langkahnya.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"400\" aria-label=\"Empat lingkaran pertemanan dan ikatan lemahnya\" style=\"cursor:pointer\"></canvas></div>\n<div class=\"card\"><p>Klik satu orang untuk memulai info lowongan dari dia.</p><div class=\"ctrl col\"><label>Banyak ikatan lemah <output id=\"wO\"></output><input type=\"range\" id=\"w\" min=\"0\" max=\"12\" value=\"5\" step=\"1\"></label><label>Langkah penyebaran info <output id=\"lO\"></output><input type=\"range\" id=\"l\" min=\"0\" max=\"8\" value=\"0\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Jaringan lain</button></div></div></div>",
+   "coba": [
+    [
+     "Naikkan langkahnya satu demi satu sampai 6.",
+     "Di langkah ke berapa infonya keluar dari lingkaran pertama?",
+     "<p>Biasanya di langkah ke-2. Di langkah ke-4 sudah 32 dari 48 orang yang mendengar, dan di langkah ke-6 hampir semuanya.</p>\n<p><b>Artinya:</b> begitu kabar menyeberang satu jembatan, seluruh kampung di seberangnya segera tahu.</p>"
+    ],
+    [
+     "Hapus semua ikatan lemah.",
+     "Berapa orang yang masih bisa mendengar, walaupun langkahnya banyak?",
+     "<p>Hanya 12, yaitu lingkarannya sendiri.</p>\n<p><b>Artinya:</b> persahabatan yang rapat menyebarkan kabar dengan cepat, tetapi tidak ke mana-mana.</p>"
+    ],
+    [
+     "Tambahkan satu ikatan lemah saja.",
+     "Apa bedanya satu kenalan?",
+     "<p>Jangkauannya langsung menjadi 24 orang, dua lingkaran. Ikatan itu dilewati 144 pasangan, sedangkan ikatan kuat rata-rata 9.</p>\n<p><b>Artinya:</b> jembatan pertama adalah yang paling berharga.</p>"
+    ],
+    [
+     "Tambahkan ikatan lemahnya sampai 12.",
+     "Apakah setiap ikatan lemah tetap sepenting itu?",
+     "<p>Tidak. Rata-ratanya turun menjadi 97 pasangan, karena lalu lintasnya terbagi.</p>\n<p><b>Artinya:</b> nilainya berasal dari kelangkaan, bukan dari kelemahannya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke pesan teman SMP-mu. Ia tidak lebih peduli daripada sahabat-sahabatmu. Ia hanya berdiri di kampung lain, dan kebetulan masih ada jembatan di antara kalian. Jembatan seperti itu kadang cukup dirawat dengan satu sapaan setahun.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Sahabat tahu hal yang sama",
+     "Karena mereka juga saling kenal."
+    ],
+    [
+     "Kenalan jauh menjadi jembatan",
+     "Kabar baru hampir selalu lewat sana."
+    ],
+    [
+     "Betweenness mengukur letak",
+     "Bukan kedekatan, melainkan berapa jalur yang lewat."
+    ],
+    [
+     "Agak jauh paling membantu",
+     "Terlalu jauh, dan ia tidak akan meneruskan kabarnya."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🦠 Wabah",
+     "Memutus jembatan memperlambat penularan antar daerah."
+    ],
+    [
+     "🚇 Transportasi",
+     "Stasiun yang membuat seluruh jalur macet kalau ditutup."
+    ],
+    [
+     "🧠 Otak",
+     "Jalur yang menghubungkan bagian otak yang jauh."
+    ],
+    [
+     "🏢 Perusahaan",
+     "Orang yang menghubungkan dua divisi."
+    ],
+    [
+     "⚡ Listrik",
+     "Saluran yang kalau putus memadamkan satu kota."
+    ],
+    [
+     "🔎 Menemukan komunitas",
+     "Hapus ikatan dengan betweenness tertinggi, dan kelompoknya terpisah."
+    ]
+   ],
+   "lakukan_judul": "Merawat jembatan",
+   "lakukan": [
+    "Sapa dua atau tiga teman lama dari lingkungan yang berbeda, tanpa meminta apa-apa.",
+    "Saat mencari kerja, beri tahu juga kenalan jauh, dengan jelas: bidang apa dan kota mana.",
+    "Teruskan lowongan yang tidak cocok untukmu. Kamu juga jembatan bagi orang lain.",
+    "Ikuti satu kegiatan di luar lingkaran yang biasa."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Temukan <span class=\"hl\">jembatan pertemanan</span> dengan Python",
+  "sub": "Kita buat enam lingkaran pertemanan, menghubungkannya dengan 15 kenalan jauh, lalu mengukur ikatan mana yang paling penting.",
+  "rencana": "Dengan menghapus ikatan dan menghitung ulang, kita bisa melihat akibatnya, sesuatu yang tidak bisa dilakukan pada pertemanan sungguhan.",
+  "sederhana": "Jejaring sungguhan tidak serapi ini. Lingkaran kita sengaja dibuat jelas supaya jembatannya mudah dilihat.",
+  "alat": [
+   [
+    "networkx",
+    "jaringan, jalur terpendek, dan betweenness"
+   ],
+   [
+    "numpy",
+    "bilangan acak"
+   ],
+   [
+    "matplotlib",
+    "gambar jaringan"
+   ]
+  ],
+  "data": "150 orang simulasi dalam enam lingkaran. Di dalam lingkaran, 35% pasangan bersahabat. Antarlingkaran ada 15 kenalan jauh.",
+  "data_singkat": "jejaring simulasi berisi 150 orang",
+  "ringkas": "Buat lingkaran dan jembatannya, hitung betweenness, hapus ikatannya, lalu lihat berapa lowongan yang sampai.",
+  "alur": [
+   "6 lingkaran",
+   "betweenness",
+   "hapus ikatan",
+   "1.000 lowongan"
+  ],
+  "asumsi": [
+   [
+    "Info berhenti setelah 4 langkah.",
+    "Setelah itu dianggap basi."
+   ],
+   [
+    "Setiap orang meneruskan info.",
+    "Kenyataannya banyak yang lupa."
+   ],
+   [
+    "Lemah berarti antarlingkaran.",
+    "Kita menetapkannya begitu di simulasi."
+   ],
+   [
+    "Lowongan muncul di sembarang tempat.",
+    "Tidak ada perusahaan yang lebih penting."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat lingkaran dan jembatan",
+    "isi": "<p>Sahabat hanya dibuat di dalam lingkaran, kenalan jauh hanya antarlingkaran.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 664 ikatan kuat dan hanya 15 ikatan lemah. Sahabat punya 3,3 teman bersama, kenalan jauh tidak punya sama sekali.</p>",
+    "keluaran": "664 ikatan kuat, 15 ikatan lemah\nTeman bersama: sahabat 3.3 orang, kenalan jauh 0.0 orang"
+   },
+   {
+    "tag": "ml",
+    "judul": "Hitung betweenness",
+    "isi": "<p><code>edge_betweenness_centrality</code> menelusuri jalur terpendek semua pasangan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Kenalan jauh dilewati 14 kali lebih banyak, dan menempati seluruh sepuluh besar.</p>",
+    "keluaran": "Betweenness rata-rata: kuat 0.0043, lemah 0.0603 (14 kali)\n10 ikatan yang paling sering dilewati: ['lemah', 'lemah', 'lemah', 'lemah', 'lemah', 'lemah', 'lemah', 'lemah', 'lemah', 'lemah']"
+   },
+   {
+    "tag": "s",
+    "judul": "Hapus ikatannya",
+    "isi": "<p>15 ikatan kuat dihapus acak, lalu dibandingkan dengan menghapus semua 15 ikatan lemah.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Menghapus 15 sahabat tidak terasa, tetap 70%. Menghapus 15 kenalan membuat jangkauannya jatuh menjadi 17%.</p>",
+    "keluaran": "Jaringan                      | orang yang mendengar info\nlengkap                       | 70%\n15 ikatan kuat dihapus        | 70%\n15 ikatan lemah dihapus       | 17%"
+   },
+   {
+    "tag": "s",
+    "judul": "Kirim 1.000 lowongan",
+    "isi": "<p>Setiap lowongan muncul di lingkaran yang bukan lingkaranmu.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Lewat sahabat saja, tidak ada yang sampai. Ditambah kenalan jauh, 65% sampai.</p>",
+    "keluaran": "Lowongan dari lingkaran lain yang sampai kepadamu\n  sahabat saja        : 0%\n  sahabat dan kenalan : 65%"
+   }
+  ],
+  "hasil": "<p>Setiap titik adalah satu orang. Garis tipis adalah sahabat, garis oranye adalah kenalan jauh.</p>\n<ul><li><b>Enam gumpalan</b> muncul sendiri, karena orang yang terhubung ditarik berdekatan oleh komputer.</li><li><b>Garis oranye</b> sedikit sekali, dan hampir semuanya melintas di ruang kosong antar gumpalan.</li></ul>\n<p>Tutup garis oranye dengan jarimu, dan gambarnya berubah menjadi enam pulau.</p>",
+  "file": "statville_67_lowongan.py",
+  "keluaran_penuh": "664 ikatan kuat, 15 ikatan lemah\nTeman bersama: sahabat 3.3 orang, kenalan jauh 0.0 orang\n\nBetweenness rata-rata: kuat 0.0043, lemah 0.0603 (14 kali)\n10 ikatan yang paling sering dilewati: ['lemah', 'lemah', 'lemah', 'lemah', 'lemah', 'lemah', 'lemah', 'lemah', 'lemah', 'lemah']\n\nJaringan                      | orang yang mendengar info\nlengkap                       | 70%\n15 ikatan kuat dihapus        | 70%\n15 ikatan lemah dihapus       | 17%\n\nLowongan dari lingkaran lain yang sampai kepadamu\n  sahabat saja        : 0%\n  sahabat dan kenalan : 65%",
+  "waktu": "1,2",
+  "grafik": "grafik/grafik_67.png"
+ }
+}

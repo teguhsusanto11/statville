@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 56,
+ "judul": "Bagaimana opini publik soal kebijakan diukur dari jutaan cuitan?",
+ "bidang": "Ilmu politik (opini publik)",
+ "konsep": "Analisis sentimen berbasis leksikon dan bias representasi",
+ "title": "Bagaimana opini publik soal kebijakan diukur dari jutaan cuitan?",
+ "desc": "Kenapa grafik sentimen warganet bisa menyesatkan? Dijelaskan dengan kamus kata positif dan negatif, lalu siapa saja yang sebenarnya bersuara.",
+ "sumber": "Wojcik, S., &amp; Hughes, A. (2019). Sizing up Twitter users, Pew Research Center. Taboada, M., Brooke, J., Tofiloski, M., Voll, K., &amp; Stede, M. (2011). Lexicon-based methods for sentiment analysis, Computational Linguistics. Kebijakan, akun, dan cuitan di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "\"79% warganet menolak.\" <span class=\"hl\">Warganet yang mana?</span>",
+   "cerita": "<p>Sebuah grafik beredar: hampir delapan dari sepuluh cuitan tentang kebijakan baru bernada negatif. Judul beritanya \"Warganet menolak\". Kamu mengangguk, karena linimasamu memang penuh kemarahan.</p>\n<p>Lalu kamu bertanya kepada orang serumah, teman kantor, dan penjual bubur. Pendapat mereka terbelah dua. Siapa yang salah hitung?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M70 90 h200 v90 h-130 l-30 32 v-32 h-40 z\"/><path d=\"M310 130 h180 v80 h-30 v30 l-30 -30 h-120 z\"/></g><g class=\"acc\"><path d=\"M90 250 h150 v66 h-94 l-24 26 v-26 h-32 z\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M90 115 h150 M90 138 h110 M330 155 h140 M330 178 h90\"/><circle cx=\"380\" cy=\"320\" r=\"13\"/><circle cx=\"420\" cy=\"320\" r=\"13\"/><circle cx=\"460\" cy=\"320\" r=\"13\"/><circle cx=\"500\" cy=\"320\" r=\"13\"/></g><text x=\"165\" y=\"290\" class=\"hand acc-t\" text-anchor=\"middle\">aku lagi, aku lagi</text><text x=\"440\" y=\"368\" class=\"hand\" text-anchor=\"middle\">yang tidak mencuit</text>",
+   "hero_alt": "Sketsa: beberapa gelembung cuitan besar dari sedikit orang, dan deretan orang yang diam",
+   "stats": [
+    [
+     "21% → 51%",
+     "Porsi suara positif di simulasi: dihitung per cuitan, lalu dihitung per akun.",
+     "Simulasi StatVille"
+    ],
+    [
+     "80%",
+     "Cuitan orang dewasa di Amerika Serikat yang ditulis oleh 10% akun teraktif.",
+     "Pew Research Center, 2019"
+    ],
+    [
+     "−1 sampai +1",
+     "Rentang skor sebuah kalimat, dari sangat negatif sampai sangat positif.",
+     "Metode leksikon"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Menghitung kata atau menghitung orang?",
+   "lead": "Ada dua pekerjaan yang sering dicampur: membaca nada sebuah kalimat, dan menyimpulkan pendapat seluruh warga.",
+   "isi": "<h3>Ruang rapat dengan satu orang cerewet</h3>\n<p>Rapat warga dihadiri sepuluh orang. Satu orang bicara dua puluh tujuh kali. Yang lain bicara sekali. Kalau notulis menghitung <b>kalimat</b>, pendapat si cerewet mendominasi catatan. Kalau notulis menghitung <b>orang</b>, ia hanya satu dari sepuluh.</p>\n<p>Grafik sentimen biasanya menghitung kalimat. Itu tidak salah, tetapi judulnya sering ditulis seolah-olah menghitung orang.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana komputer membaca nada kalimat?",
+     "t1"
+    ],
+    [
+     "Kapan kamus kata salah paham?",
+     "t2"
+    ],
+    [
+     "Kenapa hasil per cuitan dan per akun berbeda?",
+     "t3"
+    ],
+    [
+     "Apakah akun mewakili warga?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Dari satu kalimat ke seluruh warga",
+   "lead": "Kita naik tangga satu per satu: kalimat, akun, pengguna media sosial, lalu seluruh warga. Di setiap anak tangga ada yang bisa tergelincir.",
+   "langkah": [
+    {
+     "judul": "Beri nilai dengan kamus",
+     "label": "Skor kalimat",
+     "isi": "<p>Buat dua daftar kata. Daftar positif: bagus, setuju, membantu, adil. Daftar negatif: mahal, kecewa, menolak, rugi.</p>\n<p>Baca kalimat \"harga makin <b>mahal</b>, tapi programnya <b>membantu</b>\". Ada satu kata positif dan satu negatif, jadi nilainya imbang. \"Saya <b>setuju</b>, ini <b>adil</b>\" punya dua kata positif, jadi nilainya paling tinggi.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kata \"tidak\" membalik segalanya",
+     "label": "Salah paham pertama",
+     "isi": "<p>\"Tidak setuju\" berisi kata \"setuju\". Kamus yang polos akan memberinya nilai positif. Jadi kita tambahkan aturan: kalau di depannya ada \"tidak\", \"bukan\", atau \"belum\", balik nilainya.</p>\n<p>Masih ada yang lolos: \"<b>Bagus</b> sekali, dompet langsung kosong.\" Manusia langsung tahu itu sindiran. Kamus memberinya nilai penuh.</p>",
+     "tanya": [
+      "kenapa tidak memakai AI saja?",
+      "Model bahasa memang lebih pandai menangkap sindiran. Tetapi anak tangga berikutnya tetap sama: secanggih apa pun pembacanya, yang dibaca tetap hanya orang yang menulis."
+     ]
+    },
+    {
+     "judul": "Sepuluh persen yang menulis tujuh dari sepuluh cuitan",
+     "label": "Salah paham kedua",
+     "isi": "<p>Misalkan ada 300 akun. Sepuluh persen, yaitu 30 akun, mencuit masing-masing sekitar 27 kali. Sisanya hanya sekali.</p>\n<p>30 akun itu menghasilkan sekitar 800 cuitan. Akun yang lain, 270 orang, menghasilkan sekitar 300. Kalau akun yang rajin kebetulan sedang marah, grafiknya ikut marah.</p>\n<p>Obatnya sederhana: rata-ratakan dulu cuitan <b>milik satu akun</b>, lalu hitung satu akun satu suara.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Akun bukan warga",
+     "label": "Salah paham ketiga",
+     "isi": "<p>Setelah satu akun satu suara, kita baru tahu pendapat <b>pengguna aplikasi itu yang ikut bicara</b>. Penjual bubur yang tidak punya akun tidak terhitung. Orang tua juga lebih jarang ada.</p>\n<p>Kalau kita tahu susunan usia pengguna dan susunan usia warga, sebagian bisa diperbaiki dengan <a href=\"../topik/?t=survei-pembobotan\">pembobotan</a>. Tetapi pendapat orang yang sama sekali tidak bersuara tetap harus ditanyakan langsung.</p>",
+     "tanya": [
+      "jadi sentimen media sosial tidak berguna?",
+      "Berguna untuk hal lain: melihat keluhan apa yang muncul, seberapa cepat, dan kapan nadanya berubah. Yang keliru adalah menyebutnya sebagai pendapat rakyat."
+     ]
+    }
+   ],
+   "perlu": "<p>Tidak ada manusia yang sanggup membaca sejuta cuitan. Kamus kata membacanya dalam hitungan detik dengan aturan yang bisa diperiksa siapa saja. Justru karena mudah, orang lupa bertanya siapa yang menulis cuitan itu.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Memberi nilai pada nada tulisan bernama analisis sentimen. Daftar katanya bernama leksikon.",
+   "istilah": [
+    [
+     "Daftar kata positif dan negatif",
+     "leksikon sentimen",
+     "–"
+    ],
+    [
+     "Nilai satu cuitan",
+     "skor polaritas",
+     "s"
+    ],
+    [
+     "Banyak kata positif dan negatif",
+     "–",
+     "n<sub>+</sub>, n<sub>−</sub>"
+    ],
+    [
+     "Kata \"tidak\" yang membalik",
+     "negasi",
+     "–"
+    ],
+    [
+     "Satu akun satu suara",
+     "agregasi per akun",
+     "s̄<sub>a</sub>"
+    ],
+    [
+     "Yang bersuara tidak mirip semua warga",
+     "bias representasi",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Orang yang sama, dihitung dengan dua cara",
+     "html": "<svg viewBox=\"0 0 640 230\" class=\"sk\"><g class=\"ink thin\"><rect x=\"60\" y=\"45\" width=\"520\" height=\"42\"/><rect x=\"60\" y=\"145\" width=\"520\" height=\"42\"/></g><g class=\"acc\"><rect x=\"60\" y=\"45\" width=\"380\" height=\"42\"/><rect x=\"60\" y=\"145\" width=\"52\" height=\"42\"/></g><text x=\"60\" y=\"34\" class=\"hand sm\">dihitung per cuitan</text><text x=\"60\" y=\"134\" class=\"hand sm\">dihitung per akun</text><text x=\"250\" y=\"73\" class=\"hand acc-t\" text-anchor=\"middle\">73% dari akun rajin</text><text x=\"510\" y=\"73\" class=\"hand sm\" text-anchor=\"middle\">akun lain</text><text x=\"125\" y=\"173\" class=\"hand acc-t\">10%</text><text x=\"380\" y=\"173\" class=\"hand\" text-anchor=\"middle\">akun lain 90%</text></svg>",
+     "ket": "Kelompok biru sama besarnya. Yang berubah hanya apa yang dihitung."
+    }
+   ],
+   "rumus": [
+    [
+     "Skor satu cuitan",
+     "\\[ s = \\frac{n_{+} - n_{-}}{n_{+} + n_{-}} \\]",
+     "<p>\"Tidak setuju, harga makin mahal\": tidak setuju dibalik menjadi negatif, dan mahal negatif. Jadi n₊ = 0 dan n₋ = 2, sehingga s = (0 − 2)/2 = <b>−1</b>. \"Bagus tapi berat\" menghasilkan (1 − 1)/2 = <b>0</b>.</p>"
+    ],
+    [
+     "Dihitung per cuitan",
+     "\\[ P_{\\text{cuitan}} = \\frac{a\\,c\\,r + (1-a)\\,d\\,b}{a\\,c + (1-a)\\,d} = \\frac{0{,}1(27)(0{,}15) + 0{,}9(1{,}1)(0{,}55)}{0{,}1(27) + 0{,}9(1{,}1)} \\approx 0{,}26 \\]",
+     "<p>a = 10% akun rajin, c = 27 cuitan dari masing-masing, r = 15% di antaranya setuju. Akun biasa menulis d = 1,1 cuitan, dan b = 55% setuju. Penyebutnya jumlah semua cuitan, pembilangnya cuitan yang positif.</p>"
+    ],
+    [
+     "Dihitung per akun",
+     "\\[ P_{\\text{akun}} = a\\,r + (1-a)\\,b = 0{,}1(0{,}15) + 0{,}9(0{,}55) = 0{,}51 \\]",
+     "<p>Banyaknya cuitan, c dan d, hilang dari rumus. Orang yang sama, pendapat yang sama, tetapi hasilnya <b>51%</b> dan bukan 26%.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Kata mencerminkan sikap.",
+     "Sindiran, candaan, dan bahasa gaul sering lolos dari kamus."
+    ],
+    [
+     "Satu akun satu orang.",
+     "Ada orang dengan beberapa akun, dan ada akun bot."
+    ],
+    [
+     "Akun rajin bisa dikenali.",
+     "Batas \"sangat rajin\" adalah pilihan peneliti."
+    ],
+    [
+     "Diam tidak diketahui artinya.",
+     "Orang yang tidak mencuit bisa setuju, tidak setuju, atau tidak peduli."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Uji kamusnya, lalu ubah siapa yang bersuara",
+   "lead": "Ketik kalimatmu sendiri di kotak atas. Di bawahnya, geser susunan akunnya. Batang menampilkan hasil yang diharapkan dari rumus, jadi bisa sedikit berbeda dari satu kali simulasi di kode Python.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"250\" aria-label=\"Nada positif dihitung per cuitan dan per akun\"></canvas></div>\n<div class=\"card\"><label for=\"tx\"><b>Uji kamusnya.</b> Tulis satu kalimat:</label><input type=\"text\" id=\"tx\" value=\"Tidak setuju, harga makin mahal\" maxlength=\"120\" style=\"width:100%;font:16px Inter;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0\"><p id=\"sk\" class=\"small\" aria-live=\"polite\"></p><div class=\"ctrl col\"><label>Porsi akun yang sangat rajin <output id=\"aO\"></output><input type=\"range\" id=\"a\" min=\"0\" max=\"50\" value=\"10\" step=\"5\"></label><label>Cuitan tiap akun rajin <output id=\"cO\"></output><input type=\"range\" id=\"c\" min=\"1\" max=\"60\" value=\"27\" step=\"1\"></label><label>Akun rajin yang setuju <output id=\"rO\"></output><input type=\"range\" id=\"r\" min=\"0\" max=\"100\" value=\"15\" step=\"5\"></label><label>Akun biasa yang setuju <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"0\" max=\"100\" value=\"55\" step=\"5\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Ketik \"Bagus sekali, dompet langsung kosong\".",
+     "Berapa skornya?",
+     "<p>+1,0. Kata yang dikenali hanya \"bagus\".</p>\n<p><b>Artinya:</b> kamus menghitung kata, bukan memahami maksud. Coba juga \"tidak bagus\", dan aturan pembaliknya bekerja.</p>"
+    ],
+    [
+     "Turunkan cuitan tiap akun rajin dari 27 menjadi 1.",
+     "Apa yang terjadi pada jarak kedua batang?",
+     "<p>Jaraknya hilang. Keduanya sekitar 51%.</p>\n<p><b>Artinya:</b> masalahnya bukan pada pendapat akun rajin, melainkan pada berapa kali mereka dihitung.</p>"
+    ],
+    [
+     "Kembalikan ke 27, lalu buat akun rajin 55% setuju, sama dengan akun biasa.",
+     "Mereka tetap menulis 73% cuitan. Apakah hasilnya masih melenceng?",
+     "<p>Tidak. Kedua batang sama.</p>\n<p><b>Artinya:</b> suara yang mendominasi baru menyesatkan kalau pendapatnya berbeda dari yang lain. Sayangnya, orang yang sangat peduli memang biasanya lebih rajin menulis.</p>"
+    ],
+    [
+     "Buat akun rajin 95% setuju.",
+     "Ke arah mana grafik per cuitan bergeser sekarang?",
+     "<p>Naik ke sekitar 84%, padahal per akun 59%.</p>\n<p><b>Artinya:</b> kampanye pendukung yang rajin bisa membuat kebijakan terlihat jauh lebih disukai daripada kenyataannya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke grafik tadi. Hitungannya mungkin benar: 79% <b>cuitan</b> bernada negatif. Yang keliru adalah judulnya. Di simulasi kita, 51% akun setuju, dan kalau orang tua yang jarang punya akun ikut dihitung, angkanya berubah lagi.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Leksikon menghitung kata",
+     "Cepat dan bisa diperiksa, tetapi sulit menangkap sindiran."
+    ],
+    [
+     "Cuitan bukan akun",
+     "Sedikit akun bisa menulis sebagian besar cuitan."
+    ],
+    [
+     "Akun bukan warga",
+     "Yang tidak punya akun dan yang diam tidak terhitung."
+    ],
+    [
+     "Baca satuan hitungnya",
+     "\"79% cuitan\" dan \"79% warga\" adalah dua kalimat yang berbeda."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🛍️ Ulasan produk",
+     "Membaca nada ribuan ulasan sekaligus."
+    ],
+    [
+     "☎️ Layanan pelanggan",
+     "Pesan yang marah didahulukan."
+    ],
+    [
+     "📈 Pasar saham",
+     "Nada berita dipakai sebagai salah satu petunjuk."
+    ],
+    [
+     "🎬 Film baru",
+     "Memantau reaksi penonton di hari pertama."
+    ],
+    [
+     "🏛️ Aduan warga",
+     "Mengelompokkan keluhan menurut topik dan nadanya."
+    ],
+    [
+     "📚 Penelitian sastra",
+     "Melihat naik turunnya suasana di sebuah novel."
+    ]
+   ],
+   "lakukan_judul": "Saat melihat grafik sentimen",
+   "lakukan": [
+    "Cari kata \"cuitan\", \"akun\", atau \"orang\" di keterangan grafiknya.",
+    "Tanyakan berapa akun yang menghasilkan semua cuitan itu.",
+    "Bandingkan dengan survei yang respondennya dipilih acak.",
+    "Ingat bahwa linimasamu sendiri juga hanya menampilkan sebagian kecil orang."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Ukur <span class=\"hl\">sentimen warganet</span> dengan Python",
+  "sub": "Kita buat kamus kata kecil berbahasa Indonesia, memberi skor pada lebih dari seribu cuitan, lalu menghitung hasilnya dengan dua cara.",
+  "rencana": "Karena pendapat setiap akun kita tentukan sendiri, kita tahu cara menghitung mana yang lebih dekat dengan kenyataan.",
+  "sederhana": "Leksikon sungguhan berisi ribuan kata, dan banyak proyek kini memakai model bahasa. Kamus kita hanya 14 kata supaya mudah diikuti.",
+  "alat": [
+   [
+    "numpy",
+    "membuat akun dan menghitung rata-rata"
+   ],
+   [
+    "matplotlib",
+    "grafik perbandingan"
+   ]
+  ],
+  "data": "300 akun simulasi. Sepuluh persen mencuit sekitar 27 kali dan hanya 15% di antaranya setuju. Sisanya mencuit sekali atau dua kali.",
+  "data_singkat": "1.137 cuitan simulasi dari 300 akun",
+  "ringkas": "Beri skor dengan kamus, lalu bandingkan rata-rata semua cuitan, rata-rata per akun, dan hasil setelah dibobot menurut usia.",
+  "alur": [
+   "kamus kata",
+   "skor cuitan",
+   "rata-rata per akun",
+   "bobot usia"
+  ],
+  "asumsi": [
+   [
+    "Setiap akun punya satu sikap.",
+    "Setuju atau tidak, dan tidak berubah."
+   ],
+   [
+    "Kalimatnya dipilih dari delapan contoh.",
+    "Karena itu kamusnya hampir tidak pernah salah baca."
+   ],
+   [
+    "Akun rajin lebih sering tidak setuju.",
+    "Ini pengandaian, dan bisa dibalik."
+   ],
+   [
+    "Porsi usia pengguna 60, 30, dan 10 persen.",
+    "Angka karangan untuk menunjukkan caranya."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "ml",
+    "judul": "Tulis kamus dan pemberi skor",
+    "isi": "<p>Fungsi <code>skor</code> membaca kata satu per satu. Kalau kata sebelumnya pembalik, nilainya dibalik.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tiga kalimat pertama dinilai masuk akal. Yang keempat, sebuah sindiran, mendapat +1,0. Kamus tidak punya selera humor.</p>",
+    "keluaran": "+1.0  Kebijakan ini tepat dan membantu\n-1.0  Tidak setuju, harga makin mahal\n+0.0  Bagus tapi berat\n+1.0  Wah bagus sekali, dompet langsung kosong"
+   },
+   {
+    "tag": "s",
+    "judul": "Buat akun yang rajin dan yang biasa",
+    "isi": "<p><code>np.repeat</code> mengulang nomor akun sebanyak jumlah cuitannya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 30 akun teraktif menulis 74% cuitan. Angka ini mirip dengan temuan Pew, walaupun datanya buatan.</p>",
+    "keluaran": "1137 cuitan dari 300 akun; 10% akun teraktif menulis 74% cuitan"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung dengan dua cara",
+    "isi": "<p>Baris pertama merata-ratakan semua cuitan. Baris kedua merata-ratakan tiap akun lebih dulu.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Per cuitan hanya 21% positif. Per akun 51%, sama dengan sikap yang sebenarnya.</p>",
+    "keluaran": "Cuitan bernada positif : 21%\nAkun bernada positif   : 51%\nAkun yang benar setuju : 51%"
+   },
+   {
+    "tag": "s",
+    "judul": "Dari pengguna ke warga",
+    "isi": "<p>Rata-rata tiap kelompok usia dikalikan porsinya, sekali dengan susunan pengguna dan sekali dengan susunan warga.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 50% menjadi 58%, karena kelompok usia yang lebih setuju ternyata jarang ada di media sosial.</p>",
+    "keluaran": "Rata-rata pengguna media sosial : 50% setuju\nSetelah dibobot menurut usia    : 58% setuju"
+   }
+  ],
+  "hasil": "<p>Ketiga batang berasal dari 300 akun yang sama.</p>\n<ul><li><b>Dihitung per cuitan</b>: 21%. Inilah angka yang biasanya masuk berita.</li><li><b>Dihitung per akun</b>: 51%.</li><li><b>Sebenarnya</b>: 51%, karena sikap setiap akun memang kita tentukan sejak awal.</li></ul>\n<p>Kamusnya tidak salah baca. Selisih 30 poin itu seluruhnya berasal dari cara menghitung.</p>",
+  "file": "statville_56_sentimen.py",
+  "keluaran_penuh": "+1.0  Kebijakan ini tepat dan membantu\n-1.0  Tidak setuju, harga makin mahal\n+0.0  Bagus tapi berat\n+1.0  Wah bagus sekali, dompet langsung kosong\n\n1137 cuitan dari 300 akun; 10% akun teraktif menulis 74% cuitan\nCuitan bernada positif : 21%\nAkun bernada positif   : 51%\nAkun yang benar setuju : 51%\n\nRata-rata pengguna media sosial : 50% setuju\nSetelah dibobot menurut usia    : 58% setuju",
+  "waktu": "0,7",
+  "grafik": "grafik/grafik_56.png"
+ }
+}

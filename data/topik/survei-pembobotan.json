@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 51,
+ "judul": "Kenapa hasil survei elektabilitas bisa berbeda-beda antarlembaga?",
+ "bidang": "Ilmu politik (metode survei)",
+ "konsep": "Pembobotan sampel dan house effect",
+ "title": "Kenapa hasil survei elektabilitas bisa berbeda-beda antarlembaga?",
+ "desc": "Kenapa dua survei di minggu yang sama memberi angka berbeda? Dijelaskan dengan susunan sampel, pembobotan, dan house effect. Memakai partai fiktif.",
+ "sumber": "Shirani-Mehr, H., Rothschild, D., Goel, S., &amp; Gelman, A. (2018). Disentangling bias and variance in election polls, Journal of the American Statistical Association. Jackman, S. (2005). Pooling the polls over an election campaign, Australian Journal of Political Science. Partai, lembaga, dan angka dukungan di halaman ini fiktif.",
+ "kerja": {
+  "hook": {
+   "h1": "Minggu yang sama, partai yang sama. <span class=\"hl\">Kok angkanya beda?</span>",
+   "cerita": "<p>Pagi ini sebuah lembaga survei menulis dukungan untuk Partai Melati 31%. Siangnya, lembaga lain menulis 42%. Kolom komentar langsung ramai: \"pasti ada yang dibayar\".</p>\n<p>Bisa saja ada yang curang. Tapi dua survei yang sama-sama jujur pun bisa berbeda sejauh itu. Dari mana selisihnya?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"70\" y=\"80\" width=\"170\" height=\"210\" rx=\"14\"/><rect x=\"320\" y=\"80\" width=\"170\" height=\"210\" rx=\"14\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M95 230 h120 M95 255 h80 M345 230 h120 M345 255 h80\"/></g><g class=\"acc\"><rect x=\"95\" y=\"165\" width=\"50\" height=\"32\" rx=\"6\"/><rect x=\"345\" y=\"165\" width=\"88\" height=\"32\" rx=\"6\"/></g><text x=\"155\" y=\"140\" class=\"hand\" text-anchor=\"middle\">Survei A: 31%</text><text x=\"405\" y=\"140\" class=\"hand\" text-anchor=\"middle\">Survei D: 42%</text><text x=\"280\" y=\"190\" class=\"hand acc-t\" text-anchor=\"middle\">?</text><text x=\"280\" y=\"345\" class=\"hand\" text-anchor=\"middle\">siapa yang ditanya, dan bagaimana bertanyanya</text>",
+   "hero_alt": "Sketsa: dua lembar hasil survei berdampingan dengan angka dukungan yang berbeda",
+   "stats": [
+    [
+     "31% vs 42%",
+     "Hasil mentah dua lembaga di simulasi, padahal dukungan sebenarnya 32,3%.",
+     "Simulasi StatVille"
+    ],
+    [
+     "3,5 poin",
+     "Rata-rata kesalahan 4.221 survei pemilu di Amerika Serikat, sekitar dua kali margin of error yang ditulis.",
+     "Shirani-Mehr dkk., 2018"
+    ],
+    [
+     "2 sebab",
+     "Selain kebetulan: siapa yang ditanya, dan bagaimana cara bertanyanya.",
+     "Inti halaman ini"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kalau bukan curang, lalu apa?",
+   "lead": "Margin of error hanya menghitung satu jenis kesalahan: kebetulan. Survei punya kesalahan lain yang jarang ditulis.",
+   "isi": "<h3>Mencicipi sup dari pinggir panci</h3>\n<p>Topik <a href=\"../topik/?t=quick-count\">quick count</a> menunjukkan bahwa satu sendok cukup untuk menilai sepanci sup, <b>asal supnya diaduk</b>. Survei tidak selalu mendapat sup yang teraduk.</p>\n<p>Survei lewat internet lebih mudah bertemu anak muda. Survei lewat telepon rumah lebih sering dijawab orang tua. Kalau pilihan politik anak muda dan orang tua berbeda, hasilnya ikut miring. Menambah responden tidak menolong, karena sendoknya tetap diambil dari pinggir yang sama.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa siapa yang ditanya mengubah hasil?",
+     "t1"
+    ],
+    [
+     "Bisakah sampel yang miring diperbaiki?",
+     "t2"
+    ],
+    [
+     "Kenapa masih berbeda setelah diperbaiki?",
+     "t3"
+    ],
+    [
+     "Bagaimana membaca banyak survei sekaligus?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Seratus orang yang terlalu banyak anak mudanya",
+   "lead": "Bayangkan kamu bertanya ke 100 orang. Pemilih sebenarnya terdiri dari 30% anak muda, 40% usia tengah, dan 30% orang tua.",
+   "langkah": [
+    {
+     "judul": "Sampelmu miring",
+     "label": "Asal selisih pertama",
+     "isi": "<p>Kamu bertanya lewat aplikasi, jadi yang menjawab 60 anak muda, 30 usia tengah, dan 10 orang tua.</p>\n<p>Partai Melati disukai 45% anak muda, 32% usia tengah, dan 20% orang tua. Hitung yang menjawab \"ya\": 27 anak muda, hampir 10 usia tengah, dan 2 orang tua. Totalnya sekitar <b>39 dari 100</b>, padahal yang sebenarnya 32%.</p>\n<p>Tidak ada yang berbohong. Suara anak muda hanya terdengar dua kali lebih keras daripada seharusnya.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kecilkan yang terlalu keras",
+     "label": "Pembobotan",
+     "isi": "<p>Anak muda seharusnya 30 orang, tetapi yang menjawab 60. Jadi suara tiap anak muda dihitung <b>setengah</b>. Orang tua seharusnya 30 tetapi hanya 10, jadi suara mereka dihitung <b>tiga kali</b>.</p>\n<p>Sekarang jumlahkan lagi: 27 × ½ = 13,5. Lalu 9,6 × 1⅓ = 12,8. Lalu 2 × 3 = 6. Totalnya <b>32,3</b>. Kembali ke angka yang benar.</p>",
+     "tanya": [
+      "jadi sampel miring tidak masalah?",
+      "Tetap ada harganya. Pendapat seluruh orang tua kini bergantung pada 10 orang saja. Hasilnya lebih goyah daripada sampel yang susunannya sudah pas."
+     ]
+    },
+    {
+     "judul": "Cara bertanya ikut menggeser",
+     "label": "House effect",
+     "isi": "<p>Bandingkan dua pertanyaan ini. \"Partai mana yang akan Anda pilih?\" dan \"Setelah program bantuan kemarin, apakah Anda akan memilih Partai Melati?\" Yang kedua sudah menyenggol jawabannya.</p>\n<p>Urutan pertanyaan, pilihan \"belum tahu\", dan cara menebak siapa yang benar-benar akan datang mencoblos juga berpengaruh. Setiap lembaga punya kebiasaan sendiri, sehingga hasilnya cenderung bergeser ke arah yang sama <b>setiap kali</b>. Pembobotan tidak bisa menghapusnya.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Lihat rombongannya, bukan satu angkanya",
+     "label": "Cara membaca",
+     "isi": "<p>Kalau satu lembaga selalu 4 poin lebih tinggi daripada yang lain, angkanya sendiri kurang berarti. Yang berguna adalah <b>perubahannya</b> dari bulan ke bulan di lembaga yang sama.</p>\n<p>Lalu kumpulkan beberapa survei. Kesalahan yang arahnya berlawanan akan saling mengurangi.</p>",
+     "tanya": [
+      "apakah rata-rata banyak survei pasti benar?",
+      "Tidak. Kalau semua lembaga sulit menjangkau kelompok yang sama, semuanya bisa meleset ke arah yang sama. Rata-ratanya pun ikut meleset."
+     ]
+    }
+   ],
+   "perlu": "<p>Kita tidak bisa memaksa semua orang menjawab survei, jadi sampel yang miring hampir selalu terjadi. Pembobotan memakai sesuatu yang sudah diketahui, yaitu susunan penduduk, untuk memperbaiki sesuatu yang belum diketahui, yaitu pilihan mereka.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Mengecilkan suara yang terlalu keras bernama pembobotan, atau post-stratification.",
+   "istilah": [
+    [
+     "Porsi kelompok di antara seluruh pemilih",
+     "porsi populasi",
+     "W<sub>g</sub>"
+    ],
+    [
+     "Porsi kelompok di antara yang menjawab",
+     "porsi sampel",
+     "s<sub>g</sub>"
+    ],
+    [
+     "Dukungan di dalam satu kelompok",
+     "proporsi kelompok",
+     "p<sub>g</sub>"
+    ],
+    [
+     "Seberapa keras suara satu orang dihitung",
+     "bobot",
+     "w<sub>g</sub>"
+    ],
+    [
+     "Kekuatan sampel yang tersisa",
+     "ukuran sampel efektif",
+     "n<sub>eff</sub>"
+    ],
+    [
+     "Geseran tetap milik satu lembaga",
+     "house effect",
+     "δ (delta)"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dari sampel yang miring ke susunan yang benar",
+     "html": "<svg viewBox=\"0 0 640 230\" class=\"sk\"><g class=\"acc\"><rect x=\"60\" y=\"50\" width=\"300\" height=\"44\"/></g><g class=\"ink thin\"><rect x=\"360\" y=\"50\" width=\"150\" height=\"44\"/><rect x=\"510\" y=\"50\" width=\"50\" height=\"44\"/></g><g class=\"acc\"><rect x=\"60\" y=\"150\" width=\"150\" height=\"44\"/></g><g class=\"ink thin\"><rect x=\"210\" y=\"150\" width=\"200\" height=\"44\"/><rect x=\"410\" y=\"150\" width=\"150\" height=\"44\"/></g><text x=\"210\" y=\"79\" class=\"hand\" text-anchor=\"middle\">muda 60%</text><text x=\"435\" y=\"79\" class=\"hand sm\" text-anchor=\"middle\">tengah 30%</text><text x=\"535\" y=\"79\" class=\"hand sm\" text-anchor=\"middle\">tua</text><text x=\"135\" y=\"179\" class=\"hand\" text-anchor=\"middle\">muda 30%</text><text x=\"310\" y=\"179\" class=\"hand\" text-anchor=\"middle\">tengah 40%</text><text x=\"485\" y=\"179\" class=\"hand\" text-anchor=\"middle\">tua 30%</text><text x=\"60\" y=\"38\" class=\"hand sm\">yang menjawab</text><text x=\"60\" y=\"138\" class=\"hand sm acc-t\">setelah dibobot</text></svg>",
+     "ket": "Suara anak muda dihitung setengah, suara orang tua dihitung tiga kali."
+    }
+   ],
+   "rumus": [
+    [
+     "Bobot satu orang",
+     "\\[ w_g = \\frac{W_g}{s_g} \\qquad w_{\\text{muda}} = \\frac{30\\%}{60\\%} = 0{,}5 \\qquad w_{\\text{tua}} = \\frac{30\\%}{10\\%} = 3 \\]",
+     "<p>Porsi yang seharusnya dibagi porsi yang didapat. Kalau kelompoknya kebanyakan, hasilnya di bawah 1. Kalau kekurangan, hasilnya di atas 1. Angka 30% berasal dari data penduduk, dan 60% dari daftar orang yang menjawab.</p>"
+    ],
+    [
+     "Hasil survei setelah dibobot",
+     "\\[ \\hat p = \\sum_g W_g\\, p_g = 0{,}30(0{,}45) + 0{,}40(0{,}32) + 0{,}30(0{,}20) = 0{,}323 \\]",
+     "<p>Karena bobot sudah mengembalikan susunan penduduk, hasilnya cukup dihitung dari dukungan tiap kelompok dikali porsinya: 13,5% + 12,8% + 6% = <b>32,3%</b>. Tanpa bobot, porsinya diganti 0,60, 0,30, dan 0,10, sehingga menjadi 38,6%.</p>"
+    ],
+    [
+     "Harga yang dibayar",
+     "\\[ n_{\\text{eff}} = \\frac{n}{\\sum_g W_g^2 / s_g} = \\frac{1200}{0{,}15 + 0{,}53 + 0{,}90} \\approx 758 \\]",
+     "<p>Setelah dibobot, 1.200 orang yang susunannya miring hanya sekuat sekitar 758 orang yang dipilih acak. Margin of error-nya melebar dari ±2,6 menjadi sekitar <b>±3,3 poin</b>. Rumus margin sendiri adalah 1,96 × √(p(1−p)/n).</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Anak muda yang menjawab mewakili anak muda yang tidak menjawab.",
+     "Kalau yang menjawab hanya anak muda yang sangat suka politik, bobot tidak menolong."
+    ],
+    [
+     "Kelompok pembobotnya tepat.",
+     "Kalau pilihan politik lebih ditentukan oleh wilayah daripada usia, bobot usia saja tidak cukup."
+    ],
+    [
+     "Porsi penduduknya diketahui.",
+     "Yang dibutuhkan sebenarnya susunan orang yang akan mencoblos, dan itu harus ditebak."
+    ],
+    [
+     "Jawabannya jujur.",
+     "Sebagian orang menyembunyikan pilihannya, terutama saat ditanya tatap muka."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Buat survei yang miring, lalu perbaiki",
+   "lead": "Garis putus-putus adalah dukungan sebenarnya. Titik biru adalah hasil survei, dan garis di kiri-kanannya adalah margin of error. Demo ini menampilkan hasil rata-rata, supaya yang terlihat hanya akibat susunan sampel dan cara bertanya.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"300\" aria-label=\"Hasil survei mentah dan berbobot dibanding dukungan sebenarnya\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"bb\"><button type=\"button\" class=\"on\" data-v=\"0\">Tanpa bobot</button><button type=\"button\" data-v=\"1\">Diberi bobot usia</button></div></div><div class=\"ctrl col\"><label>Porsi anak muda (17–30) di sampel <output id=\"mO\"></output><input type=\"range\" id=\"m\" min=\"5\" max=\"80\" value=\"60\" step=\"5\"></label><label>Banyak responden <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"2\" max=\"40\" value=\"12\" step=\"1\"></label><label>Geseran karena cara bertanya <output id=\"hO\"></output><input type=\"range\" id=\"h\" min=\"-8\" max=\"8\" value=\"0\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Biarkan tanpa bobot. Turunkan porsi anak muda dari 60% ke 30%, lalu ke 15%.",
+     "Di titik mana survei tepat mengenai garis putus-putus?",
+     "<p>Di 30%, karena itu porsi anak muda yang sebenarnya. Di 60% hasilnya 37,7% (terlalu tinggi), di 15% menjadi 29,6% (terlalu rendah).</p>\n<p><b>Artinya:</b> arah kesalahan ditentukan oleh siapa yang mudah dijangkau, bukan oleh niat lembaganya.</p>"
+    ],
+    [
+     "Kembalikan anak muda ke 60%, lalu pilih \"Diberi bobot usia\".",
+     "Hasilnya membaik. Adakah yang memburuk?",
+     "<p>Hasilnya tepat 32,3%, tetapi margin melebar dari 2,7 menjadi 3,1 poin. Sampelnya kini hanya sekuat 873 orang.</p>\n<p><b>Artinya:</b> bobot menukar kesalahan yang tetap dengan ketidakpastian yang sedikit lebih besar. Itu pertukaran yang bagus.</p>"
+    ],
+    [
+     "Masih dengan bobot, naikkan anak muda sampai 80%.",
+     "Apakah bobot masih sanggup?",
+     "<p>Hasilnya tetap tepat secara rata-rata, tetapi sampelnya tinggal sekuat 468 orang dan marginnya ±4,2 poin.</p>\n<p><b>Artinya:</b> makin miring sampelnya, makin mahal perbaikannya.</p>"
+    ],
+    [
+     "Kembalikan anak muda ke 30%. Beri geseran cara bertanya +4 poin, lalu naikkan responden sampai 4.000.",
+     "Dengan sampel sebesar itu, apakah hasilnya mendekati garis?",
+     "<p>Tidak. Marginnya mengecil menjadi ±1,5 poin, tetapi tetap meleset 4 poin. Survei itu sekarang yakin pada angka yang salah.</p>\n<p><b>Artinya:</b> responden yang banyak hanya mengalahkan kebetulan. Cara bertanya yang menyenggol tidak ikut hilang.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke dua survei di awal. Selisih 11 poin itu berasal dari dua hal: lembaga D mendapat terlalu banyak anak muda, dan pertanyaannya menyenggol. Setelah dibobot, sebagian selisihnya hilang. Sisanya adalah kebiasaan bertanya lembaga itu.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Margin of error hanya satu bagian",
+     "Ia menghitung kebetulan, bukan sampel yang miring atau pertanyaan yang mengarahkan."
+    ],
+    [
+     "Bobot mengembalikan susunan",
+     "Suara kelompok yang kebanyakan dikecilkan, yang kekurangan dibesarkan."
+    ],
+    [
+     "Bobot ada harganya",
+     "1.200 orang bisa tinggal sekuat 758 orang."
+    ],
+    [
+     "Bandingkan dengan lembaga yang sama",
+     "Perubahan dari waktu ke waktu lebih bermakna daripada satu angka."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📺 Rating televisi",
+     "Rumah tangga contoh dibobot supaya mirip seluruh penonton."
+    ],
+    [
+     "🏥 Survei kesehatan",
+     "Angka stunting dan merokok dihitung dengan bobot wilayah."
+    ],
+    [
+     "🛒 Riset pasar",
+     "Panel daring hampir selalu terlalu banyak anak kota."
+    ],
+    [
+     "💼 Data pengangguran",
+     "Survei tenaga kerja membobot tiap rumah tangga."
+    ],
+    [
+     "⭐ Survei kepuasan",
+     "Yang menjawab biasanya yang sangat puas atau sangat kesal."
+    ],
+    [
+     "🤖 Data latih AI",
+     "Contoh dari kelompok yang jarang bisa diberi bobot lebih besar."
+    ]
+   ],
+   "lakukan_judul": "Membaca berita survei dengan tenang",
+   "lakukan": [
+    "Cari siapa respondennya, bagaimana dihubungi, dan kapan ditanya.",
+    "Baca kalimat pertanyaannya, bukan hanya hasilnya.",
+    "Anggap selisih di bawah margin of error sebagai imbang.",
+    "Lihat beberapa lembaga sekaligus, dan perhatikan arah perubahannya."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Buat <span class=\"hl\">empat lembaga survei</span> dengan Python",
+  "sub": "Kita buat satu juta pemilih fiktif, lalu biarkan empat lembaga menebak pilihan mereka dengan cara yang berbeda.",
+  "rencana": "Karena pemilihnya buatan sendiri, dukungan yang sebenarnya diketahui. Jadi kita bisa melihat lembaga mana yang meleset, dan kenapa.",
+  "sederhana": "Lembaga sungguhan membobot banyak hal sekaligus: wilayah, usia, gender, dan pendidikan. Kita hanya memakai usia.",
+  "alat": [
+   [
+    "numpy",
+    "membuat pemilih, sampel, dan bobot"
+   ],
+   [
+    "matplotlib",
+    "grafik hasil survei"
+   ]
+  ],
+  "data": "Satu juta pemilih simulasi dalam tiga kelompok usia. Dukungan untuk Partai Melati (fiktif) dibuat 45%, 32%, dan 20% di tiap kelompok.",
+  "data_singkat": "satu juta pemilih fiktif yang dibuat dengan angka acak",
+  "ringkas": "Buat pemilih, ambil empat sampel dengan susunan berbeda, beri bobot, lalu ulangi 1.000 kali untuk memisahkan nasib buruk dari kebiasaan.",
+  "alur": [
+   "1 juta pemilih",
+   "4 sampel",
+   "beri bobot",
+   "ulangi 1.000 kali"
+  ],
+  "asumsi": [
+   [
+    "Hanya usia yang membedakan pilihan.",
+    "Kenyataannya banyak hal lain ikut berperan."
+   ],
+   [
+    "Semua yang dihubungi menjawab jujur.",
+    "Kecuali di lembaga D, yang pertanyaannya mengarahkan."
+   ],
+   [
+    "Porsi usia pemilih diketahui persis.",
+    "30%, 40%, dan 30%."
+   ],
+   [
+    "Geseran cara bertanya tetap 4 poin.",
+    "Sama untuk semua usia."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat pemilih yang jawabannya sudah diketahui",
+    "isi": "<p>Setiap orang diberi kelompok usia, lalu pilihannya diundi sesuai dukungan di kelompok itu.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dukungan sebenarnya 32,3%. Angka ini tidak pernah diketahui lembaga survei sungguhan. Di sini kita memakainya sebagai kunci jawaban.</p>",
+    "keluaran": "Dukungan sebenarnya untuk Partai Melati: 32.3%\n  usia 17-30: 45.1% (porsi pemilih 30%)\n  usia 31-50: 31.9% (porsi pemilih 40%)\n  usia   51+: 20.0% (porsi pemilih 30%)"
+   },
+   {
+    "tag": "s",
+    "judul": "Biarkan empat lembaga mengambil sampel",
+    "isi": "<p>Setiap lembaga punya susunan usia yang berbeda. Lembaga D juga bertanya dengan cara yang menambah jawaban \"ya\" sebesar 4 poin.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Hasil mentahnya tersebar dari 25,9% sampai 41,9%. Selisihnya 16 poin, padahal semuanya bertanya kepada 1.200 orang dari pemilih yang sama.</p>",
+    "keluaran": "A tatap muka                 mentah 31.4%\nB panel daring               mentah 37.6%\nC telepon rumah              mentah 25.9%\nD daring, tanya mengarahkan  mentah 41.9%"
+   },
+   {
+    "tag": "s",
+    "judul": "Beri bobot",
+    "isi": "<p>Bobot adalah porsi seharusnya dibagi porsi di sampel. Fungsi yang sama menghitung sampel efektif dan margin of error.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Lembaga B turun dari 37,6% ke 30,5%, lembaga C naik dari 25,9% ke 30,3%. Sampel B kini hanya setara 801 orang, jadi marginnya paling lebar.</p>",
+    "keluaran": "Lembaga                      | mentah | berbobot | setara sampel | margin\nA tatap muka                 |  31.4% |    31.5% |     1199 org  | ±2.6%\nB panel daring               |  37.6% |    30.5% |      801 org  | ±3.2%\nC telepon rumah              |  25.9% |    30.3% |      978 org  | ±2.9%\nD daring, tanya mengarahkan  |  41.9% |    37.0% |      913 org  | ±3.1%"
+   },
+   {
+    "tag": "s",
+    "judul": "Bedakan sial dan kebiasaan",
+    "isi": "<p>Satu survei bisa meleset karena kebetulan. Kalau diulang 1.000 kali dan rata-ratanya tetap meleset, itu kebiasaan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Setelah dibobot, A, B, dan C rata-rata meleset hanya 0,0 sampai 0,1 poin. Lembaga D tetap +3,9 poin. Itulah house effect.</p>",
+    "keluaran": "Rata-rata melesetnya dari 1.000 survei ulang (poin persen)\nA tatap muka                 mentah  +0.0 | berbobot  +0.0\nB panel daring               mentah  +6.4 | berbobot  +0.1\nC telepon rumah              mentah  -4.3 | berbobot  +0.1\nD daring, tanya mengarahkan  mentah  +9.0 | berbobot  +3.9"
+   }
+  ],
+  "hasil": "<p>Garis oranye putus-putus adalah dukungan sebenarnya.</p>\n<ul><li><b>Titik abu-abu</b> adalah hasil mentah. Letaknya tersebar jauh.</li><li><b>Titik biru</b> adalah hasil setelah dibobot. Lembaga A, B, dan C merapat, dan rentang marginnya menyentuh garis oranye.</li><li><b>Lembaga D</b> tetap berada di kanan. Rentangnya tidak menyentuh garis, karena yang salah adalah pertanyaannya, bukan susunan sampelnya.</li></ul>",
+  "file": "statville_51_survei.py",
+  "keluaran_penuh": "Dukungan sebenarnya untuk Partai Melati: 32.3%\n  usia 17-30: 45.1% (porsi pemilih 30%)\n  usia 31-50: 31.9% (porsi pemilih 40%)\n  usia   51+: 20.0% (porsi pemilih 30%)\nA tatap muka                 mentah 31.4%\nB panel daring               mentah 37.6%\nC telepon rumah              mentah 25.9%\nD daring, tanya mengarahkan  mentah 41.9%\n\nLembaga                      | mentah | berbobot | setara sampel | margin\nA tatap muka                 |  31.4% |    31.5% |     1199 org  | ±2.6%\nB panel daring               |  37.6% |    30.5% |      801 org  | ±3.2%\nC telepon rumah              |  25.9% |    30.3% |      978 org  | ±2.9%\nD daring, tanya mengarahkan  |  41.9% |    37.0% |      913 org  | ±3.1%\n\nRata-rata melesetnya dari 1.000 survei ulang (poin persen)\nA tatap muka                 mentah  +0.0 | berbobot  +0.0\nB panel daring               mentah  +6.4 | berbobot  +0.1\nC telepon rumah              mentah  -4.3 | berbobot  +0.1\nD daring, tanya mengarahkan  mentah  +9.0 | berbobot  +3.9",
+  "waktu": "5,9",
+  "grafik": "grafik/grafik_51.png"
+ }
+}

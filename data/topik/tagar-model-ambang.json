@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 68,
+ "judul": "Kenapa gerakan dan petisi online bisa tiba-tiba meledak?",
+ "bidang": "Sosiologi gerakan sosial",
+ "konsep": "Model ambang Granovetter dan titik kritis",
+ "title": "Kenapa gerakan dan petisi online bisa tiba-tiba meledak?",
+ "desc": "Kenapa satu petisi sepi berbulan-bulan lalu ditandatangani sejuta orang dalam seminggu? Dijelaskan dengan ambang ikut serta dan titik kritis.",
+ "sumber": "Granovetter, M. (1978). Threshold models of collective behavior, American Journal of Sociology. Kuran, T. (1991). Now out of never: The element of surprise in the East European revolution of 1989, World Politics. Watts, D. J. (2002). A simple model of global cascades on random networks, PNAS. Kota dan petisi di halaman ini fiktif.",
+ "kerja": {
+  "hook": {
+   "h1": "Kemarin 40 orang. <span class=\"hl\">Hari ini sejuta.</span>",
+   "cerita": "<p>Petisi soal trotoar rusak itu sudah ada sejak Maret. Sampai Agustus, yang menandatangani 40 orang. Tidak ada kejadian besar, tidak ada tokoh terkenal yang membantu. Lalu dalam seminggu, semua orang membicarakannya.</p>\n<p>Di kota sebelah, petisi yang isinya sama tetap berhenti di 40. Pengamat berkata warga kota pertama lebih peduli. Benarkah begitu?</p>",
+   "hero_svg": "<g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 330 H500 M60 330 V60\"/><path style=\"fill:none\" d=\"M60 318 h400\" stroke-dasharray=\"5 7\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M60 318 h220 C 330 314 330 110 370 96 H480\"/></g><text x=\"170\" y=\"298\" class=\"hand\" text-anchor=\"middle\">berbulan-bulan sepi</text><text x=\"430\" y=\"82\" class=\"hand acc-t\" text-anchor=\"middle\">meledak</text><text x=\"440\" y=\"306\" class=\"hand sm\" text-anchor=\"middle\">kota sebelah</text>",
+   "hero_alt": "Sketsa: garis penandatangan petisi yang lama datar lalu melonjak, dibandingkan kota sebelah yang tetap datar",
+   "stats": [
+    [
+     "100 vs 1",
+     "Orang yang akhirnya ikut di dua kota, padahal hanya satu warganya yang berbeda sedikit.",
+     "Hitungan Granovetter, 1978"
+    ],
+    [
+     "2% → 87%",
+     "Peluang meledak saat sebaran ambang naik dari 11,5 menjadi 13 poin.",
+     "Simulasi StatVille"
+    ],
+    [
+     "10 langkah",
+     "Lama satu ledakan simulasi dari orang pertama sampai hampir seribu orang.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apa yang membuat orang akhirnya ikut?",
+   "lead": "Banyak orang setuju dengan sebuah petisi, tetapi tidak semuanya mau menjadi orang pertama.",
+   "isi": "<h3>Berdiri dan bertepuk tangan</h3>\n<p>Konser selesai. Satu orang langsung berdiri bertepuk tangan. Beberapa orang di dekatnya ikut. Kamu suka konsernya, tetapi kamu baru berdiri setelah separuh barisanmu berdiri.</p>\n<p>Di konser lain yang sama bagusnya, tidak ada yang berdiri. Kalau tidak ada yang memulai, kamu juga tidak.</p>\n<p>Setiap orang punya <b>ambang</b>: berapa banyak orang harus ikut dulu sebelum ia merasa nyaman untuk ikut. Bukan tanda pengecut atau berani, hanya berbeda-beda.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana satu orang memicu yang lain?",
+     "t1"
+    ],
+    [
+     "Kenapa bisa berhenti di tengah?",
+     "t2"
+    ],
+    [
+     "Kenapa terlihat tiba-tiba?",
+     "t3"
+    ],
+    [
+     "Bisakah ledakannya diramal?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Seratus orang di alun-alun",
+   "lead": "Setiap orang memegang secarik kertas berisi ambangnya. Tidak ada yang bisa membaca kertas orang lain.",
+   "langkah": [
+    {
+     "judul": "Domino yang berjajar rapi",
+     "label": "Kota A",
+     "isi": "<p>Di Kota A, ambang warganya 0, 1, 2, 3, dan seterusnya sampai 99. Orang berambang 0 ikut tanpa menunggu siapa pun.</p>\n<p>Sekarang ada 1 orang. Orang berambang 1 melihatnya, lalu ikut. Menjadi 2. Orang berambang 2 ikut. Begitu terus, sampai <b>semua 100 orang</b> ikut.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Satu domino digeser",
+     "label": "Kota B",
+     "isi": "<p>Kota B sama persis, kecuali satu orang: yang ambangnya 1 menjadi 2. Orang pertama ikut. Lalu ia menunggu.</p>\n<p>Tidak ada orang berambang 1. Semua orang lain menunggu minimal dua orang. Gerakannya berhenti di <b>1 orang</b>.</p>\n<p>Koran Kota A menulis \"seluruh warga bergerak\". Koran Kota B menulis \"satu orang aneh di alun-alun\". Padahal rata-rata ambangnya 49,50 dan 49,51.</p>",
+     "tanya": [
+      "jadi warganya sama pedulinya?",
+      "Hampir sama persis. Karena itu berbahaya menyimpulkan isi hati warga dari besarnya sebuah gerakan, dan juga dari sepinya."
+     ]
+    },
+    {
+     "judul": "Celah yang tertutup",
+     "label": "Titik kritis",
+     "isi": "<p>Di kota yang lebih besar, ambangnya menyebar seperti bukit di sekitar 25%. Kalau bukitnya sempit, hampir tidak ada orang berambang rendah, jadi tidak ada yang memulai. Kalau bukitnya sedikit lebih lebar, ada cukup banyak pemberani untuk menarik orang berikutnya.</p>\n<p>Di antara keduanya ada <b>titik kritis</b>. Sebaran 11,5 poin meledak 2% dari percobaan. Sebaran 13 poin meledak 87%. Dari luar, kedua kota itu tidak bisa dibedakan.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Lama sepi, lalu cepat",
+     "label": "Kenapa mengejutkan",
+     "isi": "<p>Dalam satu ledakan simulasi, orang yang ikut bertambah 32, 52, 91, 118, 157, lalu tiba-tiba 450 dan 939. Aturannya tidak pernah berubah. Yang berubah hanya jumlah orang yang ambangnya baru saja terlewati, karena gerakan itu mulai masuk ke bagian bukit yang padat.</p>",
+     "tanya": [
+      "bisakah orang meramalkannya dari survei?",
+      "Sulit. Survei bisa bertanya apakah kamu setuju, tetapi jarang bertanya berapa orang harus ikut dulu. Orangnya sendiri sering tidak tahu. Itu sebabnya banyak gerakan mengejutkan bahkan pelakunya."
+     ]
+    }
+   ],
+   "perlu": "<p>Penjelasan yang biasa mencari tokoh atau kejadian yang menyebabkan ledakan. Model ambang menunjukkan bahwa sebab yang sangat kecil bisa cukup, dan bahwa hasil yang sangat berbeda tidak harus berasal dari warga yang sangat berbeda.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Model ini bernama model ambang, dan rangkaian orang yang saling memicu bernama kaskade.",
+   "istilah": [
+    [
+     "Berapa orang harus ikut dulu",
+     "ambang",
+     "θ (theta)"
+    ],
+    [
+     "Porsi yang sudah ikut di langkah t",
+     "–",
+     "x<sub>t</sub>"
+    ],
+    [
+     "Porsi orang yang ambangnya sudah terlewati",
+     "fungsi sebaran kumulatif",
+     "F(x)"
+    ],
+    [
+     "Tempat gerakan berhenti",
+     "titik tetap",
+     "x*"
+    ],
+    [
+     "Orang yang ikut tanpa menunggu",
+     "pemicu",
+     "F(0)"
+    ],
+    [
+     "Batas antara sepi dan meledak",
+     "titik kritis",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Naik selama kurvanya di atas garis",
+     "html": "<svg viewBox=\"0 0 640 290\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M160 30 V240 H400 M160 240 L370 30\"/><path style=\"fill:none\" d=\"M160 232 C 210 226 224 196 240 172 C 262 120 280 66 330 44 C 350 38 360 36 380 35\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M160 232 H168 V230 H170 V229 H171 \"/><circle cx=\"171\" cy=\"229\" r=\"7\"/></g><text x=\"392\" y=\"42\" class=\"hand sm\">orang yang</text><text x=\"392\" y=\"62\" class=\"hand sm\">ambangnya terlewati</text><text x=\"318\" y=\"106\" class=\"hand sm\">garis diagonal</text><text x=\"150\" y=\"204\" class=\"hand sm acc-t\" text-anchor=\"end\">berhenti di sini</text><path style=\"fill:none\" class=\"ink thin\" d=\"M136 210 L162 225\"/><text x=\"280\" y=\"270\" class=\"hand sm\" text-anchor=\"middle\">orang yang sudah ikut</text></svg>",
+     "ket": "Kalau kurvanya menyentuh garis diagonal di dekat nol, gerakannya tertahan di sana."
+    }
+   ],
+   "rumus": [
+    [
+     "Aturan ikut",
+     "\\[ x_{t+1} = F(x_t) \\]",
+     "<p>F(x) adalah porsi orang yang ambangnya paling tinggi x. Kota A: kalau 3 orang sudah ikut, orang berambang 0, 1, 2, dan 3 akan ikut, jadi langkah berikutnya <b>4</b>. Selalu ada satu tambahan, sampai semuanya.</p>"
+    ],
+    [
+     "Tempat berhenti",
+     "\\[ x^{*} = F(x^{*}) \\]",
+     "<p>Gerakan berhenti kalau jumlah yang ikut sama dengan jumlah yang ambangnya terlewati. Kota B: dengan 1 orang ikut, yang ambangnya paling tinggi 1 hanya <b>1</b> orang. Jadi 1 = F(1), dan tidak ada tambahan.</p>"
+    ],
+    [
+     "Siapa yang memulai",
+     "\\[ F(0) = \\Phi\\!\\left(\\frac{0 - 25}{s}\\right): \\quad s = 8 \\Rightarrow 0{,}1\\%, \\quad s = 13 \\Rightarrow 2{,}7\\% \\]",
+     "<p>Φ (fi besar) adalah luas bukit normal di sebelah kiri. Dengan rata-rata 25 dan sebaran 8, orang berambang nol atau kurang hanya 1 dari 1.000. Dengan sebaran 13 ada <b>27</b> orang, cukup untuk menarik yang berikutnya.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Setiap orang tahu jumlah yang ikut.",
+     "Di petisi online ini hampir benar. Di dunia nyata kita hanya melihat orang di sekitar."
+    ],
+    [
+     "Ambangnya tetap.",
+     "Berita, risiko, dan suasana hati bisa mengubahnya."
+    ],
+    [
+     "Tidak ada yang keluar lagi.",
+     "Gerakan sungguhan juga kehilangan orang."
+    ],
+    [
+     "Jumlah besar tidak berarti benar.",
+     "Hoaks dan kepanikan menyebar dengan cara yang sama."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Cari titik kritisnya",
+   "lead": "Garis biru menunjukkan berapa orang yang ambangnya sudah terlewati. Tangga oranye adalah jejak gerakannya, dari nol sampai berhenti.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"390\" aria-label=\"Kurva ikut serta dan jejak langkahnya\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Rata-rata ambang <output id=\"rO\"></output><input type=\"range\" id=\"r\" min=\"10\" max=\"50\" value=\"25\" step=\"1\"></label><label>Sebaran ambang <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"20\" max=\"200\" value=\"80\" step=\"5\"></label><label>Orang yang ikut tanpa syarat <output id=\"oO\"></output><input type=\"range\" id=\"o\" min=\"0\" max=\"20\" value=\"0\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Biarkan rata-rata ambang 25 dan sebaran 8.",
+     "Berapa orang yang akhirnya ikut?",
+     "<p>1 dari 1.000. Tangganya langsung berhenti.</p>\n<p><b>Artinya:</b> sepi tidak berarti tidak ada yang setuju. Ratusan orang menunggu orang lain.</p>"
+    ],
+    [
+     "Naikkan sebarannya pelan-pelan: 10, 12, lalu 12,5.",
+     "Di titik mana gerakannya meledak?",
+     "<p>Pada 12 masih 40 orang. Pada 12,5 menjadi 1.000 orang.</p>\n<p><b>Artinya:</b> perubahan setengah poin mengubah hasilnya dua puluh lima kali lipat. Inilah titik kritis.</p>"
+    ],
+    [
+     "Kembalikan sebaran ke 8. Tambahkan orang yang ikut tanpa syarat sampai 60.",
+     "Bisakah sekelompok orang yang gigih menembus kebuntuan?",
+     "<p>Belum. Dengan 60 orang, yang ikut hanya 72.</p>\n<p><b>Artinya:</b> pada warga yang ambangnya seragam, keberanian beberapa orang tidak cukup menarik yang lain.</p>"
+    ],
+    [
+     "Naikkan lagi sampai 100 orang.",
+     "Apa yang terjadi di angka itu?",
+     "<p>Seluruh 1.000 orang ikut.</p>\n<p><b>Artinya:</b> pada 60 orang usaha mereka terlihat sia-sia, padahal sudah lebih dari separuh jalan.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke petisi trotoar. Warga kedua kota mungkin sama pedulinya. Di satu kota ada orang yang ambangnya 1, di kota lain tidak. Lain kali kamu melihat petisi yang sepi dan kamu setuju, ingat bahwa mungkin ada orang yang sedang menunggu tepat satu nama lagi.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Setiap orang punya ambang",
+     "Berapa orang harus ikut dulu."
+    ],
+    [
+     "Satu orang bisa menentukan",
+     "Kota A 100 orang, Kota B 1 orang."
+    ],
+    [
+     "Sebaran lebih penting daripada rata-rata",
+     "Rata-rata yang sama bisa meledak atau padam."
+    ],
+    [
+     "Sulit diramal",
+     "Ambang tersimpan di kepala orang, bukan di hasil survei."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "👏 Tepuk tangan berdiri",
+     "Menunggu orang lain berdiri lebih dulu."
+    ],
+    [
+     "📱 Aplikasi baru",
+     "Tidak ada yang pindah sebelum teman-temannya pindah."
+    ],
+    [
+     "🏦 Penarikan massal",
+     "Orang ikut menarik uang karena melihat antrean."
+    ],
+    [
+     "🍽️ Restoran baru",
+     "Kursi kosong membuat orang ragu."
+    ],
+    [
+     "😷 Kebiasaan baru",
+     "Memakai masker terasa wajar setelah banyak yang memakainya."
+    ],
+    [
+     "🚶 Menyeberang",
+     "Satu orang melangkah, yang lain ikut."
+    ]
+   ],
+   "lakukan_judul": "Sebelum ikut ramai, dan sebelum menyerah",
+   "lakukan": [
+    "Baca isi petisinya, siapa pembuatnya, dan ke mana datamu dikirim sebelum menandatangani.",
+    "Jangan menilai benar tidaknya sebuah tuntutan dari jumlah pendukungnya.",
+    "Kalau kamu mendukung sesuatu yang masih sepi, dukunganmu lebih berharga sekarang daripada nanti.",
+    "Kalau kamu yang memulai, mudahkan orang berambang rendah: langkah pertama yang kecil dan jelas."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Picu sebuah <span class=\"hl\">ledakan tagar</span> dengan Python",
+  "sub": "Kita buat dua kota yang hanya berbeda satu orang, lalu mencari titik kritis di kota berisi seribu orang.",
+  "rencana": "Aturan ikutnya cukup beberapa baris. Yang menarik adalah betapa berbeda hasilnya dari perubahan yang hampir tidak terlihat.",
+  "sederhana": "Model ini tidak bisa dipakai untuk meramal gerakan sungguhan, karena kita tidak pernah tahu ambang setiap orang.",
+  "alat": [
+   [
+    "numpy",
+    "ambang dan percobaan berulang"
+   ],
+   [
+    "matplotlib",
+    "titik kritis dan jejak ledakan"
+   ]
+  ],
+  "data": "Dua kota fiktif berisi 100 orang, dan kota simulasi berisi 1.000 orang dengan ambang menyebar normal di sekitar 25%.",
+  "data_singkat": "kota simulasi berisi 100 dan 1.000 orang",
+  "ringkas": "Tulis aturan ikut, bandingkan dua kota, ubah sebaran ambangnya, lalu ikuti satu ledakan langkah demi langkah.",
+  "alur": [
+   "Kota A dan B",
+   "ubah sebaran",
+   "cari titik kritis",
+   "ikuti ledakan"
+  ],
+  "asumsi": [
+   [
+    "Semua orang melihat jumlah total.",
+    "Seperti angka di halaman petisi."
+   ],
+   [
+    "Ambang minus berarti ikut tanpa menunggu.",
+    "Muncul karena bukit normal tidak berhenti di nol."
+   ],
+   [
+    "Meledak berarti lebih dari separuh ikut.",
+    "Batas yang kita pilih."
+   ],
+   [
+    "Semua bergerak serentak tiap langkah.",
+    "Urutannya tidak mengubah tempat berhentinya."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Bandingkan dua kota",
+    "isi": "<p>Fungsi <code>ikut</code> mengulang satu hal: hitung orang yang ambangnya sudah terlewati, sampai jumlahnya tidak bertambah.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Kota A 100 orang, Kota B 1 orang. Rata-rata ambangnya hanya berbeda 0,01.</p>",
+    "keluaran": "Kota A: 100 orang ikut, urutannya [0, 1, 2, 3, 4, 5] ...\nKota B: 1 orang ikut, urutannya [0, 1, 1]\nRata-rata ambang: kota A 49.50, kota B 49.51"
+   },
+   {
+    "tag": "s",
+    "judul": "Ubah sebarannya",
+    "isi": "<p>Rata-rata ambang tetap 25. Setiap sebaran dicoba lima kali dengan warga yang diundi ulang.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pada sebaran 12 atau kurang, yang ikut hanya beberapa persen. Pada 14 atau lebih, semua orang.</p>",
+    "keluaran": "Sebaran ambang | yang akhirnya ikut (5 kali percobaan)\n             8 |    0%     0%     0%     0%     0%\n            10 |    0%     1%     0%     2%     1%\n            12 |    4%     4%     2%     3%     4%\n            14 |  100%   100%   100%   100%   100%\n            16 |  100%   100%   100%   100%   100%"
+   },
+   {
+    "tag": "s",
+    "judul": "Cari titik kritisnya",
+    "isi": "<p>Setiap sebaran diulang 200 kali, lalu dihitung berapa kali meledak.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dari 2% di 11,5 menjadi 87% di 13. Di 12,5 hasilnya seperti melempar koin.</p>",
+    "keluaran": "Peluang meledak (lebih dari separuh ikut):\n10.5: 0%  11: 0%  11.5: 2%  12: 16%  12.5: 55%  13: 87%  13.5: 100%  14: 100%"
+   },
+   {
+    "tag": "s",
+    "judul": "Ikuti satu ledakan",
+    "isi": "<p>Jejak jumlah orang yang ikut dicetak dari awal sampai akhir.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Enam langkah pertama hanya mencapai 157 orang. Tiga langkah berikutnya mencapai 939.</p>",
+    "keluaran": "Ledakan ini butuh 10 langkah\nlangkah: [0, 1, 2, 4, 5, 6, 8, 9, 11]\nikut   : [0, 32, 52, 91, 118, 157, 450, 939, 1000]"
+   }
+  ],
+  "hasil": "<p>Kedua gambar punya bentuk yang mirip, tetapi ceritanya berbeda.</p>\n<ul><li><b>Kiri</b>: setiap titik adalah satu jenis kota. Sumbu tegaknya peluang meledak. Dalam jarak dua poin, peluangnya berubah dari hampir nol menjadi hampir pasti.</li><li><b>Kanan</b>: satu ledakan dari waktu ke waktu. Bagian yang landai di kiri adalah masa ketika semua orang mengira gerakannya gagal.</li></ul>",
+  "file": "statville_68_ambang.py",
+  "keluaran_penuh": "Kota A: 100 orang ikut, urutannya [0, 1, 2, 3, 4, 5] ...\nKota B: 1 orang ikut, urutannya [0, 1, 1]\nRata-rata ambang: kota A 49.50, kota B 49.51\n\nSebaran ambang | yang akhirnya ikut (5 kali percobaan)\n             8 |    0%     0%     0%     0%     0%\n            10 |    0%     1%     0%     2%     1%\n            12 |    4%     4%     2%     3%     4%\n            14 |  100%   100%   100%   100%   100%\n            16 |  100%   100%   100%   100%   100%\n\nPeluang meledak (lebih dari separuh ikut):\n10.5: 0%  11: 0%  11.5: 2%  12: 16%  12.5: 55%  13: 87%  13.5: 100%  14: 100%\n\nLedakan ini butuh 10 langkah\nlangkah: [0, 1, 2, 4, 5, 6, 8, 9, 11]\nikut   : [0, 32, 52, 91, 118, 157, 450, 939, 1000]",
+  "waktu": "0,9",
+  "grafik": "grafik/grafik_68.png"
+ }
+}

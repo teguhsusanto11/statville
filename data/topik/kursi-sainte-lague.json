@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 52,
+ "judul": "Bagaimana suara pemilu diubah jadi kursi DPR?",
+ "bidang": "Kepemiluan",
+ "konsep": "Metode Sainte-Laguë, ambang batas, dan indeks Gallagher",
+ "title": "Bagaimana suara pemilu diubah jadi kursi DPR?",
+ "desc": "Kenapa persentase suara partai tidak sama dengan persentase kursinya? Dijelaskan dengan pembagian Sainte-Laguë dan ambang batas. Memakai partai fiktif.",
+ "sumber": "Undang-Undang Nomor 7 Tahun 2017 tentang Pemilihan Umum (pasal 414, 415, dan 420). Putusan Mahkamah Konstitusi Nomor 116/PUU-XXI/2023. Angka suara 2024 dari Perludem, dikutip CNN Indonesia, 17 September 2026. Gallagher, M. (1991). Proportionality, disproportionality and electoral systems, Electoral Studies. Partai dan perolehan suara di halaman ini fiktif.",
+ "kerja": {
+  "hook": {
+   "h1": "Suaranya 13 ribu, dapat kursi. <span class=\"hl\">Yang 62 ribu tidak dapat tambahan?</span>",
+   "cerita": "<p>Malam penghitungan. Di layar ada empat partai dan delapan kursi untuk satu daerah. Partai Jambu mendapat 62 ribu suara dan memperoleh dua kursi. Partai Duku hanya 13 ribu, tetapi kebagian kursi terakhir.</p>\n<p>Pendukung Jambu protes: suara Jambu jauh lebih banyak! Siapa yang memutuskan kursi terakhir itu, dan apakah pembagiannya adil?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"70\" y=\"140\" width=\"130\" height=\"150\" rx=\"10\"/><path style=\"fill:none\" d=\"M95 140 v-24 h80 v24\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M118 116 l10 -34 l36 10 l-7 24\"/><path style=\"fill:none\" d=\"M225 215 h70 M280 203 l16 12 l-16 12\"/><rect x=\"330\" y=\"120\" width=\"36\" height=\"36\" rx=\"7\"/><rect x=\"380\" y=\"120\" width=\"36\" height=\"36\" rx=\"7\"/><rect x=\"430\" y=\"120\" width=\"36\" height=\"36\" rx=\"7\"/><rect x=\"330\" y=\"175\" width=\"36\" height=\"36\" rx=\"7\"/><rect x=\"380\" y=\"175\" width=\"36\" height=\"36\" rx=\"7\"/><rect x=\"430\" y=\"175\" width=\"36\" height=\"36\" rx=\"7\"/><rect x=\"330\" y=\"230\" width=\"36\" height=\"36\" rx=\"7\"/></g><g class=\"acc\"><rect x=\"380\" y=\"230\" width=\"36\" height=\"36\" rx=\"7\"/></g><text x=\"135\" y=\"330\" class=\"hand\" text-anchor=\"middle\">203 ribu suara</text><text x=\"398\" y=\"310\" class=\"hand\" text-anchor=\"middle\">8 kursi</text><text x=\"440\" y=\"262\" class=\"hand sm acc-t\">untuk siapa?</text>",
+   "hero_alt": "Sketsa: kotak suara dengan panah menuju delapan kursi, kursi terakhir ditandai biru",
+   "stats": [
+    [
+     "4%",
+     "Ambang batas suara nasional untuk masuk DPR menurut UU 7/2017. MK meminta angkanya dihitung ulang sebelum Pemilu 2029.",
+     "UU 7/2017; Putusan MK 116/PUU-XXI/2023"
+    ],
+    [
+     "17,3 juta",
+     "Suara pada Pemilu 2024 untuk partai yang tidak mencapai ambang batas itu.",
+     "Perludem, dikutip CNN Indonesia, 2026"
+    ],
+    [
+     "1, 3, 5, 7",
+     "Deretan angka pembagi yang menentukan setiap kursi DPR.",
+     "UU 7/2017 pasal 415"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kursi tidak bisa dipotong-potong",
+   "lead": "Suara bisa 13,8%. Kursi tidak bisa 1,1 buah. Dari situlah semua kerumitannya.",
+   "isi": "<h3>Membagi 8 kue untuk 203 orang</h3>\n<p>Kalau 8 kursi dibagi persis menurut suara, Partai Mangga mendapat 3,9 kursi, Jambu 2,4, Salak 1,1, dan Duku 0,5. Tidak ada kursi bernilai setengah.</p>\n<p>Jadi harus ada aturan pembulatan. Aturan yang berbeda bisa memberi kursi terakhir kepada partai yang berbeda, walaupun suaranya sama persis. Karena itu aturannya ditulis di undang-undang <b>sebelum</b> pemilu, bukan setelah hasilnya terlihat.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana kursi dibagikan satu per satu?",
+     "t1"
+    ],
+    [
+     "Kenapa pembaginya 1, 3, 5, 7?",
+     "t2"
+    ],
+    [
+     "Apa peran ambang batas?",
+     "t3"
+    ],
+    [
+     "Bagaimana mengukur adil tidaknya?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Antrean yang mundur setiap kali dapat kursi",
+   "lead": "Bayangkan keempat partai berebut kursi satu demi satu. Yang angkanya paling besar maju dan mengambil satu kursi.",
+   "langkah": [
+    {
+     "judul": "Ambil satu kursi, lalu angkamu mengecil",
+     "label": "Aturan mainnya",
+     "isi": "<p>Mangga punya 100 (ribu suara), Jambu 62, Salak 28, Duku 13. Kursi pertama untuk Mangga.</p>\n<p>Supaya Mangga tidak menang terus, angkanya dibagi 3 dan menjadi 33,3. Sekarang yang terbesar Jambu dengan 62. Ia mengambil kursi kedua, lalu angkanya menjadi 20,7.</p>\n<p>Teruskan sampai kursi habis. Setiap kali sebuah partai mendapat kursi lagi, suara awalnya dibagi angka berikutnya: 3, lalu 5, lalu 7.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kursi terakhir",
+     "label": "Tempat yang diperdebatkan",
+     "isi": "<p>Setelah tujuh kursi, sisanya: Mangga 100 ÷ 9 = 11,1. Jambu 62 ÷ 5 = 12,4. Salak 28 ÷ 3 = 9,3. Duku belum dapat apa-apa, jadi masih 13.</p>\n<p>Yang terbesar <b>13</b>. Kursi kedelapan untuk Duku. Jambu kalah tipis, 12,4 lawan 13. Hasil akhirnya 4, 2, 1, dan 1.</p>",
+     "tanya": [
+      "kenapa pembaginya melompat 1, 3, 5, bukan 1, 2, 3?",
+      "Dengan 1, 2, 3 angka partai besar turun lebih lambat, sehingga ia lebih sering menang lagi. Aturan itu bernama D'Hondt. Pada suara yang sama, D'Hondt memberi 4, 3, 1, dan 0. Kursi Duku pindah ke Jambu."
+     ]
+    },
+    {
+     "judul": "Ada pintu sebelum antrean",
+     "label": "Ambang batas",
+     "isi": "<p>Untuk DPR, partai harus lebih dulu mengumpulkan sejumlah minimal suara <b>secara nasional</b>. Yang di bawah batas tidak ikut antrean di mana pun, walaupun di satu daerah suaranya besar.</p>\n<p>Tujuannya agar partai di parlemen tidak terlalu banyak. Akibatnya, suara untuk partai yang tidak lolos tidak berubah menjadi kursi. Berapa batas yang pas adalah pilihan kebijakan. Matematika hanya bisa menunjukkan akibatnya.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Bandingkan bagian suara dengan bagian kursi",
+     "label": "Mengukur jaraknya",
+     "isi": "<p>Setelah selesai, tulis dua angka untuk setiap partai: persen suara dan persen kursi. Mangga mendapat 49% suara dan 50% kursi. Jambu 31% suara dan 25% kursi.</p>\n<p>Kalau selisih-selisih itu kecil, parlemennya mirip pemilihnya. Semua selisih bisa diringkas menjadi satu angka.</p>",
+     "tanya": [
+      "bisakah selisihnya dibuat nol?",
+      "Hampir tidak pernah, karena kursi harus bulat. Makin banyak kursi di satu daerah, makin mudah mendekati nol."
+     ]
+    }
+   ],
+   "perlu": "<p>Setiap cara membulatkan pasti menguntungkan seseorang. Dengan menulis aturannya sebagai langkah yang jelas, siapa pun bisa menghitung ulang hasilnya di rumah, dan perdebatan pindah ke pertanyaan yang tepat: aturan mana yang kita inginkan?</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Aturan \"dapat kursi, lalu dibagi angka berikutnya\" bernama metode Sainte-Laguë. Penemunya matematikawan Prancis André Sainte-Laguë, yang menulisnya pada 1910.",
+   "istilah": [
+    [
+     "Suara satu partai di daerah itu",
+     "perolehan suara",
+     "V<sub>i</sub>"
+    ],
+    [
+     "Kursi yang sudah didapat sejauh ini",
+     "kursi sementara",
+     "k<sub>i</sub>"
+    ],
+    [
+     "Angka yang diadu setiap putaran",
+     "hasil bagi (kuosien)",
+     "Q<sub>i</sub>"
+    ],
+    [
+     "Pintu sebelum antrean",
+     "ambang batas parlemen",
+     "–"
+    ],
+    [
+     "Porsi suara dan porsi kursi",
+     "–",
+     "v<sub>i</sub>, s<sub>i</sub>"
+    ],
+    [
+     "Jarak keseluruhan suara dan kursi",
+     "indeks Gallagher",
+     "LSq"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Delapan angka terbesar mendapat kursi",
+     "html": "<svg viewBox=\"0 0 640 260\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 215 H600\"/><rect x=\"250\" y=\"147\" width=\"50\" height=\"68\"/><rect x=\"500\" y=\"195\" width=\"50\" height=\"20\"/></g><g class=\"acc\"><rect x=\"75\" y=\"15\" width=\"50\" height=\"200\"/><rect x=\"160\" y=\"91\" width=\"50\" height=\"124\"/><rect x=\"335\" y=\"159\" width=\"50\" height=\"56\"/><rect x=\"420\" y=\"189\" width=\"50\" height=\"26\"/></g><text x=\"100\" y=\"240\" class=\"hand sm\" text-anchor=\"middle\">Mangga</text><text x=\"185\" y=\"240\" class=\"hand sm\" text-anchor=\"middle\">Jambu</text><text x=\"275\" y=\"240\" class=\"hand sm\" text-anchor=\"middle\">Mangga÷3</text><text x=\"360\" y=\"240\" class=\"hand sm\" text-anchor=\"middle\">Salak</text><text x=\"445\" y=\"240\" class=\"hand sm acc-t\" text-anchor=\"middle\">Duku</text><text x=\"525\" y=\"240\" class=\"hand sm\" text-anchor=\"middle\">Jambu÷5</text><text x=\"445\" y=\"178\" class=\"hand\" text-anchor=\"middle\">13</text><text x=\"525\" y=\"184\" class=\"hand\" text-anchor=\"middle\">12,4</text><text x=\"485\" y=\"140\" class=\"hand acc-t\" text-anchor=\"middle\">kursi terakhir</text></svg>",
+     "ket": "Sebagian hasil bagi. Duku (13) menang tipis atas suara Jambu yang sudah dibagi 5 (12,4)."
+    }
+   ],
+   "rumus": [
+    [
+     "Angka yang diadu di setiap putaran",
+     "\\[ Q_i = \\frac{V_i}{2k_i + 1} \\]",
+     "<p>Selama belum punya kursi, k = 0 dan pembaginya 1. Setelah satu kursi, pembaginya 2(1) + 1 = 3. Setelah dua kursi menjadi 5. Dari sinilah deret 1, 3, 5, 7. Contoh Jambu dengan dua kursi: 62 / 5 = <b>12,4</b>.</p>"
+    ],
+    [
+     "Pembanding: D'Hondt",
+     "\\[ Q_i = \\frac{V_i}{k_i + 1} \\]",
+     "<p>Pembaginya 1, 2, 3, 4. Dengan dua kursi, angka Jambu hanya dibagi 3 menjadi 20,7, bukan 12,4. Karena itu partai besar lebih sering menang di kursi terakhir.</p>"
+    ],
+    [
+     "Indeks Gallagher",
+     "\\[ \\text{LSq} = \\sqrt{\\tfrac{1}{2}\\sum_i (v_i - s_i)^2} \\]",
+     "<p>Contoh satu daerah tadi. Selisih suara dan kursinya, dalam poin: Mangga −0,7, Jambu 5,5, Salak 1,3, dan Duku −6,1. Kuadratkan, jumlahkan (0,5 + 30,7 + 1,7 + 37,2 ≈ 70), bagi dua, lalu akarkan: sekitar <b>5,9</b>. Nilai 0 berarti kursi persis seperti suara.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Suara sudah dihitung dengan benar.",
+     "Halaman ini hanya membahas pembagian kursi, bukan penghitungan suara."
+    ],
+    [
+     "Satu daerah, satu pembagian.",
+     "Kursi DPR dibagi per daerah pemilihan, sehingga pembulatannya terjadi berkali-kali."
+    ],
+    [
+     "Ambang batas berlaku nasional.",
+     "Di demo, satu daerah dianggap mewakili seluruh negeri supaya akibatnya terlihat."
+    ],
+    [
+     "Indeks bukan nilai rapor.",
+     "Angka Gallagher kecil berarti proporsional. Apakah itu tujuan terpenting, jawabannya pilihan politik."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Bagikan kursinya sendiri",
+   "lead": "Setiap baris adalah satu partai, setiap kolom adalah suaranya setelah dibagi. Kotak berwarna mendapat kursi, lengkap dengan urutannya.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"330\" aria-label=\"Tabel hasil bagi dan kursi yang didapat tiap partai\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"mt\"><button type=\"button\" class=\"on\" data-v=\"s\">Sainte-Laguë (1, 3, 5, 7)</button><button type=\"button\" data-v=\"d\">D'Hondt (1, 2, 3, 4)</button></div></div><div class=\"ctrl col\"><label>Suara Partai Mangga <output id=\"aO\"></output><input type=\"range\" id=\"a\" min=\"5\" max=\"150\" value=\"100\" step=\"1\"></label><label>Suara Partai Jambu <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"5\" max=\"150\" value=\"62\" step=\"1\"></label><label>Suara Partai Salak <output id=\"cO\"></output><input type=\"range\" id=\"c\" min=\"5\" max=\"150\" value=\"28\" step=\"1\"></label><label>Suara Partai Duku <output id=\"dO\"></output><input type=\"range\" id=\"d\" min=\"1\" max=\"150\" value=\"13\" step=\"1\"></label><label>Kursi yang diperebutkan <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"3\" max=\"10\" value=\"8\" step=\"1\"></label><label>Ambang batas <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"0\" max=\"10\" value=\"4\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Biarkan suaranya, ganti Sainte-Laguë menjadi D'Hondt.",
+     "Siapa yang kehilangan kursi?",
+     "<p>Duku. Hasilnya berubah dari 4, 2, 1, 1 menjadi 4, 3, 1, 0. Suara yang tidak menjadi kursi naik dari 0% menjadi 6,4%.</p>\n<p><b>Artinya:</b> tidak ada satu suara pun yang berubah. Hanya aturan pembulatannya.</p>"
+    ],
+    [
+     "Kembali ke Sainte-Laguë. Naikkan ambang batas dari 4% ke 7%.",
+     "Duku punya 6,4% suara. Ke mana kursinya pergi?",
+     "<p>Ke Jambu, sehingga hasilnya 4, 3, 1, 0. Persis sama dengan D'Hondt tadi.</p>\n<p><b>Artinya:</b> ambang batas dan cara membagi adalah dua keputusan berbeda yang bisa berakibat sama.</p>"
+    ],
+    [
+     "Kembalikan ambang ke 4%. Ubah kursi yang diperebutkan dari 8 menjadi 3, lalu 10.",
+     "Kapan pembagiannya paling adil menurut indeks Gallagher?",
+     "<p>Dengan 3 kursi indeksnya 16,5 dan dua partai tidak kebagian. Dengan 10 kursi menjadi 3,8 dan semua partai mendapat kursi.</p>\n<p><b>Artinya:</b> jumlah kursi per daerah sering lebih menentukan daripada rumusnya.</p>"
+    ],
+    [
+     "Pasang 8 kursi, lalu turunkan suara Duku dari 13 ke 7 ribu.",
+     "Duku masih di bawah atau di atas batas 4%? Apakah masih dapat kursi?",
+     "<p>Suaranya 3,6%, jadi tersingkir. Tetapi seandainya batas itu 0% pun, 7 masih kalah dari 12,4 milik Jambu.</p>\n<p><b>Artinya:</b> dengan sedikit kursi, ada ambang batas alami yang muncul dari hitungannya sendiri.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke malam penghitungan. Jambu memang punya hampir lima kali suara Duku. Tetapi Jambu sudah menerima dua kursi, dan suaranya untuk kursi ketiga tinggal 12,4 ribu per bagian. Duku menang 13 lawan 12,4. Kamu boleh tidak setuju dengan aturannya, tetapi hitungannya bisa kamu periksa sendiri.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Kursi harus bulat",
+     "Karena itu selalu perlu aturan pembulatan."
+    ],
+    [
+     "Sainte-Laguë membagi dengan 1, 3, 5, 7",
+     "Yang terbesar di setiap putaran mendapat satu kursi."
+    ],
+    [
+     "Aturan mengubah hasil",
+     "Suara yang sama bisa menghasilkan susunan kursi yang berbeda."
+    ],
+    [
+     "Ambang batas ada akibatnya",
+     "Lebih sedikit partai, lebih banyak suara yang tidak menjadi kursi."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏫 Perwakilan kelas",
+     "Membagi kursi OSIS menurut jumlah siswa tiap angkatan."
+    ],
+    [
+     "💰 Membagi anggaran",
+     "Unit bantuan yang tidak bisa dipecah untuk tiap desa."
+    ],
+    [
+     "🗺️ Kursi per provinsi",
+     "Jumlah penduduk diubah menjadi jatah wakil."
+    ],
+    [
+     "🚑 Penempatan ambulans",
+     "Sepuluh ambulans untuk empat wilayah yang ukurannya berbeda."
+    ],
+    [
+     "👩‍🏫 Pembagian guru",
+     "Guru dibagi ke sekolah menurut jumlah murid."
+    ],
+    [
+     "📦 Stok toko cabang",
+     "Barang utuh dibagi menurut penjualan tiap cabang."
+    ]
+   ],
+   "lakukan_judul": "Mengikuti pemilu sebagai warga",
+   "lakukan": [
+    "Ambil perolehan suara di daerahmu dan coba hitung sendiri kursinya.",
+    "Saat ada usulan mengubah aturan, tanyakan akibatnya pada suara yang tidak menjadi kursi.",
+    "Bandingkan persen suara dengan persen kursi sebelum menyimpulkan siapa yang menang besar.",
+    "Periksa aturan terbaru di situs KPU, karena undang-undang pemilu bisa berubah."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Bagikan <span class=\"hl\">80 kursi</span> dengan Python",
+  "sub": "Kita tulis aturan Sainte-Laguë dalam beberapa baris, lalu menyelenggarakan pemilu fiktif dengan sepuluh daerah dan delapan partai buah.",
+  "rencana": "Dengan mengganti satu fungsi pembagi dan satu angka ambang, kita bisa melihat akibat setiap aturan pada suara yang sama.",
+  "sederhana": "Pemilu sungguhan juga punya aturan tentang suara sah, calon terpilih, dan daerah yang kursinya bersisa. Kita hanya membagi kursi antarpartai.",
+  "alat": [
+   [
+    "numpy",
+    "suara acak dan pembagian kursi"
+   ],
+   [
+    "matplotlib",
+    "grafik suara dibanding kursi"
+   ]
+  ],
+  "data": "Suara simulasi untuk 8 partai fiktif di 10 daerah dengan 6 sampai 10 kursi, totalnya sekitar 11,4 juta suara.",
+  "data_singkat": "suara fiktif di sepuluh daerah pemilihan",
+  "ringkas": "Tulis aturan pembagian, buat pemilu fiktif, terapkan ambang batas 4%, lalu ukur jarak antara suara dan kursi.",
+  "alur": [
+   "suara per daerah",
+   "saring ambang batas",
+   "bagi 1, 3, 5, 7",
+   "indeks Gallagher"
+  ],
+  "asumsi": [
+   [
+    "Kekuatan partai mirip di semua daerah.",
+    "Dengan sedikit perbedaan acak."
+   ],
+   [
+    "Ambang batas dihitung dari suara nasional.",
+    "Seperti aturan untuk DPR."
+   ],
+   [
+    "Tidak ada angka yang persis sama.",
+    "Undang-undang mengatur kasus seri secara terpisah."
+   ],
+   [
+    "Pemilih tidak mengubah pilihan.",
+    "Kenyataannya orang bisa menyesuaikan pilihannya dengan aturan."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Tulis aturan pembagiannya",
+    "isi": "<p>Setiap putaran, suara dibagi pembagi masing-masing, lalu <code>argmax</code> mencari yang terbesar. Pembaginya kita kirim sebagai fungsi supaya mudah diganti.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Contoh empat partai memberi hasil yang sama seperti hitungan tangan: 4, 2, 1, 1. Dengan D'Hondt menjadi 4, 3, 1, 0.</p>",
+    "keluaran": "Suara        : [100000, 62000, 28000, 13000] untuk 8 kursi\nSainte-Laguë : [4, 2, 1, 1]\nD'Hondt      : [4, 3, 1, 0]"
+   },
+   {
+    "tag": "s",
+    "judul": "Selenggarakan pemilu fiktif",
+    "isi": "<p>Suara tiap daerah diundi di sekitar kekuatan partai. <code>v</code> menyimpan porsi suara nasional.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dua partai terkecil, Sirsak (3,7%) dan Kelengkeng (2,6%), berada di bawah 4%.</p>",
+    "keluaran": "11.382.867 suara, 80 kursi\nPorsi suara (%): {'Mangga': 27.0, 'Jambu': 20.9, 'Salak': 15.8, 'Manggis': 12.1, 'Rambutan': 10.5, 'Duku': 7.5, 'Sirsak': 3.7, 'Kelengkeng': 2.6}"
+   },
+   {
+    "tag": "s",
+    "judul": "Bagi kursi dengan empat aturan",
+    "isi": "<p>Partai yang tidak lolos dikalikan nol, jadi tidak pernah menang di daerah mana pun.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dengan Sainte-Laguë tanpa ambang, Sirsak dan Kelengkeng mendapat 2 dan 1 kursi. Dengan ambang 4%, tiga kursi itu pindah ke Mangga, Salak, dan Rambutan.</p>",
+    "keluaran": "                            Mangga   Jambu   Salak Manggis Rambuta    Duku  Sirsak Kelengk\nSainte-Laguë, tanpa ambang      22      17      13      10       9       6       2       1\nSainte-Laguë, ambang 4%         23      17      14      10      10       6       0       0\nD'Hondt, tanpa ambang           26      19      15       8       7       5       0       0\nD'Hondt, ambang 4%              26      19      15       8       7       5       0       0"
+   },
+   {
+    "tag": "s",
+    "judul": "Ukur jaraknya",
+    "isi": "<p>Indeks Gallagher meringkas semua selisih antara porsi suara dan porsi kursi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Sainte-Laguë tanpa ambang paling dekat dengan suara, 1,5. Ambang 4% menaikkannya menjadi 3,9. D'Hondt 6,2, dan ambang tidak lagi berpengaruh karena partai kecil memang sudah tidak kebagian.</p>",
+    "keluaran": "Skenario                    | indeks Gallagher | suara yang tidak jadi kursi\nSainte-Laguë, tanpa ambang  |              1.5 | 0.0%\nSainte-Laguë, ambang 4%     |              3.9 | 6.3%\nD'Hondt, tanpa ambang       |              6.2 | 6.3%\nD'Hondt, ambang 4%          |              6.2 | 6.3%"
+   }
+  ],
+  "hasil": "<p>Batang abu-abu adalah porsi suara. Batang biru dan biru tua adalah porsi kursi.</p>\n<ul><li><b>Partai besar di kiri</b>: batang kursinya lebih tinggi daripada suaranya, terutama dengan D'Hondt.</li><li><b>Partai menengah</b>: kursinya sedikit di bawah suara pada D'Hondt, dan hampir sama pada Sainte-Laguë.</li><li><b>Dua partai di kanan</b>: suaranya ada, kursinya nol. Jumlahnya 6,3% dari seluruh suara.</li></ul>",
+  "file": "statville_52_kursi.py",
+  "keluaran_penuh": "Suara        : [100000, 62000, 28000, 13000] untuk 8 kursi\nSainte-Laguë : [4, 2, 1, 1]\nD'Hondt      : [4, 3, 1, 0]\n\n11.382.867 suara, 80 kursi\nPorsi suara (%): {'Mangga': 27.0, 'Jambu': 20.9, 'Salak': 15.8, 'Manggis': 12.1, 'Rambutan': 10.5, 'Duku': 7.5, 'Sirsak': 3.7, 'Kelengkeng': 2.6}\n\n                            Mangga   Jambu   Salak Manggis Rambuta    Duku  Sirsak Kelengk\nSainte-Laguë, tanpa ambang      22      17      13      10       9       6       2       1\nSainte-Laguë, ambang 4%         23      17      14      10      10       6       0       0\nD'Hondt, tanpa ambang           26      19      15       8       7       5       0       0\nD'Hondt, ambang 4%              26      19      15       8       7       5       0       0\n\nSkenario                    | indeks Gallagher | suara yang tidak jadi kursi\nSainte-Laguë, tanpa ambang  |              1.5 | 0.0%\nSainte-Laguë, ambang 4%     |              3.9 | 6.3%\nD'Hondt, tanpa ambang       |              6.2 | 6.3%\nD'Hondt, ambang 4%          |              6.2 | 6.3%",
+  "waktu": "0,9",
+  "grafik": "grafik/grafik_52.png"
+ }
+}

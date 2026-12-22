@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 70,
+ "judul": "Kenapa kreator yang viral sekali sering sulit viral lagi?",
+ "bidang": "Sosiologi (mobilitas dan keberuntungan)",
+ "konsep": "Regresi ke rata-rata",
+ "title": "Kenapa kreator yang viral sekali sering sulit viral lagi?",
+ "desc": "Kenapa video kedua hampir selalu lebih sepi? Dijelaskan dengan regresi ke rata-rata: hasil istimewa biasanya mengandung keberuntungan.",
+ "sumber": "Galton, F. (1886). Regression towards mediocrity in hereditary stature. Kahneman, D., &amp; Tversky, A. (1973). On the psychology of prediction, Psychological Review. Barnett, A. G., dkk. (2005). Regression to the mean: What it is and how to deal with it, International Journal of Epidemiology. Kreator dan penonton di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Video pertama 150 ribu. <span class=\"hl\">Video kedua 22 ribu.</span>",
+   "cerita": "<p>Videomu meledak. Seratus lima puluh ribu penonton. Kamu memakai kamera yang sama, gaya yang sama, jam unggah yang sama. Video berikutnya: dua puluh dua ribu.</p>\n<p>Temanmu punya penjelasan. \"Kamu jadi terlalu percaya diri.\" Yang lain bilang algoritmanya menghukummu. Kamu mengubah gaya, dan video ketiga naik sedikit. Jadi gayanya yang salah?</p>",
+   "hero_svg": "<g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 330 H500 M60 330 V60\"/><path style=\"fill:none\" d=\"M60 270 H500\" stroke-dasharray=\"6 7\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M100 276 L170 262 L240 92 L310 246 L380 276 L450 258\"/><circle cx=\"240\" cy=\"92\" r=\"11\"/></g><g class=\"ink thin\"><circle cx=\"100\" cy=\"276\" r=\"7\"/><circle cx=\"170\" cy=\"262\" r=\"7\"/><circle cx=\"310\" cy=\"246\" r=\"7\"/><circle cx=\"380\" cy=\"276\" r=\"7\"/><circle cx=\"450\" cy=\"258\" r=\"7\"/></g><text x=\"256\" y=\"86\" class=\"hand acc-t\">viral!</text><text x=\"380\" y=\"222\" class=\"hand\" text-anchor=\"middle\">\"aku salah apa?\"</text><text x=\"440\" y=\"306\" class=\"hand sm\" text-anchor=\"middle\">biasanya di sini</text>",
+   "hero_alt": "Sketsa: grafik penonton dengan satu puncak viral, lalu kembali ke sekitar garis biasanya",
+   "stats": [
+    [
+     "47 dari 50",
+     "Kreator paling viral yang video keduanya lebih sepi, tanpa ada yang mereka ubah.",
+     "Simulasi StatVille"
+    ],
+    [
+     "2,33 → 0,71",
+     "Skor rata-rata mereka di video pertama dan kedua. Rumusnya menebak 0,70.",
+     "Simulasi StatVille"
+    ],
+    [
+     "1886",
+     "Tahun Francis Galton menemukan hal yang sama pada tinggi badan orang tua dan anak.",
+     "Galton, 1886"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apa yang membuat sebuah video viral?",
+   "lead": "Sebagian darimu, sebagian lagi bukan. Dan bagian yang bukan darimu diundi ulang setiap kali.",
+   "isi": "<h3>Ulangan dengan tebakan</h3>\n<p>Seorang siswa mendapat 95. Ia memang pintar, dan kebetulan dua soal yang ia tebak benar. Ulangan berikutnya ia mendapat 84. Ia tidak menjadi lebih bodoh. Kepintarannya ikut, <b>keberuntungannya tidak</b>.</p>\n<p>Sekarang pilih siswa dengan nilai tertinggi di satu sekolah. Siapa yang ada di daftar itu? Orang pintar, dan orang pintar yang sedang beruntung. Orang yang sedang sial hampir tidak mungkin ada di sana.</p>\n<p>Jadi daftar teratas selalu berisi <b>terlalu banyak keberuntungan</b>.</p>",
+   "pertanyaan": [
+    [
+     "Berapa bagian yang keberuntungan?",
+     "t1"
+    ],
+    [
+     "Kenapa hampir semuanya turun?",
+     "t2"
+    ],
+    [
+     "Apakah yang di bawah akan naik?",
+     "t3"
+    ],
+    [
+     "Bagaimana cara menilai diri sendiri?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Dua ribu kreator dan dua dadu",
+   "lead": "Setiap video ditentukan dua hal. Kemampuan, yang tetap. Dan keberuntungan, seperti dadu yang dilempar ulang setiap kali mengunggah.",
+   "langkah": [
+    {
+     "judul": "Yang tetap dan yang diundi ulang",
+     "label": "Dua bahan",
+     "isi": "<p>Keberuntungan di sini berarti semua yang tidak kamu kendalikan: siapa yang sedang online, topik apa yang kebetulan ramai, siapa yang pertama membagikan.</p>\n<p>Sebagai contoh, kita andaikan 30% perbedaan antarvideo berasal dari kemampuan, dan 70% dari keberuntungan. Penonton video yang biasa sekitar 10 ribu.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Lihat isi 50 besar",
+     "label": "Di balik yang viral",
+     "isi": "<p>Ambil 50 video teratas dari 2.000. Rata-rata skornya 2,33. Karena ini simulasi, kita bisa membongkarnya: 0,73 dari kemampuan, dan <b>1,60 dari keberuntungan</b>.</p>\n<p>Mereka memang di atas rata-rata. Tetapi sebagian besar jaraknya dari orang lain adalah dadu yang bagus.</p>",
+     "tanya": [
+      "jadi viral itu hanya hoki?",
+      "Tidak. Kemampuan mereka 0,73, sedangkan kreator biasa 0. Keduanya diperlukan untuk sampai ke puncak."
+     ]
+    },
+    {
+     "judul": "Lempar dadunya lagi",
+     "label": "Video kedua",
+     "isi": "<p>Di video kedua, kemampuan 0,73 ikut. Keberuntungannya diundi ulang dan rata-ratanya kembali nol. Hasilnya sekitar 0,71.</p>\n<p>Dari 150 ribu menjadi 22 ribu penonton. <b>47 dari 50</b> kreator turun. Tidak ada yang mengubah apa pun, dan 37 di antaranya masih di atas rata-rata.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Yang terbawah naik, dan nasihat jadi terlihat manjur",
+     "label": "Jebakannya",
+     "isi": "<p>Lima puluh video terburuk naik sendiri dari −2,25 menjadi −0,59. Kalau mereka ikut kursus di antara kedua video itu, kursusnya akan terlihat manjur.</p>\n<p>Pelatih yang memarahi pemain setelah tampil buruk akan melihat perbaikan. Yang memuji setelah tampil bagus akan melihat penurunan. Lalu ia menyimpulkan marah lebih baik daripada pujian, padahal keduanya mungkin tidak berpengaruh.</p>",
+     "tanya": [
+      "lalu bagaimana tahu kursusnya benar-benar manjur?",
+      "Bandingkan dengan kreator terbawah lain yang tidak ikut kursus. Kalau keduanya naik sama banyak, yang bekerja adalah regresi ke rata-rata."
+     ]
+    }
+   ],
+   "perlu": "<p>Otak kita selalu mencari sebab untuk sesuatu yang turun setelah naik. Regresi ke rata-rata mengingatkan bahwa kadang tidak ada sebab baru. Yang istimewa memang jarang terulang, karena sebagian keistimewaannya kebetulan.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Kembalinya hasil ekstrem ke arah yang biasa bernama regresi ke rata-rata. Kata regresi berasal dari sini.",
+   "istilah": [
+    [
+     "Skor sebuah video",
+     "nilai baku",
+     "x"
+    ],
+    [
+     "Yang tetap pada seorang kreator",
+     "komponen tetap",
+     "kemampuan"
+    ],
+    [
+     "Yang diundi ulang",
+     "komponen acak",
+     "keberuntungan"
+    ],
+    [
+     "Seberapa mirip video 1 dan video 2",
+     "korelasi",
+     "ρ (rho)"
+    ],
+    [
+     "Tebakan untuk video berikutnya",
+     "nilai harapan bersyarat",
+     "E[x₂ | x₁]"
+    ],
+    [
+     "Kembali ke yang biasa",
+     "regresi ke rata-rata",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Bahan sebuah video viral, dan video berikutnya",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 200 H580\"/><rect x=\"140\" y=\"146\" width=\"100\" height=\"54\"/><rect x=\"380\" y=\"148\" width=\"100\" height=\"52\"/></g><g class=\"acc\"><rect x=\"140\" y=\"28\" width=\"100\" height=\"118\"/></g><text x=\"190\" y=\"180\" class=\"hand sm\" text-anchor=\"middle\">0,73</text><text x=\"190\" y=\"92\" class=\"hand acc-t\" text-anchor=\"middle\">1,60</text><text x=\"252\" y=\"180\" class=\"hand sm\">kemampuan</text><text x=\"252\" y=\"92\" class=\"hand sm acc-t\">keberuntungan</text><text x=\"430\" y=\"180\" class=\"hand sm\" text-anchor=\"middle\">0,71</text><text x=\"430\" y=\"128\" class=\"hand sm\" text-anchor=\"middle\">diundi ulang</text><text x=\"190\" y=\"226\" class=\"hand\" text-anchor=\"middle\">video 1</text><text x=\"430\" y=\"226\" class=\"hand\" text-anchor=\"middle\">video 2</text></svg>",
+     "ket": "Rata-rata 50 kreator teratas. Yang ikut ke video berikutnya hanya bagian bawahnya."
+    }
+   ],
+   "rumus": [
+    [
+     "Susunan sebuah skor",
+     "\\[ x = \\text{kemampuan} + \\text{keberuntungan}, \\qquad 1 = 0{,}3 + 0{,}7 \\]",
+     "<p>Skor 0 adalah video yang biasa. Baris kedua membagi variansi: 0,3 dari kemampuan dan 0,7 dari keberuntungan, jumlahnya 1.</p>"
+    ],
+    [
+     "Korelasi dua video",
+     "\\[ \\rho = \\frac{\\text{Var}(\\text{kemampuan})}{\\text{Var}(x)} = \\frac{0{,}3}{1} = 0{,}3 \\]",
+     "<p>Yang sama di kedua video hanya kemampuan. Jadi kemiripannya persis sebesar porsi kemampuan. Dari simulasi keluar <b>0,29</b>.</p>"
+    ],
+    [
+     "Tebakan video berikutnya",
+     "\\[ E[x_2 \\mid x_1] = \\rho\\, x_1 = 0{,}3 \\times 2{,}33 = 0{,}70 \\]",
+     "<p>Kalikan skor video pertama dengan ρ. Kalau ρ = 1, tidak ada keberuntungan dan hasilnya tetap 2,33. Kalau ρ = 0, semuanya keberuntungan dan tebakannya 0. Penonton dihitung 10<sup>4 + 0,5x</sup>, jadi skor 2,33 kira-kira 146 ribu dan skor 0,70 sekitar <b>22 ribu</b>.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Kemampuannya tidak berubah.",
+     "Kreator bisa belajar, bosan, atau mendapat pengikut baru dari video viralnya."
+    ],
+    [
+     "Keberuntungan diundi ulang penuh.",
+     "Kenyataannya topik yang ramai bisa bertahan beberapa hari."
+    ],
+    [
+     "Porsi 30% adalah pengandaian.",
+     "Setiap platform dan jenis konten berbeda."
+    ],
+    [
+     "Ini tentang rata-rata kelompok.",
+     "Tiga dari 50 kreator di simulasi justru tidak turun."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Undi video kedua mereka",
+   "lead": "Setiap titik adalah satu kreator: mendatar video pertama, tegak video kedua. Titik berwarna adalah 25 teratas di video pertama.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"390\" aria-label=\"Skor video pertama dan video kedua 1.000 kreator\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Peran kemampuan <output id=\"rO\"></output><input type=\"range\" id=\"r\" min=\"0\" max=\"100\" value=\"30\" step=\"5\"></label><label>Jumlah video per kreator yang dirata-rata <output id=\"vO\"></output><input type=\"range\" id=\"v\" min=\"1\" max=\"20\" value=\"1\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Undi ulang</button></div></div></div>",
+   "coba": [
+    [
+     "Biarkan peran kemampuannya 30%.",
+     "Seberapa jauh skor 25 teratas turun?",
+     "<p>Dari 2,39 menjadi 0,51. Hanya 1 dari 25 yang tetap di 25 besar.</p>\n<p><b>Artinya:</b> hampir semua orang di puncak digantikan, tanpa ada yang melakukan kesalahan.</p>"
+    ],
+    [
+     "Turunkan perannya menjadi 0%.",
+     "Kalau semuanya keberuntungan, di mana video kedua mereka?",
+     "<p>Sekitar 0, sama dengan semua orang lain.</p>\n<p><b>Artinya:</b> kalau keberuntungan menentukan segalanya, menjadi viral tidak memberi tahu apa pun tentang video berikutnya.</p>"
+    ],
+    [
+     "Naikkan sampai 100%.",
+     "Kalau tidak ada keberuntungan?",
+     "<p>Skornya sama persis, 2,40 dan 2,40, dan semua 25 orang bertahan.</p>\n<p><b>Artinya:</b> makin besar peran kemampuan, makin lemah regresinya.</p>"
+    ],
+    [
+     "Kembalikan ke 30%, lalu rata-ratakan 20 video tiap kreator.",
+     "Bisakah kita menemukan kreator yang memang hebat?",
+     "<p>Bisa. Skornya turun sedikit saja, dari 1,38 menjadi 0,94, dan korelasinya naik menjadi 0,90.</p>\n<p><b>Artinya:</b> satu video menunjukkan keberuntungan, dua puluh video menunjukkan kemampuan.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke video keduamu. Dua puluh dua ribu penonton itu dua kali lipat dari video yang biasa. Ia hanya terlihat buruk karena berdiri di sebelah 150 ribu. Mungkin kamu tidak salah apa-apa, dan mungkin 22 ribu itulah gambaran kemampuanmu yang lebih jujur.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Hasil = kemampuan + keberuntungan",
+     "Hanya kemampuan yang ikut ke video berikutnya."
+    ],
+    [
+     "Yang teratas terlalu beruntung",
+     "Karena itu rata-ratanya pasti turun."
+    ],
+    [
+     "Turunnya bisa ditebak",
+     "Kalikan skornya dengan korelasi."
+    ],
+    [
+     "Nilai dari banyak percobaan",
+     "Rata-rata 20 video jauh lebih jujur daripada satu video."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏀 Olahraga",
+     "Pemain terbaik tahun ini biasanya menurun tahun depan."
+    ],
+    [
+     "🩺 Kesehatan",
+     "Orang berobat saat sakitnya paling parah, lalu membaik."
+    ],
+    [
+     "🎓 Nilai ujian",
+     "Juara pertama jarang bertahan di semua ulangan."
+    ],
+    [
+     "📈 Investasi",
+     "Dana terbaik tahun lalu jarang menjadi yang terbaik lagi."
+    ],
+    [
+     "🚦 Kamera tilang",
+     "Dipasang di tempat yang baru saja banyak kecelakaan."
+    ],
+    [
+     "👨‍👩‍👧 Tinggi badan",
+     "Anak dari orang tua yang sangat tinggi biasanya sedikit lebih pendek."
+    ]
+   ],
+   "lakukan_judul": "Setelah viral, dan setelah sepi",
+   "lakukan": [
+    "Bandingkan videomu dengan rata-rata 10 atau 20 video terakhir, bukan dengan yang paling viral.",
+    "Jangan mengubah semuanya karena satu video sepi.",
+    "Kalau mencoba gaya baru, coba pada beberapa video sebelum menilai.",
+    "Saat melihat kursus \"dari sepi jadi ramai\", tanyakan apa yang terjadi pada mereka yang tidak ikut."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Ramal <span class=\"hl\">video keduanya</span> dengan Python",
+  "sub": "Kita buat 2.000 kreator, mencari yang paling viral, lalu mengundi video kedua mereka dan membandingkannya dengan rumus.",
+  "rencana": "Di komputer, kemampuan dan keberuntungan bisa dipisahkan. Di dunia nyata keduanya selalu tercampur.",
+  "sederhana": "Tidak ada algoritma atau pengikut baru di sini. Karena itu, penurunan yang muncul pasti hanya berasal dari undian.",
+  "alat": [
+   [
+    "numpy",
+    "kemampuan, keberuntungan, dan korelasi"
+   ],
+   [
+    "matplotlib",
+    "diagram titik"
+   ]
+  ],
+  "data": "2.000 kreator simulasi. 30% variansi skor berasal dari kemampuan dan 70% dari keberuntungan.",
+  "data_singkat": "2.000 kreator simulasi dengan dua video",
+  "ringkas": "Buat kreator dan dua video, ambil 50 teratas, bandingkan video kedua dengan rumus, lalu balik arahnya.",
+  "alur": [
+   "2.000 kreator",
+   "50 teratas",
+   "video kedua",
+   "balik arahnya"
+  ],
+  "asumsi": [
+   [
+    "Kemampuan tidak berubah antarvideo.",
+    "Supaya penurunannya tidak bisa disalahkan pada kreator."
+   ],
+   [
+    "Keberuntungan setiap video lepas.",
+    "Diundi ulang sepenuhnya."
+   ],
+   [
+    "Skor 0 setara 10.000 penonton.",
+    "Setiap kenaikan 2 poin berarti 10 kali lipat."
+   ],
+   [
+    "Semua kreator mengunggah dua video.",
+    "Tidak ada yang berhenti di tengah jalan."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat kreator dan dua videonya",
+    "isi": "<p><code>kemampuan</code> dibuat sekali. <code>video()</code> mengundi keberuntungan baru setiap kali dipanggil.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Korelasi kedua video 0,29, dekat dengan 0,30 yang kita tetapkan.</p>",
+    "keluaran": "Korelasi video 1 dan video 2: 0.29 (rumus 0.30)"
+   },
+   {
+    "tag": "s",
+    "judul": "Ambil 50 yang paling viral",
+    "isi": "<p><code>argsort</code> mengurutkan kreator menurut video pertama.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Skor 2,33, khasnya sekitar 147 ribu penonton. Kemampuannya 0,73, keberuntungannya 1,60.</p>",
+    "keluaran": "50 teratas di video 1: skor 2.33, khas 146.559 penonton\nDari skor itu, kemampuan 0.73 dan keberuntungan 1.60"
+   },
+   {
+    "tag": "s",
+    "judul": "Lihat video kedua mereka",
+    "isi": "<p>Tebakannya cukup 0,3 dikali skor pertama.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Hasilnya 0,71, rumusnya 0,70. 47 dari 50 turun, dan hanya 4 yang masih di 50 besar.</p>",
+    "keluaran": "Video 2 mereka: skor 0.71, khas 22.553 penonton\nTebakan rumus : skor 0.70\nYang turun: 47 dari 50 | masih di atas rata-rata: 37 dari 50 | tetap di 50 besar: 4"
+   },
+   {
+    "tag": "s",
+    "judul": "Balik arahnya",
+    "isi": "<p>Cara yang sama dipakai untuk yang terbawah, lalu dari video kedua ke video pertama.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Yang terbawah naik dari −2,25 ke −0,59. Yang teratas di video <b>kedua</b> ternyata hanya 0,69 di video pertama. Regresi berjalan ke dua arah, jadi ia bukan soal waktu.</p>",
+    "keluaran": "50 terbawah di video 1: skor -2.25 -> video 2: -0.59\n50 teratas di video 2: skor 2.33, padahal di video 1 hanya 0.69\n50 teratas menurut rata-rata 20 video: skor 1.31 -> video berikutnya 1.29"
+   }
+  ],
+  "hasil": "<p>Setiap titik adalah satu kreator. Titik biru adalah 50 teratas di video pertama.</p>\n<ul><li><b>Garis titik-titik</b>: tempat titik berada kalau penampilannya tetap.</li><li><b>Garis oranye</b>: tebakan rumus, dengan kemiringan 0,3.</li><li><b>Titik biru</b> menyebar di sekitar garis oranye, jauh di bawah garis titik-titik.</li></ul>\n<p>Awan titik abu-abunya hampir bundar. Itulah tanda bahwa satu video hanya sedikit bercerita tentang video berikutnya.</p>",
+  "file": "statville_70_viral.py",
+  "keluaran_penuh": "Korelasi video 1 dan video 2: 0.29 (rumus 0.30)\n\n50 teratas di video 1: skor 2.33, khas 146.559 penonton\nDari skor itu, kemampuan 0.73 dan keberuntungan 1.60\n\nVideo 2 mereka: skor 0.71, khas 22.553 penonton\nTebakan rumus : skor 0.70\nYang turun: 47 dari 50 | masih di atas rata-rata: 37 dari 50 | tetap di 50 besar: 4\n\n50 terbawah di video 1: skor -2.25 -> video 2: -0.59\n50 teratas di video 2: skor 2.33, padahal di video 1 hanya 0.69\n50 teratas menurut rata-rata 20 video: skor 1.31 -> video berikutnya 1.29",
+  "waktu": "0,9",
+  "grafik": "grafik/grafik_70.png"
+ }
+}

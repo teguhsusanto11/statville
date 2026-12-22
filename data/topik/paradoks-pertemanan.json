@@ -1,0 +1,337 @@
+{
+ "template": "standar",
+ "no": 64,
+ "judul": "Kenapa teman-temanmu rata-rata punya lebih banyak teman dan follower daripada kamu?",
+ "bidang": "Sosiologi (jaringan sosial)",
+ "konsep": "Paradoks pertemanan dan pengambilan sampel yang berat sebelah",
+ "title": "Kenapa teman-temanmu rata-rata punya lebih banyak teman dan follower daripada kamu?",
+ "desc": "Kenapa rasanya semua orang lebih populer daripada kamu? Dijelaskan dengan paradoks pertemanan, yang berlaku untuk hampir semua orang.",
+ "sumber": "Feld, S. L. (1991). Why your friends have more friends than you do, American Journal of Sociology. Ugander, J., Karrer, B., Backstrom, L., &amp; Marlow, C. (2011). The anatomy of the Facebook social graph. Barabási, A.-L., &amp; Albert, R. (1999). Emergence of scaling in random networks, Science. Jejaring di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Semua temanmu lebih populer. <span class=\"hl\">Teman mereka merasa begitu juga.</span>",
+   "cerita": "<p>Kamu punya 180 pengikut. Iseng, kamu membuka profil teman-temanmu satu per satu. Dina 900. Bima 2.300. Salsa 640. Hampir semuanya di atasmu.</p>\n<p>Kamu menutup aplikasi dengan perasaan tidak enak. Yang tidak kamu tahu, malam itu Salsa melakukan hal yang sama, dan merasakan hal yang sama. Bagaimana mungkin hampir semua orang berada di bawah rata-rata?</p>",
+   "hero_svg": "<g class=\"ink thin\"><path style=\"fill:none\" d=\"M280 200 L120 110 M280 200 L450 110 M280 200 L100 290 M280 200 L460 290 M280 200 L280 80 M280 200 L280 330 M120 110 L100 290\"/><circle cx=\"120\" cy=\"110\" r=\"18\"/><circle cx=\"450\" cy=\"110\" r=\"18\"/><circle cx=\"100\" cy=\"290\" r=\"18\"/><circle cx=\"460\" cy=\"290\" r=\"18\"/><circle cx=\"280\" cy=\"80\" r=\"18\"/><circle cx=\"280\" cy=\"330\" r=\"18\"/></g><g class=\"acc\"><circle cx=\"280\" cy=\"200\" r=\"38\" style=\"fill:#E6ECFD\"/></g><text x=\"280\" y=\"208\" class=\"hand acc-t\" text-anchor=\"middle\">populer</text><text x=\"452\" y=\"72\" class=\"hand sm\" text-anchor=\"middle\">\"dia temanku\"</text><text x=\"120\" y=\"72\" class=\"hand sm\" text-anchor=\"middle\">\"temanku juga\"</text><text x=\"455\" y=\"340\" class=\"hand sm\" text-anchor=\"middle\">\"temanku juga\"</text>",
+   "hero_alt": "Sketsa: satu orang populer di tengah menjadi teman semua orang di sekelilingnya",
+   "stats": [
+    [
+     "93%",
+     "Pengguna Facebook yang temannya lebih sedikit daripada rata-rata teman dari temannya.",
+     "Ugander dkk., 2011"
+    ],
+    [
+     "91%",
+     "Akun yang mengalami hal yang sama di jejaring simulasi berisi 5.000 akun.",
+     "Simulasi StatVille"
+    ],
+    [
+     "1991",
+     "Tahun Scott Feld menjelaskan paradoks ini, jauh sebelum ada media sosial.",
+     "American Journal of Sociology"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Siapa yang sebenarnya kamu lihat?",
+   "lead": "Kamu merasa sedang melihat orang secara umum. Sebenarnya kamu melihat <b>teman</b>, dan itu dua hal yang berbeda.",
+   "isi": "<h3>Bertanya di dalam bus yang penuh</h3>\n<p>Tanyakan kepada penumpang, \"busmu penuh atau kosong?\" Kebanyakan akan menjawab penuh. Bukan karena kebanyakan bus penuh, melainkan karena bus yang penuh berisi <b>lebih banyak orang yang bisa ditanya</b>. Bus kosong tidak punya siapa-siapa untuk menjawab.</p>\n<p>Teman juga begitu. Orang yang punya 1.000 teman muncul di daftar teman 1.000 orang. Orang yang punya 3 teman hanya muncul di tiga daftar.</p>",
+   "pertanyaan": [
+    [
+     "Apakah hitungannya benar?",
+     "t1"
+    ],
+    [
+     "Kenapa tidak saling menghapus?",
+     "t2"
+    ],
+    [
+     "Apakah ini berlaku untuk selain follower?",
+     "t3"
+    ],
+    [
+     "Jadi aku tidak kurang populer?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Lima orang di satu kelas",
+   "lead": "Ani berteman dengan semua orang. Budi dan Citra juga saling berteman. Dodi dan Eka hanya berteman dengan Ani.",
+   "langkah": [
+    {
+     "judul": "Hitung dengan jari",
+     "label": "Contoh kecil",
+     "isi": "<p>Ani punya 4 teman. Budi 2, Citra 2, Dodi 1, Eka 1. Rata-ratanya <b>2 teman</b>.</p>\n<p>Sekarang tanya Dodi: \"temanmu punya berapa teman?\" Temannya hanya Ani, jadi jawabannya 4. Eka juga 4. Budi punya Ani (4) dan Citra (2), rata-rata 3. Citra juga 3.</p>\n<p>Empat dari lima orang merasa kalah dari temannya. Hanya Ani yang menang.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Ani dihitung empat kali",
+     "label": "Sumber masalahnya",
+     "isi": "<p>Saat menghitung rata-rata biasa, Ani dihitung sekali. Saat setiap orang melihat temannya, Ani dihitung <b>empat kali</b>, sekali oleh setiap temannya. Dodi hanya dihitung sekali.</p>\n<p>Orang yang populer mendapat suara lebih banyak dalam survei \"teman\", persis karena mereka populer.</p>",
+     "tanya": [
+      "bagaimana kalau semua orang punya teman sama banyak?",
+      "Paradoksnya hilang. Makin timpang jumlah temannya, makin kuat rasanya. Media sosial sangat timpang, jadi di sana rasanya paling kuat."
+     ]
+    },
+    {
+     "judul": "Bukan hanya jumlah teman",
+     "label": "Isi feed",
+     "isi": "<p>Orang yang lebih sering memposting juga lebih sering kamu lihat. Kalau orang lebih suka memposting saat senang, feed-mu akan lebih bahagia daripada kenyataannya.</p>\n<p>Di simulasi, separuh akun sedang senang. Tetapi 71% postingan di feed berisi kebahagiaan. Yang sedang sedih ada, hanya saja mereka tidak memposting.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kamu tidak sedang tertinggal",
+     "label": "Artinya untukmu",
+     "isi": "<p>Berada di bawah rata-rata teman adalah <b>keadaan yang biasa</b>. Lebih dari sembilan dari sepuluh orang mengalaminya.</p>\n<p>Bandingkan dirimu dengan nilai tengah semua orang, bukan dengan daftar teman. Di simulasi, setengah akun punya 7 teman atau kurang, padahal rata-ratanya 10 dan yang paling populer punya 296.</p>",
+     "tanya": [
+      "apakah ada gunanya selain menghibur?",
+      "Ada. Kalau vaksin terbatas, minta orang yang dipilih acak menyebut satu temannya, lalu vaksin temannya. Kamu akan lebih sering bertemu orang yang berhubungan dengan banyak orang, tanpa perlu memetakan seluruh jaringannya."
+     ]
+    }
+   ],
+   "perlu": "<p>Perasaan kalah populer terasa seperti fakta tentang dirimu. Dengan menghitung di jejaring yang kecil, terlihat bahwa perasaan itu dihasilkan oleh cara melihat, dan akan dirasakan hampir semua orang, siapa pun mereka.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Banyaknya teman seseorang di dalam jejaring bernama derajat.",
+   "istilah": [
+    [
+     "Orang di jejaring",
+     "simpul",
+     "i"
+    ],
+    [
+     "Pertemanan",
+     "sisi",
+     "–"
+    ],
+    [
+     "Banyak teman satu orang",
+     "derajat",
+     "k<sub>i</sub>"
+    ],
+    [
+     "Rata-rata teman semua orang",
+     "rata-rata derajat",
+     "μ (mu)"
+    ],
+    [
+     "Seberapa timpang jumlah temannya",
+     "variansi",
+     "σ²"
+    ],
+    [
+     "Yang populer lebih sering terambil",
+     "size-biased sampling",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Kelas berisi lima orang",
+     "html": "<svg viewBox=\"0 0 640 250\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M320 60 L150 130 M320 60 L270 185 M320 60 L410 185 M320 60 L520 130 M150 130 L270 185\"/><circle cx=\"150\" cy=\"130\" r=\"24\"/><circle cx=\"270\" cy=\"185\" r=\"24\"/><circle cx=\"410\" cy=\"185\" r=\"20\"/><circle cx=\"520\" cy=\"130\" r=\"20\"/></g><g class=\"acc\"><circle cx=\"320\" cy=\"60\" r=\"32\" style=\"fill:#E6ECFD\"/></g><text x=\"320\" y=\"68\" class=\"hand acc-t\" text-anchor=\"middle\">Ani 4</text><text x=\"96\" y=\"124\" class=\"hand sm\" text-anchor=\"middle\">Budi 2</text><text x=\"270\" y=\"232\" class=\"hand sm\" text-anchor=\"middle\">Citra 2</text><text x=\"410\" y=\"232\" class=\"hand sm\" text-anchor=\"middle\">Dodi 1</text><text x=\"572\" y=\"124\" class=\"hand sm\" text-anchor=\"middle\">Eka 1</text></svg>",
+     "ket": "Setiap garis adalah satu pertemanan. Empat dari lima garis menempel pada Ani."
+    }
+   ],
+   "rumus": [
+    [
+     "Rata-rata teman",
+     "\\[ \\mu = \\frac{1}{n}\\sum_i k_i = \\frac{4+2+2+1+1}{5} = 2 \\]",
+     "<p>Setiap orang dihitung satu kali. Inilah rata-rata yang adil.</p>"
+    ],
+    [
+     "Rata-rata teman dari seorang teman",
+     "\\[ \\frac{\\sum_i k_i \\cdot k_i}{\\sum_i k_i} = \\frac{16+4+4+1+1}{10} = 2{,}6 \\]",
+     "<p>Orang dengan k teman muncul di k daftar, jadi nilainya k dihitung sebanyak <b>k kali</b>. Itulah asal k kuadrat. Penyebutnya 10, karena ada 10 kemunculan nama di semua daftar.</p>"
+    ],
+    [
+     "Selisihnya selalu nol atau positif",
+     "\\[ \\frac{\\sum k_i^2}{\\sum k_i} = \\mu + \\frac{\\sigma^2}{\\mu} = 2 + \\frac{1{,}2}{2} = 2{,}6 \\]",
+     "<p>Variansi σ² tidak pernah negatif, jadi teman dari teman tidak pernah kurang dari rata-rata. Di jejaring 5.000 akun, μ = 10 tetapi σ² besar karena ada akun yang punya 296 teman, sehingga hasilnya <b>24</b>.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Pertemanan dua arah.",
+     "Di Instagram atau TikTok kamu bisa mengikuti tanpa diikuti. Paradoksnya tetap muncul, dengan bentuk sedikit berbeda."
+    ],
+    [
+     "Semua teman dilihat sama seringnya.",
+     "Feed lebih sering menampilkan akun yang ramai, jadi rasanya bisa lebih kuat."
+    ],
+    [
+     "Berlaku untuk rata-rata.",
+     "Orang yang sangat populer tentu tidak mengalaminya."
+    ],
+    [
+     "Tidak menyatakan siapa yang lebih baik.",
+     "Jumlah teman bukan ukuran kebahagiaan atau nilai seseorang."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Klik setiap orang di jejaring ini",
+   "lead": "Besar lingkaran menunjukkan jumlah teman. Klik satu akun untuk membandingkannya dengan rata-rata temannya.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"400\" aria-label=\"Jejaring lima puluh akun\" style=\"cursor:pointer\"></canvas></div>\n<div class=\"card\"><p>Klik satu akun untuk melihat teman-temannya.</p><div class=\"ctrl col\"><label>Seberapa kuat orang tertarik pada yang populer <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"0\" max=\"20\" value=\"10\" step=\"1\"></label><label>Teman baru tiap akun <output id=\"mO\"></output><input type=\"range\" id=\"m\" min=\"1\" max=\"5\" value=\"2\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Jejaring lain</button></div></div></div>",
+   "coba": [
+    [
+     "Klik beberapa akun kecil di pinggir, lalu akun terbesar.",
+     "Siapa yang merasa kalah?",
+     "<p>Hampir semua akun kecil. Sekitar 76% akun kalah dari rata-rata temannya, dan akun terbesar tidak.</p>\n<p><b>Artinya:</b> ini keadaan mayoritas, bukan keadaan orang yang gagal.</p>"
+    ],
+    [
+     "Naikkan ketertarikan pada yang populer sampai paling kanan.",
+     "Apa yang terjadi kalau akun baru selalu mengejar akun besar?",
+     "<p>Yang merasa kalah naik menjadi sekitar 94%.</p>\n<p><b>Artinya:</b> makin timpang jejaringnya, makin banyak orang yang merasa tertinggal.</p>"
+    ],
+    [
+     "Turunkan ketertarikannya ke nol.",
+     "Kalau akun baru memilih teman secara acak, apakah paradoksnya hilang?",
+     "<p>Berkurang menjadi sekitar 62%, tetapi tidak hilang.</p>\n<p><b>Artinya:</b> sedikit perbedaan jumlah teman saja sudah cukup untuk memunculkannya.</p>"
+    ],
+    [
+     "Kembalikan ke tengah, lalu tekan \"Jejaring lain\" beberapa kali.",
+     "Pernahkah hasilnya di bawah 50%?",
+     "<p>Hampir tidak pernah. Orangnya berganti, hasilnya tetap.</p>\n<p><b>Artinya:</b> yang menyebabkan perasaan itu adalah bentuk jejaringnya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke daftar temanmu. Dina dan Bima muncul di sana bukan sebagai contoh orang biasa. Mereka muncul karena punya banyak teman, dan kamu salah satunya. Salsa, yang malam itu juga merasa kalah, ada di daftar yang sama.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Teman bukan sampel acak",
+     "Yang populer muncul di lebih banyak daftar."
+    ],
+    [
+     "Selisihnya σ²/μ",
+     "Makin timpang, makin besar rasanya."
+    ],
+    [
+     "Berlaku untuk hampir semua orang",
+     "93% pengguna di data Facebook tahun 2011."
+    ],
+    [
+     "Berlaku juga untuk kebahagiaan di feed",
+     "Yang sering memposting lebih sering terlihat."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "💉 Vaksinasi",
+     "Memilih teman dari orang acak lebih sering menemukan simpul penting."
+    ],
+    [
+     "🦠 Deteksi wabah",
+     "Teman dari orang acak cenderung sakit lebih dulu."
+    ],
+    [
+     "🚌 Bus yang penuh",
+     "Penumpang merasa busnya selalu penuh."
+    ],
+    [
+     "🏫 Ukuran kelas",
+     "Rata-rata kelas menurut siswa lebih besar daripada menurut sekolah."
+    ],
+    [
+     "🏋️ Pusat kebugaran",
+     "Yang kamu lihat adalah orang yang paling sering datang."
+    ],
+    [
+     "📄 Kutipan ilmiah",
+     "Rekan penulismu rata-rata lebih sering dikutip."
+    ]
+   ],
+   "lakukan_judul": "Saat merasa kalah dari linimasa",
+   "lakukan": [
+    "Ingat bahwa yang kamu lihat sudah berat sebelah sebelum kamu mulai membandingkan.",
+    "Bandingkan dirimu dengan dirimu setahun lalu, bukan dengan daftar teman.",
+    "Batasi waktu melihat jumlah pengikut. Banyak aplikasi bisa menyembunyikan jumlah like.",
+    "Sapa teman yang jarang memposting. Kabar mereka tidak akan muncul sendiri."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Buktikan <span class=\"hl\">paradoks pertemanan</span> dengan Python",
+  "sub": "Kita mulai dari lima orang yang bisa dihitung dengan jari, lalu membuat jejaring berisi 5.000 akun.",
+  "rencana": "Contoh kecil menunjukkan sebabnya. Jejaring besar menunjukkan bahwa hal yang sama terjadi pada hampir semua orang.",
+  "sederhana": "Jejaring simulasi lebih sederhana daripada media sosial sungguhan, tetapi ketimpangan jumlah temannya mirip.",
+  "alat": [
+   [
+    "networkx",
+    "membuat dan membaca jejaring"
+   ],
+   [
+    "numpy",
+    "rata-rata, variansi, dan feed"
+   ],
+   [
+    "matplotlib",
+    "grafik"
+   ]
+  ],
+  "data": "Satu kelas berisi lima orang, dan jejaring simulasi 5.000 akun. Setiap akun baru berteman dengan lima akun, dan lebih mudah memilih yang sudah populer.",
+  "data_singkat": "jejaring simulasi berisi 5.000 akun",
+  "ringkas": "Hitung contoh kecil, buat jejaring besar, bandingkan setiap akun dengan temannya, lalu lakukan hal yang sama untuk isi feed.",
+  "alur": [
+   "lima orang",
+   "5.000 akun",
+   "bandingkan",
+   "isi feed"
+  ],
+  "asumsi": [
+   [
+    "Akun baru tertarik pada yang populer.",
+    "Aturan Barabási dan Albert."
+   ],
+   [
+    "Pertemanan dua arah.",
+    "Seperti di Facebook."
+   ],
+   [
+    "Yang senang memposting tiga kali lebih sering.",
+    "Pengandaian untuk langkah terakhir."
+   ],
+   [
+    "Semua postingan teman terlihat.",
+    "Tidak ada algoritma yang memilih."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Hitung lima orang",
+    "isi": "<p><code>degree</code> menghitung banyak teman, dan <code>kecil[o]</code> berisi daftar temannya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Empat dari lima orang punya teman lebih sedikit daripada rata-rata temannya. Rata-rata sekelas hanya 2.</p>",
+    "keluaran": "Ani    punya 4 teman, temannya rata-rata punya 1.5\nBudi   punya 2 teman, temannya rata-rata punya 3.0\nCitra  punya 2 teman, temannya rata-rata punya 3.0\nDodi   punya 1 teman, temannya rata-rata punya 4.0\nEka    punya 1 teman, temannya rata-rata punya 4.0\nRata-rata teman: 2.0"
+   },
+   {
+    "tag": "s",
+    "judul": "Buat jejaring besar",
+    "isi": "<p><code>barabasi_albert_graph</code> menambah akun satu per satu, dan yang populer lebih mudah dipilih.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-ratanya 10 teman, nilai tengahnya 7, dan satu akun punya 296. Timpang, seperti media sosial.</p>",
+    "keluaran": "Rata-rata teman 10.0 | nilai tengah 7 | terbanyak 296"
+   },
+   {
+    "tag": "s",
+    "judul": "Bandingkan dengan temannya",
+    "isi": "<p>Untuk setiap akun, hitung rata-rata teman dari temannya. Lalu bandingkan dengan rumus.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 91% akun kalah dari rata-rata temannya. Rata-rata teman dari seorang teman 24,0, sama persis dengan rumus μ + σ²/μ.</p>",
+    "keluaran": "Akun yang kalah dari rata-rata temannya: 91%\nAkun yang kalah dari nilai tengah temannya: 72%\nRata-rata teman dari seorang teman: 24.0 | rumus rata + variansi/rata: 24.0"
+   },
+   {
+    "tag": "s",
+    "judul": "Coba pada isi feed",
+    "isi": "<p><code>np.repeat</code> mengulang setiap teman sebanyak postingannya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 50% akun sedang senang, tetapi 71% postingan di feed berisi kebahagiaan.</p>",
+    "keluaran": "Akun yang sedang senang: 50% | postingan senang di feed: 71%"
+   }
+  ],
+  "hasil": "<p>Setiap titik adalah satu akun. Mendatar: banyak temannya. Tegak: rata-rata teman dari temannya. Kedua sumbu memakai skala kelipatan.</p>\n<ul><li><b>Garis putus-putus</b> adalah tempat keduanya sama.</li><li><b>Titik di atas garis</b> kalah dari temannya. Hampir semua titik ada di sana.</li><li><b>Titik di bawah garis, di kanan</b> adalah segelintir akun populer. Merekalah yang membuat semua orang lain merasa kalah.</li></ul>",
+  "file": "statville_64_teman.py",
+  "keluaran_penuh": "Ani    punya 4 teman, temannya rata-rata punya 1.5\nBudi   punya 2 teman, temannya rata-rata punya 3.0\nCitra  punya 2 teman, temannya rata-rata punya 3.0\nDodi   punya 1 teman, temannya rata-rata punya 4.0\nEka    punya 1 teman, temannya rata-rata punya 4.0\nRata-rata teman: 2.0\n\nRata-rata teman 10.0 | nilai tengah 7 | terbanyak 296\nAkun yang kalah dari rata-rata temannya: 91%\nAkun yang kalah dari nilai tengah temannya: 72%\nRata-rata teman dari seorang teman: 24.0 | rumus rata + variansi/rata: 24.0\n\nAkun yang sedang senang: 50% | postingan senang di feed: 71%",
+  "waktu": "1,4",
+  "grafik": "grafik/grafik_64.png"
+ }
+}

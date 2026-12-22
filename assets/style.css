@@ -182,6 +182,21 @@ nav.top a.home-link:hover{background:#fff;box-shadow:0 0 0 1px var(--line)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
 .filters button{font:600 14px Inter;min-height:40px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--gray);cursor:pointer}
 .filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.menu-topik{display:inline-flex;align-items:center;gap:6px;flex:none;cursor:pointer;white-space:nowrap}
+nav.top .menu-topik{font:600 14.5px Inter;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:99px;min-height:40px;padding:8px 14px}
+.menu-topik .panah{font-size:12px;transition:transform .2s}
+.menu-topik[aria-expanded=true] .panah{transform:rotate(180deg)}
+.panel-tema{position:fixed;z-index:60;width:min(500px,calc(100vw - 24px));display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(19,49,92,.18);overflow-y:auto;overscroll-behavior:contain}
+.panel-tema[hidden]{display:none}
+.panel-tema button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 14px;border:0;border-radius:12px;background:none;color:var(--navy);font:500 15px Inter;text-align:left;cursor:pointer}
+.panel-tema button:first-child{grid-column:1/-1}
+.panel-tema button:hover{background:rgba(37,99,235,.07)}
+.panel-tema button.on{background:var(--navy);color:#fff}
+.panel-tema small{color:var(--gray);font-size:13px}
+.panel-tema .on small{color:#fff}
+.hasil-saring{margin:-10px 0 18px;min-height:1.5em;color:var(--gray);font-size:14.5px}
+@media(max-width:520px){.panel-tema{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.menu-topik .panah{transition:none}}
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
 .topic{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
 a.topic:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(19,49,92,.12)}

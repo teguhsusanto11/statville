@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 62,
+ "judul": "Kenapa makin banyak anggota grup, makin sedikit yang membalas pesan minta tolong?",
+ "bidang": "Psikologi sosial",
+ "konsep": "Peluang minimal satu dan efek penonton",
+ "title": "Kenapa makin banyak anggota grup, makin sedikit yang membalas pesan minta tolong?",
+ "desc": "Kenapa minta tolong di grup besar malah sepi? Dijelaskan dengan efek penonton dan peluang minimal satu orang membalas.",
+ "sumber": "Darley, J. M., &amp; Latané, B. (1968). Bystander intervention in emergencies: Diffusion of responsibility, Journal of Personality and Social Psychology. Blair, C. A., Thompson, L. F., &amp; Wuensch, K. L. (2005). Electronic helping behavior, Basic and Applied Social Psychology. Markey, P. M. (2000). Bystander intervention in computer-mediated communication, Computers in Human Behavior. Philpot, R., dkk. (2020). Would I be helped?, American Psychologist. Peluang membalas di halaman ini pengandaian.",
+ "kerja": {
+  "hook": {
+   "h1": "Dua ratus orang membaca. <span class=\"hl\">Tidak ada yang menjawab.</span>",
+   "cerita": "<p>\"Ada yang tahu bengkel buka malam ini? Motorku mogok.\" Pesan itu kamu kirim ke grup angkatan. Dua ratus anggota. Tanda baca terus bertambah: 40, 80, 120.</p>\n<p>Tidak ada balasan. Kamu lalu mengirim pesan yang sama kepada satu teman. Dua menit kemudian ia menelepon. Kenapa satu orang lebih menolong daripada dua ratus?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"60\" y=\"60\" width=\"200\" height=\"290\" rx=\"22\"/></g><g class=\"acc\"><path d=\"M84 100 h140 v52 h-120 l-14 14 v-14 h-6 z\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M330 120 q22 -36 44 0 M400 120 q22 -36 44 0 M470 120 q22 -36 44 0 M330 210 q22 -36 44 0 M400 210 q22 -36 44 0 M470 210 q22 -36 44 0\"/><circle cx=\"352\" cy=\"82\" r=\"14\"/><circle cx=\"422\" cy=\"82\" r=\"14\"/><circle cx=\"492\" cy=\"82\" r=\"14\"/><circle cx=\"352\" cy=\"172\" r=\"14\"/><circle cx=\"422\" cy=\"172\" r=\"14\"/><circle cx=\"492\" cy=\"172\" r=\"14\"/></g><text x=\"154\" y=\"132\" class=\"hand sm acc-t\" text-anchor=\"middle\">ada yang bisa bantu?</text><text x=\"160\" y=\"230\" class=\"hand sm\" text-anchor=\"middle\">dibaca 120</text><text x=\"420\" y=\"270\" class=\"hand\" text-anchor=\"middle\">\"pasti ada yang bantu\"</text>",
+   "hero_alt": "Sketsa: pesan minta tolong di grup yang dibaca banyak orang, dan orang-orang yang mengira sudah ada yang membantu",
+   "stats": [
+    [
+     "36% vs 14%",
+     "Mahasiswa yang membalas email minta tolong: saat merasa penerimanya 1–2 orang, dan saat merasa penerimanya 15 atau 50 orang.",
+     "Blair dkk., 2005"
+    ],
+    [
+     "85% vs 31%",
+     "Peserta yang menolong saat kejadian masih berlangsung: merasa sendirian, dan merasa ada empat orang lain yang mendengar.",
+     "Darley &amp; Latané, 1968"
+    ],
+    [
+     "9 dari 10",
+     "Pertengkaran di tempat umum yang terekam CCTV, dan ada orang yang menengahi.",
+     "Philpot dkk., 2020"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bukankah lebih banyak orang berarti lebih banyak bantuan?",
+   "lead": "Itu yang diharapkan. Untuk melihat kenapa kenyataannya bisa terbalik, kita harus memisahkan dua pertanyaan.",
+   "isi": "<h3>Piring kotor di kontrakan</h3>\n<p>Kalau kamu tinggal sendiri, piring kotor pasti kamu cuci. Kalau berdua, kadang kamu berpikir \"biar dia saja\". Kalau berdelapan, piringnya menumpuk, karena semua orang berpikir hal yang sama.</p>\n<p>Tidak ada yang malas secara khusus. Tanggung jawabnya <b>terbagi</b>, dan bagian setiap orang terasa sangat kecil.</p>\n<p>Pertanyaan pertama: seberapa mungkin <b>aku</b> membantu? Pertanyaan kedua: seberapa mungkin <b>minimal ada satu</b> yang membantu? Keduanya bisa bergerak ke arah yang berlawanan.</p>",
+   "pertanyaan": [
+    [
+     "Berapa peluang satu orang membantu?",
+     "t1"
+    ],
+    [
+     "Bagaimana menghitung minimal satu?",
+     "t2"
+    ],
+    [
+     "Kapan grup besar menjadi lebih buruk?",
+     "t3"
+    ],
+    [
+     "Bagaimana cara meminta yang benar?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Satu permintaan, tiga ukuran grup",
+   "lead": "Kita andaikan, kalau ditanya langsung, seseorang membalas dengan peluang 60%.",
+   "langkah": [
+    {
+     "judul": "Kalau orang tidak saling melirik",
+     "label": "Harapan awal",
+     "isi": "<p>Kirim ke dua orang yang tidak saling tahu. Orang pertama diam dengan peluang 40%. Orang kedua juga 40%. Keduanya diam? 40% dari 40%, yaitu 16%. Jadi peluang mendapat jawaban <b>84%</b>.</p>\n<p>Dengan lima orang, 99%. Inilah yang kamu bayangkan saat mengirim ke grup.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kalau tanggung jawabnya dibagi",
+     "label": "Yang terjadi",
+     "isi": "<p>Di grup berlima, setiap orang merasa bagiannya seperlima. Peluangnya membalas turun dari 60% menjadi 12%.</p>\n<p>Sekarang peluang semuanya diam adalah 88% dikali 88%, lima kali. Hasilnya 53%. Jadi yang mendapat jawaban hanya <b>47%</b>, lebih rendah daripada bertanya kepada satu orang.</p>",
+     "tanya": [
+      "kalau dibagi rata, bukankah totalnya tetap sama?",
+      "Totalnya memang sama, rata-rata 0,6 balasan. Tetapi kadang dua orang membalas sekaligus, dan balasan kedua itu terbuang. Karena itu peluang minimal satu tetap turun."
+     ]
+    },
+    {
+     "judul": "Kadang lebih buruk daripada dibagi rata",
+     "label": "Grup yang sangat besar",
+     "isi": "<p>Di grup besar ada pikiran tambahan: takut salah, malu dilihat banyak orang, dan pesannya cepat tenggelam. Peluang setiap orang turun lebih cepat daripada pembagian rata.</p>\n<p>Dengan pengandaian ini, di grup 200 orang masing-masing hanya punya peluang 0,06%. Peluang ada yang membalas tinggal <b>12%</b>.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Tunjuk orangnya",
+     "label": "Jalan keluar",
+     "isi": "<p>Sebut satu nama: \"Dina, kamu tahu bengkel yang buka malam ini?\" Tanggung jawabnya kembali utuh, dan peluangnya kembali 60%.</p>\n<p>Kirim pesan pribadi ke tiga orang: 94%. Orangnya sama, kebaikannya sama. Yang berubah hanya cara bertanya.</p>",
+     "tanya": [
+      "apakah orang memang secuek itu?",
+      "Tidak. Rekaman CCTV dari tiga negara menunjukkan sembilan dari sepuluh pertengkaran di tempat umum ditengahi seseorang. Saat bahayanya jelas terlihat, orang sering menolong. Pesan di grup justru kabur: seberapa gawat, dan untuk siapa?"
+     ]
+    }
+   ],
+   "perlu": "<p>\"Orang zaman sekarang tidak peduli\" adalah penjelasan yang mudah, tetapi tidak membantu. Model peluang menunjukkan bahwa orang yang sama baiknya bisa menghasilkan grup yang sepi, dan bahwa memperbaiki cara bertanya lebih mudah daripada memperbaiki orang.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Berkurangnya bantuan saat banyak orang hadir bernama efek penonton, atau bystander effect.",
+   "istilah": [
+    [
+     "Banyak anggota grup",
+     "ukuran grup",
+     "N"
+    ],
+    [
+     "Peluang membalas kalau ditanya sendiri",
+     "peluang dasar",
+     "p"
+    ],
+    [
+     "Seberapa terbagi rasa tanggung jawab",
+     "difusi tanggung jawab",
+     "a"
+    ],
+    [
+     "Peluang satu anggota membalas",
+     "–",
+     "p<sub>N</sub>"
+    ],
+    [
+     "Minimal ada satu yang membalas",
+     "peluang komplemen",
+     "P"
+    ],
+    [
+     "Semua orang diam",
+     "–",
+     "(1 − p<sub>N</sub>)<sup>N</sup>"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Tanggung jawab yang dipotong-potong",
+     "html": "<svg viewBox=\"0 0 640 220\" class=\"sk\"><g class=\"acc\"><rect x=\"60\" y=\"50\" width=\"120\" height=\"70\"/></g><g class=\"ink thin\"><rect x=\"250\" y=\"50\" width=\"120\" height=\"70\"/><path style=\"fill:none\" d=\"M274 50 v70 M298 50 v70 M322 50 v70 M346 50 v70\"/><rect x=\"450\" y=\"50\" width=\"120\" height=\"70\"/><path style=\"fill:none\" d=\"M456 50 v70 M462 50 v70 M468 50 v70 M474 50 v70 M480 50 v70 M486 50 v70 M492 50 v70 M498 50 v70 M504 50 v70 M510 50 v70 M516 50 v70 M522 50 v70 M528 50 v70 M534 50 v70 M540 50 v70 M546 50 v70 M552 50 v70 M558 50 v70 M564 50 v70\"/></g><text x=\"120\" y=\"152\" class=\"hand\" text-anchor=\"middle\">1 orang</text><text x=\"310\" y=\"152\" class=\"hand\" text-anchor=\"middle\">5 orang</text><text x=\"510\" y=\"152\" class=\"hand\" text-anchor=\"middle\">200 orang</text><text x=\"120\" y=\"184\" class=\"hand sm acc-t\" text-anchor=\"middle\">\"ini tugasku\"</text><text x=\"310\" y=\"184\" class=\"hand sm\" text-anchor=\"middle\">\"mungkin yang lain\"</text><text x=\"510\" y=\"184\" class=\"hand sm\" text-anchor=\"middle\">\"pasti ada yang lain\"</text></svg>",
+     "ket": "Besar kotaknya sama. Potongan untuk setiap orang yang mengecil."
+    }
+   ],
+   "rumus": [
+    [
+     "Peluang satu anggota membalas",
+     "\\[ p_N = \\frac{p}{N^{a}} \\qquad \\frac{0{,}6}{5^{1}} = 0{,}12 \\]",
+     "<p>a mengatur seberapa cepat tanggung jawab menipis. a = 0: tidak terpengaruh. a = 1: dibagi rata, jadi 5 orang masing-masing 0,6/5 = 12%. a = 1,3: lebih cepat lagi, dan ini angka yang kita andaikan untuk grup yang sepi.</p>"
+    ],
+    [
+     "Peluang minimal satu yang membalas",
+     "\\[ P = 1 - (1 - p_N)^N \\qquad 1 - 0{,}88^5 = 0{,}47 \\]",
+     "<p>Lebih mudah menghitung kebalikannya dulu. Satu orang diam: 1 − 0,12 = 0,88. Lima orang semuanya diam: 0,88 dikalikan lima kali = 0,53. Sisanya, <b>47%</b>, adalah peluang ada yang membalas.</p>"
+    ],
+    [
+     "Untuk grup 200 orang",
+     "\\[ p_{200} = \\frac{0{,}6}{200^{1{,}3}} \\approx 0{,}0006 \\;\\Rightarrow\\; P = 1 - 0{,}9994^{200} \\approx 12\\% \\]",
+     "<p>200 pangkat 1,3 kira-kira 980. Rata-rata balasannya N × p_N = 200 × 0,0006 = 0,12 orang. Pada a = 1 rata-ratanya selalu 0,6 berapa pun N. Karena itu a = 1 menjadi batas: di atasnya, menambah anggota mengurangi jumlah balasan.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Orang memutuskan sendiri-sendiri.",
+     "Kenyataannya satu balasan bisa memancing atau menghentikan balasan lain."
+    ],
+    [
+     "Peluangnya sama untuk semua anggota.",
+     "Selalu ada satu dua orang yang rajin membantu."
+    ],
+    [
+     "Rumus pembagiannya pengandaian.",
+     "Penelitian menemukan arah penurunannya, bukan rumus yang pasti."
+    ],
+    [
+     "Permintaannya sama jelas.",
+     "Permintaan yang jelas dan mendesak lebih sering ditolong."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Buat grupmu sendiri",
+   "lead": "Garis menunjukkan peluang minimal satu orang membalas untuk berbagai ukuran grup. Titiknya adalah grup yang sedang kamu atur.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"350\" aria-label=\"Peluang minimal satu orang membalas menurut ukuran grup\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Peluang membalas kalau sendirian <output id=\"pO\"></output><input type=\"range\" id=\"p\" min=\"5\" max=\"95\" value=\"60\" step=\"5\"></label><label>Seberapa terbagi tanggung jawabnya (a) <output id=\"aO\"></output><input type=\"range\" id=\"a\" min=\"0\" max=\"20\" value=\"13\" step=\"1\"></label><label>Anggota grup <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"0\" max=\"9\" value=\"7\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Lihat grup 200 orang dengan a = 1,3.",
+     "Berapa orang rata-rata yang membalas?",
+     "<p>Hanya 0,1 orang, dan peluang ada satu balasan 12%.</p>\n<p><b>Artinya:</b> jumlah yang membaca tidak menunjukkan jumlah yang merasa bertugas.</p>"
+    ],
+    [
+     "Turunkan a menjadi 0.",
+     "Bagaimana kalau setiap orang merasa ditanya langsung?",
+     "<p>Peluangnya 100%, dan sekitar 120 orang membalas.</p>\n<p><b>Artinya:</b> grup besar sebenarnya punya banyak bantuan. Yang menghilang adalah rasa memiliki tugas.</p>"
+    ],
+    [
+     "Kembalikan a ke 1,3. Kecilkan grupnya menjadi 5 orang.",
+     "Apakah grup kecil lebih baik?",
+     "<p>Ya. Peluangnya 32%, naik dari 12%.</p>\n<p><b>Artinya:</b> grup kecil lebih sering menjawab daripada grup besar, walaupun jumlah orangnya jauh lebih sedikit. Bertanya kepada satu orang masih lebih baik lagi, 60%.</p>"
+    ],
+    [
+     "Pilih a = 1 dan 200 orang. Naikkan peluang dasar dari 60% ke 85%.",
+     "Kalau anggotanya jauh lebih baik hati, apakah masalahnya selesai?",
+     "<p>Hanya naik dari 45% menjadi 57%.</p>\n<p><b>Artinya:</b> membuat orang lebih baik hati membantu sedikit. Menyebut nama seseorang membantu lebih banyak.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke motormu yang mogok. Grup itu bukan kumpulan orang yang tidak peduli. Dua ratus orang masing-masing mengira ada orang lain yang lebih tahu. Satu temanmu tidak punya siapa-siapa untuk dikira.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Tanggung jawab bisa terbagi habis",
+     "Peluang setiap orang turun saat jumlah orang naik."
+    ],
+    [
+     "Hitung lewat kebalikannya",
+     "Peluang minimal satu = 1 dikurangi peluang semua diam."
+    ],
+    [
+     "Ada batasnya",
+     "Kalau turunnya lebih cepat daripada pembagian rata, grup besar kalah dari grup kecil."
+    ],
+    [
+     "Sebut nama",
+     "Cara bertanya mengembalikan tanggung jawab yang terbagi."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🚑 Pertolongan pertama",
+     "Tunjuk satu orang: \"kamu yang baju merah, telepon ambulans\"."
+    ],
+    [
+     "🏢 Rapat",
+     "Tugas tanpa nama biasanya tidak dikerjakan."
+    ],
+    [
+     "🐞 Laporan kerusakan",
+     "Banyak yang melihat, sedikit yang melapor."
+    ],
+    [
+     "🔒 Keamanan sistem",
+     "Beberapa pengaman cadangan, dan peluang semuanya gagal."
+    ],
+    [
+     "🗳️ Kerja bakti",
+     "Daftar nama lebih manjur daripada ajakan umum."
+    ],
+    [
+     "🎲 Undian",
+     "Peluang menang minimal sekali dari banyak percobaan."
+    ]
+   ],
+   "lakukan_judul": "Minta tolong dengan cara yang manjur",
+   "lakukan": [
+    "Sebut satu nama dan satu tugas yang jelas.",
+    "Kalau mendesak, hubungi dua atau tiga orang secara pribadi.",
+    "Tulis apa yang dibutuhkan, kapan, dan di mana.",
+    "Kalau melihat pesan yang sepi, balas walaupun hanya \"aku tidak tahu, coba tanya Dina\". Satu balasan membuka balasan lain."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Hitung peluang <span class=\"hl\">pesanmu dibalas</span> dengan Python",
+  "sub": "Kita tulis rumus pembagian tanggung jawab, menghitung peluang untuk berbagai ukuran grup, lalu memeriksanya dengan 20.000 pesan simulasi.",
+  "rencana": "Rumusnya pendek, dan simulasi membuktikan bahwa rumus itu benar.",
+  "sederhana": "Angka 60% dan nilai a adalah pengandaian. Kamu bisa menggantinya dengan pengalaman grupmu sendiri.",
+  "alat": [
+   [
+    "numpy",
+    "simulasi balasan"
+   ],
+   [
+    "matplotlib",
+    "kurva peluang"
+   ]
+  ],
+  "data": "Tidak ada data luar. Peluang dasar 60%, dan pembagian tanggung jawab dicoba dari a = 0 sampai a = 1,3.",
+  "data_singkat": "peluang dasar 60%, ukuran grup 1 sampai 200",
+  "ringkas": "Hitung peluang satu orang, ubah menjadi peluang minimal satu, periksa dengan simulasi, lalu bandingkan cara meminta tolong.",
+  "alur": [
+   "peluang tiap orang",
+   "minimal satu",
+   "20.000 pesan",
+   "cara meminta"
+  ],
+  "asumsi": [
+   [
+    "Setiap orang memutuskan sendiri.",
+    "Tidak melihat balasan orang lain."
+   ],
+   [
+    "Pembagiannya mengikuti pangkat.",
+    "Bentuk yang sederhana, bukan hukum psikologi."
+   ],
+   [
+    "Semua anggota membaca pesan.",
+    "Kenyataannya sebagian tidak membuka grup."
+   ],
+   [
+    "Tiga nama yang disebut membagi rata tugasnya.",
+    "Dipakai a = 1 untuk kasus ini."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Hitung peluang satu orang",
+    "isi": "<p>Fungsi <code>per_orang</code> membagi peluang dasar dengan ukuran grup berpangkat a.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Di grup 200 orang dengan a = 1,3 peluangnya tinggal 0,1% setelah dibulatkan, dari 60%.</p>",
+    "keluaran": "Anggota | a = 0 | a = 0,5 | a = 1 | a = 1,3\n      1 | 60.0% |   60.0% | 60.0% |   60.0%\n      2 | 60.0% |   42.4% | 30.0% |   24.4%\n      5 | 60.0% |   26.8% | 12.0% |    7.4%\n     20 | 60.0% |   13.4% |  3.0% |    1.2%\n    200 | 60.0% |    4.2% |  0.3% |    0.1%"
+   },
+   {
+    "tag": "s",
+    "judul": "Ubah menjadi minimal satu",
+    "isi": "<p>Hitung peluang semua orang diam, lalu kurangkan dari 1.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Kolom a = 0 dan a = 0,5 naik terus. Kolom a = 1 berhenti di 45%. Kolom a = 1,3 turun sampai 12%.</p>",
+    "keluaran": "Minimal satu orang membalas\n      1 |   60% |     60% |   60% |     60%\n      2 |   84% |     67% |   51% |     43%\n      5 |   99% |     79% |   47% |     32%\n     20 |  100% |     94% |   46% |     22%\n    200 |  100% |    100% |   45% |     12%"
+   },
+   {
+    "tag": "s",
+    "judul": "Periksa dengan simulasi",
+    "isi": "<p><code>rng.random((20_000, 200))</code> membuat 20.000 pesan yang masing-masing dibaca 200 orang.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 89% pesan tidak dibalas siapa pun, dekat dengan rumusnya, 88%.</p>",
+    "keluaran": "Grup 200 orang, a = 1,3\nTidak ada yang membalas: 89% (rumus 88%)\nRata-rata yang membalas: 0.12 orang"
+   },
+   {
+    "tag": "s",
+    "judul": "Bandingkan cara meminta",
+    "isi": "<p>Orangnya sama. Yang berbeda hanya kepada berapa orang dan sejelas apa permintaannya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Bertanya ke 200 orang 12%, menyebut satu nama 60%, mengirim pribadi ke tiga orang 94%.</p>",
+    "keluaran": "Cara meminta                              | peluang dapat bantuan\n\"ada yang bisa bantu?\" ke 200 orang       | 12%\nmenyebut 1 nama                           | 60%\nmenyebut 3 nama, masing-masing merasa 1/3 | 49%\nmengirim pribadi ke 3 orang               | 94%"
+   }
+  ],
+  "hasil": "<p>Sumbu mendatar adalah ukuran grup dengan skala kelipatan.</p>\n<ul><li><b>Garis abu-abu, a = 0</b>: orang tidak saling melirik. Grup besar pasti menjawab.</li><li><b>Garis biru, a = 1</b>: turun sedikit, lalu mendatar di 45%.</li><li><b>Garis oranye, a = 1,3</b>: turun terus. Inilah grup angkatan yang sepi.</li></ul>\n<p>Semua garis mulai dari titik yang sama, 60%, karena orangnya memang sama.</p>",
+  "file": "statville_62_bystander.py",
+  "keluaran_penuh": "Anggota | a = 0 | a = 0,5 | a = 1 | a = 1,3\n      1 | 60.0% |   60.0% | 60.0% |   60.0%\n      2 | 60.0% |   42.4% | 30.0% |   24.4%\n      5 | 60.0% |   26.8% | 12.0% |    7.4%\n     20 | 60.0% |   13.4% |  3.0% |    1.2%\n    200 | 60.0% |    4.2% |  0.3% |    0.1%\n\nMinimal satu orang membalas\n      1 |   60% |     60% |   60% |     60%\n      2 |   84% |     67% |   51% |     43%\n      5 |   99% |     79% |   47% |     32%\n     20 |  100% |     94% |   46% |     22%\n    200 |  100% |    100% |   45% |     12%\n\nGrup 200 orang, a = 1,3\nTidak ada yang membalas: 89% (rumus 88%)\nRata-rata yang membalas: 0.12 orang\n\nCara meminta                              | peluang dapat bantuan\n\"ada yang bisa bantu?\" ke 200 orang       | 12%\nmenyebut 1 nama                           | 60%\nmenyebut 3 nama, masing-masing merasa 1/3 | 49%\nmengirim pribadi ke 3 orang               | 94%",
+  "waktu": "0,9",
+  "grafik": "grafik/grafik_62.png"
+ }
+}

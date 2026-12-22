@@ -1,0 +1,337 @@
+{
+ "template": "standar",
+ "no": 53,
+ "judul": "Bagaimana kampanye memilih siapa yang dikirimi iklan politik?",
+ "bidang": "Komunikasi politik",
+ "konsep": "Uplift modeling: mencari orang yang berubah karena iklan",
+ "title": "Bagaimana kampanye memilih siapa yang dikirimi iklan politik?",
+ "desc": "Kenapa iklan politik di feed-mu berbeda dengan milik temanmu? Dijelaskan dengan eksperimen dan uplift modeling, termasuk sisi etikanya.",
+ "sumber": "Kalla, J. L., &amp; Broockman, D. E. (2018). The minimal persuasive effects of campaign contact in general elections: Evidence from 49 field experiments, American Political Science Review. Radcliffe, N. J., &amp; Surry, P. D. (2011). Real-world uplift modelling with significance-based uplift trees. Hersh, E. D. (2015). Hacking the Electorate. Halaman ini menjelaskan metodenya agar pembaca mengenalinya. Pengguna, iklan, dan semua efeknya simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Iklan kampanye itu muncul di HP-mu. <span class=\"hl\">Temanmu tidak melihatnya.</span>",
+   "cerita": "<p>Kamu dan temanmu duduk bersebelahan, membuka aplikasi yang sama. Di layarmu ada iklan seorang calon wali kota. Di layar temanmu tidak ada. Padahal temanmu pendukung berat calon itu.</p>\n<p>Bukankah iklan seharusnya dikirim ke pendukungnya? Kenapa justru kamu, yang belum memutuskan apa-apa?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"90\" y=\"90\" width=\"120\" height=\"220\" rx=\"18\"/><rect x=\"350\" y=\"90\" width=\"120\" height=\"220\" rx=\"18\"/></g><g class=\"acc\"><rect x=\"105\" y=\"130\" width=\"90\" height=\"70\" rx=\"8\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M118 180 l18 -20 l14 14 l12 -10 l18 16\"/><path style=\"fill:none\" d=\"M105 220 h90 M105 240 h60 M365 140 h90 M365 160 h70 M365 180 h90 M365 200 h50 M365 220 h90\"/></g><text x=\"150\" y=\"345\" class=\"hand\" text-anchor=\"middle\">kamu: masih ragu</text><text x=\"410\" y=\"345\" class=\"hand\" text-anchor=\"middle\">teman: sudah yakin</text><text x=\"150\" y=\"75\" class=\"hand sm acc-t\" text-anchor=\"middle\">ada iklan</text>",
+   "hero_alt": "Sketsa: dua layar HP, hanya layar milik orang yang masih ragu yang menampilkan iklan",
+   "stats": [
+    [
+     "+157 vs +11",
+     "Dukungan baru per 1.000 iklan di simulasi: mencari yang bisa berubah, dibanding mengirim ke pendukung.",
+     "Simulasi StatVille"
+    ],
+    [
+     "49",
+     "Eksperimen lapangan yang dirangkum. Rata-rata efek kampanye pada pilihan calon di pemilu umum Amerika Serikat mendekati nol.",
+     "Kalla &amp; Broockman, 2018"
+    ],
+    [
+     "1 dari 4",
+     "Penerima iklan yang dipilih dengan undian di demo malah sedikit menjauh.",
+     "Demo di halaman ini"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Siapa yang pendapatnya bisa berubah?",
+   "lead": "Pertanyaan yang biasa adalah \"siapa pendukung kita?\". Pertanyaan yang lebih berguna bagi pengiklan berbeda sedikit, dan jauh lebih sulit.",
+   "isi": "<h3>Payung untuk orang yang sudah berteduh</h3>\n<p>Membagikan payung kepada orang yang sudah berada di dalam rumah tidak menolong siapa pun. Mereka toh tidak akan basah. Iklan untuk pendukung setia seperti itu: mereka akan memilih calon itu dengan atau tanpa iklan.</p>\n<p>Penolak keras juga tidak berubah, malah bisa makin kesal. Yang tersisa adalah orang yang masih menimbang. Masalahnya, tidak ada orang yang memakai label \"aku bisa berubah\". Kelompok itu harus dicari dari data.</p>",
+   "pertanyaan": [
+    [
+     "Siapa saja empat jenis penerima iklan?",
+     "t1"
+    ],
+    [
+     "Bagaimana tahu iklan mengubah seseorang?",
+     "t2"
+    ],
+    [
+     "Bagaimana menebaknya untuk orang baru?",
+     "t3"
+    ],
+    [
+     "Apa masalah etikanya?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Dua dunia untuk satu orang",
+   "lead": "Untuk tahu apakah iklan mengubah seseorang, kita perlu melihat dua hal: apa yang ia lakukan dengan iklan, dan apa yang ia lakukan tanpa iklan.",
+   "langkah": [
+    {
+     "judul": "Empat macam orang",
+     "label": "Pembagiannya",
+     "isi": "<ul><li><b>Pasti ya</b>: mendukung, dengan atau tanpa iklan.</li><li><b>Pasti tidak</b>: menolak, dengan atau tanpa iklan.</li><li><b>Bisa berubah</b>: mendukung hanya kalau melihat iklan.</li><li><b>Bumerang</b>: tadinya mungkin mendukung, tetapi iklannya membuat kesal.</li></ul>\n<p>Hanya kelompok ketiga yang membuat iklan ada gunanya. Mengirim ke kelompok keempat malah merugikan.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Dunia yang tidak pernah terlihat",
+     "label": "Inti kesulitannya",
+     "isi": "<p>Sari melihat iklan lalu mendukung. Apakah karena iklan? Kita tidak tahu, karena kita tidak bisa memutar ulang waktu dan menyembunyikan iklannya.</p>\n<p>Untuk satu orang, pertanyaan itu tidak bisa dijawab. Untuk <b>sekelompok</b> orang, bisa. Ambil banyak orang yang mirip Sari, lalu undi: separuh melihat iklan, separuh tidak. Kalau 79% yang melihat mendukung, dan hanya 48% yang tidak melihat, iklannya menambah sekitar 31 poin di kelompok itu.</p>",
+     "tanya": [
+      "kenapa harus diundi?",
+      "Supaya kedua kelompok sama dalam segala hal kecuali iklannya. Cara ini sama dengan <a href=\"../topik/?t=uji-ab-tiktok\">uji A/B</a>."
+     ]
+    },
+    {
+     "judul": "Dua penebak, satu pengurangan",
+     "label": "Model uplift",
+     "isi": "<p>Sekarang latih dua penebak. Yang pertama belajar hanya dari orang yang <b>melihat</b> iklan. Yang kedua hanya dari yang <b>tidak melihat</b>.</p>\n<p>Datang orang baru, Tono. Penebak pertama berkata: \"kalau melihat iklan, peluangnya 60%\". Penebak kedua: \"kalau tidak, 45%\". Selisihnya <b>15 poin</b>. Itulah tebakan seberapa besar iklan mengubah Tono. Urutkan semua orang menurut selisih ini, dan kirim iklan mulai dari yang tertinggi.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Sisi yang membuat tidak nyaman",
+     "label": "Etika dan privasi",
+     "isi": "<p>Metode ini bekerja dengan data tentang kebiasaanmu. Ia juga membuat kampanye bisa mengatakan hal berbeda kepada orang berbeda, tanpa ada yang tahu. Janji yang tidak terlihat publik sulit diperiksa.</p>\n<p>Namun kekuatannya juga sering dilebih-lebihkan. Rangkuman 49 eksperimen di Amerika Serikat menemukan pengaruh rata-rata kampanye pada pilihan calon di pemilu umum mendekati <b>nol</b>. Efek besar di simulasi ini sengaja dibuat agar polanya terlihat.</p>",
+     "tanya": [
+      "jadi iklan politik tidak berguna?",
+      "Untuk mengubah pilihan orang, efeknya kecil menurut penelitian itu. Kampanye juga punya tujuan lain, misalnya mengenalkan calon atau mengingatkan orang untuk datang ke TPS."
+     ]
+    }
+   ],
+   "perlu": "<p>Menebak siapa yang mendukung itu mudah, tetapi menjawab pertanyaan yang salah. Uplift modeling menebak selisih antara dua dunia, sehingga anggaran, obat, atau bantuan bisa diarahkan kepada orang yang benar-benar terpengaruh.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Selisih antara dunia dengan iklan dan dunia tanpa iklan bernama uplift, atau efek perlakuan yang bersyarat.",
+   "istilah": [
+    [
+     "Mendukung atau tidak",
+     "hasil",
+     "Y (1 atau 0)"
+    ],
+    [
+     "Melihat iklan atau tidak",
+     "perlakuan",
+     "T (1 atau 0)"
+    ],
+    [
+     "Yang diketahui tentang seseorang",
+     "ciri (fitur)",
+     "x"
+    ],
+    [
+     "Perubahan karena iklan",
+     "uplift",
+     "τ(x) (tau)"
+    ],
+    [
+     "Dunia yang tidak terjadi",
+     "kontrafaktual",
+     "–"
+    ],
+    [
+     "Penentuan dengan undian",
+     "randomisasi",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Yang dicari adalah jarak antara dua garis",
+     "html": "<svg viewBox=\"0 0 640 270\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 225 H600 M60 225 V25\"/><path style=\"fill:none\" d=\"M70 215 C 230 210 290 160 330 122 C 370 82 440 38 590 34\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M70 219 C 190 216 250 130 290 95 C 340 55 430 34 590 33\"/><path style=\"fill:none\" d=\"M305 85 V143\"/></g><text x=\"320\" y=\"122\" class=\"hand acc-t\">uplift</text><text x=\"90\" y=\"250\" class=\"hand sm\">menolak</text><text x=\"330\" y=\"250\" class=\"hand sm\" text-anchor=\"middle\">ragu</text><text x=\"590\" y=\"250\" class=\"hand sm\" text-anchor=\"end\">mendukung</text><text x=\"200\" y=\"110\" class=\"hand sm acc-t\" text-anchor=\"middle\">dengan iklan</text><text x=\"430\" y=\"105\" class=\"hand sm\">tanpa iklan</text></svg>",
+     "ket": "Di kedua ujung, garisnya berimpit. Iklan hampir tidak mengubah apa pun di sana."
+    }
+   ],
+   "rumus": [
+    [
+     "Uplift",
+     "\\[ \\tau(x) = P(Y=1 \\mid x, T=1) - P(Y=1 \\mid x, T=0) \\]",
+     "<p>Peluang mendukung kalau melihat iklan, dikurangi peluang mendukung kalau tidak. Orang ragu yang jarang membaca berita politik: 79% − 48% = <b>+31 poin</b>. Pendukung setia: 96% − 97%, hampir nol. Kedua angka itu keluar dari dua model yang dilatih di bagian Python.</p>"
+    ],
+    [
+     "Mengukur hasilnya tanpa menebak",
+     "\\[ \\widehat{\\text{uplift}} = \\bar Y_{T=1} - \\bar Y_{T=0} \\]",
+     "<p>Ambil orang yang dipilih model. Bandingkan rata-rata dukungan yang kebetulan melihat iklan dengan yang kebetulan tidak. Karena iklannya diundi, selisihnya adalah akibat iklan. Di simulasi: 157 dukungan baru per 1.000 iklan.</p>"
+    ],
+    [
+     "Aturan mengirim",
+     "\\[ \\text{kirim kalau } \\tau(x) \\times \\text{nilai satu dukungan} > \\text{biaya satu iklan} \\]",
+     "<p>Uplift yang negatif tidak pernah layak dikirimi, berapa pun murahnya iklan itu. Karena itu mengirim ke semua orang bisa lebih buruk daripada mengirim ke sebagian.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Iklannya benar-benar diundi.",
+     "Kalau iklan hanya dikirim ke pendukung, dua kelompok itu tidak bisa dibandingkan."
+    ],
+    [
+     "Satu orang tidak memengaruhi yang lain.",
+     "Kenyataannya orang membicarakan iklan dengan temannya."
+    ],
+    [
+     "Efeknya bertahan.",
+     "Penelitian menunjukkan pengaruh kampanye yang muncul lebih awal cenderung memudar."
+    ],
+    [
+     "Datanya boleh dipakai.",
+     "Secara teknis bisa tidak berarti secara hukum dan etika boleh."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Kamu yang memilih penerimanya",
+   "lead": "Setiap kotak adalah sekelompok pengguna. Biru berarti iklan menambah dukungan, oranye berarti menguranginya. Titik gelap adalah yang dikirimi iklan.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"380\" aria-label=\"Peta pengguna dan siapa yang dikirimi iklan\"></canvas></div>\n<div class=\"card\"><p>Pilih orang yang dikirimi iklan dengan cara:</p><div class=\"ctrl\"><div class=\"seg\" id=\"st\"><button type=\"button\" class=\"on\" data-v=\"r\">Diundi</button><button type=\"button\" data-v=\"p\">Paling mendukung</button><button type=\"button\" data-v=\"u\">Uplift tertinggi</button></div></div><div class=\"ctrl col\"><label>Porsi pengguna yang dikirimi iklan <output id=\"qO\"></output><input type=\"range\" id=\"q\" min=\"5\" max=\"100\" value=\"20\" step=\"5\"></label><label>Kekuatan iklan pada orang yang ragu <output id=\"eO\"></output><input type=\"range\" id=\"e\" min=\"0\" max=\"50\" value=\"30\" step=\"5\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Bandingkan \"Diundi\" dengan \"Paling mendukung\", keduanya untuk 20% pengguna.",
+     "Mana yang menghasilkan lebih banyak dukungan baru?",
+     "<p>Diundi menghasilkan sekitar +32 per 1.000 iklan. Mengirim ke yang paling mendukung menghasilkan hampir <b>nol</b>.</p>\n<p><b>Artinya:</b> memilih orang yang paling cocok bisa lebih buruk daripada tidak memilih sama sekali.</p>"
+    ],
+    [
+     "Pilih \"Uplift tertinggi\".",
+     "Di bagian peta mana titik-titiknya berkumpul?",
+     "<p>Di tengah bawah: orang yang ragu dan jarang mengikuti berita politik. Hasilnya sekitar +152 per 1.000 iklan.</p>\n<p><b>Artinya:</b> orang yang jarang membaca berita politik paling mudah tergeser oleh satu iklan, karena mereka punya sedikit pembanding.</p>"
+    ],
+    [
+     "Masih dengan uplift, naikkan porsi penerima ke 60%, lalu 100%.",
+     "Kalau semua orang dikirimi, dukungan bertambah paling banyak?",
+     "<p>Tidak. Per 1.000 pengguna, hasilnya 39,3 di 60%, lalu turun menjadi 31,4 di 100%.</p>\n<p><b>Artinya:</b> 40% terakhir berisi orang yang tidak berubah dan orang yang menjauh.</p>"
+    ],
+    [
+     "Kembali ke 20%. Turunkan kekuatan iklan ke 0 poin.",
+     "Apa yang bisa dilakukan model yang pintar?",
+     "<p>Tidak ada. Hasilnya 0.</p>\n<p><b>Artinya:</b> model hanya memilih siapa. Ia tidak bisa membuat iklan yang tidak berpengaruh menjadi berpengaruh. Penelitian menunjukkan kampanye nyata sering dekat dengan keadaan ini.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke dua HP tadi. Temanmu tidak mendapat iklan karena ia tidak perlu diyakinkan. Kamu mendapatkannya karena sebuah model menebak bahwa pendapatmu masih bisa bergeser. Mengetahui hal itu sudah cukup untuk membaca iklan berikutnya dengan lebih waspada.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Mendukung tidak sama dengan terpengaruh",
+     "Pendukung setia tidak berubah karena iklan."
+    ],
+    [
+     "Uplift adalah selisih dua dunia",
+     "Peluang dengan iklan dikurangi peluang tanpa iklan."
+    ],
+    [
+     "Undian membuatnya bisa diukur",
+     "Tanpa eksperimen, akibat dan kebetulan sulit dipisahkan."
+    ],
+    [
+     "Efek nyatanya sering kecil",
+     "Dan penggunaannya menyangkut privasi serta keterbukaan."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "💊 Kedokteran",
+     "Mencari pasien yang paling terbantu oleh suatu obat."
+    ],
+    [
+     "🎓 Beasiswa",
+     "Memberi bantuan kepada siswa yang akan putus sekolah tanpanya."
+    ],
+    [
+     "🛍️ Diskon",
+     "Kupon untuk yang tidak akan membeli tanpa kupon."
+    ],
+    [
+     "📵 Langganan",
+     "Menghubungi pelanggan yang masih bisa dipertahankan."
+    ],
+    [
+     "🏥 Pengingat vaksin",
+     "Pesan untuk orang yang sering lupa, bukan yang sudah pasti datang."
+    ],
+    [
+     "⚡ Hemat listrik",
+     "Ajakan kepada rumah yang memang mau berubah."
+    ]
+   ],
+   "lakukan_judul": "Menghadapi iklan politik di feed",
+   "lakukan": [
+    "Tekan \"kenapa saya melihat iklan ini\" untuk melihat alasan yang diberikan platform.",
+    "Tanyakan apakah temanmu melihat janji yang sama.",
+    "Batasi personalisasi iklan di pengaturan akunmu.",
+    "Cari informasi calon dari sumber yang isinya sama untuk semua orang."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Cari orang yang <span class=\"hl\">bisa berubah</span> dengan Python",
+  "sub": "Kita lakukan eksperimen iklan pada 20.000 pengguna simulasi, melatih dua model, lalu membandingkan tiga cara memilih penerima iklan.",
+  "rencana": "Tujuannya memahami cara kerja penargetan, supaya kita bisa menilainya dengan kepala dingin.",
+  "sederhana": "Kampanye sungguhan memakai ratusan ciri dan sering tidak melakukan eksperimen. Efek iklan di sini dibuat besar supaya polanya terlihat dengan 20.000 orang.",
+  "alat": [
+   [
+    "numpy",
+    "membuat pengguna dan eksperimen"
+   ],
+   [
+    "scikit-learn",
+    "dua model gradient boosting"
+   ],
+   [
+    "matplotlib",
+    "peta uplift"
+   ]
+  ],
+  "data": "Pengguna simulasi dengan dua ciri: condong ke mana, dan seberapa sering mengikuti berita politik. Separuh diundi untuk melihat iklan.",
+  "data_singkat": "20.000 pengguna simulasi dalam eksperimen yang diundi",
+  "ringkas": "Lakukan eksperimen, latih dua model, hitung selisihnya, lalu uji pada pengguna yang belum pernah dilihat model.",
+  "alur": [
+   "undi iklan",
+   "dua model",
+   "hitung selisih",
+   "uji tiga strategi"
+  ],
+  "asumsi": [
+   [
+    "Dua ciri sudah cukup.",
+    "Orang sungguhan jauh lebih rumit."
+   ],
+   [
+    "Iklan mengubah orang ragu sampai 30 poin.",
+    "Jauh lebih besar daripada temuan penelitian."
+   ],
+   [
+    "Penolak keras sedikit menjauh.",
+    "Paling banyak 8 poin."
+   ],
+   [
+    "Pengguna tidak saling memengaruhi.",
+    "Setiap orang memutuskan sendiri."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Lakukan eksperimennya",
+    "isi": "<p><code>iklan</code> ditentukan dengan undian. Fungsi <code>peluang</code> menyimpan aturan sebenarnya, yang nanti tidak boleh diintip oleh model.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Iklan menaikkan dukungan rata-rata 4,0 poin. Angka kecil ini menyembunyikan sekelompok orang yang berubah banyak dan kelompok lain yang tidak berubah.</p>",
+    "keluaran": "Tanpa iklan 49.3% mendukung, dengan iklan 53.2%\nRata-rata efek iklan: +4.0 poin"
+   },
+   {
+    "tag": "ml",
+    "judul": "Latih dua model",
+    "isi": "<p>Satu belajar dari orang yang melihat iklan, satu dari yang tidak. Keduanya hanya memakai separuh data.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Orang ragu yang jarang membaca berita berubah +31 poin. Pendukung setia nyaris nol. Penolak keras turun 3 poin.</p>",
+    "keluaran": "Pengguna               | tanpa iklan | dengan iklan | selisih\npendukung setia        |         97% |          96% | -0 poin\nragu, jarang baca      |         48% |          79% | +31 poin\nragu, rajin baca       |         53% |          52% | -1 poin\npenolak keras          |          4% |           1% | -3 poin"
+   },
+   {
+    "tag": "ml",
+    "judul": "Adu tiga strategi",
+    "isi": "<p>Di data uji, kita bandingkan penerima dan bukan penerima di dalam kelompok yang dipilih tiap strategi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Uplift tertinggi menghasilkan 157 dukungan baru per 1.000 iklan. Undian 33. Mengirim ke pendukung hanya 11, bahkan kalah dari undian.</p>",
+    "keluaran": "Cara memilih              | tambahan suara per 1.000 iklan (diukur di data uji)\ndiundi                    | +33\npaling mungkin mendukung  | +11\nuplift tertinggi          | +157"
+   },
+   {
+    "tag": "s",
+    "judul": "Kirim ke berapa banyak orang?",
+    "isi": "<p>Karena datanya buatan sendiri, efek sebenarnya bisa dijumlahkan untuk setiap porsi penerima.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Hasilnya naik dari 17 ke 39 sampai 60% penerima, lalu turun menjadi 33 kalau semua orang dikirimi.</p>",
+    "keluaran": "Porsi dikirimi | tambahan suara per 1.000 pengguna (efek sebenarnya)\n           10% | 17\n           20% | 25\n           40% | 35\n           60% | 39\n          100% | 33\nYang dipilih: rata-rata condong 0.52, rata-rata minat 0.38"
+   }
+  ],
+  "hasil": "<p>Kiri adalah efek iklan yang sebenarnya, kanan adalah tebakan model.</p>\n<ul><li><b>Gumpalan biru di tengah bawah</b>: orang ragu yang jarang membaca berita politik. Model menemukannya.</li><li><b>Pita merah tipis di kiri</b>: penolak yang makin menjauh. Tebakan model di sini lebih kasar, karena efeknya kecil. Bercak merah di atas adalah kesalahan model karena datanya terbatas.</li><li><b>Kotak-kotak di gambar kanan</b> adalah ciri khas model berbasis pohon, yang membagi peta menjadi petak-petak.</li></ul>",
+  "file": "statville_53_uplift.py",
+  "keluaran_penuh": "Tanpa iklan 49.3% mendukung, dengan iklan 53.2%\nRata-rata efek iklan: +4.0 poin\n\nPengguna               | tanpa iklan | dengan iklan | selisih\npendukung setia        |         97% |          96% | -0 poin\nragu, jarang baca      |         48% |          79% | +31 poin\nragu, rajin baca       |         53% |          52% | -1 poin\npenolak keras          |          4% |           1% | -3 poin\n\nCara memilih              | tambahan suara per 1.000 iklan (diukur di data uji)\ndiundi                    | +33\npaling mungkin mendukung  | +11\nuplift tertinggi          | +157\n\nPorsi dikirimi | tambahan suara per 1.000 pengguna (efek sebenarnya)\n           10% | 17\n           20% | 25\n           40% | 35\n           60% | 39\n          100% | 33\nYang dipilih: rata-rata condong 0.52, rata-rata minat 0.38",
+  "waktu": "3,2",
+  "grafik": "grafik/grafik_53.png"
+ }
+}

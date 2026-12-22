@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 54,
+ "judul": "Bagaimana algoritma bisa menebak kecenderungan politikmu dari akun yang kamu ikuti?",
+ "bidang": "Ilmu politik (pengukuran ideologi)",
+ "konsep": "Matriks follow dan SVD: menemukan satu poros tersembunyi",
+ "title": "Bagaimana algoritma bisa menebak kecenderungan politikmu dari akun yang kamu ikuti?",
+ "desc": "Kenapa platform bisa menebak sikapmu padahal kamu tidak pernah menulisnya? Dijelaskan dengan matriks follow dan SVD, memakai kota dan isu fiktif.",
+ "sumber": "Barberá, P. (2015). Birds of the same feather tweet together: Bayesian ideal point estimation using Twitter data, Political Analysis. Kosinski, M., Stillwell, D., &amp; Graepel, T. (2013). Private traits and attributes are predictable from digital records of human behavior, PNAS. Kota, isu, akun, dan pengguna di halaman ini fiktif.",
+ "kerja": {
+  "hook": {
+   "h1": "Kamu tidak pernah menulis soal politik. <span class=\"hl\">Tapi feed-mu sudah tahu.</span>",
+   "cerita": "<p>Di sebuah kota fiktif, warga berdebat: uang kota untuk rel kereta atau jalan tol? Kamu tidak pernah berkomentar. Kamu hanya mengikuti akun seorang pencinta kereta, toko sepeda, dan komunitas pejalan kaki.</p>\n<p>Besoknya feed-mu penuh dengan konten pro-kereta. Tidak ada satu pun yang kamu tulis. Dari mana ia tahu?</p>",
+   "hero_svg": "<g class=\"ink\"><circle cx=\"130\" cy=\"210\" r=\"42\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M112 200 h6 M142 200 h6 M114 226 q16 12 32 0\"/><path style=\"fill:none\" d=\"M172 195 L300 110 M175 210 H300 M172 228 L300 310\"/><rect x=\"304\" y=\"82\" width=\"150\" height=\"50\" rx=\"12\"/><rect x=\"304\" y=\"185\" width=\"150\" height=\"50\" rx=\"12\"/><rect x=\"304\" y=\"285\" width=\"150\" height=\"50\" rx=\"12\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M480 105 C 520 160 520 260 480 312\"/></g><text x=\"379\" y=\"114\" class=\"hand sm\" text-anchor=\"middle\">pencinta kereta</text><text x=\"379\" y=\"217\" class=\"hand sm\" text-anchor=\"middle\">toko sepeda</text><text x=\"379\" y=\"317\" class=\"hand sm\" text-anchor=\"middle\">pejalan kaki</text><text x=\"130\" y=\"295\" class=\"hand\" text-anchor=\"middle\">diam saja</text><text x=\"430\" y=\"385\" class=\"hand acc-t\" text-anchor=\"middle\">\"mungkin pro-kereta\"</text>",
+   "hero_alt": "Sketsa: seseorang yang diam mengikuti tiga akun, dan dari ketiganya ditarik satu kesimpulan",
+   "stats": [
+    [
+     "91%",
+     "Tebakan kubu yang benar di simulasi, hanya dari daftar akun yang diikuti.",
+     "Simulasi StatVille"
+    ],
+    [
+     "85%",
+     "Ketepatan membedakan pendukung dua partai di Amerika Serikat dari like Facebook, pada lebih dari 58.000 sukarelawan.",
+     "Kosinski dkk., PNAS, 2013"
+    ],
+    [
+     "0 kata",
+     "Tulisan yang dibaca algoritma ini. Ia hanya melihat siapa mengikuti siapa.",
+     "Sifat metodenya"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Pola apa yang tersembunyi di daftar follow?",
+   "lead": "Satu akun yang kamu ikuti hampir tidak berarti. Enam puluh akun sekaligus adalah cerita lain.",
+   "isi": "<h3>Rak buku di rumah teman</h3>\n<p>Kamu berkunjung ke rumah teman dan melihat rak bukunya. Satu buku tentang kereta tidak membuktikan apa-apa. Tetapi kalau separuh raknya tentang transportasi umum, kamu mulai punya dugaan, walaupun ia tidak berkata apa-apa.</p>\n<p>Daftar follow bekerja seperti rak itu. Menariknya, algoritma tidak perlu diberi tahu buku mana \"milik\" kubu mana. Cukup melihat <b>buku mana yang sering berada di rak yang sama</b>.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana daftar follow menjadi data?",
+     "t1"
+    ],
+    [
+     "Bagaimana poros itu ditemukan tanpa diberi tahu?",
+     "t2"
+    ],
+    [
+     "Bagaimana letakku di poros dihitung?",
+     "t3"
+    ],
+    [
+     "Apa risikonya untukku?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Tabel besar berisi tanda centang",
+   "lead": "Setiap baris adalah satu pengguna. Setiap kolom adalah satu akun. Centang berarti mengikuti.",
+   "langkah": [
+    {
+     "judul": "Susun tabelnya",
+     "label": "Matriks follow",
+     "isi": "<p>Ani mengikuti akun Kereta 1 dan Kereta 2. Budi juga. Citra mengikuti Tol 1 dan Tol 2. Dodi juga.</p>\n<p>Tulis dalam tabel dengan 1 untuk mengikuti dan 0 untuk tidak. Ani dan Budi punya baris yang sama: 1, 1, 0, 0. Baris Citra dan Dodi kebalikannya: 0, 0, 1, 1.</p>\n<p>Belum ada kata \"politik\" di mana pun. Hanya angka 1 dan 0.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Cari satu garis yang paling banyak bercerita",
+     "label": "Poros tersembunyi",
+     "isi": "<p>Sekarang bayangkan kamu boleh menyimpan hanya <b>satu angka</b> untuk tiap orang. Angka apa yang paling bisa menebak kembali isi barisnya?</p>\n<p>Untuk contoh tadi: beri Ani dan Budi angka +1, beri Citra dan Dodi −1. Dari satu angka itu seluruh tabel bisa disusun ulang. Algoritma menemukan angka terbaik itu dengan hitungan, untuk ribuan orang sekaligus.</p>",
+     "tanya": [
+      "bagaimana ia tahu poros itu soal kereta dan tol?",
+      "Ia tidak tahu. Ia hanya menemukan bahwa ada satu poros yang membelah pola follow. Manusia yang melihat ujung-ujungnya lalu memberi nama."
+     ]
+    },
+    {
+     "judul": "Letakmu di poros",
+     "label": "Tebakannya",
+     "isi": "<p>Setiap akun juga mendapat tempat di poros itu: akun kereta di satu ujung, akun tol di ujung lain, akun resep masakan di tengah.</p>\n<p>Letakmu kira-kira adalah gabungan letak akun-akun yang kamu ikuti. Kamu tidak perlu mengikuti akun politik sama sekali. Toko sepeda pun bisa condong ke satu sisi kalau pengikutnya kebanyakan orang pro-kereta.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Tebakan tentang hal yang tidak kamu bagikan",
+     "label": "Privasi",
+     "isi": "<p>Di sinilah risikonya. Kamu merasa tidak pernah membocorkan apa-apa, tetapi kebiasaan orang lain yang <b>mirip</b> denganmu yang membocorkannya.</p>\n<p>Tebakan ini juga bisa salah. Seorang wartawan mengikuti kedua kubu karena pekerjaannya. Seorang peneliti mengikuti akun yang ia tidak setujui. Dari luar, tabelnya terlihat sama.</p>",
+     "tanya": [
+      "apakah aku harus berhenti mengikuti akun?",
+      "Tidak harus. Yang penting kamu sadar bahwa daftar follow adalah informasi, dan bisa kamu atur siapa yang boleh melihatnya."
+     ]
+    }
+   ],
+   "perlu": "<p>Enam puluh kolom centang terlalu banyak untuk dibaca manusia. SVD meringkasnya menjadi beberapa poros, diurutkan dari yang paling banyak bercerita. Cara yang sama dipakai untuk menebak film yang kamu suka dan topik sebuah tulisan.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Mencari poros yang paling banyak bercerita bernama singular value decomposition, atau SVD.",
+   "istilah": [
+    [
+     "Tabel centang",
+     "matriks follow",
+     "M"
+    ],
+    [
+     "Tabel setelah ketenaran akun dikurangi",
+     "matriks terpusat",
+     "Z"
+    ],
+    [
+     "Letak tiap pengguna di poros",
+     "vektor singular kiri",
+     "u"
+    ],
+    [
+     "Letak tiap akun di poros",
+     "vektor singular kanan",
+     "v"
+    ],
+    [
+     "Seberapa banyak poros itu bercerita",
+     "nilai singular",
+     "σ (sigma)"
+    ],
+    [
+     "Sikap yang sebenarnya",
+     "variabel laten",
+     "θ (theta)"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Satu tabel diringkas menjadi dua daftar",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink thin\"><rect x=\"60\" y=\"60\" width=\"140\" height=\"120\"/><path style=\"fill:none\" d=\"M95 60 v120 M130 60 v120 M165 60 v120 M60 90 h140 M60 120 h140 M60 150 h140\"/><rect x=\"300\" y=\"60\" width=\"34\" height=\"120\"/><path style=\"fill:none\" d=\"M300 90 h34 M300 120 h34 M300 150 h34\"/><rect x=\"420\" y=\"103\" width=\"140\" height=\"34\"/><path style=\"fill:none\" d=\"M455 103 v34 M490 103 v34 M525 103 v34\"/></g><g class=\"acc\"><rect x=\"60\" y=\"60\" width=\"70\" height=\"60\"/><rect x=\"130\" y=\"120\" width=\"70\" height=\"60\"/><rect x=\"300\" y=\"60\" width=\"34\" height=\"60\"/><rect x=\"420\" y=\"103\" width=\"70\" height=\"34\"/></g><text x=\"250\" y=\"130\" class=\"hand\" text-anchor=\"middle\">≈</text><text x=\"378\" y=\"130\" class=\"hand\" text-anchor=\"middle\">× σ ×</text><text x=\"130\" y=\"210\" class=\"hand sm\" text-anchor=\"middle\">siapa mengikuti siapa</text><text x=\"317\" y=\"210\" class=\"hand sm\" text-anchor=\"middle\">pengguna</text><text x=\"490\" y=\"210\" class=\"hand sm\" text-anchor=\"middle\">akun</text></svg>",
+     "ket": "Pola di seluruh tabel hampir bisa disusun ulang dari letak pengguna dan letak akun."
+    }
+   ],
+   "rumus": [
+    [
+     "Kurangi ketenaran akun",
+     "\\[ Z_{ij} = M_{ij} - \\bar M_{j} \\]",
+     "<p>Akun yang diikuti semua orang tidak menceritakan apa pun tentang sikap. Karena itu setiap kolom dikurangi rata-ratanya. Di contoh empat orang, tiap akun diikuti separuh orang, jadi 1 menjadi <b>+0,5</b> dan 0 menjadi <b>−0,5</b>.</p>"
+    ],
+    [
+     "Ringkas menjadi satu poros",
+     "\\[ Z \\approx \\sigma\\, u\\, v^{\\top} \\qquad Z_{ij} \\approx \\sigma\\, u_i\\, v_j \\]",
+     "<p>Isi setiap kotak ditebak dari letak pengguna dikali letak akun. Untuk contoh tadi: σ = 2, u Ani = 0,5, dan v Kereta 1 = 0,5, sehingga 2 × 0,5 × 0,5 = <b>0,5</b>. Persis isi kotaknya. SVD memilih u, v, dan σ yang membuat selisih seluruh tabel paling kecil.</p>"
+    ],
+    [
+     "Letak seorang pengguna",
+     "\\[ \\text{letak}_i = \\sum_j Z_{ij}\\, v_j \\]",
+     "<p>Jumlahkan letak semua akun yang ia ikuti, dan kurangi yang tidak ia ikuti. Letak Ani: 0,5(0,5) + 0,5(0,5) + (−0,5)(−0,5) + (−0,5)(−0,5) = <b>+1</b>. Letak Citra −1. Tandanya menunjukkan kubu, besarnya menunjukkan seberapa kuat.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Orang cenderung mengikuti yang sepaham.",
+     "Tidak selalu. Ada yang mengikuti untuk memantau atau bekerja."
+    ],
+    [
+     "Poros terbesar adalah sikap politik.",
+     "Bisa saja poros terbesarnya usia, bahasa, atau kota."
+    ],
+    [
+     "Satu poros cukup.",
+     "Sikap orang pada banyak isu tidak selalu sejalan di satu garis."
+    ],
+    [
+     "Arah kiri dan kanan bebas.",
+     "SVD tidak tahu ujung mana yang bernama apa. Manusia yang menamainya."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Seberapa banyak yang perlu diintip?",
+   "lead": "Setiap titik adalah satu dari 400 pengguna. Mendatar adalah sikap aslinya, tegak adalah tebakan algoritma. Titik oranye ditebak di kubu yang salah.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"350\" aria-label=\"Sikap asli dan tebakan dari akun yang diikuti\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Akun yang terlihat oleh algoritma <output id=\"mO\"></output><input type=\"range\" id=\"m\" min=\"2\" max=\"60\" value=\"60\" step=\"1\"></label><label>Seberapa pilih-pilih orang mengikuti akun <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"0\" max=\"15\" value=\"6\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Turunkan jumlah akun yang terlihat dari 60 ke 20, 10, lalu 2.",
+     "Berapa akun yang cukup untuk menebak lebih baik daripada lemparan koin?",
+     "<p>Dengan 60 akun tebakannya benar 91%, dengan 20 akun 83%, dengan 10 akun 74%. Dengan 2 akun tinggal 57%, hampir seperti melempar koin.</p>\n<p><b>Artinya:</b> satu dua akun tidak membocorkan apa-apa. Kebiasaan yang terkumpul yang membocorkannya.</p>"
+    ],
+    [
+     "Kembalikan ke 60 akun. Turunkan \"seberapa pilih-pilih\" menjadi 0.",
+     "Kalau orang mengikuti akun tanpa memedulikan sikap, apa yang tersisa?",
+     "<p>Tidak ada. Korelasinya 0,00 dan tebakannya sekitar separuh benar.</p>\n<p><b>Artinya:</b> algoritma tidak punya kekuatan ajaib. Ia hanya memantulkan pola yang kita buat sendiri.</p>"
+    ],
+    [
+     "Naikkan perlahan menjadi 0,1, lalu 0,2.",
+     "Berapa besar kebiasaan memilih yang diperlukan?",
+     "<p>Di 0,1 tebakannya sudah 66% benar, di 0,2 menjadi 80%.</p>\n<p><b>Artinya:</b> kecenderungan yang nyaris tidak kita sadari sudah cukup terbaca kalau datanya banyak.</p>"
+    ],
+    [
+     "Kembalikan ke 0,6. Lihat di mana titik-titik oranye berkumpul.",
+     "Siapa yang paling sering salah ditebak?",
+     "<p>Yang berada di sekitar tengah, yaitu orang yang sikapnya memang hampir netral.</p>\n<p><b>Artinya:</b> angka 91% terdengar hebat, tetapi orang yang sikapnya tidak kuat sering diberi label yang keliru.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke kota tadi. Feed-mu tidak membaca pikiranmu. Ia menemukan bahwa orang yang mengikuti akun-akun yang sama denganmu biasanya menyukai konten pro-kereta. Lalu ia menebak kamu juga begitu. Kadang benar, kadang tidak.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Kebiasaan mengikuti adalah data",
+     "Pola centang di tabel besar sudah cukup untuk menebak."
+    ],
+    [
+     "SVD mencari poros terbesar",
+     "Tanpa diberi tahu apa arti poros itu."
+    ],
+    [
+     "Tebakan membaik dengan data",
+     "Dua akun hampir tidak berarti, enam puluh akun banyak bercerita."
+    ],
+    [
+     "Tebakan bukan kebenaran",
+     "Orang di tengah dan orang yang memantau dua kubu sering salah dilabeli."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🎬 Rekomendasi film",
+     "Poros seperti \"serius atau lucu\" ditemukan dari pola tontonan."
+    ],
+    [
+     "🗳️ Penelitian parlemen",
+     "Letak anggota parlemen dihitung dari catatan pemungutan suara."
+    ],
+    [
+     "📰 Topik berita",
+     "SVD pada tabel kata mengelompokkan tulisan sejenis."
+    ],
+    [
+     "🖼️ Kompresi gambar",
+     "Gambar diringkas menjadi beberapa poros terpenting."
+    ],
+    [
+     "🧬 Peta genetik",
+     "Asal wilayah terlihat dari poros pertama data DNA."
+    ],
+    [
+     "🛒 Belanja",
+     "Selera pembeli diringkas menjadi beberapa angka."
+    ]
+   ],
+   "lakukan_judul": "Mengatur jejak follow-mu",
+   "lakukan": [
+    "Atur siapa yang bisa melihat daftar akun yang kamu ikuti.",
+    "Buka halaman \"minat iklan\" di pengaturan akun dan hapus label yang tidak kamu inginkan.",
+    "Ikuti sengaja beberapa sumber dari sisi yang berbeda.",
+    "Jangan memberi label politik kepada orang lain hanya dari daftar follow-nya."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Temukan <span class=\"hl\">poros tersembunyi</span> dengan Python",
+  "sub": "Kita buat 2.000 warga kota fiktif dan 60 akun, lalu meminta SVD menemukan perdebatan kereta dan tol yang tidak pernah kita ceritakan kepadanya.",
+  "rencana": "Sikap asli setiap warga kita simpan sebagai kunci jawaban. Algoritmanya hanya melihat tabel centang.",
+  "sederhana": "Penelitian sungguhan memakai model peluang yang lebih teliti dan jutaan akun. Prinsipnya sama: pola mengikuti diringkas menjadi letak di satu poros.",
+  "alat": [
+   [
+    "numpy",
+    "matriks follow dan SVD"
+   ],
+   [
+    "matplotlib",
+    "sikap asli dibanding tebakan"
+   ]
+  ],
+  "data": "Warga dan akun simulasi dengan sikap antara Kubu Kereta dan Kubu Jalan Tol. Makin jauh sikapnya, makin kecil peluang mengikuti.",
+  "data_singkat": "2.000 pengguna dan 60 akun fiktif",
+  "ringkas": "Buat tabel follow, kurangi ketenaran akun, jalankan SVD, lalu bandingkan letak di poros dengan sikap yang asli.",
+  "alur": [
+   "tabel follow",
+   "kurangi rata-rata",
+   "SVD",
+   "bandingkan sikap asli"
+  ],
+  "asumsi": [
+   [
+    "Sikap bisa ditulis sebagai satu angka.",
+    "Dari Kubu Kereta sampai Kubu Jalan Tol."
+   ],
+   [
+    "Orang lebih suka mengikuti yang dekat.",
+    "Tetapi kadang mengikuti yang jauh juga."
+   ],
+   [
+    "Ketenaran akun berbeda-beda.",
+    "Akun tenar diikuti semua kubu."
+   ],
+   [
+    "Nol dianggap garis batas kubu.",
+    "Padahal banyak orang berada di sekitar nol."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat tabel follow",
+    "isi": "<p>Peluang mengikuti turun kalau jarak sikapnya jauh. Setiap pengguna lalu diundi untuk ke-60 akun.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Seperempat tabel terisi, sekitar 15 akun per pengguna. Lima baris pertama sudah sedikit menunjukkan pola: ada yang bergerombol di kiri, ada yang di kanan.</p>",
+    "keluaran": "Matriks follow: (2000, 60) | 25% terisi | rata-rata 15 akun per pengguna\nLima pengguna pertama, 20 akun berselang:\n··■■·■··············\n··■■······■·■■·■···■\n················■·■■\n············■···■■·■\n■■··■·■■·■·■········"
+   },
+   {
+    "tag": "ml",
+    "judul": "Cari poros terbesar",
+    "isi": "<p>Setelah rata-rata tiap kolom dikurangi, satu baris <code>np.linalg.svd</code> menemukan semua poros sekaligus.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Poros pertama menjelaskan 10,3% pola, lebih dari dua kali poros kedua (4,6%). Sisanya hampir rata, tanda bahwa itu hanya kebetulan.</p>",
+    "keluaran": "Porsi pola yang dijelaskan 5 poros pertama: [0.103, 0.046, 0.024, 0.023, 0.023]"
+   },
+   {
+    "tag": "ml",
+    "judul": "Bandingkan dengan kunci jawaban",
+    "isi": "<p>Arah poros bebas, jadi kita samakan dulu ujungnya. Setelah itu tanda plus atau minus menjadi tebakan kubu.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tebakannya benar untuk 91% pengguna, dan 100% untuk yang sikapnya kuat.</p>",
+    "keluaran": "Korelasi tebakan dengan sikap asli: 0.84\nTebakan kubu benar: 91% dari semua pengguna\nKhusus yang sikapnya kuat: 100%"
+   },
+   {
+    "tag": "s",
+    "judul": "Kurangi yang terlihat",
+    "isi": "<p>Kita ulangi dengan 2, 5, 10, dan 20 akun yang dipilih acak, masing-masing 20 kali.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dengan 2 akun 62%, dengan 10 akun 76%, dengan 20 akun 84%. Setiap follow menambah sedikit informasi.</p>",
+    "keluaran": "Akun yang terlihat | tebakan kubu benar\n                 2 | 62%\n                 5 | 66%\n                10 | 76%\n                20 | 84%\n                60 | 91%"
+   }
+  ],
+  "hasil": "<p>Mendatar adalah sikap asli, tegak adalah letak di poros yang ditemukan SVD.</p>\n<ul><li><b>Bentuknya naik dari kiri bawah ke kanan atas</b>: tebakan mengikuti sikap asli.</li><li><b>Titik di kiri atas dan kanan bawah</b> salah ditebak. Semuanya dekat garis tengah.</li><li><b>Di kedua ujung garisnya mendatar</b>: orang yang sikapnya sangat ekstrem sulit dibedakan dari yang cukup kuat, karena akun di ujung jumlahnya sedikit.</li></ul>",
+  "file": "statville_54_follow.py",
+  "keluaran_penuh": "Matriks follow: (2000, 60) | 25% terisi | rata-rata 15 akun per pengguna\nLima pengguna pertama, 20 akun berselang:\n··■■·■··············\n··■■······■·■■·■···■\n················■·■■\n············■···■■·■\n■■··■·■■·■·■········\n\nPorsi pola yang dijelaskan 5 poros pertama: [0.103, 0.046, 0.024, 0.023, 0.023]\n\nKorelasi tebakan dengan sikap asli: 0.84\nTebakan kubu benar: 91% dari semua pengguna\nKhusus yang sikapnya kuat: 100%\n\nAkun yang terlihat | tebakan kubu benar\n                 2 | 62%\n                 5 | 66%\n                10 | 76%\n                20 | 84%\n                60 | 91%",
+  "waktu": "1,0",
+  "grafik": "grafik/grafik_54.png"
+ }
+}

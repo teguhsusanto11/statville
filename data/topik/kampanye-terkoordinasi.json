@@ -1,0 +1,337 @@
+{
+ "template": "standar",
+ "no": 55,
+ "judul": "Bagaimana peneliti mendeteksi kampanye terkoordinasi di media sosial?",
+ "bidang": "Ilmu komunikasi (analisis jaringan)",
+ "konsep": "Jaringan co-sharing dan deteksi komunitas (Louvain)",
+ "title": "Bagaimana peneliti mendeteksi kampanye terkoordinasi di media sosial?",
+ "desc": "Kenapa ratusan akun bisa membagikan pesan yang sama di menit yang sama? Dijelaskan dengan jaringan co-sharing dan deteksi komunitas.",
+ "sumber": "Pacheco, D., Hui, P.-M., Torres-Lugo, C., Truong, B. T., Flammini, A., &amp; Menczer, F. (2021). Uncovering coordinated networks on social media: Methods and case studies, ICWSM. Blondel, V. D., Guillaume, J.-L., Lambiotte, R., &amp; Lefebvre, E. (2008). Fast unfolding of communities in large networks. Akun dan tautan di halaman ini simulasi dan tidak merujuk pada pihak mana pun.",
+ "kerja": {
+  "hook": {
+   "h1": "Empat puluh akun, satu tautan, <span class=\"hl\">dalam satu menit</span>.",
+   "cerita": "<p>Kamu melihat sebuah tautan muncul di kolom komentar. Lalu muncul lagi dari akun lain. Lalu lagi. Semuanya dalam satu menit, dari akun yang fotonya berbeda, namanya berbeda, dan tidak saling mengikuti.</p>\n<p>Mungkin beritanya memang menarik. Mungkin juga ada yang mengatur. Kalau tiap akun terlihat biasa saja, bagaimana membedakannya?</p>",
+   "hero_svg": "<g class=\"ink thin\"><circle cx=\"110\" cy=\"110\" r=\"22\"/><circle cx=\"110\" cy=\"210\" r=\"22\"/><circle cx=\"110\" cy=\"310\" r=\"22\"/><circle cx=\"450\" cy=\"110\" r=\"22\"/><circle cx=\"450\" cy=\"210\" r=\"22\"/><circle cx=\"450\" cy=\"310\" r=\"22\"/><path style=\"fill:none\" d=\"M134 118 L232 190 M134 210 H230 M134 302 L232 232 M426 118 L328 190 M426 210 H330 M426 302 L328 232\"/></g><g class=\"acc\"><rect x=\"234\" y=\"172\" width=\"92\" height=\"76\" rx=\"12\"/></g><text x=\"280\" y=\"217\" class=\"hand\" text-anchor=\"middle\">tautan</text><text x=\"110\" y=\"75\" class=\"hand sm\" text-anchor=\"middle\">20:14:03</text><text x=\"450\" y=\"75\" class=\"hand sm\" text-anchor=\"middle\">20:14:09</text><text x=\"110\" y=\"360\" class=\"hand sm\" text-anchor=\"middle\">20:14:21</text><text x=\"450\" y=\"360\" class=\"hand sm\" text-anchor=\"middle\">20:14:40</text>",
+   "hero_alt": "Sketsa: enam akun membagikan satu tautan yang sama dalam waktu kurang dari satu menit",
+   "stats": [
+    [
+     "65 dari 65",
+     "Akun terkoordinasi yang ditemukan di simulasi, tanpa satu pun akun biasa ikut tertuduh.",
+     "Simulasi StatVille"
+    ],
+    [
+     "1.369",
+     "Akun yang ditandai kalau syaratnya terlalu longgar. Hanya 5% yang benar.",
+     "Simulasi StatVille"
+    ],
+    [
+     "2021",
+     "Tahun terbitnya metode umum untuk menemukan jaringan terkoordinasi dari perilaku yang terlalu mirip.",
+     "Pacheco dkk., 2021"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Satu kali kebetulan, dua belas kali bukan",
+   "lead": "Memeriksa akun satu per satu tidak cukup. Yang mencurigakan adalah hubungannya dengan akun lain.",
+   "isi": "<h3>Dua murid dengan jawaban yang sama</h3>\n<p>Dua murid menjawab benar soal nomor 3. Itu wajar. Dua murid <b>salah</b> di nomor 3, 7, 12, 15, dan 18 dengan jawaban salah yang sama persis. Guru mulai curiga, walaupun tidak melihat mereka menyontek.</p>\n<p>Peneliti memakai alasan yang sama. Topik <a href=\"../topik/?t=akun-bot-random-forest\">akun bot</a> menilai satu akun dari ciri-cirinya. Di sini yang dinilai adalah <b>pasangan</b> akun: seberapa sering keduanya melakukan hal yang sama di waktu yang sama.</p>",
+   "pertanyaan": [
+    [
+     "Kapan dua akun dianggap berhubungan?",
+     "t1"
+    ],
+    [
+     "Bagaimana pasangan menjadi jaringan?",
+     "t2"
+    ],
+    [
+     "Bagaimana kelompoknya ditemukan?",
+     "t3"
+    ],
+    [
+     "Bagaimana kalau orang biasa ikut tertuduh?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Menarik benang antara akun",
+   "lead": "Tempelkan semua akun di papan. Setiap kali dua akun terlalu mirip, tarik satu benang di antara mereka.",
+   "langkah": [
+    {
+     "judul": "Tautan sama, jeda singkat",
+     "label": "Syarat sebuah benang",
+     "isi": "<p>Berita besar dibagikan ribuan orang. Itu bukan koordinasi. Jadi tautan yang sama saja tidak cukup. Kita minta syarat kedua: jedanya <b>singkat</b>, misalnya di bawah satu menit.</p>\n<p>Kebetulan masih mungkin. Karena itu ada syarat ketiga: harus terjadi <b>berkali-kali</b>, pada tautan yang berbeda-beda. Sekali bisa kebetulan. Tiga kali mulai sulit dijelaskan.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Papan yang penuh benang",
+     "label": "Jaringan co-sharing",
+     "isi": "<p>Setelah semua pasangan diperiksa, kebanyakan akun tidak punya benang sama sekali. Sebagian kecil punya satu dua.</p>\n<p>Lalu ada satu sudut papan yang benangnya begitu rapat sampai papannya tidak terlihat. Di sana hampir semua akun terhubung dengan hampir semua akun lain.</p>",
+     "tanya": [
+      "bukankah teman-teman dekat juga begitu?",
+      "Teman dekat sering membagikan hal yang sama, tetapi jarang dalam hitungan detik, dan jarang semuanya sekaligus, berulang-ulang."
+     ]
+    },
+    {
+     "judul": "Melingkari gumpalan",
+     "label": "Algoritma Louvain",
+     "isi": "<p>Mata kita langsung melihat gumpalannya. Komputer butuh aturan. Louvain memulai dengan setiap akun sebagai kelompok sendiri. Lalu setiap akun bertanya: kalau aku pindah ke kelompok tetanggaku, apakah pembagiannya menjadi lebih rapi?</p>\n<p>\"Rapi\" berarti benang di <b>dalam</b> kelompok lebih banyak daripada yang diharapkan kalau benangnya ditarik sembarangan. Kalau ya, ia pindah. Diulang sampai tidak ada yang mau pindah lagi.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Rapat tidak sama dengan jahat",
+     "label": "Membaca hasilnya",
+     "isi": "<p>Penggemar grup musik juga berkoordinasi: mereka berjanji memakai tagar yang sama pukul delapan malam. Relawan bencana juga.</p>\n<p>Jadi metode ini menjawab \"apakah mereka bergerak bersama?\", bukan \"apakah mereka berniat buruk?\" atau \"siapa yang menyuruh?\". Setelah kelompoknya ditemukan, manusia masih harus membaca isinya.</p>",
+     "tanya": [
+      "kalau begitu apa gunanya?",
+      "Ia menyempitkan pencarian. Memeriksa 65 akun jauh lebih mungkin daripada memeriksa 1.500 akun."
+     ]
+    }
+   ],
+   "perlu": "<p>Akun yang diatur dengan baik terlihat normal kalau dilihat sendiri-sendiri. Foto, nama, dan bahasanya berbeda. Yang sulit disembunyikan adalah kebersamaannya, dan kebersamaan hanya terlihat kalau kita menyimpan data sebagai jaringan.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Papan berisi benang tadi bernama graf. Gumpalan rapatnya bernama komunitas.",
+   "istilah": [
+    [
+     "Akun di papan",
+     "simpul (node)",
+     "i, j"
+    ],
+    [
+     "Benang antara dua akun",
+     "sisi (edge)",
+     "A<sub>ij</sub>"
+    ],
+    [
+     "Tautan sama yang dibagikan hampir bersamaan",
+     "co-sharing",
+     "c<sub>ij</sub>"
+    ],
+    [
+     "Banyaknya benang seorang akun",
+     "derajat",
+     "k<sub>i</sub>"
+    ],
+    [
+     "Seberapa penuh benang di dalam kelompok",
+     "kepadatan",
+     "D"
+    ],
+    [
+     "Seberapa rapi pembagiannya",
+     "modularitas",
+     "Q"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Satu gumpalan di antara titik-titik yang jarang terhubung",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"70\" cy=\"60\" r=\"8\"/><circle cx=\"150\" cy=\"180\" r=\"8\"/><circle cx=\"90\" cy=\"140\" r=\"8\"/><circle cx=\"560\" cy=\"50\" r=\"8\"/><circle cx=\"590\" cy=\"150\" r=\"8\"/><circle cx=\"520\" cy=\"200\" r=\"8\"/><path style=\"fill:none\" d=\"M77 64 L142 175 M553 55 L383 88\"/><path d=\"M270 80 L340 45 L380 90 L370 160 L300 185 L250 140 Z M270 80 L380 90 M270 80 L370 160 M270 80 L300 185 M340 45 L370 160 M340 45 L300 185 M340 45 L250 140 M380 90 L300 185 M380 90 L250 140 M370 160 L250 140\"/></g><g class=\"acc\"><circle cx=\"270\" cy=\"80\" r=\"10\"/><circle cx=\"340\" cy=\"45\" r=\"10\"/><circle cx=\"380\" cy=\"90\" r=\"10\"/><circle cx=\"370\" cy=\"160\" r=\"10\"/><circle cx=\"300\" cy=\"185\" r=\"10\"/><circle cx=\"250\" cy=\"140\" r=\"10\"/></g><text x=\"315\" y=\"225\" class=\"hand acc-t\" text-anchor=\"middle\">15 dari 15 benang ada</text><text x=\"110\" y=\"225\" class=\"hand sm\" text-anchor=\"middle\">akun biasa</text></svg>",
+     "ket": "Enam akun punya paling banyak 15 benang. Kalau semuanya ada, kepadatannya 100%."
+    }
+   ],
+   "rumus": [
+    [
+     "Kapan benang ditarik",
+     "\\[ A_{ij} = 1 \\;\\text{ kalau }\\; c_{ij} = \\#\\{\\text{tautan } \\ell : |t_{i\\ell} - t_{j\\ell}| \\le \\Delta\\} \\ge m \\]",
+     "<p>Hitung tautan yang dibagikan akun i dan j dengan jeda paling lama Δ. Tarik benang kalau jumlahnya minimal m. Halaman ini memakai Δ = 60 detik dan m = 3.</p>"
+    ],
+    [
+     "Kepadatan kelompok",
+     "\\[ D = \\frac{\\text{benang yang ada}}{n(n-1)/2} \\]",
+     "<p>Kelompok berisi n = 40 akun punya paling banyak 40 × 39 / 2 = 780 pasangan. Kalau 764 di antaranya terhubung, kepadatannya <b>98%</b>. Kelompok teman biasa jarang mendekati angka itu.</p>"
+    ],
+    [
+     "Modularitas, ukuran kerapian Louvain",
+     "\\[ Q = \\frac{1}{2E}\\sum_{i,j}\\Big(A_{ij} - \\frac{k_i k_j}{2E}\\Big)\\,[\\,i, j \\text{ sekelompok}\\,] \\]",
+     "<p>Untuk setiap pasangan di kelompok yang sama: ada benang atau tidak, dikurangi peluang adanya benang kalau ditarik sembarangan. E adalah jumlah semua benang. Louvain memindahkan akun satu per satu selama Q masih naik.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Waktu kiriman tercatat dengan tepat.",
+     "Kelompok yang sengaja memberi jeda acak lebih sulit ditemukan."
+    ],
+    [
+     "Akun terkoordinasi berbagi hal yang sama persis.",
+     "Kalau isinya diubah sedikit, yang dibandingkan harus kemiripan teks atau gambar."
+    ],
+    [
+     "Orang biasa bertindak sendiri-sendiri.",
+     "Saat ada kejadian besar, ribuan orang wajar mengirim hal yang sama hampir bersamaan."
+    ],
+    [
+     "Batas Δ dan m dipilih dengan alasan.",
+     "Batas yang berbeda bisa menuduh orang yang berbeda."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur seberapa curiga kamu",
+   "lead": "Titik biru sebenarnya bekerja bersama, titik abu-abu adalah akun biasa. Lingkaran oranye berarti ditandai.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"400\" aria-label=\"Jaringan akun yang berbagi tautan sama\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Jeda paling lama <output id=\"jO\"></output><input type=\"range\" id=\"j\" min=\"0\" max=\"5\" value=\"2\" step=\"1\"></label><label>Minimal tautan yang sama <output id=\"mO\"></output><input type=\"range\" id=\"m\" min=\"1\" max=\"8\" value=\"1\" step=\"1\"></label><label>Seberapa menyebar waktu kiriman kelompok itu <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"0\" max=\"5\" value=\"1\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Naikkan jeda paling lama dari 1 menit menjadi 1 hari, dengan minimal 1 tautan.",
+     "Apakah hasilnya makin baik karena makin teliti?",
+     "<p>Sebaliknya. Semua 150 akun ditandai, termasuk 130 akun biasa.</p>\n<p><b>Artinya:</b> dalam sehari, wajar kalau dua orang membagikan berita yang sama. Syarat yang longgar menuduh semua orang.</p>"
+    ],
+    [
+     "Dengan jeda 1 hari, naikkan minimal tautan pelan-pelan sampai 5.",
+     "Bisakah syarat kedua menebus syarat pertama yang longgar?",
+     "<p>Bisa. Di minimal 5 tautan, 20 akun biru tertangkap dan akun biasa tidak lagi tertuduh.</p>\n<p><b>Artinya:</b> satu kebetulan mudah terjadi, lima kebetulan sulit. Pengulangan adalah bukti yang kuat.</p>"
+    ],
+    [
+     "Kembalikan jeda ke 1 menit dan minimal 3. Buat kelompok itu menyebar kirimannya ± 2 jam.",
+     "Apakah mereka masih ketahuan?",
+     "<p>Tidak ada yang ditandai. Lebarkan jeda menjadi 1 jam, dan mereka tertangkap lagi.</p>\n<p><b>Artinya:</b> kelompok bisa bersembunyi dengan melambat, tetapi serbuan yang menyebar dua jam juga kehilangan kekuatannya.</p>"
+    ],
+    [
+     "Atur jeda 1 hari, minimal 4 tautan, dan kiriman menyebar ± 1 hari.",
+     "Masih bisakah dibedakan?",
+     "<p>Sulit. Semua akun biru tertangkap, tetapi 71 akun biasa ikut tertuduh.</p>\n<p><b>Artinya:</b> makin mirip kelompok itu dengan orang biasa, makin mahal menangkapnya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke tautan yang muncul empat puluh kali itu. Satu kejadian belum bisa dinilai. Kalau akun-akun yang sama melakukannya lagi pada tautan kedua, ketiga, dan kedua belas, selalu dalam hitungan detik, dugaan kebetulan menjadi sangat lemah.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Lihat pasangan, bukan satu akun",
+     "Akun yang diatur terlihat normal kalau dilihat sendiri."
+    ],
+    [
+     "Tiga syarat bersama-sama",
+     "Tautan sama, jeda singkat, dan berulang."
+    ],
+    [
+     "Louvain melingkari gumpalan",
+     "Ia mencari kelompok yang benangnya lebih rapat daripada kebetulan."
+    ],
+    [
+     "Bersama belum tentu jahat",
+     "Penggemar dan relawan juga berkoordinasi. Isinya tetap harus dibaca manusia."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "💳 Penipuan kartu",
+     "Akun-akun yang berbagi alamat dan perangkat yang sama."
+    ],
+    [
+     "🧬 Biologi",
+     "Kelompok protein yang bekerja bersama."
+    ],
+    [
+     "🏢 Perusahaan",
+     "Tim yang sebenarnya, dilihat dari pola surel."
+    ],
+    [
+     "🦠 Pelacakan wabah",
+     "Kelompok penularan dari catatan kontak."
+    ],
+    [
+     "🎟️ Calo tiket",
+     "Akun yang membeli tiket di detik yang sama."
+    ],
+    [
+     "📚 Penelitian",
+     "Bidang ilmu yang terbentuk dari saling mengutip."
+    ]
+   ],
+   "lakukan_judul": "Saat melihat serbuan komentar serupa",
+   "lakukan": [
+    "Periksa waktunya. Belasan pesan sama dalam satu menit jarang terjadi secara alami.",
+    "Buka beberapa akunnya dan lihat apakah mereka juga kompak di topik lain.",
+    "Laporkan polanya ke platform, bukan menyerang akun satu per satu.",
+    "Jangan menuduh hanya karena seseorang membagikan tautan yang sama."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Tarik <span class=\"hl\">benang antarakun</span> dengan Python",
+  "sub": "Kita buat seminggu kiriman dari 1.500 akun, menyelipkan dua kelompok terkoordinasi, lalu mencoba menemukannya hanya dari tautan dan waktu.",
+  "rencana": "Kita juga akan sengaja memakai syarat yang salah, supaya terlihat berapa banyak orang biasa yang bisa tertuduh.",
+  "sederhana": "Penelitian sungguhan memeriksa jutaan kiriman dan juga membandingkan teks, gambar, dan tagar. Kita hanya memakai tautan.",
+  "alat": [
+   [
+    "numpy",
+    "kiriman acak"
+   ],
+   [
+    "networkx",
+    "graf dan algoritma Louvain"
+   ],
+   [
+    "matplotlib",
+    "gambar jaringan"
+   ]
+  ],
+  "data": "Kiriman simulasi selama tujuh hari. 1.435 akun biasa berbagi berita populer kapan saja. Dua kelompok berisi 40 dan 25 akun berbagi 12 tautan hampir bersamaan.",
+  "data_singkat": "12.034 kiriman simulasi dari 1.500 akun",
+  "ringkas": "Kumpulkan kiriman per tautan, tarik benang untuk pasangan yang berulang kali serempak, lalu biarkan Louvain menemukan kelompoknya.",
+  "alur": [
+   "kiriman + waktu",
+   "tarik benang",
+   "Louvain",
+   "uji syarat lain"
+  ],
+  "asumsi": [
+   [
+    "Tidak semua anggota ikut setiap kali.",
+    "Setiap anggota ikut dengan peluang 70%."
+   ],
+   [
+    "Jeda dalam kelompok sekitar 20 detik.",
+    "Kelompok yang lebih sabar akan lebih sulit ditemukan."
+   ],
+   [
+    "Popularitas berita tidak merata.",
+    "Beberapa berita dibagikan hampir semua orang."
+   ],
+   [
+    "Kelompok berisi minimal 5 akun.",
+    "Yang lebih kecil diabaikan saat menguji."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat seminggu kiriman",
+    "isi": "<p><code>rng.zipf</code> membuat beberapa berita sangat populer, seperti di dunia nyata. Kelompok terkoordinasi membagikan tautan pesanan dengan jeda beberapa detik.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Ada 12.034 kiriman dan 388 tautan. Dua kelompok kita tersembunyi di dalamnya.</p>",
+    "keluaran": "12034 kiriman, 388 tautan berbeda"
+   },
+   {
+    "tag": "ml",
+    "judul": "Tarik benangnya",
+    "isi": "<p>Kiriman diurutkan menurut waktu per tautan, jadi pasangan yang jedanya terlalu jauh bisa langsung dilewati.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Kalau satu tautan sama sudah cukup, 1.397 akun tersambung. Dengan minimal tiga, tinggal 65 akun. Kebetulan tersaring hanya dengan meminta pengulangan.</p>",
+    "keluaran": "minimal 1 tautan sama: 1397 akun,  3348 garis\nminimal 2 tautan sama:   67 akun,  1076 garis\nminimal 3 tautan sama:   65 akun,  1055 garis"
+   },
+   {
+    "tag": "ml",
+    "judul": "Lingkari kelompoknya",
+    "isi": "<p><code>louvain_communities</code> membagi graf, lalu kita lihat kepadatan tiap kelompok.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Muncul dua kelompok berisi 40 dan 25 akun, persis seperti yang kita selipkan. Kepadatannya 98%.</p>",
+    "keluaran": "Modularitas pembagian ini: 0.41\nKelompok | akun | kepadatan | benar terkoordinasi\n       1 |   40 |       98% | 100%\n       2 |   25 |       98% | 100%"
+   },
+   {
+    "tag": "s",
+    "judul": "Uji syarat yang lain",
+    "isi": "<p>Kita ubah jeda dan minimal tautan, lalu hitung berapa yang benar dan berapa yang tertuduh.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dengan minimal 1 tautan, 1.369 akun ditandai dan hanya 5% yang benar. Dengan jeda 5 detik, 4 akun terkoordinasi lolos. Syarat menentukan siapa yang dituduh.</p>",
+    "keluaran": "Jeda (detik) | minimal | akun ditandai | benar | terkoordinasi yang tertangkap\n          60 |       1 |          1369 |    5% | 100%\n          60 |       3 |            65 |  100% | 100%\n           5 |       3 |            61 |  100% | 94%\n        3600 |       3 |            65 |  100% | 100%\n          60 |       6 |            62 |  100% | 95%"
+   }
+  ],
+  "hasil": "<p>Gambar ini memakai syarat minimal dua tautan, supaya akun biasa yang kebetulan serempak ikut terlihat.</p>\n<ul><li><b>Gumpalan biru dan oranye</b> adalah dua kelompok terkoordinasi. Benangnya begitu rapat sampai terlihat seperti bola.</li><li><b>Dua titik abu-abu</b> adalah akun biasa yang kebetulan dua kali membagikan berita yang sama dalam semenit.</li><li>Di antara kedua bola tidak ada benang. Keduanya dikelola terpisah, dan Louvain membedakannya.</li></ul>",
+  "file": "statville_55_koordinasi.py",
+  "keluaran_penuh": "12034 kiriman, 388 tautan berbeda\nminimal 1 tautan sama: 1397 akun,  3348 garis\nminimal 2 tautan sama:   67 akun,  1076 garis\nminimal 3 tautan sama:   65 akun,  1055 garis\n\nModularitas pembagian ini: 0.41\nKelompok | akun | kepadatan | benar terkoordinasi\n       1 |   40 |       98% | 100%\n       2 |   25 |       98% | 100%\n\nJeda (detik) | minimal | akun ditandai | benar | terkoordinasi yang tertangkap\n          60 |       1 |          1369 |    5% | 100%\n          60 |       3 |            65 |  100% | 100%\n           5 |       3 |            61 |  100% | 94%\n        3600 |       3 |            65 |  100% | 100%\n          60 |       6 |            62 |  100% | 95%",
+  "waktu": "1,7",
+  "grafik": "grafik/grafik_55.png"
+ }
+}
