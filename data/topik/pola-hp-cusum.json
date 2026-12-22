@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 60,
+ "judul": "Bagaimana pola pemakaian HP bisa memberi sinyal awal perubahan suasana hati?",
+ "bidang": "Psikologi klinis",
+ "konsep": "Deteksi titik perubahan dengan CUSUM",
+ "title": "Bagaimana pola pemakaian HP bisa memberi sinyal awal perubahan suasana hati?",
+ "desc": "Kenapa riset kesehatan mental melirik jam tidur dan aktivitas HP? Dijelaskan dengan CUSUM, dan kenapa ini bukan alat diagnosis.",
+ "sumber": "Page, E. S. (1954). Continuous inspection schemes, Biometrika. Saeb, S., dkk. (2015). Mobile phone sensor correlates of depressive symptom severity in daily-life behavior: An exploratory study, Journal of Medical Internet Research. Onnela, J.-P., &amp; Rauch, S. L. (2016). Harnessing smartphone-based digital phenotyping to enhance behavioral and mental health, Neuropsychopharmacology. Data di halaman ini simulasi. Halaman ini bukan alat diagnosis.",
+ "kerja": {
+  "hook": {
+   "h1": "Tidak ada satu malam pun yang aneh. <span class=\"hl\">Tapi sesuatu berubah.</span>",
+   "cerita": "<p>Dina tidur sekitar tujuh jam. Kadang enam, kadang delapan. Suatu bulan, tidurnya sedikit lebih pendek. Senin enam setengah, Selasa lima setengah, Rabu tujuh. Tidak ada malam yang membuatnya khawatir.</p>\n<p>Enam minggu kemudian, temannya berkata, \"Kamu kelihatan lain sejak bulan lalu.\" Bisakah catatan tidur di HP-nya melihat perubahan itu lebih awal?</p>",
+   "hero_svg": "<g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 150 l26 -16 l26 26 l26 -30 l26 20 l26 -12 l26 14 l26 -20 l26 46 l26 -12 l26 24 l26 -20 l26 26 l26 -14 l26 10 l26 -6\"/><path style=\"fill:none\" d=\"M60 320 H500\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M60 320 h200 L480 232\"/><path style=\"fill:none\" stroke-dasharray=\"5 7\" d=\"M262 80 V330\"/></g><text x=\"150\" y=\"95\" class=\"hand\" text-anchor=\"middle\">tidur biasa</text><text x=\"395\" y=\"105\" class=\"hand\" text-anchor=\"middle\">sedikit lebih pendek</text><text x=\"150\" y=\"300\" class=\"hand sm\" text-anchor=\"middle\">tabungan kecil</text><text x=\"420\" y=\"225\" class=\"hand sm acc-t\" text-anchor=\"middle\">menumpuk</text>",
+   "hero_alt": "Sketsa: grafik jam tidur yang turun sedikit, dan garis tabungan yang mulai naik setelahnya",
+   "stats": [
+    [
+     "5 hari",
+     "Keterlambatan yang khas sejak pola berubah sampai CUSUM memberi tanda, di simulasi.",
+     "Simulasi StatVille"
+    ],
+    [
+     "28 orang",
+     "Peserta yang datanya cukup untuk dianalisis dalam satu studi awal tentang HP dan gejala depresi. Masih kecil.",
+     "Saeb dkk., 2015"
+    ],
+    [
+     "1954",
+     "Tahun E. S. Page menerbitkan CUSUM, awalnya untuk mengawasi mutu produksi pabrik.",
+     "Page, Biometrika, 1954"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana melihat perubahan yang kecil tapi menetap?",
+   "lead": "Satu malam yang buruk tidak berarti apa-apa. Sepuluh malam yang sedikit kurang mungkin berarti sesuatu.",
+   "isi": "<h3>Keran yang menetes</h3>\n<p>Satu tetes air tidak terlihat di lantai. Tetapi taruh ember di bawahnya. Besok pagi embernya berisi, dan kamu tahu kerannya bocor.</p>\n<p>Peneliti kesehatan mental tertarik pada kebiasaan yang tercatat HP, seperti jam tidur dan seberapa sering seseorang keluar rumah. Idenya bukan membaca isi pesan, melainkan melihat apakah <b>pola seseorang berubah dari kebiasaannya sendiri</b>.</p>\n<p class=\"note\">Halaman ini menjelaskan metodenya. Pola tidur bisa berubah karena ujian, bayi baru, atau sahur. Perubahan pola bukan diagnosis.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang dimaksud biasa untuk seseorang?",
+     "t1"
+    ],
+    [
+     "Bagaimana penyimpangan kecil ditabung?",
+     "t2"
+    ],
+    [
+     "Kapan alarmnya berbunyi?",
+     "t3"
+    ],
+    [
+     "Bagaimana kalau alarmnya salah?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Celengan untuk malam-malam yang kurang",
+   "lead": "Bayangkan sebuah celengan. Setiap malam yang lebih pendek dari biasanya menambah isinya. Malam yang normal menguranginya.",
+   "langkah": [
+    {
+     "judul": "Kenali dulu kebiasaannya",
+     "label": "Patokan pribadi",
+     "isi": "<p>Dina tidur rata-rata 7 jam, dan naik turunnya sekitar 0,8 jam. Itu miliknya sendiri. Bagi orang lain, 6 jam mungkin sudah biasa.</p>\n<p>Jadi langkah pertama adalah mencatat sebulan tanpa menilai apa-apa. Setiap malam sesudahnya dibandingkan dengan <b>Dina yang biasa</b>, bukan dengan orang lain.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Tabung kekurangannya",
+     "label": "Cara menumpuk",
+     "isi": "<p>Malam ini Dina tidur 5,8 jam. Kurang 1,2 jam dari biasanya, atau 1,5 kali naik turun yang wajar.</p>\n<p>Sebelum masuk celengan, potong dulu 0,5 sebagai <b>kelonggaran</b>, karena malam yang sedikit kurang itu biasa. Sisanya, 1, masuk celengan.</p>\n<p>Besoknya ia tidur 7 jam. Tidak ada kekurangan, dan kelonggaran 0,5 dipotong dari isi celengan. Tinggal 0,5.</p>",
+     "tanya": [
+      "bisakah isinya menjadi minus?",
+      "Tidak. Paling rendah nol. Sebulan tidur nyenyak tidak boleh menutupi masalah yang baru mulai minggu ini."
+     ]
+    },
+    {
+     "judul": "Penuh berarti lihat lagi",
+     "label": "Alarmnya",
+     "isi": "<p>Selama tidurnya biasa, celengan hampir selalu kosong: diisi sedikit, lalu dipotong lagi. Kalau rata-ratanya benar-benar turun, isinya bertambah hampir setiap malam.</p>\n<p>Pasang garis di angka 5. Begitu terlewati, ada tanda. Di simulasi, perubahan satu jam terlihat setelah sekitar <b>5 hari</b>, padahal tidak ada satu malam pun yang tampak luar biasa.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Alarm bukan jawaban",
+     "label": "Batas dan etika",
+     "isi": "<p>Garis yang rendah cepat memberi tanda, tetapi sering salah. Garis yang tinggi jarang salah, tetapi terlambat. Untuk kesehatan mental, kedua kesalahan itu ada akibatnya: khawatir tanpa alasan, atau merasa baik-baik saja padahal tidak.</p>\n<p>Lalu ada pertanyaan yang tidak bisa dijawab matematika. Siapa yang boleh melihat datanya? Apakah orangnya setuju? Data kesehatan termasuk data pribadi yang bersifat spesifik dalam UU Pelindungan Data Pribadi di Indonesia.</p>",
+     "tanya": [
+      "jadi alarmnya untuk apa?",
+      "Untuk memulai percakapan: \"belakangan ini tidurmu berbeda, kamu baik-baik saja?\" Yang menilai tetap orangnya sendiri dan tenaga profesional."
+     ]
+    }
+   ],
+   "perlu": "<p>Membandingkan satu malam dengan batas hanya menangkap malam yang ekstrem. Merata-ratakan sebulan membuat tanda muncul sangat terlambat. CUSUM berada di antaranya: ia mengingat kekurangan kecil, tetapi melupakannya kalau keadaan kembali biasa.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Celengan tadi bernama CUSUM, singkatan dari cumulative sum atau jumlah kumulatif.",
+   "istilah": [
+    [
+     "Kebiasaan seseorang",
+     "rata-rata awal",
+     "μ₀"
+    ],
+    [
+     "Naik turun yang wajar",
+     "simpangan baku",
+     "σ (sigma)"
+    ],
+    [
+     "Kekurangan malam ini",
+     "skor baku",
+     "z<sub>t</sub>"
+    ],
+    [
+     "Potongan setiap malam",
+     "kelonggaran",
+     "k"
+    ],
+    [
+     "Isi celengan",
+     "statistik CUSUM",
+     "S<sub>t</sub>"
+    ],
+    [
+     "Garis alarm",
+     "batas keputusan",
+     "h"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Isi celengan selama delapan malam",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 195 H600\"/><rect x=\"85\" y=\"195\" width=\"40\" height=\"1\"/><rect x=\"150\" y=\"185\" width=\"40\" height=\"10\"/><rect x=\"215\" y=\"195\" width=\"40\" height=\"1\"/><rect x=\"280\" y=\"172\" width=\"40\" height=\"23\"/><rect x=\"345\" y=\"140\" width=\"40\" height=\"55\"/><rect x=\"410\" y=\"122\" width=\"40\" height=\"73\"/></g><g class=\"acc\"><rect x=\"475\" y=\"86\" width=\"40\" height=\"109\"/><rect x=\"540\" y=\"52\" width=\"40\" height=\"143\"/><path style=\"fill:none\" stroke-dasharray=\"6 6\" d=\"M60 95 H600\"/></g><text x=\"66\" y=\"86\" class=\"hand sm acc-t\">garis alarm (h)</text><text x=\"170\" y=\"222\" class=\"hand sm\" text-anchor=\"middle\">malam biasa</text><text x=\"430\" y=\"222\" class=\"hand sm\" text-anchor=\"middle\">sedikit kurang, berturut-turut</text></svg>",
+     "ket": "Tidak ada malam yang luar biasa. Yang luar biasa adalah urutannya."
+    }
+   ],
+   "rumus": [
+    [
+     "Ukur kekurangannya",
+     "\\[ z_t = \\frac{\\mu_0 - x_t}{\\sigma} \\qquad \\frac{7 - 5{,}8}{0{,}8} = 1{,}5 \\]",
+     "<p>Kekurangan jam tidur dibagi naik turun yang wajar bagi orang itu. Nilai 0 berarti persis seperti biasa. Kalau tidurnya lebih lama dari biasa, nilainya negatif.</p>"
+    ],
+    [
+     "Masukkan ke celengan",
+     "\\[ S_t = \\max\\big(0,\\; S_{t-1} + z_t - k\\big) \\]",
+     "<p>Dengan k = 0,5: celengan kosong ditambah 1,5 − 0,5 menjadi <b>1</b>. Malam berikutnya z = 0, sehingga 1 + 0 − 0,5 = <b>0,5</b>. Fungsi max menjaga agar tidak turun di bawah nol.</p>"
+    ],
+    [
+     "Berapa lama sampai alarm",
+     "\\[ \\text{keterlambatan} \\approx \\frac{h}{\\delta - k} = \\frac{5}{1{,}25 - 0{,}5} \\approx 7 \\]",
+     "<p>δ (delta) adalah besar perubahan dalam satuan σ: tidur berkurang 1 jam berarti 1/0,8 = 1,25. Setiap malam isinya bertambah rata-rata 0,75. Perkiraan kasar ini memberi 7 malam. Di simulasi nilai tengahnya 5 hari setelah hari ke-70, karena celengan sering sudah berisi sedikit dan ada malam yang kebetulan jauh lebih pendek.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Kebiasaan awalnya memang normal.",
+     "Kalau sebulan pertama sudah tidak biasa, patokannya ikut keliru."
+    ],
+    [
+     "Naik turun harian tidak berhubungan.",
+     "Kenyataannya kurang tidur semalam sering dibayar malam berikutnya."
+    ],
+    [
+     "Satu ukuran mewakili keadaan.",
+     "Suasana hati jauh lebih luas daripada jam tidur."
+    ],
+    [
+     "Perubahan pola punya banyak sebab.",
+     "Pekerjaan, perjalanan, ibadah, atau HP yang ditinggal di meja."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Pasang garis alarmnya",
+   "lead": "Titik abu-abu adalah jam tidur setiap malam. Garis biru adalah isi celengan. Pola tidurnya berubah tepat di hari ke-70. Persentase di bawahnya dihitung dari 500 orang simulasi.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"400\" aria-label=\"Lama tidur harian dan nilai CUSUM\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Tidur berkurang mulai hari ke-70 <output id=\"dO\"></output><input type=\"range\" id=\"d\" min=\"0\" max=\"30\" value=\"10\" step=\"1\"></label><label>Kelonggaran (k) <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"0\" max=\"15\" value=\"5\" step=\"1\"></label><label>Batas alarm (h) <output id=\"hO\"></output><input type=\"range\" id=\"h\" min=\"1\" max=\"12\" value=\"5\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Coba orang lain</button></div></div></div>",
+   "coba": [
+    [
+     "Lihat titik-titik abu-abu saja. Tutup bagian bawah gambar dengan tangan.",
+     "Bisakah kamu menunjuk hari perubahannya?",
+     "<p>Sulit, karena titiknya tetap menyebar seperti biasa. Garis biru menunjukkannya di hari ke-79.</p>\n<p><b>Artinya:</b> yang berubah adalah rata-ratanya, dan mata kita buruk dalam merasakan rata-rata.</p>"
+    ],
+    [
+     "Tekan \"Coba orang lain\" sekali.",
+     "Apakah alarmnya selalu benar?",
+     "<p>Tidak. Orang kedua mendapat alarm di hari ke-9, padahal polanya belum berubah. Sekitar 7% orang mengalaminya.</p>\n<p><b>Artinya:</b> alarm palsu tidak bisa dihilangkan, hanya bisa dijarangkan.</p>"
+    ],
+    [
+     "Turunkan batas alarm dari 5 ke 3, lalu naikkan ke 8.",
+     "Berapa harga untuk alarm yang cepat?",
+     "<p>Dengan batas 3 keterlambatannya 3 hari, tetapi 49% orang mendapat alarm palsu. Dengan batas 8 alarm palsunya 1%, tetapi terlambat 9 hari.</p>\n<p><b>Artinya:</b> tidak ada batas yang benar. Ada batas yang sesuai dengan akibat dari setiap kesalahan.</p>"
+    ],
+    [
+     "Kembalikan batas ke 5. Kecilkan perubahannya menjadi 0,3 jam.",
+     "Seberapa cepat perubahan 20 menit bisa terlihat?",
+     "<p>Keterlambatannya menjadi sekitar 24 hari, dan pada banyak orang tidak bisa dibedakan dari alarm palsu.</p>\n<p><b>Artinya:</b> perubahan yang lebih kecil daripada kelonggaran hampir tidak terlihat oleh metode ini.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke Dina. CUSUM bisa memberi tanda pada minggu pertama, bukan minggu keenam. Tetapi ia tidak tahu apakah Dina sedang sedih, sibuk, atau punya anak kucing baru. Yang tahu hanya Dina, kalau ada yang bertanya.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Patokannya diri sendiri",
+     "Bandingkan dengan kebiasaan orang itu, bukan rata-rata semua orang."
+    ],
+    [
+     "Tabung penyimpangan kecil",
+     "Yang berulang menumpuk, yang kebetulan terhapus."
+    ],
+    [
+     "Cepat dan tepat saling tarik",
+     "Batas rendah sering salah, batas tinggi terlambat."
+    ],
+    [
+     "Tanda, bukan diagnosis",
+     "Hasilnya mengajak bertanya, bukan menyimpulkan."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏭 Pabrik",
+     "Mesin yang mulai menyimpang sedikit."
+    ],
+    [
+     "🦠 Kesehatan masyarakat",
+     "Kenaikan kasus penyakit yang belum terlihat jelas."
+    ],
+    [
+     "🖥️ Server",
+     "Waktu muat yang pelan-pelan melambat."
+    ],
+    [
+     "💧 Pipa air",
+     "Kebocoran kecil dari catatan meteran."
+    ],
+    [
+     "🏃 Olahraga",
+     "Detak jantung istirahat yang naik karena kelelahan."
+    ],
+    [
+     "📉 Penjualan",
+     "Pelanggan yang mulai jarang datang."
+    ]
+   ],
+   "lakukan_judul": "Memakai catatan HP dengan bijak",
+   "lakukan": [
+    "Pakai catatan tidur untuk mengenal kebiasaanmu, bukan untuk menghakimi satu malam.",
+    "Kalau kamu sedih atau kehilangan minat hampir setiap hari selama dua minggu, hubungi psikolog, puskesmas, atau dokter, apa pun kata aplikasinya.",
+    "Kalau ada pikiran menyakiti diri, segera hubungi orang yang kamu percaya, atau layanan Kementerian Kesehatan lewat telepon 119 ekstensi 8 dan healing119.id.",
+    "Baca izin data aplikasi kesehatan sebelum menyetujuinya."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Temukan <span class=\"hl\">hari perubahannya</span> dengan Python",
+  "sub": "Kita buat 120 malam catatan tidur dengan perubahan kecil di hari ke-70, lalu melihat apakah CUSUM bisa menemukannya.",
+  "rencana": "Setelah itu kita ulangi pada 2.000 orang untuk menghitung seberapa sering metodenya salah. Bagian ini sama pentingnya dengan menemukan perubahannya.",
+  "sederhana": "Penelitian sungguhan memakai banyak ukuran sekaligus dan persetujuan peserta. Kode ini untuk belajar, bukan untuk menilai kesehatan siapa pun.",
+  "alat": [
+   [
+    "numpy",
+    "catatan tidur dan CUSUM"
+   ],
+   [
+    "matplotlib",
+    "grafik tidur dan isi celengan"
+   ]
+  ],
+  "data": "Catatan tidur simulasi selama 120 malam. Rata-ratanya 7 jam dengan naik turun 0,8 jam, lalu turun satu jam mulai hari ke-70.",
+  "data_singkat": "120 malam catatan tidur simulasi",
+  "ringkas": "Kenali kebiasaan dari 30 hari pertama, tabung penyimpangan, beri tanda saat melewati batas, lalu ukur alarm palsunya.",
+  "alur": [
+   "120 malam",
+   "patokan 30 hari",
+   "CUSUM",
+   "alarm palsu"
+  ],
+  "asumsi": [
+   [
+    "30 hari pertama normal.",
+    "Dipakai sebagai patokan pribadi."
+   ],
+   [
+    "Perubahannya mendadak dan menetap.",
+    "Kenyataannya sering pelan-pelan."
+   ],
+   [
+    "Hanya kekurangan tidur yang dipantau.",
+    "Tidur berlebihan perlu celengan kedua."
+   ],
+   [
+    "Di uji terakhir patokannya diketahui persis.",
+    "Dengan patokan yang ditaksir, alarm palsu bisa lebih sering."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat catatan tidurnya",
+    "isi": "<p><code>rng.normal</code> memberi naik turun harian. Mulai hari ke-70 semua angkanya dikurangi satu jam.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Sebelum hari ke-70 rata-ratanya 7,07 jam, sesudahnya 6,13 jam. Tetapi dari deretan 20 malam saja, batasnya sulit ditunjuk.</p>",
+    "keluaran": "Hari 60-79: 7.1 6.7 7.0 6.0 6.6 6.8 8.2 6.2 7.4 7.2 5.7 5.3 6.6 5.7 7.0 7.4 4.9 6.1 5.6 4.7\nRata-rata sebelum hari 70: 7.07 jam | sesudahnya: 6.13 jam"
+   },
+   {
+    "tag": "s",
+    "judul": "Kenali kebiasaannya",
+    "isi": "<p>Rata-rata dan simpangan baku dihitung hanya dari 30 malam pertama.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Mencari malam yang ekstrem menemukan hari ke-42, padahal belum ada perubahan. Hari ke-70 sendiri tidak masuk daftar.</p>",
+    "keluaran": "Kebiasaan: 7.16 jam, naik turun 0.82 jam\nHari dengan tidur 2 simpangan lebih pendek: [42, 71, 76, 79, 80, 87, 88, 90, 91, 96, 108, 113, 117]"
+   },
+   {
+    "tag": "ml",
+    "judul": "Jalankan CUSUM",
+    "isi": "<p>Satu baris <code>max(0, s + x - k)</code> mengerjakan semuanya: menabung, memotong, dan menjaga agar tidak minus.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Celengan hampir kosong di hari ke-69, lalu naik. Batas 5 terlewati di hari ke-76, enam hari setelah perubahan.</p>",
+    "keluaran": "Tabungan hari 68-80: 0.1 0.0 1.3 3.1 3.3 4.5 4.2 3.4 5.7 6.4 7.8 10.2 12.2\nMelewati batas 5 pada hari ke-76"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung seberapa sering salah",
+    "isi": "<p>Kita ulangi pada 2.000 orang untuk tiga batas yang berbeda.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Batas 5 memberi alarm palsu pada 6% orang dan terlambat 5 hari. Batas 3 lebih cepat dua hari, tetapi 43% alarmnya palsu.</p>",
+    "keluaran": "Batas h | alarm palsu sebelum hari 70 | tertangkap | keterlambatan (hari, nilai tengah)\n      3 |                         43% |        57% | 3\n      5 |                          6% |        94% | 5\n      8 |                          0% |       100% | 9"
+   }
+  ],
+  "hasil": "<p>Bagian atas adalah jam tidur, bagian bawah adalah isi celengan. Garis titik-titik menandai hari ke-70.</p>\n<ul><li><b>Sebelum hari ke-70</b>, celengan berkali-kali terisi sedikit lalu kosong lagi. Itulah yang dimaksud dengan biasa.</li><li><b>Sesudahnya</b>, garis biru naik terus dan melewati garis oranye.</li><li><b>Kemiringannya</b> menunjukkan besar perubahan. Kalau tidurnya kembali normal, garis itu akan turun lagi.</li></ul>",
+  "file": "statville_60_cusum.py",
+  "keluaran_penuh": "Hari 60-79: 7.1 6.7 7.0 6.0 6.6 6.8 8.2 6.2 7.4 7.2 5.7 5.3 6.6 5.7 7.0 7.4 4.9 6.1 5.6 4.7\nRata-rata sebelum hari 70: 7.07 jam | sesudahnya: 6.13 jam\n\nKebiasaan: 7.16 jam, naik turun 0.82 jam\nHari dengan tidur 2 simpangan lebih pendek: [42, 71, 76, 79, 80, 87, 88, 90, 91, 96, 108, 113, 117]\n\nTabungan hari 68-80: 0.1 0.0 1.3 3.1 3.3 4.5 4.2 3.4 5.7 6.4 7.8 10.2 12.2\nMelewati batas 5 pada hari ke-76\n\nBatas h | alarm palsu sebelum hari 70 | tertangkap | keterlambatan (hari, nilai tengah)\n      3 |                         43% |        57% | 3\n      5 |                          6% |        94% | 5\n      8 |                          0% |       100% | 9",
+  "waktu": "1,2",
+  "grafik": "grafik/grafik_60.png"
+ }
+}

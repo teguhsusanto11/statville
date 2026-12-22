@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 65,
+ "judul": "Bagaimana ketimpangan ekonomi diukur dengan satu angka?",
+ "bidang": "Ekonomi pembangunan",
+ "konsep": "Kurva Lorenz dan rasio Gini",
+ "title": "Bagaimana ketimpangan ekonomi diukur dengan satu angka?",
+ "desc": "Apa arti rasio Gini 0,368? Dijelaskan dengan mengurutkan keluarga dari yang termiskin dan melihat seberapa melengkung garisnya.",
+ "sumber": "Badan Pusat Statistik (2026). Tingkat Ketimpangan Pengeluaran Penduduk Indonesia Maret 2026. Lorenz, M. O. (1905). Methods of measuring the concentration of wealth. Gini, C. (1912). Variabilità e mutabilità. Atkinson, A. B. (1970). On the measurement of inequality, Journal of Economic Theory. Keluarga dan kebijakan di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Rasio Gini naik jadi 0,368. <span class=\"hl\">Itu kabar baik atau buruk?</span>",
+   "cerita": "<p>Berita ekonomi menyebut rasio Gini Indonesia 0,368 pada Maret 2026, naik dari 0,363 enam bulan sebelumnya. Pembawa beritanya terlihat serius. Kamu mengangguk, walaupun tidak yakin apa yang naik.</p>\n<p>Angka itu mencoba merangkum pengeluaran ratusan juta orang. Bagaimana caranya, dan apa yang hilang saat semuanya dipadatkan menjadi satu angka?</p>",
+   "hero_svg": "<g class=\"ink\"><circle cx=\"280\" cy=\"200\" r=\"120\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M280 200 L280 80 M280 200 L317 86 M280 200 L377 129 M280 200 L394 237\"/></g><g class=\"acc\"><path d=\"M280 200 L394 237 A120 120 0 1 1 280 80 Z\"/></g><text x=\"215\" y=\"235\" class=\"hand acc-t\" text-anchor=\"middle\">keluarga ke-5</text><text x=\"215\" y=\"263\" class=\"hand acc-t\" text-anchor=\"middle\">separuh</text><text x=\"310\" y=\"64\" class=\"hand sm\">keluarga 1</text><text x=\"368\" y=\"104\" class=\"hand sm\">keluarga 2</text><text x=\"412\" y=\"180\" class=\"hand sm\">keluarga 3</text><text x=\"408\" y=\"250\" class=\"hand sm\">dan 4</text>",
+   "hero_alt": "Sketsa: satu kue pendapatan yang dibagi untuk lima keluarga, satu keluarga mendapat separuh",
+   "stats": [
+    [
+     "0,368",
+     "Rasio Gini Indonesia Maret 2026, dihitung BPS dari pengeluaran penduduk.",
+     "BPS, Agustus 2026"
+    ],
+    [
+     "0 sampai 1",
+     "0 berarti semua sama. Mendekati 1 berarti hampir semuanya milik satu pihak.",
+     "Corrado Gini, 1912"
+    ],
+    [
+     "50%",
+     "Porsi keluarga terkaya di contoh lima keluarga, dengan rasio Gini 0,40.",
+     "Hitungan StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apa yang tidak terlihat dari rata-rata?",
+   "lead": "Penghasilan rata-rata bisa naik sementara sebagian besar orang tidak merasakan apa-apa.",
+   "isi": "<h3>Satu orang masuk ke warung</h3>\n<p>Sepuluh orang di warung masing-masing berpenghasilan 4 juta. Rata-ratanya 4 juta. Lalu masuk seorang pengusaha berpenghasilan 400 juta. Rata-ratanya melonjak menjadi 40 juta.</p>\n<p>Tidak ada yang bertambah kaya di warung itu. Rata-rata hanya membagi jumlahnya, dan tidak peduli siapa yang memegang uangnya. Kita butuh angka kedua yang menjawab: <b>seberapa rata pembagiannya?</b></p>",
+   "pertanyaan": [
+    [
+     "Bagaimana menggambar pembagian?",
+     "t1"
+    ],
+    [
+     "Bagaimana gambar itu menjadi satu angka?",
+     "t2"
+    ],
+    [
+     "Apa yang menurunkan angkanya?",
+     "t3"
+    ],
+    [
+     "Apa yang tidak diceritakan Gini?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Lima keluarga dan satu kue",
+   "lead": "Penghasilan mereka 1, 2, 3, 4, dan 10 juta rupiah sebulan. Kalau dijumlahkan, 20 juta.",
+   "langkah": [
+    {
+     "judul": "Urutkan, lalu jumlahkan pelan-pelan",
+     "label": "Kurva Lorenz",
+     "isi": "<p>Mulai dari yang termiskin. Keluarga pertama memegang 1 dari 20 juta, yaitu 5%. Dua keluarga termiskin memegang 3 juta, 15%. Tiga keluarga 30%. Empat keluarga 50%. Semuanya 100%.</p>\n<p>Setiap angka itu menjadi satu titik. Kalau pembagiannya rata, keluarga pertama memegang 20%, dua keluarga 40%, dan seterusnya. Titiknya membentuk <b>garis lurus</b>. Karena tidak rata, garisnya melendut ke bawah.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Ukur seberapa jauh melendutnya",
+     "label": "Rasio Gini",
+     "isi": "<p>Bayangkan tali yang tergantung di bawah garis lurus. Makin timpang, makin dalam lendutannya.</p>\n<p>Rasio Gini adalah luas lendutan itu dibagi luas seluruh segitiga di bawah garis lurus. Untuk lima keluarga ini hasilnya <b>0,40</b>. Kalau semua sama, tidak ada lendutan, jadi 0.</p>",
+     "tanya": [
+      "0,40 itu artinya 40% orang miskin?",
+      "Bukan. Gini tidak menghitung orang miskin sama sekali. Ia hanya mengukur seberapa tidak rata pembagiannya, baik di antara orang kaya maupun orang miskin."
+     ]
+    },
+    {
+     "judul": "Ke mana uangnya diarahkan",
+     "label": "Kebijakan",
+     "isi": "<p>Ada anggaran yang sama besar. Kalau dibagi ke semua orang, Gini di simulasi turun dari 0,368 menjadi 0,359. Kalau diberikan hanya kepada 20% termiskin, turun menjadi 0,341.</p>\n<p>Uangnya sama, penerimanya berbeda. Tetapi bantuan terarah perlu data yang tepat tentang siapa yang membutuhkan, dan di lapangan itu tidak mudah.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Yang hilang saat dipadatkan",
+     "label": "Batas satu angka",
+     "isi": "<p>Daerah A: separuh warganya berpenghasilan 1 juta, separuh lagi 3 juta. Daerah B: tiga perempat berpenghasilan 1 juta, seperempat 3 juta. Gini keduanya <b>sama persis, 0,25</b>, padahal ceritanya berbeda.</p>\n<p>Gini juga tidak tahu seberapa kaya negerinya. Semua orang sama-sama lapar menghasilkan Gini 0.</p>",
+     "tanya": [
+      "kenapa angka Indonesia terlihat tidak terlalu tinggi?",
+      "BPS menghitungnya dari pengeluaran, bukan pendapatan. Orang kaya menabung sebagian uangnya, jadi pengeluaran biasanya lebih rata. Orang yang sangat kaya juga sulit terjaring survei. Karena itu, jangan membandingkan Gini dari dua cara hitung yang berbeda."
+     ]
+    }
+   ],
+   "perlu": "<p>Daftar penghasilan jutaan orang tidak bisa dibaca siapa pun. Kurva Lorenz mengubahnya menjadi satu gambar, dan Gini mengubah gambar itu menjadi satu angka yang bisa dibandingkan dari tahun ke tahun, selama kita ingat apa yang dibuang di setiap langkah.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Garis yang melendut bernama kurva Lorenz. Angka lendutannya bernama rasio Gini.",
+   "istilah": [
+    [
+     "Mulai dari yang termiskin",
+     "data terurut",
+     "x₁ ≤ x₂ ≤ …"
+    ],
+    [
+     "Porsi yang dipegang i keluarga termiskin",
+     "kurva Lorenz",
+     "L<sub>i</sub>"
+    ],
+    [
+     "Semua dapat sama",
+     "garis pemerataan",
+     "–"
+    ],
+    [
+     "Lendutan dibagi segitiga",
+     "rasio Gini",
+     "G"
+    ],
+    [
+     "Banyak keluarga",
+     "–",
+     "n"
+    ],
+    [
+     "Porsi 40% terbawah",
+     "ukuran Bank Dunia",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Kurva Lorenz lima keluarga",
+     "html": "<svg viewBox=\"0 0 640 300\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M190 40 V250 H410 M190 250 L400 40\" /><path style=\"fill:none\" d=\"M232 250 v6 M274 250 v6 M316 250 v6 M358 250 v6 M400 250 v6\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M190 250 L232 239.5 L274 218.5 L316 187 L358 145 L400 40\"/><circle cx=\"232\" cy=\"239.5\" r=\"5\"/><circle cx=\"274\" cy=\"218.5\" r=\"5\"/><circle cx=\"316\" cy=\"187\" r=\"5\"/><circle cx=\"358\" cy=\"145\" r=\"5\"/></g><text x=\"282\" y=\"118\" class=\"hand sm\" text-anchor=\"middle\" transform=\"rotate(-45 282 118)\">kalau semua sama</text><text x=\"370\" y=\"162\" class=\"hand sm acc-t\">4 keluarga pegang 50%</text><text x=\"288\" y=\"234\" class=\"hand sm acc-t\">2 keluarga pegang 15%</text><text x=\"180\" y=\"52\" class=\"hand sm\" text-anchor=\"end\">100%</text><text x=\"180\" y=\"256\" class=\"hand sm\" text-anchor=\"end\">0%</text><text x=\"300\" y=\"282\" class=\"hand sm\" text-anchor=\"middle\">dari keluarga termiskin ke terkaya</text></svg>",
+     "ket": "Luas antara garis lurus dan garis biru adalah lendutannya."
+    }
+   ],
+   "rumus": [
+    [
+     "Titik-titik kurva Lorenz",
+     "\\[ L_i = \\frac{x_1 + x_2 + \\dots + x_i}{x_1 + \\dots + x_n} \\qquad L_2 = \\frac{1+2}{20} = 0{,}15 \\]",
+     "<p>Untuk 1, 2, 3, 4, dan 10 juta: L = 0,05; 0,15; 0,30; 0,50; 1. Titik awalnya L₀ = 0, karena nol keluarga memegang nol rupiah.</p>"
+    ],
+    [
+     "Luas di bawah kurva",
+     "\\[ B = \\sum_{i=1}^{n} \\frac{1}{n}\\cdot\\frac{L_i + L_{i-1}}{2} = \\frac{0{,}05+0{,}20+0{,}45+0{,}80+1{,}50}{5 \\times 2} = 0{,}30 \\]",
+     "<p>Di antara dua titik terbentuk trapesium selebar 1/5. Tingginya rata-rata dari dua sisi. Lima trapesium dijumlahkan menghasilkan 0,30.</p>"
+    ],
+    [
+     "Rasio Gini",
+     "\\[ G = \\frac{0{,}5 - B}{0{,}5} = 1 - 2B = 1 - 0{,}60 = 0{,}40 \\]",
+     "<p>Luas segitiga di bawah garis lurus adalah 0,5. Lendutannya 0,5 − 0,30 = 0,20. Dibagi 0,5 menjadi <b>0,40</b>. Kalau satu dari lima keluarga memegang semuanya, hasilnya 0,80. Baru mendekati 1 kalau keluarganya sangat banyak.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Yang dihitung pengeluaran atau pendapatan.",
+     "Keduanya memberi angka berbeda, jadi harus disebut."
+    ],
+    [
+     "Semua orang terjaring survei.",
+     "Orang yang sangat kaya sering tidak bersedia diwawancara, sehingga Gini cenderung terlalu rendah."
+    ],
+    [
+     "Harga dianggap sama di mana-mana.",
+     "Satu juta di kota besar dan di desa tidak membeli barang yang sama banyak."
+    ],
+    [
+     "Angka yang sama bisa dari cerita berbeda.",
+     "Karena itu BPS dan Bank Dunia juga melihat porsi 40% terbawah."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Bagi sendiri kuenya",
+   "lead": "Geser penghasilan lima keluarga dan lihat kurvanya melengkung atau lurus. Bantuan ditambahkan kepada keluarga termiskin.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"400\" aria-label=\"Kurva Lorenz lima keluarga\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Keluarga 1 <output id=\"k0O\"></output><input type=\"range\" id=\"k0\" min=\"0\" max=\"30\" value=\"1\" step=\"1\"></label><label>Keluarga 2 <output id=\"k1O\"></output><input type=\"range\" id=\"k1\" min=\"0\" max=\"30\" value=\"2\" step=\"1\"></label><label>Keluarga 3 <output id=\"k2O\"></output><input type=\"range\" id=\"k2\" min=\"0\" max=\"30\" value=\"3\" step=\"1\"></label><label>Keluarga 4 <output id=\"k3O\"></output><input type=\"range\" id=\"k3\" min=\"0\" max=\"30\" value=\"4\" step=\"1\"></label><label>Keluarga 5 <output id=\"k4O\"></output><input type=\"range\" id=\"k4\" min=\"0\" max=\"30\" value=\"10\" step=\"1\"></label><label>Bantuan untuk keluarga termiskin <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"0\" max=\"5\" value=\"0\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Samakan semua keluarga di 4 juta.",
+     "Berapa Gini-nya, dan bagaimana bentuk garisnya?",
+     "<p>0,00, dan garisnya lurus.</p>\n<p><b>Artinya:</b> sekarang coba semuanya 1 juta. Gini-nya tetap 0. Pemerataan tidak sama dengan kemakmuran.</p>"
+    ],
+    [
+     "Kembali ke 1, 2, 3, 4, 10. Naikkan yang terkaya menjadi 30 juta.",
+     "Keempat keluarga lain tidak kehilangan apa-apa. Apakah angkanya berubah?",
+     "<p>Naik dari 0,40 menjadi 0,60, dan porsi 40% terbawah turun dari 15% menjadi 8%.</p>\n<p><b>Artinya:</b> Gini mengukur jarak, bukan apakah orang miskin bertambah miskin.</p>"
+    ],
+    [
+     "Kembalikan ke 10, lalu beri bantuan 2 juta untuk yang termiskin.",
+     "Seberapa kuat bantuan sebesar itu?",
+     "<p>Gini turun dari 0,40 menjadi 0,31, dan porsi 40% terbawah naik menjadi 23%.</p>\n<p><b>Artinya:</b> uang yang sama terasa jauh lebih besar di dasar kurva daripada di puncaknya.</p>"
+    ],
+    [
+     "Hapus bantuannya, lalu turunkan yang terkaya dari 10 menjadi 4 juta.",
+     "Bagaimana kalau hanya puncaknya yang diturunkan?",
+     "<p>Gini turun menjadi 0,23. Tetapi keluarga termiskin tetap berpenghasilan 1 juta.</p>\n<p><b>Artinya:</b> ada beberapa jalan menuju angka yang lebih rendah, dan akibatnya untuk orang miskin tidak sama.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke berita tadi. Naik dari 0,363 ke 0,368 berarti pembagiannya sedikit lebih timpang menurut survei. Untuk tahu apakah itu buruk, lihat juga apa yang terjadi pada porsi 40% terbawah dan pada garis kemiskinannya. Satu angka memulai pertanyaan, bukan menutupnya.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Urutkan dari yang termiskin",
+     "Lalu lihat berapa porsi yang mereka pegang."
+    ],
+    [
+     "Gini mengukur lendutan",
+     "0 berarti rata, mendekati 1 berarti sangat timpang."
+    ],
+    [
+     "Bukan ukuran kemiskinan",
+     "Semua sama miskin menghasilkan Gini 0."
+    ],
+    [
+     "Selalu baca dengan angka lain",
+     "Porsi 40% terbawah, garis kemiskinan, dan cara menghitungnya."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🎵 Musik digital",
+     "Seberapa timpang pemutaran lagu antarmusisi."
+    ],
+    [
+     "🏥 Kesehatan",
+     "Pembagian dokter antardaerah."
+    ],
+    [
+     "🌳 Ekologi",
+     "Seberapa merata ukuran pohon di hutan."
+    ],
+    [
+     "💳 Kredit",
+     "Gini juga dipakai untuk menilai model skor kredit."
+    ],
+    [
+     "🌲 Decision tree",
+     "Gini impurity memakai nama yang sama, tetapi rumusnya berbeda."
+    ],
+    [
+     "📺 Kreator",
+     "Pembagian penonton antar kanal."
+    ]
+   ],
+   "lakukan_judul": "Membaca berita ketimpangan",
+   "lakukan": [
+    "Tanyakan apakah Gini-nya dihitung dari pengeluaran, pendapatan, atau kekayaan.",
+    "Bandingkan dengan tahun lain dari lembaga yang sama.",
+    "Cari porsi 40% penduduk terbawah.",
+    "Ingat bahwa perubahan 0,005 bisa berasal dari sampel surveinya juga."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Hitung <span class=\"hl\">rasio Gini</span> dengan Python",
+  "sub": "Kita tulis kurva Lorenz dan rasio Gini dalam dua baris, mencobanya pada lima keluarga, lalu menguji kebijakan pada 10.000 rumah tangga.",
+  "rencana": "Dengan contoh lima keluarga, kamu bisa memeriksa hasil kode memakai kertas dan pensil.",
+  "sederhana": "Penghasilan rumah tangganya simulasi. Sebarannya diatur supaya Gini-nya mirip angka BPS, bukan supaya mirip Indonesia dalam segala hal.",
+  "alat": [
+   [
+    "numpy",
+    "mengurutkan dan menjumlahkan"
+   ],
+   [
+    "matplotlib",
+    "kurva Lorenz"
+   ]
+  ],
+  "data": "Lima keluarga untuk dihitung tangan, lalu 10.000 rumah tangga simulasi dengan nilai tengah 4 juta rupiah per bulan.",
+  "data_singkat": "10.000 rumah tangga simulasi",
+  "ringkas": "Tulis rumusnya, terapkan pada data besar, coba beberapa kebijakan, lalu tunjukkan batas dari satu angka.",
+  "alur": [
+   "lima keluarga",
+   "10.000 rumah tangga",
+   "coba kebijakan",
+   "batas Gini"
+  ],
+  "asumsi": [
+   [
+    "Penghasilan mengikuti sebaran lognormal.",
+    "Bentuk yang umum untuk pendapatan."
+   ],
+   [
+    "Bantuan tepat sasaran.",
+    "Di lapangan ada yang terlewat dan ada yang salah terima."
+   ],
+   [
+    "Orang tidak mengubah perilaku.",
+    "Pajak dan bantuan bisa memengaruhi cara bekerja."
+   ],
+   [
+    "Pajaknya tidak dibagikan kembali.",
+    "Hanya dikurangkan dari yang kaya."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Tulis rumusnya",
+    "isi": "<p><code>cumsum</code> menjumlahkan pelan-pelan dari yang termiskin. Baris <code>gini</code> menjumlahkan trapesiumnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Hasilnya 0,40, sama dengan hitungan tangan. Kalau satu dari lima keluarga memegang semuanya, 0,80.</p>",
+    "keluaran": "Kurva Lorenz lima keluarga: [0.0, 0.05, 0.15, 0.3, 0.5, 1.0]\nGini: 0.40\nSemua sama: 0.00 | satu keluarga punya semuanya: 0.80"
+   },
+   {
+    "tag": "s",
+    "judul": "Buat 10.000 rumah tangga",
+    "isi": "<p><code>rng.lognormal</code> menghasilkan banyak penghasilan biasa dan sedikit yang sangat tinggi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Nilai tengahnya 4,0 juta, rata-ratanya 5,0 juta. 40% terbawah menerima 18%, dan 10% teratas menerima 27%.</p>",
+    "keluaran": "Nilai tengah 4.0 juta | rata-rata 5.0 juta | Gini 0.368\n40% terbawah menerima 18%, 10% teratas menerima 27%"
+   },
+   {
+    "tag": "s",
+    "judul": "Coba beberapa kebijakan",
+    "isi": "<p>Bantuan yang sama besar, sekali dibagi rata dan sekali diarahkan. Lalu ditambah pajak untuk bagian di atas 15 juta.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Bantuan terarah menurunkan Gini ke 0,341, sedangkan yang dibagi rata hanya ke 0,359. Pajak saja 0,365, karena hanya sedikit yang terkena.</p>",
+    "keluaran": "Kebijakan                        | Gini  | porsi 40% terbawah\ntanpa kebijakan                  | 0.368 | 17.5%\ndibagi rata ke semua             | 0.359 | 18.1%\nhanya untuk 20% termiskin        | 0.341 | 19.5%\npajak di atas 15 juta            | 0.365 | 17.6%\nbansos terarah + pajak           | 0.338 | 19.5%"
+   },
+   {
+    "tag": "s",
+    "judul": "Tunjukkan batasnya",
+    "isi": "<p>Dua daerah berisi 100 keluarga dengan susunan yang berbeda.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Keduanya punya Gini 0,25. Di daerah A separuh warga berpenghasilan rendah, di daerah B tiga perempat.</p>",
+    "keluaran": "Daerah A: separuh warga berpenghasilan 1 juta, separuh 3 juta      -> Gini 0.25\nDaerah B: tiga perempat berpenghasilan 1 juta, seperempat 3 juta   -> Gini 0.25"
+   }
+  ],
+  "hasil": "<p>Semakin dekat ke garis putus-putus, semakin rata.</p>\n<ul><li><b>Garis biru</b>: tanpa kebijakan, Gini 0,37.</li><li><b>Garis oranye</b>: bantuan terarah ditambah pajak, Gini 0,34.</li><li><b>Daerah biru muda</b> adalah lendutannya.</li></ul>\n<p>Perhatikan bahwa kedua garis paling berbeda di <b>bagian kiri bawah</b>, tempat keluarga yang menerima bantuan. Di puncaknya hampir berimpit.</p>",
+  "file": "statville_65_gini.py",
+  "keluaran_penuh": "Kurva Lorenz lima keluarga: [0.0, 0.05, 0.15, 0.3, 0.5, 1.0]\nGini: 0.40\nSemua sama: 0.00 | satu keluarga punya semuanya: 0.80\n\nNilai tengah 4.0 juta | rata-rata 5.0 juta | Gini 0.368\n40% terbawah menerima 18%, 10% teratas menerima 27%\n\nKebijakan                        | Gini  | porsi 40% terbawah\ntanpa kebijakan                  | 0.368 | 17.5%\ndibagi rata ke semua             | 0.359 | 18.1%\nhanya untuk 20% termiskin        | 0.341 | 19.5%\npajak di atas 15 juta            | 0.365 | 17.6%\nbansos terarah + pajak           | 0.338 | 19.5%\n\nDaerah A: separuh warga berpenghasilan 1 juta, separuh 3 juta      -> Gini 0.25\nDaerah B: tiga perempat berpenghasilan 1 juta, seperempat 3 juta   -> Gini 0.25",
+  "waktu": "0,9",
+  "grafik": "grafik/grafik_65.png"
+ }
+}

@@ -9,7 +9,10 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"30\" y=\"10\" width=\"60\" height=\"100\" rx=\"10\"/><path d=\"M42 30 h36 M42 45 h28 M42 60 h36\"/><circle cx=\"140\" cy=\"35\" r=\"9\"/><circle cx=\"170\" cy=\"70\" r=\"9\"/><circle cx=\"130\" cy=\"90\" r=\"9\"/><path d=\"M140 35 L170 70 L130 90 L140 35\"/></g><g class=\"acc\"><path d=\"M95 60 Q 110 50 122 60\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"30\" y=\"10\" width=\"60\" height=\"100\" rx=\"10\"/><path d=\"M42 30 h36 M42 45 h28 M42 60 h36\"/><circle cx=\"140\" cy=\"35\" r=\"9\"/><circle cx=\"170\" cy=\"70\" r=\"9\"/><circle cx=\"130\" cy=\"90\" r=\"9\"/><path d=\"M140 35 L170 70 L130 90 L140 35\"/></g><g class=\"acc\"><path d=\"M95 60 Q 110 50 122 60\"/></g></svg>",
+  "tema": [
+   "Media sosial"
+  ]
  },
  {
   "no": 2,
@@ -22,7 +25,11 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"20\" y=\"30\" width=\"70\" height=\"50\" rx=\"6\"/><path d=\"M20 32 L55 60 L90 32\"/><rect x=\"130\" y=\"15\" width=\"50\" height=\"34\" rx=\"5\"/><rect x=\"130\" y=\"72\" width=\"50\" height=\"34\" rx=\"5\"/></g><g class=\"acc\"><path d=\"M95 55 C 110 55 115 40 126 34\"/><path d=\"M95 58 C 110 60 115 80 126 88\"/></g><text x=\"155\" y=\"37\" class=\"hand sm\" text-anchor=\"middle\">inbox</text><text x=\"155\" y=\"94\" class=\"hand sm acc-t\" text-anchor=\"middle\">spam</text></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"20\" y=\"30\" width=\"70\" height=\"50\" rx=\"6\"/><path d=\"M20 32 L55 60 L90 32\"/><rect x=\"130\" y=\"15\" width=\"50\" height=\"34\" rx=\"5\"/><rect x=\"130\" y=\"72\" width=\"50\" height=\"34\" rx=\"5\"/></g><g class=\"acc\"><path d=\"M95 55 C 110 55 115 40 126 34\"/><path d=\"M95 58 C 110 60 115 80 126 88\"/></g><text x=\"155\" y=\"37\" class=\"hand sm\" text-anchor=\"middle\">inbox</text><text x=\"155\" y=\"94\" class=\"hand sm acc-t\" text-anchor=\"middle\">spam</text></svg>",
+  "tema": [
+   "AI dan bahasa",
+   "Keamanan digital"
+  ]
  },
  {
   "no": 3,
@@ -34,7 +41,10 @@
    "s"
   ],
   "tingkat": 1,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M40 40 l8 -16 l8 16 l18 2 l-13 12 l4 18 l-17 -9 l-17 9 l4 -18 l-13 -12 z\"/><path d=\"M110 90 h70 M120 90 v-30 M140 90 v-50 M160 90 v-20\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M40 40 l8 -16 l8 16 l18 2 l-13 12 l4 18 l-17 -9 l-17 9 l4 -18 l-13 -12 z\"/><path d=\"M110 90 h70 M120 90 v-30 M140 90 v-50 M160 90 v-20\"/></g></svg>",
+  "tema": [
+   "Ekonomi dan belanja"
+  ]
  },
  {
   "no": 4,
@@ -46,7 +56,10 @@
    "s"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M30 100 C 70 100 80 20 100 20 C 120 20 130 100 170 100\"/><path d=\"M80 100 v-35 M120 100 v-35\" /></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M30 100 C 70 100 80 20 100 20 C 120 20 130 100 170 100\"/><path d=\"M80 100 v-35 M120 100 v-35\" /></g></svg>",
+  "tema": [
+   "Politik"
+  ]
  },
  {
   "no": 5,
@@ -58,7 +71,10 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"35\" width=\"40\" height=\"22\" rx=\"5\"/><rect x=\"72\" y=\"35\" width=\"40\" height=\"22\" rx=\"5\"/><path d=\"M120 46 h20\"/><rect x=\"146\" y=\"20\" width=\"36\" height=\"16\" rx=\"4\"/><rect x=\"146\" y=\"40\" width=\"36\" height=\"16\" rx=\"4\"/><rect x=\"146\" y=\"60\" width=\"36\" height=\"16\" rx=\"4\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"35\" width=\"40\" height=\"22\" rx=\"5\"/><rect x=\"72\" y=\"35\" width=\"40\" height=\"22\" rx=\"5\"/><path d=\"M120 46 h20\"/><rect x=\"146\" y=\"20\" width=\"36\" height=\"16\" rx=\"4\"/><rect x=\"146\" y=\"40\" width=\"36\" height=\"16\" rx=\"4\"/><rect x=\"146\" y=\"60\" width=\"36\" height=\"16\" rx=\"4\"/></g></svg>",
+  "tema": [
+   "AI dan bahasa"
+  ]
  },
  {
   "no": 6,
@@ -70,7 +86,12 @@
    "ml"
   ],
   "tingkat": 3,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"70\" cy=\"60\" r=\"36\"/><circle cx=\"58\" cy=\"52\" r=\"3\"/><circle cx=\"82\" cy=\"52\" r=\"3\"/><path d=\"M60 74 q10 8 20 0\"/><path d=\"M130 25 h50 v50 h-50 z M130 42 h50 M130 58 h50 M147 25 v50 M163 25 v50\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"70\" cy=\"60\" r=\"36\"/><circle cx=\"58\" cy=\"52\" r=\"3\"/><circle cx=\"82\" cy=\"52\" r=\"3\"/><path d=\"M60 74 q10 8 20 0\"/><path d=\"M130 25 h50 v50 h-50 z M130 42 h50 M130 58 h50 M147 25 v50 M163 25 v50\"/></g></svg>",
+  "tema": [
+   "AI dan bahasa",
+   "HP dan foto",
+   "Keamanan digital"
+  ]
  },
  {
   "no": 7,
@@ -82,7 +103,11 @@
    "s"
   ],
   "tingkat": 1,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"40\" cy=\"70\" r=\"4\"/><circle cx=\"55\" cy=\"62\" r=\"4\"/><circle cx=\"70\" cy=\"74\" r=\"4\"/><circle cx=\"85\" cy=\"66\" r=\"4\"/><circle cx=\"100\" cy=\"70\" r=\"4\"/><path d=\"M30 90 h150\"/></g><g class=\"acc\"><circle cx=\"160\" cy=\"25\" r=\"7\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"40\" cy=\"70\" r=\"4\"/><circle cx=\"55\" cy=\"62\" r=\"4\"/><circle cx=\"70\" cy=\"74\" r=\"4\"/><circle cx=\"85\" cy=\"66\" r=\"4\"/><circle cx=\"100\" cy=\"70\" r=\"4\"/><path d=\"M30 90 h150\"/></g><g class=\"acc\"><circle cx=\"160\" cy=\"25\" r=\"7\"/></g></svg>",
+  "tema": [
+   "Ekonomi dan belanja",
+   "Keamanan digital"
+  ]
  },
  {
   "no": 8,
@@ -95,7 +120,11 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"55\" y=\"15\" width=\"90\" height=\"90\"/><path d=\"M100 15 v90 M55 60 h90\"/></g><text x=\"77\" y=\"45\" class=\"hand sm\" text-anchor=\"middle\">TP</text><text x=\"123\" y=\"45\" class=\"hand sm\" text-anchor=\"middle\">FP</text><text x=\"77\" y=\"90\" class=\"hand sm\" text-anchor=\"middle\">FN</text><text x=\"123\" y=\"90\" class=\"hand sm\" text-anchor=\"middle\">TN</text></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"55\" y=\"15\" width=\"90\" height=\"90\"/><path d=\"M100 15 v90 M55 60 h90\"/></g><text x=\"77\" y=\"45\" class=\"hand sm\" text-anchor=\"middle\">TP</text><text x=\"123\" y=\"45\" class=\"hand sm\" text-anchor=\"middle\">FP</text><text x=\"77\" y=\"90\" class=\"hand sm\" text-anchor=\"middle\">FN</text><text x=\"123\" y=\"90\" class=\"hand sm\" text-anchor=\"middle\">TN</text></svg>",
+  "tema": [
+   "Media sosial",
+   "Kesehatan"
+  ]
  },
  {
   "no": 9,
@@ -107,7 +136,10 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"50\" cy=\"40\" r=\"3\"/><circle cx=\"60\" cy=\"50\" r=\"3\"/><circle cx=\"45\" cy=\"55\" r=\"3\"/><circle cx=\"140\" cy=\"40\" r=\"3\"/><circle cx=\"150\" cy=\"30\" r=\"3\"/><circle cx=\"135\" cy=\"50\" r=\"3\"/><circle cx=\"95\" cy=\"90\" r=\"3\"/><circle cx=\"105\" cy=\"95\" r=\"3\"/><circle cx=\"90\" cy=\"100\" r=\"3\"/><circle cx=\"52\" cy=\"48\" r=\"20\"/><circle cx=\"142\" cy=\"40\" r=\"20\"/><circle cx=\"97\" cy=\"95\" r=\"18\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"50\" cy=\"40\" r=\"3\"/><circle cx=\"60\" cy=\"50\" r=\"3\"/><circle cx=\"45\" cy=\"55\" r=\"3\"/><circle cx=\"140\" cy=\"40\" r=\"3\"/><circle cx=\"150\" cy=\"30\" r=\"3\"/><circle cx=\"135\" cy=\"50\" r=\"3\"/><circle cx=\"95\" cy=\"90\" r=\"3\"/><circle cx=\"105\" cy=\"95\" r=\"3\"/><circle cx=\"90\" cy=\"100\" r=\"3\"/><circle cx=\"52\" cy=\"48\" r=\"20\"/><circle cx=\"142\" cy=\"40\" r=\"20\"/><circle cx=\"97\" cy=\"95\" r=\"18\"/></g></svg>",
+  "tema": [
+   "Olahraga dan hiburan"
+  ]
  },
  {
   "no": 10,
@@ -120,7 +152,10 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M30 100 h150 M30 100 v-85\"/><circle cx=\"50\" cy=\"85\" r=\"3\"/><circle cx=\"75\" cy=\"72\" r=\"3\"/><circle cx=\"100\" cy=\"66\" r=\"3\"/><circle cx=\"125\" cy=\"48\" r=\"3\"/><circle cx=\"150\" cy=\"40\" r=\"3\"/></g><g class=\"acc\"><path d=\"M40 92 L165 30\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M30 100 h150 M30 100 v-85\"/><circle cx=\"50\" cy=\"85\" r=\"3\"/><circle cx=\"75\" cy=\"72\" r=\"3\"/><circle cx=\"100\" cy=\"66\" r=\"3\"/><circle cx=\"125\" cy=\"48\" r=\"3\"/><circle cx=\"150\" cy=\"40\" r=\"3\"/></g><g class=\"acc\"><path d=\"M40 92 L165 30\"/></g></svg>",
+  "tema": [
+   "Transportasi"
+  ]
  },
  {
   "no": 11,
@@ -132,7 +167,10 @@
    "s"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"40\" y=\"40\" width=\"40\" height=\"60\" rx=\"5\"/><rect x=\"120\" y=\"25\" width=\"40\" height=\"75\" rx=\"5\"/></g><text x=\"60\" y=\"30\" class=\"hand sm\" text-anchor=\"middle\">A</text><text x=\"140\" y=\"18\" class=\"hand sm acc-t\" text-anchor=\"middle\">B</text></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"40\" y=\"40\" width=\"40\" height=\"60\" rx=\"5\"/><rect x=\"120\" y=\"25\" width=\"40\" height=\"75\" rx=\"5\"/></g><text x=\"60\" y=\"30\" class=\"hand sm\" text-anchor=\"middle\">A</text><text x=\"140\" y=\"18\" class=\"hand sm acc-t\" text-anchor=\"middle\">B</text></svg>",
+  "tema": [
+   "Media sosial"
+  ]
  },
  {
   "no": 12,
@@ -144,7 +182,10 @@
    "ml"
   ],
   "tingkat": 3,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"20\" y=\"25\" width=\"60\" height=\"70\" rx=\"6\"/><rect x=\"120\" y=\"25\" width=\"60\" height=\"70\" rx=\"6\"/><circle cx=\"35\" cy=\"40\" r=\"2\"/><circle cx=\"60\" cy=\"55\" r=\"2\"/><circle cx=\"45\" cy=\"75\" r=\"2\"/><circle cx=\"68\" cy=\"82\" r=\"2\"/><path d=\"M135 80 l15 -25 l10 15 l8 -10 l10 20\"/><circle cx=\"165\" cy=\"42\" r=\"6\"/></g><g class=\"acc\"><path d=\"M86 60 h28\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"20\" y=\"25\" width=\"60\" height=\"70\" rx=\"6\"/><rect x=\"120\" y=\"25\" width=\"60\" height=\"70\" rx=\"6\"/><circle cx=\"35\" cy=\"40\" r=\"2\"/><circle cx=\"60\" cy=\"55\" r=\"2\"/><circle cx=\"45\" cy=\"75\" r=\"2\"/><circle cx=\"68\" cy=\"82\" r=\"2\"/><path d=\"M135 80 l15 -25 l10 15 l8 -10 l10 20\"/><circle cx=\"165\" cy=\"42\" r=\"6\"/></g><g class=\"acc\"><path d=\"M86 60 h28\"/></g></svg>",
+  "tema": [
+   "AI dan bahasa"
+  ]
  },
  {
   "no": 13,
@@ -157,7 +198,10 @@
    "ml"
   ],
   "tingkat": 1,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M40 45 h30 l-6 40 h-22 z\"/><path d=\"M45 45 q10 -18 20 0\"/><rect x=\"120\" y=\"30\" width=\"26\" height=\"48\" rx=\"5\"/><rect x=\"150\" y=\"36\" width=\"22\" height=\"40\" rx=\"5\"/></g><g class=\"acc\"><path d=\"M78 62 h36\"/><path d=\"M106 56 l8 6 l-8 6\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M40 45 h30 l-6 40 h-22 z\"/><path d=\"M45 45 q10 -18 20 0\"/><rect x=\"120\" y=\"30\" width=\"26\" height=\"48\" rx=\"5\"/><rect x=\"150\" y=\"36\" width=\"22\" height=\"40\" rx=\"5\"/></g><g class=\"acc\"><path d=\"M78 62 h36\"/><path d=\"M106 56 l8 6 l-8 6\"/></g></svg>",
+  "tema": [
+   "Ekonomi dan belanja"
+  ]
  },
  {
   "no": 14,
@@ -169,7 +213,11 @@
    "s"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M30 100 h150 M30 100 v-85\"/><path d=\"M45 100 v-20 M65 100 v-45 M85 100 v-60 M105 100 v-40 M125 100 v-22 M145 100 v-10\"/><path d=\"M150 30 l-6 12 M160 28 l-6 12 M170 30 l-6 12\"/></g><g class=\"acc\"><path d=\"M30 50 h150\" stroke-dasharray=\"5 4\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M30 100 h150 M30 100 v-85\"/><path d=\"M45 100 v-20 M65 100 v-45 M85 100 v-60 M105 100 v-40 M125 100 v-22 M145 100 v-10\"/><path d=\"M150 30 l-6 12 M160 28 l-6 12 M170 30 l-6 12\"/></g><g class=\"acc\"><path d=\"M30 50 h150\" stroke-dasharray=\"5 4\"/></g></svg>",
+  "tema": [
+   "Ekonomi dan belanja",
+   "Transportasi"
+  ]
  },
  {
   "no": 15,
@@ -181,7 +229,10 @@
    "s"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 80 l15 0 l6 -20 l8 40 l8 -55 l8 60 l6 -25 l10 0 l25 0 l6 -8 l6 12 l6 -4 l40 0\"/></g><g class=\"acc\"><path d=\"M30 20 q40 5 70 40 q30 30 80 40\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 80 l15 0 l6 -20 l8 40 l8 -55 l8 60 l6 -25 l10 0 l25 0 l6 -8 l6 12 l6 -4 l40 0\"/></g><g class=\"acc\"><path d=\"M30 20 q40 5 70 40 q30 30 80 40\"/></g></svg>",
+  "tema": [
+   "Alam dan lingkungan"
+  ]
  },
  {
   "no": 16,
@@ -193,7 +244,11 @@
    "s"
   ],
   "tingkat": 3,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M40 95 q40 -10 60 -40 q20 -30 70 -35\"/><circle cx=\"55\" cy=\"80\" r=\"3\"/><circle cx=\"80\" cy=\"85\" r=\"3\"/><circle cx=\"95\" cy=\"50\" r=\"3\"/><circle cx=\"125\" cy=\"35\" r=\"3\"/><circle cx=\"150\" cy=\"18\" r=\"3\"/></g><g class=\"acc\"><circle cx=\"168\" cy=\"22\" r=\"6\"/><circle cx=\"168\" cy=\"22\" r=\"14\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M40 95 q40 -10 60 -40 q20 -30 70 -35\"/><circle cx=\"55\" cy=\"80\" r=\"3\"/><circle cx=\"80\" cy=\"85\" r=\"3\"/><circle cx=\"95\" cy=\"50\" r=\"3\"/><circle cx=\"125\" cy=\"35\" r=\"3\"/><circle cx=\"150\" cy=\"18\" r=\"3\"/></g><g class=\"acc\"><circle cx=\"168\" cy=\"22\" r=\"6\"/><circle cx=\"168\" cy=\"22\" r=\"14\"/></g></svg>",
+  "tema": [
+   "Transportasi",
+   "HP dan foto"
+  ]
  },
  {
   "no": 17,
@@ -205,7 +260,10 @@
    "s"
   ],
   "tingkat": 1,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"30\" width=\"45\" height=\"60\"/><rect x=\"35\" y=\"22\" width=\"45\" height=\"60\"/><rect x=\"45\" y=\"14\" width=\"45\" height=\"60\"/><circle cx=\"55\" cy=\"40\" r=\"1\"/><circle cx=\"70\" cy=\"55\" r=\"1\"/><circle cx=\"60\" cy=\"65\" r=\"1\"/><rect x=\"125\" y=\"30\" width=\"55\" height=\"60\"/><circle cx=\"152\" cy=\"58\" r=\"12\"/></g><g class=\"acc\"><path d=\"M98 55 h20\"/><path d=\"M110 49 l8 6 l-8 6\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"30\" width=\"45\" height=\"60\"/><rect x=\"35\" y=\"22\" width=\"45\" height=\"60\"/><rect x=\"45\" y=\"14\" width=\"45\" height=\"60\"/><circle cx=\"55\" cy=\"40\" r=\"1\"/><circle cx=\"70\" cy=\"55\" r=\"1\"/><circle cx=\"60\" cy=\"65\" r=\"1\"/><rect x=\"125\" y=\"30\" width=\"55\" height=\"60\"/><circle cx=\"152\" cy=\"58\" r=\"12\"/></g><g class=\"acc\"><path d=\"M98 55 h20\"/><path d=\"M110 49 l8 6 l-8 6\"/></g></svg>",
+  "tema": [
+   "HP dan foto"
+  ]
  },
  {
   "no": 18,
@@ -218,7 +276,12 @@
    "ml"
   ],
   "tingkat": 3,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 40 h30 v30 h30 v20 h30 v-20 h30 v-30 h35\"/><path d=\"M20 100 h165\"/></g><g class=\"acc\"><path d=\"M150 20 a12 12 0 1 0 12 18 a9 9 0 1 1 -12 -18\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 40 h30 v30 h30 v20 h30 v-20 h30 v-30 h35\"/><path d=\"M20 100 h165\"/></g><g class=\"acc\"><path d=\"M150 20 a12 12 0 1 0 12 18 a9 9 0 1 1 -12 -18\"/></g></svg>",
+  "tema": [
+   "Psikologi",
+   "Kesehatan",
+   "HP dan foto"
+  ]
  },
  {
   "no": 19,
@@ -230,7 +293,10 @@
    "s"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 90 q30 -10 60 0 t60 0 t40 0\"/><circle cx=\"70\" cy=\"55\" r=\"3\"/><circle cx=\"78\" cy=\"60\" r=\"3\"/><circle cx=\"64\" cy=\"62\" r=\"3\"/><circle cx=\"140\" cy=\"40\" r=\"3\"/></g><g class=\"acc\"><circle cx=\"72\" cy=\"58\" r=\"16\"/><circle cx=\"72\" cy=\"58\" r=\"30\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 90 q30 -10 60 0 t60 0 t40 0\"/><circle cx=\"70\" cy=\"55\" r=\"3\"/><circle cx=\"78\" cy=\"60\" r=\"3\"/><circle cx=\"64\" cy=\"62\" r=\"3\"/><circle cx=\"140\" cy=\"40\" r=\"3\"/></g><g class=\"acc\"><circle cx=\"72\" cy=\"58\" r=\"16\"/><circle cx=\"72\" cy=\"58\" r=\"30\"/></g></svg>",
+  "tema": [
+   "Alam dan lingkungan"
+  ]
  },
  {
   "no": 20,
@@ -243,7 +309,10 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"35\" y=\"15\" width=\"70\" height=\"90\" rx=\"4\"/><path d=\"M45 32 h50 M45 44 h50 M45 56 h40 M45 68 h50 M45 80 h30\"/></g><g class=\"acc\"><circle cx=\"140\" cy=\"60\" r=\"22\"/><path d=\"M156 76 l20 20\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"35\" y=\"15\" width=\"70\" height=\"90\" rx=\"4\"/><path d=\"M45 32 h50 M45 44 h50 M45 56 h40 M45 68 h50 M45 80 h30\"/></g><g class=\"acc\"><circle cx=\"140\" cy=\"60\" r=\"22\"/><path d=\"M156 76 l20 20\"/></g></svg>",
+  "tema": [
+   "AI dan bahasa"
+  ]
  },
  {
   "no": 21,
@@ -255,7 +324,11 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"20\" y=\"70\" width=\"160\" height=\"40\" rx=\"5\"/><path d=\"M30 80 h12 M48 80 h12 M66 80 h12 M84 80 h12 M102 80 h12 M120 80 h12 M138 80 h12 M156 80 h12\"/></g><text x=\"55\" y=\"40\" class=\"hand\">sya</text><text x=\"125\" y=\"40\" class=\"hand acc-t\">saya</text><g class=\"acc\"><path d=\"M90 34 h22\"/><path d=\"M106 28 l6 6 l-6 6\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"20\" y=\"70\" width=\"160\" height=\"40\" rx=\"5\"/><path d=\"M30 80 h12 M48 80 h12 M66 80 h12 M84 80 h12 M102 80 h12 M120 80 h12 M138 80 h12 M156 80 h12\"/></g><text x=\"55\" y=\"40\" class=\"hand\">sya</text><text x=\"125\" y=\"40\" class=\"hand acc-t\">saya</text><g class=\"acc\"><path d=\"M90 34 h22\"/><path d=\"M106 28 l6 6 l-6 6\"/></g></svg>",
+  "tema": [
+   "AI dan bahasa",
+   "HP dan foto"
+  ]
  },
  {
   "no": 22,
@@ -267,7 +340,12 @@
    "ml"
   ],
   "tingkat": 1,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"85\" y=\"10\" width=\"30\" height=\"30\" rx=\"4\"/><path d=\"M100 40 l-45 30 M100 40 l45 30\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"22\" rx=\"4\"/><rect x=\"130\" y=\"70\" width=\"30\" height=\"22\" rx=\"4\"/><path d=\"M55 92 l-20 18 M55 92 l20 18\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"85\" y=\"10\" width=\"30\" height=\"30\" rx=\"4\"/><path d=\"M100 40 l-45 30 M100 40 l45 30\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"22\" rx=\"4\"/><rect x=\"130\" y=\"70\" width=\"30\" height=\"22\" rx=\"4\"/><path d=\"M55 92 l-20 18 M55 92 l20 18\"/></g></svg>",
+  "tema": [
+   "Kesehatan",
+   "HP dan foto",
+   "Olahraga dan hiburan"
+  ]
  },
  {
   "no": 23,
@@ -280,7 +358,10 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M25 100 h155 M25 100 v-85\"/></g><g class=\"acc\"><path d=\"M30 95 C80 95 90 20 175 20\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M25 100 h155 M25 100 v-85\"/></g><g class=\"acc\"><path d=\"M30 95 C80 95 90 20 175 20\"/></g></svg>",
+  "tema": [
+   "Ekonomi dan belanja"
+  ]
  },
  {
   "no": 24,
@@ -293,7 +374,11 @@
    "ml"
   ],
   "tingkat": 3,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"50\" cy=\"80\" r=\"3\"/><circle cx=\"65\" cy=\"70\" r=\"3\"/><circle cx=\"80\" cy=\"65\" r=\"3\"/><circle cx=\"95\" cy=\"55\" r=\"3\"/><circle cx=\"110\" cy=\"52\" r=\"3\"/><circle cx=\"125\" cy=\"40\" r=\"3\"/><circle cx=\"140\" cy=\"35\" r=\"3\"/><circle cx=\"75\" cy=\"55\" r=\"3\"/><circle cx=\"118\" cy=\"58\" r=\"3\"/></g><g class=\"acc\"><path d=\"M35 90 L160 25\"/><path d=\"M85 40 l20 35\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"50\" cy=\"80\" r=\"3\"/><circle cx=\"65\" cy=\"70\" r=\"3\"/><circle cx=\"80\" cy=\"65\" r=\"3\"/><circle cx=\"95\" cy=\"55\" r=\"3\"/><circle cx=\"110\" cy=\"52\" r=\"3\"/><circle cx=\"125\" cy=\"40\" r=\"3\"/><circle cx=\"140\" cy=\"35\" r=\"3\"/><circle cx=\"75\" cy=\"55\" r=\"3\"/><circle cx=\"118\" cy=\"58\" r=\"3\"/></g><g class=\"acc\"><path d=\"M35 90 L160 25\"/><path d=\"M85 40 l20 35\"/></g></svg>",
+  "tema": [
+   "Psikologi",
+   "Pendidikan dan sains"
+  ]
  },
  {
   "no": 25,
@@ -305,7 +390,12 @@
    "s"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"100\" cy=\"60\" r=\"8\"/><circle cx=\"55\" cy=\"35\" r=\"7\"/><circle cx=\"150\" cy=\"35\" r=\"7\"/><circle cx=\"55\" cy=\"90\" r=\"7\"/><circle cx=\"150\" cy=\"90\" r=\"7\"/><circle cx=\"25\" cy=\"60\" r=\"5\"/><circle cx=\"180\" cy=\"60\" r=\"5\"/><path d=\"M93 55 l-32 -16 M107 55 l36 -16 M93 66 l-32 20 M107 66 l36 20 M50 40 l-20 16 M155 40 l20 16\"/></g><g class=\"acc\"><circle cx=\"100\" cy=\"60\" r=\"3\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"100\" cy=\"60\" r=\"8\"/><circle cx=\"55\" cy=\"35\" r=\"7\"/><circle cx=\"150\" cy=\"35\" r=\"7\"/><circle cx=\"55\" cy=\"90\" r=\"7\"/><circle cx=\"150\" cy=\"90\" r=\"7\"/><circle cx=\"25\" cy=\"60\" r=\"5\"/><circle cx=\"180\" cy=\"60\" r=\"5\"/><path d=\"M93 55 l-32 -16 M107 55 l36 -16 M93 66 l-32 20 M107 66 l36 20 M50 40 l-20 16 M155 40 l20 16\"/></g><g class=\"acc\"><circle cx=\"100\" cy=\"60\" r=\"3\"/></g></svg>",
+  "tema": [
+   "Sosial",
+   "Media sosial",
+   "Kesehatan"
+  ]
  },
  {
   "no": 26,
@@ -317,7 +407,11 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"40\" cy=\"60\" r=\"10\"/><circle cx=\"100\" cy=\"30\" r=\"8\"/><circle cx=\"100\" cy=\"60\" r=\"8\"/><circle cx=\"100\" cy=\"90\" r=\"8\"/><path d=\"M50 58 l42 -26 M50 60 h42 M50 62 l42 26 M108 30 l52 26 M108 60 h52 M108 90 l52 -26\"/></g><g class=\"acc\"><circle cx=\"165\" cy=\"60\" r=\"10\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"40\" cy=\"60\" r=\"10\"/><circle cx=\"100\" cy=\"30\" r=\"8\"/><circle cx=\"100\" cy=\"60\" r=\"8\"/><circle cx=\"100\" cy=\"90\" r=\"8\"/><path d=\"M50 58 l42 -26 M50 60 h42 M50 62 l42 26 M108 30 l52 26 M108 60 h52 M108 90 l52 -26\"/></g><g class=\"acc\"><circle cx=\"165\" cy=\"60\" r=\"10\"/></g></svg>",
+  "tema": [
+   "Sosial",
+   "Media sosial"
+  ]
  },
  {
   "no": 27,
@@ -329,7 +423,10 @@
    "ml"
   ],
   "tingkat": 3,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M15 60 q8 -30 16 0 t16 0 t16 0 t16 0 t16 0\"/><path d=\"M120 100 h65\"/><path d=\"M130 100 v-15 M140 100 v-60 M150 100 v-10 M160 100 v-40 M170 100 v-8\"/></g><g class=\"acc\"><circle cx=\"140\" cy=\"38\" r=\"4\"/><circle cx=\"160\" cy=\"58\" r=\"4\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M15 60 q8 -30 16 0 t16 0 t16 0 t16 0 t16 0\"/><path d=\"M120 100 h65\"/><path d=\"M130 100 v-15 M140 100 v-60 M150 100 v-10 M160 100 v-40 M170 100 v-8\"/></g><g class=\"acc\"><circle cx=\"140\" cy=\"38\" r=\"4\"/><circle cx=\"160\" cy=\"58\" r=\"4\"/></g></svg>",
+  "tema": [
+   "Olahraga dan hiburan"
+  ]
  },
  {
   "no": 28,
@@ -341,7 +438,12 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M40 30 l-15 30 h30 z M40 60 v20\"/><path d=\"M100 25 l-15 35 h30 z M100 60 v20\"/><path d=\"M160 30 l-15 30 h30 z M160 60 v20\"/><path d=\"M40 80 l55 20 M100 80 v20 M160 80 l-55 20\"/></g><g class=\"acc\"><circle cx=\"100\" cy=\"104\" r=\"6\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M40 30 l-15 30 h30 z M40 60 v20\"/><path d=\"M100 25 l-15 35 h30 z M100 60 v20\"/><path d=\"M160 30 l-15 30 h30 z M160 60 v20\"/><path d=\"M40 80 l55 20 M100 80 v20 M160 80 l-55 20\"/></g><g class=\"acc\"><circle cx=\"100\" cy=\"104\" r=\"6\"/></g></svg>",
+  "tema": [
+   "Politik",
+   "Media sosial",
+   "Keamanan digital"
+  ]
  },
  {
   "no": 29,
@@ -353,7 +455,10 @@
    "s"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"50\" cy=\"45\" r=\"14\"/><path d=\"M28 95 q22 -30 44 0\"/><circle cx=\"150\" cy=\"45\" r=\"14\"/><path d=\"M128 95 q22 -30 44 0\"/></g><g class=\"acc\"><path d=\"M85 60 h30 M100 50 v20\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"50\" cy=\"45\" r=\"14\"/><path d=\"M28 95 q22 -30 44 0\"/><circle cx=\"150\" cy=\"45\" r=\"14\"/><path d=\"M128 95 q22 -30 44 0\"/></g><g class=\"acc\"><path d=\"M85 60 h30 M100 50 v20\"/></g></svg>",
+  "tema": [
+   "Olahraga dan hiburan"
+  ]
  },
  {
   "no": 30,
@@ -365,7 +470,11 @@
    "s"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M25 100 h155 M25 100 v-85\"/></g><g class=\"acc\"><path d=\"M28 20 q10 40 30 50 v-48 q12 35 35 40 v-38 q18 25 40 28 v-26 q20 15 45 15\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M25 100 h155 M25 100 v-85\"/></g><g class=\"acc\"><path d=\"M28 20 q10 40 30 50 v-48 q12 35 35 40 v-38 q18 25 40 28 v-26 q20 15 45 15\"/></g></svg>",
+  "tema": [
+   "Psikologi",
+   "Pendidikan dan sains"
+  ]
  },
  {
   "no": 31,
@@ -377,7 +486,10 @@
    "s"
   ],
   "tingkat": 1,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"60\" y=\"20\" width=\"44\" height=\"82\" rx=\"10\"/><path style=\"fill:none\" d=\"M72 40 h20 M72 78 h20\"/><circle cx=\"140\" cy=\"38\" r=\"8\"/><circle cx=\"165\" cy=\"38\" r=\"8\"/><circle cx=\"140\" cy=\"62\" r=\"8\"/><circle cx=\"165\" cy=\"62\" r=\"8\"/><circle cx=\"165\" cy=\"86\" r=\"8\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M72 54 h20\"/><circle cx=\"140\" cy=\"86\" r=\"8\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"60\" y=\"20\" width=\"44\" height=\"82\" rx=\"10\"/><path style=\"fill:none\" d=\"M72 40 h20 M72 78 h20\"/><circle cx=\"140\" cy=\"38\" r=\"8\"/><circle cx=\"165\" cy=\"38\" r=\"8\"/><circle cx=\"140\" cy=\"62\" r=\"8\"/><circle cx=\"165\" cy=\"62\" r=\"8\"/><circle cx=\"165\" cy=\"86\" r=\"8\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M72 54 h20\"/><circle cx=\"140\" cy=\"86\" r=\"8\"/></g></svg>",
+  "tema": [
+   "Kesehatan"
+  ]
  },
  {
   "no": 32,
@@ -389,7 +501,10 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M100 105 L45 30 M100 105 L155 30\"/><circle cx=\"45\" cy=\"26\" r=\"6\"/><circle cx=\"155\" cy=\"26\" r=\"6\"/><circle cx=\"62\" cy=\"38\" r=\"3\"/><circle cx=\"36\" cy=\"44\" r=\"3\"/><circle cx=\"142\" cy=\"42\" r=\"3\"/><circle cx=\"168\" cy=\"40\" r=\"3\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M100 105 L68 34\"/><circle cx=\"100\" cy=\"105\" r=\"5\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M100 105 L45 30 M100 105 L155 30\"/><circle cx=\"45\" cy=\"26\" r=\"6\"/><circle cx=\"155\" cy=\"26\" r=\"6\"/><circle cx=\"62\" cy=\"38\" r=\"3\"/><circle cx=\"36\" cy=\"44\" r=\"3\"/><circle cx=\"142\" cy=\"42\" r=\"3\"/><circle cx=\"168\" cy=\"40\" r=\"3\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M100 105 L68 34\"/><circle cx=\"100\" cy=\"105\" r=\"5\"/></g></svg>",
+  "tema": [
+   "AI dan bahasa"
+  ]
  },
  {
   "no": 33,
@@ -402,7 +517,12 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"20\" width=\"70\" height=\"26\" rx=\"6\"/><rect x=\"25\" y=\"52\" width=\"70\" height=\"26\" rx=\"6\"/><rect x=\"25\" y=\"84\" width=\"70\" height=\"26\" rx=\"6\"/><path style=\"fill:none\" d=\"M34 33 h50 M34 65 h50 M34 97 h50\"/><path style=\"fill:none\" d=\"M95 33 L135 60 M95 65 L135 62 M95 97 L135 66\"/></g><g class=\"acc\"><circle cx=\"152\" cy=\"62\" r=\"17\"/><path style=\"fill:none\" d=\"M164 75 l16 18\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"20\" width=\"70\" height=\"26\" rx=\"6\"/><rect x=\"25\" y=\"52\" width=\"70\" height=\"26\" rx=\"6\"/><rect x=\"25\" y=\"84\" width=\"70\" height=\"26\" rx=\"6\"/><path style=\"fill:none\" d=\"M34 33 h50 M34 65 h50 M34 97 h50\"/><path style=\"fill:none\" d=\"M95 33 L135 60 M95 65 L135 62 M95 97 L135 66\"/></g><g class=\"acc\"><circle cx=\"152\" cy=\"62\" r=\"17\"/><path style=\"fill:none\" d=\"M164 75 l16 18\"/></g></svg>",
+  "tema": [
+   "AI dan bahasa",
+   "Ekonomi dan belanja",
+   "Keamanan digital"
+  ]
  },
  {
   "no": 34,
@@ -414,7 +534,10 @@
    "s"
   ],
   "tingkat": 1,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M30 50 h80 l-10 45 h-60 z M45 50 q25 -40 50 0\"/><circle cx=\"55\" cy=\"66\" r=\"7\"/><circle cx=\"75\" cy=\"72\" r=\"9\"/><circle cx=\"90\" cy=\"62\" r=\"5\"/><path style=\"fill:none\" d=\"M125 72 h20\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M150 90 L185 45 M172 45 h14 v14\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M30 50 h80 l-10 45 h-60 z M45 50 q25 -40 50 0\"/><circle cx=\"55\" cy=\"66\" r=\"7\"/><circle cx=\"75\" cy=\"72\" r=\"9\"/><circle cx=\"90\" cy=\"62\" r=\"5\"/><path style=\"fill:none\" d=\"M125 72 h20\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M150 90 L185 45 M172 45 h14 v14\"/></g></svg>",
+  "tema": [
+   "Ekonomi dan belanja"
+  ]
  },
  {
   "no": 35,
@@ -426,7 +549,10 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"85\" y=\"14\" width=\"30\" height=\"18\" rx=\"3\"/><path d=\"M60 16 h20 v14 h-20 z M120 16 h20 v14 h-20 z M95 34 L50 72 M105 34 L150 72\"/><path d=\"M40 75 h120 v35 h-120 z M80 75 v35 M120 75 v35 M40 92 h120\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M84 97 q6 -6 12 0 t12 0 t10 0\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"85\" y=\"14\" width=\"30\" height=\"18\" rx=\"3\"/><path d=\"M60 16 h20 v14 h-20 z M120 16 h20 v14 h-20 z M95 34 L50 72 M105 34 L150 72\"/><path d=\"M40 75 h120 v35 h-120 z M80 75 v35 M120 75 v35 M40 92 h120\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M84 97 q6 -6 12 0 t12 0 t10 0\"/></g></svg>",
+  "tema": [
+   "Alam dan lingkungan"
+  ]
  },
  {
   "no": 36,
@@ -438,7 +564,10 @@
    "s"
   ],
   "tingkat": 1,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"40\" width=\"70\" height=\"38\" rx=\"7\"/><path style=\"fill:none\" d=\"M95 52 h7 v14 h-7\"/><path style=\"fill:none\" d=\"M118 60 l8 -20 l8 34 l8 -28 l8 22 l8 -18 l8 12 l8 -8\"/></g><g class=\"acc\"><rect x=\"32\" y=\"47\" width=\"22\" height=\"24\" rx=\"3\"/><path style=\"fill:none\" d=\"M118 62 q30 -12 60 0\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"40\" width=\"70\" height=\"38\" rx=\"7\"/><path style=\"fill:none\" d=\"M95 52 h7 v14 h-7\"/><path style=\"fill:none\" d=\"M118 60 l8 -20 l8 34 l8 -28 l8 22 l8 -18 l8 12 l8 -8\"/></g><g class=\"acc\"><rect x=\"32\" y=\"47\" width=\"22\" height=\"24\" rx=\"3\"/><path style=\"fill:none\" d=\"M118 62 q30 -12 60 0\"/></g></svg>",
+  "tema": [
+   "HP dan foto"
+  ]
  },
  {
   "no": 37,
@@ -450,7 +579,10 @@
    "s"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"22\" y=\"50\" width=\"42\" height=\"26\" rx=\"5\"/><circle cx=\"33\" cy=\"80\" r=\"5\"/><circle cx=\"54\" cy=\"80\" r=\"5\"/><rect x=\"72\" y=\"50\" width=\"42\" height=\"26\" rx=\"5\"/><circle cx=\"83\" cy=\"80\" r=\"5\"/><circle cx=\"104\" cy=\"80\" r=\"5\"/><path style=\"fill:none\" d=\"M15 90 h170\"/></g><g class=\"acc\"><circle cx=\"168\" cy=\"52\" r=\"7\"/><path style=\"fill:none\" d=\"M168 60 v18 M168 78 l-7 12 M168 78 l7 12\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"22\" y=\"50\" width=\"42\" height=\"26\" rx=\"5\"/><circle cx=\"33\" cy=\"80\" r=\"5\"/><circle cx=\"54\" cy=\"80\" r=\"5\"/><rect x=\"72\" y=\"50\" width=\"42\" height=\"26\" rx=\"5\"/><circle cx=\"83\" cy=\"80\" r=\"5\"/><circle cx=\"104\" cy=\"80\" r=\"5\"/><path style=\"fill:none\" d=\"M15 90 h170\"/></g><g class=\"acc\"><circle cx=\"168\" cy=\"52\" r=\"7\"/><path style=\"fill:none\" d=\"M168 60 v18 M168 78 l-7 12 M168 78 l7 12\"/></g></svg>",
+  "tema": [
+   "Transportasi"
+  ]
  },
  {
   "no": 38,
@@ -462,7 +594,10 @@
    "ml"
   ],
   "tingkat": 3,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 15 q40 22 0 45 q-40 22 0 45 M60 60 q-40 -22 0 -45 M60 105 q40 -22 0 -45\"/><path style=\"fill:none\" d=\"M47 28 h26 M47 48 h26 M47 73 h26 M47 93 h26\"/><circle cx=\"145\" cy=\"60\" r=\"34\"/><path style=\"fill:none\" d=\"M145 60 V26 M145 60 L172 80\"/></g><g class=\"acc\"><path d=\"M145 60 L145 26 A34 34 0 0 1 172 80 Z\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 15 q40 22 0 45 q-40 22 0 45 M60 60 q-40 -22 0 -45 M60 105 q40 -22 0 -45\"/><path style=\"fill:none\" d=\"M47 28 h26 M47 48 h26 M47 73 h26 M47 93 h26\"/><circle cx=\"145\" cy=\"60\" r=\"34\"/><path style=\"fill:none\" d=\"M145 60 V26 M145 60 L172 80\"/></g><g class=\"acc\"><path d=\"M145 60 L145 26 A34 34 0 0 1 172 80 Z\"/></g></svg>",
+  "tema": [
+   "Kesehatan"
+  ]
  },
  {
   "no": 39,
@@ -474,7 +609,10 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"48\" cy=\"48\" r=\"22\"/><path style=\"fill:none\" d=\"M64 64 l16 16\"/><path style=\"fill:none\" d=\"M100 100 h85 M100 100 v-80\"/><path style=\"fill:none\" d=\"M104 80 q12 -45 24 -8 t24 6\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M104 82 l6 -30 l6 20 l6 -34 l6 36 l6 -12 l6 26 l8 -46 l8 -20 l8 14 l8 -22\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"48\" cy=\"48\" r=\"22\"/><path style=\"fill:none\" d=\"M64 64 l16 16\"/><path style=\"fill:none\" d=\"M100 100 h85 M100 100 v-80\"/><path style=\"fill:none\" d=\"M104 80 q12 -45 24 -8 t24 6\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M104 82 l6 -30 l6 20 l6 -34 l6 36 l6 -12 l6 26 l8 -46 l8 -20 l8 14 l8 -22\"/></g></svg>",
+  "tema": [
+   "Kesehatan"
+  ]
  },
  {
   "no": 40,
@@ -487,7 +625,10 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 20 h80 M60 20 v32 M140 20 v32\"/><path style=\"fill:none\" d=\"M68 20 v30 M84 20 v30 M100 20 v30 M116 20 v30 M132 20 v30 M60 32 h80 M60 44 h80\"/><path style=\"fill:none\" d=\"M30 105 h140\"/></g><g class=\"acc\"><circle cx=\"85\" cy=\"92\" r=\"8\"/><path style=\"fill:none\" d=\"M88 84 L112 48\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 20 h80 M60 20 v32 M140 20 v32\"/><path style=\"fill:none\" d=\"M68 20 v30 M84 20 v30 M100 20 v30 M116 20 v30 M132 20 v30 M60 32 h80 M60 44 h80\"/><path style=\"fill:none\" d=\"M30 105 h140\"/></g><g class=\"acc\"><circle cx=\"85\" cy=\"92\" r=\"8\"/><path style=\"fill:none\" d=\"M88 84 L112 48\"/></g></svg>",
+  "tema": [
+   "Olahraga dan hiburan"
+  ]
  },
  {
   "no": 41,
@@ -499,7 +640,10 @@
    "s"
   ],
   "tingkat": 1,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"66\" y=\"52\" width=\"68\" height=\"52\" rx=\"8\"/><path style=\"fill:none\" d=\"M80 52 V38 a20 20 0 0 1 40 0 V52\"/><circle cx=\"100\" cy=\"74\" r=\"6\"/><path style=\"fill:none\" d=\"M100 80 v12\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M22 78 h6 M34 78 h6 M46 78 h6 M148 78 h6 M160 78 h6 M172 78 h6\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"66\" y=\"52\" width=\"68\" height=\"52\" rx=\"8\"/><path style=\"fill:none\" d=\"M80 52 V38 a20 20 0 0 1 40 0 V52\"/><circle cx=\"100\" cy=\"74\" r=\"6\"/><path style=\"fill:none\" d=\"M100 80 v12\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M22 78 h6 M34 78 h6 M46 78 h6 M148 78 h6 M160 78 h6 M172 78 h6\"/></g></svg>",
+  "tema": [
+   "Keamanan digital"
+  ]
  },
  {
   "no": 42,
@@ -511,7 +655,11 @@
    "s"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M35 15 h75 l18 18 v75 h-93 z\"/><path style=\"fill:none\" d=\"M50 40 h50 M50 55 h60 M50 70 h45 M50 85 h55\"/></g><g class=\"acc\"><circle cx=\"140\" cy=\"70\" r=\"24\"/><path style=\"fill:none\" d=\"M157 87 l20 20\"/></g><text x=\"140\" y=\"80\" class=\"hand acc-t\" text-anchor=\"middle\">1</text></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M35 15 h75 l18 18 v75 h-93 z\"/><path style=\"fill:none\" d=\"M50 40 h50 M50 55 h60 M50 70 h45 M50 85 h55\"/></g><g class=\"acc\"><circle cx=\"140\" cy=\"70\" r=\"24\"/><path style=\"fill:none\" d=\"M157 87 l20 20\"/></g><text x=\"140\" y=\"80\" class=\"hand acc-t\" text-anchor=\"middle\">1</text></svg>",
+  "tema": [
+   "Ekonomi dan belanja",
+   "Keamanan digital"
+  ]
  },
  {
   "no": 43,
@@ -523,7 +671,13 @@
    "s"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"45\" cy=\"42\" r=\"8\"/><circle cx=\"68\" cy=\"60\" r=\"8\"/><circle cx=\"42\" cy=\"78\" r=\"8\"/><path style=\"fill:none\" d=\"M52 47 l10 8 M61 65 l-12 9 M44 50 v20\"/></g><g class=\"acc\"><circle cx=\"140\" cy=\"38\" r=\"8\"/><circle cx=\"162\" cy=\"62\" r=\"8\"/><circle cx=\"135\" cy=\"82\" r=\"8\"/><path style=\"fill:none\" d=\"M146 44 l11 12 M156 68 l-14 9 M139 46 l-3 28\"/></g><path style=\"fill:none\" d=\"M100 18 V102\" class=\"ink thin\" stroke-dasharray=\"5 6\"/></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"45\" cy=\"42\" r=\"8\"/><circle cx=\"68\" cy=\"60\" r=\"8\"/><circle cx=\"42\" cy=\"78\" r=\"8\"/><path style=\"fill:none\" d=\"M52 47 l10 8 M61 65 l-12 9 M44 50 v20\"/></g><g class=\"acc\"><circle cx=\"140\" cy=\"38\" r=\"8\"/><circle cx=\"162\" cy=\"62\" r=\"8\"/><circle cx=\"135\" cy=\"82\" r=\"8\"/><path style=\"fill:none\" d=\"M146 44 l11 12 M156 68 l-14 9 M139 46 l-3 28\"/></g><path style=\"fill:none\" d=\"M100 18 V102\" class=\"ink thin\" stroke-dasharray=\"5 6\"/></svg>",
+  "tema": [
+   "Politik",
+   "Psikologi",
+   "Sosial",
+   "Media sosial"
+  ]
  },
  {
   "no": 44,
@@ -535,7 +689,10 @@
    "s"
   ],
   "tingkat": 1,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"25\" width=\"70\" height=\"60\" rx=\"6\"/><path style=\"fill:none\" d=\"M30 78 l18 -25 l14 16 l12 -12 l16 21\"/><path style=\"fill:none\" d=\"M118 98 h64\"/><rect x=\"122\" y=\"50\" width=\"8\" height=\"48\"/><rect x=\"133\" y=\"30\" width=\"8\" height=\"68\"/><rect x=\"144\" y=\"66\" width=\"8\" height=\"32\"/></g><g class=\"acc\"><circle cx=\"78\" cy=\"42\" r=\"7\"/><path style=\"fill:none\" d=\"M118 96 q18 -60 62 -66\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"25\" width=\"70\" height=\"60\" rx=\"6\"/><path style=\"fill:none\" d=\"M30 78 l18 -25 l14 16 l12 -12 l16 21\"/><path style=\"fill:none\" d=\"M118 98 h64\"/><rect x=\"122\" y=\"50\" width=\"8\" height=\"48\"/><rect x=\"133\" y=\"30\" width=\"8\" height=\"68\"/><rect x=\"144\" y=\"66\" width=\"8\" height=\"32\"/></g><g class=\"acc\"><circle cx=\"78\" cy=\"42\" r=\"7\"/><path style=\"fill:none\" d=\"M118 96 q18 -60 62 -66\"/></g></svg>",
+  "tema": [
+   "HP dan foto"
+  ]
  },
  {
   "no": 45,
@@ -547,7 +704,10 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"22\" y=\"48\" width=\"42\" height=\"34\" rx=\"4\"/><path style=\"fill:none\" d=\"M64 58 h14 l10 12 v12 h-24\"/><circle cx=\"36\" cy=\"86\" r=\"6\"/><circle cx=\"74\" cy=\"86\" r=\"6\"/><circle cx=\"118\" cy=\"30\" r=\"4\"/><circle cx=\"150\" cy=\"22\" r=\"4\"/><circle cx=\"178\" cy=\"48\" r=\"4\"/><circle cx=\"160\" cy=\"82\" r=\"4\"/><circle cx=\"122\" cy=\"92\" r=\"4\"/></g><g class=\"acc\"><path d=\"M118 30 L150 22 L178 48 L160 82 L122 92 Z\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"22\" y=\"48\" width=\"42\" height=\"34\" rx=\"4\"/><path style=\"fill:none\" d=\"M64 58 h14 l10 12 v12 h-24\"/><circle cx=\"36\" cy=\"86\" r=\"6\"/><circle cx=\"74\" cy=\"86\" r=\"6\"/><circle cx=\"118\" cy=\"30\" r=\"4\"/><circle cx=\"150\" cy=\"22\" r=\"4\"/><circle cx=\"178\" cy=\"48\" r=\"4\"/><circle cx=\"160\" cy=\"82\" r=\"4\"/><circle cx=\"122\" cy=\"92\" r=\"4\"/></g><g class=\"acc\"><path d=\"M118 30 L150 22 L178 48 L160 82 L122 92 Z\"/></g></svg>",
+  "tema": [
+   "Transportasi"
+  ]
  },
  {
   "no": 46,
@@ -559,7 +719,10 @@
    "s"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M25 100 H180 M25 100 V18\"/><path style=\"fill:none\" d=\"M28 80 l14 -12 l10 10 l14 -20 l12 16 l12 -8 l14 14 l12 -24 l14 12 l14 -14 l16 8\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M28 82 C 90 78 130 62 172 20\" stroke-dasharray=\"7 6\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M25 100 H180 M25 100 V18\"/><path style=\"fill:none\" d=\"M28 80 l14 -12 l10 10 l14 -20 l12 16 l12 -8 l14 14 l12 -24 l14 12 l14 -14 l16 8\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M28 82 C 90 78 130 62 172 20\" stroke-dasharray=\"7 6\"/></g></svg>",
+  "tema": [
+   "Ekonomi dan belanja"
+  ]
  },
  {
   "no": 47,
@@ -571,7 +734,10 @@
    "s"
   ],
   "tingkat": 3,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M25 100 H180 M25 100 V18\"/><path style=\"fill:none\" d=\"M28 92 C 80 88 110 50 178 40\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M28 97 C 95 96 100 28 178 24\"/></g><text x=\"150\" y=\"70\" class=\"hand sm\" text-anchor=\"middle\">18 = 18?</text></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M25 100 H180 M25 100 V18\"/><path style=\"fill:none\" d=\"M28 92 C 80 88 110 50 178 40\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M28 97 C 95 96 100 28 178 24\"/></g><text x=\"150\" y=\"70\" class=\"hand sm\" text-anchor=\"middle\">18 = 18?</text></svg>",
+  "tema": [
+   "Pendidikan dan sains"
+  ]
  },
  {
   "no": 48,
@@ -583,7 +749,11 @@
    "s"
   ],
   "tingkat": 3,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"25\" width=\"70\" height=\"48\" rx=\"10\"/><path d=\"M52 38 l18 11 l-18 11 z\"/><path style=\"fill:none\" d=\"M110 98 h70 M116 98 v-18 h10 v18 M132 98 v-40 h10 v40 M148 98 v-26 h10 v26 M164 98 v-52 h10 v52\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M30 92 h8 M44 92 h8 M58 92 h8\"/><circle cx=\"82\" cy=\"92\" r=\"5\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"25\" width=\"70\" height=\"48\" rx=\"10\"/><path d=\"M52 38 l18 11 l-18 11 z\"/><path style=\"fill:none\" d=\"M110 98 h70 M116 98 v-18 h10 v18 M132 98 v-40 h10 v40 M148 98 v-26 h10 v26 M164 98 v-52 h10 v52\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M30 92 h8 M44 92 h8 M58 92 h8\"/><circle cx=\"82\" cy=\"92\" r=\"5\"/></g></svg>",
+  "tema": [
+   "Media sosial",
+   "Olahraga dan hiburan"
+  ]
  },
  {
   "no": 49,
@@ -596,7 +766,11 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M25 95 h150 M35 95 V60 h22 V95 M66 95 V44 h20 V95 M95 95 V66 h24 V95\"/><path style=\"fill:none\" d=\"M130 95 V52 h10 V95\"/><path style=\"fill:none\" d=\"M135 44 q-8 -10 4 -16 q-6 -10 8 -12\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M150 72 q10 -8 18 0 t18 0 M150 84 q10 -8 18 0 t18 0\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M25 95 h150 M35 95 V60 h22 V95 M66 95 V44 h20 V95 M95 95 V66 h24 V95\"/><path style=\"fill:none\" d=\"M130 95 V52 h10 V95\"/><path style=\"fill:none\" d=\"M135 44 q-8 -10 4 -16 q-6 -10 8 -12\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M150 72 q10 -8 18 0 t18 0 M150 84 q10 -8 18 0 t18 0\"/></g></svg>",
+  "tema": [
+   "Kesehatan",
+   "Alam dan lingkungan"
+  ]
  },
  {
   "no": 50,
@@ -608,6 +782,335 @@
    "ml"
   ],
   "tingkat": 2,
-  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M20 90 H70 q8 16 22 16 t22 -16 H182\"/><circle cx=\"52\" cy=\"74\" r=\"12\"/><circle cx=\"98\" cy=\"70\" r=\"12\"/><path style=\"fill:none\" d=\"M52 74 l18 -26 h20 l8 22 M66 46 h12\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M118 40 l8 -14 l8 26 l8 -34 l8 30 l8 -8\"/></g></svg>"
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M20 90 H70 q8 16 22 16 t22 -16 H182\"/><circle cx=\"52\" cy=\"74\" r=\"12\"/><circle cx=\"98\" cy=\"70\" r=\"12\"/><path style=\"fill:none\" d=\"M52 74 l18 -26 h20 l8 22 M66 46 h12\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M118 40 l8 -14 l8 26 l8 -34 l8 30 l8 -8\"/></g></svg>",
+  "tema": [
+   "Transportasi"
+  ]
+ },
+ {
+  "no": 51,
+  "slug": "survei-pembobotan",
+  "judul": "Kenapa hasil survei elektabilitas bisa berbeda-beda antarlembaga?",
+  "konsep": "Pembobotan sampel dan house effect",
+  "bidang": "Ilmu politik (metode survei)",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"22\" y=\"22\" width=\"44\" height=\"76\" rx=\"5\"/><path style=\"fill:none\" d=\"M32 40 h24 M32 54 h24 M32 68 h16\"/><path style=\"fill:none\" d=\"M95 100 V20 M180 100 H95\"/></g><g class=\"acc\"><circle cx=\"118\" cy=\"42\" r=\"6\"/><circle cx=\"150\" cy=\"62\" r=\"6\"/><circle cx=\"130\" cy=\"82\" r=\"6\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M104 42 h28 M136 62 h28 M116 82 h28\"/></g></svg>",
+  "tema": [
+   "Politik"
+  ]
+ },
+ {
+  "no": 52,
+  "slug": "kursi-sainte-lague",
+  "judul": "Bagaimana suara pemilu diubah jadi kursi DPR?",
+  "konsep": "Metode Sainte-Laguë, ambang batas, dan indeks Gallagher",
+  "bidang": "Kepemiluan",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"20\" y=\"30\" width=\"52\" height=\"66\" rx=\"5\"/><path style=\"fill:none\" d=\"M32 30 v-10 h28 v10\"/><path style=\"fill:none\" d=\"M82 62 h26 M101 56 l8 6 l-8 6\"/></g><g class=\"acc\"><rect x=\"122\" y=\"30\" width=\"18\" height=\"18\" rx=\"4\"/><rect x=\"146\" y=\"30\" width=\"18\" height=\"18\" rx=\"4\"/><rect x=\"122\" y=\"54\" width=\"18\" height=\"18\" rx=\"4\"/></g><g class=\"ink thin\"><rect x=\"146\" y=\"54\" width=\"18\" height=\"18\" rx=\"4\"/><rect x=\"122\" y=\"78\" width=\"18\" height=\"18\" rx=\"4\"/><rect x=\"146\" y=\"78\" width=\"18\" height=\"18\" rx=\"4\"/></g></svg>",
+  "tema": [
+   "Politik"
+  ]
+ },
+ {
+  "no": 53,
+  "slug": "iklan-uplift",
+  "judul": "Bagaimana kampanye memilih siapa yang dikirimi iklan politik?",
+  "konsep": "Uplift modeling: mencari orang yang berubah karena iklan",
+  "bidang": "Komunikasi politik",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 52 l44 -20 v52 l-44 -20 z M64 42 h8 v32 h-8\"/><circle cx=\"118\" cy=\"30\" r=\"8\"/><circle cx=\"150\" cy=\"30\" r=\"8\"/><circle cx=\"182\" cy=\"30\" r=\"8\"/><circle cx=\"118\" cy=\"90\" r=\"8\"/><circle cx=\"182\" cy=\"90\" r=\"8\"/></g><g class=\"acc\"><circle cx=\"150\" cy=\"60\" r=\"11\"/><path style=\"fill:none\" d=\"M80 58 H132 M125 52 l8 6 l-8 6\"/></g></svg>",
+  "tema": [
+   "Politik"
+  ]
+ },
+ {
+  "no": 54,
+  "slug": "sikap-dari-follow-svd",
+  "judul": "Bagaimana algoritma bisa menebak kecenderungan politikmu dari akun yang kamu ikuti?",
+  "konsep": "Matriks follow dan SVD: menemukan satu poros tersembunyi",
+  "bidang": "Ilmu politik (pengukuran ideologi)",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"24\" y=\"24\" width=\"72\" height=\"72\"/><path style=\"fill:none\" d=\"M42 24 v72 M60 24 v72 M78 24 v72 M24 42 h72 M24 60 h72 M24 78 h72\"/><path style=\"fill:none\" d=\"M118 60 h66 M118 54 v12 M184 54 v12\"/></g><g class=\"acc\"><rect x=\"24\" y=\"24\" width=\"18\" height=\"18\"/><rect x=\"42\" y=\"42\" width=\"18\" height=\"18\"/><rect x=\"60\" y=\"60\" width=\"18\" height=\"18\"/><rect x=\"78\" y=\"78\" width=\"18\" height=\"18\"/><circle cx=\"134\" cy=\"60\" r=\"6\"/><circle cx=\"170\" cy=\"60\" r=\"6\"/></g></svg>",
+  "tema": [
+   "Politik",
+   "Media sosial",
+   "AI dan bahasa"
+  ]
+ },
+ {
+  "no": 55,
+  "slug": "kampanye-terkoordinasi",
+  "judul": "Bagaimana peneliti mendeteksi kampanye terkoordinasi di media sosial?",
+  "konsep": "Jaringan co-sharing dan deteksi komunitas (Louvain)",
+  "bidang": "Ilmu komunikasi (analisis jaringan)",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"30\" cy=\"30\" r=\"5\"/><circle cx=\"170\" cy=\"28\" r=\"5\"/><circle cx=\"178\" cy=\"92\" r=\"5\"/><circle cx=\"26\" cy=\"96\" r=\"5\"/><circle cx=\"60\" cy=\"18\" r=\"5\"/><path d=\"M80 45 L120 45 L130 75 L100 95 L70 75 Z M80 45 L130 75 M120 45 L70 75 M80 45 L100 95 M120 45 L100 95 M70 75 L130 75\"/></g><g class=\"acc\"><circle cx=\"80\" cy=\"45\" r=\"7\"/><circle cx=\"120\" cy=\"45\" r=\"7\"/><circle cx=\"130\" cy=\"75\" r=\"7\"/><circle cx=\"100\" cy=\"95\" r=\"7\"/><circle cx=\"70\" cy=\"75\" r=\"7\"/></g></svg>",
+  "tema": [
+   "Politik",
+   "Media sosial",
+   "Keamanan digital"
+  ]
+ },
+ {
+  "no": 56,
+  "slug": "sentimen-leksikon",
+  "judul": "Bagaimana opini publik soal kebijakan diukur dari jutaan cuitan?",
+  "konsep": "Analisis sentimen berbasis leksikon dan bias representasi",
+  "bidang": "Ilmu politik (opini publik)",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 25 h70 v36 h-46 l-12 12 v-12 h-12 z\"/><path style=\"fill:none\" d=\"M32 38 h46 M32 49 h30\"/><path style=\"fill:none\" d=\"M112 95 h70\"/><rect x=\"120\" y=\"70\" width=\"18\" height=\"25\"/></g><g class=\"acc\"><rect x=\"152\" y=\"35\" width=\"18\" height=\"60\"/></g></svg>",
+  "tema": [
+   "Politik",
+   "Media sosial",
+   "AI dan bahasa"
+  ]
+ },
+ {
+  "no": 57,
+  "slug": "scroll-hadiah-acak",
+  "judul": "Kenapa scroll TikTok bikin susah berhenti?",
+  "konsep": "Hadiah acak (variable ratio) dan distribusi geometrik",
+  "bidang": "Psikologi perilaku",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"70\" y=\"12\" width=\"60\" height=\"98\" rx=\"10\"/><path style=\"fill:none\" d=\"M80 88 h40 M80 97 h24\"/></g><g class=\"acc\"><path d=\"M100 28 l6 12 l13 2 l-10 9 l3 13 l-12 -6 l-12 6 l3 -13 l-10 -9 l13 -2 z\"/><path style=\"fill:none\" d=\"M150 80 V34 M142 43 l8 -10 l8 10\"/></g></svg>",
+  "tema": [
+   "Psikologi",
+   "Media sosial"
+  ]
+ },
+ {
+  "no": 58,
+  "slug": "bias-konfirmasi",
+  "judul": "Kenapa kita lebih percaya berita yang sesuai pendapat kita?",
+  "konsep": "Bias konfirmasi dalam pembaruan keyakinan Bayes",
+  "bidang": "Psikologi kognitif",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M100 20 V96 M70 100 h60 M50 36 L150 52\"/><path d=\"M34 66 q16 16 32 0 l-16 -30 z M134 82 q16 16 32 0 l-16 -30 z\"/></g><g class=\"acc\"><rect x=\"40\" y=\"50\" width=\"20\" height=\"14\" rx=\"2\"/><rect x=\"138\" y=\"58\" width=\"24\" height=\"22\" rx=\"2\"/></g></svg>",
+  "tema": [
+   "Psikologi"
+  ]
+ },
+ {
+  "no": 59,
+  "slug": "like-pertama-polya",
+  "judul": "Kenapa ulasan dan like pertama sangat menentukan nasib sebuah postingan?",
+  "konsep": "Efek ikut-ikutan dan model guci Pólya",
+  "bidang": "Psikologi sosial",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M50 45 h60 l-8 55 h-44 z M45 45 h70\"/><circle cx=\"70\" cy=\"84\" r=\"7\"/><circle cx=\"88\" cy=\"86\" r=\"7\"/></g><g class=\"acc\"><circle cx=\"78\" cy=\"68\" r=\"7\"/><circle cx=\"94\" cy=\"66\" r=\"7\"/><path d=\"M150 92 C 128 72 130 50 144 50 C 150 50 153 56 154 60 C 155 56 158 50 164 50 C 178 50 178 74 156 92 z\"/></g></svg>",
+  "tema": [
+   "Psikologi",
+   "Sosial",
+   "Media sosial"
+  ]
+ },
+ {
+  "no": 60,
+  "slug": "pola-hp-cusum",
+  "judul": "Bagaimana pola pemakaian HP bisa memberi sinyal awal perubahan suasana hati?",
+  "konsep": "Deteksi titik perubahan dengan CUSUM",
+  "bidang": "Psikologi klinis",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M20 50 l12 -8 l12 12 l12 -14 l12 10 l12 -6 l14 26 l12 -6 l12 12 l12 -10 l12 8 l14 -4\"/><path style=\"fill:none\" d=\"M20 104 h160\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M20 104 h72 L175 74\"/><path style=\"fill:none\" d=\"M94 30 v74\" stroke-dasharray=\"4 5\"/></g></svg>",
+  "tema": [
+   "Psikologi",
+   "Kesehatan",
+   "HP dan foto"
+  ]
+ },
+ {
+  "no": 61,
+  "slug": "takut-pesawat-risiko",
+  "judul": "Kenapa kita takut naik pesawat tapi santai naik motor?",
+  "konsep": "Risiko absolut, satuan pembanding, dan bias ketersediaan",
+  "bidang": "Psikologi risiko",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"45\" cy=\"92\" r=\"14\"/><circle cx=\"95\" cy=\"92\" r=\"14\"/><path style=\"fill:none\" d=\"M45 92 l18 -24 h22 l10 24 M80 68 l-6 -14 h-10 M56 60 h16\"/></g><g class=\"acc\"><path d=\"M118 52 l60 -18 q8 0 4 6 l-22 10 l4 22 l-7 1 l-12 -17 l-15 5 l-2 9 l-5 1 l-2 -14 z\"/></g></svg>",
+  "tema": [
+   "Psikologi",
+   "Transportasi"
+  ]
+ },
+ {
+  "no": 62,
+  "slug": "grup-bystander",
+  "judul": "Kenapa makin banyak anggota grup, makin sedikit yang membalas pesan minta tolong?",
+  "konsep": "Peluang minimal satu dan efek penonton",
+  "bidang": "Psikologi sosial",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"34\" cy=\"70\" r=\"9\"/><circle cx=\"64\" cy=\"58\" r=\"9\"/><circle cx=\"96\" cy=\"70\" r=\"9\"/><circle cx=\"128\" cy=\"58\" r=\"9\"/><circle cx=\"160\" cy=\"70\" r=\"9\"/><path style=\"fill:none\" d=\"M22 104 q12 -20 24 0 M52 92 q12 -20 24 0 M84 104 q12 -20 24 0 M116 92 q12 -20 24 0 M148 104 q12 -20 24 0\"/></g><g class=\"acc\"><path d=\"M72 14 h58 v24 h-34 l-8 9 v-9 h-16 z\"/></g></svg>",
+  "tema": [
+   "Psikologi",
+   "Sosial"
+  ]
+ },
+ {
+  "no": 63,
+  "slug": "krisis-replikasi",
+  "judul": "Kenapa banyak temuan psikologi yang viral ternyata tidak terbukti saat diulang?",
+  "konsep": "P-hacking, bias publikasi, dan replikasi",
+  "bidang": "Metodologi psikologi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"40\" cy=\"40\" r=\"9\"/><circle cx=\"70\" cy=\"40\" r=\"9\"/><circle cx=\"100\" cy=\"40\" r=\"9\"/><circle cx=\"130\" cy=\"40\" r=\"9\"/><circle cx=\"160\" cy=\"40\" r=\"9\"/><circle cx=\"40\" cy=\"72\" r=\"9\"/><circle cx=\"70\" cy=\"72\" r=\"9\"/><circle cx=\"130\" cy=\"72\" r=\"9\"/><circle cx=\"160\" cy=\"72\" r=\"9\"/><path style=\"fill:none\" d=\"M30 100 h140\"/></g><g class=\"acc\"><circle cx=\"100\" cy=\"72\" r=\"11\"/><path style=\"fill:none\" d=\"M100 86 v10\"/></g></svg>",
+  "tema": [
+   "Psikologi",
+   "Pendidikan dan sains"
+  ]
+ },
+ {
+  "no": 64,
+  "slug": "paradoks-pertemanan",
+  "judul": "Kenapa teman-temanmu rata-rata punya lebih banyak teman dan follower daripada kamu?",
+  "konsep": "Paradoks pertemanan dan pengambilan sampel yang berat sebelah",
+  "bidang": "Sosiologi (jaringan sosial)",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M100 62 L40 30 M100 62 L160 30 M100 62 L38 96 M100 62 L162 96 M40 30 L38 96\"/><circle cx=\"40\" cy=\"30\" r=\"9\"/><circle cx=\"160\" cy=\"30\" r=\"9\"/><circle cx=\"38\" cy=\"96\" r=\"9\"/><circle cx=\"162\" cy=\"96\" r=\"9\"/></g><g class=\"acc\"><circle cx=\"100\" cy=\"62\" r=\"17\"/></g></svg>",
+  "tema": [
+   "Sosial",
+   "Media sosial"
+  ]
+ },
+ {
+  "no": 65,
+  "slug": "rasio-gini",
+  "judul": "Bagaimana ketimpangan ekonomi diukur dengan satu angka?",
+  "konsep": "Kurva Lorenz dan rasio Gini",
+  "bidang": "Ekonomi pembangunan",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M50 12 V104 H160 M50 104 L150 14\" /></g><g class=\"acc\"><path style=\"fill:none\" d=\"M50 104 C 100 98 136 76 150 14\"/></g></svg>",
+  "tema": [
+   "Sosial",
+   "Ekonomi dan belanja"
+  ]
+ },
+ {
+  "no": 66,
+  "slug": "ai-tidak-adil",
+  "judul": "Kenapa AI bisa bersikap tidak adil pada kelompok tertentu?",
+  "konsep": "Bias data latih dan ukuran keadilan model",
+  "bidang": "Etika AI",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M20 98 C 40 98 48 40 68 40 C 88 40 96 98 116 98\"/><path style=\"fill:none\" d=\"M14 100 h172\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M66 98 C 86 98 94 40 114 40 C 134 40 142 98 162 98\"/><path style=\"fill:none\" d=\"M118 20 V106\" stroke-dasharray=\"4 5\"/></g></svg>",
+  "tema": [
+   "Sosial",
+   "AI dan bahasa"
+  ]
+ },
+ {
+  "no": 67,
+  "slug": "ikatan-lemah-lowongan",
+  "judul": "Kenapa info lowongan kerja lebih sering datang dari kenalan jauh?",
+  "konsep": "Ikatan lemah dan betweenness di jaringan",
+  "bidang": "Sosiologi (kekuatan ikatan lemah)",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"34\" cy=\"36\" r=\"7\"/><circle cx=\"62\" cy=\"28\" r=\"7\"/><circle cx=\"40\" cy=\"72\" r=\"7\"/><circle cx=\"70\" cy=\"64\" r=\"7\"/><path style=\"fill:none\" d=\"M34 36 L62 28 L70 64 L40 72 L34 36 L70 64 M62 28 L40 72\"/><circle cx=\"136\" cy=\"52\" r=\"7\"/><circle cx=\"166\" cy=\"44\" r=\"7\"/><circle cx=\"138\" cy=\"88\" r=\"7\"/><circle cx=\"168\" cy=\"84\" r=\"7\"/><path style=\"fill:none\" d=\"M136 52 L166 44 L168 84 L138 88 L136 52 L168 84 M166 44 L138 88\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M77 63 L129 53\"/></g></svg>",
+  "tema": [
+   "Sosial",
+   "Ekonomi dan belanja"
+  ]
+ },
+ {
+  "no": 68,
+  "slug": "tagar-model-ambang",
+  "judul": "Kenapa gerakan dan petisi online bisa tiba-tiba meledak?",
+  "konsep": "Model ambang Granovetter dan titik kritis",
+  "bidang": "Sosiologi gerakan sosial",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M20 102 H180 M20 102 V14\"/><path style=\"fill:none\" d=\"M20 94 h76\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M96 94 C 116 92 116 24 136 22 H176\"/><circle cx=\"96\" cy=\"94\" r=\"6\"/></g></svg>",
+  "tema": [
+   "Politik",
+   "Sosial",
+   "Media sosial"
+  ]
+ },
+ {
+  "no": 69,
+  "slug": "survivorship-bias",
+  "judul": "Kenapa kisah \"drop out lalu jadi miliarder\" menyesatkan?",
+  "konsep": "Survivorship bias dan pembobotan balik",
+  "bidang": "Sosiologi dan statistika",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M22 74 h156\"/><circle cx=\"36\" cy=\"92\" r=\"6\"/><circle cx=\"58\" cy=\"92\" r=\"6\"/><circle cx=\"80\" cy=\"92\" r=\"6\"/><circle cx=\"102\" cy=\"92\" r=\"6\"/><circle cx=\"124\" cy=\"92\" r=\"6\"/><circle cx=\"146\" cy=\"92\" r=\"6\"/><circle cx=\"168\" cy=\"92\" r=\"6\"/></g><g class=\"acc\"><circle cx=\"100\" cy=\"30\" r=\"13\"/><path style=\"fill:none\" d=\"M80 66 q20 -32 40 0\"/></g></svg>",
+  "tema": [
+   "Sosial",
+   "Media sosial",
+   "Ekonomi dan belanja"
+  ]
+ },
+ {
+  "no": 70,
+  "slug": "viral-regresi-rata-rata",
+  "judul": "Kenapa kreator yang viral sekali sering sulit viral lagi?",
+  "konsep": "Regresi ke rata-rata",
+  "bidang": "Sosiologi (mobilitas dan keberuntungan)",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M20 78 H180\" stroke-dasharray=\"5 6\"/><path style=\"fill:none\" d=\"M20 104 H180\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M24 84 L48 74 L72 82 L96 22 L120 70 L144 80 L172 74\"/><circle cx=\"96\" cy=\"22\" r=\"7\"/></g></svg>",
+  "tema": [
+   "Sosial",
+   "Media sosial"
+  ]
  }
 ]

@@ -33,7 +33,7 @@ Kedua halaman memuat `assets/sv-render.js`, yang:
 ### Menambah topik baru
 1. Tulis `data/topik/<slug>.json` (contoh: salin salah satu file yang ada).
 2. Tambahkan `demo/<slug>.js` dan skrip di `kode/`.
-3. Tambahkan satu entri di `data/topik.json`. Kartu di beranda dan kedua halaman langsung tersedia, tanpa file HTML baru.
+3. Tambahkan satu entri di `data/topik.json`, termasuk `"tema"` (boleh lebih dari satu). Tema baru otomatis muncul di menu dropdown "Topik" di beranda, dan tautan `./?tema=<nama-tema>` langsung menampilkan tema itu. Kartu di beranda dan kedua halaman langsung tersedia, tanpa file HTML baru.
 4. Jika topik butuh susunan halaman lain, tambahkan fungsi baru di `TEMPLATES.kerja` / `TEMPLATES.buat` di `assets/sv-render.js`, lalu isi `"template": "<nama>"` di file datanya.
 
 ## Topik
@@ -87,3 +87,23 @@ Kedua halaman memuat `assets/sv-render.js`, yang:
 48. `youtube-hyperloglog` · HyperLogLog: menaksir dari kejadian yang langka (ilmu komputer)
 49. `kualitas-udara-ar` · Autoregresi: hari ini mewarisi kemarin (ilmu lingkungan)
 50. `jalan-lubang-dbscan` · DBSCAN: mengelompokkan titik yang berdesakan (teknik sipil)
+51. `survei-pembobotan` · Pembobotan sampel dan house effect (ilmu politik (metode survei))
+52. `kursi-sainte-lague` · Metode Sainte-Laguë, ambang batas, dan indeks Gallagher (kepemiluan)
+53. `iklan-uplift` · Uplift modeling: mencari orang yang berubah karena iklan (komunikasi politik)
+54. `sikap-dari-follow-svd` · Matriks follow dan SVD: menemukan satu poros tersembunyi (ilmu politik (pengukuran ideologi))
+55. `kampanye-terkoordinasi` · Jaringan co-sharing dan deteksi komunitas (Louvain) (ilmu komunikasi (analisis jaringan))
+56. `sentimen-leksikon` · Analisis sentimen berbasis leksikon dan bias representasi (ilmu politik (opini publik))
+57. `scroll-hadiah-acak` · Hadiah acak (variable ratio) dan distribusi geometrik (psikologi perilaku)
+58. `bias-konfirmasi` · Bias konfirmasi dalam pembaruan keyakinan Bayes (psikologi kognitif)
+59. `like-pertama-polya` · Efek ikut-ikutan dan model guci Pólya (psikologi sosial)
+60. `pola-hp-cusum` · Deteksi titik perubahan dengan CUSUM (psikologi klinis)
+61. `takut-pesawat-risiko` · Risiko absolut, satuan pembanding, dan bias ketersediaan (psikologi risiko)
+62. `grup-bystander` · Peluang minimal satu dan efek penonton (psikologi sosial)
+63. `krisis-replikasi` · P-hacking, bias publikasi, dan replikasi (metodologi psikologi)
+64. `paradoks-pertemanan` · Paradoks pertemanan dan pengambilan sampel yang berat sebelah (sosiologi (jaringan sosial))
+65. `rasio-gini` · Kurva Lorenz dan rasio Gini (ekonomi pembangunan)
+66. `ai-tidak-adil` · Bias data latih dan ukuran keadilan model (etika AI)
+67. `ikatan-lemah-lowongan` · Ikatan lemah dan betweenness di jaringan (sosiologi (kekuatan ikatan lemah))
+68. `tagar-model-ambang` · Model ambang Granovetter dan titik kritis (sosiologi gerakan sosial)
+69. `survivorship-bias` · Survivorship bias dan pembobotan balik (sosiologi dan statistika)
+70. `viral-regresi-rata-rata` · Regresi ke rata-rata (sosiologi (mobilitas dan keberuntungan))

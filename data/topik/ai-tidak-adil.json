@@ -1,0 +1,337 @@
+{
+ "template": "standar",
+ "no": 66,
+ "judul": "Kenapa AI bisa bersikap tidak adil pada kelompok tertentu?",
+ "bidang": "Etika AI",
+ "konsep": "Bias data latih dan ukuran keadilan model",
+ "title": "Kenapa AI bisa bersikap tidak adil pada kelompok tertentu?",
+ "desc": "Kenapa AI yang tidak punya niat jahat bisa pilih kasih? Dijelaskan dengan keputusan lama yang ditiru, dan cara mengukur keadilannya.",
+ "sumber": "Buolamwini, J., &amp; Gebru, T. (2018). Gender Shades: Intersectional accuracy disparities in commercial gender classification, FAT*. Hardt, M., Price, E., &amp; Srebro, N. (2016). Equality of opportunity in supervised learning, NeurIPS. Barocas, S., Hardt, M., &amp; Narayanan, A. (2023). Fairness and Machine Learning, MIT Press. Kota Utara, kota Selatan, dan pelamarnya fiktif.",
+ "kerja": {
+  "hook": {
+   "h1": "AI-nya akurat 88%. <span class=\"hl\">Dan tetap tidak adil.</span>",
+   "cerita": "<p>Sebuah perusahaan memakai AI untuk menyaring lamaran. Tujuannya baik: mesin tidak punya kerabat, tidak punya suasana hati, dan memperlakukan semua orang sama.</p>\n<p>Setahun kemudian seseorang memeriksa hasilnya. Pelamar dari kota Selatan yang kemampuannya sama persis ditolak hampir tiga kali lebih sering. Tidak ada yang menulis aturan itu. Dari mana mesin mempelajarinya?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"215\" y=\"140\" width=\"130\" height=\"110\" rx=\"16\"/><path style=\"fill:none\" d=\"M280 140 v-24\"/><circle cx=\"280\" cy=\"108\" r=\"8\"/></g><g class=\"ink thin\"><circle cx=\"256\" cy=\"185\" r=\"9\"/><circle cx=\"304\" cy=\"185\" r=\"9\"/><path style=\"fill:none\" d=\"M256 218 h48\"/><rect x=\"60\" y=\"80\" width=\"80\" height=\"54\" rx=\"6\"/><rect x=\"60\" y=\"250\" width=\"80\" height=\"54\" rx=\"6\"/><path style=\"fill:none\" d=\"M146 110 L208 165 M146 276 L208 225 M352 165 L410 116 M352 225 L410 268\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M424 268 l30 30 m0 -30 l-30 30\"/><path style=\"fill:none\" d=\"M422 108 l12 14 l24 -30\"/></g><text x=\"100\" y=\"114\" class=\"hand sm\" text-anchor=\"middle\">Utara</text><text x=\"100\" y=\"284\" class=\"hand sm\" text-anchor=\"middle\">Selatan</text><text x=\"100\" y=\"205\" class=\"hand sm\" text-anchor=\"middle\">kemampuan sama</text><text x=\"280\" y=\"300\" class=\"hand\" text-anchor=\"middle\">belajar dari keputusan lama</text>",
+   "hero_alt": "Sketsa: dua pelamar dengan kemampuan sama masuk ke mesin, satu diterima dan satu ditolak",
+   "stats": [
+    [
+     "26% vs 70%",
+     "Pelamar yang layak tetapi ditolak AI, dari Utara dan dari Selatan.",
+     "Simulasi StatVille"
+    ],
+    [
+     "0,8% vs 34,7%",
+     "Kesalahan tertinggi pengenal wajah komersial untuk pria berkulit terang dan perempuan berkulit gelap.",
+     "Buolamwini &amp; Gebru, 2018"
+    ],
+    [
+     "88%",
+     "Akurasi AI yang pilih kasih itu, kalau diukur dari kecocokannya dengan keputusan lama.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apa yang sebenarnya dipelajari mesin?",
+   "lead": "AI tidak mempelajari siapa yang layak. Ia mempelajari siapa yang <b>dulu diterima</b>. Dua hal itu tidak selalu sama.",
+   "isi": "<h3>Murid yang meniru catatan gurunya</h3>\n<p>Seorang guru memberi nilai 80 untuk karangan bagus dari murid yang ia kenal, dan 65 untuk karangan yang sama bagusnya dari murid baru. Ia tidak sadar melakukannya.</p>\n<p>Lalu asistennya belajar menilai dengan membaca seribu nilai lama. Asisten itu rajin, konsisten, dan tidak mengenal siapa pun. Karena rajin, ia menemukan polanya: murid baru, kurangi 15. Ia akan menerapkannya <b>setiap kali</b>, tanpa pernah lupa.</p>\n<p>Pertanyaannya bukan apakah mesin itu jahat, melainkan apa yang ada di dalam contoh yang ia tiru.</p>",
+   "pertanyaan": [
+    [
+     "Dari mana biasnya masuk?",
+     "t1"
+    ],
+    [
+     "Bukankah tinggal menghapus kolom kotanya?",
+     "t2"
+    ],
+    [
+     "Bagaimana mengukur keadilan?",
+     "t3"
+    ],
+    [
+     "Bisakah diperbaiki?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Dua kota dengan kemampuan yang sama",
+   "lead": "Kita buat dunia yang jawabannya sudah pasti: orang Utara dan Selatan sama mampunya.",
+   "langkah": [
+    {
+     "judul": "Keputusan lama yang berat sebelah",
+     "label": "Sumber bias",
+     "isi": "<p>Dulu seorang manajer menerima pelamar Utara dengan syarat biasa. Dari pelamar Selatan ia menuntut lebih, mungkin karena jarang bertemu orang dari sana.</p>\n<p>Hasilnya: 31% pelamar dari kedua kota sama-sama layak. Tetapi yang diterima 31% dari Utara dan hanya <b>12%</b> dari Selatan. Catatan inilah yang diberikan kepada AI sebagai contoh yang benar.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Menghapus kolom tidak selalu cukup",
+     "label": "Petunjuk tidak langsung",
+     "isi": "<p>Kamu menghapus kolom \"asal kota\". Kalau tidak ada petunjuk lain, AI memang memperlakukan kedua kota sama.</p>\n<p>Tetapi formulirnya masih berisi nama kampus, dan 80% orang Utara kuliah di kampus tertentu. AI tidak tahu kotanya, tetapi ia menemukan bahwa kampus itu berguna untuk menebak keputusan lama. Kotanya masuk lagi <b>lewat pintu belakang</b>.</p>",
+     "tanya": [
+      "jadi kampusnya dihapus juga?",
+      "Lalu kode pos, gaya bahasa, hobi. Daftarnya tidak habis, dan setiap penghapusan juga membuang petunjuk yang berguna. Lebih baik ukur hasilnya."
+     ]
+    },
+    {
+     "judul": "Tanya kepada yang layak",
+     "label": "Mengukur keadilan",
+     "isi": "<p>Jangan hanya bertanya \"berapa persen tebakannya benar?\" Tanyakan: dari semua orang yang <b>sebenarnya layak</b>, berapa yang ditolak? Hitung untuk setiap kota.</p>\n<p>Di Utara 26%. Di Selatan 70%. Dari sepuluh orang Selatan yang layak, tujuh pulang tanpa pekerjaan. Akurasi 88% tidak menunjukkan ini, karena akurasi itu diukur terhadap keputusan lama yang juga berat sebelah.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Samakan peluangnya",
+     "label": "Koreksi",
+     "isi": "<p>AI memberi setiap pelamar sebuah skor. Skor pelamar Selatan bergeser ke bawah karena bias yang ditiru. Jadi garis penerimaannya juga harus disesuaikan, sampai orang yang layak punya peluang yang sama di mana pun asalnya.</p>\n<p>Setelah disesuaikan, 26% lawan 26%.</p>",
+     "tanya": [
+      "bukankah garis yang berbeda itu tidak adil?",
+      "Itu pertanyaan yang serius, dan orang menjawabnya dengan cara berbeda. Ada beberapa definisi adil yang masuk akal, dan umumnya tidak bisa dipenuhi semuanya sekaligus. Memilihnya adalah keputusan manusia, bukan keputusan mesin."
+     ]
+    }
+   ],
+   "perlu": "<p>Orang sering bertanya apakah sebuah AI bias atau tidak, seolah-olah jawabannya ya atau tidak. Dengan menghitung kesalahan untuk setiap kelompok, pertanyaannya berubah menjadi: siapa yang menanggung kesalahannya, dan seberapa banyak?</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Membandingkan kesalahan model antarkelompok bernama audit keadilan, atau fairness audit.",
+   "istilah": [
+    [
+     "Keputusan lama yang ditiru",
+     "label latih",
+     "y"
+    ],
+    [
+     "Siapa yang sebenarnya layak",
+     "kebenaran",
+     "y*"
+    ],
+    [
+     "Skor dari AI",
+     "peluang prediksi",
+     "s"
+    ],
+    [
+     "Garis penerimaan",
+     "ambang",
+     "τ (tau)"
+    ],
+    [
+     "Layak tetapi ditolak",
+     "negatif palsu",
+     "FNR"
+    ],
+    [
+     "Kampus sebagai pengganti kota",
+     "variabel proksi",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Skor pelamar yang sama-sama layak",
+     "html": "<svg viewBox=\"0 0 640 250\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M50 200 H600\"/><path style=\"fill:none\" d=\"M250 200 C 320 200 340 70 400 70 C 460 70 480 200 550 200\"/><path style=\"fill:none\" d=\"M350 40 V205\" stroke-dasharray=\"6 6\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M110 200 C 180 200 200 70 260 70 C 320 70 340 200 410 200\"/></g><text x=\"440\" y=\"60\" class=\"hand\">Utara</text><text x=\"215\" y=\"60\" class=\"hand acc-t\" text-anchor=\"end\">Selatan</text><text x=\"358\" y=\"34\" class=\"hand sm\">garis terima</text><text x=\"250\" y=\"230\" class=\"hand sm\" text-anchor=\"middle\">ditolak</text><text x=\"450\" y=\"230\" class=\"hand sm\" text-anchor=\"middle\">diterima</text></svg>",
+     "ket": "Kemampuannya sama, tetapi seluruh skor Selatan bergeser ke kiri. Satu garis memotong keduanya di tempat yang berbeda."
+    }
+   ],
+   "rumus": [
+    [
+     "Skor yang dipelajari AI",
+     "\\[ s = \\frac{1}{1 + e^{-(b_0 + b_1 \\cdot \\text{tes} + b_2 \\cdot \\text{Selatan})}} \\]",
+     "<p>Ini <a href=\"../topik/?t=paylater-regresi-logistik\">regresi logistik</a>. AI mencari b₀, b₁, dan b₂ yang paling cocok dengan keputusan lama. Kolom Selatan berisi 1 atau 0.</p>"
+    ],
+    [
+     "Berapa harga menjadi orang Selatan",
+     "\\[ \\frac{b_2}{b_1} = -0{,}87 \\]",
+     "<p>b₂ negatif, karena orang Selatan dulu lebih sering ditolak. Dibagi b₁, artinya terbaca: berasal dari Selatan <b>setara dengan nilai tes turun 0,87 poin</b>, pada tes yang sebaran nilainya sekitar 1,1 poin. Itu kira-kira seperti turun dari peringkat 50 ke peringkat 78 di antara 100 pelamar.</p>"
+    ],
+    [
+     "Peluang yang sama untuk yang layak",
+     "\\[ \\text{FNR}_g = \\frac{\\text{layak tapi ditolak di kota } g}{\\text{semua yang layak di kota } g}, \\qquad \\text{FNR}_U = \\text{FNR}_S \\]",
+     "<p>Ukuran ini bernama equality of opportunity. Pada awalnya 26% lawan 70%. Ambang Selatan lalu diturunkan dari 0,50 menjadi 0,10 sampai keduanya <b>26%</b>.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Kita tahu siapa yang benar-benar layak.",
+     "Di dunia nyata ini yang paling sulit. Orang yang ditolak tidak pernah punya kesempatan membuktikannya."
+    ],
+    [
+     "Kemampuan kedua kota sama.",
+     "Kita menetapkannya di simulasi."
+    ],
+    [
+     "Hanya ada satu ukuran adil.",
+     "Ada yang lain, misalnya tingkat penerimaan yang sama, dan ukuran-ukuran itu bisa bertentangan."
+    ],
+    [
+     "Pelamar dibagi dua kelompok saja.",
+     "Pada audit pengenal wajah, kesalahan terbesar justru muncul di gabungan dua ciri."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Geser garis penerimaannya",
+   "lead": "Kedua bukit adalah skor pelamar yang sama-sama layak dari dua kota. Bias menentukan seberapa jauh bukit Selatan bergeser.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"350\" aria-label=\"Sebaran skor AI untuk pelamar yang layak dari dua kota\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Bias yang dipelajari dari data lama <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"0\" max=\"20\" value=\"9\" step=\"1\"></label><label>Ambang untuk Utara <output id=\"uO\"></output><input type=\"range\" id=\"u\" min=\"-10\" max=\"25\" value=\"5\" step=\"1\"></label><label>Ambang untuk Selatan <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"-20\" max=\"25\" value=\"5\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"sm\">Samakan peluang yang layak</button><button type=\"button\" class=\"btn\" id=\"rs\">Ambang sama</button></div></div></div>",
+   "coba": [
+    [
+     "Lihat pengaturan awalnya, dengan bias 0,9.",
+     "Dari pelamar yang layak, berapa yang ditolak di setiap kota?",
+     "<p>18% di Utara dan 64% di Selatan, dengan satu garis yang sama.</p>\n<p><b>Artinya:</b> aturan yang sama untuk semua orang tidak menjamin hasil yang adil, kalau skornya sudah berat sebelah.</p>"
+    ],
+    [
+     "Turunkan biasnya menjadi 0.",
+     "Apa yang terjadi pada kedua bukit?",
+     "<p>Berimpit, dan keduanya 18%.</p>\n<p><b>Artinya:</b> mesinnya baik-baik saja. Yang bermasalah adalah contoh yang diberikan kepadanya.</p>"
+    ],
+    [
+     "Kembalikan bias ke 0,9, lalu tekan \"Samakan peluang yang layak\".",
+     "Ke mana garis Selatan bergerak?",
+     "<p>Ke kiri, sampai yang layak tapi ditolak sama-sama 18% dan yang diterima sama-sama 33%.</p>\n<p><b>Artinya:</b> koreksi di ujung bisa menolong, tetapi hanya kalau ada yang mengukur dulu.</p>"
+    ],
+    [
+     "Kembali ke ambang yang sama, lalu naikkan keduanya ke 1,5.",
+     "Kalau perusahaan menjadi lebih ketat pada semua orang, siapa yang paling terkena?",
+     "<p>Selatan. Yang layak tapi ditolak 68% di Utara dan 94% di Selatan.</p>\n<p><b>Artinya:</b> ketika lowongan makin sedikit, kelompok yang dirugikan hampir hilang sama sekali.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke perusahaan tadi. AI-nya mengerjakan persis apa yang diminta: meniru keputusan lama dengan akurasi 88%. Yang belum dilakukan siapa pun adalah bertanya kepada catatan lama itu, apakah ia pantas ditiru.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "AI meniru contoh",
+     "Kalau contohnya berat sebelah, hasilnya juga."
+    ],
+    [
+     "Menghapus kolom tidak cukup",
+     "Petunjuk lain bisa menggantikannya."
+    ],
+    [
+     "Akurasi bisa menyembunyikan",
+     "Hitung kesalahan untuk setiap kelompok."
+    ],
+    [
+     "Adil punya lebih dari satu arti",
+     "Memilihnya adalah tugas manusia."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏦 Kredit",
+     "Pengajuan yang layak tapi ditolak, menurut daerah."
+    ],
+    [
+     "🩺 Kesehatan",
+     "Model yang dilatih dari pasien satu kelompok saja."
+    ],
+    [
+     "📷 Kamera",
+     "Pengenal wajah yang gagal pada kulit gelap."
+    ],
+    [
+     "🗣️ Asisten suara",
+     "Logat daerah yang lebih sering salah dengar."
+    ],
+    [
+     "🌐 Penerjemah",
+     "Kata \"dokter\" dan \"perawat\" yang diberi jenis kelamin."
+    ],
+    [
+     "🎓 Penerimaan siswa",
+     "Nilai yang dipengaruhi fasilitas sekolah asal."
+    ]
+   ],
+   "lakukan_judul": "Bertanya kepada AI yang menilai manusia",
+   "lakukan": [
+    "Tanyakan data apa yang dipakai untuk melatihnya, dan siapa yang membuat keputusan di dalam data itu.",
+    "Minta angka kesalahannya per kelompok, bukan hanya akurasi totalnya.",
+    "Kalau keputusan otomatis merugikanmu, minta ditinjau oleh manusia.",
+    "Kalau kamu membuat model, ukur dulu sebelum menghapus kolom."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Latih AI yang <span class=\"hl\">pilih kasih</span> dengan Python",
+  "sub": "Kita buat 20.000 pelamar dari dua kota yang sama mampunya, melatih AI dengan keputusan lama yang berat sebelah, lalu mengukur dan memperbaikinya.",
+  "rencana": "Karena kemampuan setiap pelamar kita buat sendiri, kita tahu persis siapa yang ditolak padahal layak.",
+  "sederhana": "Pada data sungguhan kebenaran itu tidak tersedia, dan justru di sanalah pekerjaan yang sulit dimulai.",
+  "alat": [
+   [
+    "numpy",
+    "membuat pelamar"
+   ],
+   [
+    "scikit-learn",
+    "regresi logistik"
+   ],
+   [
+    "matplotlib",
+    "sebaran skor"
+   ]
+  ],
+  "data": "20.000 pelamar simulasi, 40% dari Selatan. Sebaran kemampuannya sama. Manajer lama menuntut lebih dari pelamar Selatan.",
+  "data_singkat": "20.000 pelamar simulasi",
+  "ringkas": "Buat pelamar dan keputusan lama, latih AI, ukur kesalahannya per kota, lalu sesuaikan ambangnya.",
+  "alur": [
+   "pelamar & keputusan lama",
+   "latih AI",
+   "ukur per kota",
+   "koreksi ambang"
+  ],
+  "asumsi": [
+   [
+    "Layak berarti kemampuan di atas 0,5.",
+    "Batas yang kita tetapkan sendiri."
+   ],
+   [
+    "Tes sedikit berisik.",
+    "Orang yang mampu bisa mendapat nilai kurang baik."
+   ],
+   [
+    "80% orang Utara dari kampus Utara.",
+    "Di Selatan hanya 10%."
+   ],
+   [
+    "AI hanya melihat keputusan lama.",
+    "Ia tidak pernah melihat kemampuan yang sebenarnya."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "ml",
+    "judul": "Buat pelamar dan manajer lama",
+    "isi": "<p>Kolom <code>diterima_dulu</code> memakai batas 0,5 untuk Utara dan 1,2 untuk Selatan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 31% pelamar kedua kota sama-sama layak, tetapi yang diterima 31% lawan 12%.</p>",
+    "keluaran": "          | layak | diterima dulu\nUtara     |   31% | 31%\nSelatan   |   31% | 12%"
+   },
+   {
+    "tag": "ml",
+    "judul": "Latih AI dengan catatan itu",
+    "isi": "<p>Separuh data untuk melatih, separuh untuk menguji.</p>",
+    "baca": "<p><b>Cara membacanya.</b> AI-nya cocok 88% dengan keputusan lama, dan menganggap orang Selatan setara dengan nilai tes yang 0,87 lebih rendah.</p>",
+    "keluaran": "Akurasi meniru keputusan lama: 88%\nBerasal dari Selatan setara dengan nilai tes turun 0.87"
+   },
+   {
+    "tag": "ml",
+    "judul": "Ukur per kota",
+    "isi": "<p><code>ukur</code> menghitung dua angka: berapa yang diterima, dan berapa yang layak tetapi ditolak.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Kalau kotanya dihapus, kesalahannya hampir sama, 43% dan 46%. Kalau kampusnya tetap ada, bedanya muncul lagi, 36% dan 58%.</p>",
+    "keluaran": "Utara vs Selatan               | tingkat diterima | layak tapi ditolak\nAI tahu asal kota              |   28% vs  9% |     26% vs 70%\nkolom kota dihapus             |   19% vs 18% |     43% vs 46%\nkota dihapus, kampus tetap ada |   23% vs 14% |     36% vs 58%"
+   },
+   {
+    "tag": "ml",
+    "judul": "Sesuaikan ambangnya",
+    "isi": "<p>Ambang Selatan dicari dari data latih, supaya porsi layak tapi ditolak sama dengan Utara.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Keduanya menjadi 26%, dan tingkat penerimaannya sama-sama 28%.</p>",
+    "keluaran": "ambang Selatan disesuaikan     |   28% vs 28% |     26% vs 26%\nAmbang Utara 0.50, ambang Selatan 0.10"
+   }
+  ],
+  "hasil": "<p>Kedua sebaran hanya berisi pelamar yang <b>layak</b>.</p>\n<ul><li><b>Biru, Utara</b>: sebagian besar berada di kanan garis, jadi diterima.</li><li><b>Oranye, Selatan</b>: bentuknya sama, tetapi bergeser ke kiri sehingga sebagian besar ditolak.</li><li><b>Garis putus-putus</b> adalah ambang yang sama untuk semua orang.</li></ul>\n<p>Jarak antara kedua bukit itulah yang dipelajari AI dari manajer lama.</p>",
+  "file": "statville_66_adil.py",
+  "keluaran_penuh": "          | layak | diterima dulu\nUtara     |   31% | 31%\nSelatan   |   31% | 12%\n\nAkurasi meniru keputusan lama: 88%\nBerasal dari Selatan setara dengan nilai tes turun 0.87\n\nUtara vs Selatan               | tingkat diterima | layak tapi ditolak\nAI tahu asal kota              |   28% vs  9% |     26% vs 70%\nkolom kota dihapus             |   19% vs 18% |     43% vs 46%\nkota dihapus, kampus tetap ada |   23% vs 14% |     36% vs 58%\nambang Selatan disesuaikan     |   28% vs 28% |     26% vs 26%\nAmbang Utara 0.50, ambang Selatan 0.10",
+  "waktu": "2,0",
+  "grafik": "grafik/grafik_66.png"
+ }
+}

@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 59,
+ "judul": "Kenapa ulasan dan like pertama sangat menentukan nasib sebuah postingan?",
+ "bidang": "Psikologi sosial",
+ "konsep": "Efek ikut-ikutan dan model guci Pólya",
+ "title": "Kenapa ulasan dan like pertama sangat menentukan nasib sebuah postingan?",
+ "desc": "Kenapa konten yang sama bisa viral atau tenggelam? Dijelaskan dengan efek ikut-ikutan dan model guci Pólya.",
+ "sumber": "Salganik, M. J., Dodds, P. S., &amp; Watts, D. J. (2006). Experimental study of inequality and unpredictability in an artificial cultural market, Science. Muchnik, L., Aral, S., &amp; Taylor, S. J. (2013). Social influence bias: A randomized experiment, Science. Eggenberger, F., &amp; Pólya, G. (1923). Über die Statistik verketteter Vorgänge. Lagu dan pendengar di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Lagunya sama. Di sini juara satu, <span class=\"hl\">di sana tidak terdengar</span>.",
+   "cerita": "<p>Kamu mengunggah video yang sama di dua akun. Di akun pertama, tiga temanmu kebetulan sedang online dan langsung memberi like. Di akun kedua, mereka sedang tidur.</p>\n<p>Seminggu kemudian, yang pertama ditonton puluhan ribu orang. Yang kedua berhenti di dua ratus. Apakah tiga like itu benar-benar bisa mengubah nasibnya?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"80\" y=\"110\" width=\"150\" height=\"100\" rx=\"12\"/><rect x=\"330\" y=\"110\" width=\"150\" height=\"100\" rx=\"12\"/></g><g class=\"ink thin\"><path d=\"M140 138 l34 22 l-34 22 z M390 138 l34 22 l-34 22 z\"/><path style=\"fill:none\" d=\"M80 330 C 130 326 190 318 230 236\"/><path style=\"fill:none\" d=\"M330 330 C 390 326 440 326 480 322\"/></g><g class=\"acc\"><circle cx=\"96\" cy=\"98\" r=\"9\"/><circle cx=\"120\" cy=\"92\" r=\"9\"/><circle cx=\"144\" cy=\"98\" r=\"9\"/></g><text x=\"155\" y=\"70\" class=\"hand sm acc-t\" text-anchor=\"middle\">3 like di menit pertama</text><text x=\"405\" y=\"96\" class=\"hand sm\" text-anchor=\"middle\">0 like</text><text x=\"155\" y=\"365\" class=\"hand\" text-anchor=\"middle\">viral</text><text x=\"405\" y=\"365\" class=\"hand\" text-anchor=\"middle\">tenggelam</text>",
+   "hero_alt": "Sketsa: dua video yang sama, satu mendapat tiga like awal dan naik, yang lain datar",
+   "stats": [
+    [
+     "+32%",
+     "Naiknya peluang komentar mendapat nilai positif dari pembaca pertama setelah diberi satu nilai positif palsu.",
+     "Muchnik dkk., Science, 2013"
+    ],
+    [
+     "48 lagu, 8 dunia",
+     "Percobaan sungguhan dengan lebih dari 14.000 orang: lagu yang sama mendapat nasib berbeda di setiap dunia.",
+     "Salganik dkk., Science, 2006"
+    ],
+    [
+     "13% → 37%",
+     "Peluang satu lagu menjadi juara di simulasi setelah diberi satu like tambahan di awal.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kalau semuanya sama bagus, siapa yang menang?",
+   "lead": "Kita menganggap yang populer pasti lebih bagus. Untuk menguji anggapan itu, buang dulu perbedaan mutunya.",
+   "isi": "<h3>Dua warung di jalan yang sepi</h3>\n<p>Dua warung baru dibuka bersebelahan. Masakannya sama enak. Tamu pertama memilih warung kiri, hanya karena kebetulan. Tamu kedua melihat satu warung berisi dan satu kosong, lalu ikut ke kiri. Sebulan kemudian warung kiri antre, warung kanan tutup.</p>\n<p>Orang yang lewat berkata, \"wajar, yang kiri pasti lebih enak\". Percobaan Salganik menguji hal ini dengan lagu. Ia membuat beberapa \"dunia\" yang terpisah, dan di setiap dunia pendengar bisa melihat berapa kali lagu diunduh oleh penghuni dunianya. Lagu yang sama berakhir di peringkat yang berbeda-beda.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana keramaian menular?",
+     "t1"
+    ],
+    [
+     "Kenapa awalnya begitu penting?",
+     "t2"
+    ],
+    [
+     "Apakah mutu tidak berpengaruh?",
+     "t3"
+    ],
+    [
+     "Bisakah like awal dibeli?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Sebuah guci berisi delapan bola",
+   "lead": "Setiap bola berwarna mewakili satu lagu. Semua lagu mulai dengan satu bola, jadi peluangnya sama.",
+   "langkah": [
+    {
+     "judul": "Ambil satu, kembalikan dua",
+     "label": "Aturan guci",
+     "isi": "<p>Pendengar pertama menutup mata dan mengambil satu bola. Warnanya merah. Ia mendengarkan lagu merah, menyukainya, lalu mengembalikan bola itu <b>ditambah satu bola merah baru</b>.</p>\n<p>Sekarang ada sembilan bola, dua di antaranya merah. Peluang pendengar kedua mengambil merah bukan lagi 1 dari 8, melainkan <b>2 dari 9</b>. Orang tidak meniru dengan sengaja. Yang ramai memang lebih sering terlihat.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Guci yang masih kosong mudah berubah",
+     "label": "Kenapa awal menentukan",
+     "isi": "<p>Satu bola tambahan saat isi guci 8 mengubah peluang merah dari 12,5% menjadi 22%. Satu bola tambahan saat isinya 1.000 hampir tidak terasa.</p>\n<p>Jadi beberapa pengambilan pertama membentuk campurannya, dan ribuan pengambilan berikutnya hanya <b>mempertahankan</b> campuran itu.</p>",
+     "tanya": [
+      "apakah porsinya akhirnya kembali rata?",
+      "Tidak. Porsinya menjadi tenang di suatu angka, tetapi angkanya berbeda setiap kali guci dimulai dari awal. Inilah yang membuat pemenangnya tidak bisa ditebak."
+     ]
+    },
+    {
+     "judul": "Mutu tetap ada pengaruhnya",
+     "label": "Yang jujur",
+     "isi": "<p>Di simulasi ini semua lagu sengaja dibuat sama bagus, supaya terlihat apa yang bisa dilakukan keberuntungan sendirian. Di dunia nyata mutunya berbeda.</p>\n<p>Pada percobaan lagu itu, lagu yang paling bagus jarang berakhir di bawah, dan lagu yang paling jelek jarang menang. Tetapi lagu di antara keduanya bisa berakhir <b>di mana saja</b>.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Dorongan kecil di saat yang tepat",
+     "label": "Like palsu",
+     "isi": "<p>Di sebuah situs berita, peneliti memberi satu nilai positif palsu pada komentar yang dipilih acak. Hanya satu. Komentar itu akhirnya mendapat nilai rata-rata 25% lebih tinggi.</p>\n<p>Itulah alasan orang membeli like pertama, dan alasan platform berusaha memberantasnya. Dorongannya kecil, tetapi diberikan saat guci masih hampir kosong.</p>",
+     "tanya": [
+      "jadi beli like saja?",
+      "Jangan. Itu melanggar aturan platform, dan akun palsu tidak benar-benar menonton. Lagi pula penonton yang merasa tertipu tidak akan kembali."
+     ]
+    }
+   ],
+   "perlu": "<p>Melihat satu dunia saja, kita selalu bisa mengarang alasan kenapa pemenangnya menang. Dengan mengulang dunia seribu kali, kita bisa memisahkan mana yang karena mutu dan mana yang karena kebetulan di awal.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Permainan \"ambil satu, kembalikan dua\" bernama guci Pólya, dari nama matematikawan George Pólya.",
+   "istilah": [
+    [
+     "Banyak bola satu warna",
+     "like lagu i",
+     "n<sub>i</sub>"
+    ],
+    [
+     "Isi seluruh guci",
+     "total like",
+     "T"
+    ],
+    [
+     "Ikut yang ramai",
+     "herding",
+     "–"
+    ],
+    [
+     "Yang kaya makin kaya",
+     "keterikatan pada yang populer",
+     "–"
+    ],
+    [
+     "Seberapa besar orang ikut keramaian",
+     "pengaruh sosial",
+     "s"
+    ],
+    [
+     "Awal menentukan akhir",
+     "ketergantungan jalur",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Satu bola tambahan di guci kecil dan guci besar",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink thin\"><path d=\"M90 60 h140 l-18 130 h-104 z M390 40 h180 l-20 160 h-140 z\"/><circle cx=\"124\" cy=\"174\" r=\"12\"/><circle cx=\"148\" cy=\"174\" r=\"12\"/><circle cx=\"172\" cy=\"174\" r=\"12\"/><circle cx=\"196\" cy=\"174\" r=\"12\"/><circle cx=\"136\" cy=\"152\" r=\"12\"/><circle cx=\"184\" cy=\"152\" r=\"12\"/><circle cx=\"148\" cy=\"130\" r=\"12\"/></g><g class=\"acc\"><circle cx=\"160\" cy=\"152\" r=\"12\"/><circle cx=\"172\" cy=\"130\" r=\"12\"/><circle cx=\"480\" cy=\"66\" r=\"9\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M400 100 h160 M404 125 h152 M407 150 h146 M410 175 h140\"/></g><text x=\"160\" y=\"222\" class=\"hand\" text-anchor=\"middle\">1 dari 8 → 2 dari 9</text><text x=\"480\" y=\"228\" class=\"hand\" text-anchor=\"middle\">hampir tidak berubah</text></svg>",
+     "ket": "Di awal, satu orang menggeser peluang hampir dua kali lipat. Nanti, seribu orang pun sulit menggesernya."
+    }
+   ],
+   "rumus": [
+    [
+     "Peluang lagu i dipilih",
+     "\\[ P(i) = \\frac{n_i}{T} \\]",
+     "<p>Di awal setiap lagu punya n = 1 dan T = 8, jadi peluangnya 1/8 = 12,5%. Setelah satu orang memilih lagu merah: n = 2 dan T = 9, menjadi <b>22,2%</b>. Lagu lain turun menjadi 1/9 = 11,1%.</p>"
+    ],
+    [
+     "Kalau hanya sebagian orang ikut-ikutan",
+     "\\[ P(i) = s\\,\\frac{n_i}{T} + (1-s)\\,\\frac{1}{8} \\]",
+     "<p>s adalah porsi pendengar yang mengikuti keramaian. Sisanya memilih sendiri tanpa melihat angka. Kalau s = 0, sejarah tidak berpengaruh dan semua lagu berakhir di sekitar 12,5%.</p>"
+    ],
+    [
+     "Porsi akhir yang diharapkan",
+     "\\[ E[\\text{porsi akhir } i] = \\frac{n_i \\text{ awal}}{T \\text{ awal}} = \\frac{1 + b}{8 + b} \\]",
+     "<p>Rata-rata porsi di akhir sama dengan porsi di awal. Jadi memberi lagu A bonus b = 1 like menaikkan harapannya dari 1/8 menjadi 2/9 = 22%, dan b = 10 menjadi 11/18 = <b>61%</b>. Bonus itu bertahan selamanya.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Semua lagu sama bagus.",
+     "Pengandaian ini disengaja, supaya mutu tidak ikut campur."
+    ],
+    [
+     "Setiap orang memilih satu kali.",
+     "Kenyataannya orang bisa menyukai banyak konten."
+    ],
+    [
+     "Peluang sebanding dengan jumlah like.",
+     "Algoritma feed bisa memperkuat atau meredamnya."
+    ],
+    [
+     "Tidak ada bosan.",
+     "Konten sungguhan juga menua dan digantikan."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Jalankan dua belas dunia sekaligus",
+   "lead": "Setiap baris adalah satu dunia yang dimulai dari nol. Angka di kotak adalah porsi like. Kotak biru adalah juaranya.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"400\" aria-label=\"Porsi like delapan lagu di dua belas dunia\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Pendengar yang ikut keramaian <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"0\" max=\"100\" value=\"100\" step=\"5\"></label><label>Like tambahan untuk lagu A di awal <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"0\" max=\"20\" value=\"0\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Ulangi semua dunia</button></div></div></div>",
+   "coba": [
+    [
+     "Tekan \"Ulangi semua dunia\" beberapa kali.",
+     "Apakah ada lagu yang lebih sering menang?",
+     "<p>Tidak ada. Juaranya berpindah-pindah, dan lagu A menang di sekitar 12% dunia, sesuai jatah adilnya.</p>\n<p><b>Artinya:</b> di dalam satu dunia, sang juara terlihat jauh lebih unggul. Dilihat dari semua dunia, ia hanya beruntung.</p>"
+    ],
+    [
+     "Turunkan pendengar yang ikut keramaian dari 100% ke 0%.",
+     "Bagaimana tampilan barisnya?",
+     "<p>Semua kotak hampir sama, dan juaranya hanya mendapat sekitar 14%, bukan 34%.</p>\n<p><b>Artinya:</b> ketimpangan itu tidak berasal dari lagunya, melainkan dari kebiasaan saling melihat.</p>"
+    ],
+    [
+     "Kembalikan ke 100%. Beri lagu A satu like tambahan, lalu tiga.",
+     "Berapa besar pengaruh satu like di antara seribu?",
+     "<p>Dengan satu like, lagu A menang di 35% dunia. Dengan tiga like, 73%.</p>\n<p><b>Artinya:</b> tiga like di awal lebih berharga daripada ratusan like di akhir.</p>"
+    ],
+    [
+     "Beri lagu A 10 like, lalu turunkan yang ikut keramaian menjadi 50%.",
+     "Apakah like tambahan masih sekuat tadi?",
+     "<p>Porsinya turun dari 61% menjadi 19%.</p>\n<p><b>Artinya:</b> dorongan awal hanya kuat kalau orang mengikuti keramaian. Kalau banyak yang menilai sendiri, dorongannya cepat memudar.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke dua akunmu. Tiga like itu bisa menentukan, terutama kalau orang dan algoritma memakai keramaian sebagai petunjuk. Kabar baiknya: satu video yang sepi tidak membuktikan videomu jelek. Mungkin gucinya hanya dimulai dari warna yang salah.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Yang ramai menarik keramaian",
+     "Peluang dipilih sebanding dengan yang sudah ada."
+    ],
+    [
+     "Awal lebih kuat daripada akhir",
+     "Satu like di antara delapan berbeda dengan satu like di antara seribu."
+    ],
+    [
+     "Juara bisa kebetulan",
+     "Dengan lagu yang sama bagus pun selalu muncul satu pemenang besar."
+    ],
+    [
+     "Populer bukan bukti mutu",
+     "Hanya petunjuk, dan petunjuknya sering dimulai dari undian."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📚 Buku laris",
+     "Label \"terlaris\" membuat buku makin laris."
+    ],
+    [
+     "🔬 Kutipan ilmiah",
+     "Makalah yang sering dikutip makin sering dikutip."
+    ],
+    [
+     "🏙️ Pertumbuhan kota",
+     "Kota besar menarik lebih banyak pendatang."
+    ],
+    [
+     "⌨️ Standar teknologi",
+     "Susunan QWERTY bertahan karena sudah dipakai banyak orang."
+    ],
+    [
+     "🍜 Rumah makan",
+     "Antrean dianggap tanda enak."
+    ],
+    [
+     "🧬 Genetika populasi",
+     "Satu varian bisa menjadi umum hanya karena kebetulan."
+    ]
+   ],
+   "lakukan_judul": "Menghadapi angka like",
+   "lakukan": [
+    "Nilai sebuah konten sebelum melihat jumlah like-nya.",
+    "Kalau kamu kreator, unggah saat penontonmu sedang aktif, supaya orang pertama yang melihat memang orang yang tepat.",
+    "Jangan menilai ide dari satu unggahan. Coba lagi dengan waktu atau pembuka yang berbeda.",
+    "Beri dukungan awal pada karya bagus yang masih sepi. Pengaruhnya lebih besar daripada yang kamu kira."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Jalankan <span class=\"hl\">1.000 dunia</span> dengan Python",
+  "sub": "Kita buat delapan lagu yang sama bagus, lalu mengulang sejarahnya seribu kali untuk melihat siapa yang menjadi juara.",
+  "rencana": "Di dunia nyata sejarah hanya terjadi sekali. Di komputer, kita bisa menekan tombol ulang.",
+  "sederhana": "Percobaan aslinya memakai lagu dan pendengar sungguhan. Kita membuang perbedaan mutu supaya terlihat apa yang bisa dilakukan kebetulan.",
+  "alat": [
+   [
+    "numpy",
+    "menjalankan semua dunia sekaligus"
+   ],
+   [
+    "matplotlib",
+    "peta porsi like tiap dunia"
+   ]
+  ],
+  "data": "Delapan lagu, masing-masing mulai dari satu like. Di setiap dunia datang 1.000 pendengar satu per satu.",
+  "data_singkat": "8 lagu, 1.000 pendengar, 1.000 dunia",
+  "ringkas": "Tulis aturan guci, ulangi seribu dunia, kurangi pengaruh keramaian, lalu beri satu lagu dorongan kecil di awal.",
+  "alur": [
+   "guci berisi 8 bola",
+   "1.000 dunia",
+   "kurangi ikut-ikutan",
+   "like tambahan"
+  ],
+  "asumsi": [
+   [
+    "Semua lagu sama bagus.",
+    "Tidak ada yang pantas menang lebih dari yang lain."
+   ],
+   [
+    "Semua mulai dengan 1 like.",
+    "Tanpa itu tidak ada yang bisa terpilih."
+   ],
+   [
+    "Pendengar datang satu per satu.",
+    "Masing-masing melihat keadaan terbaru."
+   ],
+   [
+    "Dunia tidak saling memengaruhi.",
+    "Setiap dunia punya sejarahnya sendiri."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Tulis satu dunia",
+    "isi": "<p>Setiap baris matriks <code>like</code> adalah satu dunia, jadi semua dunia berjalan bersamaan dalam satu putaran.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Di dunia ketiga, lagu A menguasai 61% like. Di dunia kedua, juaranya H dengan 27%. Lagunya sama, pendengarnya sama banyak.</p>",
+    "keluaran": "Porsi like lagu A-H (%), semua orang ikut yang ramai\n  dunia 1:   16   23    9   14    6    9    5   17 -> pemenang B\n  dunia 2:   15    8   16    6   15    8    4   27 -> pemenang H\n  dunia 3:   61    6    2    3    5   12    6    4 -> pemenang A"
+   },
+   {
+    "tag": "s",
+    "judul": "Ulangi seribu kali",
+    "isi": "<p><code>argmax</code> mencari juara setiap dunia, lalu kita hitung berapa kali tiap lagu menang.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Kemenangan terbagi hampir rata, 111 sampai 138 kali. Tetapi di dalam satu dunia, juaranya rata-rata menguasai 34%, hampir tiga kali jatah adilnya.</p>",
+    "keluaran": "Jumlah kemenangan lagu A-H: [120, 111, 116, 128, 129, 124, 134, 138]\nPorsi rata-rata lagu pemenang: 34% (kalau merata: 12,5%)"
+   },
+   {
+    "tag": "s",
+    "judul": "Kurangi ikut-ikutan",
+    "isi": "<p><code>ikut</code> mengatur porsi pendengar yang melihat keramaian. Sisanya memilih acak dengan peluang yang sama.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dengan 50% yang ikut, juaranya hanya 16%. Ketimpangan besar baru muncul saat hampir semua orang ikut-ikutan.</p>",
+    "keluaran": "Ikut yang ramai | porsi pemenang | porsi lagu terbawah\n             0% |            14% | 10.9%\n            50% |            16% | 9.4%\n            90% |            27% | 4.2%\n           100% |            34% | 1.6%"
+   },
+   {
+    "tag": "s",
+    "judul": "Beri dorongan kecil",
+    "isi": "<p>Kita tambahkan beberapa like untuk lagu A sebelum siapa pun datang, lalu bandingkan dengan rumus.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Satu like menaikkan peluang juara dari 13% ke 37%. Sepuluh like membuat lagu A selalu juara. Porsi akhirnya cocok dengan rumus (1 + b)/(8 + b).</p>",
+    "keluaran": "Like tambahan di awal | porsi akhir lagu A | A jadi pemenang | rumus porsi\n                    0 |                12% |             13% | 12%\n                    1 |                23% |             37% | 22%\n                    3 |                36% |             74% | 36%\n                   10 |                61% |            100% | 61%"
+   }
+  ],
+  "hasil": "<p>Setiap baris adalah satu dunia, setiap kolom satu lagu.</p>\n<ul><li><b>Kiri, memilih sendiri-sendiri</b>: semua angka antara 10 dan 15. Dunia-dunianya hampir kembar.</li><li><b>Kanan, ikut yang ramai</b>: ada kotak gelap di setiap baris, tetapi letaknya berpindah-pindah.</li></ul>\n<p>Bacalah gambar kanan menurut kolom. Lagu yang juara di satu dunia bisa hanya mendapat beberapa persen di dunia lain.</p>",
+  "file": "statville_59_polya.py",
+  "keluaran_penuh": "Porsi like lagu A-H (%), semua orang ikut yang ramai\n  dunia 1:   16   23    9   14    6    9    5   17 -> pemenang B\n  dunia 2:   15    8   16    6   15    8    4   27 -> pemenang H\n  dunia 3:   61    6    2    3    5   12    6    4 -> pemenang A\n\nJumlah kemenangan lagu A-H: [120, 111, 116, 128, 129, 124, 134, 138]\nPorsi rata-rata lagu pemenang: 34% (kalau merata: 12,5%)\n\nIkut yang ramai | porsi pemenang | porsi lagu terbawah\n             0% |            14% | 10.9%\n            50% |            16% | 9.4%\n            90% |            27% | 4.2%\n           100% |            34% | 1.6%\n\nLike tambahan di awal | porsi akhir lagu A | A jadi pemenang | rumus porsi\n                    0 |                12% |             13% | 12%\n                    1 |                23% |             37% | 22%\n                    3 |                36% |             74% | 36%\n                   10 |                61% |            100% | 61%",
+  "waktu": "1,3",
+  "grafik": "grafik/grafik_59.png"
+ }
+}

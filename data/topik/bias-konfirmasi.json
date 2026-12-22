@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 58,
+ "judul": "Kenapa kita lebih percaya berita yang sesuai pendapat kita?",
+ "bidang": "Psikologi kognitif",
+ "konsep": "Bias konfirmasi dalam pembaruan keyakinan Bayes",
+ "title": "Kenapa kita lebih percaya berita yang sesuai pendapat kita?",
+ "desc": "Kenapa dua orang membaca berita yang sama tapi makin yakin pada pendapat masing-masing? Dijelaskan dengan pembaruan Bayes yang adil dan yang berat sebelah.",
+ "sumber": "Nickerson, R. S. (1998). Confirmation bias: A ubiquitous phenomenon in many guises, Review of General Psychology. Lord, C. G., Ross, L., &amp; Lepper, M. R. (1979). Biased assimilation and attitude polarization, Journal of Personality and Social Psychology. Rabin, M., &amp; Schrag, J. L. (1999). First impressions matter: A model of confirmatory bias, Quarterly Journal of Economics. Rani, Bayu, dan beritanya fiktif.",
+ "kerja": {
+  "hook": {
+   "h1": "Seratus berita yang sama. <span class=\"hl\">Dua orang yang makin jauh.</span>",
+   "cerita": "<p>Rani yakin kopi baik untuk kesehatan. Bayu yakin sebaliknya. Selama setahun mereka membaca seratus berita yang sama persis di grup keluarga. Separuh mendukung kopi, separuh menentangnya.</p>\n<p>Akhir tahun, Rani lebih yakin daripada sebelumnya. Bayu juga lebih yakin, ke arah yang berlawanan. Bagaimana mungkin bahan yang sama menghasilkan dua kesimpulan?</p>",
+   "hero_svg": "<g class=\"ink\"><circle cx=\"110\" cy=\"230\" r=\"40\"/><circle cx=\"450\" cy=\"230\" r=\"40\"/></g><g class=\"ink thin\"><rect x=\"230\" y=\"110\" width=\"100\" height=\"70\" rx=\"6\"/><rect x=\"230\" y=\"200\" width=\"100\" height=\"70\" rx=\"6\"/><path style=\"fill:none\" d=\"M246 130 h68 M246 148 h50 M246 220 h68 M246 238 h50\"/><path style=\"fill:none\" d=\"M225 240 C 200 245 180 240 155 235 M335 150 C 370 160 390 185 418 205\" stroke-dasharray=\"4 7\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M225 145 C 190 155 170 180 145 205\"/><path style=\"fill:none\" d=\"M335 240 C 360 246 385 242 405 236\"/></g><text x=\"280\" y=\"98\" class=\"hand sm\" text-anchor=\"middle\">mendukung</text><text x=\"280\" y=\"295\" class=\"hand sm\" text-anchor=\"middle\">menentang</text><text x=\"110\" y=\"310\" class=\"hand\" text-anchor=\"middle\">Rani</text><text x=\"450\" y=\"310\" class=\"hand\" text-anchor=\"middle\">Bayu</text>",
+   "hero_alt": "Sketsa: dua orang menerima dua berita yang sama, masing-masing memperhatikan yang sesuai pendapatnya",
+   "stats": [
+    [
+     "60 → 100",
+     "Jarak keyakinan Rani dan Bayu, dalam poin, kalau berita berlawanan hanya ditimbang separuh.",
+     "Simulasi StatVille"
+    ],
+    [
+     "1979",
+     "Tahun percobaan klasik: orang makin terbelah setelah membaca bukti campuran yang sama.",
+     "Lord, Ross &amp; Lepper, 1979"
+    ],
+    [
+     "0,9",
+     "Bobot yang nyaris adil pun sudah membuat keduanya menjauh.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apakah pendapat berbeda berarti ada yang keras kepala?",
+   "lead": "Berangkat dari titik yang berbeda itu wajar. Yang menarik adalah apa yang terjadi setelahnya.",
+   "isi": "<h3>Timbangan yang jarumnya sedikit bengkok</h3>\n<p>Bayangkan setiap orang membawa timbangan di kepala. Berita yang mendukung ditaruh di sebelah kanan, yang menentang di sebelah kiri. Timbangan yang lurus akan berakhir di tempat yang sama dengan awalnya kalau beratnya imbang.</p>\n<p>Sekarang bengkokkan jarumnya sedikit. Berita yang tidak kita sukai terasa kurang meyakinkan: \"sumbernya siapa?\", \"itu kasus khusus\". Berita yang kita sukai langsung masuk. Kita tidak merasa curang. Kita merasa <b>kritis</b>, hanya saja di satu sisi.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana cara menimbang yang adil?",
+     "t1"
+    ],
+    [
+     "Di mana kecurangannya masuk?",
+     "t2"
+    ],
+    [
+     "Kenapa bias kecil berakibat besar?",
+     "t3"
+    ],
+    [
+     "Bisakah bukti yang banyak menolong?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Rani, Bayu, dan segelas kopi",
+   "lead": "Tuliskan keyakinan mereka sebagai angka. Rani 80% yakin kopi menyehatkan. Bayu hanya 20%.",
+   "langkah": [
+    {
+     "judul": "Setiap berita menggeser sedikit",
+     "label": "Menimbang dengan adil",
+     "isi": "<p>Rani 80% yakin. Dalam bentuk taruhan, itu <b>4 banding 1</b>. Datang satu berita yang menentang. Berita seperti itu 1,5 kali lebih mungkin muncul kalau kopi memang tidak menyehatkan. Jadi taruhannya dibagi 1,5: menjadi 2,7 banding 1, atau sekitar <b>73%</b>.</p>\n<p>Lalu datang berita pendukung. Taruhannya dikali 1,5 dan kembali ke 4 banding 1. Imbang.</p>\n<p>Setelah 50 berita pendukung dan 50 penentang, Rani kembali tepat di 80%, Bayu di 20%. Bukti yang imbang tidak mengubah siapa pun, dan itu benar.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Jempol di timbangan",
+     "label": "Tempat biasnya",
+     "isi": "<p>Sekarang Rani menimbang berita yang menentang hanya <b>separuh</b> beratnya. Bukan menolak, hanya kurang percaya. Berita tadi menurunkan keyakinannya ke 76,6%, bukan 72,7%. Selisihnya kecil dan tidak terasa.</p>\n<p>Lalu berita pendukung datang, dan yang ini ditimbang penuh. Setelah satu berita menentang dan satu mendukung, Rani tidak kembali ke 80%. Ia sedikit di atasnya, sekitar 83%.</p>",
+     "tanya": [
+      "Bayu juga begitu?",
+      "Sama persis, dengan arah terbalik. Bagi Bayu, yang ditimbang separuh adalah berita pendukung kopi."
+     ]
+    },
+    {
+     "judul": "Sedikit demi sedikit, seratus kali",
+     "label": "Kenapa makin jauh",
+     "isi": "<p>Setiap pasang berita mendorong Rani naik sedikit dan Bayu turun sedikit. Setelah seratus berita, Rani hampir 100% yakin dan Bayu hampir 0%.</p>\n<p>Mereka membaca bahan yang sama, dengan cara yang sama, dan sama-sama merasa sudah mempertimbangkan kedua sisi. Yang berbeda hanya titik awalnya.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Bukti yang jelas pun bisa kalah",
+     "label": "Batasnya",
+     "isi": "<p>Bagaimana kalau kopi memang tidak menyehatkan, dan 60 dari 100 berita menentangnya? Penimbang yang adil hampir pasti berubah pikiran: hanya 4% yang tetap yakin.</p>\n<p>Penimbang yang memberi bobot separuh? <b>80%</b> tetap yakin kopi menyehatkan. Bukan karena kurang membaca. Mereka membaca seratus berita.</p>",
+     "tanya": [
+      "jadi harus percaya semua berita?",
+      "Tidak. Meragukan sumber yang buruk itu baik. Yang perlu diperiksa adalah apakah kamu memakai ukuran yang sama untuk berita yang kamu sukai."
+     ]
+    }
+   ],
+   "perlu": "<p>Menambah informasi sering dianggap obat untuk perbedaan pendapat. Model ini menunjukkan kapan obat itu bekerja dan kapan tidak. Kalau cara menimbangnya berat sebelah, membaca lebih banyak justru memperlebar jarak.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Mengubah keyakinan sedikit demi sedikit ketika bukti datang bernama pembaruan Bayes.",
+   "istilah": [
+    [
+     "Keyakinan sebelum membaca",
+     "prior",
+     "P"
+    ],
+    [
+     "Keyakinan setelah membaca",
+     "posterior",
+     "P′"
+    ],
+    [
+     "4 banding 1",
+     "odds",
+     "O = P / (1 − P)"
+    ],
+    [
+     "Seberapa kuat satu berita",
+     "rasio kemungkinan (likelihood ratio)",
+     "LR"
+    ],
+    [
+     "Jempol di timbangan",
+     "bobot bukti berlawanan",
+     "w"
+    ],
+    [
+     "Kecenderungan menyukai yang sepaham",
+     "bias konfirmasi",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Satu berita menentang, dua cara menimbang",
+     "html": "<svg viewBox=\"0 0 640 210\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 110 H590 M60 100 v20 M590 100 v20\"/><circle cx=\"484\" cy=\"110\" r=\"10\"/><circle cx=\"445\" cy=\"110\" r=\"10\"/><path style=\"fill:none\" d=\"M484 92 C 474 66 455 66 446 90\"/></g><g class=\"acc\"><circle cx=\"466\" cy=\"110\" r=\"10\"/></g><text x=\"60\" y=\"150\" class=\"hand sm\">0%</text><text x=\"590\" y=\"150\" class=\"hand sm\" text-anchor=\"end\">100%</text><text x=\"496\" y=\"86\" class=\"hand sm\">awal 80%</text><text x=\"430\" y=\"150\" class=\"hand sm\" text-anchor=\"middle\">adil 72,7%</text><text x=\"480\" y=\"182\" class=\"hand sm acc-t\" text-anchor=\"middle\">bias 76,6%</text><path style=\"fill:none\" d=\"M470 124 L476 160\" class=\"ink thin\"/></svg>",
+     "ket": "Selisih satu berita hanya empat poin. Setelah seratus berita, selisihnya menjadi segalanya."
+    }
+   ],
+   "rumus": [
+    [
+     "Aturan yang adil",
+     "\\[ O' = O \\times LR \\qquad 4 \\times \\tfrac{1}{1{,}5} = 2{,}67 \\;\\Rightarrow\\; P' = \\frac{2{,}67}{2{,}67 + 1} = 72{,}7\\% \\]",
+     "<p>Keyakinan 80% ditulis sebagai odds 0,8/0,2 = 4. Berita yang menentang mengalikan odds dengan 1/1,5, berita yang mendukung dengan 1,5. Angka 1,5 adalah kekuatan berita yang kita andaikan.</p>"
+    ],
+    [
+     "Dijumlahkan, supaya mudah diikuti",
+     "\\[ \\ln O_{100} = \\ln O_0 + \\sum_{t=1}^{100} b_t \\ln 1{,}5 \\qquad b_t = \\pm 1 \\]",
+     "<p>Dengan logaritma, perkalian berubah menjadi penjumlahan. Lima puluh kali +0,405 dan lima puluh kali −0,405 menghasilkan nol. Karena itu keyakinan kembali ke tempat awal.</p>"
+    ],
+    [
+     "Aturan yang berat sebelah",
+     "\\[ \\ln O' = \\ln O + w\\, b \\ln LR, \\qquad w < 1 \\text{ kalau berita melawan keyakinan} \\]",
+     "<p>Dengan w = 0,5, satu pasang berita tidak lagi saling menghapus. Sisanya 0,405 − 0,203 = <b>+0,203</b> ke arah keyakinan semula. Lima puluh pasang memberi dorongan sekitar 10. Karena e¹⁰ kira-kira 22.000, taruhannya menjadi puluhan ribu banding satu.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Semua berita sama kuat.",
+     "Kenyataannya penelitian besar dan status di grup tidak sebanding."
+    ],
+    [
+     "Berita saling lepas.",
+     "Sepuluh berita sering mengutip satu sumber yang sama."
+    ],
+    [
+     "Bobotnya tetap.",
+     "Orang bisa lebih terbuka pada topik yang tidak menyangkut identitasnya."
+    ],
+    [
+     "Keyakinan bisa ditulis sebagai angka.",
+     "Ini penyederhanaan. Hasil penelitian tentang orang yang makin terbelah juga tidak selalu sama di setiap topik."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Ubah berat jempolnya",
+   "lead": "Garis biru adalah Rani, garis oranye adalah Bayu. Deretan kotak di bawah adalah seratus berita: biru mendukung klaim, oranye menentang.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"340\" aria-label=\"Keyakinan Rani dan Bayu setelah setiap berita\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Bobot untuk berita yang berlawanan <output id=\"wO\"></output><input type=\"range\" id=\"w\" min=\"0\" max=\"100\" value=\"100\" step=\"5\"></label><label>Berita yang mendukung klaim <output id=\"dO\"></output><input type=\"range\" id=\"d\" min=\"20\" max=\"80\" value=\"50\" step=\"5\"></label><label>Keyakinan awal Rani <output id=\"aO\"></output><input type=\"range\" id=\"a\" min=\"55\" max=\"95\" value=\"80\" step=\"5\"></label><label>Keyakinan awal Bayu <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"5\" max=\"45\" value=\"20\" step=\"5\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Biarkan bobotnya 1,00. Ikuti kedua garis sampai kanan.",
+     "Setelah naik turun seratus kali, di mana mereka berakhir?",
+     "<p>Tepat di tempat awal, 80% dan 20%. Jaraknya tetap 60 poin.</p>\n<p><b>Artinya:</b> penimbang yang adil boleh berbeda pendapat, tetapi bukti yang imbang tidak menambah perbedaannya.</p>"
+    ],
+    [
+     "Turunkan bobotnya sedikit, dari 1,00 ke 0,90.",
+     "Sepuluh persen terasa kecil. Seberapa besar akibatnya?",
+     "<p>Jaraknya melebar dari 60 menjadi 91 poin.</p>\n<p><b>Artinya:</b> bias yang nyaris tidak terasa menumpuk kalau diulang seratus kali.</p>"
+    ],
+    [
+     "Kembalikan bobot ke 1,00. Ubah berita pendukung menjadi 40 dari 100.",
+     "Sekarang buktinya condong menentang. Siapa yang berubah pikiran?",
+     "<p>Rani. Keyakinannya turun dari 80% menjadi 0,1%. Mereka akhirnya sepakat.</p>\n<p><b>Artinya:</b> dengan timbangan yang lurus, bukti yang condong mempertemukan orang.</p>"
+    ],
+    [
+     "Biarkan 40 dari 100, lalu turunkan bobotnya ke 0,50.",
+     "Apakah bukti yang sama masih mempertemukan mereka?",
+     "<p>Tidak. Rani berakhir di 99,6%, Bayu di 0%. Coba berita pendukung 30 dari 100, dan Rani akhirnya menyerah.</p>\n<p><b>Artinya:</b> bias tidak membuat bukti mustahil didengar, tetapi menaikkan jumlah bukti yang diperlukan.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke grup keluarga. Rani dan Bayu tidak membaca berita yang berbeda, dan tidak ada yang berbohong. Mereka hanya lebih cepat bertanya \"sumbernya siapa?\" pada berita yang tidak mereka sukai. Coba perhatikan kapan terakhir kali kamu menanyakannya pada berita yang kamu sukai.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Bayes: odds dikali kekuatan bukti",
+     "Keyakinan bergeser sedikit setiap kali ada bukti."
+    ],
+    [
+     "Bukti imbang tidak mengubah apa pun",
+     "Kalau ditimbang dengan adil."
+    ],
+    [
+     "Bias kecil menumpuk",
+     "Bobot 0,9 saja sudah memisahkan dua orang."
+    ],
+    [
+     "Lebih banyak membaca belum tentu cukup",
+     "Cara menimbang lebih penting daripada banyaknya bacaan."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🩺 Diagnosis",
+     "Dokter dilatih mencari gejala yang membantah dugaan pertamanya."
+    ],
+    [
+     "⚖️ Penyidikan",
+     "Bukti yang meringankan tersangka harus dicari juga."
+    ],
+    [
+     "📈 Investasi",
+     "Orang cenderung membaca kabar baik tentang saham yang sudah dibeli."
+    ],
+    [
+     "🔬 Penelitian",
+     "Penilai tidak diberi tahu kelompok mana yang mendapat obat."
+    ],
+    [
+     "👔 Wawancara kerja",
+     "Kesan lima menit pertama memengaruhi cara menilai jawaban berikutnya."
+    ],
+    [
+     "🤝 Pertengkaran",
+     "Kita mengingat kejadian yang membenarkan kita."
+    ]
+   ],
+   "lakukan_judul": "Meluruskan timbangan sendiri",
+   "lakukan": [
+    "Untuk berita yang kamu sukai, ajukan pertanyaan yang sama kerasnya seperti untuk berita yang tidak kamu sukai.",
+    "Tanyakan \"bukti apa yang akan membuatku berubah pikiran?\" sebelum membaca.",
+    "Cari satu alasan terbaik dari pihak yang tidak kamu setujui.",
+    "Tulis tingkat keyakinanmu dalam persen, lalu lihat lagi bulan depan."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Buat dua orang yang <span class=\"hl\">makin yakin</span> dengan Python",
+  "sub": "Kita beri Rani dan Bayu seratus berita yang sama, lalu mengubah satu angka saja: seberapa berat mereka menimbang berita yang tidak mereka sukai.",
+  "rencana": "Dengan satu fungsi pendek, kita bisa menjalankan pembaca yang adil dan pembaca yang bias di atas bahan yang sama persis.",
+  "sederhana": "Pikiran manusia tentu tidak menghitung logaritma. Model ini menggambarkan akibatnya, bukan proses di dalam kepala.",
+  "alat": [
+   [
+    "numpy",
+    "urutan berita dan pembaruan keyakinan"
+   ],
+   [
+    "matplotlib",
+    "perjalanan keyakinan"
+   ]
+  ],
+  "data": "Seratus berita simulasi, 50 mendukung dan 50 menentang, dalam urutan acak. Kekuatan setiap berita 1,5.",
+  "data_singkat": "100 berita simulasi dengan urutan acak",
+  "ringkas": "Susun berita, tulis aturan pembaruan dengan bobot, jalankan untuk dua orang, lalu uji saat bukti sebenarnya condong.",
+  "alur": [
+   "100 berita",
+   "pembaruan Bayes",
+   "beri bobot",
+   "uji 1.000 urutan"
+  ],
+  "asumsi": [
+   [
+    "Satu berita bernilai 1,5.",
+    "Tidak ada berita yang jauh lebih kuat daripada yang lain."
+   ],
+   [
+    "Rani mulai dari 80%, Bayu 20%.",
+    "Supaya jaraknya sama dari tengah."
+   ],
+   [
+    "Bias mengikuti keyakinan saat itu.",
+    "Kalau keyakinannya berbalik, yang diremehkan ikut berbalik."
+   ],
+   [
+    "Tidak ada yang lupa.",
+    "Setiap berita berpengaruh selamanya."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Susun beritanya",
+    "isi": "<p>+1 berarti mendukung dan −1 menentang. <code>rng.permutation</code> mengacak urutannya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Persis 50 dan 50. Kalau ada yang berubah pikiran nanti, penyebabnya pasti bukan ketidakseimbangan berita.</p>",
+    "keluaran": "Urutan 30 berita pertama: ++-++++-++-+-----+--+--++++-++\nMendukung: 50 | menentang: 50"
+   },
+   {
+    "tag": "s",
+    "judul": "Tulis aturan pembaruan",
+    "isi": "<p>Keyakinan disimpan sebagai log odds, supaya setiap berita cukup dijumlahkan. Berita yang melawan keyakinan saat ini dikalikan bobot.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Satu berita menentang menurunkan keyakinan 80% menjadi 72,7% bagi yang adil, dan 76,6% bagi yang menimbang separuh.</p>",
+    "keluaran": "Satu berita menentang, keyakinan awal 80%:\n  bobot 1    -> 72.7%\n  bobot 0.5  -> 76.6%\n  bobot 0.25 -> 78.3%"
+   },
+   {
+    "tag": "s",
+    "judul": "Jalankan untuk dua orang",
+    "isi": "<p>Rani dan Bayu membaca deret yang sama. Hanya bobotnya yang kita ubah.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dengan bobot 1 jaraknya tetap 60 poin. Dengan 0,9 menjadi 88 poin. Dengan 0,5 keduanya sampai di ujung yang berlawanan.</p>",
+    "keluaran": "Bobot berita berlawanan | Rani (awal 80%) | Bayu (awal 20%) | jarak\n                    1.0 |           80.0% |           20.0% | 60 poin\n                    0.9 |           96.8% |            8.3% | 88 poin\n                    0.8 |           99.6% |            0.7% | 99 poin\n                    0.5 |          100.0% |            0.0% | 100 poin"
+   },
+   {
+    "tag": "s",
+    "judul": "Uji saat klaimnya salah",
+    "isi": "<p>Setiap berita kini punya peluang 60% untuk menentang. Kita ulangi dengan 1.000 urutan berbeda.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Hanya 4% penimbang adil yang tetap yakin. Dengan bobot 0,5 menjadi 80%, dan dengan bobot 0,25 semuanya.</p>",
+    "keluaran": "60% berita menentang. Berapa orang (dari 1.000 urutan berita) tetap yakin klaimnya benar?\n  bobot 1    -> 4%\n  bobot 0.8  -> 18%\n  bobot 0.5  -> 80%\n  bobot 0.25 -> 100%"
+   }
+  ],
+  "hasil": "<p>Kedua gambar memakai seratus berita yang sama persis.</p>\n<ul><li><b>Kiri, menimbang adil</b>: kedua garis naik turun bersama, lalu kembali ke tempat awal. Bentuknya seperti dua orang yang mendengar kabar yang sama.</li><li><b>Kanan, berita berlawanan ditimbang separuh</b>: setelah sekitar 20 berita keduanya sudah terpisah, dan setelah itu tidak ada berita yang cukup kuat untuk menarik mereka kembali.</li></ul>",
+  "file": "statville_58_konfirmasi.py",
+  "keluaran_penuh": "Urutan 30 berita pertama: ++-++++-++-+-----+--+--++++-++\nMendukung: 50 | menentang: 50\n\nSatu berita menentang, keyakinan awal 80%:\n  bobot 1    -> 72.7%\n  bobot 0.5  -> 76.6%\n  bobot 0.25 -> 78.3%\n\nBobot berita berlawanan | Rani (awal 80%) | Bayu (awal 20%) | jarak\n                    1.0 |           80.0% |           20.0% | 60 poin\n                    0.9 |           96.8% |            8.3% | 88 poin\n                    0.8 |           99.6% |            0.7% | 99 poin\n                    0.5 |          100.0% |            0.0% | 100 poin\n\n60% berita menentang. Berapa orang (dari 1.000 urutan berita) tetap yakin klaimnya benar?\n  bobot 1    -> 4%\n  bobot 0.8  -> 18%\n  bobot 0.5  -> 80%\n  bobot 0.25 -> 100%",
+  "waktu": "1,8",
+  "grafik": "grafik/grafik_58.png"
+ }
+}

@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 61,
+ "judul": "Kenapa kita takut naik pesawat tapi santai naik motor?",
+ "bidang": "Psikologi risiko",
+ "konsep": "Risiko absolut, satuan pembanding, dan bias ketersediaan",
+ "title": "Kenapa kita takut naik pesawat tapi santai naik motor?",
+ "desc": "Kenapa yang menakutkan belum tentu yang paling berbahaya? Dijelaskan dengan risiko per kilometer dan bias ketersediaan.",
+ "sumber": "Savage, I. (2013). Comparing the fatality risks in United States transportation across modes and over time, Research in Transportation Economics. Tversky, A., &amp; Kahneman, D. (1973). Availability: A heuristic for judging frequency and probability, Cognitive Psychology. Lichtenstein, S., dkk. (1978). Judged frequency of lethal events. Ritchie, H. (2019). Does the news reflect what we die from?, Our World in Data. Angka risiko di halaman ini dari Amerika Serikat tahun 2000–2009, bukan Indonesia.",
+ "kerja": {
+  "hook": {
+   "h1": "Tanganmu dingin di pesawat. <span class=\"hl\">Tapi santai di atas motor.</span>",
+   "cerita": "<p>Pesawat bergetar sedikit. Kamu mencengkeram sandaran tangan dan teringat berita kecelakaan yang kamu tonton tahun lalu. Dua jam kemudian kamu mendarat dengan selamat, lalu pulang naik ojek sambil membalas pesan.</p>\n<p>Bagian mana dari perjalanan itu yang paling berbahaya?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M90 150 l210 -56 q30 -4 14 18 l-76 34 l14 66 l-22 4 l-42 -52 l-56 16 l-8 30 l-16 4 l-6 -44 z\"/></g><g class=\"acc\"><circle cx=\"350\" cy=\"312\" r=\"34\"/><circle cx=\"468\" cy=\"312\" r=\"34\"/><path style=\"fill:none\" d=\"M350 312 l44 -56 h52 l22 56 M436 256 l-14 -32 h-26 M376 238 h40\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 350 H510\"/><path style=\"fill:none\" d=\"M340 120 q14 -10 28 0 M330 140 q24 -16 48 0\"/></g><text x=\"200\" y=\"258\" class=\"hand\" text-anchor=\"middle\">jantung berdebar</text><text x=\"410\" y=\"205\" class=\"hand acc-t\" text-anchor=\"middle\">santai saja</text>",
+   "hero_alt": "Sketsa: pesawat dengan tulisan jantung berdebar, dan motor dengan tulisan santai saja",
+   "stats": [
+    [
+     "3.029×",
+     "Risiko kematian per kilometer naik motor dibanding naik pesawat di Amerika Serikat, 2000–2009.",
+     "Dihitung dari Savage, 2013"
+    ],
+    [
+     "29% vs 2,8%",
+     "Porsi penyakit jantung dalam kematian di Amerika Serikat, dan porsinya dalam liputan New York Times.",
+     "Our World in Data, 2023"
+    ],
+    [
+     "0,46 km",
+     "Jarak naik motor yang risikonya setara dengan terbang 1.400 km, dengan data yang sama.",
+     "Hitungan StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana membandingkan dua bahaya?",
+   "lead": "Jumlah korban saja tidak cukup. Kita perlu bertanya: per apa?",
+   "isi": "<h3>Dua belokan yang berbeda</h3>\n<p>Di belokan pertama terjadi 10 kecelakaan setahun, di belokan kedua hanya 2. Belokan pertama lebih berbahaya? Belum tentu. Kalau yang pertama dilewati sejuta motor dan yang kedua hanya seribu, justru yang kedua yang harus dihindari.</p>\n<p>Jumlah korban harus dibagi dengan <b>seberapa banyak orang menghadapi bahaya itu</b>. Untuk perjalanan, ukurannya bisa kilometer, jam, atau jumlah perjalanan. Kita memakai kilometer, karena pertanyaan orang biasanya: untuk sampai ke kota itu, lebih aman naik apa?</p>\n<p class=\"note\">Data yang dipakai berasal dari Amerika Serikat. Jalan, helm, dan jenis motor di Indonesia berbeda. Pakailah angkanya untuk belajar cara membandingkan, bukan sebagai angka risiko Indonesia.</p>",
+   "pertanyaan": [
+    [
+     "Apa satuan yang adil?",
+     "t1"
+    ],
+    [
+     "Bagaimana dengan risiko dalam setahun?",
+     "t2"
+    ],
+    [
+     "Kenapa yang jarang terasa sering?",
+     "t3"
+    ],
+    [
+     "Apakah takut itu bodoh?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Perjalanan sejauh 100 juta kilometer",
+   "lead": "Bayangkan semua orang menempuh jarak yang sama: 100 juta kilometer, kira-kira dua pertiga jarak Bumi ke Matahari.",
+   "langkah": [
+    {
+     "judul": "Samakan jaraknya",
+     "label": "Satuan",
+     "isi": "<p>Di atas motor, jarak sejauh itu memakan sekitar <b>13 nyawa</b>. Di mobil, sekitar 0,45. Di pesawat penumpang, sekitar 0,004, atau satu nyawa setiap 23 miliar kilometer.</p>\n<p>Tidak ada penumpang yang menempuh jarak sejauh itu sendirian. Angka ini dikumpulkan dari jutaan orang.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Lalu kalikan dengan jarakmu",
+     "label": "Risiko pribadi",
+     "isi": "<p>Pergi pulang kerja naik motor 20 km sehari, 300 hari, berarti 6.000 km setahun. Dengan angka tadi, risikonya sekitar <b>1 dari 1.265</b> dalam setahun.</p>\n<p>Terbang pergi pulang mudik 1.400 km? Sekitar 1 dari 16 juta. Setahun kerja naik motor kira-kira 13 ribu kali lebih berisiko daripada satu kali mudik naik pesawat.</p>",
+     "tanya": [
+      "1 dari 1.265 itu besar atau kecil?",
+      "Untuk satu orang, kemungkinan besar tidak terjadi apa-apa, dan karena itu kita merasa aman. Untuk sejuta orang dengan kebiasaan yang sama, itu berarti sekitar 790 kematian setahun."
+     ]
+    },
+    {
+     "judul": "Yang mudah diingat terasa sering",
+     "label": "Bias ketersediaan",
+     "isi": "<p>Coba ingat satu kecelakaan pesawat. Mudah, bukan? Ada rekaman, wawancara keluarga, dan liputan berhari-hari. Sekarang coba ingat satu kecelakaan motor yang terjadi kemarin di kotamu.</p>\n<p>Otak kita menebak seberapa sering sesuatu terjadi dari <b>seberapa mudah contohnya muncul</b>. Padahal yang mudah muncul adalah yang ramai diberitakan. Yang diberitakan adalah yang langka.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Rasa kendali",
+     "label": "Kenapa motor terasa aman",
+     "isi": "<p>Di motor, tanganmu yang memegang setang. Di pesawat, kamu hanya duduk. Kita merasa lebih aman saat memegang kendali, walaupun sebagian besar bahayanya berasal dari pengendara lain.</p>\n<p>Kebiasaan juga mengikis rasa takut. Seribu perjalanan motor yang selamat terasa seperti bukti, padahal risiko 1 dari 1.265 dalam setahun memang hampir selalu berakhir selamat.</p>",
+     "tanya": [
+      "jadi orang yang takut terbang itu salah?",
+      "Rasa takut bukan kesalahan. Ia hanya tidak pandai berhitung. Angka bisa membantumu memutuskan, dan kalau takutnya berat, ada terapi yang terbukti menolong."
+     ]
+    }
+   ],
+   "perlu": "<p>Rasa takut memakai ingatan sebagai data, dan ingatan kita diisi oleh berita. Dengan membagi jumlah korban dengan jarak, dua bahaya yang rasanya sangat berbeda bisa ditaruh di timbangan yang sama.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Jumlah korban dibagi jarak bernama tingkat risiko. Jarak yang ditempuh bernama paparan.",
+   "istilah": [
+    [
+     "Jarak yang ditempuh",
+     "paparan (exposure)",
+     "d"
+    ],
+    [
+     "Kematian per 100 juta km",
+     "tingkat risiko",
+     "r"
+    ],
+    [
+     "Peluang meninggal dalam setahun",
+     "risiko absolut",
+     "R"
+    ],
+    [
+     "Berapa kali lipat",
+     "risiko relatif",
+     "RR"
+    ],
+    [
+     "Yang mudah diingat terasa sering",
+     "bias ketersediaan",
+     "–"
+    ],
+    [
+     "Porsi berita dibagi porsi korban",
+     "rasio liputan",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Kematian per 100 juta kilometer, setiap langkah berarti 10 kali lipat",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M70 170 H590\"/><path style=\"fill:none\" d=\"M90 162 v16 M206 162 v16 M322 162 v16 M438 162 v16 M554 162 v16\"/><circle cx=\"164\" cy=\"170\" r=\"9\"/><circle cx=\"187\" cy=\"170\" r=\"9\"/><circle cx=\"256\" cy=\"170\" r=\"9\"/><circle cx=\"398\" cy=\"170\" r=\"9\"/></g><g class=\"acc\"><circle cx=\"568\" cy=\"170\" r=\"11\"/></g><text x=\"90\" y=\"206\" class=\"hand sm\" text-anchor=\"middle\">0,001</text><text x=\"206\" y=\"206\" class=\"hand sm\" text-anchor=\"middle\">0,01</text><text x=\"322\" y=\"206\" class=\"hand sm\" text-anchor=\"middle\">0,1</text><text x=\"438\" y=\"206\" class=\"hand sm\" text-anchor=\"middle\">1</text><text x=\"554\" y=\"206\" class=\"hand sm\" text-anchor=\"middle\">10</text><text x=\"148\" y=\"146\" class=\"hand sm\" text-anchor=\"middle\">pesawat</text><text x=\"196\" y=\"116\" class=\"hand sm\" text-anchor=\"middle\">bus</text><path style=\"fill:none\" class=\"ink thin\" d=\"M190 122 L187 156\"/><text x=\"256\" y=\"146\" class=\"hand sm\" text-anchor=\"middle\">kereta</text><text x=\"398\" y=\"146\" class=\"hand sm\" text-anchor=\"middle\">mobil</text><text x=\"566\" y=\"146\" class=\"hand sm acc-t\" text-anchor=\"middle\">motor</text></svg>",
+     "ket": "Pada penggaris biasa, empat kendaraan pertama akan menumpuk di titik nol."
+    }
+   ],
+   "rumus": [
+    [
+     "Ubah satuan dari penelitian",
+     "\\[ r = \\frac{212}{1{,}609 \\times 10} = 13{,}17 \\]",
+     "<p>Savage melaporkan 212 kematian per miliar <b>mil</b> untuk motor. Satu mil sama dengan 1,609 km, jadi dibagi 1,609 menjadi per miliar km. Lalu dibagi 10 menjadi per 100 juta km. Untuk pesawat: 0,07 menjadi 0,0043.</p>"
+    ],
+    [
+     "Risiko dalam setahun",
+     "\\[ R = r \\times \\frac{d}{100\\text{ juta}} = 13{,}17 \\times \\frac{6.000}{100.000.000} = 0{,}00079 \\]",
+     "<p>Jarak 20 km × 300 hari = 6.000 km. Satu dibagi 0,00079 adalah sekitar <b>1.265</b>, jadi risikonya 1 dari 1.265.</p>"
+    ],
+    [
+     "Berapa kali lipat",
+     "\\[ RR = \\frac{r_{\\text{motor}}}{r_{\\text{pesawat}}} = \\frac{212}{0{,}07} \\approx 3.029 \\]",
+     "<p>Untuk jarak yang sama. Risiko relatif membandingkan, tetapi tidak memberi tahu besarnya. \"3.029 kali lipat\" dari angka yang amat kecil bisa saja tetap kecil, karena itu risiko absolut harus selalu ikut disebut.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Risiko naik lurus dengan jarak.",
+     "Padahal bahaya pesawat terkumpul saat lepas landas dan mendarat, bukan di tengah penerbangan."
+    ],
+    [
+     "Semua pengendara sama.",
+     "Helm, kecepatan, rasa kantuk, dan alkohol mengubah risikonya berkali-kali lipat."
+    ],
+    [
+     "Datanya dari Amerika Serikat, 2000–2009.",
+     "Di sana motor sering dipakai untuk rekreasi dan kecepatan tinggi. Angka Indonesia bisa berbeda jauh."
+    ],
+    [
+     "Hanya kematian yang dihitung.",
+     "Luka berat dan cacat tidak termasuk."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Masukkan perjalananmu sendiri",
+   "lead": "Geser jarak harianmu dan jumlah penerbanganmu. Satu penerbangan dihitung 700 km, dan setahun dihitung 300 hari kerja.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"330\" aria-label=\"Risiko setahun menurut kendaraan\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Naik motor setiap hari <output id=\"mO\"></output><input type=\"range\" id=\"m\" min=\"0\" max=\"100\" value=\"20\" step=\"1\"></label><label>Naik mobil setiap hari <output id=\"cO\"></output><input type=\"range\" id=\"c\" min=\"0\" max=\"100\" value=\"0\" step=\"1\"></label><label>Terbang dalam setahun <output id=\"fO\"></output><input type=\"range\" id=\"f\" min=\"0\" max=\"40\" value=\"2\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Biarkan motor 20 km dan 2 kali terbang.",
+     "Berapa kali lipat risiko motornya?",
+     "<p>Hampir 13 ribu kali. Dua penerbangan itu setara dengan naik motor 462 meter.</p>\n<p><b>Artinya:</b> dengan data ini, perjalanan motor ke bandara bisa lebih berisiko daripada penerbangannya.</p>"
+    ],
+    [
+     "Naikkan penerbangan menjadi 40 kali setahun.",
+     "Apakah pekerja yang sering terbang akhirnya lebih berisiko di udara?",
+     "<p>Belum. Motornya masih 649 kali lebih berisiko.</p>\n<p><b>Artinya:</b> 40 penerbangan setara dengan naik motor sekitar 9 kilometer.</p>"
+    ],
+    [
+     "Kembali ke 2 penerbangan. Pindahkan 20 km itu dari motor ke mobil.",
+     "Seberapa besar bedanya?",
+     "<p>Dari sekitar 13 ribu kali menjadi 447 kali risiko penerbangan.</p>\n<p><b>Artinya:</b> pilihan sehari-hari yang terasa biasa mengubah risiko jauh lebih banyak daripada keputusan untuk terbang atau tidak.</p>"
+    ],
+    [
+     "Kembali ke motor, lalu turunkan jaraknya menjadi 5 km.",
+     "Apakah jarak sependek itu sudah aman?",
+     "<p>Risikonya turun menjadi seperempat, tetapi masih 3.245 kali risiko penerbangan.</p>\n<p><b>Artinya:</b> mengurangi paparan selalu menolong, sebanding dengan jarak yang dikurangi.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke perjalananmu tadi. Dengan angka ini, bagian yang paling berbahaya bukan saat pesawat bergetar, melainkan saat kamu membalas pesan di atas motor. Rasa takutmu bekerja dengan baik. Ia hanya diarahkan ke tempat yang salah.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Selalu tanya \"per apa?\"",
+     "Jumlah korban harus dibagi jarak, jam, atau perjalanan."
+    ],
+    [
+     "Relatif dan absolut berpasangan",
+     "\"Tiga ribu kali lipat\" dan \"1 dari 16 juta\" harus dibaca bersama."
+    ],
+    [
+     "Mudah diingat bukan berarti sering",
+     "Berita memilih yang langka."
+    ],
+    [
+     "Yang rutin yang menumpuk",
+     "Risiko kecil setiap hari mengalahkan risiko langka sekali setahun."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "💊 Efek samping obat",
+     "Naik dua kali lipat dari 1 menjadi 2 per sejuta."
+    ],
+    [
+     "🛡️ Asuransi",
+     "Premi dihitung dari paparan, bukan dari rasa takut."
+    ],
+    [
+     "🦈 Hiu dan nyamuk",
+     "Nyamuk jauh lebih mematikan, tetapi jarang difilmkan."
+    ],
+    [
+     "🏗️ Keselamatan kerja",
+     "Kecelakaan dihitung per sejuta jam kerja."
+    ],
+    [
+     "☢️ Sumber energi",
+     "Dibandingkan per satuan listrik yang dihasilkan."
+    ],
+    [
+     "🎢 Wahana",
+     "Risiko dihitung per kunjungan."
+    ]
+   ],
+   "lakukan_judul": "Mengarahkan rasa hati-hati ke tempat yang tepat",
+   "lakukan": [
+    "Pakai helm yang baik dan terikat, setiap kali, termasuk ke warung.",
+    "Simpan HP saat berkendara. Pesan bisa menunggu.",
+    "Untuk perjalanan jauh, pertimbangkan bus, kereta, atau pesawat.",
+    "Saat membaca \"risikonya naik dua kali lipat\", cari angka awalnya."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Bandingkan <span class=\"hl\">rasa takut dan risiko</span> dengan Python",
+  "sub": "Kita ubah angka penelitian ke satuan yang sama, menghitung risiko beberapa perjalanan, lalu meniru cara berita membentuk rasa takut.",
+  "rencana": "Bagian pertama memakai data sungguhan. Bagian kedua simulasi, dan ditandai dengan jelas.",
+  "sederhana": "Kalau punya data jarak tempuh dan korban di Indonesia, kamu tinggal mengganti satu baris di langkah pertama.",
+  "alat": [
+   [
+    "numpy",
+    "simulasi liputan berita"
+   ],
+   [
+    "matplotlib",
+    "grafik dengan skala kelipatan 10"
+   ]
+  ],
+  "data": "Kematian per miliar mil penumpang di Amerika Serikat, 2000–2009, dari Savage (2013). Jumlah korban dan peluang diliput di langkah 3 adalah angka karangan.",
+  "data_singkat": "tingkat kematian per jarak dari Savage (2013), ditambah simulasi berita",
+  "ringkas": "Samakan satuannya, kalikan dengan jarak, tiru liputan berita, lalu ukur seberapa jauh ingatan meleset.",
+  "alur": [
+   "samakan satuan",
+   "kalikan jarak",
+   "tiru berita",
+   "ukur meleset"
+  ],
+  "asumsi": [
+   [
+    "Angka dari Amerika Serikat.",
+    "Tidak menggambarkan jalan di Indonesia."
+   ],
+   [
+    "Risiko sebanding dengan jarak.",
+    "Penyederhanaan, terutama untuk pesawat."
+   ],
+   [
+    "Korban dan liputan di langkah 3 karangan.",
+    "Hanya untuk menunjukkan cara kerjanya."
+   ],
+   [
+    "Rasa takut mengikuti porsi berita.",
+    "Kenyataannya rasa kendali juga berperan."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Samakan satuannya",
+    "isi": "<p>Angka per miliar mil dibagi 1,609344 lalu dibagi 10, sehingga menjadi per 100 juta km.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Motor 13,17 dan pesawat 0,0043. Bedanya sekitar tiga ribu kali.</p>",
+    "keluaran": "Kendaraan | kematian per 100 juta km | dibanding pesawat\nmotor     |                  13.1731 |    3029 kali\nmobil     |                   0.4536 |     104 kali\nkereta    |                   0.0267 |       6 kali\nbus       |                   0.0068 |       2 kali\npesawat   |                   0.0043 |       1 kali"
+   },
+   {
+    "tag": "s",
+    "judul": "Kalikan dengan jarak",
+    "isi": "<p>Setiap perjalanan punya kendaraan dan jumlah kilometer. Risikonya hasil kali keduanya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Mudik 1.400 km naik motor 1 dari 5.422, naik pesawat 1 dari 16,4 juta. Setahun ke kantor naik motor 1 dari 1.265.</p>",
+    "keluaran": "Perjalanan dalam setahun             | risiko meninggal | per 10 juta orang\nmotor ke kantor, 20 km x 300 hari    | 1 dari      1.265 |   7903.8\nmobil ke kantor, 20 km x 300 hari    | 1 dari     36.743 |    272.2\nmudik naik motor, 700 km x 2         | 1 dari      5.422 |   1844.2\nmudik naik mobil, 700 km x 2         | 1 dari    157.470 |     63.5\nmudik naik pesawat, 700 km x 2       | 1 dari 16.421.878 |      0.6"
+   },
+   {
+    "tag": "s",
+    "judul": "Tiru cara berita memilih",
+    "isi": "<p><code>rng.binomial</code> menentukan korban mana yang diliput. Korban pesawat selalu diliput dan diulang 20 kali.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Di simulasi, pesawat hanya 0,2% korban tetapi 91,5% berita. Motor 82% korban tetapi 3% berita.</p>",
+    "keluaran": "Kendaraan | porsi korban | porsi berita\nmotor     |        82.1% | 3.1%\nmobil     |        16.4% | 2.9%\nbus       |         1.2% | 2.4%\npesawat   |         0.2% | 91.5%"
+   },
+   {
+    "tag": "s",
+    "judul": "Ukur melesetnya",
+    "isi": "<p>Porsi berita dibagi porsi korban. Angka 1 berarti liputannya sebanding.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pesawat muncul 372 kali lebih sering daripada porsi korbannya. Kalau ingatan kita diisi berita, wajar kalau rasanya pesawat berbahaya.</p>",
+    "keluaran": "Kendaraan | porsi berita dibagi porsi korban\nmotor     | 0.04 kali\nmobil     | 0.18 kali\nbus       | 1.98 kali\npesawat   | 371.62 kali"
+   }
+  ],
+  "hasil": "<p>Kiri adalah data penelitian, kanan adalah simulasi.</p>\n<ul><li><b>Kiri</b> memakai skala kelipatan 10. Setiap garis ke kanan berarti sepuluh kali lebih berisiko, jadi jarak antara pesawat dan motor jauh lebih besar daripada kelihatannya.</li><li><b>Kanan</b> membandingkan porsi korban dengan porsi berita. Untuk motor, batang abu-abunya panjang dan oranyenya pendek. Untuk pesawat sebaliknya.</li></ul>",
+  "file": "statville_61_risiko.py",
+  "keluaran_penuh": "Kendaraan | kematian per 100 juta km | dibanding pesawat\nmotor     |                  13.1731 |    3029 kali\nmobil     |                   0.4536 |     104 kali\nkereta    |                   0.0267 |       6 kali\nbus       |                   0.0068 |       2 kali\npesawat   |                   0.0043 |       1 kali\n\nPerjalanan dalam setahun             | risiko meninggal | per 10 juta orang\nmotor ke kantor, 20 km x 300 hari    | 1 dari      1.265 |   7903.8\nmobil ke kantor, 20 km x 300 hari    | 1 dari     36.743 |    272.2\nmudik naik motor, 700 km x 2         | 1 dari      5.422 |   1844.2\nmudik naik mobil, 700 km x 2         | 1 dari    157.470 |     63.5\nmudik naik pesawat, 700 km x 2       | 1 dari 16.421.878 |      0.6\n\nKendaraan | porsi korban | porsi berita\nmotor     |        82.1% | 3.1%\nmobil     |        16.4% | 2.9%\nbus       |         1.2% | 2.4%\npesawat   |         0.2% | 91.5%\n\nKendaraan | porsi berita dibagi porsi korban\nmotor     | 0.04 kali\nmobil     | 0.18 kali\nbus       | 1.98 kali\npesawat   | 371.62 kali",
+  "waktu": "0,9",
+  "grafik": "grafik/grafik_61.png"
+ }
+}

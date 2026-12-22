@@ -1,0 +1,337 @@
+{
+ "template": "standar",
+ "no": 63,
+ "judul": "Kenapa banyak temuan psikologi yang viral ternyata tidak terbukti saat diulang?",
+ "bidang": "Metodologi psikologi",
+ "konsep": "P-hacking, bias publikasi, dan replikasi",
+ "title": "Kenapa banyak temuan psikologi yang viral ternyata tidak terbukti saat diulang?",
+ "desc": "Kenapa judul \"ilmuwan membuktikan\" sering tidak bertahan? Dijelaskan dengan mencoba banyak hal, memilih yang bagus, dan mengulang penelitiannya.",
+ "sumber": "Open Science Collaboration (2015). Estimating the reproducibility of psychological science, Science. Simmons, J. P., Nelson, L. D., &amp; Simonsohn, U. (2011). False-positive psychology, Psychological Science. Rosenthal, R. (1979). The file drawer problem and tolerance for null results, Psychological Bulletin. Penelitian di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "\"Ilmuwan membuktikan!\" <span class=\"hl\">Lalu diulang, dan hilang.</span>",
+   "cerita": "<p>Sebuah video ditonton jutaan orang: warna dinding tertentu membuat nilai ujian naik. Ada penelitiannya, ada grafiknya, ada p < 0,05. Kamu hampir membeli cat.</p>\n<p>Setahun kemudian peneliti lain mengulang percobaannya dengan peserta yang lebih banyak. Tidak ada pengaruh apa pun. Apakah peneliti pertama berbohong?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"70\" y=\"80\" width=\"180\" height=\"120\" rx=\"10\"/><rect x=\"320\" y=\"80\" width=\"170\" height=\"120\" rx=\"10\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M90 180 h140 M340 180 h130\"/><rect x=\"110\" y=\"140\" width=\"34\" height=\"40\"/><rect x=\"360\" y=\"124\" width=\"34\" height=\"56\"/><rect x=\"420\" y=\"126\" width=\"34\" height=\"54\"/></g><g class=\"acc\"><rect x=\"170\" y=\"104\" width=\"34\" height=\"76\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M150 240 v80 h60 v-80 M150 262 h60 M150 284 h60 M150 306 h60\"/></g><text x=\"160\" y=\"66\" class=\"hand acc-t\" text-anchor=\"middle\">penelitian pertama</text><text x=\"405\" y=\"66\" class=\"hand\" text-anchor=\"middle\">saat diulang</text><text x=\"228\" y=\"290\" class=\"hand\">hasil yang tidak diumumkan</text>",
+   "hero_alt": "Sketsa: grafik penelitian pertama dengan perbedaan besar, grafik ulangan tanpa perbedaan, dan laci berisi hasil yang tidak diumumkan",
+   "stats": [
+    [
+     "36%",
+     "Dari 100 penelitian psikologi yang diulang, bagian yang kembali signifikan. Pada penelitian aslinya 97%.",
+     "Open Science Collaboration, Science, 2015"
+    ],
+    [
+     "61%",
+     "Penelitian tentang hal yang tidak berpengaruh, tetapi tetap menemukan sesuatu, kalau 20 hal diukur sekaligus.",
+     "Simulasi StatVille"
+    ],
+    [
+     "0,74 → 0,00",
+     "Besar pengaruh yang diumumkan, dan besarnya saat diulang, di simulasi yang sama.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apa arti p < 0,05?",
+   "lead": "Angka itu sering dibaca sebagai \"95% pasti benar\". Artinya sebenarnya lain, dan di situlah masalahnya dimulai.",
+   "isi": "<h3>Melempar panah, lalu menggambar sasaran</h3>\n<p>Seseorang menembakkan panah ke dinding gudang. Setelah itu ia berjalan ke dinding, menggambar lingkaran di sekitar panah yang paling rapat, dan berkata, \"lihat, tepat di tengah.\"</p>\n<p>Panahnya sungguhan. Lingkarannya juga sungguhan. Yang keliru hanya <b>urutannya</b>.</p>\n<p>Dalam penelitian, menggambar sasaran belakangan berarti mengukur banyak hal, lalu melaporkan yang kebetulan bagus. Sering kali dilakukan tanpa niat menipu.</p>",
+   "pertanyaan": [
+    [
+     "Seberapa sering kebetulan terlihat meyakinkan?",
+     "t1"
+    ],
+    [
+     "Bagaimana kalau 20 hal diukur?",
+     "t2"
+    ],
+    [
+     "Kenapa pengaruhnya tampak begitu besar?",
+     "t3"
+    ],
+    [
+     "Apakah psikologi tidak bisa dipercaya?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Dinding biru dan dua puluh ukuran",
+   "lead": "Kita buat dunia yang jawabannya sudah pasti: warna dinding <b>tidak berpengaruh</b> sama sekali.",
+   "langkah": [
+    {
+     "judul": "Satu ukuran, satu dari dua puluh",
+     "label": "Kebetulan biasa",
+     "isi": "<p>Dua puluh siswa di ruang biru, dua puluh di ruang putih. Kamu mengukur nilai matematikanya. Karena warnanya tidak berpengaruh, bedanya hanya kebetulan.</p>\n<p>Peneliti sepakat memakai batas: beda baru dianggap menarik kalau kebetulan sebesar itu hanya muncul <b>1 dari 20 kali</b>. Jadi kamu salah menemukan sesuatu dengan peluang 5%. Masih wajar.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Dua puluh ukuran, enam dari sepuluh",
+     "label": "Mencari sampai ketemu",
+     "isi": "<p>Sekarang kamu juga mengukur nilai bahasa, ingatan, suasana hati, lama belajar, dan seterusnya, sampai 20 hal. Masing-masing punya peluang 5% untuk menipu.</p>\n<p>Peluang <b>minimal satu</b> menipu bukan lagi 5%, melainkan sekitar 64%. Lalu laporannya menulis: \"dinding biru meningkatkan ingatan\". Sembilan belas ukuran lainnya disebut di catatan kaki, atau tidak disebut.</p>",
+     "tanya": [
+      "itu kan curang?",
+      "Jarang disengaja. Peneliti merasa sedang menjelajah data. Setelah ketemu satu yang bagus, cerita yang masuk akal muncul dengan sendirinya."
+     ]
+    },
+    {
+     "judul": "Jurnal menyukai yang berhasil",
+     "label": "Bias publikasi",
+     "isi": "<p>Penelitian yang tidak menemukan apa-apa jarang diterbitkan. Ia masuk laci. Yang keluar hanya yang bagus, dan yang viral hanya yang paling mengejutkan.</p>\n<p>Dengan peserta hanya 20 orang tiap kelompok, beda yang kecil tidak akan lolos batas. Jadi yang lolos <b>pasti terlihat besar</b>. Di simulasi, pengaruh yang diumumkan rata-rata 0,74 simpangan baku, padahal sebenarnya nol.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Ulangi, dan lihat apa yang bertahan",
+     "label": "Obatnya",
+     "isi": "<p>Cara mengujinya sederhana. Ambil satu klaim itu saja, cari peserta baru yang lebih banyak, dan ulangi. Kebetulan jarang terjadi dua kali di tempat yang sama.</p>\n<p>Banyak peneliti kini <b>mendaftarkan rencananya</b> sebelum mengumpulkan data: apa yang diukur, dan berapa peserta. Sasarannya digambar dulu, baru memanah.</p>",
+     "tanya": [
+      "jadi psikologi tidak bisa dipercaya?",
+      "Justru peneliti psikologi sendiri yang mengulang 100 penelitian itu dan mengumumkan hasilnya. Masalah serupa juga ditemukan di bidang lain. Ilmu yang mau memeriksa dirinya lebih layak dipercaya."
+     ]
+    }
+   ],
+   "perlu": "<p>Satu nilai p kecil tidak memberi tahu berapa banyak hal yang sudah dicoba sebelum menemukannya. Dengan membuat dunia tanpa pengaruh, kita bisa menghitung berapa banyak penemuan yang tetap muncul, dan itulah ukuran seberapa mudah kita tertipu.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Mencoba banyak hal lalu melaporkan yang bagus bernama p-hacking.",
+   "istilah": [
+    [
+     "Seberapa mungkin kebetulan sebesar ini",
+     "nilai p",
+     "p"
+    ],
+    [
+     "Batas 1 dari 20",
+     "taraf signifikansi",
+     "α (alfa)"
+    ],
+    [
+     "Banyak hal yang diukur",
+     "banyak uji",
+     "k"
+    ],
+    [
+     "Menemukan yang tidak ada",
+     "positif palsu",
+     "–"
+    ],
+    [
+     "Besar bedanya",
+     "ukuran efek",
+     "d"
+    ],
+    [
+     "Mengulang dengan peserta baru",
+     "replikasi",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dua puluh ukuran, dan yang dilaporkan hanya satu",
+     "html": "<svg viewBox=\"0 0 640 220\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"80\" cy=\"70\" r=\"16\"/><circle cx=\"130\" cy=\"70\" r=\"16\"/><circle cx=\"180\" cy=\"70\" r=\"16\"/><circle cx=\"230\" cy=\"70\" r=\"16\"/><circle cx=\"280\" cy=\"70\" r=\"16\"/><circle cx=\"330\" cy=\"70\" r=\"16\"/><circle cx=\"380\" cy=\"70\" r=\"16\"/><circle cx=\"430\" cy=\"70\" r=\"16\"/><circle cx=\"480\" cy=\"70\" r=\"16\"/><circle cx=\"530\" cy=\"70\" r=\"16\"/><circle cx=\"80\" cy=\"118\" r=\"16\"/><circle cx=\"130\" cy=\"118\" r=\"16\"/><circle cx=\"180\" cy=\"118\" r=\"16\"/><circle cx=\"230\" cy=\"118\" r=\"16\"/><circle cx=\"280\" cy=\"118\" r=\"16\"/><circle cx=\"380\" cy=\"118\" r=\"16\"/><circle cx=\"430\" cy=\"118\" r=\"16\"/><circle cx=\"480\" cy=\"118\" r=\"16\"/><circle cx=\"530\" cy=\"118\" r=\"16\"/></g><g class=\"acc\"><circle cx=\"330\" cy=\"118\" r=\"18\"/><path style=\"fill:none\" d=\"M330 142 v18\"/></g><text x=\"330\" y=\"188\" class=\"hand acc-t\" text-anchor=\"middle\">p = 0,02, langsung diterbitkan</text><text x=\"80\" y=\"40\" class=\"hand sm\">19 lainnya tidak disebut</text></svg>",
+     "ket": "Pembaca hanya melihat lingkaran biru, dan tidak tahu ada yang lain."
+    }
+   ],
+   "rumus": [
+    [
+     "Peluang minimal satu positif palsu",
+     "\\[ P = 1 - (1 - \\alpha)^k = 1 - 0{,}95^{20} = 0{,}64 \\]",
+     "<p>Satu ukuran tidak menipu dengan peluang 0,95. Dua puluh ukuran semuanya tidak menipu: 0,95 dikalikan 20 kali = 0,36. Sisanya <b>64%</b>. Ini aturan minimal satu yang sama dengan <a href=\"../topik/?t=grup-bystander\">pesan di grup besar</a>.</p>"
+    ],
+    [
+     "Kenapa yang terbit terlihat besar",
+     "\\[ |d| > t_{0{,}05}\\sqrt{\\tfrac{2}{n}} = 2{,}02\\sqrt{\\tfrac{2}{20}} \\approx 0{,}64 \\]",
+     "<p>Dengan n = 20 orang tiap kelompok, naik turunnya selisih rata-rata adalah √(2/20) = 0,32. Supaya p < 0,05, bedanya harus sekitar 2,02 kali itu, yaitu lebih dari <b>0,64</b> simpangan baku. Tidak ada temuan kecil yang bisa lolos, jadi rata-rata yang terbit 0,74.</p>"
+    ],
+    [
+     "Perketat batasnya",
+     "\\[ \\alpha_{\\text{baru}} = \\frac{\\alpha}{k} = \\frac{0{,}05}{20} = 0{,}0025 \\]",
+     "<p>Ini koreksi Bonferroni. Kalau mencoba 20 hal, masing-masing harus lolos batas yang 20 kali lebih ketat. Peluang tertipu kembali ke sekitar 5%.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Semua pengaruhnya nol.",
+     "Di dunia nyata sebagian memang ada, jadi keadaannya tidak seburuk simulasi ini."
+    ],
+    [
+     "Ukurannya tidak saling berhubungan.",
+     "Nilai matematika dan bahasa sebenarnya berhubungan, sehingga peluangnya sedikit lebih kecil dari 64%."
+    ],
+    [
+     "Selalu dilaporkan yang terbaik.",
+     "Banyak peneliti melaporkan semuanya."
+    ],
+    [
+     "Gagal diulang bukan berarti pasti salah.",
+     "Pesertanya, budayanya, atau caranya bisa berbeda."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Lakukan dua ratus penelitian dalam sekejap",
+   "lead": "Setiap titik adalah satu penelitian. Yang berwarna lolos batas dan diterbitkan. Lalu setiap penelitian yang terbit diulang dengan 100 orang tiap kelompok.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"340\" aria-label=\"Dua ratus studi dan yang diterbitkan\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Banyak hal yang diukur per studi <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"1\" max=\"40\" value=\"20\" step=\"1\"></label><label>Peserta tiap kelompok <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"10\" max=\"200\" value=\"20\" step=\"10\"></label><label>Efek sebenarnya (simpangan baku) <output id=\"eO\"></output><input type=\"range\" id=\"e\" min=\"0\" max=\"8\" value=\"0\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Lakukan 200 studi lain</button></div></div></div>",
+   "coba": [
+    [
+     "Biarkan pengaturannya: 20 hal diukur, pengaruh sebenarnya 0.",
+     "Berapa yang terbit, dan berapa yang bertahan?",
+     "<p>Sekitar 60% terbit, dan hanya sekitar 3% yang berhasil diulang.</p>\n<p><b>Artinya:</b> jurnalnya penuh dengan penemuan tentang sesuatu yang tidak ada.</p>"
+    ],
+    [
+     "Turunkan banyak hal yang diukur menjadi 1.",
+     "Apa yang berubah kalau rencananya ditetapkan dari awal?",
+     "<p>Yang terbit turun menjadi sekitar 8%, mendekati batas 5%.</p>\n<p><b>Artinya:</b> satu keputusan yang dibuat sebelum melihat data menghapus sebagian besar temuan palsu.</p>"
+    ],
+    [
+     "Kembalikan ke 20 hal. Naikkan pesertanya menjadi 200 orang.",
+     "Apakah sampel besar menyelesaikan masalahnya?",
+     "<p>Tidak. Yang terbit tetap sekitar 62%. Besar pengaruh yang diumumkan memang mengecil, tetapi tetap palsu.</p>\n<p><b>Artinya:</b> peserta banyak tidak menolong kalau sasarannya digambar belakangan.</p>"
+    ],
+    [
+     "Ukur 1 hal, 100 peserta, dan ubah pengaruh sebenarnya menjadi 0,5.",
+     "Bagaimana kalau pengaruhnya memang ada?",
+     "<p>Sekitar 91% terbit dan 93% berhasil diulang.</p>\n<p><b>Artinya:</b> pengaruh yang nyata bertahan. Pengulangan tidak merusak ilmu, ia menyaringnya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke dinding biru. Peneliti pertama mungkin tidak berbohong. Ia hanya tidak bercerita berapa kali ia memanah sebelum menggambar lingkaran. Sebelum membeli cat, tunggu orang kedua yang memanah ke lingkaran yang sama.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "5% untuk satu kali coba",
+     "Untuk 20 kali coba, peluang tertipu menjadi 64%."
+    ],
+    [
+     "Yang terbit bukan semuanya",
+     "Hasil yang biasa saja tertinggal di laci."
+    ],
+    [
+     "Penelitian kecil membesar-besarkan",
+     "Hanya pengaruh yang terlihat besar yang bisa lolos."
+    ],
+    [
+     "Pengulangan adalah saringannya",
+     "Yang nyata bertahan, yang kebetulan hilang."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "💊 Uji obat",
+     "Rencana penelitian wajib didaftarkan sebelum dimulai."
+    ],
+    [
+     "🧬 Genetika",
+     "Sejuta varian diuji, jadi batasnya 0,00000005."
+    ],
+    [
+     "📱 Uji A/B",
+     "Mengintip hasil setiap hari menghasilkan pemenang palsu."
+    ],
+    [
+     "📈 Strategi saham",
+     "Dari seribu strategi pasti ada yang tampak hebat di data lama."
+    ],
+    [
+     "🏀 Statistik olahraga",
+     "\"Selalu menang saat hujan di hari Selasa\"."
+    ],
+    [
+     "🤖 Machine learning",
+     "Memilih model terbaik di data uji juga memanah dulu."
+    ]
+   ],
+   "lakukan_judul": "Membaca \"penelitian membuktikan\"",
+   "lakukan": [
+    "Cari apakah temuan itu sudah diulang oleh kelompok lain.",
+    "Lihat jumlah pesertanya. Dua puluh orang tiap kelompok itu sedikit.",
+    "Tanyakan berapa hal yang diukur, bukan hanya yang dilaporkan.",
+    "Makin mengejutkan klaimnya, makin kuat bukti yang perlu kamu minta."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Buat <span class=\"hl\">1.000 penelitian</span> palsu dengan Python",
+  "sub": "Kita lakukan seribu penelitian tentang sesuatu yang tidak berpengaruh, menerbitkan yang bagus, lalu mengulang semuanya.",
+  "rencana": "Karena pengaruhnya kita tetapkan nol, setiap penemuan yang muncul pasti palsu. Kita tinggal menghitungnya.",
+  "sederhana": "Pada bidang yang punya temuan nyata, sebagian yang terbit tentu benar. Simulasi ini menunjukkan keadaan terburuk.",
+  "alat": [
+   [
+    "numpy",
+    "peserta dan ukuran simulasi"
+   ],
+   [
+    "scipy",
+    "menghitung nilai p dengan uji t"
+   ],
+   [
+    "matplotlib",
+    "grafik"
+   ]
+  ],
+  "data": "Seribu penelitian simulasi. Masing-masing punya dua kelompok berisi 20 orang dan 20 hal yang diukur. Tidak ada satu pun yang benar-benar berbeda.",
+  "data_singkat": "1.000 penelitian simulasi tanpa pengaruh",
+  "ringkas": "Buat penelitian tanpa pengaruh, terbitkan yang p < 0,05, ulangi dengan peserta baru, lalu coba dua obatnya.",
+  "alur": [
+   "1.000 penelitian",
+   "terbitkan yang bagus",
+   "ulangi",
+   "perketat batas"
+  ],
+  "asumsi": [
+   [
+    "Pengaruh sebenarnya nol.",
+    "Kecuali kamu mengubah `efek`."
+   ],
+   [
+    "20 ukuran saling lepas.",
+    "Dalam kenyataan ada yang berhubungan."
+   ],
+   [
+    "Yang dilaporkan hanya p terkecil.",
+    "Gambaran p-hacking yang paling terang."
+   ],
+   [
+    "Ulangannya memakai 100 orang tiap kelompok.",
+    "Lima kali lebih besar daripada penelitian aslinya."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Lakukan penelitiannya",
+    "isi": "<p><code>ttest_ind</code> menghitung nilai p untuk semua ukuran sekaligus.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dari 20 nilai p penelitian pertama, yang terkecil 0,02. Tanpa pengaruh apa pun, sudah ada satu yang bisa diterbitkan.</p>",
+    "keluaran": "20 nilai p dari studi pertama:\n[0.02, 0.06, 0.06, 0.12, 0.13, 0.14, 0.18, 0.19, 0.27, 0.31, 0.37, 0.45, 0.5, 0.57, 0.61, 0.65, 0.76, 0.88, 0.89, 1.0]"
+   },
+   {
+    "tag": "s",
+    "judul": "Terbitkan yang p < 0,05",
+    "isi": "<p><code>any(1)</code> memeriksa apakah minimal satu ukuran lolos.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Kalau hanya satu hal yang diukur, 5%. Kalau 20 hal, 61%, dekat dengan rumus 64%.</p>",
+    "keluaran": "Kalau hanya 1 hal yang diukur   : 5% studi 'berhasil'\nKalau 20 hal diukur, pilih satu : 61% studi 'berhasil' (rumus 64%)"
+   },
+   {
+    "tag": "s",
+    "judul": "Ulangi setiap penelitian",
+    "isi": "<p>Hanya hal yang diumumkan yang diulang, dengan 100 orang baru, dan arahnya harus sama.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dari 613 penelitian yang terbit, hanya 2% yang berhasil. Rata-rata pengaruhnya turun dari 0,74 menjadi 0,00.</p>",
+    "keluaran": "Studi terbit: 613 | berhasil diulang: 2%\nRata-rata efek yang diumumkan: 0.74 simpangan baku | saat diulang: -0.00"
+   },
+   {
+    "tag": "s",
+    "judul": "Coba obatnya",
+    "isi": "<p>Kolom tengah memakai batas 0,05. Kolom kanan membaginya dengan banyak hal yang dicoba.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tanpa perbaikan, peluang tertipu naik dari 5% ke 61%. Dengan batas yang diperketat, tetap 4 sampai 5%.</p>",
+    "keluaran": "Variabel dicoba | lolos batas 0,05 | lolos batas 0,05 dibagi banyaknya variabel\n              1 |               5% | 5%\n              3 |              13% | 4%\n              5 |              21% | 4%\n             10 |              37% | 4%\n             20 |              61% | 5%"
+   }
+  ],
+  "hasil": "<p>Kiri menunjukkan sebabnya, kanan menunjukkan akibatnya.</p>\n<ul><li><b>Kiri</b>: garis adalah rumus, titik adalah simulasi. Setiap hal tambahan yang diukur menaikkan peluang tertipu.</li><li><b>Kanan, oranye</b>: pengaruh yang diumumkan. Tidak ada yang kecil, karena yang kecil tidak bisa terbit.</li><li><b>Kanan, abu-abu</b>: pengaruh yang sama saat diulang, berkumpul di sekitar nol.</li></ul>",
+  "file": "statville_63_replikasi.py",
+  "keluaran_penuh": "20 nilai p dari studi pertama:\n[0.02, 0.06, 0.06, 0.12, 0.13, 0.14, 0.18, 0.19, 0.27, 0.31, 0.37, 0.45, 0.5, 0.57, 0.61, 0.65, 0.76, 0.88, 0.89, 1.0]\n\nKalau hanya 1 hal yang diukur   : 5% studi 'berhasil'\nKalau 20 hal diukur, pilih satu : 61% studi 'berhasil' (rumus 64%)\n\nStudi terbit: 613 | berhasil diulang: 2%\nRata-rata efek yang diumumkan: 0.74 simpangan baku | saat diulang: -0.00\n\nVariabel dicoba | lolos batas 0,05 | lolos batas 0,05 dibagi banyaknya variabel\n              1 |               5% | 5%\n              3 |              13% | 4%\n              5 |              21% | 4%\n             10 |              37% | 4%\n             20 |              61% | 5%",
+  "waktu": "1,8",
+  "grafik": "grafik/grafik_63.png"
+ }
+}

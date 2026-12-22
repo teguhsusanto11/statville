@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 57,
+ "judul": "Kenapa scroll TikTok bikin susah berhenti?",
+ "bidang": "Psikologi perilaku",
+ "konsep": "Hadiah acak (variable ratio) dan distribusi geometrik",
+ "title": "Kenapa scroll TikTok bikin susah berhenti?",
+ "desc": "Kenapa satu video lagi berubah jadi satu jam? Dijelaskan dengan hadiah acak dan distribusi geometrik.",
+ "sumber": "Ferster, C. B., &amp; Skinner, B. F. (1957). Schedules of Reinforcement. Clark, L., &amp; Zack, M. (2023). Engineered highs: Reward variability and frequency as potential prerequisites of behavioural addiction, Addictive Behaviors. Peluang video bagus di halaman ini pengandaian, bukan data platform mana pun.",
+ "kerja": {
+  "hook": {
+   "h1": "\"Satu video lagi.\" <span class=\"hl\">Lalu satu jam lewat.</span>",
+   "cerita": "<p>Pukul sepuluh malam. Kamu membuka TikTok sambil menunggu ngantuk. Video pertama biasa. Kedua biasa. Kelima lucu sekali. Kamu bilang, satu lagi saja, siapa tahu ada yang seperti itu.</p>\n<p>Pukul sebelas lewat. Kalau dipikir, sebagian besar videonya tidak menarik. Jadi kenapa jempolmu tidak berhenti?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"190\" y=\"50\" width=\"170\" height=\"300\" rx=\"24\"/></g><g class=\"ink thin\"><rect x=\"208\" y=\"84\" width=\"134\" height=\"66\" rx=\"8\"/><rect x=\"208\" y=\"244\" width=\"134\" height=\"66\" rx=\"8\"/><path style=\"fill:none\" d=\"M400 260 C 440 220 440 170 410 130 M398 142 l12 -14 l14 12\"/></g><g class=\"acc\"><rect x=\"208\" y=\"162\" width=\"134\" height=\"70\" rx=\"8\"/><path d=\"M275 172 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2 z\"/></g><text x=\"275\" y=\"125\" class=\"hand sm\" text-anchor=\"middle\">biasa</text><text x=\"275\" y=\"285\" class=\"hand sm\" text-anchor=\"middle\">biasa</text><text x=\"110\" y=\"205\" class=\"hand acc-t\" text-anchor=\"middle\">nah, ini!</text><text x=\"488\" y=\"205\" class=\"hand\" text-anchor=\"middle\">satu lagi</text>",
+   "hero_alt": "Sketsa: layar HP berisi video biasa dengan satu video berbintang di tengah, dan panah scroll ke atas",
+   "stats": [
+    [
+     "10 vs 29",
+     "Video kosong sebelum kita wajar curiga stoknya habis: kalau hadiahnya teratur, dan kalau acak.",
+     "Hitungan StatVille, peluang 10%"
+    ],
+    [
+     "1957",
+     "Tahun Ferster dan Skinner menerbitkan penelitian besar tentang jadwal hadiah pada hewan.",
+     "Ferster &amp; Skinner, 1957"
+    ],
+    [
+     "10% lagi",
+     "Peluang video berikutnya bagus, tidak peduli sudah berapa lama kamu menunggu.",
+     "Sifat distribusi geometrik"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apa bedanya hadiah teratur dan hadiah acak?",
+   "lead": "Isinya bisa sama banyak. Yang berbeda hanya apakah kamu tahu kapan ia datang.",
+   "isi": "<h3>Gaji dan mesin capit</h3>\n<p>Gaji datang setiap tanggal 25. Tidak ada orang yang memeriksa rekening setiap lima menit di tanggal 10. Mesin capit boneka berbeda. Kali ini gagal, tetapi yang berikutnya siapa tahu.</p>\n<p>Dalam percobaan Skinner, hewan yang diberi makan setelah jumlah tekanan yang <b>tidak tetap</b> terus menekan tuas dengan giat, dan lebih lama menyerah ketika makanannya dihentikan. Jadwal seperti ini bernama <i>variable ratio</i>. Manusia tentu lebih rumit daripada hewan percobaan, tetapi bentuk hadiahnya mirip dengan feed.</p>",
+   "pertanyaan": [
+    [
+     "Seberapa sering video bagus muncul?",
+     "t1"
+    ],
+    [
+     "Kalau sudah lama tidak muncul, apakah sebentar lagi?",
+     "t2"
+    ],
+    [
+     "Kenapa kita tidak sadar kapan harus berhenti?",
+     "t3"
+    ],
+    [
+     "Apakah ini sepenuhnya salah aplikasinya?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Sepuluh bola di dalam kantong",
+   "lead": "Bayangkan satu bola emas dan sembilan bola putih. Setiap scroll sama dengan mengambil satu bola, melihatnya, lalu memasukkannya kembali.",
+   "langkah": [
+    {
+     "judul": "Kadang cepat, kadang lama",
+     "label": "Waktu tunggu",
+     "isi": "<p>Rata-rata kamu butuh 10 kali ambil sampai bertemu bola emas. Tetapi rata-rata itu menipu. Kadang bola emas muncul di pengambilan pertama. Kadang setelah pengambilan ke-30.</p>\n<p>Di simulasi, separuh penantian selesai dalam <b>7 video</b>. Tetapi satu dari dua puluh penantian memakan lebih dari 29 video. Kamu tidak pernah tahu sedang berada di penantian yang mana.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kantongnya tidak punya ingatan",
+     "label": "Harapan yang tidak habis",
+     "isi": "<p>Kamu sudah melihat 20 video membosankan. Pasti sebentar lagi ada yang bagus, bukan?</p>\n<p>Tidak. Bolanya dikembalikan setiap kali, jadi isi kantongnya sama. Peluang video ke-21 tetap <b>10%</b>, sama persis dengan video pertama.</p>",
+     "tanya": [
+      "bukankah itu membuat orang putus asa?",
+      "Justru sebaliknya. Peluangnya tidak naik, tetapi juga tidak pernah turun. Di setiap titik, alasan untuk mencoba sekali lagi sama kuatnya dengan sebelumnya."
+     ]
+    },
+    {
+     "judul": "Tidak ada tanda berhenti",
+     "label": "Kenapa sulit sadar",
+     "isi": "<p>Bandingkan dua aplikasi. Di aplikasi pertama, setiap video ke-10 selalu bagus. Suatu hari video ke-10 ternyata biasa. Kamu langsung sadar ada yang berubah, dan menutupnya.</p>\n<p>Di aplikasi kedua, video bagus datang acak. Sepuluh video kosong itu biasa saja, peluangnya 35%. Bahkan 20 video kosong masih wajar. Baru setelah <b>29 video</b> kamu punya alasan kuat untuk curiga bahwa malam ini memang tidak ada yang bagus. Dengan 15 detik per video, itu lebih dari tujuh menit.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Hadiah acak bukan satu-satunya sebab",
+     "label": "Yang perlu diingat",
+     "isi": "<p>Video berputar otomatis. Layarnya tidak punya halaman terakhir. Kamu lelah dan kasurnya nyaman. Algoritmanya juga belajar menaikkan peluang video yang cocok untukmu.</p>\n<p>Model bola ini hanya menjelaskan satu bagian: kenapa hadiah yang tidak bisa ditebak membuat kita sulit menentukan kapan cukup.</p>",
+     "tanya": [
+      "jadi aku kecanduan?",
+      "Halaman ini tidak bisa menjawab itu. Kalau kebiasaan scroll mengganggu tidur, sekolah, atau pekerjaanmu dan sulit dikendalikan, bicarakan dengan orang yang kamu percaya atau tenaga profesional."
+     ]
+    }
+   ],
+   "perlu": "<p>Rasa \"sebentar lagi pasti ada\" terasa seperti pengetahuan, padahal hanya harapan. Distribusi geometrik memberi angka pada penantian, sehingga kita bisa melihat bahwa menunggu lebih lama tidak membuat hadiah berikutnya lebih dekat.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Banyaknya percobaan sampai berhasil pertama kali mengikuti distribusi geometrik.",
+   "istilah": [
+    [
+     "Peluang satu video bagus",
+     "peluang sukses",
+     "p"
+    ],
+    [
+     "Video ke berapa yang bagus muncul",
+     "waktu tunggu",
+     "N"
+    ],
+    [
+     "Rata-rata lama menunggu",
+     "nilai harapan",
+     "E[N]"
+    ],
+    [
+     "Kantong tanpa ingatan",
+     "sifat tanpa memori",
+     "–"
+    ],
+    [
+     "Hadiah setelah jumlah yang tidak tetap",
+     "jadwal variable ratio",
+     "–"
+    ],
+    [
+     "Batas wajar untuk curiga",
+     "taraf signifikansi",
+     "5%"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Peluang video bagus pertama muncul di urutan ke berapa",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M50 200 H610\"/><rect x=\"110\" y=\"66\" width=\"34\" height=\"134\"/><rect x=\"160\" y=\"79\" width=\"34\" height=\"121\"/><rect x=\"210\" y=\"91\" width=\"34\" height=\"109\"/><rect x=\"260\" y=\"102\" width=\"34\" height=\"98\"/><rect x=\"310\" y=\"112\" width=\"34\" height=\"88\"/><rect x=\"360\" y=\"121\" width=\"34\" height=\"79\"/><rect x=\"410\" y=\"129\" width=\"34\" height=\"71\"/><rect x=\"460\" y=\"136\" width=\"34\" height=\"64\"/><rect x=\"510\" y=\"142\" width=\"34\" height=\"58\"/></g><g class=\"acc\"><rect x=\"60\" y=\"51\" width=\"34\" height=\"149\"/></g><text x=\"77\" y=\"42\" class=\"hand acc-t\" text-anchor=\"middle\">10%</text><text x=\"127\" y=\"58\" class=\"hand sm\" text-anchor=\"middle\">9%</text><text x=\"177\" y=\"71\" class=\"hand sm\" text-anchor=\"middle\">8,1%</text><text x=\"77\" y=\"224\" class=\"hand sm\" text-anchor=\"middle\">ke-1</text><text x=\"527\" y=\"224\" class=\"hand sm\" text-anchor=\"middle\">ke-10</text><text x=\"590\" y=\"180\" class=\"hand sm\">…</text></svg>",
+     "ket": "Setiap batang adalah 90% dari batang sebelumnya. Ekornya panjang dan tidak pernah benar-benar habis."
+    }
+   ],
+   "rumus": [
+    [
+     "Peluang baru bertemu di video ke-n",
+     "\\[ P(N = n) = (1-p)^{\\,n-1}\\, p \\]",
+     "<p>Artinya n − 1 kali gagal, lalu sekali berhasil. Dengan p = 0,10: video pertama 10%, video kedua 0,9 × 0,1 = 9%, video ketiga 0,9 × 0,9 × 0,1 = <b>8,1%</b>. Setiap gagal menambah satu kali perkalian 0,9.</p>"
+    ],
+    [
+     "Rata-rata menunggu, dan tidak ada ingatan",
+     "\\[ E[N] = \\frac{1}{p} = 10 \\qquad P(N = k+1 \\mid N > k) = p \\]",
+     "<p>Rumus kedua berbunyi: kalau sudah k video tanpa hasil, peluang video berikutnya tetap p. Angka k tidak muncul di sebelah kanan. Itulah kantong yang tidak punya ingatan.</p>"
+    ],
+    [
+     "Kapan wajar curiga",
+     "\\[ (1-p)^k < 0{,}05 \\;\\Rightarrow\\; k > \\frac{\\ln 0{,}05}{\\ln 0{,}9} = 28{,}4 \\]",
+     "<p>(1 − p)ᵏ adalah peluang k video kosong berturut-turut padahal stoknya masih ada. Untuk p = 10%, nilainya baru turun di bawah 5% setelah <b>29 video</b>. Pada hadiah yang teratur setiap 10 video, cukup sampai video ke-10.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Peluangnya tetap.",
+     "Algoritma sungguhan menyesuaikan peluang itu dengan kebiasaanmu."
+    ],
+    [
+     "Setiap video berdiri sendiri.",
+     "Kenyataannya video sejenis sering muncul berdekatan."
+    ],
+    [
+     "Video hanya bagus atau biasa.",
+     "Padahal ada yang lumayan, dan selera berubah dengan suasana hati."
+    ],
+    [
+     "Orang berhenti dengan hitungan.",
+     "Kita berhenti karena mengantuk, baterai habis, atau dipanggil. Batas 5% hanya ukuran kewajaran."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Scroll seratus video tanpa membuang waktu",
+   "lead": "Kotak biru adalah video bagus. Grafik di bawahnya menunjukkan peluang video bagus pertama muncul di urutan ke berapa.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"380\" aria-label=\"Seratus video dan sebaran waktu tunggunya\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Peluang satu video bagus <output id=\"pO\"></output><input type=\"range\" id=\"p\" min=\"2\" max=\"50\" value=\"10\" step=\"1\"></label><label>Sudah berapa video tanpa yang bagus <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"0\" max=\"60\" value=\"0\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Scroll lagi</button></div></div></div>",
+   "coba": [
+    [
+     "Tekan \"Scroll lagi\" beberapa kali. Perhatikan deret kosong terpanjangnya.",
+     "Dengan peluang 10%, seberapa panjang deret kosong yang kamu temui?",
+     "<p>Pada tampilan awal, 26 video. Setelah beberapa kali diulang, deret 20 sampai 40 video sering muncul.</p>\n<p><b>Artinya:</b> masa kering yang panjang bukan tanda aplikasinya rusak. Itu bagian biasa dari keacakan.</p>"
+    ],
+    [
+     "Geser \"sudah berapa video tanpa yang bagus\" dari 0 ke 10, lalu ke 29.",
+     "Angka mana yang tidak berubah?",
+     "<p>Peluang video berikutnya tetap 10%. Yang turun adalah peluang masa kering itu terjadi secara kebetulan: 35% di 10 video, 4,7% di 29 video.</p>\n<p><b>Artinya:</b> \"sudah lama tidak dapat\" tidak mendekatkanmu ke video bagus.</p>"
+    ],
+    [
+     "Kembalikan ke 0, lalu turunkan peluang video bagus menjadi 5%.",
+     "Kalau isinya lebih jelek, apakah kita lebih cepat berhenti?",
+     "<p>Belum tentu. Batas wajar curiganya malah mundur menjadi 59 video.</p>\n<p><b>Artinya:</b> makin jarang hadiahnya, makin lama kita butuh untuk yakin bahwa hadiahnya tidak ada.</p>"
+    ],
+    [
+     "Naikkan peluangnya menjadi 50%.",
+     "Bagaimana kalau separuh videonya bagus?",
+     "<p>Batasnya menjadi 5 video. Sekali feed-mu memburuk, kamu cepat menyadarinya.</p>\n<p><b>Artinya:</b> yang membuat sulit berhenti bukan banyaknya hadiah, melainkan kaburnya tanda bahwa hadiahnya sudah habis.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke pukul sepuluh malam. \"Satu video lagi\" selalu terdengar masuk akal karena peluangnya memang tidak pernah berkurang. Karena kantong itu tidak akan memberi tanda berhenti, tandanya harus kamu buat sendiri sebelum mulai.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Hadiah acak tidak bisa ditebak",
+     "Rata-rata 10 video, tetapi bisa 1 dan bisa 30."
+    ],
+    [
+     "Peluangnya tidak punya ingatan",
+     "Menunggu lebih lama tidak mendekatkan hadiah."
+    ],
+    [
+     "Tanda berhentinya kabur",
+     "Perlu 29 video kosong sebelum wajar curiga, bukan 10."
+    ],
+    [
+     "Bukan satu-satunya sebab",
+     "Putar otomatis, layar tanpa ujung, dan rasa lelah ikut berperan."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🎰 Judi",
+     "Mesin slot memakai jadwal hadiah yang sama."
+    ],
+    [
+     "🎮 Kotak hadiah game",
+     "Peluang barang langka juga geometrik."
+    ],
+    [
+     "🎣 Memancing",
+     "Menunggu sambaran yang tidak bisa ditebak."
+    ],
+    [
+     "📧 Mengecek pesan",
+     "Kadang ada kabar penting, biasanya tidak."
+    ],
+    [
+     "🏭 Kendali mutu",
+     "Berapa barang diperiksa sampai bertemu yang cacat."
+    ],
+    [
+     "🔬 Penelitian",
+     "Berapa percobaan sampai yang pertama berhasil."
+    ]
+   ],
+   "lakukan_judul": "Membuat tanda berhenti sendiri",
+   "lakukan": [
+    "Tentukan jumlahnya sebelum membuka aplikasi, misalnya 20 video, bukan \"sampai ada yang bagus\".",
+    "Pasang batas waktu harian di pengaturan HP.",
+    "Isi daya HP di luar kamar saat mau tidur.",
+    "Saat merasa \"sebentar lagi pasti ada\", ingat bahwa peluangnya sama seperti tadi."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Simulasikan <span class=\"hl\">satu video lagi</span> dengan Python",
+  "sub": "Kita buat dua aplikasi dengan jumlah video bagus yang sama banyak. Satu teratur, satu acak. Lalu kita ukur apa yang membuat yang acak sulit ditinggalkan.",
+  "rencana": "Dengan 100.000 video simulasi, kita bisa memeriksa apakah harapan \"sebentar lagi muncul\" benar.",
+  "sederhana": "Ini bukan model otak manusia. Kita hanya menghitung informasi apa yang tersedia bagi orang yang sedang scroll.",
+  "alat": [
+   [
+    "numpy",
+    "video acak dan jarak antarvideo bagus"
+   ],
+   [
+    "matplotlib",
+    "sebaran waktu tunggu"
+   ]
+  ],
+  "data": "Dua deret berisi 100.000 video simulasi. Di deret pertama setiap video ke-10 bagus. Di deret kedua setiap video punya peluang 10%.",
+  "data_singkat": "dua deret video simulasi",
+  "ringkas": "Buat deret teratur dan acak, ukur jarak antarvideo bagus, uji apakah penantian punya ingatan, lalu hitung kapan kita wajar curiga.",
+  "alur": [
+   "teratur vs acak",
+   "ukur jarak",
+   "uji ingatan",
+   "batas curiga"
+  ],
+  "asumsi": [
+   [
+    "Peluang video bagus 10%.",
+    "Hanya pengandaian, setiap orang berbeda."
+   ],
+   [
+    "Tidak ada algoritma yang belajar.",
+    "Peluangnya tetap dari awal sampai akhir."
+   ],
+   [
+    "Curiga kalau peluangnya di bawah 5%.",
+    "Batas yang lazim dalam statistika."
+   ],
+   [
+    "Bagus dan biasa bisa dibedakan jelas.",
+    "Tidak ada video yang lumayan."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat dua aplikasi",
+    "isi": "<p>Sisa bagi 10 membuat pola teratur. <code>rng.random</code> membuat pola acak dengan porsi yang sama.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Lihat 60 video pertama. Yang teratur punya enam video bagus. Yang acak kebetulan hanya tiga, dengan 16, 13, dan 12 video kosong sebelum masing-masing muncul. Dalam jangka panjang porsinya sama-sama 10%.</p>",
+    "keluaran": "teratur: ·········★·········★·········★·········★·········★·········★\nacak   : ················★·············★············★················\nPorsi video bagus: teratur 10.0%, acak 10.0%"
+   },
+   {
+    "tag": "s",
+    "judul": "Ukur jarak antarvideo bagus",
+    "isi": "<p><code>np.diff</code> menghitung selisih urutan dari satu video bagus ke video bagus berikutnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-ratanya sama-sama 10. Tetapi pada yang acak, nilai tengahnya 7 dan satu dari dua puluh penantian lebih dari 29 video.</p>",
+    "keluaran": "        | rata-rata | tengah | 5% terlama lebih dari\nteratur |      10.0 |     10 | 10\nacak    |      10.0 |      7 | 29"
+   },
+   {
+    "tag": "s",
+    "judul": "Periksa apakah ada ingatan",
+    "isi": "<p>Dari semua penantian yang sudah lewat k video, berapa yang berakhir tepat di video berikutnya?</p>",
+    "baca": "<p><b>Cara membacanya.</b> Setelah 0, 5, 10, dan 20 video kosong, peluangnya tetap sekitar 10%. Simulasi membenarkan rumusnya.</p>",
+    "keluaran": "Sudah menonton tanpa hasil | peluang video berikutnya bagus\n                         0 | 10.2%  (rumus: 10%)\n                         5 | 10.3%  (rumus: 10%)\n                        10 | 9.3%  (rumus: 10%)\n                        20 | 9.9%  (rumus: 10%)"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung kapan kita sadar",
+    "isi": "<p>Untuk hadiah teratur, kita sadar begitu satu giliran terlewat. Untuk yang acak, dipakai batas 5%.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Di peluang 10%, 10 video lawan 29 video. Kesenjangannya hampir tiga kali lipat di semua peluang yang kecil.</p>",
+    "keluaran": "Peluang | sadar kalau teratur | sadar kalau acak (kekeringan yang peluangnya < 5%)\n     5% |            20 video |         59 video\n    10% |            10 video |         29 video\n    20% |             5 video |         14 video\n    50% |             2 video |          5 video"
+   }
+  ],
+  "hasil": "<p>Batang biru muda adalah hasil simulasi, garis biru adalah rumus geometrik.</p>\n<ul><li><b>Batang tertinggi ada di kiri</b>: hadiah paling sering datang cepat. Itulah yang diingat orang.</li><li><b>Ekornya panjang ke kanan</b>: sesekali penantiannya sampai 40 atau 50 video.</li><li><b>Garis putus-putus</b> adalah rata-rata, 10 video. Hampir dua pertiga penantian selesai di atau sebelum garis itu, dan sisanya terseret jauh ke kanan.</li></ul>",
+  "file": "statville_57_scroll.py",
+  "keluaran_penuh": "teratur: ·········★·········★·········★·········★·········★·········★\nacak   : ················★·············★············★················\nPorsi video bagus: teratur 10.0%, acak 10.0%\n\n        | rata-rata | tengah | 5% terlama lebih dari\nteratur |      10.0 |     10 | 10\nacak    |      10.0 |      7 | 29\n\nSudah menonton tanpa hasil | peluang video berikutnya bagus\n                         0 | 10.2%  (rumus: 10%)\n                         5 | 10.3%  (rumus: 10%)\n                        10 | 9.3%  (rumus: 10%)\n                        20 | 9.9%  (rumus: 10%)\n\nPeluang | sadar kalau teratur | sadar kalau acak (kekeringan yang peluangnya < 5%)\n     5% |            20 video |         59 video\n    10% |            10 video |         29 video\n    20% |             5 video |         14 video\n    50% |             2 video |          5 video",
+  "waktu": "0,8",
+  "grafik": "grafik/grafik_57.png"
+ }
+}
