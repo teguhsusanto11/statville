@@ -366,5 +366,248 @@
   ],
   "tingkat": 2,
   "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M25 100 h155 M25 100 v-85\"/></g><g class=\"acc\"><path d=\"M28 20 q10 40 30 50 v-48 q12 35 35 40 v-38 q18 25 40 28 v-26 q20 15 45 15\"/></g></svg>"
+ },
+ {
+  "no": 31,
+  "slug": "tes-antigen-bayes",
+  "judul": "Kenapa hasil tes antigen positif belum tentu kamu sakit?",
+  "konsep": "Teorema Bayes dan prevalensi",
+  "bidang": "Kedokteran (epidemiologi klinis)",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"60\" y=\"20\" width=\"44\" height=\"82\" rx=\"10\"/><path style=\"fill:none\" d=\"M72 40 h20 M72 78 h20\"/><circle cx=\"140\" cy=\"38\" r=\"8\"/><circle cx=\"165\" cy=\"38\" r=\"8\"/><circle cx=\"140\" cy=\"62\" r=\"8\"/><circle cx=\"165\" cy=\"62\" r=\"8\"/><circle cx=\"165\" cy=\"86\" r=\"8\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M72 54 h20\"/><circle cx=\"140\" cy=\"86\" r=\"8\"/></g></svg>"
+ },
+ {
+  "no": 32,
+  "slug": "makna-kata-embedding",
+  "judul": "Bagaimana Google Translate tahu \"bisa\" artinya racun ular atau mampu?",
+  "konsep": "Word embedding: makna dari kata tetangga",
+  "bidang": "Linguistik (semantik)",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M100 105 L45 30 M100 105 L155 30\"/><circle cx=\"45\" cy=\"26\" r=\"6\"/><circle cx=\"155\" cy=\"26\" r=\"6\"/><circle cx=\"62\" cy=\"38\" r=\"3\"/><circle cx=\"36\" cy=\"44\" r=\"3\"/><circle cx=\"142\" cy=\"42\" r=\"3\"/><circle cx=\"168\" cy=\"40\" r=\"3\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M100 105 L68 34\"/><circle cx=\"100\" cy=\"105\" r=\"5\"/></g></svg>"
+ },
+ {
+  "no": 33,
+  "slug": "ulasan-palsu-tfidf",
+  "judul": "Bagaimana marketplace mencium ulasan bintang lima palsu?",
+  "konsep": "Kemiripan teks TF-IDF dan pola waktu",
+  "bidang": "Hukum perlindungan konsumen",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"20\" width=\"70\" height=\"26\" rx=\"6\"/><rect x=\"25\" y=\"52\" width=\"70\" height=\"26\" rx=\"6\"/><rect x=\"25\" y=\"84\" width=\"70\" height=\"26\" rx=\"6\"/><path style=\"fill:none\" d=\"M34 33 h50 M34 65 h50 M34 97 h50\"/><path style=\"fill:none\" d=\"M95 33 L135 60 M95 65 L135 62 M95 97 L135 66\"/></g><g class=\"acc\"><circle cx=\"152\" cy=\"62\" r=\"17\"/><path style=\"fill:none\" d=\"M164 75 l16 18\"/></g></svg>"
+ },
+ {
+  "no": 34,
+  "slug": "inflasi-indeks-harga",
+  "judul": "Bagaimana harga ribuan barang di toko online diringkas jadi satu angka inflasi?",
+  "konsep": "Angka indeks tertimbang (Laspeyres)",
+  "bidang": "Ekonomi makro",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M30 50 h80 l-10 45 h-60 z M45 50 q25 -40 50 0\"/><circle cx=\"55\" cy=\"66\" r=\"7\"/><circle cx=\"75\" cy=\"72\" r=\"9\"/><circle cx=\"90\" cy=\"62\" r=\"5\"/><path style=\"fill:none\" d=\"M125 72 h20\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M150 90 L185 45 M172 45 h14 v14\"/></g></svg>"
+ },
+ {
+  "no": 35,
+  "slug": "sawah-ndvi-knn",
+  "judul": "Bagaimana citra satelit tahu sawah sudah siap panen?",
+  "konsep": "Indeks vegetasi NDVI dan k-nearest neighbors",
+  "bidang": "Pertanian (penginderaan jauh)",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"85\" y=\"14\" width=\"30\" height=\"18\" rx=\"3\"/><path d=\"M60 16 h20 v14 h-20 z M120 16 h20 v14 h-20 z M95 34 L50 72 M105 34 L150 72\"/><path d=\"M40 75 h120 v35 h-120 z M80 75 v35 M120 75 v35 M40 92 h120\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M84 97 q6 -6 12 0 t12 0 t10 0\"/></g></svg>"
+ },
+ {
+  "no": 36,
+  "slug": "baterai-exponential-smoothing",
+  "judul": "Bagaimana HP menebak \"baterai tinggal 2 jam\"?",
+  "konsep": "Exponential smoothing: rata-rata yang pelan-pelan melupakan masa lalu",
+  "bidang": "Kimia (elektrokimia baterai)",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"40\" width=\"70\" height=\"38\" rx=\"7\"/><path style=\"fill:none\" d=\"M95 52 h7 v14 h-7\"/><path style=\"fill:none\" d=\"M118 60 l8 -20 l8 34 l8 -28 l8 22 l8 -18 l8 12 l8 -8\"/></g><g class=\"acc\"><rect x=\"32\" y=\"47\" width=\"22\" height=\"24\" rx=\"3\"/><path style=\"fill:none\" d=\"M118 62 q30 -12 60 0\"/></g></svg>"
+ },
+ {
+  "no": 37,
+  "slug": "bus-bergerombol",
+  "judul": "Kenapa bus dan KRL sering datang bergerombol setelah lama ditunggu?",
+  "konsep": "Paradoks waktu tunggu (inspection paradox) dan variansi",
+  "bidang": "Teknik transportasi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"22\" y=\"50\" width=\"42\" height=\"26\" rx=\"5\"/><circle cx=\"33\" cy=\"80\" r=\"5\"/><circle cx=\"54\" cy=\"80\" r=\"5\"/><rect x=\"72\" y=\"50\" width=\"42\" height=\"26\" rx=\"5\"/><circle cx=\"83\" cy=\"80\" r=\"5\"/><circle cx=\"104\" cy=\"80\" r=\"5\"/><path style=\"fill:none\" d=\"M15 90 h170\"/></g><g class=\"acc\"><circle cx=\"168\" cy=\"52\" r=\"7\"/><path style=\"fill:none\" d=\"M168 60 v18 M168 78 l-7 12 M168 78 l7 12\"/></g></svg>"
+ },
+ {
+  "no": 38,
+  "slug": "dna-leluhur-em",
+  "judul": "Bagaimana tes DNA online menebak asal-usul leluhurmu?",
+  "konsep": "Model campuran (mixture) dan algoritma EM",
+  "bidang": "Genetika",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 15 q40 22 0 45 q-40 22 0 45 M60 60 q-40 -22 0 -45 M60 105 q40 -22 0 -45\"/><path style=\"fill:none\" d=\"M47 28 h26 M47 48 h26 M47 73 h26 M47 93 h26\"/><circle cx=\"145\" cy=\"60\" r=\"34\"/><path style=\"fill:none\" d=\"M145 60 V26 M145 60 L172 80\"/></g><g class=\"acc\"><path d=\"M145 60 L145 26 A34 34 0 0 1 172 80 Z\"/></g></svg>"
+ },
+ {
+  "no": 39,
+  "slug": "flu-overfitting",
+  "judul": "Kenapa memprediksi wabah flu dari pencarian Google pernah gagal total?",
+  "konsep": "Overfitting dan validasi silang",
+  "bidang": "Kesehatan masyarakat digital",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"48\" cy=\"48\" r=\"22\"/><path style=\"fill:none\" d=\"M64 64 l16 16\"/><path style=\"fill:none\" d=\"M100 100 h85 M100 100 v-80\"/><path style=\"fill:none\" d=\"M104 80 q12 -45 24 -8 t24 6\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M104 82 l6 -30 l6 20 l6 -34 l6 36 l6 -12 l6 26 l8 -46 l8 -20 l8 14 l8 -22\"/></g></svg>"
+ },
+ {
+  "no": 40,
+  "slug": "xg-expected-goals",
+  "judul": "Bagaimana komentator bola bilang \"seharusnya skor 3-1\" (expected goals)?",
+  "konsep": "Expected goals: peluang tiap tembakan dan nilai harapan",
+  "bidang": "Analitik olahraga",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 20 h80 M60 20 v32 M140 20 v32\"/><path style=\"fill:none\" d=\"M68 20 v30 M84 20 v30 M100 20 v30 M116 20 v30 M132 20 v30 M60 32 h80 M60 44 h80\"/><path style=\"fill:none\" d=\"M30 105 h140\"/></g><g class=\"acc\"><circle cx=\"85\" cy=\"92\" r=\"8\"/><path style=\"fill:none\" d=\"M88 84 L112 48\"/></g></svg>"
+ },
+ {
+  "no": 41,
+  "slug": "password-entropi",
+  "judul": "Kenapa password \"123456\" bisa dibobol dalam sedetik?",
+  "konsep": "Entropi: mengukur seberapa sulit sesuatu ditebak",
+  "bidang": "Kriptografi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"66\" y=\"52\" width=\"68\" height=\"52\" rx=\"8\"/><path style=\"fill:none\" d=\"M80 52 V38 a20 20 0 0 1 40 0 V52\"/><circle cx=\"100\" cy=\"74\" r=\"6\"/><path style=\"fill:none\" d=\"M100 80 v12\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M22 78 h6 M34 78 h6 M46 78 h6 M148 78 h6 M160 78 h6 M172 78 h6\"/></g></svg>"
+ },
+ {
+  "no": 42,
+  "slug": "hukum-benford",
+  "judul": "Bagaimana angka karangan di laporan keuangan bisa ketahuan?",
+  "konsep": "Hukum Benford dan uji chi-kuadrat",
+  "bidang": "Akuntansi forensik",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M35 15 h75 l18 18 v75 h-93 z\"/><path style=\"fill:none\" d=\"M50 40 h50 M50 55 h60 M50 70 h45 M50 85 h55\"/></g><g class=\"acc\"><circle cx=\"140\" cy=\"70\" r=\"24\"/><path style=\"fill:none\" d=\"M157 87 l20 20\"/></g><text x=\"140\" y=\"80\" class=\"hand acc-t\" text-anchor=\"middle\">1</text></svg>"
+ },
+ {
+  "no": 43,
+  "slug": "echo-chamber-opini",
+  "judul": "Kenapa media sosial bikin kita makin terkotak-kotak?",
+  "konsep": "Model opini berbasis agen (bounded confidence)",
+  "bidang": "Psikologi sosial",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"45\" cy=\"42\" r=\"8\"/><circle cx=\"68\" cy=\"60\" r=\"8\"/><circle cx=\"42\" cy=\"78\" r=\"8\"/><path style=\"fill:none\" d=\"M52 47 l10 8 M61 65 l-12 9 M44 50 v20\"/></g><g class=\"acc\"><circle cx=\"140\" cy=\"38\" r=\"8\"/><circle cx=\"162\" cy=\"62\" r=\"8\"/><circle cx=\"135\" cy=\"82\" r=\"8\"/><path style=\"fill:none\" d=\"M146 44 l11 12 M156 68 l-14 9 M139 46 l-3 28\"/></g><path style=\"fill:none\" d=\"M100 18 V102\" class=\"ink thin\" stroke-dasharray=\"5 6\"/></svg>"
+ },
+ {
+  "no": 44,
+  "slug": "auto-enhance-histogram",
+  "judul": "Bagaimana tombol \"auto enhance\" mencerahkan foto gelap?",
+  "konsep": "Histogram dan distribusi kumulatif",
+  "bidang": "Fotografi digital",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"25\" width=\"70\" height=\"60\" rx=\"6\"/><path style=\"fill:none\" d=\"M30 78 l18 -25 l14 16 l12 -12 l16 21\"/><path style=\"fill:none\" d=\"M118 98 h64\"/><rect x=\"122\" y=\"50\" width=\"8\" height=\"48\"/><rect x=\"133\" y=\"30\" width=\"8\" height=\"68\"/><rect x=\"144\" y=\"66\" width=\"8\" height=\"32\"/></g><g class=\"acc\"><circle cx=\"78\" cy=\"42\" r=\"7\"/><path style=\"fill:none\" d=\"M118 96 q18 -60 62 -66\"/></g></svg>"
+ },
+ {
+  "no": 45,
+  "slug": "rute-kurir-annealing",
+  "judul": "Bagaimana kurir menyusun urutan antar puluhan paket dalam sehari?",
+  "konsep": "Simulated annealing: mencari rute baik tanpa mencoba semua",
+  "bidang": "Logistik",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"22\" y=\"48\" width=\"42\" height=\"34\" rx=\"4\"/><path style=\"fill:none\" d=\"M64 58 h14 l10 12 v12 h-24\"/><circle cx=\"36\" cy=\"86\" r=\"6\"/><circle cx=\"74\" cy=\"86\" r=\"6\"/><circle cx=\"118\" cy=\"30\" r=\"4\"/><circle cx=\"150\" cy=\"22\" r=\"4\"/><circle cx=\"178\" cy=\"48\" r=\"4\"/><circle cx=\"160\" cy=\"82\" r=\"4\"/><circle cx=\"122\" cy=\"92\" r=\"4\"/></g><g class=\"acc\"><path d=\"M118 30 L150 22 L178 48 L160 82 L122 92 Z\"/></g></svg>"
+ },
+ {
+  "no": 46,
+  "slug": "investasi-random-walk",
+  "judul": "Kenapa investasi \"pasti untung 10% per bulan\" itu mustahil?",
+  "konsep": "Random walk, volatilitas, dan diversifikasi",
+  "bidang": "Ekonomi keuangan",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M25 100 H180 M25 100 V18\"/><path style=\"fill:none\" d=\"M28 80 l14 -12 l10 10 l14 -20 l12 16 l12 -8 l14 14 l12 -24 l14 12 l14 -14 l16 8\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M28 82 C 90 78 130 62 172 20\" stroke-dasharray=\"7 6\"/></g></svg>"
+ },
+ {
+  "no": 47,
+  "slug": "utbk-irt",
+  "judul": "Kenapa nilai UTBK tidak dihitung dari jumlah jawaban benar?",
+  "konsep": "Item Response Theory (IRT)",
+  "bidang": "Evaluasi pendidikan",
+  "k": [
+   "s"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M25 100 H180 M25 100 V18\"/><path style=\"fill:none\" d=\"M28 92 C 80 88 110 50 178 40\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M28 97 C 95 96 100 28 178 24\"/></g><text x=\"150\" y=\"70\" class=\"hand sm\" text-anchor=\"middle\">18 = 18?</text></svg>"
+ },
+ {
+  "no": 48,
+  "slug": "youtube-hyperloglog",
+  "judul": "Bagaimana YouTube menghitung jutaan penonton unik tanpa mencatat semua nama?",
+  "konsep": "HyperLogLog: menaksir dari kejadian yang langka",
+  "bidang": "Ilmu komputer",
+  "k": [
+   "s"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"25\" y=\"25\" width=\"70\" height=\"48\" rx=\"10\"/><path d=\"M52 38 l18 11 l-18 11 z\"/><path style=\"fill:none\" d=\"M110 98 h70 M116 98 v-18 h10 v18 M132 98 v-40 h10 v40 M148 98 v-26 h10 v26 M164 98 v-52 h10 v52\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M30 92 h8 M44 92 h8 M58 92 h8\"/><circle cx=\"82\" cy=\"92\" r=\"5\"/></g></svg>"
+ },
+ {
+  "no": 49,
+  "slug": "kualitas-udara-ar",
+  "judul": "Bagaimana aplikasi kualitas udara menebak polusi besok?",
+  "konsep": "Autoregresi: hari ini mewarisi kemarin",
+  "bidang": "Ilmu lingkungan",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M25 95 h150 M35 95 V60 h22 V95 M66 95 V44 h20 V95 M95 95 V66 h24 V95\"/><path style=\"fill:none\" d=\"M130 95 V52 h10 V95\"/><path style=\"fill:none\" d=\"M135 44 q-8 -10 4 -16 q-6 -10 8 -12\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M150 72 q10 -8 18 0 t18 0 M150 84 q10 -8 18 0 t18 0\"/></g></svg>"
+ },
+ {
+  "no": 50,
+  "slug": "jalan-lubang-dbscan",
+  "judul": "Bagaimana aplikasi peta tahu ada jalan berlubang?",
+  "konsep": "DBSCAN: mengelompokkan titik yang berdesakan",
+  "bidang": "Teknik sipil",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M20 90 H70 q8 16 22 16 t22 -16 H182\"/><circle cx=\"52\" cy=\"74\" r=\"12\"/><circle cx=\"98\" cy=\"70\" r=\"12\"/><path style=\"fill:none\" d=\"M52 74 l18 -26 h20 l8 22 M66 46 h12\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M118 40 l8 -14 l8 26 l8 -34 l8 30 l8 -8\"/></g></svg>"
  }
 ]

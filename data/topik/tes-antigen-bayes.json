@@ -1,0 +1,327 @@
+{
+ "template": "standar",
+ "no": 31,
+ "judul": "Kenapa hasil tes antigen positif belum tentu kamu sakit?",
+ "bidang": "Kedokteran (epidemiologi klinis)",
+ "konsep": "Teorema Bayes dan prevalensi",
+ "title": "Kenapa hasil tes antigen positif belum tentu kamu sakit?",
+ "desc": "Kenapa tes yang akurat masih sering salah saat penyakitnya jarang? Dijelaskan pelan-pelan dengan 1.000 orang, Teorema Bayes, dan simulasi.",
+ "sumber": "WHO (2020), kinerja minimum tes antigen SARS-CoV-2: sensitivitas 80%, spesifisitas 97%, dikutip dalam PMC7906660. Bayes, T. (1763). An essay towards solving a problem in the doctrine of chances. Halaman ini menjelaskan cara membaca peluang dan bukan saran medis; untuk hasil tesmu, ikuti petunjuk tenaga kesehatan.",
+ "kerja": {
+  "hook": {
+   "h1": "Garisnya dua. Tapi <span class=\"hl\">badanmu sehat-sehat saja</span>.",
+   "cerita": "<p>Kantormu meminta semua karyawan tes antigen sebelum acara besar. Kamu tidak demam, tidak batuk, dan tidak merasa bertemu orang sakit. Lima belas menit kemudian muncul dua garis: positif.</p>\n<p>Di kotaknya tertulis tes ini akurat. Jadi kamu pasti sakit? Lalu besoknya kamu tes ulang, dan hasilnya negatif. Mana yang benar?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"70\" y=\"70\" width=\"110\" height=\"260\" rx=\"22\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M100 130 h50 M100 250 h50\"/><circle cx=\"125\" cy=\"290\" r=\"14\"/><circle cx=\"270\" cy=\"110\" r=\"16\"/><circle cx=\"330\" cy=\"110\" r=\"16\"/><circle cx=\"390\" cy=\"110\" r=\"16\"/><circle cx=\"450\" cy=\"110\" r=\"16\"/><circle cx=\"270\" cy=\"175\" r=\"16\"/><circle cx=\"330\" cy=\"175\" r=\"16\"/><circle cx=\"390\" cy=\"175\" r=\"16\"/><circle cx=\"450\" cy=\"175\" r=\"16\"/><circle cx=\"330\" cy=\"240\" r=\"16\"/><circle cx=\"390\" cy=\"240\" r=\"16\"/><circle cx=\"450\" cy=\"240\" r=\"16\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M100 165 h50\"/><circle cx=\"270\" cy=\"240\" r=\"16\"/></g><text x=\"125\" y=\"365\" class=\"hand sm\" text-anchor=\"middle\">positif</text><text x=\"360\" y=\"300\" class=\"hand\" text-anchor=\"middle\">siapa yang benar sakit?</text>",
+   "hero_alt": "Sketsa: alat tes dengan dua garis dan sekelompok orang, hanya satu yang benar-benar sakit",
+   "stats": [
+    [
+     "80% / 97%",
+     "Syarat minimum WHO untuk tes antigen: 80% orang sakit terdeteksi, dan 97% orang sehat hasilnya negatif.",
+     "WHO, September 2020"
+    ],
+    [
+     "21%",
+     "Peluang benar-benar sakit setelah satu hasil positif, kalau hanya 1 dari 100 orang yang sakit.",
+     "Hitungan di halaman ini"
+    ],
+    [
+     "1763",
+     "Tahun terbitnya tulisan Thomas Bayes yang rumusnya kita pakai di sini.",
+     "Bayes, 1763"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kalau tesnya positif, seberapa besar kemungkinan aku benar-benar sakit?",
+   "lead": "Pertanyaan ini terdengar sama dengan \"seberapa akurat tesnya\". Ternyata keduanya berbeda, dan bedanya bisa jauh sekali.",
+   "isi": "<h3>Dua pertanyaan yang sering tertukar</h3>\n<p>Tulisan di kotak menjawab pertanyaan ini: <b>kalau seseorang sakit</b>, seberapa sering tesnya positif? Yang ingin kamu ketahui justru kebalikannya: <b>kalau tesnya positif</b>, seberapa sering orangnya sakit?</p>\n<p>Bandingkan dengan ini. Hampir semua pemain basket profesional bertubuh tinggi. Tapi kalau kamu bertemu orang tinggi di jalan, kemungkinan besar ia bukan pemain basket, karena pemain basket memang sedikit sekali. Tes bekerja dengan cara yang sama.</p>\n<p class=\"note\">Halaman ini membahas cara membaca peluang, bukan saran medis. Kalau hasil tesmu positif, tetap ikuti petunjuk tenaga kesehatan.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa tes yang akurat tetap sering salah?",
+     "t2"
+    ],
+    [
+     "Berapa peluang sakit kalau hasilnya positif?",
+     "t3"
+    ],
+    [
+     "Kenapa di masa wabah hasil positif lebih bisa dipercaya?",
+     "t4"
+    ],
+    [
+     "Apakah tes ulang membantu?",
+     "r2"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Kumpulkan 1.000 orang di satu lapangan",
+   "lead": "Supaya mudah, jangan memikirkan persen dulu. Bayangkan orang sungguhan dan hitung satu per satu.",
+   "langkah": [
+    {
+     "judul": "Pisahkan dulu yang sakit dan yang sehat",
+     "label": "Keadaan awal",
+     "isi": "<p>Kumpulkan <b>1.000 orang</b> yang tidak bergejala. Misalkan penyakit ini sedang jarang: hanya 1 dari 100 orang yang mengidapnya.</p>\n<p>Artinya ada <b>10 orang sakit</b> dan <b>990 orang sehat</b>. Perhatikan ketimpangannya. Yang sehat 99 kali lebih banyak. Ketimpangan ini akan menentukan semuanya.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Tes semuanya, dan lihat siapa yang positif",
+     "label": "Sumber kesalahan",
+     "isi": "<p>Dari 10 orang sakit, tes menemukan 80%, jadi <b>8 orang positif</b>. Dua orang lolos.</p>\n<p>Dari 990 orang sehat, tes benar pada 97%. Kedengarannya bagus. Tapi 3% sisanya tetap mendapat hasil positif, dan 3% dari 990 adalah sekitar <b>30 orang</b>.</p>\n<p>Kesalahannya kecil dalam persen, tapi terjadi pada kelompok yang besar sekali.</p>",
+     "tanya": [
+      "jadi tesnya jelek?",
+      "Tidak. Tes ini memenuhi syarat minimum WHO. Tes yang salah hanya pada 3 dari 100 orang sehat pun akan menghasilkan banyak positif palsu kalau yang dites hampir semuanya sehat."
+     ]
+    },
+    {
+     "judul": "Sekarang lihat hanya yang positif",
+     "label": "Jawabannya",
+     "isi": "<p>Suruh semua orang yang positif maju ke depan. Ada 8 + 30 = <b>38 orang</b>. Kamu berdiri di antara mereka.</p>\n<p>Berapa yang benar-benar sakit? Hanya 8. Jadi peluangmu sakit adalah 8 dari 38, sekitar <b>21%</b>. Empat dari lima orang yang maju ternyata sehat.</p>",
+     "tanya": [
+      "berarti hasil positif tidak ada gunanya?",
+      "Ada. Sebelum tes, peluangmu sakit hanya 1%. Setelah positif, naik menjadi 21%. Itu naik 21 kali lipat, cukup besar untuk alasan berhati-hati dan tes ulang, tapi belum cukup untuk memastikan."
+     ]
+    },
+    {
+     "judul": "Ulangi di tengah wabah",
+     "label": "Kenapa keadaan penting",
+     "isi": "<p>Sekarang bayangkan sedang ada wabah dan <b>300 dari 1.000 orang</b> sakit. Tesnya sama persis.</p>\n<p>Yang sakit dan positif: 240 orang. Yang sehat tapi positif: 3% dari 700, yaitu 21 orang. Dari 261 orang yang maju, 240 benar-benar sakit. Peluangnya menjadi <b>92%</b>.</p>\n<p>Alat yang sama memberi arti yang berbeda, karena keadaan di sekitarnya berbeda.</p>",
+     "tanya": [
+      "bagaimana kalau aku punya gejala atau serumah dengan orang sakit?",
+      "Kelompokmu berbeda. Di antara orang yang bergejala, porsi yang sakit jauh lebih tinggi daripada 1%, jadi hasil positifmu lebih bisa dipercaya."
+     ]
+    }
+   ],
+   "perlu": "<p>Tanpa hitungan ini, kita mudah keliru ke dua arah: panik karena satu hasil positif, atau tidak percaya pada tes sama sekali. Teorema Bayes memberi cara yang rapi untuk menggabungkan dua hal, yaitu apa yang kita ketahui <b>sebelum</b> tes dan apa yang dikatakan <b>hasil</b> tes.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cerita 1.000 orang tadi sebenarnya sudah merupakan Teorema Bayes. Kita tinggal memberi nama pada bagian-bagiannya.",
+   "istilah": [
+    [
+     "Porsi orang yang sakit sebelum dites",
+     "prevalensi (base rate)",
+     "P(S)"
+    ],
+    [
+     "Yang sakit, hasilnya positif",
+     "sensitivitas",
+     "P(+|S)"
+    ],
+    [
+     "Yang sehat, hasilnya negatif",
+     "spesifisitas",
+     "P(−|sehat)"
+    ],
+    [
+     "Yang sehat, tapi hasilnya positif",
+     "positif palsu",
+     "1 − spesifisitas"
+    ],
+    [
+     "Yang positif, memang sakit",
+     "nilai prediksi positif",
+     "P(S|+)"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dari 1.000 orang ke 38 hasil positif",
+     "html": "<svg viewBox=\"0 0 640 250\" class=\"sk\"><g class=\"ink thin\"><rect x=\"250\" y=\"12\" width=\"140\" height=\"44\" rx=\"12\"/><path style=\"fill:none\" d=\"M290 56 L150 90 M350 56 L490 90\"/><rect x=\"70\" y=\"92\" width=\"160\" height=\"44\" rx=\"12\"/><rect x=\"410\" y=\"92\" width=\"160\" height=\"44\" rx=\"12\"/><path style=\"fill:none\" d=\"M150 136 V170 M490 136 V170\"/><rect x=\"410\" y=\"172\" width=\"160\" height=\"44\" rx=\"12\"/></g><g class=\"acc\"><rect x=\"70\" y=\"172\" width=\"160\" height=\"44\" rx=\"12\"/></g><text x=\"320\" y=\"41\" class=\"hand\" text-anchor=\"middle\">1.000 orang</text><text x=\"150\" y=\"121\" class=\"hand\" text-anchor=\"middle\">10 sakit</text><text x=\"490\" y=\"121\" class=\"hand\" text-anchor=\"middle\">990 sehat</text><text x=\"150\" y=\"201\" class=\"hand acc-t\" text-anchor=\"middle\">8 positif</text><text x=\"490\" y=\"201\" class=\"hand\" text-anchor=\"middle\">30 positif</text><text x=\"320\" y=\"201\" class=\"hand sm\" text-anchor=\"middle\">8 dari 38 = 21%</text></svg>",
+     "ket": "Kelompok sehat jauh lebih besar, jadi kesalahan kecil di sana menghasilkan lebih banyak hasil positif daripada kelompok sakit."
+    }
+   ],
+   "rumus": [
+    [
+     "Teorema Bayes untuk hasil tes",
+     "\\[ P(S\\mid +) = \\frac{P(+\\mid S)\\,P(S)}{P(+\\mid S)\\,P(S) + P(+\\mid \\text{sehat})\\,P(\\text{sehat})} \\]",
+     "<p>Bacanya: orang sakit yang positif, dibagi <b>semua</b> orang yang positif. Masukkan angkanya:</p>\n<p class=\"mono\">(0,80 × 0,01) / (0,80 × 0,01 + 0,03 × 0,99) = 0,008 / 0,0377 ≈ 21%</p>\n<p>Ini hitungan yang sama dengan 8 dari 38 orang.</p>"
+    ],
+    [
+     "Tes kedua memakai hasil tes pertama",
+     "\\[ P(S\\mid ++) = \\frac{0{,}80 \\times 0{,}212}{0{,}80 \\times 0{,}212 + 0{,}03 \\times 0{,}788} \\approx 88\\% \\]",
+     "<p>Setelah satu hasil positif, titik awalmu bukan lagi 1%, tapi 21,2%. Kalau tes kedua juga positif, peluangnya melompat ke <b>88%</b>. Karena itu pemeriksaan lanjutan sangat berarti.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Prevalensinya diketahui.",
+     "Kenyataannya angka ini hanya perkiraan, dan berbeda untuk tiap daerah serta tiap kelompok orang."
+    ],
+    [
+     "Kemampuan tes selalu sama.",
+     "Cara mengambil sampel, waktu tes, dan jumlah virus dalam tubuh ikut memengaruhi hasilnya."
+    ],
+    [
+     "Dua tes tidak saling terkait.",
+     "Kalau penyebab salahnya sama, misalnya merek alat yang sama, tes kedua bisa salah dengan cara yang sama dan 88% menjadi terlalu optimistis."
+    ],
+    [
+     "Orang yang dites mewakili kelompoknya.",
+     "Orang yang datang karena bergejala punya peluang awal yang jauh lebih tinggi."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur tesnya, lihat 1.000 orangnya",
+   "lead": "Setiap titik adalah satu orang. Biru berarti sakit dan ketahuan, oranye berarti sehat tapi positif. Geser pengaturannya, lalu bandingkan banyaknya titik biru dan oranye.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"356\" aria-label=\"Seribu orang dan hasil tesnya\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Orang yang benar-benar sakit <output id=\"pO\"></output><input type=\"range\" id=\"p\" min=\"1\" max=\"500\" value=\"10\" step=\"1\"></label><label>Yang sakit terdeteksi (sensitivitas) <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"50\" max=\"100\" value=\"80\" step=\"1\"></label><label>Yang sehat hasilnya negatif (spesifisitas) <output id=\"qO\"></output><input type=\"range\" id=\"q\" min=\"800\" max=\"1000\" value=\"970\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Mulai dari 1% orang sakit, lalu naikkan ke 10%, lalu ke 30%.",
+     "Tesnya tidak berubah. Apakah arti hasil positif ikut berubah?",
+     "<p>Berubah jauh. Peluang benar sakit naik dari 21% ke 75%, lalu ke 92%.</p>\n<p><b>Artinya:</b> hasil tes tidak bisa dibaca sendirian. Ia selalu harus dibaca bersama seberapa umum penyakitnya.</p>"
+    ],
+    [
+     "Kembalikan ke 1%. Naikkan sensitivitas dari 80% ke 100%.",
+     "Kalau semua orang sakit pasti ketahuan, apakah hasil positif jadi bisa dipercaya?",
+     "<p>Hanya naik dari 21% ke 25%. Titik oranyenya tetap 30.</p>\n<p><b>Artinya:</b> masalah utamanya bukan orang sakit yang lolos, tapi orang sehat yang salah ditandai.</p>"
+    ],
+    [
+     "Kembalikan sensitivitas ke 80%. Naikkan spesifisitas dari 97% ke 99,5%.",
+     "Naik hanya 2,5 poin. Seberapa besar pengaruhnya?",
+     "<p>Peluang benar sakit melompat ke 62%, karena orang sehat yang salah ditandai turun dari 30 menjadi 5.</p>\n<p><b>Artinya:</b> untuk penyakit yang jarang, kemampuan mengenali orang sehat jauh lebih penting.</p>"
+    ],
+    [
+     "Atur 30% orang sakit, lalu lihat kotak 'orang sakit yang lolos'.",
+     "Di masa wabah, apakah hasil negatif aman?",
+     "<p>Ada 60 orang sakit yang hasilnya negatif.</p>\n<p><b>Artinya:</b> saat wabah, hasil positif lebih bisa dipercaya, tapi hasil negatif justru perlu diwaspadai.</p>"
+    ]
+   ],
+   "refleksi": "<p>Ingat lagi dua garis di awal cerita. Kamu tidak bergejala dan penyakitnya sedang jarang, jadi kamu mirip orang di lapangan yang pertama: hasil positifmu berarti \"perlu dicek lagi\", belum berarti \"pasti sakit\". Hasil negatif keesokan harinya pun masuk akal.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Akurat bukan berarti pasti",
+     "\"Tes positif kalau sakit\" berbeda dengan \"sakit kalau tes positif\"."
+    ],
+    [
+     "Yang jarang menghasilkan banyak alarm palsu",
+     "Kesalahan 3% pada 990 orang sehat menghasilkan lebih banyak positif daripada 8 orang yang memang sakit."
+    ],
+    [
+     "Titik awal ikut menentukan",
+     "Alat yang sama memberi arti 21% di keadaan biasa dan 92% di tengah wabah."
+    ],
+    [
+     "Bukti kedua sangat berharga",
+     "Dua hasil positif berturut-turut menaikkan peluang dari 21% ke sekitar 88%."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📧 Filter spam",
+     "Kata mencurigakan dibaca bersama seberapa sering spam muncul."
+    ],
+    [
+     "💳 Penipuan kartu",
+     "Penipuan itu jarang, jadi banyak alarm bank ternyata transaksi biasa."
+    ],
+    [
+     "🛂 Pemeriksaan keamanan",
+     "Mencari hal yang langka selalu menghasilkan banyak salah tuduh."
+    ],
+    [
+     "⚖️ Bukti di pengadilan",
+     "Kecocokan yang langka belum tentu berarti bersalah."
+    ],
+    [
+     "🩺 Skrining kesehatan",
+     "Hasil skrining yang positif dilanjutkan dengan tes yang lebih teliti."
+    ],
+    [
+     "🔧 Pemeriksaan pabrik",
+     "Menilai apakah barang yang ditandai rusak memang rusak."
+    ]
+   ],
+   "lakukan_judul": "Saat hasil tesmu positif",
+   "lakukan": [
+    "Jangan panik, tapi jangan diabaikan juga. Jaga jarak dulu sambil memastikan.",
+    "Tanyakan pemeriksaan lanjutan ke tenaga kesehatan.",
+    "Perhatikan keadaanmu: gejala dan kontak dengan orang sakit membuat hasil positif lebih meyakinkan.",
+    "Saat membaca klaim \"akurat 95%\", tanyakan: akurat untuk siapa, yang sakit atau yang sehat?"
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Tes <span class=\"hl\">100.000 orang</span> dengan Python",
+  "sub": "Di bagian 1 kita menghitung 1.000 orang dengan jari. Sekarang komputer mengetes 100.000 orang acak, lalu kita cocokkan hasilnya dengan rumus Bayes.",
+  "rencana": "Kita akan membuat orang-orang simulasi, mengetes mereka dengan alat yang tidak sempurna, lalu melihat berapa dari yang positif benar-benar sakit. Setelah itu kita ulangi untuk keadaan jarang dan keadaan wabah.",
+  "sederhana": "Kemampuan tes nyata berubah menurut hari sejak terinfeksi dan cara pengambilan sampel. Di sini kemampuannya dibuat tetap supaya pengaruh prevalensi terlihat jelas.",
+  "alat": [
+   [
+    "numpy",
+    "membuat orang dan hasil tes secara acak"
+   ],
+   [
+    "matplotlib",
+    "menggambar kurva"
+   ]
+  ],
+  "data": "Simulasi 100.000 orang. Kemampuan tes memakai syarat minimum WHO, yaitu sensitivitas 80% dan spesifisitas 97%.",
+  "data_singkat": "100.000 orang simulasi dengan kemampuan tes sesuai syarat minimum WHO",
+  "ringkas": "Tes 100.000 orang simulasi pada tiga keadaan, cocokkan dengan rumus Bayes, lalu lihat pengaruh tes ulang.",
+  "alur": [
+   "orang",
+   "tes",
+   "hanya yang positif",
+   "Bayes",
+   "tes ulang"
+  ],
+  "asumsi": [
+   [
+    "Kemampuan tes tetap.",
+    "Sensitivitas 80% dan spesifisitas 97% untuk semua orang."
+   ],
+   [
+    "Setiap orang tidak saling memengaruhi.",
+    "Hasil tes seseorang tidak bergantung pada orang lain."
+   ],
+   [
+    "Tes ulang bebas dari tes pertama.",
+    "Di dunia nyata penyebab salahnya bisa sama."
+   ],
+   [
+    "Angka simulasi.",
+    "Bukan data penyakit tertentu."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat alat tes, lalu tes 100.000 orang",
+    "isi": "<p>Fungsi <code>tes</code> memberi peluang positif 80% untuk yang sakit dan 3% untuk yang sehat. Lalu kita buat 100.000 orang dengan 1% di antaranya sakit.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Ada 825 orang sakit yang ketahuan, tapi 3.060 orang sehat ikut positif. Angkanya sedikit berbeda dari hitungan tangan karena orangnya dibuat acak.</p>",
+    "keluaran": "Benar-benar sakit        :   1025 orang\nPositif dan memang sakit :    825 orang\nPositif padahal sehat    :   3060 orang"
+   },
+   {
+    "tag": "s",
+    "judul": "Ulangi untuk tiga keadaan",
+    "isi": "<p>Kode yang sama dijalankan untuk prevalensi 1%, 10%, dan 30%. Untuk setiap keadaan kita hanya melihat orang yang positif, lalu menghitung porsi yang benar-benar sakit.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dengan tes yang sama, arti hasil positif naik dari 21% menjadi 92% ketika penyakitnya makin umum.</p>",
+    "keluaran": "Yang sakit | hasil positif | benar sakit bila positif (simulasi)\n        1% |          3707 | 21.2%\n       10% |         10883 | 74.4%\n       30% |         26213 | 91.8%"
+   },
+   {
+    "tag": "s",
+    "judul": "Cocokkan dengan rumus Bayes",
+    "isi": "<p>Rumus dari bagian 1 ditulis dalam satu baris, lalu dibandingkan dengan hasil simulasi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Selisihnya kurang dari satu poin persen. Rumus Bayes memang hanya cara singkat untuk menghitung orang.</p>",
+    "keluaran": "Yang sakit | simulasi | rumus Bayes\n        1% |    21.2% | 21.2%\n       10% |    74.4% | 74.8%\n       30% |    91.8% | 92.0%"
+   },
+   {
+    "tag": "s",
+    "judul": "Tes sekali lagi",
+    "isi": "<p>Peluang setelah tes pertama menjadi titik awal untuk tes kedua. Kita cukup memanggil fungsi <code>bayes</code> dua kali.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dari 1% menjadi 21%, lalu 88%. Setiap bukti baru menggeser keyakinan, dan bukti kedua menggesernya paling jauh.</p>",
+    "keluaran": "Sebelum tes            : 1.0%\nSetelah 1 kali positif : 21.2%\nSetelah 2 kali positif : 87.8%"
+   }
+  ],
+  "hasil": "<p>Kurvanya naik sangat tajam di sebelah kiri.</p>\n<ul><li><b>Di bawah 10% orang sakit</b>, sedikit perubahan prevalensi mengubah arti hasil positif secara besar-besaran.</li><li><b>Di atas 30%</b>, kurvanya hampir rata: hasil positif sudah hampir pasti benar.</li></ul>\n<p>Titik oranye dari simulasi jatuh tepat di garis rumus, jadi keduanya menceritakan hal yang sama.</p>",
+  "file": "statville_31_antigen.py",
+  "keluaran_penuh": "Benar-benar sakit        :   1025 orang\nPositif dan memang sakit :    825 orang\nPositif padahal sehat    :   3060 orang\n\nYang sakit | hasil positif | benar sakit bila positif (simulasi)\n        1% |          3707 | 21.2%\n       10% |         10883 | 74.4%\n       30% |         26213 | 91.8%\n\nYang sakit | simulasi | rumus Bayes\n        1% |    21.2% | 21.2%\n       10% |    74.4% | 74.8%\n       30% |    91.8% | 92.0%\n\nSebelum tes            : 1.0%\nSetelah 1 kali positif : 21.2%\nSetelah 2 kali positif : 87.8%",
+  "waktu": "0,6",
+  "grafik": "grafik/grafik_31.png"
+ }
+}

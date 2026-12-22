@@ -1,0 +1,337 @@
+{
+ "template": "standar",
+ "no": 42,
+ "judul": "Bagaimana angka karangan di laporan keuangan bisa ketahuan?",
+ "bidang": "Akuntansi forensik",
+ "konsep": "Hukum Benford dan uji chi-kuadrat",
+ "title": "Bagaimana angka karangan di laporan keuangan bisa ketahuan?",
+ "desc": "Kenapa angka asli lebih sering diawali 1, dan bagaimana auditor memakainya? Dijelaskan dengan hukum Benford dan uji chi-kuadrat.",
+ "sumber": "Newcomb, S. (1881). Note on the frequency of use of the different digits in natural numbers. Benford, F. (1938). The law of anomalous numbers. Nigrini, M. J. (2012). Benford's Law: Applications for forensic accounting, auditing, and fraud detection. Seluruh transaksi di halaman ini simulasi dan tidak merujuk pada lembaga mana pun.",
+ "kerja": {
+  "hook": {
+   "h1": "Laporannya rapi. Totalnya cocok. <span class=\"hl\">Angkanya karangan</span>.",
+   "cerita": "<p>Bayangkan seseorang harus mengarang 500 nota pengeluaran. Ia berhati-hati. Angkanya tidak bulat, tidak berulang, dan tersebar merata: ada yang diawali 3, 7, 5, 8. Terlihat sangat acak.</p>\n<p>Seorang auditor membuka daftarnya. Ia tidak memeriksa satu nota pun. Ia hanya menghitung digit pertama dari setiap angka, lalu berkata, \"Ini perlu diperiksa lebih lanjut.\" Apa yang ia lihat?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M80 60 h220 l40 40 v240 h-260 z\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M300 60 v40 h40\"/><path style=\"fill:none\" d=\"M110 335 h210\"/></g><text x=\"112\" y=\"140\" class=\"hand\">Rp <tspan class=\"acc-t\">7</tspan>52.300</text><text x=\"112\" y=\"180\" class=\"hand\">Rp <tspan class=\"acc-t\">4</tspan>18.750</text><text x=\"112\" y=\"220\" class=\"hand\">Rp <tspan class=\"acc-t\">5</tspan>66.200</text><text x=\"112\" y=\"260\" class=\"hand\">Rp <tspan class=\"acc-t\">8</tspan>31.900</text><text x=\"112\" y=\"300\" class=\"hand\">Rp <tspan class=\"acc-t\">4</tspan>97.150</text><g class=\"acc\"><circle cx=\"425\" cy=\"200\" r=\"62\"/><path style=\"fill:none\" d=\"M469 244 L520 295\"/></g><text x=\"425\" y=\"208\" class=\"hand\" text-anchor=\"middle\">mana 1?</text>",
+   "hero_alt": "Sketsa: daftar nota dengan digit pertama ditandai dan kaca pembesar bertuliskan mana 1",
+   "stats": [
+    [
+     "30,1%",
+     "Porsi angka yang diawali 1 menurut hukum Benford. Yang diawali 9 hanya 4,6%.",
+     "Benford, 1938"
+    ],
+    [
+     "1881",
+     "Simon Newcomb menyadari halaman awal buku tabel logaritma lebih lusuh daripada halaman akhirnya.",
+     "Newcomb, 1881"
+    ],
+    [
+     "99%",
+     "Seberapa sering uji ini curiga ketika 40% dari 500 transaksi adalah karangan.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kenapa digit pertama bisa membocorkan sesuatu?",
+   "lead": "Kita mengira angka yang acak akan diawali 1 sampai 9 sama seringnya. Kenyataannya tidak begitu.",
+   "isi": "<h3>Buku yang lusuh di halaman depan</h3>\n<p>Sebelum ada kalkulator, orang menghitung dengan buku tabel logaritma. Tahun 1881, astronom Simon Newcomb memperhatikan bahwa halaman awal bukunya, tempat angka yang diawali 1, jauh lebih kotor daripada halaman akhir.</p>\n<p>Artinya orang lebih sering mencari angka yang diawali 1. Bukan karena mereka menyukainya, tapi karena angka seperti itu memang <b>lebih sering muncul</b> di alam: luas danau, jumlah penduduk, tagihan listrik, harga saham.</p>\n<p class=\"note\">Penyimpangan dari pola ini adalah alasan untuk memeriksa, bukan bukti kecurangan. Ada banyak penyebab yang wajar.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa angka 1 lebih sering di depan?",
+     "t1"
+    ],
+    [
+     "Kenapa angka karangan berbeda?",
+     "t2"
+    ],
+    [
+     "Seberapa beda baru boleh curiga?",
+     "t3"
+    ],
+    [
+     "Apakah selalu berlaku?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Perjalanan dari 100 ke 1.000",
+   "lead": "Rahasianya ada pada cara angka tumbuh.",
+   "langkah": [
+    {
+     "judul": "Angka 1 butuh waktu lama untuk pergi",
+     "label": "Kenapa 1 lebih sering",
+     "isi": "<p>Tokomu punya omzet Rp100 juta dan tumbuh 10% setiap tahun. Berapa lama digit pertamanya tetap 1?</p>\n<p>Dari 100 ke 200, omzetnya harus <b>naik dua kali lipat</b>. Butuh sekitar 7 tahun. Tapi dari 900 ke 1.000 hanya perlu naik sepersembilan. Cukup sekitar 1 tahun.</p>\n<p>Jadi kalau kita memotret omzet itu di tahun sembarang, kemungkinan besar ia sedang diawali 1. Setelah melewati 1.000 pun, cerita yang sama terulang.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Manusia mengarang dengan cara lain",
+     "label": "Kenapa karangan berbeda",
+     "isi": "<p>Saat mengarang angka, kita mencoba terlihat acak. Kita menghindari terlalu banyak 1 karena terasa mencurigakan. Banyak yang memilih angka di tengah seperti 4, 5, 6, dan 7.</p>\n<p>Di simulasi, angka karangan yang diawali 1 hanya <b>8,8%</b>, padahal di transaksi alami 29,5%. Usaha untuk terlihat wajar justru membuatnya tidak wajar.</p>",
+     "tanya": [
+      "bagaimana kalau pengarangnya tahu pola ini?",
+      "Ia bisa menirunya, dan uji ini akan meloloskannya. Karena itu auditor memakai banyak cara sekaligus, termasuk mencocokkan nota dengan barangnya."
+     ]
+    },
+    {
+     "judul": "Berapa beda yang masih wajar?",
+     "label": "Mengukur curiga",
+     "isi": "<p>Lempar koin 10 kali dan dapat 6 gambar. Wajar. Lempar 1.000 kali dan dapat 600 gambar. Koinnya perlu dicurigai.</p>\n<p>Digit pertama juga begitu. Tidak ada data yang tepat 30,1%. Kita perlu satu angka yang merangkum <b>seberapa jauh</b> data dari pola, sambil memperhitungkan banyaknya transaksi. Untuk 5.000 transaksi alami, angka itu 7,0. Untuk 500 angka karangan, 197,9.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kenali kapan polanya tidak berlaku",
+     "label": "Batasnya",
+     "isi": "<p>Coba catat tinggi badan 500 orang dewasa dalam sentimeter. Hampir semuanya diawali 1! Apakah mereka mengarang? Tentu tidak. Tinggi badan memang hanya berkisar 140 sampai 190.</p>\n<p>Pola Benford muncul pada angka yang <b>rentangnya luas</b>, dari puluhan ribu sampai miliaran misalnya. Nomor telepon, harga yang dipatok, atau biaya dengan batas maksimal tidak akan mengikutinya.</p>",
+     "tanya": [
+      "jadi alat ini bisa salah tuduh?",
+      "Bisa. Itulah kenapa hasilnya hanya dipakai untuk memutuskan mana yang diperiksa lebih dulu, bukan untuk menyimpulkan siapa yang bersalah."
+     ]
+    }
+   ],
+   "perlu": "<p>Auditor bisa menghadapi jutaan transaksi. Memeriksa semuanya tidak mungkin, dan memilih secara asal bisa melewatkan yang penting. Pola digit memberi cara murah untuk memilih mana yang patut dilihat lebih dekat.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Pola digit pertama bernama hukum Benford. Ukuran jaraknya bernama chi-kuadrat.",
+   "istilah": [
+    [
+     "Digit paling depan",
+     "digit pertama",
+     "d"
+    ],
+    [
+     "Porsi yang diharapkan",
+     "peluang Benford",
+     "P(d)"
+    ],
+    [
+     "Banyak yang benar-benar muncul",
+     "frekuensi amatan",
+     "O<sub>d</sub>"
+    ],
+    [
+     "Banyak yang seharusnya muncul",
+     "frekuensi harapan",
+     "E<sub>d</sub>"
+    ],
+    [
+     "Jarak data dari pola",
+     "statistik chi-kuadrat",
+     "χ²"
+    ],
+    [
+     "Peluang sejauh ini hanya karena kebetulan",
+     "nilai p",
+     "p"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Di penggaris pertumbuhan, angka 1 paling lebar",
+     "html": "<svg viewBox=\"0 0 640 190\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M40 110 H600 M40 85 v50 M208.6 85 v50 M307.2 85 v50 M377.2 85 v50 M431.4 85 v50 M475.8 85 v50 M513.3 85 v50 M545.7 85 v50 M574.4 85 v50 M600 85 v50\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M42 72 H206 M42 66 v12 M206 66 v12\"/></g><text x=\"124\" y=\"58\" class=\"hand acc-t\" text-anchor=\"middle\">30,1%</text><text x=\"124\" y=\"152\" class=\"hand\" text-anchor=\"middle\">1</text><text x=\"258\" y=\"152\" class=\"hand\" text-anchor=\"middle\">2</text><text x=\"342\" y=\"152\" class=\"hand\" text-anchor=\"middle\">3</text><text x=\"404\" y=\"152\" class=\"hand\" text-anchor=\"middle\">4</text><text x=\"453\" y=\"152\" class=\"hand\" text-anchor=\"middle\">5</text><text x=\"494\" y=\"152\" class=\"hand\" text-anchor=\"middle\">6</text><text x=\"529\" y=\"152\" class=\"hand\" text-anchor=\"middle\">7</text><text x=\"560\" y=\"152\" class=\"hand sm\" text-anchor=\"middle\">8</text><text x=\"587\" y=\"152\" class=\"hand sm\" text-anchor=\"middle\">9</text><text x=\"40\" y=\"180\" class=\"hand sm\">100</text><text x=\"600\" y=\"180\" class=\"hand sm\" text-anchor=\"end\">1.000</text></svg>",
+     "ket": "Lebar tiap kotak adalah lamanya angka yang tumbuh tinggal di digit itu."
+    }
+   ],
+   "rumus": [
+    [
+     "Hukum Benford",
+     "\\[ P(d) = \\log_{10}\\!\\left(1 + \\frac{1}{d}\\right) \\]",
+     "<p>Untuk d = 1: log₁₀ 2 = <b>30,1%</b>. Untuk d = 9: log₁₀ (10/9) = <b>4,6%</b>. Isi kurungnya adalah kenaikan yang dibutuhkan untuk pindah ke digit berikutnya: 2 kali lipat untuk angka 1, hanya 1,11 kali untuk angka 9.</p>"
+    ],
+    [
+     "Chi-kuadrat",
+     "\\[ \\chi^2 = \\sum_{d=1}^{9} \\frac{(O_d - E_d)^2}{E_d} \\]",
+     "<p>Dari 500 transaksi, yang diawali 1 seharusnya 150,5. Kalau hanya ada 44, sumbangannya (44 − 150,5)² / 150,5 ≈ <b>75</b>. Lakukan untuk sembilan digit, lalu jumlahkan.</p>"
+    ],
+    [
+     "Batas curiga",
+     "\\[ \\chi^2 > 20{,}1 \\;\\Rightarrow\\; p < 0{,}01 \\]",
+     "<p>Kalau datanya benar-benar mengikuti Benford, nilai di atas 20,1 hanya muncul 1 kali dari 100. Jadi dari 100 laporan jujur, sekitar 1 tetap akan ditandai.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Angkanya punya rentang luas.",
+     "Idealnya melewati beberapa kelipatan sepuluh."
+    ],
+    [
+     "Tidak ada batas atau harga patokan.",
+     "Uang harian Rp150.000 untuk semua orang jelas mengumpul di satu digit."
+    ],
+    [
+     "Datanya cukup banyak.",
+     "Dengan beberapa puluh angka saja, pola belum terlihat."
+    ],
+    [
+     "Penyimpangan belum tentu curang.",
+     "Dan data yang cocok belum tentu jujur."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Selipkan angka karangan",
+   "lead": "Batang adalah porsi digit pertama di datamu, garis biru tua adalah pola Benford. Atur berapa persen transaksinya yang karangan.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"340\" aria-label=\"Sebaran digit pertama dibanding Hukum Benford\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"dt\"><button type=\"button\" class=\"on\" data-v=\"t\">Transaksi toko</button><button type=\"button\" data-v=\"b\">Tinggi badan (cm)</button></div></div><div class=\"ctrl col\"><label>Porsi angka karangan yang diselipkan <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"0\" max=\"100\" value=\"0\" step=\"5\"></label><label>Banyak angka yang diperiksa <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"0\" max=\"5\" value=\"3\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Mulai dari 0% karangan, lalu geser banyak angka yang diperiksa.",
+     "Datanya jujur semua. Apakah selalu cocok dengan garisnya?",
+     "<p>Tidak pernah persis, tapi biasanya dekat, dengan chi-kuadrat sekitar 10 atau kurang.</p>\n<p><b>Artinya:</b> selalu ada goyangan yang wajar. Sesekali data jujur pun bisa melewati batas 20,1.</p>"
+    ],
+    [
+     "Naikkan porsi karangan ke 20%, lalu ke 100%.",
+     "Digit mana yang paling dulu berubah?",
+     "<p>Batang 1 memendek, batang 4 sampai 7 meninggi. Chi-kuadratnya naik dari sekitar 10 ke 25, lalu ke 281.</p>\n<p><b>Artinya:</b> yang mencolok bukan satu angka tertentu, tapi bentuk keseluruhannya yang menjadi terlalu rata.</p>"
+    ],
+    [
+     "Tetap di 20% karangan. Bandingkan 500 dan 5.000 transaksi.",
+     "Porsi karangannya sama. Mana yang lebih mudah ketahuan?",
+     "<p>Yang 5.000: chi-kuadratnya 117, dibanding 25 untuk 500 transaksi.</p>\n<p><b>Artinya:</b> makin banyak data, makin sulit menyembunyikan pola. Kecurangan kecil di laporan kecil bisa lolos.</p>"
+    ],
+    [
+     "Ganti datanya menjadi tinggi badan.",
+     "Tidak ada yang mengarang. Apa kata alatnya?",
+     "<p>Chi-kuadratnya 1.161, jauh lebih buruk daripada data karangan mana pun, karena 100% diawali angka 1.</p>\n<p><b>Artinya:</b> alat yang tepat di tempat yang salah akan menuduh orang yang jujur. Pahami datanya dulu.</p>"
+    ]
+   ],
+   "refleksi": "<p>Auditor tadi tidak punya firasat ajaib. Ia melihat bahwa angka 1 terlalu jarang dan angka 4 sampai 7 terlalu sering. Dari situ ia memilih nota mana yang akan dicocokkan dengan barang dan orangnya. Kesimpulannya baru datang setelah itu.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Angka alami suka diawali 1",
+     "Karena angka yang tumbuh paling lama tinggal di sana."
+    ],
+    [
+     "Karangan manusia terlalu rata",
+     "Usaha terlihat acak justru meninggalkan jejak."
+    ],
+    [
+     "Chi-kuadrat mengukur jarak",
+     "Ia merangkum sembilan selisih menjadi satu angka yang bisa dibandingkan dengan batas."
+    ],
+    [
+     "Curiga bukan berarti bersalah",
+     "Hasilnya hanya petunjuk untuk memeriksa lebih dekat."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🧾 Audit pengeluaran",
+     "Memilih transaksi mana yang diperiksa lebih dulu."
+    ],
+    [
+     "🔬 Integritas penelitian",
+     "Menandai data percobaan yang terlalu rapi."
+    ],
+    [
+     "📊 Statistik ekonomi",
+     "Memeriksa kewajaran angka laporan makro."
+    ],
+    [
+     "🤖 Deteksi bot",
+     "Memeriksa jumlah pengikut di jaringan pertemanan."
+    ],
+    [
+     "🖼️ Forensik gambar",
+     "Mencari jejak foto yang disunting."
+    ],
+    [
+     "🎲 Uji dadu",
+     "Chi-kuadrat juga dipakai untuk memeriksa apakah dadu berat sebelah."
+    ]
+   ],
+   "lakukan_judul": "Coba sendiri di rumah",
+   "lakukan": [
+    "Buka mutasi rekeningmu setahun, hitung digit pertama tiap transaksi, lalu bandingkan dengan 30%.",
+    "Sebelum memakai pola ini, tanyakan apakah rentang angkanya cukup luas.",
+    "Jangan menuduh siapa pun hanya dari grafik digit.",
+    "Minta temanmu mengarang 50 angka, lalu tunjukkan betapa sedikit yang diawali 1."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Temukan <span class=\"hl\">angka karangan</span> dengan Python",
+  "sub": "Kita buat transaksi alami dan transaksi karangan, menghitung digit pertamanya, lalu menilai jaraknya dari pola Benford.",
+  "rencana": "Kita juga akan mencari tahu dua hal yang jarang dibahas: kapan alat ini menuduh data yang jujur, dan seberapa sering ia melewatkan kecurangan.",
+  "sederhana": "Auditor sungguhan juga memeriksa dua digit pertama, angka kembar, dan nilai yang tepat di bawah batas persetujuan.",
+  "alat": [
+   [
+    "scipy",
+    "uji chi-kuadrat"
+   ],
+   [
+    "numpy",
+    "membuat transaksi simulasi"
+   ],
+   [
+    "matplotlib",
+    "grafik digit"
+   ]
+  ],
+  "data": "5.000 transaksi alami dengan rentang ribuan sampai ratusan juta rupiah, 500 angka karangan yang digitnya terlalu rata, dan 500 tinggi badan. Semuanya simulasi.",
+  "data_singkat": "5.000 transaksi alami dan 500 angka karangan, semuanya simulasi",
+  "ringkas": "Hitung digit pertama tiap transaksi, bandingkan dengan pola Benford, lalu uji seberapa andal alatnya.",
+  "alur": [
+   "ambil digit pertama",
+   "bandingkan Benford",
+   "chi-kuadrat",
+   "uji keandalan"
+  ],
+  "asumsi": [
+   [
+    "Transaksi alami menyebar luas.",
+    "Dibuat dari sebaran lognormal."
+   ],
+   [
+    "Pengarang menghindari angka 1 dan 9.",
+    "Kebiasaan tiap orang tentu berbeda."
+   ],
+   [
+    "Transaksi saling bebas.",
+    "Tidak ada tagihan rutin yang nilainya sama."
+   ],
+   [
+    "Batas curiga 1%.",
+    "Sengaja dibuat ketat supaya tidak mudah menuduh, tapi tetap sebuah pilihan."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat transaksi alami dan karangan",
+    "isi": "<p>Transaksi alami dibuat dari banyak faktor yang saling mengalikan. Angka karangan dibuat dengan memilih digit pertama yang cenderung di tengah.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Sekilas keduanya sama-sama terlihat acak. Mata kita memang tidak bisa membedakannya.</p>",
+    "keluaran": "Contoh alami   : [432660, 38455, 965140, 1358963, 7460]\nContoh karangan: [45578, 52893, 505766, 501194, 14727]"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung digit pertama",
+    "isi": "<p>Ambil karakter pertama setiap angka, lalu hitung porsinya dan sandingkan dengan <code>log10(1 + 1/d)</code>.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Kolom alami menempel pada Benford: 29,5% dibanding 30,1%. Kolom karangan hampir rata, dan angka 1 hanya 8,8%.</p>",
+    "keluaran": "Porsi digit pertama (%)\n   Benford  alami  karangan\n1     30.1   29.5       8.8\n2     17.6   17.6      11.2\n3     12.5   12.7      11.8\n4      9.7   10.3      14.8\n5      7.9    8.2      13.6\n6      6.7    6.6      13.2\n7      5.8    6.0      11.0\n8      5.1    4.5       9.6\n9      4.6    4.5       6.0"
+   },
+   {
+    "tag": "s",
+    "judul": "Ukur dengan chi-kuadrat",
+    "isi": "<p><code>chisquare</code> membandingkan jumlah yang muncul dengan jumlah yang diharapkan, lalu memberi nilai p.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Data alami wajar (p = 0,535). Data karangan perlu diperiksa. Tapi tinggi badan juga ditandai, padahal jujur. Alat ini hanya cocok untuk angka yang rentangnya luas.</p>",
+    "keluaran": "5000 transaksi alami        : chi-kuadrat    7.0, p = 0.535  -> wajar\n500 angka karangan          : chi-kuadrat  197.9, p = 0.000  -> perlu diperiksa"
+   },
+   {
+    "tag": "s",
+    "judul": "Seberapa sering ketahuan?",
+    "isi": "<p>Buat 500 laporan berisi 500 transaksi dengan porsi karangan berbeda, lalu hitung berapa yang ditandai.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Kalau hanya 5% yang karangan, alat ini hampir tidak melihat apa-apa (ketahuan 4%, tidak jauh dari salah tuduh biasa yang 1%). Baru di 40% ia hampir selalu tahu.</p>",
+    "keluaran": "500 tinggi badan (cm)       : chi-kuadrat 1161.0, p = 0.000  -> perlu diperiksa\n\nPorsi karangan yang diselipkan | seberapa sering ketahuan (dari 500 laporan)\n                            5% | 4%\n                           10% | 9%\n                           20% | 33%\n                           40% | 99%"
+   }
+  ],
+  "hasil": "<p>Garis biru tua adalah pola Benford.</p>\n<ul><li><b>Batang alami</b> mengikuti lengkungannya, tinggi di 1 dan turun perlahan.</li><li><b>Batang karangan</b> hampir rata, dengan punggung di 4 sampai 6.</li></ul>\n<p>Perhatikan bahwa batang karangan di angka 1 kurang dari sepertiga tinggi yang seharusnya. Itulah yang dilihat auditor tadi.</p>",
+  "file": "statville_42_benford.py",
+  "keluaran_penuh": "Contoh alami   : [432660, 38455, 965140, 1358963, 7460]\nContoh karangan: [45578, 52893, 505766, 501194, 14727]\n\nPorsi digit pertama (%)\n   Benford  alami  karangan\n1     30.1   29.5       8.8\n2     17.6   17.6      11.2\n3     12.5   12.7      11.8\n4      9.7   10.3      14.8\n5      7.9    8.2      13.6\n6      6.7    6.6      13.2\n7      5.8    6.0      11.0\n8      5.1    4.5       9.6\n9      4.6    4.5       6.0\n\n5000 transaksi alami        : chi-kuadrat    7.0, p = 0.535  -> wajar\n500 angka karangan          : chi-kuadrat  197.9, p = 0.000  -> perlu diperiksa\n500 tinggi badan (cm)       : chi-kuadrat 1161.0, p = 0.000  -> perlu diperiksa\n\nPorsi karangan yang diselipkan | seberapa sering ketahuan (dari 500 laporan)\n                            5% | 4%\n                           10% | 9%\n                           20% | 33%\n                           40% | 99%",
+  "waktu": "2,3",
+  "grafik": "grafik/grafik_42.png"
+ }
+}

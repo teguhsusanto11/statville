@@ -1,0 +1,329 @@
+{
+ "template": "standar",
+ "no": 37,
+ "judul": "Kenapa bus dan KRL sering datang bergerombol setelah lama ditunggu?",
+ "bidang": "Teknik transportasi",
+ "konsep": "Paradoks waktu tunggu (inspection paradox) dan variansi",
+ "title": "Kenapa bus dan KRL sering datang bergerombol setelah lama ditunggu?",
+ "desc": "Kenapa menunggu bus terasa lebih lama dari jadwal, lalu datang tiga sekaligus? Dijelaskan dengan jeda, variansi, dan paradoks waktu tunggu.",
+ "sumber": "Newell, G. F., &amp; Potts, R. B. (1964). Maintaining a bus schedule. Feller, W. (1971). An introduction to probability theory and its applications, vol. 2. Waktu tempuh dan jeda di halaman ini adalah hasil simulasi, bukan data operator mana pun.",
+ "kerja": {
+  "hook": {
+   "h1": "Ditunggu 20 menit, <span class=\"hl\">datang tiga sekaligus</span>.",
+   "cerita": "<p>Di aplikasi tertulis: bus datang setiap 10 menit. Kamu berdiri di halte. Lima menit, sepuluh menit, dua puluh menit. Tidak ada apa-apa. Lalu dari ujung jalan muncul satu bus yang penuh sesak, dan tepat di belakangnya dua bus lagi yang hampir kosong.</p>\n<p>Kamu merasa sial. Anehnya temanmu juga merasa begitu, dan orang di sebelahmu juga. Apakah semua orang sial, atau memang ada yang membuatnya begitu?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"60\" y=\"180\" width=\"110\" height=\"70\" rx=\"12\"/><rect x=\"185\" y=\"180\" width=\"110\" height=\"70\" rx=\"12\"/><rect x=\"310\" y=\"180\" width=\"110\" height=\"70\" rx=\"12\"/></g><g class=\"ink thin\"><circle cx=\"88\" cy=\"258\" r=\"12\"/><circle cx=\"142\" cy=\"258\" r=\"12\"/><circle cx=\"213\" cy=\"258\" r=\"12\"/><circle cx=\"267\" cy=\"258\" r=\"12\"/><circle cx=\"338\" cy=\"258\" r=\"12\"/><circle cx=\"392\" cy=\"258\" r=\"12\"/><path style=\"fill:none\" d=\"M40 275 H530 M470 275 V120 h50\"/><path style=\"fill:none\" d=\"M325 205 h80 M75 205 h80 M200 205 h80\"/></g><g class=\"acc\"><circle cx=\"500\" cy=\"180\" r=\"12\"/><path style=\"fill:none\" d=\"M500 194 v40 M500 234 l-12 38 M500 234 l12 38 M500 208 l-18 14\"/></g><text x=\"240\" y=\"150\" class=\"hand\" text-anchor=\"middle\">tiga sekaligus!</text><text x=\"495\" y=\"105\" class=\"hand sm\" text-anchor=\"middle\">20 menit...</text>",
+   "hero_alt": "Sketsa: tiga bus beriringan mendekati satu orang yang menunggu di halte",
+   "stats": [
+    [
+     "8,2 menit",
+     "Rata-rata menunggu di simulasi, padahal busnya rata-rata lewat setiap 10 menit dan kamu mungkin mengira hanya 5.",
+     "Simulasi StatVille"
+    ],
+    [
+     "1964",
+     "Tahun Newell dan Potts menjelaskan secara matematis kenapa jadwal bus tidak stabil.",
+     "Newell &amp; Potts, 1964"
+    ],
+    [
+     "16,6 menit",
+     "Rata-rata jeda antarbus yang benar-benar dialami penumpang di simulasi yang sama.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kenapa hampir semua orang merasa menunggu lebih lama dari jadwal?",
+   "lead": "Ada dua teka-teki di sini. Yang pertama, kenapa bus menggerombol. Yang kedua, kenapa penumpang hampir selalu kebagian jeda yang panjang.",
+   "isi": "<h3>Hitungan yang tampak benar</h3>\n<p>Kalau bus datang setiap 10 menit dan kamu tiba sembarang waktu, kadang kamu menunggu 1 menit, kadang 9 menit. Rata-ratanya 5 menit. Masuk akal.</p>\n<p>Hitungan itu benar <b>kalau jedanya selalu tepat 10 menit</b>. Kenyataannya jeda antarbus bisa 2 menit, lalu 18 menit. Rata-ratanya masih 10. Tapi pengalamanmu di halte berubah total.</p>\n<p class=\"note\">Contoh di halaman ini memakai bus. Prinsipnya sama untuk KRL, angkot, dan lift, meski penyebab keterlambatannya berbeda.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa bus yang terlambat makin terlambat?",
+     "t1"
+    ],
+    [
+     "Kenapa bus di belakangnya jadi kosong?",
+     "t2"
+    ],
+    [
+     "Kenapa kita sering kebagian jeda yang panjang?",
+     "t3"
+    ],
+    [
+     "Apakah menambah bus selalu membantu?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Ikuti dua bus dari terminal",
+   "lead": "Bus A dan bus B berangkat berjarak 10 menit. Mari ikuti keduanya.",
+   "langkah": [
+    {
+     "judul": "Terlambat sedikit menjadi terlambat banyak",
+     "label": "Awal mulanya",
+     "isi": "<p>Bus A tertahan lampu merah dan terlambat 2 menit. Di halte berikutnya, penumpang sudah menumpuk lebih banyak daripada biasanya, karena mereka menunggu lebih lama.</p>\n<p>Lebih banyak orang naik berarti bus berhenti lebih lama. Jadi bus A <b>makin terlambat</b>. Di halte berikutnya lagi, penumpangnya lebih banyak lagi. Keterlambatannya memberi makan dirinya sendiri.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Bus di belakangnya makin cepat",
+     "label": "Kenapa menempel",
+     "isi": "<p>Sekarang lihat bus B. Ia tiba di halte yang baru saja dikosongkan bus A. Penumpangnya sedikit, jadi berhentinya sebentar. Bus B <b>makin cepat</b> dan mendekati bus A.</p>\n<p>Akhirnya bus B menempel di belakang bus A. Yang di depan penuh sesak, yang di belakang longgar. Di belakang keduanya ada jeda kosong yang panjang.</p>",
+     "tanya": [
+      "kenapa bus B tidak menyalip saja?",
+      "Kadang bisa, tapi jalurnya sering hanya satu, dan setelah menyalip ia yang akan mengambil semua penumpang lalu melambat. KRL jelas tidak bisa menyalip."
+     ]
+    },
+    {
+     "judul": "Kamu lebih mungkin jatuh di jeda yang panjang",
+     "label": "Kenapa terasa sial",
+     "isi": "<p>Bayangkan jedanya bergantian: 2 menit, 18 menit, 2 menit, 18 menit. Rata-ratanya tetap 10.</p>\n<p>Kamu datang di waktu sembarang. Dalam setiap 20 menit, 18 menitnya adalah jeda panjang. Jadi peluangmu tiba di jeda panjang adalah <b>90%</b>, meskipun jumlah jeda panjang dan pendek sama banyak.</p>\n<p>Mirip melempar panah ke papan dengan mata tertutup: bidang yang luas lebih sering kena.</p>",
+     "tanya": [
+      "jadi yang kebagian jeda pendek siapa?",
+      "Hampir tidak ada. Jeda pendek hanya sebentar, jadi sedikit orang yang sempat tiba di dalamnya. Pengalaman enak itu ada, tapi jarang ada yang merasakannya."
+     ]
+    },
+    {
+     "judul": "Yang perlu diperbaiki adalah kerapiannya",
+     "label": "Jalan keluarnya",
+     "isi": "<p>Pada contoh 2 dan 18 menit, rata-rata menunggumu bukan 5 menit, tapi 90% × 9 + 10% × 1 = <b>8,2 menit</b>.</p>\n<p>Tidak ada bus yang dikurangi. Jumlahnya sama, rata-rata jedanya sama. Yang hilang hanya kerapiannya. Karena itu operator kadang menyuruh bus <b>berhenti sebentar</b> di halte tertentu. Terasa menyebalkan bagi yang sudah di dalam, tapi ia menjaga jeda bagi semua orang yang menunggu.</p>",
+     "tanya": null
+    }
+   ],
+   "perlu": "<p>Operator bisa jujur berkata \"rata-rata bus lewat setiap 10 menit\", dan penumpang bisa jujur berkata \"rata-rata aku menunggu 8 menit\". Tanpa memahami variansi, keduanya akan saling menuduh berbohong. Setelah dipahami, masalahnya jelas: bukan busnya kurang, tapi jedanya tidak rapi.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Kecenderungan jatuh di jeda yang panjang bernama inspection paradox. Kunci hitungannya adalah seberapa beragam jedanya.",
+   "istilah": [
+    [
+     "Waktu antara dua bus",
+     "jeda (headway)",
+     "H"
+    ],
+    [
+     "Rata-rata jeda",
+     "nilai harapan",
+     "E[H]"
+    ],
+    [
+     "Seberapa beragam jedanya",
+     "simpangan baku",
+     "σ"
+    ],
+    [
+     "Keragaman dibanding rata-ratanya",
+     "koefisien variasi",
+     "CV = σ / E[H]"
+    ],
+    [
+     "Lebih sering jatuh di jeda panjang",
+     "inspection paradox",
+     "–"
+    ],
+    [
+     "Bus yang menempel",
+     "bus bunching",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Papan panah bernama halte",
+     "html": "<svg viewBox=\"0 0 640 210\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M30 120 H610\"/><path style=\"fill:none\" d=\"M60 100 v40 M85 100 v40 M315 100 v40 M340 100 v40 M570 100 v40\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M120 60 v45 M170 60 v45 M230 60 v45 M280 60 v45 M390 60 v45 M430 60 v45 M480 60 v45 M530 60 v45 M72 60 v45\"/></g><text x=\"200\" y=\"165\" class=\"hand\" text-anchor=\"middle\">18 menit</text><text x=\"455\" y=\"165\" class=\"hand\" text-anchor=\"middle\">18 menit</text><text x=\"72\" y=\"165\" class=\"hand sm\" text-anchor=\"middle\">2</text><text x=\"327\" y=\"165\" class=\"hand sm\" text-anchor=\"middle\">2</text><text x=\"320\" y=\"42\" class=\"hand sm acc-t\" text-anchor=\"middle\">penumpang yang datang di waktu sembarang</text></svg>",
+     "ket": "Panah biru adalah penumpang. Hampir semuanya jatuh di jeda yang lebar."
+    }
+   ],
+   "rumus": [
+    [
+     "Rata-rata waktu tunggu",
+     "\\[ E[W] = \\frac{E[H]}{2}\\left(1 + \\text{CV}^2\\right) \\]",
+     "<p>Bagian depan, E[H]/2, adalah hitungan lama kita: setengah jeda. Bagian dalam kurung adalah <b>hukuman karena tidak rapi</b>. Kalau jedanya selalu sama, CV = 0 dan menunggunya 5 menit. Contoh 2 dan 18 menit punya σ = 8, jadi CV = 0,8 dan menunggunya 5 × 1,64 = <b>8,2 menit</b>.</p>"
+    ],
+    [
+     "Jeda yang dialami penumpang",
+     "\\[ E[H_{\\text{dialami}}] = \\frac{E[H^2]}{E[H]} = E[H]\\left(1+\\text{CV}^2\\right) \\]",
+     "<p>Rata-rata menurut operator dihitung per bus. Rata-rata menurut penumpang dihitung per orang, sehingga jeda panjang dihitung lebih banyak. Pada contoh tadi: (4 + 324) / 2 ÷ 10 = <b>16,4 menit</b>.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Penumpang datang di waktu sembarang.",
+     "Kalau kamu melihat aplikasi dulu lalu berangkat pas, hitungan ini tidak berlaku untukmu."
+    ],
+    [
+     "Bus selalu punya tempat.",
+     "Kalau bus pertama penuh dan kamu harus menunggu yang berikutnya, kenyataannya lebih buruk."
+    ],
+    [
+     "Bus tidak saling menyalip.",
+     "Di jalan lebar kadang bisa, dan pola gerombolnya sedikit berbeda."
+    ],
+    [
+     "Waktu naik sebanding dengan jumlah yang menunggu.",
+     "Pintu yang banyak dan pembayaran nontunai memperlemah efek ini."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Kacaukan jadwalnya",
+   "lead": "Setiap garis adalah perjalanan satu bus dari halte 0 di bawah ke halte 20 di atas. Garis yang merapat berarti bus menggerombol.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"380\" aria-label=\"Perjalanan 20 bus dari halte ke halte\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Gangguan jalan di tiap halte <output id=\"gO\"></output><input type=\"range\" id=\"g\" min=\"0\" max=\"20\" value=\"8\" step=\"1\"></label><label>Tambahan waktu berhenti tiap 10 menit jeda <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"0\" max=\"10\" value=\"4\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Turunkan gangguan jalan ke 0.",
+     "Kalau tidak ada gangguan, apakah bus tetap bisa menggerombol?",
+     "<p>Tidak. Garisnya sejajar rapi dan kamu menunggu 5,0 menit, tepat setengah jeda.</p>\n<p><b>Artinya:</b> gerombolan butuh pemicu. Tanpa gangguan kecil, tidak ada yang membesar.</p>"
+    ],
+    [
+     "Kembalikan gangguan ke 0,8 menit, lalu buat tambahan waktu berhenti 0.",
+     "Gangguannya sama, tapi penumpang tidak lagi memperlambat bus. Lebih baik?",
+     "<p>Menunggunya turun dari 8,1 ke 6,2 menit, dan bus yang menempel dari 21% ke 6%.</p>\n<p><b>Artinya:</b> sebagian besar masalah datang dari putaran \"terlambat, penumpang menumpuk, makin terlambat\", bukan dari macetnya saja.</p>"
+    ],
+    [
+     "Naikkan tambahan waktu berhenti ke 1,0 menit.",
+     "Misalnya karena pintunya hanya satu dan semua orang membayar tunai.",
+     "<p>Lebih dari separuh bus menempel (53%), dan kamu menunggu rata-rata 15,4 menit. Lebih lama daripada rata-rata jedanya sendiri.</p>\n<p><b>Artinya:</b> mempercepat orang naik, dengan pintu banyak dan kartu, bisa lebih manjur daripada menambah bus.</p>"
+    ],
+    [
+     "Di semua percobaan tadi, perhatikan kotak rata-rata jeda antarbus.",
+     "Berapa kali angkanya berubah?",
+     "<p>Tidak pernah. Selalu 10,0 menit.</p>\n<p><b>Artinya:</b> rata-rata bisa menyembunyikan segalanya. Untuk tahu pengalaman penumpang, tanyakan juga keragamannya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke halte tadi. Kamu, temanmu, dan orang di sebelahmu semuanya merasa sial karena memang kebanyakan orang tiba di jeda yang panjang. Dan kalau tiga bus datang sekaligus, coba lihat bus ketiga. Biasanya paling longgar.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Keterlambatan memperbesar dirinya",
+     "Bus yang terlambat menemui lebih banyak penumpang, lalu makin terlambat."
+    ],
+    [
+     "Kamu lebih sering jatuh di jeda panjang",
+     "Jeda 18 menit menampung sembilan kali lebih banyak penumpang daripada jeda 2 menit."
+    ],
+    [
+     "Rata-rata tidak cukup",
+     "Dua layanan dengan rata-rata 10 menit bisa terasa 5 menit atau 15 menit."
+    ],
+    [
+     "Kerapian sama berharganya dengan jumlah",
+     "Menahan bus sebentar bisa mengurangi waktu tunggu tanpa menambah armada."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🛗 Lift",
+     "Lift di gedung tinggi sering tiba berbarengan."
+    ],
+    [
+     "👥 Paradoks pertemanan",
+     "Temanmu rata-rata punya lebih banyak teman daripada kamu."
+    ],
+    [
+     "🎓 Ukuran kelas",
+     "Mahasiswa merasa kelasnya ramai, padahal rata-rata kelasnya kecil."
+    ],
+    [
+     "☎️ Pusat layanan",
+     "Kebanyakan penelepon masuk saat antrean panjang."
+    ],
+    [
+     "🖥️ Server",
+     "Permintaan yang lama lebih sering terlihat saat diperiksa."
+    ],
+    [
+     "🌧️ Hidrologi",
+     "Hari yang dipilih acak lebih sering jatuh di musim kering yang panjang."
+    ]
+   ],
+   "lakukan_judul": "Saat kamu di halte",
+   "lakukan": [
+    "Kalau bus pertama penuh sesak, tunggu sebentar. Kemungkinan ada yang lebih longgar tepat di belakangnya.",
+    "Pakai aplikasi posisi langsung, lalu berangkat sesuai kedatangan, bukan sesuai jadwal.",
+    "Siapkan kartu sebelum naik. Beberapa detikmu ikut menentukan jeda bus.",
+    "Saat mendengar \"rata-rata 10 menit\", tanyakan juga seberapa sering ia terlambat."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Simulasikan <span class=\"hl\">200 bus dan 10.000 penumpang</span>",
+  "sub": "Kita berangkatkan bus setiap 10 menit, beri gangguan kecil di jalan, lalu tanya para penumpang berapa lama mereka menunggu.",
+  "rencana": "Kita akan membuktikan bahwa rata-rata jeda dan rata-rata menunggu bisa bercerita berbeda, lalu mencocokkannya dengan rumus.",
+  "sederhana": "Jalan sungguhan punya lampu merah, jam sibuk, dan pengemudi yang mengejar jadwal. Kita hanya memakai satu gangguan acak dan satu aturan waktu naik.",
+  "alat": [
+   [
+    "numpy",
+    "simulasi bus dan penumpang"
+   ],
+   [
+    "matplotlib",
+    "menggambar perjalanan bus"
+   ]
+  ],
+  "data": "200 bus berangkat setiap 10 menit melewati 20 halte. Tiap halte menambah 3 menit perjalanan, waktu naik penumpang, dan gangguan acak sekitar 0,8 menit.",
+  "data_singkat": "200 bus dan 10.000 penumpang simulasi",
+  "ringkas": "Jalankan 200 bus, lihat jedanya melebar, lalu bandingkan waktu tunggu simulasi dengan rumus.",
+  "alur": [
+   "jadwal rapi",
+   "gangguan",
+   "menggerombol",
+   "10.000 penumpang",
+   "rumus"
+  ],
+  "asumsi": [
+   [
+    "Bus tidak menyalip.",
+    "Dijaga dengan `np.maximum.accumulate`."
+   ],
+   [
+    "Waktu naik 0,04 menit per menit jeda.",
+    "Makin lama jedanya, makin banyak penumpang yang naik."
+   ],
+   [
+    "Penumpang datang acak merata.",
+    "Tidak ada yang melihat aplikasi dulu."
+   ],
+   [
+    "Bus selalu cukup.",
+    "Semua orang bisa naik bus pertama yang datang."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Berangkatkan 200 bus",
+    "isi": "<p>Fungsi <code>jalan</code> memindahkan semua bus dari halte ke halte. Bus dengan jeda panjang berhenti lebih lama. Kita jalankan dua kali: tanpa gangguan dan dengan gangguan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tanpa gangguan, semua jeda tepat 10 menit. Dengan gangguan, jedanya menjadi 0,5 sampai 16,5 menit, padahal berangkatnya sama rapi.</p>",
+    "keluaran": "Jeda 8 bus pertama di halte terakhir (menit):\n  rapi       : [10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0]\n  bergerombol: [5.4, 4.9, 16.3, 8.9, 16.5, 0.5, 11.0, 12.9]"
+   },
+   {
+    "tag": "s",
+    "judul": "Lihat jedanya melebar",
+    "isi": "<p>Ukur rata-rata dan simpangan baku jeda di beberapa halte.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-ratanya diam di 10,0. Simpangan bakunya naik terus: 0, lalu 3,1, lalu 5,0, lalu 8,1. Makin jauh dari terminal, makin kacau.</p>",
+    "keluaran": "Halte | rata-rata jeda | simpangan baku jeda\n    0 |           10.0 | 0.0\n    5 |           10.0 | 3.1\n   10 |           10.0 | 5.0\n   20 |           10.0 | 8.1"
+   },
+   {
+    "tag": "s",
+    "judul": "Datangkan penumpang",
+    "isi": "<p>Sepuluh ribu orang tiba di waktu acak di halte terakhir. <code>np.searchsorted</code> mencari bus berikutnya untuk setiap orang.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Di jadwal rapi mereka menunggu 5,0 menit. Di jadwal kacau <b>8,2 menit</b>, dan jeda yang mereka alami rata-rata 16,6 menit.</p>",
+    "keluaran": "Keadaan      | rata-rata jeda bus | jeda yang dialami | rata-rata menunggu\nrapi         |               10.0 |              10.0 | 5.0\nbergerombol  |               10.0 |              16.6 | 8.2"
+   },
+   {
+    "tag": "s",
+    "judul": "Cocokkan dengan rumus",
+    "isi": "<p>Masukkan rata-rata dan simpangan baku ke rumus dari bagian 1.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rumus berkata 8,3 menit dan simulasi 8,2. Hampir sama. Hitungan setengah jeda yang biasa kita pakai hanya 5,0.</p>",
+    "keluaran": "Setengah jeda rata-rata            : 5.0 menit\nRumus: setengah jeda x (1 + CV^2)  : 8.3 menit"
+   }
+  ],
+  "hasil": "<p>Setiap garis adalah satu bus. Di bawah, saat baru berangkat, jaraknya rata.</p>\n<ul><li><b>Makin ke atas, makin tidak rapi.</b> Beberapa garis merapat sampai hampir berimpit. Itu bus yang menggerombol.</li><li><b>Di samping garis yang merapat selalu ada celah lebar.</b> Di celah itulah kebanyakan penumpang menunggu.</li></ul>\n<p>Tidak ada pengemudi yang sengaja melakukannya. Pola ini muncul sendiri dari gangguan kecil dan penumpang yang menumpuk.</p>",
+  "file": "statville_37_bus.py",
+  "keluaran_penuh": "Jeda 8 bus pertama di halte terakhir (menit):\n  rapi       : [10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0]\n  bergerombol: [5.4, 4.9, 16.3, 8.9, 16.5, 0.5, 11.0, 12.9]\n\nHalte | rata-rata jeda | simpangan baku jeda\n    0 |           10.0 | 0.0\n    5 |           10.0 | 3.1\n   10 |           10.0 | 5.0\n   20 |           10.0 | 8.1\n\nKeadaan      | rata-rata jeda bus | jeda yang dialami | rata-rata menunggu\nrapi         |               10.0 |              10.0 | 5.0\nbergerombol  |               10.0 |              16.6 | 8.2\n\nSetengah jeda rata-rata            : 5.0 menit\nRumus: setengah jeda x (1 + CV^2)  : 8.3 menit",
+  "waktu": "0,6",
+  "grafik": "grafik/grafik_37.png"
+ }
+}

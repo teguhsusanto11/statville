@@ -1,0 +1,338 @@
+{
+ "template": "standar",
+ "no": 40,
+ "judul": "Bagaimana komentator bola bilang \"seharusnya skor 3-1\" (expected goals)?",
+ "bidang": "Analitik olahraga",
+ "konsep": "Expected goals: peluang tiap tembakan dan nilai harapan",
+ "title": "Bagaimana komentator bola bilang \"seharusnya skor 3-1\" (expected goals)?",
+ "desc": "Kenapa tim yang kalah bisa disebut bermain lebih baik? Dijelaskan dengan peluang tiap tembakan, xG, dan nilai harapan.",
+ "sumber": "Opta Analyst, What is expected goals (xG)?: penalti bernilai 0,79 xG; model dilatih dengan hampir satu juta tembakan. Pertandingan dan model di halaman ini adalah simulasi, jadi angkanya berbeda dengan model penyedia data mana pun.",
+ "kerja": {
+  "hook": {
+   "h1": "Skornya 1-2. Komentator bilang <span class=\"hl\">\"seharusnya menang\"</span>.",
+   "cerita": "<p>Timmu menyerang sepanjang pertandingan. Dua belas tembakan, banyak dari dalam kotak penalti. Kiper lawan bermain gila-gilaan. Lawan hanya menembak lima kali, dua masuk. Peluit akhir berbunyi: kalah 1-2.</p>\n<p>Di layar muncul angka kecil: xG 2,3 lawan 0,5. Komentatornya berkata, \"dari peluangnya, seharusnya timmu menang.\" Seharusnya menurut siapa? Dan bagaimana gol bisa bernilai koma?</p>",
+   "hero_svg": "<g class=\"ink\"><path style=\"fill:none\" d=\"M170 60 h220 v95 M170 60 v95\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M200 60 v90 M230 60 v90 M260 60 v90 M290 60 v90 M320 60 v90 M350 60 v90 M170 85 h220 M170 110 h220 M170 135 h220\"/><path style=\"fill:none\" d=\"M60 155 H500\"/><circle cx=\"120\" cy=\"330\" r=\"13\"/><path style=\"fill:none\" d=\"M130 320 L215 170\" stroke-dasharray=\"7 7\"/></g><g class=\"acc\"><circle cx=\"280\" cy=\"230\" r=\"17\"/><path style=\"fill:none\" d=\"M283 211 L300 165\"/></g><text x=\"325\" y=\"240\" class=\"hand acc-t\">0,42</text><text x=\"85\" y=\"370\" class=\"hand\">0,02</text><text x=\"400\" y=\"330\" class=\"hand sm\" text-anchor=\"middle\">tembakan yang sama?</text>",
+   "hero_alt": "Sketsa: gawang dengan dua tembakan, satu dari dekat bernilai besar dan satu dari jauh bernilai kecil",
+   "stats": [
+    [
+     "0,79",
+     "Nilai xG sebuah penalti menurut Opta: dari 100 penalti, sekitar 79 menjadi gol.",
+     "Opta Analyst"
+    ],
+    [
+     "±1 juta",
+     "Hampir satu juta tembakan dipakai untuk melatih model xG Opta.",
+     "Opta Analyst"
+    ],
+    [
+     "82%",
+     "Seberapa sering tim dengan xG 2,25 menang lawan tim dengan xG 0,45, kalau pertandingannya diulang 10.000 kali.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bisakah kita menilai permainan tanpa melihat golnya?",
+   "lead": "Gol itu jarang dan penuh keberuntungan. Satu pantulan bisa mengubah segalanya. Kita butuh ukuran yang tidak mudah tertipu satu kejadian.",
+   "isi": "<h3>Menghitung tembakan saja tidak adil</h3>\n<p>Cara lama adalah menghitung tembakan: 12 lawan 5. Lebih baik daripada melihat skor saja. Tapi tembakan dari 30 meter dihitung sama dengan tembakan dari depan gawang yang kosong. Jelas tidak sama.</p>\n<p>Jadi pertanyaannya: <b>seberapa bagus</b> setiap peluang itu? Kalau kita bisa memberi nilai pada setiap tembakan, kita bisa menjumlahkannya.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana satu tembakan diberi nilai?",
+     "t1"
+    ],
+    [
+     "Kenapa tembakan dari dekat lebih berharga?",
+     "t2"
+    ],
+    [
+     "Apa artinya 2,3 gol?",
+     "t3"
+    ],
+    [
+     "Apakah xG tinggi berarti harusnya menang?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Ulangi tembakan yang sama seribu kali",
+   "lead": "Kita tidak bisa memutar ulang satu tembakan. Tapi kita bisa mencari tembakan lain yang mirip.",
+   "langkah": [
+    {
+     "judul": "Cari tembakan yang mirip di masa lalu",
+     "label": "Menilai peluang",
+     "isi": "<p>Seorang penyerang menembak dari 11 meter, lurus di depan gawang. Seberapa besar peluangnya gol?</p>\n<p>Buka catatan ribuan pertandingan. Kumpulkan semua tembakan dari posisi serupa. Kalau dari 100 tembakan seperti itu 24 menjadi gol, nilai tembakan ini <b>0,24</b>.</p>\n<p>Masuk atau tidaknya tembakan yang satu ini tidak mengubah nilainya. Yang dinilai adalah peluangnya, bukan hasilnya.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Jarak dan sudut menentukan",
+     "label": "Kenapa berbeda",
+     "isi": "<p>Berdiri 6 meter di depan gawang. Gawangnya terasa lebar sekali. Mundur ke 25 meter, gawangnya mengecil. Geser ke samping sampai hampir di garis, dan gawangnya hanya tinggal celah.</p>\n<p>Jadi ada dua hal utama: <b>seberapa jauh</b> dan <b>seberapa lebar gawang terlihat</b>. Dari simulasi 5.000 tembakan, yang jaraknya di bawah 8 meter masuk 51%, sedangkan yang lebih dari 25 meter hanya 2,4%.</p>",
+     "tanya": [
+      "bagaimana dengan posisi kiper dan bek?",
+      "Model profesional memasukkannya juga, ditambah bagian tubuh yang dipakai dan jenis umpannya. Kita pakai dua hal ini dulu karena pengaruhnya paling besar."
+     ]
+    },
+    {
+     "judul": "Jumlahkan semua peluang",
+     "label": "Dari mana angka koma",
+     "isi": "<p>Tim A punya dua belas tembakan: 0,42 + 0,24 + 0,21 + 0,15 dan seterusnya. Jumlahnya sekitar 2,3.</p>\n<p>Artinya: kalau peluang-peluang yang sama diulang banyak sekali, <b>rata-rata</b> golnya 2,3 per pertandingan. Kadang 1, kadang 4. Tentu tidak ada pertandingan yang berakhir dengan 2,3 gol, sama seperti tidak ada keluarga yang punya 2,1 anak.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Mainkan ulang pertandingannya",
+     "label": "Seberapa sial",
+     "isi": "<p>Sekarang bayangkan pertandingan itu diulang 10.000 kali. Setiap tembakan diundi lagi sesuai nilainya.</p>\n<p>Tim A menang di 82% ulangan. Tapi di 4% ulangan, tim B yang menang. Pertandingan yang kamu tonton adalah salah satu dari yang 4% itu. Tidak mustahil, hanya jarang.</p>",
+     "tanya": [
+      "jadi xG bilang hasilnya tidak adil?",
+      "xG tidak menilai adil atau tidak. Ia hanya berkata bahwa peluang tim A lebih baik. Penyelesaian akhir yang bagus dan kiper yang hebat tetap bagian dari sepak bola."
+     ]
+    }
+   ],
+   "perlu": "<p>Dalam satu musim, tim hanya bermain beberapa puluh kali dan golnya sedikit. Skor terlalu berisik untuk menilai kualitas. Pelatih, pencari bakat, dan pemilik klub butuh ukuran yang lebih tenang, supaya tidak memecat orang karena sial atau membeli pemain karena beruntung.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Nilai setiap tembakan adalah peluang. Jumlahnya disebut nilai harapan, dan dari sanalah nama expected goals berasal.",
+   "istilah": [
+    [
+     "Jarak dan lebar pandangan ke gawang",
+     "fitur tembakan",
+     "x"
+    ],
+    [
+     "Peluang tembakan menjadi gol",
+     "xG satu tembakan",
+     "p<sub>i</sub>"
+    ],
+    [
+     "Jumlah peluang semua tembakan",
+     "nilai harapan gol",
+     "xG"
+    ],
+    [
+     "Alat pengubah ciri menjadi peluang",
+     "regresi logistik",
+     "σ(z)"
+    ],
+    [
+     "Mengulang pertandingan dengan undian",
+     "simulasi Monte Carlo",
+     "–"
+    ],
+    [
+     "Selisih gol dan xG",
+     "penyelesaian atau keberuntungan",
+     "G − xG"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Sudut yang terlihat dari tiga tempat",
+     "html": "<svg viewBox=\"0 0 640 260\" class=\"sk\"><g class=\"ink\"><path style=\"fill:none\" d=\"M260 24 h120\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M260 28 L320 215 L380 28\"/><path style=\"fill:none\" d=\"M260 28 L95 60 L380 28\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M260 28 L320 92 L380 28\"/><circle cx=\"320\" cy=\"96\" r=\"7\"/></g><circle cx=\"320\" cy=\"219\" r=\"6\" fill=\"#3A3A3A\"/><circle cx=\"92\" cy=\"61\" r=\"6\" fill=\"#3A3A3A\"/><text x=\"340\" y=\"106\" class=\"hand acc-t\">dekat: lebar</text><text x=\"338\" y=\"226\" class=\"hand sm\">jauh: sempit</text><text x=\"40\" y=\"92\" class=\"hand sm\">dari samping: tinggal celah</text><text x=\"320\" y=\"16\" class=\"hand sm\" text-anchor=\"middle\">gawang</text></svg>",
+     "ket": "Lebar pandangan ke gawang mengecil kalau kamu mundur atau bergeser ke samping."
+    }
+   ],
+   "rumus": [
+    [
+     "Peluang satu tembakan",
+     "\\[ p = \\frac{1}{1 + e^{-(b_0 + b_1\\,\\text{jarak} + b_2\\,\\text{sudut})}} \\]",
+     "<p>Ini regresi logistik, seperti di topik 23. Di simulasi, b₀ = −1,6, b₁ = −0,09 per meter, dan b₂ = 0,035 per derajat. Dari titik 11 meter sudutnya sekitar 37°, jadi z = −1,6 − 0,99 + 1,29 ≈ −1,30 dan peluangnya sekitar <b>0,21</b>.</p>"
+    ],
+    [
+     "Expected goals satu tim",
+     "\\[ \\text{xG} = \\sum_{i=1}^{n} p_i \\]",
+     "<p>Jumlahkan saja. Lima tembakan bernilai 0,04; 0,02; 0,21; 0,02; dan 0,13 menghasilkan xG = <b>0,42</b>. Meski menembak lima kali, tim itu diharapkan mencetak kurang dari satu gol.</p>"
+    ],
+    [
+     "Kenapa hasilnya tetap bisa mengejutkan",
+     "\\[ \\text{Var}(\\text{gol}) = \\sum_i p_i(1-p_i) \\]",
+     "<p>Untuk xG 2,3 dari dua belas tembakan, simpangan bakunya sekitar 1,3 gol. Jadi mencetak 1 gol saja masih wajar.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Setiap tembakan saling bebas.",
+     "Kenyataannya, bola pantul bisa menghasilkan dua tembakan yang saling terkait."
+    ],
+    [
+     "Semua penembak sama.",
+     "xG memakai rata-rata. Penyerang kelas dunia bisa terus-menerus melampauinya."
+    ],
+    [
+     "Hanya jarak dan sudut.",
+     "Posisi kiper, tekanan bek, dan bola udara tidak dihitung di model sederhana ini."
+    ],
+    [
+     "Keadaan tidak memengaruhi gaya main.",
+     "Tim yang unggul biasanya bertahan, sehingga xG lawannya naik."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Susun pertandinganmu",
+   "lead": "Lingkaran makin besar kalau peluangnya makin baik. Pilih tim, lalu klik di lapangan untuk menambah tembakan.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"420\" aria-label=\"Lapangan dengan tembakan dua tim\" style=\"cursor:crosshair\"></canvas></div>\n<div class=\"card\"><p>Klik di lapangan untuk menambah tembakan. Gawang ada di atas.</p><div class=\"ctrl\"><div class=\"seg\" id=\"tm\"><button type=\"button\" class=\"on\" data-v=\"A\">Tim A (biru)</button><button type=\"button\" data-v=\"B\">Tim B (oranye)</button></div></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn\" id=\"ks\">Kosongkan</button><button type=\"button\" class=\"btn\" id=\"ul\">Contoh awal</button></div></div></div>",
+   "coba": [
+    [
+     "Lihat contoh awal: 12 tembakan lawan 5.",
+     "Tim B hanya punya xG 0,42. Apakah mustahil tim B menang?",
+     "<p>Tidak. Peluangnya 5%, dan peluang seri 16%.</p>\n<p><b>Artinya:</b> satu dari dua puluh pertandingan seperti ini tetap dimenangkan tim yang peluangnya jauh lebih buruk. Dalam semusim, itu pasti terjadi beberapa kali.</p>"
+    ],
+    [
+     "Tekan Kosongkan. Beri tim A satu tembakan tepat di depan gawang, dan tim B sepuluh tembakan dari pinggir bawah lapangan.",
+     "Sepuluh lawan satu. Siapa yang xG-nya lebih besar?",
+     "<p>Biasanya tim A. Satu peluang dari jarak beberapa meter bisa bernilai 0,6 atau lebih, sedangkan sepuluh tembakan jauh hanya sekitar 0,02 masing-masing.</p>\n<p><b>Artinya:</b> jumlah tembakan bisa menipu. Kualitasnya lebih penting.</p>"
+    ],
+    [
+     "Klik beberapa titik dengan jarak yang sama ke gawang, tapi makin ke samping.",
+     "Jaraknya tetap. Apakah nilainya tetap?",
+     "<p>Turun terus, karena gawangnya makin sempit dilihat dari samping.</p>\n<p><b>Artinya:</b> itulah sebabnya pemain sayap diajari mengirim bola ke tengah, bukan menembak dari garis.</p>"
+    ],
+    [
+     "Buat kedua tim punya xG yang hampir sama.",
+     "Kalau peluangnya setara, seberapa sering pertandingan berakhir seri?",
+     "<p>Untuk xG sekitar 1 sampai 1,5, biasanya hanya seperempat sampai sepertiga. Sisanya tetap ada yang menang.</p>\n<p><b>Artinya:</b> permainan yang seimbang pun sering punya pemenang, dan pemenangnya ditentukan oleh hal-hal kecil.</p>"
+    ]
+   ],
+   "refleksi": "<p>Jadi ketika komentator berkata \"seharusnya menang\", maksudnya: dari peluang yang tercipta, timmu lebih sering menang kalau pertandingannya diulang. Kalah tetap kalah. Tapi kalau xG timmu terus lebih baik minggu demi minggu, kamu punya alasan yang masuk akal untuk tetap berharap.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Setiap tembakan punya nilai",
+     "Nilainya adalah peluang menjadi gol, dilihat dari ribuan tembakan yang mirip."
+    ],
+    [
+     "xG adalah jumlah peluang",
+     "Angka 2,3 berarti rata-rata gol kalau peluangnya diulang banyak kali."
+    ],
+    [
+     "Satu pertandingan penuh keberuntungan",
+     "Tim dengan peluang jauh lebih baik tetap bisa kalah, di simulasi 4%."
+    ],
+    [
+     "Makin banyak pertandingan, makin bisa dipercaya",
+     "xG berguna untuk menilai semusim, bukan menghakimi satu malam."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏀 Basket",
+     "Menilai kualitas posisi menembak."
+    ],
+    [
+     "🛡️ Asuransi",
+     "Premi dihitung dari peluang dan besarnya kerugian."
+    ],
+    [
+     "📣 Penjualan",
+     "Nilai calon pelanggan dikalikan peluang membeli."
+    ],
+    [
+     "🎮 Desain game",
+     "Menghitung rata-rata hadiah dari kotak acak."
+    ],
+    [
+     "⛏️ Eksplorasi",
+     "Menimbang peluang menemukan sumber daya."
+    ],
+    [
+     "🚑 Kesehatan",
+     "Membandingkan manfaat harapan dua tindakan."
+    ]
+   ],
+   "lakukan_judul": "Menonton bola dengan mata baru",
+   "lakukan": [
+    "Lihat xG setelah pertandingan, lalu bandingkan dengan kesan yang kamu rasakan.",
+    "Jangan menilai pemain dari satu pertandingan. Lihat selisih gol dan xG selama semusim.",
+    "Bandingkan xG hanya dari sumber yang sama, karena tiap penyedia punya model sendiri.",
+    "Ingat bahwa xG menilai peluang yang tercipta, bukan memprediksi hasil taruhan."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Bangun <span class=\"hl\">model xG</span> dari 5.000 tembakan",
+  "sub": "Kita buat 5.000 tembakan, ajari komputer menilai peluangnya, lalu memainkan ulang satu pertandingan sebanyak 10.000 kali.",
+  "rencana": "Kita mulai dari jarak dan sudut, melatih regresi logistik, menjumlahkan peluang dua tim, lalu menghitung seberapa sering hasil 1-2 terjadi.",
+  "sederhana": "Model profesional memakai lebih dari dua puluh ciri dan hampir sejuta tembakan sungguhan. Kita memakai dua ciri dan tembakan simulasi.",
+  "alat": [
+   [
+    "scikit-learn",
+    "regresi logistik"
+   ],
+   [
+    "numpy",
+    "posisi tembakan dan simulasi"
+   ],
+   [
+    "matplotlib",
+    "peta peluang"
+   ]
+  ],
+  "data": "5.000 tembakan simulasi. Gol atau tidaknya diundi dengan peluang yang turun menurut jarak dan naik menurut lebar sudut.",
+  "data_singkat": "5.000 tembakan simulasi",
+  "ringkas": "Latih model peluang gol, jumlahkan xG dua tim, lalu ulangi pertandingannya 10.000 kali.",
+  "alur": [
+   "jarak + sudut",
+   "regresi logistik",
+   "peluang",
+   "jumlahkan",
+   "10.000 ulangan"
+  ],
+  "asumsi": [
+   [
+    "Hanya dua ciri.",
+    "Posisi kiper dan tekanan bek tidak ada."
+   ],
+   [
+    "Penembak rata-rata.",
+    "Semua pemain dianggap sama tajamnya."
+   ],
+   [
+    "Tembakan saling bebas.",
+    "Hasil satu tembakan tidak mengubah yang lain."
+   ],
+   [
+    "Data simulasi.",
+    "Persentase golnya mirip sepak bola sungguhan, tapi bukan dari liga mana pun."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Kumpulkan tembakan",
+    "isi": "<p>Fungsi <code>ciri</code> mengubah posisi menjadi jarak dan lebar pandangan ke gawang, yang lebarnya 7,32 meter. Lalu kita undi mana yang menjadi gol.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Sekitar 1 dari 8 tembakan menjadi gol. Dari jarak di bawah 8 meter separuhnya masuk, dari atas 25 meter hanya 2,4%.</p>",
+    "keluaran": "618 gol dari 5.000 tembakan (12.4%)\n  jarak  0- 8 m: 51.0% jadi gol\n  jarak  8-16 m: 18.0% jadi gol\n  jarak 16-25 m:  6.3% jadi gol\n  jarak 25-60 m:  2.4% jadi gol"
+   },
+   {
+    "tag": "ml",
+    "judul": "Ajari model menilai peluang",
+    "isi": "<p>Model hanya diberi ciri dan hasil (gol atau tidak). Ia menemukan sendiri seberapa besar pengaruh jarak dan sudut.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dari 6 meter nilainya 0,63, dari 25 meter 0,04. Bandingkan dua tembakan dari 11 meter: 0,24 kalau lurus, 0,13 kalau dari samping. Jaraknya sama, sudutnya berbeda.</p>",
+    "keluaran": "Peluang gol menurut model:\n  depan gawang, 6 m   : 0.63\n  titik penalti, 11 m : 0.24\n  samping, 11 m       : 0.13\n  luar kotak, 25 m    : 0.04"
+   },
+   {
+    "tag": "s",
+    "judul": "Jumlahkan dalam satu pertandingan",
+    "isi": "<p>Setiap posisi tembakan diberi nilai, lalu nilainya dijumlahkan untuk tiap tim.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tim A punya xG 2,25 tapi hanya mencetak 1 gol. Tim B punya xG 0,45 dan mencetak 2. Skornya terbalik dari peluangnya.</p>",
+    "keluaran": "Tim A: 12 tembakan, xG 2.25, gol 1\nTim B: 5 tembakan, xG 0.45, gol 2"
+   },
+   {
+    "tag": "s",
+    "judul": "Ulangi 10.000 kali",
+    "isi": "<p>Untuk setiap ulangan, undi setiap tembakan sesuai peluangnya, lalu hitung skor akhirnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tim A menang di 82% ulangan. Kemenangan tim B hanya 4%, dan skor tepat 1-2 hanya 1,2%. Yang terjadi malam itu memang langka.</p>",
+    "keluaran": "Tim A menang 82%, seri 14%, Tim B menang 4%\nSkor tepat 1-2 terjadi di 1.2% ulangan"
+   }
+  ],
+  "hasil": "<p>Gambarnya adalah lapangan dilihat dari atas, dengan gawang di garis oranye.</p>\n<ul><li><b>Daerah biru tua kecil sekali</b>, hanya beberapa meter di depan gawang. Di sanalah peluang di atas 50%.</li><li><b>Bentuknya seperti lonceng</b>, bukan setengah lingkaran biasa. Bergeser ke samping sama merugikannya dengan mundur.</li><li><b>Di luar kotak penalti hampir putih.</b> Gol dari sana indah justru karena jarang.</li></ul>",
+  "file": "statville_40_xg.py",
+  "keluaran_penuh": "618 gol dari 5.000 tembakan (12.4%)\n  jarak  0- 8 m: 51.0% jadi gol\n  jarak  8-16 m: 18.0% jadi gol\n  jarak 16-25 m:  6.3% jadi gol\n  jarak 25-60 m:  2.4% jadi gol\n\nPeluang gol menurut model:\n  depan gawang, 6 m   : 0.63\n  titik penalti, 11 m : 0.24\n  samping, 11 m       : 0.13\n  luar kotak, 25 m    : 0.04\n\nTim A: 12 tembakan, xG 2.25, gol 1\nTim B: 5 tembakan, xG 0.45, gol 2\n\nTim A menang 82%, seri 14%, Tim B menang 4%\nSkor tepat 1-2 terjadi di 1.2% ulangan",
+  "waktu": "1,4",
+  "grafik": "grafik/grafik_40.png"
+ }
+}

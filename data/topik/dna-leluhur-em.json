@@ -1,0 +1,339 @@
+{
+ "template": "standar",
+ "no": 38,
+ "judul": "Bagaimana tes DNA online menebak asal-usul leluhurmu?",
+ "bidang": "Genetika",
+ "konsep": "Model campuran (mixture) dan algoritma EM",
+ "title": "Bagaimana tes DNA online menebak asal-usul leluhurmu?",
+ "desc": "Kenapa hasil tes DNA berupa persen, dan seberapa bisa dipercaya? Dijelaskan dengan penanda genetik, model campuran, dan algoritma EM.",
+ "sumber": "National Human Genome Research Institute, Human Genomic Variation (genom dua orang rata-rata sekitar 99,6% sama). Alexander, D. H., Novembre, J., &amp; Lange, K. (2009). Fast model-based estimation of ancestry in unrelated individuals. Dempster, A. P., Laird, N. M., &amp; Rubin, D. B. (1977). Maximum likelihood from incomplete data via the EM algorithm. Populasi rujukan di halaman ini karangan dan tidak mewakili kelompok mana pun.",
+ "kerja": {
+  "hook": {
+   "h1": "Dari sedikit air liur: <span class=\"hl\">\"60% ini, 30% itu\"</span>.",
+   "cerita": "<p>Seorang teman mengirim sampel air liur ke layanan tes DNA. Beberapa minggu kemudian datang hasilnya: sebuah lingkaran warna-warni. \"60% Asia Tenggara, 30% Asia Timur, 10% Asia Selatan.\"</p>\n<p>Ia kaget karena tidak pernah tahu ada leluhur dari sana. Lalu setahun kemudian aplikasinya diperbarui, dan angkanya berubah menjadi 52%, 41%, 7%. DNA-nya jelas tidak berubah. Jadi apa yang sebenarnya dihitung?</p>",
+   "hero_svg": "<g class=\"ink\"><path style=\"fill:none\" d=\"M120 50 q90 50 0 100 q-90 50 0 100 q90 50 0 100 M120 150 q-90 -50 0 -100 M120 250 q90 -50 0 -100 M120 350 q-90 -50 0 -100\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M90 75 h60 M82 100 h76 M90 125 h60 M90 175 h60 M82 200 h76 M90 225 h60 M90 275 h60 M82 300 h76 M90 325 h60 M200 200 h70\"/><path style=\"fill:none\" d=\"M258 190 l12 10 l-12 10\"/><circle cx=\"400\" cy=\"200\" r=\"105\"/><path style=\"fill:none\" d=\"M400 200 V95 M400 200 L338 285 M400 200 L305 155\"/></g><g class=\"acc\"><path d=\"M400 200 L400 95 A105 105 0 0 1 338 285 Z\"/></g><text x=\"450\" y=\"205\" class=\"hand acc-t\" text-anchor=\"middle\">60%</text><text x=\"335\" y=\"225\" class=\"hand sm\" text-anchor=\"middle\">30%</text><text x=\"365\" y=\"145\" class=\"hand sm\" text-anchor=\"middle\">10%</text>",
+   "hero_alt": "Sketsa: untai DNA diterjemahkan menjadi diagram lingkaran berisi persentase",
+   "stats": [
+    [
+     "99,6%",
+     "Rata-rata kesamaan genom dua orang mana pun di dunia. Tes leluhur hanya membaca sisanya.",
+     "NHGRI"
+    ],
+    [
+     "2009",
+     "Tahun ADMIXTURE dipublikasikan, salah satu program penaksir leluhur yang banyak dipakai peneliti.",
+     "Alexander dkk., 2009"
+    ],
+    [
+     "40–77%",
+     "Rentang tebakan untuk porsi yang sebenarnya 60%, kalau hanya 200 penanda yang dibaca.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana air liur bisa berubah menjadi persen?",
+   "lead": "Tidak ada tulisan \"Asia Tenggara\" di dalam DNA. Yang ada hanya deretan huruf, dan hampir semuanya sama untuk semua manusia.",
+   "isi": "<h3>Tidak ada penanda milik satu bangsa</h3>\n<p>Bayangan umum tentang tes ini adalah: ilmuwan menemukan gen khas suatu daerah, lalu mencarinya di DNA-mu. Kenyataannya hampir tidak ada gen seperti itu. Hampir semua variasi genetik ada di mana-mana.</p>\n<p>Yang berbeda hanyalah <b>seberapa sering</b> ia muncul. Suatu varian mungkin dimiliki 60% orang di satu tempat dan 35% di tempat lain. Satu varian tidak membuktikan apa-apa. Tapi ribuan petunjuk kecil yang dikumpulkan bisa bercerita.</p>\n<p class=\"note\">Kelompok rujukan di halaman ini diberi nama A, B, dan C, dan semuanya karangan. Leluhur genetik tidak sama dengan suku, budaya, atau kewarganegaraan.</p>",
+   "pertanyaan": [
+    [
+     "Kalau tidak ada gen khas, apa yang dibandingkan?",
+     "t1"
+    ],
+    [
+     "Bagaimana petunjuk kecil menjadi persen?",
+     "t2"
+    ],
+    [
+     "Bagaimana mesin menebak tanpa tahu asal tiap penanda?",
+     "t3"
+    ],
+    [
+     "Kenapa hasilnya bisa berubah setelah diperbarui?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Menebak campuran permen",
+   "lead": "Lupakan DNA sebentar. Kita mulai dari tiga toples permen.",
+   "langkah": [
+    {
+     "judul": "Tiga toples dengan isi yang mirip",
+     "label": "Populasi rujukan",
+     "isi": "<p>Ada tiga toples. Semuanya berisi permen merah dan hijau, hanya takarannya yang berbeda. Toples A 60% merah, toples B 40% merah, toples C 50% merah.</p>\n<p>Kalau aku memberimu satu permen merah, dari toples mana asalnya? Kamu tidak bisa memastikan. Ketiganya punya permen merah. Kamu hanya bisa berkata, \"sedikit lebih mungkin dari A.\"</p>\n<p>Penanda DNA persis seperti ini. <b>Toples</b> adalah populasi rujukan, dan <b>warna permen</b> adalah varian yang kamu miliki.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Banyak petunjuk lemah menjadi kuat",
+     "label": "Mengumpulkan bukti",
+     "isi": "<p>Sekarang bayangkan bukan satu, tapi ribuan jenis permen, masing-masing dengan takaran berbeda di tiap toples. Kamu menerima sekantong campuran.</p>\n<p>Satu permen tidak berarti. Tapi kalau dari ribuan permen polanya terus condong ke toples A, dan sebagian condong ke B, kita bisa menebak takaran campurannya: kira-kira 60% dari A, 30% dari B, 10% dari C.</p>",
+     "tanya": [
+      "kenapa DNA-ku bisa campuran?",
+      "Setengah DNA-mu dari ayah dan setengah dari ibu, dan mereka pun mewarisi campuran dari orang tuanya. Setiap potongan bisa berasal dari jalur leluhur yang berbeda."
+     ]
+    },
+    {
+     "judul": "Tebak, perbaiki, ulangi",
+     "label": "Cara mesin menghitung",
+     "isi": "<p>Ada masalah ayam dan telur. Kalau tahu asal setiap permen, kita bisa menghitung takarannya. Kalau tahu takarannya, kita bisa menebak asal setiap permen. Kita tidak tahu dua-duanya.</p>\n<p>Jalan keluarnya: <b>mulai dari tebakan asal-asalan</b>, misalnya masing-masing sepertiga.</p>\n<ul><li>Dengan takaran itu, tebak asal tiap permen: \"yang ini 45% dari A, 25% dari B, 30% dari C.\"</li><li>Jumlahkan semua tebakan itu untuk mendapat takaran baru.</li><li>Ulangi dengan takaran yang baru.</li></ul>\n<p>Setiap putaran tebakannya membaik, sampai akhirnya tidak berubah lagi.</p>",
+     "tanya": [
+      "apa jaminannya tidak makin salah?",
+      "Untuk langkah seperti ini sudah dibuktikan bahwa kecocokan dengan data tidak pernah turun di setiap putaran. Hasil akhirnya adalah campuran yang paling cocok dengan data dan toples yang tersedia."
+     ]
+    },
+    {
+     "judul": "Persennya bergantung pada toplesnya",
+     "label": "Kenapa bisa berubah",
+     "isi": "<p>Bagaimana kalau leluhurmu berasal dari toples D, yang tidak dimiliki laboratorium? Mesin tetap harus menjawab. Ia akan memakai toples yang paling mirip dan memberi angka yang terlihat meyakinkan.</p>\n<p>Ketika perusahaan menambah toples baru, misalnya sampel dari daerah yang sebelumnya tidak ada, hasil hitungnya berubah. DNA-mu sama, <b>pembandingnya</b> yang berbeda. Itulah yang terjadi pada temanmu.</p>",
+     "tanya": null
+    }
+   ],
+   "perlu": "<p>Membandingkan DNA dengan mata tidak mungkin, karena ada ratusan ribu penanda dan masing-masing hanya memberi petunjuk tipis. Model campuran menggabungkan semuanya menjadi beberapa angka, dan sekaligus bisa memberi tahu seberapa yakin kita pada angka itu.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Kantong permen tadi bernama model campuran. Cara tebak, perbaiki, ulangi bernama algoritma EM.",
+   "istilah": [
+    [
+     "Toples permen",
+     "populasi rujukan",
+     "k"
+    ],
+    [
+     "Takaran merah di tiap toples",
+     "frekuensi varian",
+     "f<sub>kj</sub>"
+    ],
+    [
+     "Satu titik DNA yang dibaca",
+     "penanda (SNP)",
+     "j"
+    ],
+    [
+     "Takaran campuranmu",
+     "proporsi leluhur",
+     "q<sub>k</sub>"
+    ],
+    [
+     "Tebakan asal satu penanda",
+     "tanggung jawab (responsibility)",
+     "r"
+    ],
+    [
+     "Menebak asal tiap penanda",
+     "langkah E (expectation)",
+     "E"
+    ],
+    [
+     "Memperbarui takaran",
+     "langkah M (maximization)",
+     "M"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Tebak, perbaiki, ulangi",
+     "html": "<svg viewBox=\"0 0 640 230\" class=\"sk\"><g class=\"ink thin\"><rect x=\"40\" y=\"75\" width=\"230\" height=\"80\" rx=\"16\"/><path style=\"fill:none\" d=\"M275 95 C 320 70 330 70 368 95 M368 140 C 330 165 320 165 275 140\"/><path style=\"fill:none\" d=\"M356 86 l12 9 l-13 7 M287 149 l-12 -9 l13 -7\"/></g><g class=\"acc\"><rect x=\"372\" y=\"75\" width=\"230\" height=\"80\" rx=\"16\"/></g><text x=\"155\" y=\"108\" class=\"hand\" text-anchor=\"middle\">E: asal tiap penanda</text><text x=\"155\" y=\"135\" class=\"hand sm\" text-anchor=\"middle\">45% A, 25% B, 30% C</text><text x=\"487\" y=\"108\" class=\"hand acc-t\" text-anchor=\"middle\">M: takaran baru</text><text x=\"487\" y=\"135\" class=\"hand sm\" text-anchor=\"middle\">rata-rata semua tebakan</text><text x=\"321\" y=\"205\" class=\"hand sm\" text-anchor=\"middle\">berhenti saat takarannya tidak berubah lagi</text></svg>",
+     "ket": "Mulai dari 33 / 33 / 33, lalu berputar sampai tenang."
+    }
+   ],
+   "rumus": [
+    [
+     "Peluang melihat satu varian",
+     "\\[ P(\\text{varian } j) = \\sum_{k} q_k\\, f_{kj} \\]",
+     "<p>Kalau takaranmu 60% A, 30% B, 10% C, dan varian itu dimiliki 57%, 24%, dan 66% orang di tiap rujukan, peluang kamu memilikinya adalah 0,6 × 0,57 + 0,3 × 0,24 + 0,1 × 0,66 = <b>0,48</b>.</p>"
+    ],
+    [
+     "Langkah E: dari mana penanda ini?",
+     "\\[ r_{jk} = \\frac{q_k\\, f_{kj}}{\\sum_{m} q_m\\, f_{mj}} \\]",
+     "<p>Ini Teorema Bayes lagi, seperti di topik 31. Dengan angka tadi, peluang varian itu datang dari A adalah 0,342 / 0,48 = <b>71%</b>, dari B 15%, dan dari C 14%.</p>"
+    ],
+    [
+     "Langkah M: perbarui takarannya",
+     "\\[ q_k^{\\text{baru}} = \\frac{1}{n}\\sum_{j=1}^{n} r_{jk} \\]",
+     "<p>Rata-ratakan tebakan asal semua penanda. Kalau rata-rata 58% penanda condong ke A, takaran A yang baru adalah 58%. Masukkan lagi ke langkah E, dan ulangi.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Populasi rujukannya lengkap.",
+     "Kalau daerah asal leluhurmu tidak ada di rujukan, hasilnya dipaksa masuk ke yang paling mirip."
+    ],
+    [
+     "Rujukan mewakili masa lalu.",
+     "Yang dijadikan rujukan biasanya orang yang hidup sekarang, bukan leluhur ratusan tahun lalu."
+    ],
+    [
+     "Penanda tidak saling terkait.",
+     "Penanda yang berdekatan di DNA diwariskan bersama, jadi perlu dipilih atau disesuaikan."
+    ],
+    [
+     "Batas antarkelompok jelas.",
+     "Kenyataannya manusia selalu berpindah dan bercampur, jadi batasnya buatan."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Tebak campuran orang simulasi",
+   "lead": "Batang atas adalah campuran sebenarnya, batang bawah tebakan mesin. Tekan tombolnya untuk mencoba orang lain dengan campuran yang sama.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"280\" aria-label=\"Porsi leluhur sebenarnya dan tebakannya\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Porsi asli leluhur A <output id=\"aO\"></output><input type=\"range\" id=\"a\" min=\"0\" max=\"100\" value=\"60\" step=\"5\"></label><label>Penanda DNA yang dibaca <output id=\"mO\"></output><input type=\"range\" id=\"m\" min=\"0\" max=\"3\" value=\"1\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ob\">Coba orang lain</button></div></div></div>",
+   "coba": [
+    [
+     "Atur 50 penanda. Tekan \"Coba orang lain\" tiga kali.",
+     "Campurannya selalu 60/30/10. Seberapa jauh tebakannya berubah?",
+     "<p>Bisa sangat jauh. Tebakan porsi A bisa 48% pada satu orang dan 96% pada orang berikutnya.</p>\n<p><b>Artinya:</b> dengan sedikit penanda, angka persennya lebih banyak dipengaruhi kebetulan.</p>"
+    ],
+    [
+     "Naikkan penanda ke 1.000, lalu ke 5.000.",
+     "Apakah tebakannya langsung tepat?",
+     "<p>Mendekati: 60% dan 59% pada percobaan berurutan, dengan rata-rata meleset sekitar 1 sampai 2 poin.</p>\n<p><b>Artinya:</b> ketepatan datang dari jumlah petunjuk. Layanan sungguhan membaca ratusan ribu penanda.</p>"
+    ],
+    [
+     "Kembali ke 200 penanda, lalu atur porsi asli A menjadi 0%.",
+     "Apakah mesin akan menjawab tepat 0%?",
+     "<p>Sering tidak. Biasanya muncul beberapa persen A yang sebenarnya tidak ada.</p>\n<p><b>Artinya:</b> porsi kecil seperti 2% atau 3% di laporanmu bisa jadi hanya derau. Jangan langsung menyusun cerita keluarga dari sana.</p>"
+    ],
+    [
+     "Pasang porsi A 50% dengan 5.000 penanda, lalu coba beberapa orang.",
+     "Kalau penandanya banyak, apakah masih ada selisih?",
+     "<p>Masih ada satu atau dua poin.</p>\n<p><b>Artinya:</b> tidak ada angka yang pas sampai ke satuannya. Laporan yang baik menyertakan rentang, misalnya 45% sampai 55%.</p>"
+    ]
+   ],
+   "refleksi": "<p>Sekarang hasil temanmu lebih mudah dibaca. \"60% Asia Tenggara\" berarti: di antara rujukan yang dimiliki perusahaan itu, campuran inilah yang paling cocok dengan DNA-nya. Itu tebakan statistik yang masuk akal, bukan silsilah keluarga.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Tidak ada gen milik satu bangsa",
+     "Yang dibandingkan adalah seberapa sering sebuah varian muncul."
+    ],
+    [
+     "Banyak petunjuk lemah menjadi kuat",
+     "Satu penanda tidak berarti, ribuan penanda bisa menunjukkan campuran."
+    ],
+    [
+     "EM menebak lalu memperbaiki",
+     "Tebak asal tiap penanda, perbarui takarannya, dan ulangi sampai tenang."
+    ],
+    [
+     "Hasilnya bergantung pada rujukan",
+     "Rujukan berubah, persennya berubah. Porsi yang sangat kecil bisa jadi hanya derau."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🛍️ Segmen pelanggan",
+     "Memisahkan beberapa tipe pembeli dari data belanja."
+    ],
+    [
+     "📰 Topik berita",
+     "Satu artikel bisa 70% ekonomi dan 30% politik."
+    ],
+    [
+     "🎤 Pengenal suara",
+     "Memisahkan suara beberapa pembicara."
+    ],
+    [
+     "🌾 Pertanian",
+     "Melacak asal bibit dan persilangan."
+    ],
+    [
+     "🐟 Perikanan",
+     "Menebak asal kawanan ikan yang tertangkap."
+    ],
+    [
+     "🧪 Pencemaran",
+     "Memperkirakan sumber polusi dari campurannya."
+    ]
+   ],
+   "lakukan_judul": "Sebelum mengirim air liurmu",
+   "lakukan": [
+    "Baca kebijakan privasinya: siapa yang menyimpan DNA-mu dan bisakah dihapus.",
+    "Ingat bahwa DNA-mu juga berisi informasi tentang keluargamu. Bicarakan dulu dengan mereka.",
+    "Cari rentang kepercayaannya, bukan hanya persennya.",
+    "Jangan pakai hasil leluhur untuk mengambil keputusan kesehatan. Itu urusan dokter dan tes yang berbeda."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Tebak <span class=\"hl\">campuran leluhur</span> dengan Python",
+  "sub": "Kita buat tiga populasi rujukan karangan, satu orang dengan leluhur campuran 60/30/10, lalu menulis algoritma EM untuk menemukan kembali angkanya.",
+  "rencana": "Karena campurannya kita buat sendiri, kita tahu jawaban yang benar. Jadi kita bisa menilai apakah EM berhasil, dan berapa banyak penanda yang dibutuhkan.",
+  "sederhana": "Program seperti ADMIXTURE menaksir frekuensi rujukan dan campuran banyak orang sekaligus. Kita anggap frekuensi rujukannya sudah diketahui.",
+  "alat": [
+   [
+    "numpy",
+    "membuat DNA simulasi dan menjalankan EM"
+   ],
+   [
+    "matplotlib",
+    "grafik sebaran tebakan"
+   ]
+  ],
+  "data": "Tiga populasi rujukan karangan dengan 2.000 penanda, dan satu orang simulasi yang setiap salinan penandanya diambil dari rujukan A, B, atau C.",
+  "data_singkat": "tiga populasi rujukan karangan dan orang-orang simulasi",
+  "ringkas": "Buat orang dengan campuran 60/30/10, lalu temukan kembali campurannya dengan algoritma EM.",
+  "alur": [
+   "rujukan A, B, C",
+   "orang campuran",
+   "E: tebak asal",
+   "M: takaran baru",
+   "ulangi"
+  ],
+  "asumsi": [
+   [
+    "Frekuensi rujukan diketahui pasti.",
+    "Di dunia nyata angkanya sendiri merupakan taksiran."
+   ],
+   [
+    "Penanda saling bebas.",
+    "Tidak ada penanda yang diwariskan bersama."
+   ],
+   [
+    "Hanya tiga rujukan.",
+    "Leluhur di luar ketiganya tidak akan terlihat."
+   ],
+   [
+    "Populasinya karangan.",
+    "Tidak mewakili kelompok manusia mana pun."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat tiga toples",
+    "isi": "<p>Setiap penanda punya frekuensi dasar, lalu tiap rujukan digeser sedikit. Jadi ketiganya mirip, seperti populasi manusia sungguhan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Penanda pertama dimiliki 57% orang di A, 24% di B, dan 66% di C. Tidak ada yang 0% atau 100%, jadi tidak ada penanda yang menjadi bukti tunggal.</p>",
+    "keluaran": "Frekuensi varian di 5 penanda pertama:\n  Rujukan A:  [0.57, 0.26, 0.55, 0.36, 0.83]\n  Rujukan B:  [0.24, 0.42, 0.95, 0.45, 0.98]\n  Rujukan C:  [0.66, 0.42, 0.29, 0.56, 0.98]"
+   },
+   {
+    "tag": "s",
+    "judul": "Buat satu orang campuran",
+    "isi": "<p>Setiap orang punya dua salinan, dari ayah dan ibu. Untuk tiap salinan kita undi asalnya dengan peluang 60/30/10, lalu undi variannya sesuai rujukan itu.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Yang terlihat hanya deretan 0 dan 1. Asalnya tidak tercatat, persis seperti DNA sungguhan.</p>",
+    "keluaran": "Salinan dari ayah: [1, 0, 0, 0, 1, 0, 0, 0, 1, 1]\nSalinan dari ibu : [0, 0, 1, 1, 1, 0, 0, 0, 0, 0]"
+   },
+   {
+    "tag": "ml",
+    "judul": "Jalankan EM",
+    "isi": "<p>Baris <code>r = ...</code> adalah langkah E dan baris <code>q = ...</code> adalah langkah M. Hanya dua baris, diulang 300 kali.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tebakannya bergerak dari 33/33/33 ke 50/32/18 di putaran 20, lalu tenang di <b>57/34/10</b>. Dekat dengan 60/30/10, walau tidak persis.</p>",
+    "keluaran": "Porsi A / B / C (%), mulai dari 33 / 33 / 33\n  putaran   1: [35, 33, 32]\n  putaran   5: [39, 33, 27]\n  putaran  20: [50, 32, 18]\n  putaran 100: [56, 34, 10]\n  putaran 300: [57, 34, 10]\n  sebenarnya : [60, 30, 10]"
+   },
+   {
+    "tag": "ml",
+    "judul": "Uji seberapa bisa dipercaya",
+    "isi": "<p>Ulangi untuk 200 orang yang campurannya sama, dengan jumlah penanda berbeda. Lalu lihat rentang yang memuat 95% tebakan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dengan 50 penanda, tebakannya berserakan dari 21% sampai 92%. Dengan 5.000 penanda menyempit menjadi 56% sampai 63%. Algoritmanya sama, yang berbeda hanya jumlah petunjuknya.</p>",
+    "keluaran": "Penanda | tebakan porsi A pada 95% orang (sebenarnya 60%)\n     50 | 21% sampai 92%\n    200 | 40% sampai 77%\n   1000 | 51% sampai 67%\n   5000 | 56% sampai 63%"
+   }
+  ],
+  "hasil": "<p>Garis putus-putus oranye adalah jawaban yang benar, yaitu 60%.</p>\n<ul><li><b>Semua kotak berpusat di sekitar 60%.</b> Artinya EM tidak condong ke satu arah.</li><li><b>Kotaknya mengecil ke kanan.</b> Setiap kali penandanya bertambah sekitar empat kali, rentangnya kira-kira tinggal separuh.</li></ul>\n<p>Jadi kalau melihat laporan persen leluhur, pertanyaan yang baik adalah: berapa penanda yang dibaca, dan berapa rentangnya?</p>",
+  "file": "statville_38_leluhur.py",
+  "keluaran_penuh": "Frekuensi varian di 5 penanda pertama:\n  Rujukan A:  [0.57, 0.26, 0.55, 0.36, 0.83]\n  Rujukan B:  [0.24, 0.42, 0.95, 0.45, 0.98]\n  Rujukan C:  [0.66, 0.42, 0.29, 0.56, 0.98]\n\nSalinan dari ayah: [1, 0, 0, 0, 1, 0, 0, 0, 1, 1]\nSalinan dari ibu : [0, 0, 1, 1, 1, 0, 0, 0, 0, 0]\n\nPorsi A / B / C (%), mulai dari 33 / 33 / 33\n  putaran   1: [35, 33, 32]\n  putaran   5: [39, 33, 27]\n  putaran  20: [50, 32, 18]\n  putaran 100: [56, 34, 10]\n  putaran 300: [57, 34, 10]\n  sebenarnya : [60, 30, 10]\n\nPenanda | tebakan porsi A pada 95% orang (sebenarnya 60%)\n     50 | 21% sampai 92%\n    200 | 40% sampai 77%\n   1000 | 51% sampai 67%\n   5000 | 56% sampai 63%",
+  "waktu": "2,4",
+  "grafik": "grafik/grafik_38.png"
+ }
+}

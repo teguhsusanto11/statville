@@ -1,0 +1,346 @@
+{
+ "template": "standar",
+ "no": 35,
+ "judul": "Bagaimana citra satelit tahu sawah sudah siap panen?",
+ "bidang": "Pertanian (penginderaan jauh)",
+ "konsep": "Indeks vegetasi NDVI dan k-nearest neighbors",
+ "title": "Bagaimana citra satelit tahu sawah sudah siap panen?",
+ "desc": "Bagaimana aplikasi pertanian memetakan sawah tanpa datang ke sana? Dijelaskan dengan cahaya inframerah, NDVI, dan tetangga terdekat.",
+ "sumber": "ESA, Copernicus Sentinel-2: daratan utama Bumi dipotret setiap lima hari. Rouse, J. W., dkk. (1974). Monitoring vegetation systems in the Great Plains with ERTS. Cover, T., &amp; Hart, P. (1967). Nearest neighbor pattern classification. Citra dan angka pantulan di halaman ini adalah simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Tidak ada yang datang ke sawah, tapi <span class=\"hl\">petanya sudah jadi</span>.",
+   "cerita": "<p>Kamu membuka peta pertanian di internet. Ada hamparan petak berwarna: petak ini baru ditanami, petak itu sedang hijau, dan yang kuning siap dipanen minggu depan. Ribuan hektare, diperbarui berkala.</p>\n<p>Tidak ada petugas yang berjalan ke setiap petak. Yang melihat adalah satelit, ratusan kilometer di atas kepala. Dari ketinggian itu satu petak sawah hanya beberapa titik di foto. Bagaimana titik sekecil itu bisa bercerita soal panen?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"245\" y=\"40\" width=\"70\" height=\"42\" rx=\"6\"/></g><g class=\"ink thin\"><path d=\"M180 42 h55 v38 h-55 z M325 42 h55 v38 h-55 z M260 86 L130 230 M300 86 L430 230\"/><path d=\"M90 240 h380 v120 h-380 z M185 240 v120 M280 240 v120 M375 240 v120\"/><path style=\"fill:none\" d=\"M115 340 v-20 M135 340 v-24 M155 340 v-18 M210 340 v-46 M232 340 v-52 M254 340 v-44\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M305 340 v-60 q14 2 16 18 M335 340 v-62 q14 2 16 18\"/></g><text x=\"137\" y=\"390\" class=\"hand sm\" text-anchor=\"middle\">baru tanam</text><text x=\"232\" y=\"390\" class=\"hand sm\" text-anchor=\"middle\">hijau</text><text x=\"327\" y=\"390\" class=\"hand sm acc-t\" text-anchor=\"middle\">siap panen</text>",
+   "hero_alt": "Sketsa: satelit memotret petak sawah dengan fase tanam berbeda",
+   "stats": [
+    [
+     "5 hari",
+     "Jarak waktu dua satelit Sentinel-2 memotret ulang tempat yang sama di daratan Bumi.",
+     "ESA"
+    ],
+    [
+     "1974",
+     "Tahun NDVI dipakai untuk memantau tumbuhan di dataran Amerika dari satelit.",
+     "Rouse dkk., 1974"
+    ],
+    [
+     "70 → 98%",
+     "Ketepatan peta sawah simulasi, setelah foto bulan lalu ikut dilihat.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana titik kecil di foto bisa memberi tahu umur padi?",
+   "lead": "Foto biasa hanya menyimpan warna yang bisa kita lihat. Satelit menyimpan satu hal lagi yang tidak bisa dilihat mata.",
+   "isi": "<h3>Hijau saja tidak cukup</h3>\n<p>Dari atas, padi muda, rumput, dan pohon pisang sama-sama hijau. Kalau hanya mengandalkan warna, kita akan sering keliru.</p>\n<p>Untungnya daun yang sehat punya kebiasaan khas. Ia <b>menyerap cahaya merah</b> untuk memasak makanannya, dan <b>memantulkan cahaya inframerah</b> yang tidak ia butuhkan. Mata kita tidak bisa melihat inframerah, tapi kamera satelit bisa. Dari selisih keduanya kita bisa tahu seberapa rimbun daunnya.</p>",
+   "pertanyaan": [
+    [
+     "Cahaya apa yang dilihat satelit?",
+     "t1"
+    ],
+    [
+     "Bagaimana mesin tahu label setiap petak?",
+     "t2"
+    ],
+    [
+     "Kenapa satu foto saja bisa menipu?",
+     "t3"
+    ],
+    [
+     "Berapa banyak contoh yang ditanya?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar membaca sawah dari langit",
+   "lead": "Bayangkan kamu duduk di depan foto satelit dan diminta mewarnai ribuan titik sesuai umur padinya.",
+   "langkah": [
+    {
+     "judul": "Bandingkan merah dan inframerah",
+     "label": "Membaca satu titik",
+     "isi": "<p>Lihat satu titik di sawah yang lebat. Merahnya sedikit karena diserap, inframerahnya banyak karena dipantulkan. Selisihnya besar.</p>\n<p>Lihat titik yang baru ditanami. Isinya kebanyakan air dan lumpur, jadi merah dan inframerahnya hampir sama. Selisihnya kecil.</p>\n<p>Jadi satu angka sudah cukup untuk menggambarkan <b>seberapa rimbun</b> sebuah titik: dekat 0 berarti hampir tidak ada daun, dekat 1 berarti lebat sekali.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Tanya titik yang mirip",
+     "label": "Memberi label",
+     "isi": "<p>Petugas mendatangi 400 titik saja dan mencatat fasenya. Sekarang ada titik baru yang belum didatangi. Fase apa?</p>\n<p>Caranya seperti menebak harga rumah: cari rumah lain yang ciri-cirinya paling mirip, lalu lihat harganya. Di sini, cari <b>15 titik yang angkanya paling mirip</b> di antara 400 tadi. Kalau 13 dari 15 berlabel \"hijau penuh\", titik baru itu juga diberi label hijau penuh.</p>",
+     "tanya": [
+      "mirip itu maksudnya dekat di peta?",
+      "Bukan. Mirip <b>angkanya</b>, bukan letaknya. Titik di ujung kabupaten bisa menjadi tetangga kalau kerimbunannya sama."
+     ]
+    },
+    {
+     "judul": "Satu foto bisa menipu",
+     "label": "Jebakannya",
+     "isi": "<p>Padi yang siap panen menguning, jadi daun hijaunya berkurang dan angkanya turun. Turun sampai mana? Sampai sekitar 0,3, <b>sama seperti padi yang baru ditanam</b>.</p>\n<p>Kalau hanya melihat foto hari ini, keduanya tidak bisa dibedakan. Di simulasi, 63% titik siap panen ditebak \"baru tanam\". Ini kesalahan yang mahal, karena truk dan pembeli tidak jadi datang.</p>",
+     "tanya": [
+      "bukankah warnanya berbeda, kuning dan cokelat?",
+      "Dengan lebih banyak pita warna memang lebih mudah dibedakan. Tapi awan tipis, air, dan jenis tanah sering mengaburkannya, jadi riwayat waktu tetap menjadi petunjuk terkuat."
+     ]
+    },
+    {
+     "judul": "Lihat juga foto bulan lalu",
+     "label": "Jalan keluarnya",
+     "isi": "<p>Tambahkan satu pertanyaan: sebulan lalu angkanya berapa?</p>\n<ul><li><b>Baru tanam</b>: dulu 0,1, sekarang 0,3. Sedang naik.</li><li><b>Siap panen</b>: dulu 0,8, sekarang 0,3. Baru saja turun.</li></ul>\n<p>Angka hari ini sama, tapi perjalanannya berlawanan. Dengan dua angka itu, ketepatan tebakan di simulasi naik dari 70% menjadi <b>98%</b>.</p>",
+     "tanya": [
+      "kenapa bertanya ke 15 titik, bukan ke 1 saja?",
+      "Satu tetangga bisa kebetulan aneh, misalnya titik yang kena bayangan awan. Lima belas tetangga lebih tahan terhadap keanehan. Tapi jangan terlalu banyak juga, nanti titik yang tidak mirip ikut bersuara."
+     ]
+    }
+   ],
+   "perlu": "<p>Mendatangi setiap petak butuh waktu lama, dan ketika petanya selesai padinya sudah telanjur dipanen. Dengan satelit, petugas cukup memeriksa sebagian kecil sawah, lalu mesin mengisi sisanya. Pemerintah bisa memperkirakan panen lebih awal, dan petani bisa menyiapkan tenaga serta pembeli.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Angka kerimbunan tadi bernama NDVI, dan cara bertanya ke titik yang mirip bernama k-nearest neighbors.",
+   "istilah": [
+    [
+     "Titik di foto satelit",
+     "piksel",
+     "–"
+    ],
+    [
+     "Pantulan merah dan inframerah dekat",
+     "reflektansi",
+     "Red, NIR"
+    ],
+    [
+     "Angka kerimbunan",
+     "Normalized Difference Vegetation Index",
+     "NDVI"
+    ],
+    [
+     "Titik yang sudah didatangi petugas",
+     "data latih berlabel",
+     "(x, y)"
+    ],
+    [
+     "Seberapa mirip dua titik",
+     "jarak Euclidean",
+     "d"
+    ],
+    [
+     "Banyaknya tetangga yang ditanya",
+     "parameter k",
+     "k"
+    ],
+    [
+     "Menguji beberapa pilihan k",
+     "validasi silang",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Naik dan turun, dua kali melewati angka yang sama",
+     "html": "<svg viewBox=\"0 0 640 250\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M70 210 H600 M70 210 V20\"/><path style=\"fill:none\" d=\"M70 150 H600\" stroke-dasharray=\"6 6\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M90 195 C 200 180 230 45 340 40 C 440 38 500 90 570 165\"/></g><circle cx=\"190\" cy=\"150\" r=\"7\" fill=\"#F59E0B\"/><circle cx=\"556\" cy=\"150\" r=\"7\" fill=\"#F59E0B\"/><text x=\"60\" y=\"30\" class=\"hand sm\" text-anchor=\"end\">0,8</text><text x=\"60\" y=\"156\" class=\"hand sm\" text-anchor=\"end\">0,3</text><text x=\"180\" y=\"138\" class=\"hand sm\" text-anchor=\"end\">baru tanam</text><text x=\"630\" y=\"138\" class=\"hand sm\" text-anchor=\"end\">siap panen</text><text x=\"340\" y=\"30\" class=\"hand sm acc-t\" text-anchor=\"middle\">hijau penuh</text><text x=\"335\" y=\"238\" class=\"hand sm\" text-anchor=\"middle\">umur padi</text></svg>",
+     "ket": "Garis putus-putus memotong kurva dua kali. Dari satu foto, dua fase itu tampak sama."
+    }
+   ],
+   "rumus": [
+    [
+     "NDVI",
+     "\\[ \\text{NDVI} = \\frac{\\text{NIR} - \\text{Red}}{\\text{NIR} + \\text{Red}} \\]",
+     "<p>Sawah lebat: NIR 0,45 dan merah 0,04, jadi (0,45 − 0,04) / 0,49 = <b>0,84</b>. Baru tanam: NIR 0,28 dan merah 0,16, jadi 0,12 / 0,44 = <b>0,27</b>. Pembagian di bawah membuat angkanya tahan terhadap terang redupnya matahari.</p>"
+    ],
+    [
+     "Jarak antara dua titik",
+     "\\[ d = \\sqrt{(N_{\\text{kini}} - N'_{\\text{kini}})^2 + (N_{\\text{lalu}} - N'_{\\text{lalu}})^2} \\]",
+     "<p>Ini rumus jarak biasa di peta dua sumbu: NDVI hari ini dan NDVI bulan lalu. Titik baru tanam (0,27; 0,10) dan siap panen (0,31; 0,80) berjarak sekitar <b>0,70</b>. Kalau bulan lalu tidak dilihat, jaraknya hanya 0,04.</p>"
+    ],
+    [
+     "Suara terbanyak dari k tetangga",
+     "\\[ \\hat{y} = \\text{modus}\\{\\, y_i : i \\in \\text{k tetangga terdekat} \\,\\} \\]",
+     "<p>Modus artinya nilai yang paling sering muncul. Ambil label dari k titik terdekat, dan yang terbanyak menjadi tebakannya.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Tidak ada awan.",
+     "Di musim hujan awan sering menutupi sawah. Karena itu radar, yang bisa menembus awan, juga dipakai."
+    ],
+    [
+     "Satu titik berisi satu petak.",
+     "Di sawah kecil, satu piksel bisa mencampur sawah, pematang, dan rumah."
+    ],
+    [
+     "Contohnya mewakili semua sawah.",
+     "Varietas padi, jenis tanah, dan cara tanam tiap daerah berbeda."
+    ],
+    [
+     "Sebulan jarak yang pas.",
+     "Terlalu dekat, perubahannya belum terlihat. Terlalu jauh, padinya sudah berganti musim."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Buat petanya sendiri",
+   "lead": "Peta kiri adalah tebakan mesin, peta kanan keadaan aslinya. Ada 2.304 piksel, dan hanya sebagian kecil yang sudah dicek petugas.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"345\" aria-label=\"Peta tebakan fase sawah dan keadaan aslinya\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"ft\"><button type=\"button\" class=\"on\" data-v=\"2\">Foto hari ini + bulan lalu</button><button type=\"button\" data-v=\"1\">Foto hari ini saja</button></div></div><div class=\"ctrl col\"><label>Banyak tetangga yang ditanya (k) <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"1\" max=\"99\" value=\"15\" step=\"2\"></label><label>Piksel yang sudah dicek petugas <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"10\" max=\"300\" value=\"200\" step=\"10\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Ganti ke \"Foto hari ini saja\".",
+     "Fase mana yang akan paling banyak salah?",
+     "<p>Ketepatan turun dari 99% ke 73%, dan 71% sawah siap panen salah tebak, tertukar dengan baru tanam.</p>\n<p><b>Artinya:</b> masalahnya bukan pada mesinnya, tapi informasi yang diberikan tidak cukup untuk membedakan.</p>"
+    ],
+    [
+     "Kembali ke dua foto. Naikkan k dari 15 ke 99.",
+     "Bertanya ke lebih banyak tetangga selalu lebih baik, kan?",
+     "<p>Tidak. Ketepatannya turun ke 81%. Dari 200 titik contoh, 99 tetangga berarti hampir separuhnya, termasuk yang tidak mirip.</p>\n<p><b>Artinya:</b> k yang terlalu besar membuat fase yang jumlahnya banyak mengalahkan yang sedikit.</p>"
+    ],
+    [
+     "Atur k = 5 dan kurangi piksel yang dicek menjadi 20.",
+     "Cukupkah 20 titik untuk memetakan 2.304 titik?",
+     "<p>Masih 92% benar.</p>\n<p><b>Artinya:</b> kalau ciri yang dipakai tepat, contoh sedikit pun sudah menolong. Ciri yang baik sering lebih berharga daripada data yang banyak.</p>"
+    ],
+    [
+     "Naikkan piksel yang dicek ke 100, lalu k ke 99.",
+     "Apa yang terjadi kalau semua contoh ikut bersuara?",
+     "<p>Ketepatannya jatuh ke 41%. Semua titik ditebak sebagai fase yang paling banyak di contoh.</p>\n<p><b>Artinya:</b> kalau semua orang ditanya, jawabannya selalu sama, siapa pun yang bertanya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke peta petak berwarna tadi. Satelit tidak \"melihat\" padi yang matang. Ia melihat daun yang tadinya sangat rimbun lalu berkurang. Dari perjalanan naik turun itulah mesin menyimpulkan bahwa panen sudah dekat.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Daun sehat punya tanda tangan cahaya",
+     "Merah diserap, inframerah dipantulkan. NDVI mengubahnya menjadi satu angka."
+    ],
+    [
+     "Tebak dari yang mirip",
+     "kNN memberi label dengan melihat contoh yang angkanya paling dekat."
+    ],
+    [
+     "Satu foto bisa menipu",
+     "Baru tanam dan siap panen sama-sama sekitar 0,3. Riwayat yang membedakannya."
+    ],
+    [
+     "Ciri yang tepat mengalahkan data yang banyak",
+     "Menambah foto bulan lalu menaikkan ketepatan dari 70% ke 98%."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🌳 Hutan",
+     "Memantau penebangan dari penurunan NDVI."
+    ],
+    [
+     "🔥 Kebakaran lahan",
+     "Memetakan lahan yang terbakar dan pemulihannya."
+    ],
+    [
+     "🏙️ Tata kota",
+     "Menghitung ruang hijau."
+    ],
+    [
+     "🛍️ Rekomendasi",
+     "Mencari pengguna yang paling mirip denganmu."
+    ],
+    [
+     "🏥 Diagnosis",
+     "Membandingkan pasien dengan kasus lama yang mirip."
+    ],
+    [
+     "🌵 Kekeringan",
+     "Memberi peringatan dini gagal panen."
+    ]
+   ],
+   "lakukan_judul": "Coba lihat sawah di sekitarmu dari langit",
+   "lakukan": [
+    "Buka Copernicus Browser dan cari kampung halamanmu. Citra Sentinel-2 bisa dilihat gratis.",
+    "Ganti tampilannya ke NDVI dan bandingkan dua tanggal yang berbeda.",
+    "Tebak fase tanamnya, lalu tanyakan ke petani setempat.",
+    "Ingat bahwa bercak putih bisa jadi awan, bukan lahan kosong."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Petakan <span class=\"hl\">10.000 piksel sawah</span> dengan Python",
+  "sub": "Kita buat citra satelit kecil, hitung NDVI-nya, lalu minta kNN menebak fase tanam dari 400 titik yang sudah dicek petugas.",
+  "rencana": "Kita bandingkan dua mesin: yang hanya melihat foto hari ini dan yang juga melihat foto bulan lalu. Selisihnya menunjukkan betapa berharganya satu informasi tambahan.",
+  "sederhana": "Citra sungguhan punya belasan pita warna, awan, dan petak yang bentuknya tidak rapi. Di sini petaknya kotak dan hanya ada dua pita warna.",
+  "alat": [
+   [
+    "scikit-learn",
+    "kNN dan validasi silang"
+   ],
+   [
+    "numpy",
+    "membuat citra dan NDVI"
+   ],
+   [
+    "matplotlib",
+    "menggambar peta"
+   ]
+  ],
+  "data": "Citra 100 × 100 piksel berisi 100 petak sawah, dipotret dua kali. Setiap fase punya pantulan merah dan inframerah khas, ditambah gangguan acak.",
+  "data_singkat": "citra 100 × 100 piksel simulasi yang dipotret dua kali",
+  "ringkas": "Hitung NDVI, pilih k terbaik dengan validasi silang, lalu gambar peta fase sawah.",
+  "alur": [
+   "merah + inframerah",
+   "NDVI",
+   "400 contoh",
+   "kNN",
+   "peta fase"
+  ],
+  "asumsi": [
+   [
+    "Pantulan tiap fase dibuat khas.",
+    "Di lapangan batas antarfase lebih kabur."
+   ],
+   [
+    "Tidak ada awan.",
+    "Semua piksel terlihat di kedua foto."
+   ],
+   [
+    "400 titik dipilih acak.",
+    "Petugas sungguhan cenderung mendatangi sawah di dekat jalan."
+   ],
+   [
+    "Selisih fotonya sebulan.",
+    "Cukup untuk melihat padi menguning."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat sawah dan potret dua kali",
+    "isi": "<p>Setiap petak mendapat satu fase acak. Tabel <code>SEKARANG</code> dan <code>LALU</code> berisi pantulan merah dan inframerah untuk setiap fase, lalu ditambah gangguan supaya tiap piksel sedikit berbeda.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Jumlah piksel tiap fase cukup seimbang, antara 2.200 dan 2.900.</p>",
+    "keluaran": "Piksel per fase: {'baru tanam': 2900, 'tumbuh': 2200, 'hijau penuh': 2500, 'siap panen': 2400}"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung NDVI setiap piksel",
+    "isi": "<p>Rumusnya satu baris dan langsung berlaku untuk 10.000 piksel sekaligus.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Lihat kolom kanan: baru tanam 0,27 dan siap panen 0,31. Hampir sama. Sekarang lihat kolom kiri: 0,10 dan 0,80. Di sanalah bedanya.</p>",
+    "keluaran": "Fase         | NDVI sebulan lalu | NDVI hari ini\nbaru tanam   |              0.10 |          0.27\ntumbuh       |              0.28 |          0.57\nhijau penuh  |              0.69 |          0.83\nsiap panen   |              0.80 |          0.31"
+   },
+   {
+    "tag": "ml",
+    "judul": "Pilih banyaknya tetangga",
+    "isi": "<p>Dari 400 piksel yang sudah dicek, kita uji beberapa nilai k dengan validasi silang: sebagian dipakai belajar, sebagian untuk menguji, lalu bergantian.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Nilai k antara 5 dan 45 hampir sama baiknya. Pada k = 151 ketepatannya turun ke 92,5% karena tetangga yang tidak mirip ikut bersuara. Kita pakai 15.</p>",
+    "keluaran": "  k | ketepatan (validasi silang)\n  1 | 97.2%\n  5 | 98.3%\n 15 | 98.5%\n 45 | 98.5%\n151 | 92.5%\nk terbaik: 15"
+   },
+   {
+    "tag": "ml",
+    "judul": "Gambar peta seluruh sawah",
+    "isi": "<p>Dua model dilatih dengan contoh yang sama, dengan ciri yang berbeda. Keduanya diuji di 9.600 piksel yang belum pernah dicek.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dengan foto hari ini saja, 69,8% benar dan 63% sawah siap panen disangka baru tanam. Setelah ditambah foto bulan lalu, <b>98,4%</b> benar.</p>",
+    "keluaran": "NDVI hari ini saja         : 69.8% piksel benar\n   piksel siap panen yang ditebak baru tanam: 63%\nNDVI hari ini + bulan lalu : 98.4% piksel benar"
+   }
+  ],
+  "hasil": "<p>Tiga gambar dari kiri ke kanan: NDVI hari ini, peta tebakan, dan keadaan asli.</p>\n<ul><li><b>Di gambar kiri</b>, petak baru tanam dan siap panen sama-sama terang. Matamu pun tidak bisa membedakannya.</li><li><b>Gambar tengah dan kanan hampir sama.</b> Hanya ada beberapa bintik salah tebak, kebanyakan karena gangguan acak.</li></ul>\n<p>Mesinnya sederhana. Yang membuatnya berhasil adalah memilih ciri yang tepat.</p>",
+  "file": "statville_35_sawah.py",
+  "keluaran_penuh": "Piksel per fase: {'baru tanam': 2900, 'tumbuh': 2200, 'hijau penuh': 2500, 'siap panen': 2400}\n\nFase         | NDVI sebulan lalu | NDVI hari ini\nbaru tanam   |              0.10 |          0.27\ntumbuh       |              0.28 |          0.57\nhijau penuh  |              0.69 |          0.83\nsiap panen   |              0.80 |          0.31\n\n  k | ketepatan (validasi silang)\n  1 | 97.2%\n  5 | 98.3%\n 15 | 98.5%\n 45 | 98.5%\n151 | 92.5%\nk terbaik: 15\nNDVI hari ini saja         : 69.8% piksel benar\n   piksel siap panen yang ditebak baru tanam: 63%\nNDVI hari ini + bulan lalu : 98.4% piksel benar",
+  "waktu": "1,6",
+  "grafik": "grafik/grafik_35.png"
+ }
+}

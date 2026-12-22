@@ -1,0 +1,334 @@
+{
+ "template": "standar",
+ "no": 44,
+ "judul": "Bagaimana tombol \"auto enhance\" mencerahkan foto gelap?",
+ "bidang": "Fotografi digital",
+ "konsep": "Histogram dan distribusi kumulatif",
+ "title": "Bagaimana tombol \"auto enhance\" mencerahkan foto gelap?",
+ "desc": "Kenapa menaikkan kecerahan saja membuat foto pucat, sedangkan auto enhance tidak? Dijelaskan dengan histogram dan distribusi kumulatif.",
+ "sumber": "Gonzalez, R. C., &amp; Woods, R. E. Digital Image Processing, bab histogram processing. Pizer, S. M., dkk. (1987). Adaptive histogram equalization and its variations. Foto di halaman ini dibuat dengan kode. Aplikasi foto memakai gabungan banyak cara yang tidak dipublikasikan; equalization adalah gagasan dasarnya.",
+ "kerja": {
+  "hook": {
+   "h1": "Foto wisudamu gelap. <span class=\"hl\">Satu ketukan, wajahnya kembali</span>.",
+   "cerita": "<p>Kamu berfoto di depan jendela. Hasilnya: langit di belakang terang benderang, wajahmu hampir hitam. Kamu geser tombol kecerahan. Wajahnya memang lebih terang, tapi seluruh foto menjadi pucat seperti tertutup kabut.</p>\n<p>Lalu kamu tekan \"auto\". Dalam sekejap wajahmu terlihat, bayangan matanya ada, dan jendelanya tidak rusak. Apa yang dilakukan tombol itu, yang tidak bisa dilakukan penggeser kecerahan?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"40\" y=\"90\" width=\"210\" height=\"220\" rx=\"14\"/><rect x=\"310\" y=\"90\" width=\"210\" height=\"220\" rx=\"14\"/></g><g class=\"ink thin\"><rect x=\"165\" y=\"110\" width=\"68\" height=\"78\"/><path style=\"fill:none\" d=\"M55 300 q50 -90 110 0\" /><circle cx=\"110\" cy=\"195\" r=\"32\" fill=\"#8b8b8b\" fill-opacity=\".55\"/><rect x=\"435\" y=\"110\" width=\"68\" height=\"78\"/><path style=\"fill:none\" d=\"M325 300 q50 -90 110 0\"/><circle cx=\"380\" cy=\"195\" r=\"32\"/><circle cx=\"370\" cy=\"190\" r=\"3\"/><circle cx=\"391\" cy=\"190\" r=\"3\"/><path style=\"fill:none\" d=\"M370 208 q10 8 21 0\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M262 200 h36 M286 190 l12 10 l-12 10\"/></g><text x=\"145\" y=\"350\" class=\"hand\" text-anchor=\"middle\">sebelum</text><text x=\"415\" y=\"350\" class=\"hand acc-t\" text-anchor=\"middle\">auto</text>",
+   "hero_alt": "Sketsa: foto orang yang gelap di depan jendela berubah menjadi foto dengan wajah yang terlihat jelas",
+   "stats": [
+    [
+     "256",
+     "Tingkat kecerahan di foto biasa, dari 0 (hitam) sampai 255 (putih).",
+     "Foto digital 8 bit"
+    ],
+    [
+     "85%",
+     "Porsi piksel yang berdesakan di seperempat paling gelap pada foto contoh.",
+     "Simulasi StatVille"
+    ],
+    [
+     "14 → 98",
+     "Beda kecerahan wajah dan mata, sebelum dan sesudah equalization.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apa yang salah dengan foto gelap?",
+   "lead": "Masalahnya bukan hanya kurang cahaya. Detailnya sebenarnya ada, tapi berdesakan di tempat sempit.",
+   "isi": "<h3>Foto adalah kumpulan angka</h3>\n<p>Perbesar sebuah foto sampai terlihat kotak-kotak. Setiap kotak kecil, atau <b>piksel</b>, hanyalah satu angka: 0 untuk hitam, 255 untuk putih, dan sisanya abu-abu. Foto berwarna punya tiga angka, tapi gagasannya sama.</p>\n<p>Di foto contoh, matamu bernilai 30 dan wajahmu 44. Bedanya hanya 14 dari 255. Bagi mata manusia keduanya sama-sama gelap. Detailnya tidak hilang, hanya <b>terlalu dekat untuk dibedakan</b>.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa menambah terang tidak cukup?",
+     "t1"
+    ],
+    [
+     "Bagaimana cara melihat angka yang berdesakan?",
+     "t2"
+    ],
+    [
+     "Bagaimana meregangkannya?",
+     "t3"
+    ],
+    [
+     "Kenapa kadang hasilnya aneh?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Penonton yang berdesakan di satu tribun",
+   "lead": "Bayangkan stadion dengan 256 baris kursi. Setiap piksel adalah satu penonton.",
+   "langkah": [
+    {
+     "judul": "Menggeser semua orang tidak membantu",
+     "label": "Kecerahan biasa",
+     "isi": "<p>Hampir semua penonton berdesakan di baris 10 sampai 50. Kalau kita menyuruh semuanya maju 90 baris, mereka pindah ke baris 100 sampai 140. Tetap berdesakan.</p>\n<p>Yang tadinya sudah di baris 215 mentok di dinding belakang dan menumpuk di baris 255. Itulah jendela yang menjadi putih polos. Menambah terang <b>menggeser</b> semua orang, tanpa memberi jarak.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Hitung penonton tiap baris",
+     "label": "Melihat isinya",
+     "isi": "<p>Sebelum memindahkan orang, hitung dulu. Berapa yang duduk di baris 0, baris 1, baris 2, dan seterusnya. Gambar jumlahnya sebagai batang.</p>\n<p>Grafik inilah yang muncul di kamera sebagai gunung-gunungan kecil. Foto gelap punya gunung tinggi di kiri dan padang kosong di tengah. Padang kosong itu adalah ruang yang tidak terpakai.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Bagi kursi sesuai urutan",
+     "label": "Meregangkan",
+     "isi": "<p>Sekarang aturannya: suruh semua orang berdiri dari yang paling depan ke paling belakang, lalu bagikan kursi <b>secara merata</b>.</p>\n<p>Kalau 52% penonton ada di depanmu, kamu duduk di posisi 52% dari stadion. Itu baris ke-134. Kalau 85% ada di depanmu, kamu duduk di baris 216.</p>\n<p>Baris yang tadinya penuh sesak menyebar lebar. Baris yang kosong menyempit. Urutannya tidak berubah: yang lebih gelap tetap lebih gelap.</p>",
+     "tanya": [
+      "bagaimana ini bisa memunculkan detail?",
+      "Mata dan wajahmu tadinya hanya terpaut 14 baris. Karena di antara mereka banyak sekali penonton, setelah dibagi rata jaraknya menjadi 98 baris. Sekarang matamu terlihat."
+     ]
+    },
+    {
+     "judul": "Terlalu rata juga tidak enak",
+     "label": "Batasnya",
+     "isi": "<p>Aturan ini bekerja tanpa tahu isi fotonya. Di dinding polos, perbedaan kecil yang hanya bintik kamera juga ikut diregangkan, sehingga muncul bintik kasar. Foto malam yang memang seharusnya gelap bisa berubah seperti siang.</p>\n<p>Karena itu aplikasi biasanya hanya memakai sebagian hasilnya, mengerjakannya per bagian foto, dan mengenali wajah lebih dulu.</p>",
+     "tanya": [
+      "jadi detailnya ditambahkan oleh AI?",
+      "Dengan cara di halaman ini tidak ada yang ditambahkan. Semua detail memang sudah terekam. Sebagian aplikasi modern memang memakai AI, dan itu cerita lain."
+     ]
+    }
+   ],
+   "perlu": "<p>Tidak ada satu angka kecerahan yang cocok untuk semua foto. Dengan melihat sebaran pikselnya lebih dulu, tombol auto bisa menyesuaikan diri: foto gelap diperlakukan berbeda dari foto yang terlalu terang, tanpa kamu harus menggeser apa pun.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Grafik penonton tiap baris bernama histogram. Aturan membagi kursi memakai distribusi kumulatif.",
+   "istilah": [
+    [
+     "Satu titik di foto",
+     "piksel",
+     "–"
+    ],
+    [
+     "Tingkat kecerahan",
+     "intensitas",
+     "v (0–255)"
+    ],
+    [
+     "Jumlah piksel di tiap tingkat",
+     "histogram",
+     "h(v)"
+    ],
+    [
+     "Porsi yang sama gelap atau lebih gelap",
+     "distribusi kumulatif",
+     "F(v)"
+    ],
+    [
+     "Membagi kursi secara merata",
+     "histogram equalization",
+     "–"
+    ],
+    [
+     "Beda terang antarbagian",
+     "kontras",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Kurva kumulatif sebagai penerjemah",
+     "html": "<svg viewBox=\"0 0 640 260\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M80 210 H560 M80 210 V30\"/><rect x=\"100\" y=\"120\" width=\"16\" height=\"90\" class=\"fillsoft\"/><rect x=\"118\" y=\"70\" width=\"16\" height=\"140\"/><rect x=\"136\" y=\"95\" width=\"16\" height=\"115\"/><rect x=\"154\" y=\"150\" width=\"16\" height=\"60\"/><rect x=\"470\" y=\"165\" width=\"16\" height=\"45\"/><path style=\"fill:none\" d=\"M144 210 V108 H80\" stroke-dasharray=\"5 5\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M80 208 C 105 205 118 170 134 125 S 160 62 185 58 L468 57 Q 485 42 500 40 H560\"/></g><text x=\"144\" y=\"235\" class=\"hand sm\" text-anchor=\"middle\">nilai lama</text><text x=\"72\" y=\"112\" class=\"hand sm\" text-anchor=\"end\">baru</text><text x=\"330\" y=\"45\" class=\"hand acc-t\" text-anchor=\"middle\">curam = diregangkan</text><text x=\"560\" y=\"235\" class=\"hand sm\" text-anchor=\"end\">255</text></svg>",
+     "ket": "Di tempat pikselnya ramai, kurvanya curam, dan perbedaan kecil menjadi besar."
+    }
+   ],
+   "rumus": [
+    [
+     "Distribusi kumulatif",
+     "\\[ F(v) = \\frac{\\text{banyak piksel dengan nilai} \\le v}{\\text{banyak semua piksel}} \\]",
+     "<p>Di foto contoh, F(32) = 52%. Artinya separuh lebih foto nilainya 32 atau lebih gelap.</p>"
+    ],
+    [
+     "Kecerahan yang baru",
+     "\\[ v_{\\text{baru}} = 255 \\times F(v) \\]",
+     "<p>Tinggal dikalikan 255. Nilai 32 menjadi sekitar <b>134</b>, nilai 48 menjadi 216, dan nilai 220 menjadi 222. Bagian yang ramai menyebar, jendela hampir tidak berubah.</p>"
+    ],
+    [
+     "Kekuatan tombolnya",
+     "\\[ v_{\\text{akhir}} = (1-s)\\,v + s\\,v_{\\text{baru}} \\]",
+     "<p>Supaya tidak berlebihan, campurkan dengan foto asli. Dengan s = 50%, nilai 32 menjadi 0,5 × 32 + 0,5 × 134 = <b>83</b>.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Detailnya memang terekam.",
+     "Kalau bagian itu benar-benar 0 semua, tidak ada yang bisa diregangkan."
+    ],
+    [
+     "Semua piksel dianggap sama penting.",
+     "Dinding yang luas bisa menguasai pembagian, sementara wajah yang kecil hanya ikut."
+    ],
+    [
+     "Bintik dianggap detail.",
+     "Gangguan kamera di bagian gelap ikut terlihat."
+    ],
+    [
+     "Satu aturan untuk seluruh foto.",
+     "Cara yang lebih halus mengerjakan tiap bagian foto secara terpisah."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Tekan tombol auto-mu sendiri",
+   "lead": "Kiri foto asli, kanan hasilnya. Atur seberapa gelap fotonya dan seberapa kuat perbaikannya.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"350\" aria-label=\"Foto sebelum dan sesudah beserta histogramnya\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Seberapa gelap fotonya <output id=\"gO\"></output><input type=\"range\" id=\"g\" min=\"0\" max=\"90\" value=\"75\" step=\"5\"></label><label>Kekuatan auto enhance <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"0\" max=\"100\" value=\"100\" step=\"5\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Buat kekuatan 0%, lalu naikkan ke 50%, lalu 100%.",
+     "Apakah 100% selalu paling enak dilihat?",
+     "<p>Rata-rata kecerahannya naik dari 52 ke 92, lalu ke 132. Bagi banyak orang, 50% terlihat lebih alami.</p>\n<p><b>Artinya:</b> kontras paling tinggi belum tentu paling enak. Karena itu aplikasi menahan diri.</p>"
+    ],
+    [
+     "Di kekuatan 100%, perhatikan angka beda wajah dan mata.",
+     "Fotonya diterangkan. Apakah beda wajah dan mata hanya ikut bergeser?",
+     "<p>Bukan bergeser, tapi melebar, dari 13 menjadi 89.</p>\n<p><b>Artinya:</b> inilah yang membedakan auto enhance dengan penggeser kecerahan. Yang ditambah adalah jarak, bukan hanya terang.</p>"
+    ],
+    [
+     "Naikkan kegelapan foto ke 90.",
+     "Wajah dan mata kini hanya terpaut 6. Masih bisa diselamatkan?",
+     "<p>Masih. Bedanya kembali menjadi 86. Tapi bintik-bintiknya juga semakin terlihat.</p>\n<p><b>Artinya:</b> meregangkan sesuatu yang sempit juga meregangkan kotorannya. Foto yang cukup cahaya tetap lebih baik.</p>"
+    ],
+    [
+     "Buat fotonya tidak gelap sama sekali (0).",
+     "Foto yang sudah bagus, apakah akan dibiarkan?",
+     "<p>Tidak. Kecerahannya berubah dari 109 ke 129 dan kontrasnya ikut naik.</p>\n<p><b>Artinya:</b> aturan ini tidak tahu kapan harus berhenti. Tombol auto yang baik perlu memeriksa dulu apakah fotonya memang butuh ditolong.</p>"
+    ]
+   ],
+   "refleksi": "<p>Jadi tombol auto tidak menambah cahaya ke fotomu. Ia melihat angka-angka yang berdesakan, lalu memberi mereka ruang. Wajahmu dan bayangan matamu sudah ada di sana sejak tombol kamera ditekan.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Foto adalah angka 0 sampai 255",
+     "Foto gelap berarti kebanyakan angkanya berdesakan di dekat 0."
+    ],
+    [
+     "Menggeser tidak sama dengan meregangkan",
+     "Menambah terang memindahkan semuanya tanpa menambah jarak."
+    ],
+    [
+     "Kumulatif membagi ruang secara adil",
+     "Nilai baru ditentukan oleh berapa banyak piksel yang lebih gelap."
+    ],
+    [
+     "Tanpa rem, bintik ikut terlihat",
+     "Karena itu hasilnya dicampur dengan foto asli."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🩻 Foto rontgen",
+     "Memperjelas jaringan yang tipis bedanya."
+    ],
+    [
+     "🛰️ Citra satelit",
+     "Memunculkan bentuk lahan di bawah kabut."
+    ],
+    [
+     "🌌 Astronomi",
+     "Melihat galaksi yang samar."
+    ],
+    [
+     "🏫 Nilai kurva",
+     "Mengubah nilai ujian menjadi peringkat persentil."
+    ],
+    [
+     "🎵 Audio",
+     "Merapatkan jarak suara pelan dan keras."
+    ],
+    [
+     "📄 Pindai dokumen",
+     "Memisahkan tulisan pudar dari kertasnya."
+    ]
+   ],
+   "lakukan_judul": "Foto lebih baik tanpa menunggu tombol auto",
+   "lakukan": [
+    "Ketuk wajah di layar sebelum memotret, supaya kamera mengatur cahaya untuk wajahmu.",
+    "Balik badan: biarkan jendela menerangi wajah, bukan punggung.",
+    "Buka histogram di aplikasi kamera. Kalau semuanya menempel di kiri, tambah cahayanya.",
+    "Setelah menekan auto, turunkan kekuatannya sedikit. Biasanya lebih alami."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Buat tombol <span class=\"hl\">auto enhance</span> sendiri",
+  "sub": "Kita buat foto orang yang gelap di depan jendela, menghitung histogramnya, lalu mencerahkannya hanya dengan beberapa baris NumPy.",
+  "rencana": "Setelah itu kita bandingkan dengan cara yang lebih malas, yaitu menambah 90 ke semua piksel, supaya terlihat apa bedanya.",
+  "sederhana": "Aplikasi foto bekerja per bagian, mengatur warna, dan mengenali wajah. Kita memakai satu aturan untuk satu foto hitam putih.",
+  "alat": [
+   [
+    "numpy",
+    "histogram dan distribusi kumulatif"
+   ],
+   [
+    "matplotlib",
+    "menampilkan foto dan histogramnya"
+   ]
+  ],
+  "data": "Satu foto hitam putih 200 × 300 piksel yang digambar dengan kode: dinding gelap, jendela terang, dan seseorang dengan wajah dan mata.",
+  "data_singkat": "satu foto buatan: orang gelap di depan jendela terang",
+  "ringkas": "Hitung histogram foto gelap, ratakan dengan distribusi kumulatif, lalu bandingkan dengan sekadar menambah terang.",
+  "alur": [
+   "foto gelap",
+   "histogram",
+   "kumulatif",
+   "terjemahkan nilai",
+   "bandingkan"
+  ],
+  "asumsi": [
+   [
+    "Foto hitam putih.",
+    "Untuk foto berwarna, biasanya hanya terangnya yang diolah."
+   ],
+   [
+    "Bintik kameranya kecil.",
+    "Simpangan bakunya 3."
+   ],
+   [
+    "Satu aturan untuk seluruh foto.",
+    "Tidak dibagi per bagian."
+   ],
+   [
+    "Kekuatan penuh.",
+    "Belum dicampur dengan foto asli."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat foto gelap",
+    "isi": "<p>Setiap bagian diberi nilai: dinding sekitar 22, badan 34, wajah 44, mata 30, dan jendela 215. Lalu ditambah bintik halus.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-ratanya hanya 59, dan 85% pikselnya lebih gelap dari 64. Semua hal penting berdesakan di sana.</p>",
+    "keluaran": "Rata-rata kecerahan: 59 dari 255\nPiksel yang lebih gelap dari 64: 85%"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung histogram dan kumulatifnya",
+    "isi": "<p><code>bincount</code> menghitung jumlah tiap nilai, lalu <code>cumsum</code> menjumlahkannya pelan-pelan dari gelap ke terang.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dari nilai 16 ke 48 porsinya melompat dari 9% ke 85%. Dari 48 ke 200 tidak bertambah. Itulah padang kosong yang tidak terpakai.</p>",
+    "keluaran": "Nilai piksel | porsi piksel yang nilainya segitu atau lebih gelap\n          16 | 9%\n          32 | 52%\n          48 | 85%\n          64 | 85%\n         200 | 85%"
+   },
+   {
+    "tag": "s",
+    "judul": "Jadikan porsi itu kecerahan baru",
+    "isi": "<p><code>peta</code> adalah tabel terjemahan 256 baris. <code>peta[foto]</code> menerjemahkan semua piksel sekaligus.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Nilai 16, 32, dan 48 yang berdekatan menjadi 23, 134, dan 216. Sedangkan 220 hanya menjadi 222, sehingga jendelanya aman.</p>",
+    "keluaran": "Lama -> baru: 16 -> 23, 32 -> 134, 48 -> 216, 64 -> 217, 220 -> 222"
+   },
+   {
+    "tag": "s",
+    "judul": "Bandingkan dengan menambah terang",
+    "isi": "<p>Tambahkan 90 ke semua piksel, lalu ukur kontras wajah dan berapa piksel yang menjadi putih polos.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Menambah 90 membuat rata-ratanya setara, tapi beda wajah dan mata tetap 14 dan 15% foto menjadi putih polos. Equalization melebarkannya menjadi 98.</p>",
+    "keluaran": "Versi          | rata-rata | beda wajah dan mata | piksel jadi putih polos\nasli           |        59 |                  14 | 0%\nditambah 90    |       139 |                  14 | 15%\nequalization   |       131 |                  98 | 0%"
+   }
+  ],
+  "hasil": "<p>Baris atas adalah fotonya, baris bawah histogramnya.</p>\n<ul><li><b>Asli:</b> satu gunung di kiri, satu tiang kecil di kanan untuk jendela.</li><li><b>Ditambah 90:</b> gunung yang sama, hanya pindah ke tengah. Fotonya pucat, dan tiang jendelanya menempel di ujung.</li><li><b>Equalization:</b> gunungnya terurai memenuhi ruang. Wajah dan matanya terlihat, tapi bintik di dinding juga ikut terlihat.</li></ul>\n<p>Bintik itu adalah harga yang harus dibayar, dan alasan kenapa aplikasi jarang memakainya dengan kekuatan penuh.</p>",
+  "file": "statville_44_autoenhance.py",
+  "keluaran_penuh": "Rata-rata kecerahan: 59 dari 255\nPiksel yang lebih gelap dari 64: 85%\n\nNilai piksel | porsi piksel yang nilainya segitu atau lebih gelap\n          16 | 9%\n          32 | 52%\n          48 | 85%\n          64 | 85%\n         200 | 85%\n\nLama -> baru: 16 -> 23, 32 -> 134, 48 -> 216, 64 -> 217, 220 -> 222\n\nVersi          | rata-rata | beda wajah dan mata | piksel jadi putih polos\nasli           |        59 |                  14 | 0%\nditambah 90    |       139 |                  14 | 15%\nequalization   |       131 |                  98 | 0%",
+  "waktu": "1,0",
+  "grafik": "grafik/grafik_44.png"
+ }
+}

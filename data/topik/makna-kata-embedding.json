@@ -1,0 +1,337 @@
+{
+ "template": "standar",
+ "no": 32,
+ "judul": "Bagaimana Google Translate tahu \"bisa\" artinya racun ular atau mampu?",
+ "bidang": "Linguistik (semantik)",
+ "konsep": "Word embedding: makna dari kata tetangga",
+ "title": "Bagaimana Google Translate tahu \"bisa\" artinya racun ular atau mampu?",
+ "desc": "Satu kata bisa punya dua arti. Bagaimana mesin memilih yang benar? Dijelaskan dengan peta makna, kata tetangga, dan word embedding.",
+ "sumber": "Firth, J. R. (1957). A synopsis of linguistic theory 1930–1955. Mikolov, T., dkk. (2013). Efficient estimation of word representations in vector space. Vaswani, A., dkk. (2017). Attention is all you need. Contoh kalimat dan angka di halaman ini adalah simulasi; sistem terjemahan sungguhan jauh lebih besar dan rinciannya tidak dipublikasikan seluruhnya.",
+ "kerja": {
+  "hook": {
+   "h1": "\"Bisa ular itu <span class=\"hl\">bisa</span> mematikan.\"",
+   "cerita": "<p>Baca kalimat itu sekali lagi. Ada dua kata \"bisa\", tulisannya sama persis, tapi kamu langsung tahu yang pertama berarti racun dan yang kedua berarti mampu. Kamu bahkan tidak sadar sedang memilih.</p>\n<p>Sekarang coba ketik kalimat itu ke aplikasi penerjemah. Hasilnya kurang lebih: <i>\"The snake's venom can be deadly.\"</i> Benar dua-duanya. Dari mana mesin tahu, padahal ia tidak pernah melihat ular?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"200\" y=\"170\" width=\"160\" height=\"70\" rx=\"16\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M200 195 L110 110 M360 195 L450 110\"/><path style=\"fill:none\" d=\"M60 80 q20 -30 40 0 t40 0 q14 -14 20 2\"/><path style=\"fill:none\" d=\"M430 90 a12 12 0 1 1 24 0 a12 12 0 1 1 -24 0 M442 102 v34 M442 112 l-20 14 M442 112 l22 -12 M442 136 l-14 26 M442 136 l18 22\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M280 240 V320\"/><path style=\"fill:none\" d=\"M270 310 l10 12 l10 -12\"/></g><text x=\"280\" y=\"214\" class=\"hand\" text-anchor=\"middle\">bisa</text><text x=\"105\" y=\"60\" class=\"hand sm\" text-anchor=\"middle\">racun?</text><text x=\"450\" y=\"60\" class=\"hand sm\" text-anchor=\"middle\">mampu?</text><text x=\"280\" y=\"350\" class=\"hand sm acc-t\" text-anchor=\"middle\">lihat kata di sekitarnya</text>",
+   "hero_alt": "Sketsa: kata bisa di tengah, bercabang ke gambar ular dan gambar orang",
+   "stats": [
+    [
+     "1957",
+     "Tahun ahli bahasa J. R. Firth menulis bahwa sebuah kata dikenali dari kata-kata yang menemaninya.",
+     "Firth, 1957"
+    ],
+    [
+     "2013",
+     "Tahun word2vec dipublikasikan: cara cepat mengubah kata menjadi deretan angka dari miliaran kata teks.",
+     "Mikolov dkk., 2013"
+    ],
+    [
+     "5 dari 6",
+     "Kalimat berisi \"bisa\" yang ditebak benar oleh model kecil di bagian 2. Satu yang salah kita bedah juga.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana mesin memilih arti, kalau tulisannya sama persis?",
+   "lead": "Bagi komputer, \"bisa\" hanyalah empat huruf. Tidak ada tanda yang membedakan keduanya. Jadi petunjuknya harus datang dari tempat lain.",
+   "isi": "<h3>Kamu juga melakukannya</h3>\n<p>Coba tebak kata yang hilang: \"Ibu menuang ___ panas ke cangkir.\" Kamu menjawab teh atau kopi, bukan sepatu. Kata \"menuang\", \"panas\", dan \"cangkir\" sudah memberi tahu kira-kira apa isinya.</p>\n<p>Sekarang bayangkan sebuah kata asing: \"Kakek minum <b>tolapu</b> panas setiap pagi.\" Kamu belum pernah mendengarnya, tapi sudah punya bayangan bahwa itu minuman. Kamu belajar makna <b>dari tetangganya</b>. Mesin memakai trik yang sama, hanya saja ia membaca jauh lebih banyak kalimat.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana mesin bisa tahu dua kata mirip artinya?",
+     "t1"
+    ],
+    [
+     "Bagaimana makna diubah menjadi angka?",
+     "t2"
+    ],
+    [
+     "Bagaimana ia memilih arti \"bisa\"?",
+     "t3"
+    ],
+    [
+     "Kapan cara ini salah tebak?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Kenali kata dari teman-temannya",
+   "lead": "Pepatah lama bilang, kamu bisa mengenal seseorang dari teman-temannya. Kata pun begitu.",
+   "langkah": [
+    {
+     "judul": "Catat siapa bertetangga dengan siapa",
+     "label": "Mengumpulkan petunjuk",
+     "isi": "<p>Ambil ribuan kalimat. Untuk setiap kata, catat kata apa saja yang sering muncul di dekatnya.</p>\n<ul><li><b>racun</b> sering bersama: ular, kobra, mematikan, gigitan</li><li><b>mampu</b> sering bersama: berenang, membaca, sendiri, besok</li><li><b>dapat</b> sering bersama: berenang, membaca, sendiri, besok</li></ul>\n<p>Lihat daftar \"mampu\" dan \"dapat\". Hampir sama. Tanpa membuka kamus, kita bisa menebak keduanya berarti mirip.</p>",
+     "tanya": [
+      "bagaimana dengan kata seperti \"yang\" dan \"di\" yang ada di mana-mana?",
+      "Kata seperti itu bertetangga dengan semua kata, jadi tidak memberi petunjuk. Mesin mengurangi bobotnya: yang dihitung hanya kata yang muncul bersama <b>lebih sering daripada kebetulan</b>."
+     ]
+    },
+    {
+     "judul": "Letakkan setiap kata di sebuah peta",
+     "label": "Makna jadi letak",
+     "isi": "<p>Sekarang gambar peta. Kata yang teman-temannya mirip diletakkan berdekatan. Kata yang teman-temannya berbeda diletakkan berjauhan.</p>\n<p>Di satu sudut terkumpul racun, kobra, dan gigitan. Di sudut lain terkumpul mampu, dapat, dan berenang. Tidak ada yang memberi tahu mesin bahwa ini \"sudut ular\" dan itu \"sudut kemampuan\". Kelompoknya muncul sendiri dari kebiasaan kata.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Cari letak \"bisa\" di kalimat ini",
+     "label": "Memilih arti",
+     "isi": "<p>Sekarang kalimat baru: \"<b>dokter mengobati korban</b> bisa <b>kobra</b>\". Tutup kata \"bisa\", lalu lihat letak kata-kata di sekitarnya: dokter, mengobati, korban, kobra. Ambil titik tengahnya.</p>\n<p>Titik tengah itu jatuh di dekat sudut ular. Jadi \"bisa\" di sini paling mungkin berarti <b>racun</b>.</p>\n<p>Untuk \"<b>adik</b> bisa <b>berenang sendiri</b>\", titik tengahnya jatuh di sudut kemampuan. Jadi artinya <b>mampu</b>. Katanya sama, tapi letaknya berpindah mengikuti kalimat.</p>",
+     "tanya": [
+      "jadi mesin mengerti artinya?",
+      "Tidak dengan cara kita. Ia tidak tahu rasanya takut pada ular. Ia hanya tahu bahwa kata ini biasa muncul di lingkungan yang seperti itu, dan untuk memilih terjemahan, pengetahuan itu sering sudah cukup."
+     ]
+    },
+    {
+     "judul": "Bagaimana kalau tetangganya menyesatkan?",
+     "label": "Batas kemampuannya",
+     "isi": "<p>Coba kalimat ini: \"<b>dokter</b> bisa <b>mengobati gigitan ular</b>\". Artinya jelas mampu. Tapi semua kata di sekitarnya berasal dari sudut ular, jadi titik tengahnya jatuh di sana dan mesin menjawab racun. <b>Salah.</b></p>\n<p>Masalahnya, merata-rata kata berarti melupakan <b>urutan</b>. Padahal \"bisa\" di sini berada tepat sebelum kata kerja, tanda kuat bahwa artinya mampu.</p>",
+     "tanya": [
+      "lalu bagaimana aplikasi penerjemah sungguhan mengatasinya?",
+      "Model modern (transformer) tidak merata-rata semua kata dengan bobot sama. Ia belajar kata mana yang perlu diperhatikan dan memakai urutannya. Tapi ide dasarnya tetap: makna sebuah kata ditentukan oleh kata lain di sekitarnya."
+     ]
+    }
+   ],
+   "perlu": "<p>Menulis aturan satu per satu, misalnya \"kalau ada kata ular, maka bisa berarti racun\", tidak akan pernah selesai. Ada puluhan ribu kata dan kalimat yang tak terhitung. Dengan mengubah kata menjadi letak di peta, mesin belajar sendiri dari contoh, dan bisa menangani kalimat yang belum pernah ia lihat.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Peta makna tadi bernama ruang vektor, dan letak setiap kata disebut embedding.",
+   "istilah": [
+    [
+     "Letak kata di peta makna",
+     "word embedding (vektor kata)",
+     "v"
+    ],
+    [
+     "Tabel siapa bertetangga dengan siapa",
+     "matriks kemunculan bersama",
+     "C"
+    ],
+    [
+     "Lebih sering dari kebetulan",
+     "pointwise mutual information",
+     "PMI"
+    ],
+    [
+     "Meringkas tabel besar jadi beberapa angka",
+     "dekomposisi nilai singular",
+     "SVD"
+    ],
+    [
+     "Titik tengah kata di sekitarnya",
+     "vektor konteks",
+     "c"
+    ],
+    [
+     "Seberapa searah dua kata",
+     "kemiripan kosinus",
+     "cos θ"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dua sudut makna, satu kata yang berpindah",
+     "html": "<svg viewBox=\"0 0 640 260\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 230 H590 M60 230 V20\"/><circle cx=\"470\" cy=\"190\" r=\"5\"/><circle cx=\"520\" cy=\"205\" r=\"5\"/><circle cx=\"500\" cy=\"170\" r=\"5\"/><circle cx=\"120\" cy=\"60\" r=\"5\"/><circle cx=\"160\" cy=\"45\" r=\"5\"/><circle cx=\"105\" cy=\"95\" r=\"5\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M60 230 L440 178\"/><path style=\"fill:none\" d=\"M60 230 L140 78\"/></g><text x=\"530\" y=\"200\" class=\"hand sm\">kobra</text><text x=\"508\" y=\"162\" class=\"hand sm\">gigitan</text><text x=\"420\" y=\"215\" class=\"hand sm\">racun</text><text x=\"170\" y=\"42\" class=\"hand sm\">berenang</text><text x=\"68\" y=\"54\" class=\"hand sm\">dapat</text><text x=\"66\" y=\"115\" class=\"hand sm\">mampu</text><text x=\"300\" y=\"180\" class=\"hand sm acc-t\">bisa (kalimat ular)</text><text x=\"150\" y=\"110\" class=\"hand sm acc-t\">bisa (kalimat adik)</text></svg>",
+     "ket": "Panah biru adalah vektor konteks. Arahnya berubah mengikuti kata-kata di kalimat."
+    }
+   ],
+   "rumus": [
+    [
+     "Hanya hitung yang lebih sering dari kebetulan",
+     "\\[ \\text{PMI}(a,b) = \\log \\frac{P(a,b)}{P(a)\\,P(b)} \\]",
+     "<p>Kalau dua kata muncul bersama persis sesering kebetulan, pecahannya 1 dan PMI-nya 0. Kalau \"racun\" dan \"kobra\" bertemu 8 kali lebih sering dari kebetulan, PMI-nya log 8 ≈ 2,1. Makin besar, makin khas pasangannya.</p>"
+    ],
+    [
+     "Seberapa searah dua kata",
+     "\\[ \\cos\\theta = \\frac{\\mathbf{a}\\cdot\\mathbf{b}}{\\lVert \\mathbf{a}\\rVert\\,\\lVert \\mathbf{b}\\rVert} \\]",
+     "<p>Setiap kata adalah panah. Kalau dua panah searah nilainya 1, kalau tegak lurus nilainya 0. Contoh dua angka: racun = (0,9; 0,1) dan kobra = (0,8; 0,2). Hasil kali titiknya 0,72 + 0,02 = 0,74, lalu dibagi panjangnya (0,906 × 0,825) menjadi <b>0,99</b>. Hampir searah.</p>"
+    ],
+    [
+     "Pilih arti yang paling dekat",
+     "\\[ \\text{arti} = \\arg\\max_{m}\\; \\cos(\\mathbf{c}, \\mathbf{v}_m) \\qquad \\mathbf{c} = \\frac{1}{n}\\sum_{i=1}^{n}\\mathbf{v}_i \\]",
+     "<p><b>c</b> adalah rata-rata vektor kata di sekitar \"bisa\". Bandingkan dengan panah racun dan panah mampu, lalu pilih yang kemiripannya terbesar.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Urutan kata diabaikan.",
+     "Rata-rata menganggap \"dokter bisa mengobati\" sama dengan \"mengobati bisa dokter\". Ini penyebab satu kesalahan di simulasi."
+    ],
+    [
+     "Bahan bacaannya mewakili bahasa.",
+     "Kata yang jarang muncul di data latih akan salah letak di peta."
+    ],
+    [
+     "Arti pilihannya sudah diketahui.",
+     "Kita hanya memilih antara racun dan mampu. Menemukan sendiri bahwa sebuah kata punya dua arti lebih sulit."
+    ],
+    [
+     "Kebiasaan ikut terbawa.",
+     "Kalau teksnya penuh stereotip, peta maknanya ikut menyimpan stereotip itu."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Pindahkan arti \"bisa\" dengan tanganmu",
+   "lead": "Klik kata untuk memasukkannya ke kalimat. Panah biru adalah rata-rata kata yang kamu pilih, dan mesin memilih arti yang paling searah.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"350\" aria-label=\"Peta makna: arah kata bisa dibanding racun dan mampu\"></canvas></div>\n<div class=\"card\"><p><b>Kata yang ada di sekitar \"bisa\":</b> klik untuk memasukkan atau mengeluarkan.</p><div class=\"ctrl\" id=\"kt\" style=\"gap:8px\"></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Mulai dengan \"ular\" saja, lalu tambahkan \"berenang\".",
+     "Artinya tetap racun, berubah, atau jadi ragu?",
+     "<p>Kemiripannya menjadi seimbang, 0,78 lawan 0,78, dan mesin ragu-ragu.</p>\n<p><b>Artinya:</b> satu petunjuk ke arah ular dan satu ke arah kemampuan saling meniadakan. Manusia tahu dari urutan katanya, model rata-rata tidak.</p>"
+    ],
+    [
+     "Dari keadaan itu, tambahkan \"cepat\".",
+     "Satu kata tambahan. Cukupkah untuk memutuskan?",
+     "<p>Cukup. Panahnya bergeser ke mampu: \"ular bisa berenang cepat\" terbaca benar.</p>\n<p><b>Artinya:</b> makin banyak kata konteks, makin yakin tebakannya.</p>"
+    ],
+    [
+     "Kosongkan semua, lalu pilih \"dokter\", \"gigitan\", dan \"ular\".",
+     "Kalimatnya \"dokter bisa mengobati gigitan ular\". Apa jawaban mesin?",
+     "<p>Mesin menjawab racun, padahal yang benar mampu.</p>\n<p><b>Artinya:</b> kata tetangga saja kadang menyesatkan. Karena itu model modern juga belajar urutan dan kata mana yang perlu diperhatikan.</p>"
+    ],
+    [
+     "Pilih \"dokter\" saja.",
+     "Dokter itu masuk sudut ular atau sudut kemampuan?",
+     "<p>Di tengah, sedikit lebih dekat ke racun.</p>\n<p><b>Artinya:</b> ada kata yang memang netral. Letaknya di peta mencerminkan bahwa ia muncul di banyak jenis kalimat.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke \"Bisa ular itu bisa mematikan\". Kata \"bisa\" pertama menempel pada \"ular\", sedangkan yang kedua berada tepat sebelum \"mematikan\". Kamu memakai keduanya sekaligus, tetangga dan urutan. Mesin penerjemah belajar melakukan hal yang sama, dari contoh kalimat yang sangat banyak.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Makna bisa dibaca dari tetangga",
+     "Kata yang muncul di lingkungan yang mirip biasanya berarti mirip."
+    ],
+    [
+     "Kata menjadi letak di peta",
+     "Setiap kata diubah menjadi deretan angka, sehingga kemiripan makna bisa dihitung."
+    ],
+    [
+     "Konteks memindahkan makna",
+     "\"Bisa\" tidak punya satu letak tetap. Kata di sekitarnya yang menentukan artinya."
+    ],
+    [
+     "Tetangga saja tidak selalu cukup",
+     "Tanpa urutan kata, \"dokter bisa mengobati gigitan ular\" salah dibaca."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🔎 Mesin pencari",
+     "Mencari \"HP murah\" juga menampilkan \"ponsel terjangkau\"."
+    ],
+    [
+     "💬 Chatbot",
+     "Memahami pertanyaan yang ditulis dengan banyak cara."
+    ],
+    [
+     "🎧 Rekomendasi lagu",
+     "Lagu yang sering diputar berdekatan diletakkan berdekatan."
+    ],
+    [
+     "⚖️ Pencarian dokumen hukum",
+     "Menemukan putusan yang isinya mirip meski katanya berbeda."
+    ],
+    [
+     "🧬 Biologi",
+     "Urutan protein diperlakukan seperti kalimat."
+    ],
+    [
+     "😊 Analisis ulasan",
+     "Mengelompokkan ulasan yang maksudnya sama."
+    ]
+   ],
+   "lakukan_judul": "Supaya terjemahanmu lebih tepat",
+   "lakukan": [
+    "Terjemahkan kalimat utuh, jangan kata satu per satu.",
+    "Kalau hasilnya aneh, tambahkan konteks: \"bisa ular\" lebih jelas daripada \"bisa\".",
+    "Untuk teks penting, terjemahkan balik ke bahasa asal dan lihat apakah artinya berubah.",
+    "Hati-hati dengan istilah daerah dan kata gaul, karena contohnya di data latih lebih sedikit."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Bangun <span class=\"hl\">peta makna kata</span> dengan Python",
+  "sub": "Kita beri komputer 412 kalimat pendek, biarkan ia mencatat siapa bertetangga dengan siapa, lalu minta ia menebak arti \"bisa\" di enam kalimat baru.",
+  "rencana": "Tidak ada kamus dan tidak ada aturan. Kita hanya menghitung tetangga kata, meringkasnya menjadi 8 angka per kata, lalu melihat apakah cukup untuk membedakan racun dan mampu.",
+  "sederhana": "Model sungguhan belajar dari miliaran kata dan memperhatikan urutan. Versi ini hanya punya 36 kata, tapi langkah dasarnya sama dan semuanya bisa kamu lihat.",
+  "alat": [
+   [
+    "numpy",
+    "menghitung tabel tetangga dan SVD"
+   ],
+   [
+    "matplotlib",
+    "menggambar kemiripan kata"
+   ]
+  ],
+  "data": "Kalimat pendek yang disusun dari empat pola, misalnya \"kobra menyemburkan racun mematikan\" dan \"adik mampu berenang sendiri\". Kata \"bisa\" sengaja tidak ada di dalamnya.",
+  "data_singkat": "412 kalimat pendek yang disusun dari empat pola",
+  "ringkas": "Hitung tetangga kata, ringkas jadi peta makna, lalu tebak arti \"bisa\" di enam kalimat baru.",
+  "alur": [
+   "kalimat",
+   "tabel tetangga",
+   "SVD",
+   "vektor konteks",
+   "pilih arti"
+  ],
+  "asumsi": [
+   [
+    "Kalimatnya buatan.",
+    "Polanya rapi, jadi hasilnya lebih bersih daripada teks sungguhan."
+   ],
+   [
+    "Jendela tetangga tiga kata.",
+    "Kata yang jaraknya lebih dari tiga tidak dihitung."
+   ],
+   [
+    "Hanya dua arti.",
+    "Mesin diminta memilih antara racun dan mampu."
+   ],
+   [
+    "Urutan diabaikan.",
+    "Semua kata di sekitar diberi bobot sama."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Kumpulkan bahan bacaan",
+    "isi": "<p>Kita susun kalimat dari empat pola dengan <code>product</code>, yang menggabungkan semua kemungkinan kata. Dua pola tentang ular dan racun, dua pola tentang kegiatan sehari-hari.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Ada 412 kalimat dan 36 kata berbeda. Kecil sekali, tapi cukup untuk melihat cara kerjanya.</p>",
+    "keluaran": "412 kalimat, 36 kata berbeda. Contoh:\n   adik dapat datang besok\n   dia dapat berenang besok\n   dia mampu membaca sendiri"
+   },
+   {
+    "tag": "s",
+    "judul": "Catat siapa bertetangga dengan siapa",
+    "isi": "<p>Untuk setiap kata, hitung kata lain yang jaraknya paling jauh tiga. Lalu bandingkan dengan jumlah yang wajar kalau hanya kebetulan, dan simpan yang di atas kebetulan saja.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tetangga khas \"racun\" adalah berbahaya, mematikan, dan viper. Tetangga khas \"mampu\" adalah besok, datang, dan menyetir. Dua lingkungan yang jelas berbeda.</p>",
+    "keluaran": "Tetangga yang paling khas:\n  racun : berbahaya, mematikan, viper, taring, menyemburkan\n  mampu : besok, datang, menyetir, ayah, ibu"
+   },
+   {
+    "tag": "ml",
+    "judul": "Ringkas menjadi 8 angka per kata",
+    "isi": "<p>Tabelnya punya 36 kolom dan banyak yang isinya mirip. <code>svd</code> meringkasnya menjadi 8 angka per kata sambil menjaga mana yang berdekatan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> \"Mampu\" dan \"dapat\" bernilai 1,00: keduanya dipakai di kalimat yang sama persis polanya. \"Racun\" dan \"mampu\" bernilai 0, artinya tidak berkaitan sama sekali.</p>",
+    "keluaran": "Kemiripan arah (1 = searah, 0 = tidak berkaitan):\n  racun dan gigitan : 0.41\n  mampu dan dapat   : 1.00\n  racun dan mampu   : -0.00"
+   },
+   {
+    "tag": "ml",
+    "judul": "Tebak arti \"bisa\" di kalimat baru",
+    "isi": "<p>Ambil rata-rata vektor kata lain di kalimat, lalu bandingkan dengan \"racun\" dan \"mampu\".</p>",
+    "baca": "<p><b>Cara membacanya.</b> Lima dari enam benar, termasuk \"ular bisa berenang cepat\" yang cukup menjebak. Yang salah adalah <b>\"dokter bisa mengobati gigitan ular\"</b>: semua kata tetangganya dari dunia ular, jadi mesin menjawab racun. Itulah harga dari mengabaikan urutan kata.</p>",
+    "keluaran": "Kalimat                                | racun | mampu | tebakan\ndokter mengobati korban bisa kobra     |  0.49 | -0.00 | racun\nadik bisa berenang sendiri             | -0.00 |  1.00 | mampu\ndokter bisa mengobati gigitan ular     |  0.43 | -0.00 | racun\nibu bisa datang besok                  | -0.00 |  1.00 | mampu\nkobra menyemburkan bisa lewat taring   |  0.61 | -0.00 | racun\nular bisa berenang cepat               |  0.21 |  0.89 | mampu"
+   }
+  ],
+  "hasil": "<p>Gambar menunjukkan kemiripan delapan kata pilihan. Makin biru, makin searah.</p>\n<ul><li><b>Ada dua kotak biru.</b> Racun, kobra, gigitan, dan korban saling mirip. Mampu, dapat, berenang, dan besok juga saling mirip.</li><li><b>Di antara keduanya hampir putih.</b> Dua lingkungan makna ini terpisah, dan itu yang membuat tebakan arti \"bisa\" mungkin dilakukan.</li></ul>\n<p>Tidak ada satu pun baris kode yang memberi tahu komputer arti kata-kata itu.</p>",
+  "file": "statville_32_maknakata.py",
+  "keluaran_penuh": "412 kalimat, 36 kata berbeda. Contoh:\n   adik dapat datang besok\n   dia dapat berenang besok\n   dia mampu membaca sendiri\n\nTetangga yang paling khas:\n  racun : berbahaya, mematikan, viper, taring, menyemburkan\n  mampu : besok, datang, menyetir, ayah, ibu\n\nKemiripan arah (1 = searah, 0 = tidak berkaitan):\n  racun dan gigitan : 0.41\n  mampu dan dapat   : 1.00\n  racun dan mampu   : -0.00\n\nKalimat                                | racun | mampu | tebakan\ndokter mengobati korban bisa kobra     |  0.49 | -0.00 | racun\nadik bisa berenang sendiri             | -0.00 |  1.00 | mampu\ndokter bisa mengobati gigitan ular     |  0.43 | -0.00 | racun\nibu bisa datang besok                  | -0.00 |  1.00 | mampu\nkobra menyemburkan bisa lewat taring   |  0.61 | -0.00 | racun\nular bisa berenang cepat               |  0.21 |  0.89 | mampu",
+  "waktu": "0,7",
+  "grafik": "grafik/grafik_32.png"
+ }
+}

@@ -1,0 +1,338 @@
+{
+ "template": "standar",
+ "no": 39,
+ "judul": "Kenapa memprediksi wabah flu dari pencarian Google pernah gagal total?",
+ "bidang": "Kesehatan masyarakat digital",
+ "konsep": "Overfitting dan validasi silang",
+ "title": "Kenapa memprediksi wabah flu dari pencarian Google pernah gagal total?",
+ "desc": "Kenapa model yang sempurna di data lama bisa meleset jauh di data baru? Dijelaskan lewat kisah Google Flu Trends, overfitting, dan validasi silang.",
+ "sumber": "Lazer, D., Kennedy, R., King, G., &amp; Vespignani, A. (2014). The parable of Google Flu: traps in big data analysis. Science 343. Ginsberg, J., dkk. (2009). Detecting influenza epidemics using search engine query data. Nature 457. Data flu dan kata pencarian di halaman ini adalah simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Tebakannya hampir sempurna. Lalu <span class=\"hl\">meleset dua kali lipat</span>.",
+   "cerita": "<p>Tahun 2009 Google mengumumkan ide yang terdengar brilian. Orang yang sakit flu akan mencari \"obat batuk\" atau \"gejala flu\". Jadi, hitung saja pencariannya, dan kita tahu flu sedang naik lebih cepat daripada laporan rumah sakit.</p>\n<p>Awalnya cocok sekali. Tapi beberapa musim kemudian, tebakannya lebih dari dua kali lipat angka kunjungan dokter yang sebenarnya, dan layanannya akhirnya dihentikan. Datanya raksasa, orangnya pintar-pintar. Apa yang salah?</p>",
+   "hero_svg": "<g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 340 H510 M60 340 V60\"/><path style=\"fill:none\" d=\"M340 60 V340\" stroke-dasharray=\"7 7\"/></g><g class=\"ink\"><path style=\"fill:none\" d=\"M65 280 C 110 120 150 120 190 260 C 230 330 260 160 320 170 C 380 180 420 320 500 280\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M65 282 C 110 118 150 122 190 258 C 230 332 260 158 338 172 C 390 160 420 90 500 80\"/></g><text x=\"190\" y=\"80\" class=\"hand sm\" text-anchor=\"middle\">data lama: cocok</text><text x=\"430\" y=\"55\" class=\"hand sm acc-t\" text-anchor=\"middle\">tebakan</text><text x=\"450\" y=\"320\" class=\"hand sm\" text-anchor=\"middle\">kenyataan</text>",
+   "hero_alt": "Sketsa: dua kurva yang berimpit di data lama lalu berpisah jauh di data baru",
+   "stats": [
+    [
+     "100 dari 108",
+     "Minggu ketika Google Flu Trends menebak terlalu tinggi, dihitung mulai Agustus 2011.",
+     "Lazer dkk., Science, 2014"
+    ],
+    [
+     "50 juta",
+     "Kata pencarian yang dicocokkan dengan hanya 1.152 titik data flu.",
+     "Lazer dkk., Science, 2014"
+    ],
+    [
+     "3 vs 25",
+     "Meleset di data lama dan di tahun baru, untuk model simulasi yang memakai 95 kata.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kenapa model yang sempurna di masa lalu bisa gagal di masa depan?",
+   "lead": "Jawabannya bukan karena datanya kurang. Justru karena pilihannya terlalu banyak.",
+   "isi": "<h3>Kebetulan selalu ada kalau dicari</h3>\n<p>Coba perhatikan 50 juta kata pencarian selama beberapa tahun. Flu naik setiap musim dingin. Apa lagi yang naik setiap musim dingin? Pencarian jaket, cokelat panas, dan <b>jadwal basket SMA</b>.</p>\n<p>Basket sekolah tidak ada hubungannya dengan virus. Musimnya saja yang kebetulan sama. Tapi bagi komputer yang hanya melihat angka, keduanya tampak sangat berhubungan. Para peneliti Google memang menemukan kata-kata seperti itu dan harus membuangnya satu per satu.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa kata yang tidak berhubungan bisa terlihat cocok?",
+     "t1"
+    ],
+    [
+     "Apa bedanya belajar dan menghafal?",
+     "t2"
+    ],
+    [
+     "Bagaimana tahu kalau model hanya menghafal?",
+     "t3"
+    ],
+    [
+     "Jadi lebih banyak data itu buruk?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Murid yang menghafal soal ujian",
+   "lead": "Kita semua pernah punya teman yang nilainya sempurna di latihan, lalu bingung saat soalnya diganti.",
+   "langkah": [
+    {
+     "judul": "Kalau pilihannya cukup banyak, pasti ada yang cocok",
+     "label": "Kebetulan",
+     "isi": "<p>Minta 500 orang melempar koin 10 kali. Hampir pasti ada yang mendapat 9 atau 10 kali gambar. Apakah ia jago melempar koin? Tidak. Ia hanya satu dari 500 orang.</p>\n<p>Kata pencarian juga begitu. Dari 500 kata acak, selalu ada beberapa yang <b>kebetulan</b> naik turun bersama flu. Makin banyak kata yang dicoba, makin meyakinkan kebetulannya.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Belajar pola atau menghafal jawaban",
+     "label": "Dua jenis murid",
+     "isi": "<p>Murid pertama memahami caranya. Nilai latihannya 85, dan saat ujian juga sekitar 85.</p>\n<p>Murid kedua menghafal semua jawaban latihan. Nilai latihannya 100. Saat soalnya diganti, nilainya 40.</p>\n<p>Model komputer bisa menjadi murid kedua. Kalau ia boleh memakai puluhan kata, ia bisa menyusun rumus rumit yang cocok dengan setiap naik turun di data lama, <b>termasuk goyangan yang hanya kebetulan</b>.</p>",
+     "tanya": [
+      "bukankah cocok dengan data lama itu tujuannya?",
+      "Tujuan sebenarnya adalah menebak minggu depan. Cocok dengan data lama hanya syarat awal, dan terlalu cocok justru tanda bahaya."
+     ]
+    },
+    {
+     "judul": "Sembunyikan sebagian soal",
+     "label": "Cara memeriksanya",
+     "isi": "<p>Bagaimana guru tahu muridnya paham atau hafal? Beri soal yang <b>belum pernah ia lihat</b>.</p>\n<p>Untuk model caranya sama. Potong data lama menjadi lima bagian. Latih dengan empat bagian, uji di bagian kelima yang disembunyikan. Lalu bergantian, sampai setiap bagian pernah menjadi soal ujian. Rata-rata nilainya memberi gambaran jujur, tanpa perlu menunggu tahun depan.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Sederhana sering menang",
+     "label": "Pelajarannya",
+     "isi": "<p>Di simulasi, model dengan <b>5 kata</b> meleset sekitar 10 kasus di tahun baru. Model dengan <b>95 kata</b> hanya meleset 3 di data lama, tapi meleset 25 di tahun baru. Itu lebih buruk daripada selalu menebak rata-rata.</p>\n<p>Model yang lebih rumit tidak salah menghitung. Ia hanya belajar terlalu banyak hal yang tidak akan terulang.</p>",
+     "tanya": [
+      "jadi lebih banyak data itu buruk?",
+      "Tidak. Lebih banyak <b>minggu</b> sangat membantu, karena kebetulan sulit bertahan lama. Yang berbahaya adalah lebih banyak <b>kata</b> dengan jumlah minggu yang sama."
+     ]
+    }
+   ],
+   "perlu": "<p>Hampir semua model terlihat hebat kalau dinilai dengan data yang ia pakai untuk belajar. Tanpa ujian di data baru, kita tidak akan sadar sampai modelnya dipakai sungguhan dan salah. Dalam urusan kesehatan, kesalahan itu bisa berarti vaksin dan tenaga medis dikirim ke tempat yang keliru.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Menghafal kebetulan bernama overfitting. Menyembunyikan sebagian data untuk ujian bernama validasi silang.",
+   "istilah": [
+    [
+     "Kata pencarian yang dipakai",
+     "fitur (peubah penjelas)",
+     "p"
+    ],
+    [
+     "Minggu yang dipakai belajar",
+     "data latih",
+     "n"
+    ],
+    [
+     "Tahun yang belum pernah dilihat",
+     "data uji",
+     "–"
+    ],
+    [
+     "Menghafal goyangan yang kebetulan",
+     "overfitting",
+     "–"
+    ],
+    [
+     "Rata-rata besarnya meleset",
+     "galat akar rata-rata kuadrat",
+     "RMSE"
+    ],
+    [
+     "Ujian bergantian di data lama",
+     "validasi silang k-lipat",
+     "CV"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Bentuk yang selalu muncul",
+     "html": "<svg viewBox=\"0 0 640 250\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 215 H610 M60 215 V25\"/><path style=\"fill:none\" d=\"M80 90 C 160 170 330 190 590 205\"/><path style=\"fill:none\" d=\"M225 40 V215\" stroke-dasharray=\"6 6\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M80 80 C 140 160 200 165 260 160 C 380 150 500 90 590 35\"/></g><text x=\"480\" y=\"62\" class=\"hand sm acc-t\" text-anchor=\"end\">meleset di data baru</text><text x=\"480\" y=\"188\" class=\"hand sm\" text-anchor=\"middle\">meleset di data lama</text><text x=\"225\" y=\"32\" class=\"hand sm\" text-anchor=\"middle\">paling pas</text><text x=\"335\" y=\"240\" class=\"hand sm\" text-anchor=\"middle\">makin rumit modelnya</text></svg>",
+     "ket": "Kurva data lama selalu turun. Kurva data baru turun, lalu naik lagi. Titik baliknya yang dicari."
+    }
+   ],
+   "rumus": [
+    [
+     "Mengukur meleset",
+     "\\[ \\text{RMSE} = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n} (y_i - \\hat{y}_i)^2} \\]",
+     "<p>Hitung selisih tebakan dan kenyataan tiap minggu, kuadratkan, rata-ratakan, lalu akarkan. Selisih 3, 4, dan 5 kasus menghasilkan √(50/3) ≈ <b>4,1</b> kasus.</p>"
+    ],
+    [
+     "Validasi silang",
+     "\\[ \\text{CV} = \\frac{1}{K}\\sum_{k=1}^{K} \\text{RMSE}_k \\]",
+     "<p>K adalah banyaknya potongan, di sini 5. RMSE<sub>k</sub> adalah meleset pada potongan ke-k ketika model dilatih tanpa potongan itu. Pilih jumlah kata yang CV-nya paling kecil.</p>"
+    ],
+    [
+     "Kenapa kebetulan makin banyak",
+     "\\[ P(\\text{minimal satu cocok}) = 1 - (1 - 0{,}01)^{m} \\qquad m = 500 \\Rightarrow 99{,}3\\% \\]",
+     "<p>Kalau setiap kata acak punya peluang 1% untuk terlihat cocok, maka dari 500 kata hampir pasti ada yang lolos. Dari 50 juta kata, sekitar 500 ribu akan terlihat cocok.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Masa depan mirip masa lalu.",
+     "Perilaku mencari berubah. Berita tentang flu membuat orang sehat ikut mencari. Validasi silang tidak bisa menangkap perubahan seperti ini."
+    ],
+    [
+     "Alatnya tidak berubah.",
+     "Google terus mengubah mesin pencarinya, termasuk saran kata, sehingga jumlah pencarian ikut berubah."
+    ],
+    [
+     "Potongan data saling bebas.",
+     "Data mingguan saling terkait. Untuk deret waktu, lebih aman menguji hanya di masa sesudahnya."
+    ],
+    [
+     "Kegagalan aslinya punya banyak sebab.",
+     "Overfitting adalah salah satu penjelasan utama, bukan satu-satunya."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Buat modelmu menghafal",
+   "lead": "Garis abu-abu adalah kasus flu, garis biru tebakan model. Model belajar dari dua tahun pertama dan diuji di daerah biru muda.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"350\" aria-label=\"Kasus flu asli dan tebakan model\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Kata pencarian yang dipakai model <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"1\" max=\"95\" value=\"5\" step=\"1\"></label><label>Kata yang memang berkaitan dengan flu <output id=\"rO\"></output><input type=\"range\" id=\"r\" min=\"0\" max=\"5\" value=\"5\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Mulai dari 5 kata, lalu naikkan ke 40, 80, dan 95.",
+     "Garis birunya makin menempel di data lama. Bagaimana di tahun baru?",
+     "<p>Meleset di data lama turun dari 8,7 ke 2,5. Meleset di tahun baru naik dari 7,2 ke 10,5, lalu 23,0, lalu 32,7.</p>\n<p><b>Artinya:</b> kedua angka itu bergerak berlawanan. Kalau hanya melihat data lama, kamu akan memilih model yang terburuk.</p>"
+    ],
+    [
+     "Turunkan ke 1 kata.",
+     "Apakah yang paling sederhana selalu paling baik?",
+     "<p>Tidak. Melesetnya 14,7 di data lama dan 15,8 di tahun baru.</p>\n<p><b>Artinya:</b> terlalu sederhana juga salah, namanya underfitting. Tandanya, buruk di kedua tempat.</p>"
+    ],
+    [
+     "Kembali ke 5 kata, lalu buat kata yang memang berkaitan menjadi 0.",
+     "Sekarang semua kata hanya kebetulan. Apakah model masih terlihat bisa menebak?",
+     "<p>Meleset 20,6 di data lama dan 22,5 di tahun baru. Hampir tidak berguna.</p>\n<p><b>Artinya:</b> tidak ada rumus yang bisa menemukan pola kalau polanya memang tidak ada.</p>"
+    ],
+    [
+     "Tetap 0 kata yang berkaitan, lalu naikkan kata yang dipakai ke 95.",
+     "Semuanya kebetulan. Bisakah data lama tetap terlihat cocok?",
+     "<p>Bisa sekali! Melesetnya hanya 4,1 di data lama, tapi 73,1 di tahun baru.</p>\n<p><b>Artinya:</b> kecocokan dengan data lama bisa dibuat dari kebetulan murni. Karena itu ia tidak pernah cukup sebagai bukti.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke Google Flu Trends. Idenya tidak bodoh, dan pencarian internet tetap berguna sebagai pelengkap laporan rumah sakit. Yang keliru adalah percaya bahwa data yang sangat besar otomatis bebas dari kebetulan. Justru sebaliknya: makin banyak yang kamu periksa, makin banyak kebetulan yang kamu temukan.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Cocok dengan masa lalu belum cukup",
+     "Yang dinilai adalah tebakan pada data yang belum pernah dilihat."
+    ],
+    [
+     "Banyak pilihan melahirkan kebetulan",
+     "Dari 500 kata acak, selalu ada yang tampak berhubungan."
+    ],
+    [
+     "Validasi silang adalah ujian jujur",
+     "Sembunyikan sebagian data, uji di sana, lalu bergantian."
+    ],
+    [
+     "Ada titik yang paling pas",
+     "Terlalu sederhana dan terlalu rumit sama-sama meleset."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📈 Strategi saham",
+     "Strategi yang hebat di data lama sering gagal saat dipakai."
+    ],
+    [
+     "🏥 Alat diagnosis",
+     "Harus diuji di rumah sakit lain, bukan hanya tempat asalnya."
+    ],
+    [
+     "🧠 Pelatihan AI",
+     "Model besar selalu diuji dengan soal yang disembunyikan."
+    ],
+    [
+     "⚽ Ramalan bola",
+     "\"Selalu menang kalau hujan\" biasanya hanya kebetulan."
+    ],
+    [
+     "🌦️ Cuaca",
+     "Model dinilai dari hari yang belum terjadi."
+    ],
+    [
+     "🎯 Iklan",
+     "Menghindari sasaran yang hanya cocok di kampanye lama."
+    ]
+   ],
+   "lakukan_judul": "Saat mendengar \"akurasinya 99%\"",
+   "lakukan": [
+    "Tanyakan: diuji di data yang mana? Kalau data yang sama dengan latihannya, abaikan dulu.",
+    "Tanyakan berapa banyak hal yang dicoba sebelum menemukan pola itu.",
+    "Curigai hubungan yang tidak punya penjelasan masuk akal.",
+    "Tunggu hasilnya di tahun berikutnya sebelum percaya sepenuhnya."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Buat model yang <span class=\"hl\">terlalu hafal</span>, lalu perbaiki",
+  "sub": "Kita buat tiga tahun kasus flu dan 500 kata pencarian yang hampir semuanya tidak berguna, lalu melihat model memilih kata yang salah.",
+  "rencana": "Kita akan menambah jumlah kata sedikit demi sedikit, mengamati saat modelnya mulai menghafal, lalu memakai validasi silang untuk menemukan jumlah yang pas tanpa mengintip tahun ketiga.",
+  "sederhana": "Google memakai 50 juta kata dan data dari banyak wilayah. Kita memakai 500 kata dan satu wilayah, tapi jebakannya sama.",
+  "alat": [
+   [
+    "scikit-learn",
+    "memilih kata, regresi, dan validasi silang"
+   ],
+   [
+    "numpy",
+    "data simulasi"
+   ],
+   [
+    "matplotlib",
+    "kurva overfitting"
+   ]
+  ],
+  "data": "156 minggu kasus flu simulasi yang naik turun tiap tahun, dan 500 kata pencarian. Hanya 5 kata yang benar-benar berkaitan dengan flu, sisanya angka acak.",
+  "data_singkat": "156 minggu flu simulasi dan 500 kata, hanya 5 yang berguna",
+  "ringkas": "Tambah kata sedikit demi sedikit sampai modelnya menghafal, lalu temukan jumlah yang pas dengan validasi silang.",
+  "alur": [
+   "500 kata",
+   "pilih yang cocok",
+   "regresi",
+   "validasi silang",
+   "uji tahun baru"
+  ],
+  "asumsi": [
+   [
+    "Pola flu berulang tiap tahun.",
+    "Puncak dan lembahnya selalu di waktu yang sama."
+   ],
+   [
+    "Kata lain murni acak.",
+    "Tidak ada kata musiman seperti jaket, jadi jebakannya lebih ringan daripada kenyataan."
+   ],
+   [
+    "Lima potongan tanpa diacak.",
+    "Setiap potongan berisi minggu yang berurutan."
+   ],
+   [
+    "Hubungannya garis lurus.",
+    "Model hanya menjumlahkan kata dengan bobot."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat data flu dan kata pencarian",
+    "isi": "<p>Dua tahun pertama untuk belajar, tahun ketiga disimpan untuk ujian. Lalu kita hitung korelasi setiap kata dengan flu.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Kata yang benar-benar berkaitan punya korelasi 0,63 sampai 0,75. Tapi lihat baris kedua: kata acak pun ada yang mencapai 0,30, murni karena kebetulan.</p>",
+    "keluaran": "Korelasi 5 kata yang berkaitan  : [0.75, 0.74, 0.73, 0.72, 0.63]\nKorelasi 5 kata kebetulan teratas: [0.3, 0.29, 0.28, 0.27, 0.27]"
+   },
+   {
+    "tag": "ml",
+    "judul": "Tambah kata, lihat apa yang terjadi",
+    "isi": "<p><code>SelectKBest</code> memilih k kata yang korelasinya tertinggi, lalu regresi linear memakainya untuk menebak. Kita ukur melesetnya di dua tempat.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Kolom tengah terus turun sampai 3,1. Kolom kanan turun sampai 10,2 pada 5 kata, lalu naik lagi sampai <b>24,5</b>. Di titik itulah model berhenti belajar dan mulai menghafal.</p>",
+    "keluaran": "Jumlah kata | meleset di data lama | meleset di tahun baru\n          1 |                 15.0 | 17.5\n          2 |                 11.4 | 13.7\n          5 |                  8.3 | 10.2\n         10 |                  8.0 | 10.6\n         20 |                  7.2 | 11.2\n         40 |                  5.8 | 12.8\n         60 |                  4.9 | 13.7\n         80 |                  3.6 | 19.1\n         95 |                  3.1 | 24.5"
+   },
+   {
+    "tag": "ml",
+    "judul": "Ujian memakai data lama saja",
+    "isi": "<p><code>cross_val_score</code> memotong data lama menjadi lima, lalu menguji bergantian. Pemilihan katanya ikut diulang di setiap potongan, dan ini penting supaya tidak ada bocoran.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Titik terendahnya di 5 kata, sama dengan kenyataan di tahun baru, padahal tahun baru belum disentuh. Angka 51,2 pada 80 kata menunjukkan model yang sudah tidak stabil, karena jumlah katanya hampir sama dengan jumlah minggu latihannya.</p>",
+    "keluaran": "Jumlah kata | meleset menurut validasi silang\n          1 | 19.4\n          2 | 15.4\n          5 | 9.3\n         10 | 9.7\n         20 | 10.5\n         40 | 11.6\n         60 | 16.6\n         80 | 51.2\n         95 | 20.6"
+   },
+   {
+    "tag": "ml",
+    "judul": "Pilih, lalu ujikan sekali",
+    "isi": "<p>Baru sekarang tahun ketiga dibuka untuk membandingkan pilihan kita dengan pilihan yang tertipu.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pilihan validasi silang meleset 10,2. Model yang paling cocok dengan data lama meleset 24,5, lebih buruk daripada selalu menebak rata-rata (21,7).</p>",
+    "keluaran": "Pilihan validasi silang : 5 kata, meleset 10.2 di tahun baru\nPaling cocok data lama  : 95 kata, meleset 24.5 di tahun baru\nTebakan 'selalu rata-rata': meleset 21.7"
+   }
+  ],
+  "hasil": "<p>Tiga garis, satu cerita.</p>\n<ul><li><b>Abu-abu biru (data lama)</b> selalu turun. Ia akan selalu memuji model yang lebih rumit.</li><li><b>Biru (tahun baru)</b> turun lalu naik. Inilah kenyataannya.</li><li><b>Oranye (validasi silang)</b> mengikuti bentuk garis biru dan menunjuk titik terendah yang sama, tanpa perlu menunggu tahun depan.</li></ul>\n<p>Lonjakan oranye di 80 kata bukan salah cetak. Pada titik itu modelnya punya hampir satu kata untuk setiap minggu, sehingga tebakannya menjadi liar.</p>",
+  "file": "statville_39_flu.py",
+  "keluaran_penuh": "Korelasi 5 kata yang berkaitan  : [0.75, 0.74, 0.73, 0.72, 0.63]\nKorelasi 5 kata kebetulan teratas: [0.3, 0.29, 0.28, 0.27, 0.27]\n\nJumlah kata | meleset di data lama | meleset di tahun baru\n          1 |                 15.0 | 17.5\n          2 |                 11.4 | 13.7\n          5 |                  8.3 | 10.2\n         10 |                  8.0 | 10.6\n         20 |                  7.2 | 11.2\n         40 |                  5.8 | 12.8\n         60 |                  4.9 | 13.7\n         80 |                  3.6 | 19.1\n         95 |                  3.1 | 24.5\n\nJumlah kata | meleset menurut validasi silang\n          1 | 19.4\n          2 | 15.4\n          5 | 9.3\n         10 | 9.7\n         20 | 10.5\n         40 | 11.6\n         60 | 16.6\n         80 | 51.2\n         95 | 20.6\n\nPilihan validasi silang : 5 kata, meleset 10.2 di tahun baru\nPaling cocok data lama  : 95 kata, meleset 24.5 di tahun baru\nTebakan 'selalu rata-rata': meleset 21.7",
+  "waktu": "1,6",
+  "grafik": "grafik/grafik_39.png"
+ }
+}

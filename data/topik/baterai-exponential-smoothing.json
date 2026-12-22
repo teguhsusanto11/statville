@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 36,
+ "judul": "Bagaimana HP menebak \"baterai tinggal 2 jam\"?",
+ "bidang": "Kimia (elektrokimia baterai)",
+ "konsep": "Exponential smoothing: rata-rata yang pelan-pelan melupakan masa lalu",
+ "title": "Bagaimana HP menebak \"baterai tinggal 2 jam\"?",
+ "desc": "Kenapa perkiraan sisa baterai melompat saat kamu buka game? Dijelaskan dengan laju pemakaian dan exponential smoothing.",
+ "sumber": "Brown, R. G. (1959). Statistical forecasting for inventory control. Holt, C. C. (1957). Forecasting seasonals and trends by exponentially weighted moving averages. Gardner, E. S. (2006). Exponential smoothing: the state of the art, part II. Data pemakaian baterai di halaman ini simulasi; rumus persis tiap merek HP tidak dipublikasikan.",
+ "kerja": {
+  "hook": {
+   "h1": "Tadi tersisa 6 jam. Buka game sebentar, <span class=\"hl\">tinggal 1 jam</span>.",
+   "cerita": "<p>Kamu di kereta, baterai 60%. Layar menulis \"kira-kira 6 jam lagi\". Aman. Lalu kamu main game sepuluh menit, dan tulisannya berubah: \"1 jam lagi\". Kamu panik dan menutup game. Tidak lama kemudian tulisannya naik lagi menjadi 4 jam.</p>\n<p>Baterainya jelas tidak bertambah. Jadi angka itu dihitung dari apa, dan kenapa ia mudah sekali berubah pikiran?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"70\" y=\"120\" width=\"190\" height=\"100\" rx=\"18\"/><path style=\"fill:none\" d=\"M260 150 h18 v40 h-18\"/></g><g class=\"acc\"><rect x=\"86\" y=\"136\" width=\"70\" height=\"68\" rx=\"8\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M320 200 l16 -60 l16 90 l16 -120 l16 100 l16 -70 l16 50 l16 -40 l16 30 l16 -20 l16 12\"/><path style=\"fill:none\" d=\"M310 270 H510\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M320 185 C 370 150 430 190 500 172\"/></g><text x=\"165\" y=\"265\" class=\"hand\" text-anchor=\"middle\">6 jam? 1 jam?</text><text x=\"410\" y=\"300\" class=\"hand sm\" text-anchor=\"middle\">pemakaian tiap menit</text><text x=\"410\" y=\"90\" class=\"hand sm acc-t\" text-anchor=\"middle\">garis yang lebih tenang</text>",
+   "hero_alt": "Sketsa: baterai dengan sisa sedikit dan grafik pemakaian yang naik turun dengan garis halus di tengahnya",
+   "stats": [
+    [
+     "94 → 5",
+     "Lompatan angka tiap menit, dalam satuan menit, sebelum dan sesudah dihaluskan.",
+     "Simulasi StatVille"
+    ],
+    [
+     "1950-an",
+     "Masa Robert G. Brown dan Charles Holt mengembangkan exponential smoothing, awalnya untuk urusan persediaan barang.",
+     "Brown, 1959; Holt, 1957"
+    ],
+    [
+     "1 angka",
+     "Hanya satu tebakan terakhir yang perlu diingat HP untuk menghitung tebakan berikutnya.",
+     "Sifat rumusnya"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana menebak sisa waktu, kalau pemakaianmu selalu berubah?",
+   "lead": "HP tahu sisa baterainya. Yang tidak ia tahu adalah apa yang akan kamu lakukan satu jam lagi.",
+   "isi": "<h3>Sama seperti sisa bensin</h3>\n<p>Kalau bensinmu tinggal 2 liter, berapa jauh lagi motormu bisa berjalan? Kamu butuh satu angka lagi: berapa kilometer per liter. HP juga begitu. Ia membagi <b>sisa baterai</b> dengan <b>laju pemakaian</b>.</p>\n<p>Sisa baterainya cukup jelas. Laju pemakaiannya yang membingungkan. Menit ini layar menyala terang, menit berikutnya kamu hanya membaca pesan. Laju mana yang harus dipakai?</p>",
+   "pertanyaan": [
+    [
+     "Dari mana angka jam itu berasal?",
+     "t1"
+    ],
+    [
+     "Kenapa angkanya melompat-lompat?",
+     "t2"
+    ],
+    [
+     "Bagaimana cara membuatnya lebih tenang?",
+     "t3"
+    ],
+    [
+     "Kenapa tidak dibuat setenang mungkin?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Menebak dengan ingatan yang memudar",
+   "lead": "Bayangkan kamu menjadi HP-nya. Setiap menit kamu mencatat berapa persen yang terpakai, lalu harus menyebut sisa waktunya.",
+   "langkah": [
+    {
+     "judul": "Bagi sisa dengan laju",
+     "label": "Hitungan dasarnya",
+     "isi": "<p>Baterai tersisa 60%. Kalau setiap menit terpakai 0,2%, maka 60 dibagi 0,2 sama dengan 300 menit, yaitu <b>5 jam</b>.</p>\n<p>Kalau setiap menit terpakai 0,75% karena main game, 60 dibagi 0,75 hanya 80 menit. Baterainya sama, lajunya berbeda, jawabannya jauh berbeda.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kalau hanya melihat menit terakhir",
+     "label": "Kenapa melompat",
+     "isi": "<p>Cara paling gampang: pakai laju menit terakhir. Tapi menit-menit itu berisik. Kebetulan ada pembaruan aplikasi, lajunya naik. Menit berikutnya layar mati, lajunya hampir nol.</p>\n<p>Akibatnya tebakanmu berubah liar: 3 jam, 9 jam, 2 jam, 6 jam. Di simulasi, angkanya melompat sekitar <b>94 menit setiap menit</b>. Tidak ada yang mau percaya pada angka seperti itu.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Percaya sebagian pada yang baru",
+     "label": "Menghaluskan",
+     "isi": "<p>Sekarang coba cara lain. Setiap menit, jangan buang tebakan lajumu yang lama. Geser saja <b>sedikit</b> ke arah yang baru.</p>\n<p>Misalnya tebakan lama 0,20 dan menit ini terpakai 0,50. Kalau kamu percaya 10% pada yang baru: 0,1 × 0,50 + 0,9 × 0,20 = <b>0,23</b>. Naik, tapi tidak panik.</p>\n<p>Menit-menit lama tidak pernah hilang tiba-tiba. Pengaruhnya hanya memudar sedikit demi sedikit, seperti ingatan.</p>",
+     "tanya": [
+      "kenapa tidak dirata-rata saja sejak baterai penuh?",
+      "Karena pemakaian tadi pagi tidak lagi penting. Kalau sekarang kamu main game, rata-rata sejak pagi akan terlalu optimistis."
+     ]
+    },
+    {
+     "judul": "Tenang atau tanggap, pilih salah satu",
+     "label": "Tarik ulurnya",
+     "isi": "<p>Kalau kamu percaya 50% pada yang baru, tebakanmu cepat menyesuaikan saat game dibuka, tapi masih melompat. Kalau hanya 2%, tebakanmu tenang sekali, tapi terlambat sadar bahwa kamu sudah main game setengah jam.</p>\n<p>Tidak ada angka yang sempurna. Di simulasi, 10% adalah yang paling pas: meleset sekitar 21 menit, dengan lompatan hanya 5 menit.</p>",
+     "tanya": [
+      "jadi angka di layar HP itu ramalan?",
+      "Ya. Ia berkata \"kalau kamu terus memakai HP seperti belakangan ini, baterainya habis sekian jam lagi\". Begitu kebiasaanmu berubah, ramalannya ikut berubah."
+     ]
+    }
+   ],
+   "perlu": "<p>Data dari dunia nyata hampir selalu berisik. Kalau setiap goyangan dituruti, kita akan bereaksi berlebihan. Kalau diabaikan semua, kita terlambat. Exponential smoothing memberi jalan tengah yang murah: satu perkalian, satu penjumlahan, dan satu angka yang perlu diingat.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "\"Percaya sebagian pada yang baru\" bernama exponential smoothing. Seberapa besar kepercayaan itu disebut alfa.",
+   "istilah": [
+    [
+     "Baterai terpakai di menit ini",
+     "pengamatan",
+     "x<sub>t</sub>"
+    ],
+    [
+     "Tebakan laju yang sudah dihaluskan",
+     "nilai halus (level)",
+     "s<sub>t</sub>"
+    ],
+    [
+     "Seberapa percaya pada yang baru",
+     "konstanta penghalus",
+     "α (alfa)"
+    ],
+    [
+     "Pengaruh menit lama yang memudar",
+     "bobot eksponensial",
+     "α(1−α)<sup>k</sup>"
+    ],
+    [
+     "Goyangan acak tiap menit",
+     "derau (noise)",
+     "–"
+    ],
+    [
+     "Terlambat menyadari perubahan",
+     "lag",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Seberapa besar suara setiap menit yang lalu",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M50 195 H610\"/><rect x=\"500\" y=\"87\" width=\"24\" height=\"108\"/><rect x=\"440\" y=\"98\" width=\"24\" height=\"97\"/><rect x=\"380\" y=\"108\" width=\"24\" height=\"87\"/><rect x=\"320\" y=\"117\" width=\"24\" height=\"78\"/><rect x=\"260\" y=\"125\" width=\"24\" height=\"70\"/><rect x=\"200\" y=\"132\" width=\"24\" height=\"63\"/><rect x=\"140\" y=\"138\" width=\"24\" height=\"57\"/></g><g class=\"acc\"><rect x=\"560\" y=\"75\" width=\"24\" height=\"120\"/></g><text x=\"572\" y=\"65\" class=\"hand sm acc-t\" text-anchor=\"middle\">menit ini</text><text x=\"150\" y=\"220\" class=\"hand sm\" text-anchor=\"middle\">7 menit lalu</text><text x=\"330\" y=\"60\" class=\"hand\" text-anchor=\"middle\">α = 0,1: tiap menit mundur, suaranya × 0,9</text></svg>",
+     "ket": "Tidak ada menit yang dibuang tiba-tiba. Semakin lama, semakin pelan suaranya."
+    }
+   ],
+   "rumus": [
+    [
+     "Exponential smoothing",
+     "\\[ s_t = \\alpha\\, x_t + (1-\\alpha)\\, s_{t-1} \\]",
+     "<p>Tebakan baru sama dengan sebagian pengamatan baru ditambah sisanya dari tebakan lama. Dengan α = 0,1, x = 0,50, dan s lama = 0,20, hasilnya 0,05 + 0,18 = <b>0,23</b>.</p>"
+    ],
+    [
+     "Sisa waktu",
+     "\\[ \\text{sisa waktu} = \\frac{\\text{sisa baterai}}{s_t} \\qquad \\frac{60\\%}{0{,}23\\%\\text{ per menit}} \\approx 261 \\text{ menit} \\]",
+     "<p>Tanpa penghalusan, laju 0,50 akan langsung menghasilkan 120 menit. Dengan penghalusan, tebakannya turun dari 300 ke 261 menit, lalu terus turun kalau kamu memang lanjut bermain.</p>"
+    ],
+    [
+     "Kenapa disebut eksponensial",
+     "\\[ s_t = \\alpha x_t + \\alpha(1-\\alpha) x_{t-1} + \\alpha(1-\\alpha)^2 x_{t-2} + \\cdots \\]",
+     "<p>Kalau rumus pertama dibuka terus ke belakang, terlihat bahwa bobot menit lama dikalikan (1 − α) berulang kali. Untuk α = 0,1 bobotnya 10%, 9%, 8,1%, 7,3%, dan seterusnya.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Kebiasaan sekarang akan berlanjut.",
+     "Rumus ini tidak tahu kamu akan menonton film nanti malam."
+    ],
+    [
+     "Sisa baterai terbaca tepat.",
+     "Kimia baterai membuat pembacaan persen sendiri tidak sempurna, apalagi kalau baterainya tua atau dingin."
+    ],
+    [
+     "α yang sama untuk semua keadaan.",
+     "HP modern bisa menyesuaikan, misalnya dengan belajar dari kebiasaan harianmu."
+    ],
+    [
+     "Goyangannya acak.",
+     "Lonjakan rutin, misalnya sinkronisasi tiap jam, lebih cocok ditangani model lain."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur seberapa cepat HP berubah pikiran",
+   "lead": "Garis biru adalah tebakan HP, garis putus-putus adalah sisa waktu yang sebenarnya. Daerah oranye menandai waktu kamu main game.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"340\" aria-label=\"Tebakan sisa waktu baterai menit demi menit\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Bobot menit terbaru (α) <output id=\"aO\"></output><input type=\"range\" id=\"a\" min=\"1\" max=\"100\" value=\"100\" step=\"1\"></label><label>Lama main game <output id=\"gO\"></output><input type=\"range\" id=\"g\" min=\"0\" max=\"60\" value=\"30\" step=\"5\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Mulai dari α = 1,00 (hanya melihat menit terakhir), lalu turunkan ke 0,50, lalu ke 0,10.",
+     "Mana yang berubah lebih banyak: melesetnya, atau lompatannya?",
+     "<p>Lompatannya turun dari 99 ke 35, lalu ke 6 menit. Melesetnya juga turun, dari 74 ke 42, lalu ke 19 menit.</p>\n<p><b>Artinya:</b> mengabaikan sebagian goyangan justru membuat tebakan lebih tepat, bukan hanya lebih enak dilihat.</p>"
+    ],
+    [
+     "Turunkan lagi α sampai 0,01.",
+     "Kalau lebih kecil lebih baik, berarti 0,01 paling bagus?",
+     "<p>Tidak. Garisnya mulus sekali, tapi melesetnya naik lagi ke 54 menit.</p>\n<p><b>Artinya:</b> terlalu tenang berarti terlalu lambat belajar. Tebakan awalnya yang keliru terus terbawa.</p>"
+    ],
+    [
+     "Kembalikan α ke 0,10. Ubah lama main game dari 30 ke 60 menit, dan lihat bagian setelah daerah oranye.",
+     "Setelah game ditutup, apakah tebakannya langsung benar lagi?",
+     "<p>Tidak langsung. Tebakannya masih rendah selama beberapa waktu, lalu naik kembali. Rata-rata melesetnya menjadi 24 menit.</p>\n<p><b>Artinya:</b> itulah sebabnya tulisan di HP-mu naik lagi beberapa saat setelah game ditutup. Ingatan tentang game sedang memudar.</p>"
+    ],
+    [
+     "Buat lama main game 0 menit.",
+     "Kalau kebiasaanmu tidak berubah sama sekali, apakah tebakannya sempurna?",
+     "<p>Masih meleset sekitar 23 menit.</p>\n<p><b>Artinya:</b> pemakaian tiap menit tetap berisik. Ramalan yang baik mengecilkan kesalahan, tapi tidak menghilangkannya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke kereta tadi. \"6 jam\" dan \"1 jam\" sama-sama jawaban jujur untuk pertanyaan yang berbeda: berapa lama kalau kamu terus membaca pesan, dan berapa lama kalau kamu terus bermain. Yang berubah bukan baterainya, tapi kebiasaan yang dipakai untuk meramal.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Sisa waktu adalah ramalan",
+     "Sisa baterai dibagi laju pemakaian belakangan ini."
+    ],
+    [
+     "Data mentah terlalu berisik",
+     "Mengikuti menit terakhir membuat angka melompat 94 menit setiap menitnya."
+    ],
+    [
+     "Lupakan masa lalu pelan-pelan",
+     "Exponential smoothing memberi bobot besar pada yang baru tanpa membuang yang lama."
+    ],
+    [
+     "Tenang dan tanggap saling tarik",
+     "α kecil itu tenang tapi terlambat, α besar itu cepat tapi gugup."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📦 Persediaan toko",
+     "Menebak permintaan minggu depan dari penjualan belakangan ini."
+    ],
+    [
+     "⬇️ Unduhan",
+     "Tulisan \"tersisa 3 menit\" dihitung dengan cara serupa."
+    ],
+    [
+     "📉 Grafik saham",
+     "Garis rata-rata bergerak eksponensial (EMA)."
+    ],
+    [
+     "⌚ Detak jantung",
+     "Menghaluskan angka dari sensor yang bergoyang."
+    ],
+    [
+     "🌡️ Pengatur suhu",
+     "AC tidak menyala mati karena satu bacaan aneh."
+    ],
+    [
+     "🤖 Pelatihan AI",
+     "Grafik kesalahan model sering dihaluskan dengan cara ini."
+    ]
+   ],
+   "lakukan_judul": "Membaca angka sisa baterai dengan bijak",
+   "lakukan": [
+    "Anggap angka itu sebagai \"kalau begini terus\", bukan janji.",
+    "Tunggu beberapa menit setelah berganti kegiatan sebelum mempercayai angkanya.",
+    "Untuk perjalanan panjang, lihat persennya dan hitung sendiri dengan kegiatan yang kamu rencanakan.",
+    "Ingin lebih awet? Turunkan terang layar, karena laju itulah yang paling mudah kamu kendalikan."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Tebak <span class=\"hl\">sisa waktu baterai</span> dengan Python",
+  "sub": "Kita buat catatan pemakaian HP menit demi menit, lalu menebak sisa waktunya dengan empat tingkat kepercayaan pada data baru.",
+  "rencana": "Kita akan melihat sendiri bagaimana tebakan yang melompat-lompat menjadi tenang, dan kenapa terlalu tenang juga bukan jawaban.",
+  "sederhana": "HP sungguhan juga memperhitungkan suhu, umur baterai, dan kebiasaan harianmu. Kita hanya memakai laju pemakaian.",
+  "alat": [
+   [
+    "numpy",
+    "simulasi pemakaian dan perhitungan"
+   ],
+   [
+    "matplotlib",
+    "grafik tebakan"
+   ]
+  ],
+  "data": "Catatan simulasi: 60 menit chat, 50 menit video, 30 menit game, lalu chat lagi sampai baterai habis. Pemakaian tiap menit dibuat acak di sekitar rata-rata kegiatannya.",
+  "data_singkat": "catatan pemakaian simulasi menit demi menit",
+  "ringkas": "Simulasikan pemakaian HP, haluskan lajunya, lalu ukur seberapa meleset dan seberapa melompat tebakannya.",
+  "alur": [
+   "pemakaian per menit",
+   "haluskan (α)",
+   "sisa ÷ laju",
+   "ukur meleset"
+  ],
+  "asumsi": [
+   [
+    "Boros tiap kegiatan tetap.",
+    "Chat 0,20%, video 0,35%, dan game 0,75% per menit."
+   ],
+   [
+    "Goyangan acak.",
+    "Tiap menit bisa jauh di atas atau di bawah rata-rata."
+   ],
+   [
+    "Persen baterai terbaca tepat.",
+    "HP sungguhan punya kesalahan baca sendiri."
+   ],
+   [
+    "Tebakan pertama dari menit pertama.",
+    "Karena itu tebakan awal masih kacau."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat catatan pemakaian",
+    "isi": "<p><code>rng.gamma</code> menghasilkan angka acak yang selalu positif dan kadang melonjak, mirip pemakaian HP. Lalu kita cari menit ke berapa baterainya habis.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Baterai habis di menit ke-378. Lihat delapan menit pertama: angkanya bergerak antara 0,08 dan 0,42, padahal kegiatannya sama-sama chat.</p>",
+    "keluaran": "Baterai habis pada menit ke-378\nPemakaian menit 1-8 (%): [0.08, 0.15, 0.33, 0.22, 0.1, 0.27, 0.12, 0.42]"
+   },
+   {
+    "tag": "s",
+    "judul": "Tulis rata-rata yang pelan-pelan lupa",
+    "isi": "<p>Fungsi <code>haluskan</code> hanya satu baris perhitungan: sebagian dari yang baru, sisanya dari yang lama.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dengan alpha 0,5, menit ketiga yang lalu tinggal bersuara 6%. Dengan alpha 0,1, ia masih bersuara 7% dan memudar jauh lebih pelan.</p>",
+    "keluaran": "alpha | bobot menit ini, 1, 2, 3 menit lalu\n  1.0 | [1.0, 0.0, 0.0, 0.0]\n  0.5 | [0.5, 0.25, 0.125, 0.062]\n  0.1 | [0.1, 0.09, 0.081, 0.073]"
+   },
+   {
+    "tag": "s",
+    "judul": "Tebak sisa waktunya",
+    "isi": "<p>Bagi sisa baterai dengan laju yang sudah dihaluskan, lalu bandingkan dengan sisa waktu yang sebenarnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Di menit 30 sampai 33, tebakan tanpa penghalusan meloncat dari 181 ke 406 menit. Dengan alpha 0,1 ia bertahan di sekitar 380 sampai 400, padahal yang benar sekitar 346.</p>",
+    "keluaran": "Menit | sebenarnya | a=1.0 | a=0.5 | a=0.1 | a=0.02\n   30 |        348 |   181 |   261 |   404 |   659\n   31 |        347 |   250 |   255 |   379 |   636\n   32 |        346 |   370 |   301 |   377 |   625\n   33 |        345 |   406 |   345 |   379 |   617"
+   },
+   {
+    "tag": "s",
+    "judul": "Ukur dua hal sekaligus",
+    "isi": "<p>Meleset berarti jauh dari kenyataan. Lompatan berarti seberapa banyak angka berubah tiap menit. Keduanya kita ambil nilai tengahnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Alpha 0,1 paling sedikit melesetnya, 21 menit. Alpha 0,02 lebih tenang lagi tapi sedikit lebih meleset, karena ia terlambat menyadari perubahan kegiatan.</p>",
+    "keluaran": "alpha | meleset (menit) | lompatan per menit\n 1.00 |              59 |     93.9\n 0.50 |              37 |     28.7\n 0.10 |              21 |      5.0\n 0.02 |              23 |      1.3"
+   }
+  ],
+  "hasil": "<p>Garis putus-putus oranye adalah kenyataan.</p>\n<ul><li><b>Garis abu-abu (alpha 1)</b> naik turun liar sepanjang waktu.</li><li><b>Garis biru (alpha 0,1)</b> mengikuti kegiatan: turun tajam saat game, lalu pulih.</li><li><b>Garis biru tua (alpha 0,02)</b> paling mulus, tapi di jam pertama tebakannya jauh terlalu tinggi dan lama sekali turunnya.</li></ul>\n<p>Setelah menit ke-250, semuanya mendekati kenyataan karena pemakaiannya sudah lama tidak berubah.</p>",
+  "file": "statville_36_baterai.py",
+  "keluaran_penuh": "Baterai habis pada menit ke-378\nPemakaian menit 1-8 (%): [0.08, 0.15, 0.33, 0.22, 0.1, 0.27, 0.12, 0.42]\n\nalpha | bobot menit ini, 1, 2, 3 menit lalu\n  1.0 | [1.0, 0.0, 0.0, 0.0]\n  0.5 | [0.5, 0.25, 0.125, 0.062]\n  0.1 | [0.1, 0.09, 0.081, 0.073]\n\nMenit | sebenarnya | a=1.0 | a=0.5 | a=0.1 | a=0.02\n   30 |        348 |   181 |   261 |   404 |   659\n   31 |        347 |   250 |   255 |   379 |   636\n   32 |        346 |   370 |   301 |   377 |   625\n   33 |        345 |   406 |   345 |   379 |   617\n\nalpha | meleset (menit) | lompatan per menit\n 1.00 |              59 |     93.9\n 0.50 |              37 |     28.7\n 0.10 |              21 |      5.0\n 0.02 |              23 |      1.3",
+  "waktu": "0,6",
+  "grafik": "grafik/grafik_36.png"
+ }
+}

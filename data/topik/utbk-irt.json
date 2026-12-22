@@ -1,0 +1,338 @@
+{
+ "template": "standar",
+ "no": 47,
+ "judul": "Kenapa nilai UTBK tidak dihitung dari jumlah jawaban benar?",
+ "bidang": "Evaluasi pendidikan",
+ "konsep": "Item Response Theory (IRT)",
+ "title": "Kenapa nilai UTBK tidak dihitung dari jumlah jawaban benar?",
+ "desc": "Kenapa dua peserta dengan jumlah benar yang sama bisa mendapat skor berbeda? Dijelaskan dengan kesulitan soal, daya beda, dan Item Response Theory.",
+ "sumber": "Rasch, G. (1960). Probabilistic models for some intelligence and attainment tests. Birnbaum, A. (1968), dalam Lord &amp; Novick, Statistical theories of mental test scores. Penggunaan IRT pada UTBK dikutip dari pemberitaan Tirto dan IDN Times. Rumus lengkap penilaian UTBK tidak dipublikasikan, jadi halaman ini hanya menjelaskan gagasan umumnya dengan data simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Sama-sama benar 18. <span class=\"hl\">Skornya beda 54 poin</span>.",
+   "cerita": "<p>Pengumuman keluar. Kamu dan sahabatmu mencocokkan jawaban: sama-sama benar 18 dari 30 soal. Tapi skormu 482 dan skornya 536. Kalian membuka lagi, menghitung lagi. Tetap 18.</p>\n<p>Rasanya tidak adil. Satu soal ya satu soal. Bagaimana mungkin jumlah yang sama menghasilkan nilai yang berbeda?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"60\" y=\"80\" width=\"180\" height=\"230\" rx=\"12\"/><rect x=\"320\" y=\"80\" width=\"180\" height=\"230\" rx=\"12\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M85 125 h95 M85 160 h95 M85 195 h95 M85 230 h95 M345 125 h95 M345 160 h95 M345 195 h95 M345 230 h95\"/><path style=\"fill:none\" d=\"M195 122 l6 7 l12 -14 M195 157 l6 7 l12 -14 M197 188 l14 14 M211 188 l-14 14 M197 223 l14 14 M211 223 l-14 14\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M457 118 l14 14 M471 118 l-14 14 M457 153 l14 14 M471 153 l-14 14 M455 192 l6 7 l12 -14 M455 227 l6 7 l12 -14\"/></g><text x=\"150\" y=\"285\" class=\"hand\" text-anchor=\"middle\">benar 18</text><text x=\"410\" y=\"285\" class=\"hand\" text-anchor=\"middle\">benar 18</text><text x=\"150\" y=\"355\" class=\"hand\" text-anchor=\"middle\">482</text><text x=\"410\" y=\"355\" class=\"hand acc-t\" text-anchor=\"middle\">536</text>",
+   "hero_alt": "Sketsa: dua lembar jawaban dengan jumlah benar yang sama tetapi soal yang benar berbeda dan skor berbeda",
+   "stats": [
+    [
+     "482 vs 536",
+     "Skor dua peserta simulasi yang sama-sama benar 18 dari 30 soal.",
+     "Simulasi StatVille"
+    ],
+    [
+     "1960",
+     "Tahun Georg Rasch menerbitkan model peluang menjawab benar yang menjadi dasar IRT.",
+     "Rasch, 1960"
+    ],
+    [
+     "3 ciri",
+     "Yang biasa dinilai IRT dari sebuah soal: kesulitan, daya beda, dan peluang tebakan benar.",
+     "Birnbaum, 1968"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apakah satu soal selalu sama dengan satu soal?",
+   "lead": "Menghitung jumlah benar terasa paling adil. Sampai kita melihat soalnya satu per satu.",
+   "isi": "<h3>Dua soal yang sangat berbeda</h3>\n<p>Bayangkan soal A: 98% peserta menjawab benar, termasuk yang tidak belajar. Bayangkan soal B: hanya yang benar-benar paham yang bisa menjawab. Benar di soal A hampir tidak memberi tahu apa-apa tentang dirimu. Benar di soal B memberi tahu banyak.</p>\n<p>Ada masalah kedua. UTBK dikerjakan dalam banyak sesi dengan paket soal yang berbeda. Kalau paketmu kebetulan lebih sulit, benar 18 di sana lebih berharga daripada benar 18 di paket yang mudah.</p>\n<p class=\"note\">Rumus penilaian resmi tidak dipublikasikan secara lengkap. Yang dibahas di sini adalah metode umum yang dikenal sebagai IRT.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang membuat satu soal lebih berharga?",
+     "t1"
+    ],
+    [
+     "Bagaimana mesin tahu soal mana yang bagus?",
+     "t2"
+    ],
+    [
+     "Bagaimana skor dihitung dari pola jawaban?",
+     "t3"
+    ],
+    [
+     "Apakah ini lebih adil?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Mengukur tinggi lompatan",
+   "lead": "Bayangkan ujian sebagai lomba lompat tinggi. Kita ingin tahu kemampuan setiap pelompat.",
+   "langkah": [
+    {
+     "judul": "Setiap mistar memberi kabar yang berbeda",
+     "label": "Kesulitan dan daya beda",
+     "isi": "<p>Mistar setinggi 50 cm dilewati semua orang. Mistar 3 meter tidak dilewati siapa pun. Keduanya tidak membantu membedakan pelompat. Yang berguna adalah mistar yang <b>dekat dengan kemampuanmu</b>.</p>\n<p>Selain tinggi, ada satu hal lagi: apakah mistarnya kokoh? Bayangkan mistar yang goyang ditiup angin. Pelompat hebat bisa gagal, pelompat biasa bisa lolos. Hasilnya lebih banyak soal keberuntungan.</p>\n<p>Soal ujian juga begitu. Soal yang ambigu adalah mistar goyang. Soal yang tajam memisahkan yang paham dari yang belum.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Belajar dari jawaban semua orang",
+     "label": "Menilai soalnya",
+     "isi": "<p>Tidak ada yang perlu menebak soal mana yang bagus. Lihat saja jawabannya.</p>\n<p>Kalau peserta yang umumnya kuat hampir selalu benar di soal itu, dan yang lemah hampir selalu salah, soal itu <b>tajam</b>. Kalau peserta kuat dan lemah sama-sama setengah benar, soal itu <b>tumpul</b>. Semua ini baru ketahuan setelah ujian selesai.</p>",
+     "tanya": [
+      "berarti nilaiku bergantung pada orang lain?",
+      "Ciri soalnya memang ditaksir dari jawaban semua peserta. Tapi setelah ciri itu diketahui, skormu dihitung dari jawabanmu sendiri."
+     ]
+    },
+    {
+     "judul": "Kemampuan mana yang paling cocok?",
+     "label": "Menghitung skor",
+     "isi": "<p>Sekarang kita punya pola jawabanmu: benar di sini, salah di sana. Mesin mencoba setiap tingkat kemampuan dan bertanya, \"Kalau kemampuannya segini, seberapa wajar pola jawaban ini?\"</p>\n<p>Kemampuan rendah tidak cocok, karena kamu benar di beberapa soal tajam. Kemampuan sangat tinggi juga tidak cocok, karena kamu salah di soal yang mudah. Yang <b>paling wajar</b> menjadi skormu.</p>\n<p>Sahabatmu benar di 8 dari 10 soal yang paling tajam. Kamu benar di 4. Itulah asal selisih 54 poin tadi.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Adil, tapi tidak sempurna",
+     "label": "Batasnya",
+     "isi": "<p>Di simulasi, kita tahu kemampuan asli setiap peserta. Skor IRT sedikit lebih dekat dengan kenyataan daripada jumlah benar: 0,941 dibanding 0,931. Lebih baik, tapi bedanya tidak besar.</p>\n<p>Manfaat terbesarnya ada di tempat lain: peserta dengan <b>paket soal berbeda</b> bisa dibandingkan di penggaris yang sama.</p>",
+     "tanya": [
+      "jadi lebih baik fokus ke soal sulit saja?",
+      "Tidak. Salah di soal mudah justru membuat kemampuan tinggi terlihat tidak wajar. Lagi pula, saat ujian kamu tidak bisa tahu mana soal yang tajam."
+     ]
+    }
+   ],
+   "perlu": "<p>Jumlah benar mencampur dua hal: seberapa mampu pesertanya dan seberapa mudah soalnya. IRT memisahkan keduanya. Dengan begitu, soal bisa berganti setiap sesi tanpa merugikan peserta yang mendapat paket lebih sulit.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cara menilai soal dan peserta sekaligus ini bernama Item Response Theory, disingkat IRT.",
+   "istilah": [
+    [
+     "Kemampuan peserta",
+     "ability",
+     "θ (theta)"
+    ],
+    [
+     "Tinggi mistar",
+     "tingkat kesulitan",
+     "b"
+    ],
+    [
+     "Kokohnya mistar",
+     "daya beda",
+     "a"
+    ],
+    [
+     "Kurva peluang menjawab benar",
+     "kurva karakteristik soal",
+     "P(θ)"
+    ],
+    [
+     "Seberapa wajar pola jawaban",
+     "likelihood",
+     "L(θ)"
+    ],
+    [
+     "Benar karena menebak",
+     "tebakan semu",
+     "c"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Soal tajam dan soal tumpul",
+     "html": "<svg viewBox=\"0 0 640 250\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M70 205 H600 M70 205 V30 M335 205 V30\" stroke-dasharray=\"none\"/><path style=\"fill:none\" d=\"M75 158 C 230 138 420 92 595 72\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M75 202 C 270 200 290 150 335 117 C 380 82 400 36 595 33\"/></g><text x=\"500\" y=\"26\" class=\"hand acc-t\" text-anchor=\"middle\">soal tajam</text><text x=\"520\" y=\"110\" class=\"hand sm\" text-anchor=\"middle\">soal tumpul</text><text x=\"335\" y=\"230\" class=\"hand sm\" text-anchor=\"middle\">kemampuan = kesulitan soal</text><text x=\"60\" y=\"40\" class=\"hand sm\" text-anchor=\"end\">benar</text></svg>",
+     "ket": "Di soal tajam, sedikit perbedaan kemampuan mengubah peluang benar dengan drastis."
+    }
+   ],
+   "rumus": [
+    [
+     "Peluang menjawab benar",
+     "\\[ P(\\theta) = \\frac{1}{1 + e^{-a(\\theta - b)}} \\]",
+     "<p>Untuk peserta dengan θ = 1 dan soal dengan b = 0: kalau a = 2 (tajam) peluang benarnya <b>88%</b>, kalau a = 0,5 (tumpul) hanya <b>62%</b>. Kalau θ sama dengan b, peluangnya selalu 50%.</p>"
+    ],
+    [
+     "Kewajaran sebuah pola jawaban",
+     "\\[ L(\\theta) = \\prod_{\\text{benar}} P_s(\\theta) \\prod_{\\text{salah}} \\bigl(1 - P_s(\\theta)\\bigr) \\]",
+     "<p>Kalikan peluang semua jawaban. Kalau kamu benar di soal pertama (0,88) dan salah di soal kedua (1 − 0,62 = 0,38), kewajaran untuk θ = 1 adalah 0,88 × 0,38 = <b>0,33</b>. Skormu adalah θ yang nilainya paling wajar.</p>"
+    ],
+    [
+     "Menjadi skor yang enak dibaca",
+     "\\[ \\text{skor} = 500 + 100\\,\\theta \\]",
+     "<p>Kemampuan rata-rata menjadi 500. Kemampuan 0,36 menjadi 536. Angka 500 dan 100 di sini hanya contoh skala, bukan ketentuan resmi.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Yang diukur hanya satu kemampuan.",
+     "Karena itu tiap subtes biasanya dinilai sendiri-sendiri."
+    ],
+    [
+     "Jawaban antarsoal saling bebas.",
+     "Beberapa soal dari satu bacaan bisa melanggar anggapan ini."
+    ],
+    [
+     "Pesertanya cukup banyak.",
+     "Ciri soal tidak bisa ditaksir dari puluhan orang."
+    ],
+    [
+     "Tebakan belum dihitung.",
+     "Untuk pilihan ganda sering ditambahkan ciri ketiga, yaitu peluang benar karena menebak."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Tukar jawabannya, lihat skornya",
+   "lead": "Rani dan Bayu mengerjakan 8 soal yang sama. Klik sebuah kotak untuk mengubah benar menjadi salah, atau sebaliknya.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"330\" aria-label=\"Kemungkinan skor Rani dan Bayu\"></canvas><div class=\"kv\" id=\"dK\"></div></div>\n<div class=\"card\"><p>Klik ✓ atau ✗ untuk mengubah jawaban.</p><div class=\"scroll\"><table id=\"tb\" class=\"tbl-sm\"></table></div><div class=\"ctrl\"><div class=\"seg\" id=\"db\"><button type=\"button\" class=\"on\" data-v=\"0\">Daya beda asli</button><button type=\"button\" data-v=\"1\">Semua soal sama tajam</button></div></div></div></div>",
+   "coba": [
+    [
+     "Lihat keadaan awal: keduanya benar 5 dari 8.",
+     "Jumlahnya sama. Siapa yang skornya lebih tinggi, dan kenapa?",
+     "<p>Rani 479, Bayu 596. Bayu benar di soal-soal yang daya bedanya tinggi.</p>\n<p><b>Artinya:</b> yang dinilai adalah soal mana yang benar, bukan hanya berapa.</p>"
+    ],
+    [
+     "Pilih \"Semua soal sama tajam\".",
+     "Kalau semua soal dianggap sama tajam, apa yang terjadi pada selisihnya?",
+     "<p>Hilang. Keduanya 542.</p>\n<p><b>Artinya:</b> selisih skor datang dari daya beda. Kalau hanya kesulitan yang dihitung, jumlah benar yang sama untuk paket yang sama selalu menghasilkan skor yang sama.</p>"
+    ],
+    [
+     "Kembalikan, lalu ubah soal 5 milik Rani menjadi benar.",
+     "Sekarang Rani benar 6, Bayu 5. Apakah Rani menyalip?",
+     "<p>Belum. Rani naik ke 543, Bayu tetap 596.</p>\n<p><b>Artinya:</b> satu soal tambahan membantu, tapi tidak selalu cukup untuk menutup perbedaan pola.</p>"
+    ],
+    [
+     "Ubah satu soal yang paling mudah milik Bayu menjadi salah.",
+     "Hanya satu soal gampang. Seberapa besar pengaruhnya?",
+     "<p>Skornya turun, karena kemampuan tinggi menjadi kurang wajar kalau soal mudah saja salah.</p>\n<p><b>Artinya:</b> jangan meremehkan soal mudah. Mengerjakannya dengan teliti tetap penting.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke kamu dan sahabatmu. Kalian memang sama-sama benar 18, tapi di 18 soal yang berbeda. Sahabatmu benar di lebih banyak soal yang tajam. Penilaiannya bukan lagi \"berapa yang benar\", tapi \"kemampuan seperti apa yang paling mungkin menghasilkan jawaban ini\".</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Soal tidak semuanya setara",
+     "Ada yang mudah, sulit, tajam, dan tumpul."
+    ],
+    [
+     "Ciri soal dipelajari dari jawaban",
+     "Semua peserta ikut memberi tahu seberapa bagus sebuah soal."
+    ],
+    [
+     "Skor adalah penjelasan yang paling wajar",
+     "Kemampuan yang paling cocok dengan pola benar dan salahmu."
+    ],
+    [
+     "Gunanya untuk membandingkan paket",
+     "Peserta dengan soal berbeda diukur dengan penggaris yang sama."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🌐 Tes bahasa",
+     "Tes adaptif memilih soal berikutnya sesuai kemampuanmu."
+    ],
+    [
+     "🩺 Kuesioner kesehatan",
+     "Mengukur nyeri atau kecemasan dari beberapa pertanyaan."
+    ],
+    [
+     "📱 Aplikasi belajar",
+     "Memilih latihan yang tidak terlalu mudah atau sulit."
+    ],
+    [
+     "🏫 Penilaian sekolah",
+     "Membandingkan hasil antar tahun."
+    ],
+    [
+     "🤖 Menguji AI",
+     "Menilai model dengan soal yang benar-benar membedakan."
+    ],
+    [
+     "👔 Rekrutmen",
+     "Merancang tes singkat yang tetap akurat."
+    ]
+   ],
+   "lakukan_judul": "Untuk kamu yang sedang bersiap ujian",
+   "lakukan": [
+    "Jangan menebak-nebak soal mana yang tajam. Kerjakan semua yang kamu bisa.",
+    "Amankan soal mudah dengan teliti sebelum mengejar yang sulit.",
+    "Bandingkan hasil try out dari penyelenggara yang sama, karena skalanya bisa berbeda.",
+    "Untuk aturan resmi tahun ini, baca pengumuman penyelenggaranya."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Bangun <span class=\"hl\">penilaian IRT</span> dari nol",
+  "sub": "Kita buat 1.000 peserta dan 30 soal, menaksir ciri setiap soal dari jawabannya, lalu membandingkan peserta yang jumlah benarnya sama.",
+  "rencana": "Karena pesertanya kita buat sendiri, kemampuan aslinya diketahui. Jadi kita bisa memeriksa mana yang lebih mendekati: jumlah benar atau skor IRT.",
+  "sederhana": "Program psikometri menaksir soal dan peserta bersamaan, berulang-ulang, dan biasanya memasukkan faktor tebakan. Kita memakai satu putaran saja dengan dua ciri: kesulitan dan daya beda.",
+  "alat": [
+   [
+    "scikit-learn",
+    "menaksir ciri tiap soal"
+   ],
+   [
+    "numpy",
+    "simulasi jawaban dan perhitungan skor"
+   ],
+   [
+    "matplotlib",
+    "kurva soal dan sebaran skor"
+   ]
+  ],
+  "data": "1.000 peserta simulasi dengan kemampuan menyebar di sekitar rata-rata, dan 30 soal dengan kesulitan serta daya beda yang berbeda.",
+  "data_singkat": "1.000 peserta dan 30 soal simulasi",
+  "ringkas": "Taksir ciri 30 soal, hitung skor 1.000 peserta, lalu bandingkan yang sama-sama benar 18.",
+  "alur": [
+   "jawaban",
+   "ciri tiap soal",
+   "kewajaran pola",
+   "skor",
+   "bandingkan"
+  ],
+  "asumsi": [
+   [
+    "Satu kemampuan.",
+    "Semua soal mengukur hal yang sama."
+   ],
+   [
+    "Tanpa tebakan.",
+    "Peserta lemah bisa benar-benar mendekati 0%."
+   ],
+   [
+    "Kemampuan awal dari jumlah benar.",
+    "Dipakai hanya untuk menaksir ciri soal."
+   ],
+   [
+    "Skala 500 + 100θ.",
+    "Contoh, bukan skala resmi ujian mana pun."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Simulasikan ujiannya",
+    "isi": "<p><code>P</code> adalah rumus peluang benar. Untuk setiap peserta dan soal, kita undi benar atau salah sesuai peluangnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Soal 1 dijawab benar oleh 87% peserta, soal 30 hanya 22%. Yang terlihat oleh penilai hanyalah benar dan salah ini.</p>",
+    "keluaran": "Porsi peserta yang benar: soal 1 87%, soal 15 57%, soal 30 22%"
+   },
+   {
+    "tag": "s",
+    "judul": "Taksir ciri setiap soal",
+    "isi": "<p>Untuk satu soal, regresi logistik mencari hubungan antara kekuatan peserta dan jawabannya. Kemiringannya menjadi daya beda, titik tengahnya menjadi kesulitan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Taksiran kesulitan hampir sempurna (korelasi 1,00), dan daya bedanya sangat dekat (0,97). Padahal komputer hanya melihat benar dan salah.</p>",
+    "keluaran": "Kecocokan taksiran dengan aslinya: kesulitan 1.00, daya beda 0.97"
+   },
+   {
+    "tag": "s",
+    "judul": "Cari kemampuan yang paling wajar",
+    "isi": "<p><code>taksir</code> mencoba 161 tingkat kemampuan, menghitung kewajaran pola jawabannya, lalu mengambil rata-rata berbobotnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Skor IRT berkorelasi 0,941 dengan kemampuan asli, jumlah benar 0,931. Lebih baik, tapi jumlah benar sebenarnya juga tidak buruk.</p>",
+    "keluaran": "Korelasi dengan kemampuan asli: jumlah benar 0.931, IRT 0.941"
+   },
+   {
+    "tag": "s",
+    "judul": "Bandingkan yang sama-sama benar 18",
+    "isi": "<p>Ambil 67 peserta dengan jumlah benar 18, lalu lihat yang skornya terendah dan tertinggi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Skornya 482 dan 536. Yang tertinggi benar di 8 dari 10 soal paling tajam, yang terendah hanya 4. Kalau semua soal dianggap sama tajam, keduanya mendapat 512.</p>",
+    "keluaran": "67 peserta sama-sama benar 18. Skala 500 + 100 x kemampuan:\n  terendah : skor 482, benar 4 dari 10 soal berdaya beda tinggi\n  tertinggi: skor 536, benar 8 dari 10 soal berdaya beda tinggi\nKalau semua soal dianggap sama tajam: 512 dan 512"
+   }
+  ],
+  "hasil": "<p>Gambar kiri: dua soal sungguhan dari simulasi.</p>\n<ul><li><b>Garis biru</b> adalah soal paling tajam. Peluang benarnya melompat dari hampir nol ke hampir seratus dalam rentang kemampuan yang sempit.</li><li><b>Garis oranye</b> adalah soal paling tumpul. Peserta kuat dan lemah tidak terlalu berbeda di sini.</li></ul>\n<p>Gambar kanan: setiap titik adalah satu peserta. Secara umum, makin banyak benar makin tinggi skornya. Tapi pada <b>jumlah benar yang sama, titiknya menyebar tegak</b>. Titik biru di angka 18 adalah kamu, sahabatmu, dan 65 peserta lain.</p>",
+  "file": "statville_47_utbk.py",
+  "keluaran_penuh": "Porsi peserta yang benar: soal 1 87%, soal 15 57%, soal 30 22%\n\nKecocokan taksiran dengan aslinya: kesulitan 1.00, daya beda 0.97\nKorelasi dengan kemampuan asli: jumlah benar 0.931, IRT 0.941\n\n67 peserta sama-sama benar 18. Skala 500 + 100 x kemampuan:\n  terendah : skor 482, benar 4 dari 10 soal berdaya beda tinggi\n  tertinggi: skor 536, benar 8 dari 10 soal berdaya beda tinggi\nKalau semua soal dianggap sama tajam: 512 dan 512",
+  "waktu": "1,6",
+  "grafik": "grafik/grafik_47.png"
+ }
+}

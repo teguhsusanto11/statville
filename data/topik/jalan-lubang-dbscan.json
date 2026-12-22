@@ -1,0 +1,338 @@
+{
+ "template": "standar",
+ "no": 50,
+ "judul": "Bagaimana aplikasi peta tahu ada jalan berlubang?",
+ "bidang": "Teknik sipil",
+ "konsep": "DBSCAN: mengelompokkan titik yang berdesakan",
+ "title": "Bagaimana aplikasi peta tahu ada jalan berlubang?",
+ "desc": "Bagaimana getaran HP pengendara bisa menunjukkan lubang di jalan? Dijelaskan dengan sensor getar, DBSCAN, dan titik yang berdesakan.",
+ "sumber": "Eriksson, J., dkk. (2008). The Pothole Patrol: using a mobile sensor network for road surface monitoring. MobiSys. Ester, M., Kriegel, H.-P., Sander, J., &amp; Xu, X. (1996). A density-based algorithm for discovering clusters. Data getaran di halaman ini simulasi; cara tiap aplikasi peta mendeteksi lubang tidak dipublikasikan lengkap.",
+ "kerja": {
+  "hook": {
+   "h1": "\"Awas, jalan berlubang 200 meter lagi.\" <span class=\"hl\">Tahu dari siapa?</span>",
+   "cerita": "<p>Kamu melintas di jalan yang asing. HP di dashboard tiba-tiba memberi peringatan: ada lubang di depan. Kamu melambat, dan benar saja, lubangnya besar sekali.</p>\n<p>Tidak ada petugas di sana. Tidak ada kamera. Sebagian peringatan memang datang dari pengendara yang melapor. Tapi ada cara lain yang lebih diam-diam: HP di saku orang-orang yang <b>sudah terguncang</b> di tempat yang sama sebelum kamu.</p>",
+   "hero_svg": "<g class=\"ink\"><path style=\"fill:none\" d=\"M30 270 H190 q30 55 80 55 t80 -55 H530\"/><circle cx=\"130\" cy=\"238\" r=\"30\"/><circle cx=\"250\" cy=\"250\" r=\"30\"/><path style=\"fill:none\" d=\"M130 238 l45 -70 h50 l25 82 M165 160 h30 M225 168 l-12 -30 h-22\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M340 130 l14 -8 l12 12 l12 -10 l12 -62 l14 110 l14 -70 l12 34 l14 -10 l14 8 l16 -4\"/></g><text x=\"410\" y=\"205\" class=\"hand acc-t\" text-anchor=\"middle\">duk!</text><text x=\"280\" y=\"365\" class=\"hand sm\" text-anchor=\"middle\">HP di saku ikut mencatat</text>",
+   "hero_alt": "Sketsa: motor melewati lubang di jalan dan grafik getaran yang melonjak",
+   "stats": [
+    [
+     "10 taksi",
+     "Banyak taksi di Boston yang dipasangi sensor getar dalam penelitian Pothole Patrol.",
+     "Eriksson dkk., 2008"
+    ],
+    [
+     "8 dari 8",
+     "Lubang yang ditemukan dari getaran 300 perjalanan simulasi.",
+     "Simulasi StatVille"
+    ],
+    [
+     "231",
+     "Lonjakan sendirian yang berhasil diabaikan, misalnya HP yang jatuh.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana membedakan lubang dari HP yang jatuh?",
+   "lead": "HP bisa merasakan guncangan. Tapi ia tidak tahu apa penyebabnya.",
+   "isi": "<h3>Sensor yang sudah kamu bawa</h3>\n<p>Setiap HP punya sensor kecil yang merasakan gerakan. Sensor itu yang memutar layar saat HP kamu miringkan. Kalau motormu menghantam lubang, sensornya mencatat <b>lonjakan</b> tajam.</p>\n<p>Masalahnya, lonjakan yang sama muncul saat kamu mengerem mendadak, HP jatuh dari dudukan, atau melewati polisi tidur. Dari satu lonjakan, tidak ada yang bisa menyimpulkan apa pun. Lagi pula, posisi GPS sering meleset beberapa meter.</p>\n<p class=\"note\">Halaman ini menjelaskan metodenya. Aplikasi peta sungguhan juga memakai laporan pengguna, foto, dan data dari pengelola jalan.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa tidak cukup satu guncangan?",
+     "t1"
+    ],
+    [
+     "Bagaimana mengelompokkan titik yang berserakan?",
+     "t2"
+    ],
+    [
+     "Kenapa tidak perlu tahu jumlah lubangnya?",
+     "t3"
+    ],
+    [
+     "Apa yang masih bisa keliru?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Mencari kerumunan dari atas gedung",
+   "lead": "Bayangkan kamu melihat lapangan dari atap. Orang-orang terlihat seperti titik.",
+   "langkah": [
+    {
+     "judul": "Satu orang bisa kebetulan, dua puluh tidak",
+     "label": "Kenapa butuh banyak",
+     "isi": "<p>Satu orang berhenti di tengah lapangan. Mungkin mengikat tali sepatu. Dua puluh orang berhenti di titik yang sama? Pasti ada sesuatu di sana, mungkin penjual es krim.</p>\n<p>Guncangan juga begitu. HP yang jatuh terjadi di <b>sembarang tempat</b>. Lubang tetap di tempatnya, dan mengguncang orang yang berbeda di titik yang sama, hari demi hari.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Ikuti kerumunan dari tetangga ke tetangga",
+     "label": "Cara mengelompokkan",
+     "isi": "<p>Aturannya sederhana. Pilih satu orang. Lihat sekelilingnya dalam jarak 5 meter. Kalau ada paling sedikit 20 orang, ia ada di <b>tengah kerumunan</b>.</p>\n<p>Lalu lakukan hal yang sama pada tetangganya, dan tetangga dari tetangganya. Kerumunannya melebar sampai ke tepi, tempat orang mulai jarang.</p>\n<p>Orang yang berdiri sendirian dan tidak terjangkau siapa pun ditandai sebagai <b>bukan bagian dari kerumunan mana pun</b>.</p>",
+     "tanya": [
+      "kenapa 5 meter dan 20 orang?",
+      "Itu pilihan yang menyesuaikan keadaan. GPS di simulasi meleset sekitar 4 meter, jadi jarak 5 meter pas. Angka 20 cukup besar untuk mengusir kebetulan dari 300 perjalanan."
+     ]
+    },
+    {
+     "judul": "Kerumunan menghitung dirinya sendiri",
+     "label": "Keunggulannya",
+     "isi": "<p>Banyak cara pengelompokan lain meminta kita menyebut dulu: mau berapa kelompok? Padahal justru itu yang ingin kita tahu. Siapa yang tahu jumlah lubang di sebuah kota?</p>\n<p>Dengan cara kerumunan, jumlahnya <b>muncul sendiri</b>. Dan titik yang kesepian tidak dipaksa masuk ke kelompok mana pun. Di simulasi, 2.246 lonjakan menjadi 10 kumpulan, dan 231 diabaikan.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kerumunan belum tentu lubang",
+     "label": "Batasnya",
+     "isi": "<p>Sepuluh kumpulan, padahal lubangnya hanya delapan. Dua lagi apa? <b>Polisi tidur</b>. Ia juga mengguncang semua orang di tempat yang sama.</p>\n<p>Pada penelitian di Boston, penutup saluran dan sambungan jalan juga menimbulkan masalah serupa. Jadi langkah ini menjawab \"di mana ada yang mengguncang\", bukan \"apa itu\". Untuk membedakannya perlu petunjuk lain, misalnya bentuk getaran atau foto.</p>",
+     "tanya": [
+      "kalau orang menghindari lubangnya?",
+      "Betul, lubang besar yang dihindari semua orang justru tidak tercatat. Di simulasi, hanya 6 dari 10 pengendara yang kena, dan itu masih cukup."
+     ]
+    }
+   ],
+   "perlu": "<p>Petugas tidak mungkin menyusuri semua jalan setiap hari. Tapi ribuan pengendara melewatinya tanpa diminta. Yang dibutuhkan adalah cara menyaring kebisingan mereka menjadi beberapa titik yang layak didatangi.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Mencari kerumunan dengan cara ini bernama DBSCAN, singkatan dari pengelompokan berdasarkan kepadatan dengan derau.",
+   "istilah": [
+    [
+     "Jarak pandang ke tetangga",
+     "epsilon",
+     "ε (eps)"
+    ],
+    [
+     "Banyak tetangga minimal",
+     "min_samples",
+     "m"
+    ],
+    [
+     "Orang di tengah kerumunan",
+     "titik inti (core point)",
+     "–"
+    ],
+    [
+     "Orang di tepi kerumunan",
+     "titik tepi (border point)",
+     "–"
+    ],
+    [
+     "Orang yang sendirian",
+     "derau (noise)",
+     "−1"
+    ],
+    [
+     "Satu kerumunan",
+     "klaster",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Tengah, tepi, dan sendirian",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"acc\"><circle cx=\"190\" cy=\"120\" r=\"7\"/><circle cx=\"215\" cy=\"100\" r=\"7\"/><circle cx=\"222\" cy=\"132\" r=\"7\"/><circle cx=\"246\" cy=\"114\" r=\"7\"/><circle cx=\"205\" cy=\"150\" r=\"7\"/><circle cx=\"190\" cy=\"120\" r=\"58\" stroke-dasharray=\"6 6\"/></g><g class=\"ink thin\"><circle cx=\"300\" cy=\"104\" r=\"7\"/><circle cx=\"500\" cy=\"80\" r=\"7\"/><circle cx=\"500\" cy=\"80\" r=\"58\" stroke-dasharray=\"6 6\"/><path style=\"fill:none\" d=\"M190 120 L148 80\"/></g><text x=\"150\" y=\"102\" class=\"hand sm\">ε</text><text x=\"190\" y=\"212\" class=\"hand acc-t\" text-anchor=\"middle\">titik inti</text><text x=\"325\" y=\"92\" class=\"hand sm\">tepi</text><text x=\"500\" y=\"170\" class=\"hand sm\" text-anchor=\"middle\">sendirian: diabaikan</text></svg>",
+     "ket": "Lingkaran putus-putus adalah jarak pandang. Yang dihitung adalah isi lingkarannya."
+    }
+   ],
+   "rumus": [
+    [
+     "Tetangga sebuah titik",
+     "\\[ N_\\varepsilon(p) = \\{\\, q : \\text{jarak}(p, q) \\le \\varepsilon \\,\\} \\]",
+     "<p>Semua lonjakan dalam jarak ε dari titik p, termasuk p sendiri. Dengan ε = 5, titik di meter 148 dan 151 adalah tetangga, sedangkan 148 dan 160 bukan.</p>"
+    ],
+    [
+     "Syarat menjadi titik inti",
+     "\\[ |N_\\varepsilon(p)| \\ge m \\]",
+     "<p>Kalau ada 34 lonjakan dalam 5 meter dan m = 20, titik itu <b>inti</b>. Kalau hanya ada 3, ia bukan inti, tapi masih bisa menjadi tepi kalau berada di dekat titik inti.</p>"
+    ],
+    [
+     "Batas lonjakan yang dianggap aneh",
+     "\\[ \\text{batas} = \\bar{g} + 4 \\times 1{,}48 \\times \\text{MAD} \\]",
+     "<p>Sebelum dikelompokkan, kita pilih dulu lonjakan yang jauh di atas getaran biasa. MAD adalah nilai tengah simpangan, yang tidak mudah terpengaruh oleh lonjakan itu sendiri.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Kepadatannya mirip di semua tempat.",
+     "Jalan sepi menghasilkan sedikit titik, sehingga lubangnya bisa terlewat. Jalan ramai bisa sebaliknya."
+    ],
+    [
+     "Lonjakan GPS cukup dekat.",
+     "Di antara gedung tinggi, posisi bisa meleset puluhan meter."
+    ],
+    [
+     "Setiap kendaraan bergetar serupa.",
+     "Motor, truk, dan mobil mewah merasakannya dengan berbeda."
+    ],
+    [
+     "Kerumunan berarti ada sesuatu.",
+     "Tapi bisa juga polisi tidur, rel kereta, atau sambungan jembatan."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur jarak dan jumlah tetangga",
+   "lead": "Titik abu-abu adalah lonjakan yang diabaikan, titik berwarna adalah kumpulan. Tanda oranye menunjukkan lubang yang sebenarnya.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"330\" aria-label=\"Lonjakan getaran di sepanjang jalan\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Jarak antartitik yang dianggap berdekatan <output id=\"eO\"></output><input type=\"range\" id=\"e\" min=\"1\" max=\"30\" value=\"5\" step=\"1\"></label><label>Minimal tetangga untuk disebut ramai <output id=\"mO\"></output><input type=\"range\" id=\"m\" min=\"2\" max=\"60\" value=\"20\" step=\"1\"></label><label>Banyak perjalanan yang dicatat <output id=\"rO\"></output><input type=\"range\" id=\"r\" min=\"10\" max=\"300\" value=\"300\" step=\"10\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Mulai dari jarak 5, minimal 20, dan 300 perjalanan.",
+     "Lubangnya 8. Kenapa ditemukan 10 kumpulan?",
+     "<p>Karena 2 polisi tidur ikut terdeteksi. Semua lubang ketemu, dan tidak ada kumpulan yang kosong.</p>\n<p><b>Artinya:</b> alatnya bekerja dengan benar. Ia mencari tempat yang mengguncang, dan polisi tidur memang mengguncang.</p>"
+    ],
+    [
+     "Turunkan minimal tetangga menjadi 2.",
+     "Syaratnya dipermudah. Apakah lebih banyak lubang yang ketemu?",
+     "<p>Malah kacau: 47 kumpulan, 39 di antaranya bukan apa-apa, dan hanya 6 lubang yang dikenali.</p>\n<p><b>Artinya:</b> dua guncangan kebetulan sudah dianggap kerumunan, dan titik liar menjadi jembatan yang menyatukan lubang dengan sekitarnya.</p>"
+    ],
+    [
+     "Kembalikan ke 20, lalu naikkan jarak menjadi 20 meter.",
+     "Dua lubang di meter 420 dan 445 berdekatan. Apa yang terjadi?",
+     "<p>Keduanya menyatu, sehingga tinggal 9 kumpulan dan 6 lubang yang ditemukan dengan tepat.</p>\n<p><b>Artinya:</b> jarak pandang yang terlalu jauh menghapus detail. Kalau terlalu dekat, misalnya 1 meter, tidak ada kumpulan sama sekali.</p>"
+    ],
+    [
+     "Kembalikan jarak ke 5, lalu turunkan perjalanan menjadi 50.",
+     "Pengendaranya sedikit. Apakah syarat 20 tetangga masih cocok?",
+     "<p>Tidak, hanya 3 lubang yang ketemu. Kalau minimalnya diturunkan menjadi 5, kedelapan lubang kembali terlihat.</p>\n<p><b>Artinya:</b> pengaturan harus menyesuaikan ramainya jalan. Pengaturan untuk jalan protokol tidak cocok untuk jalan desa.</p>"
+    ]
+   ],
+   "refleksi": "<p>Jadi peringatan di HP-mu mungkin dikirim oleh orang-orang yang tidak pernah berniat memberi tahu siapa pun. Mereka hanya lewat, terguncang, dan mengumpat pelan. Kalau hari ini kamu yang terguncang, bisa jadi besok ada orang lain yang selamat karenanya.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Satu guncangan tidak berarti",
+     "Yang penting adalah guncangan yang berulang di tempat yang sama."
+    ],
+    [
+     "DBSCAN mencari kepadatan",
+     "Dua pengaturan saja: seberapa dekat, dan seberapa ramai."
+    ],
+    [
+     "Jumlah kelompok muncul sendiri",
+     "Dan titik yang sendirian boleh diabaikan."
+    ],
+    [
+     "Kerumunan butuh penjelasan lain",
+     "Polisi tidur dan lubang sama-sama mengguncang."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🦠 Wabah",
+     "Menemukan tempat kasus menumpuk di peta."
+    ],
+    [
+     "🔭 Astronomi",
+     "Mengenali gugus bintang di antara bintang yang tersebar."
+    ],
+    [
+     "🚕 Transportasi",
+     "Menemukan titik jemput yang ramai."
+    ],
+    [
+     "💳 Penipuan",
+     "Menandai transaksi yang tidak mirip kelompok mana pun."
+    ],
+    [
+     "🌋 Gempa",
+     "Mengelompokkan gempa di sepanjang patahan."
+    ],
+    [
+     "📸 Album foto",
+     "Mengelompokkan foto menurut tempat pengambilannya."
+    ]
+   ],
+   "lakukan_judul": "Kalau kamu menemukan jalan berlubang",
+   "lakukan": [
+    "Laporkan lewat kanal resmi pemerintah daerahmu, sertakan foto dan lokasinya.",
+    "Laporkan juga di aplikasi peta, setelah berhenti di tempat yang aman.",
+    "Kalau sudah diperbaiki, hapus atau perbarui laporannya supaya datanya tetap berguna.",
+    "Periksa izin sensor dan lokasi di HP-mu. Kamu berhak memilih aplikasi mana yang boleh membacanya."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Temukan <span class=\"hl\">lubang dari getaran HP</span>",
+  "sub": "Kita simulasikan 300 pengendara melewati jalan sepanjang 2 km, mengumpulkan lonjakan getarnya, lalu mencari tempat yang paling ramai dengan DBSCAN.",
+  "rencana": "Kita tahu letak lubang yang sebenarnya, jadi kita bisa memeriksa berapa yang ketemu, dan apa yang salah dikira lubang.",
+  "sederhana": "Data sungguhan jauh lebih kotor: kecepatan berbeda, HP di saku atau di dashboard, dan GPS yang hilang di bawah jembatan.",
+  "alat": [
+   [
+    "scikit-learn",
+    "DBSCAN"
+   ],
+   [
+    "numpy",
+    "simulasi getaran"
+   ],
+   [
+    "matplotlib",
+    "peta kumpulan"
+   ]
+  ],
+  "data": "300 perjalanan simulasi di jalan 2 km dengan 8 lubang dan 2 polisi tidur. Setiap 5 meter sensor mencatat satu nilai getaran, dan posisi GPS meleset sekitar 4 meter.",
+  "data_singkat": "getaran 300 perjalanan simulasi di jalan 2 km",
+  "ringkas": "Kumpulkan lonjakan getar 300 pengendara, lalu temukan tempat yang ramai dengan DBSCAN.",
+  "alur": [
+   "getaran",
+   "ambil lonjakan",
+   "kumpulkan di peta",
+   "DBSCAN",
+   "periksa"
+  ],
+  "asumsi": [
+   [
+    "6 dari 10 pengendara kena lubang.",
+    "Sisanya sempat menghindar."
+   ],
+   [
+    "GPS meleset sekitar 4 meter.",
+    "Di kota padat bisa jauh lebih buruk."
+   ],
+   [
+    "Lonjakan liar kurang dari satu per perjalanan.",
+    "HP jatuh atau rem mendadak."
+   ],
+   [
+    "Lubang tidak bergerak.",
+    "Dan belum diperbaiki selama pengumpulan data."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Simulasikan perjalanan",
+    "isi": "<p>Fungsi <code>jalan</code> membuat getaran biasa, menambah lonjakan di lubang dan polisi tidur, lalu menyelipkan gangguan acak.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Di sekitar meter 150 getarannya melonjak ke 5,7, sementara tetangganya di bawah 2. Satu pengendara ini kena lubang.</p>",
+    "keluaran": "Getaran satu perjalanan di sekitar meter 150: [-0.9, 0.4, 0.3, 5.7, 0.2, 0.8, 1.6]"
+   },
+   {
+    "tag": "s",
+    "judul": "Ambil lonjakan yang tajam",
+    "isi": "<p>Batasnya dihitung dari getaran setiap perjalanan sendiri, supaya motor yang memang bergetar keras tidak dianggap terus-menerus kena lubang.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dari 300 perjalanan terkumpul 2.246 lonjakan. Sebagian dari lubang, sebagian dari polisi tidur, sebagian hanya kebetulan.</p>",
+    "keluaran": "2246 lonjakan terkumpul dari 300 perjalanan"
+   },
+   {
+    "tag": "ml",
+    "judul": "Cari kerumunan dengan DBSCAN",
+    "isi": "<p><code>eps=5</code> berarti tetangga dalam 5 meter, <code>min_samples=20</code> berarti minimal 20 lonjakan. Titik dengan label −1 diabaikan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Sepuluh kumpulan: delapan lubang dengan letak yang tepat, dan dua polisi tidur. Polisi tidur punya lonjakan lebih banyak (283 dan 276) karena hampir tidak ada yang bisa menghindarinya.</p>",
+    "keluaran": "10 kumpulan ditemukan, 231 lonjakan sendirian diabaikan\n\nLetak (m) | lonjakan | yang sebenarnya ada di sana\n      149 |      179 | lubang\n      420 |      182 | lubang\n      445 |      187 | lubang\n      600 |      283 | polisi tidur\n      800 |      196 | lubang\n     1100 |      179 | lubang\n     1250 |      276 | polisi tidur\n     1390 |      161 | lubang\n     1650 |      184 | lubang\n     1900 |      188 | lubang"
+   },
+   {
+    "tag": "ml",
+    "judul": "Ubah pengaturannya",
+    "isi": "<p>Jalankan ulang dengan jarak dan jumlah minimal yang berbeda.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Jarak 1 meter tidak menemukan apa-apa. Minimal 2 titik menghasilkan 49 kumpulan. Jarak 20 meter menyatukan lubang di 420 dan 445. Pengaturan 5 dan 20 paling pas untuk jalan ini.</p>",
+    "keluaran": "Jarak (m) | minimal titik | kumpulan | lubang ketemu (dari 8)\n        1 |            20 |        0 | 0\n        5 |            20 |       10 | 8\n        5 |             2 |       49 | 6\n       20 |            20 |        9 | 6"
+   }
+  ],
+  "hasil": "<p>Sumbu mendatar adalah jalan sepanjang 2 km, dilihat dari atas.</p>\n<ul><li><b>Titik biru</b> adalah lonjakan yang masuk kumpulan. Tinggi dan lebarnya beberapa meter karena GPS meleset ke segala arah. Terlihat memanjang ke atas hanya karena skala kedua sumbunya berbeda.</li><li><b>Segitiga oranye</b> adalah lubang asli. Semuanya berada tepat di atas kumpulan biru.</li><li><b>Kotak abu-abu</b> adalah polisi tidur, yang juga membentuk kumpulan.</li><li><b>Titik abu-abu muda</b> tersebar di sepanjang jalan. Itulah HP yang jatuh dan rem mendadak.</li></ul>",
+  "file": "statville_50_jalanlubang.py",
+  "keluaran_penuh": "Getaran satu perjalanan di sekitar meter 150: [-0.9, 0.4, 0.3, 5.7, 0.2, 0.8, 1.6]\n\n2246 lonjakan terkumpul dari 300 perjalanan\n10 kumpulan ditemukan, 231 lonjakan sendirian diabaikan\n\nLetak (m) | lonjakan | yang sebenarnya ada di sana\n      149 |      179 | lubang\n      420 |      182 | lubang\n      445 |      187 | lubang\n      600 |      283 | polisi tidur\n      800 |      196 | lubang\n     1100 |      179 | lubang\n     1250 |      276 | polisi tidur\n     1390 |      161 | lubang\n     1650 |      184 | lubang\n     1900 |      188 | lubang\n\nJarak (m) | minimal titik | kumpulan | lubang ketemu (dari 8)\n        1 |            20 |        0 | 0\n        5 |            20 |       10 | 8\n        5 |             2 |       49 | 6\n       20 |            20 |        9 | 6",
+  "waktu": "1,6",
+  "grafik": "grafik/grafik_50.png"
+ }
+}

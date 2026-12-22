@@ -1,0 +1,337 @@
+{
+ "template": "standar",
+ "no": 45,
+ "judul": "Bagaimana kurir menyusun urutan antar puluhan paket dalam sehari?",
+ "bidang": "Logistik",
+ "konsep": "Simulated annealing: mencari rute baik tanpa mencoba semua",
+ "title": "Bagaimana kurir menyusun urutan antar puluhan paket dalam sehari?",
+ "desc": "Kenapa rute kurir tidak bisa dicari dengan mencoba semuanya? Dijelaskan dengan persoalan travelling salesman dan simulated annealing.",
+ "sumber": "Kirkpatrick, S., Gelatt, C. D., &amp; Vecchi, M. P. (1983). Optimization by simulated annealing. Science 220. INFORMS, UPS On-Road Integrated Optimization and Navigation (ORION). Kota dan alamat di halaman ini simulasi, dan cara tiap perusahaan menyusun rute tidak dipublikasikan sepenuhnya.",
+ "kerja": {
+  "hook": {
+   "h1": "Paketmu sudah dekat. Kenapa kurirnya <span class=\"hl\">malah menjauh?</span>",
+   "cerita": "<p>Di peta aplikasi, kurirnya tinggal 300 meter dari rumahmu. Kamu sudah berdiri di depan pintu. Lalu titik itu berbelok, menjauh ke kompleks sebelah, dan baru kembali satu jam kemudian.</p>\n<p>Kelihatannya seperti salah jalan. Padahal bisa jadi itulah urutan yang paling hemat untuk 40 paket di motornya. Siapa yang menghitungnya, dan bagaimana caranya memilih di antara begitu banyak urutan?</p>",
+   "hero_svg": "<g class=\"ink thin\"><circle cx=\"90\" cy=\"110\" r=\"8\"/><circle cx=\"200\" cy=\"70\" r=\"8\"/><circle cx=\"320\" cy=\"120\" r=\"8\"/><circle cx=\"450\" cy=\"90\" r=\"8\"/><circle cx=\"480\" cy=\"230\" r=\"8\"/><circle cx=\"360\" cy=\"270\" r=\"8\"/><circle cx=\"250\" cy=\"220\" r=\"8\"/><circle cx=\"110\" cy=\"290\" r=\"8\"/><path d=\"M270 170 l22 -18 l22 18 v24 h-44 z\"/></g><g class=\"acc\"><path d=\"M90 110 L200 70 L320 120 L450 90 L480 230 L360 270 L250 220 L110 290 Z\"/></g><text x=\"292\" y=\"145\" class=\"hand sm\" text-anchor=\"middle\">rumahmu</text><text x=\"280\" y=\"350\" class=\"hand\" text-anchor=\"middle\">40 alamat, urutan mana?</text>",
+   "hero_alt": "Sketsa: titik-titik alamat dihubungkan garis rute yang melewati dekat sebuah rumah sebelum memutar",
+   "stats": [
+    [
+     "4 × 10⁴⁷",
+     "Banyak urutan berbeda untuk 40 alamat. Mencoba semuanya mustahil bagi komputer mana pun.",
+     "Hitungan 40! / 2"
+    ],
+    [
+     "±10 juta galon",
+     "Bahan bakar yang dihemat UPS tiap tahun dengan sistem rute ORION.",
+     "INFORMS"
+    ],
+    [
+     "14%",
+     "Jarak yang dihemat dibanding cara selalu ke alamat terdekat.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kenapa tidak dicoba semua saja?",
+   "lead": "Komputer sangat cepat. Tapi ada pekerjaan yang membuat komputer tercepat pun menyerah.",
+   "isi": "<h3>Bertambah satu, berlipat banyak</h3>\n<p>Dengan 5 alamat, ada 60 urutan yang berbeda. Mudah. Dengan 10 alamat, sudah 1,8 juta. Dengan 40 alamat, jumlahnya angka 4 diikuti 47 nol.</p>\n<p>Kalau sebuah komputer mencoba semiliar urutan per detik sejak alam semesta lahir, ia belum mencapai secuil pun dari itu. Jadi kita harus berdamai: mencari rute yang <b>sangat baik</b>, bukan yang terbukti terbaik.</p>\n<p class=\"note\">Kurir sungguhan juga memikirkan janji waktu, macet, dan berat paket. Halaman ini hanya membahas jaraknya.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana kalau selalu ke alamat terdekat?",
+     "t1"
+    ],
+    [
+     "Bagaimana memperbaiki rute yang sudah ada?",
+     "t2"
+    ],
+    [
+     "Kenapa harus sesekali memilih yang lebih buruk?",
+     "t3"
+    ],
+    [
+     "Bagaimana tahu kapan berhenti?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Mencari lembah terendah dalam kabut",
+   "lead": "Kita mulai dari cara yang paling masuk akal, lalu melihat di mana ia tersandung.",
+   "langkah": [
+    {
+     "judul": "Selalu ke yang terdekat",
+     "label": "Cara pertama",
+     "isi": "<p>Dari gudang, pergi ke alamat paling dekat. Dari sana, ke yang terdekat lagi. Begitu terus.</p>\n<p>Awalnya terasa cerdas. Di simulasi, sepuluh perjalanan pertama rata-rata hanya 1,2 km. Tapi cara ini <b>meninggalkan alamat yang tanggung</b>. Di akhir hari kurir harus bolak-balik mengambil sisanya: lima perjalanan terakhir rata-rata 2,6 km.</p>\n<p>Totalnya 58,3 km. Tidak buruk, tapi bisa lebih baik.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Ubah sedikit, simpan kalau membaik",
+     "label": "Cara kedua",
+     "isi": "<p>Ambil rute apa pun, bahkan yang acak. Pilih satu potongan, balik urutannya. Kalau rutenya jadi lebih pendek, simpan. Kalau tidak, kembalikan. Ulangi ribuan kali.</p>\n<p>Seperti mendaki turun dalam kabut: kamu tidak melihat lembahnya, tapi bisa merasakan apakah satu langkah membawamu lebih rendah.</p>",
+     "tanya": [
+      "kenapa membalik potongan?",
+      "Rute yang jelek biasanya bersilangan. Membalik urutan di antara dua titik sering menguraikan silangan itu, dan hitungannya murah karena hanya dua sambungan yang berubah."
+     ]
+    },
+    {
+     "judul": "Berani salah di awal",
+     "label": "Kuncinya",
+     "isi": "<p>Masalahnya, dalam kabut kamu bisa terjebak di <b>cekungan kecil</b>. Setiap langkah dari sana naik, jadi kamu mengira sudah di dasar. Padahal lembah yang lebih dalam ada di balik bukit.</p>\n<p>Jalan keluarnya: di awal, kadang terima langkah yang lebih buruk. Rute 1 km lebih panjang diterima dengan peluang 61%. Seiring waktu, keberanian itu dikurangi. Di akhir, peluangnya tinggal 0,7%.</p>",
+     "tanya": [
+      "dari mana ide seperti ini?",
+      "Dari pandai besi. Logam panas yang didinginkan pelan-pelan menjadi lebih kuat, karena atomnya sempat mencari susunan yang rapi. Kalau didinginkan mendadak, ia rapuh."
+     ]
+    },
+    {
+     "judul": "Berhenti saat sudah tenang",
+     "label": "Hasilnya",
+     "isi": "<p>Dari rute acak sepanjang 196,7 km, simulasi berakhir di <b>50,2 km</b>. Hemat 14% dibanding cara terdekat.</p>\n<p>Apakah itu yang terbaik? Kita tidak tahu pasti. Tapi kalau dijalankan sepuluh kali dan hasilnya selalu di sekitar 50 km, kita boleh cukup percaya bahwa tidak banyak lagi yang tersisa.</p>",
+     "tanya": [
+      "bedanya kecil begitu, apa gunanya?",
+      "Untuk satu kurir, 8 km. Untuk puluhan ribu kurir setiap hari sepanjang tahun, itu menjadi jutaan liter bahan bakar."
+     ]
+    }
+   ],
+   "perlu": "<p>Banyak masalah sehari-hari punya sifat ini: kemungkinannya terlalu banyak untuk dicoba semua, dan perbaikan kecil saja mudah terjebak. Simulated annealing memberi resep yang umum. Kamu hanya perlu bisa menilai sebuah jawaban dan mengubahnya sedikit.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita beri nama dan angka",
+   "lead": "Cari rute terpendek ini disebut persoalan travelling salesman. Keberanian yang dikurangi pelan-pelan disebut suhu.",
+   "istilah": [
+    [
+     "Urutan alamat",
+     "solusi (rute)",
+     "r"
+    ],
+    [
+     "Total jarak",
+     "fungsi biaya",
+     "D(r)"
+    ],
+    [
+     "Membalik satu potongan rute",
+     "langkah 2-opt",
+     "–"
+    ],
+    [
+     "Bertambah atau berkurangnya jarak",
+     "selisih biaya",
+     "Δ"
+    ],
+    [
+     "Keberanian menerima yang buruk",
+     "suhu",
+     "T"
+    ],
+    [
+     "Cekungan yang menipu",
+     "minimum lokal",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Cekungan kecil dan lembah sebenarnya",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink\"><path style=\"fill:none\" d=\"M40 60 C 90 60 110 160 165 160 S 225 85 275 85 S 360 205 430 205 S 540 90 605 55\"/></g><g class=\"acc\"><circle cx=\"165\" cy=\"146\" r=\"12\"/><path style=\"fill:none\" d=\"M185 128 C 215 55 300 45 345 110 M345 110 l-14 -6 M345 110 l3 -15\"/></g><text x=\"140\" y=\"200\" class=\"hand sm\" text-anchor=\"middle\">terjebak di sini</text><text x=\"432\" y=\"230\" class=\"hand sm\" text-anchor=\"middle\">lembah yang lebih dalam</text><text x=\"285\" y=\"35\" class=\"hand acc-t\" text-anchor=\"middle\">berani naik sebentar</text></svg>",
+     "ket": "Tanpa keberanian, bola itu akan diam di cekungan kiri selamanya."
+    }
+   ],
+   "rumus": [
+    [
+     "Banyak rute berbeda",
+     "\\[ \\frac{n!}{2} \\]",
+     "<p>Dari gudang, ada n pilihan pertama, n − 1 berikutnya, dan seterusnya. Dibagi dua karena rute yang sama bisa dijalani dari dua arah. Untuk n = 5: 120 / 2 = <b>60</b>.</p>"
+    ],
+    [
+     "Peluang menerima yang lebih buruk",
+     "\\[ P(\\text{terima}) = e^{-\\Delta / T} \\]",
+     "<p>Δ adalah tambahan jaraknya. Saat T = 2, tambahan 1 km diterima dengan peluang e<sup>−0,5</sup> = <b>61%</b>. Saat T = 0,2, tinggal e<sup>−5</sup> = <b>0,7%</b>. Kalau rutenya membaik, selalu diterima.</p>"
+    ],
+    [
+     "Mendinginkan",
+     "\\[ T_t = T_0\\left(1 - \\frac{t}{N}\\right)^2 \\]",
+     "<p>Suhu turun dari T₀ ke nol selama N putaran. Di tengah jalan, dengan T₀ = 2, suhunya tinggal 2 × 0,25 = <b>0,5</b>.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Jarak dihitung lurus.",
+     "Jalan sungguhan berbelok, satu arah, dan macet."
+    ],
+    [
+     "Satu kurir, tanpa janji waktu.",
+     "Paket \"sampai sebelum jam 12\" mengubah segalanya."
+    ],
+    [
+     "Hasilnya baik, bukan pasti terbaik.",
+     "Tidak ada jaminan, dan dua kali dijalankan bisa berbeda."
+    ],
+    [
+     "Laju pendinginannya pas.",
+     "Terlalu cepat terjebak lagi, terlalu lambat buang waktu."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Dinginkan rutenya",
+   "lead": "Kotak oranye adalah gudang. Jalankan pencariannya dan lihat rute yang kusut menjadi rapi.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"390\" aria-label=\"Rute kurir di peta\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Suhu awal <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"0\" max=\"60\" value=\"20\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"an\">Jalankan pencarian</button><button type=\"button\" class=\"btn\" id=\"td\">Terdekat dulu</button></div></div></div>",
+   "coba": [
+    [
+     "Pilih suhu awal 2,0 dan tekan \"Jalankan pencarian\". Perhatikan beberapa detik pertama.",
+     "Apakah rutenya selalu membaik di setiap langkah?",
+     "<p>Tidak. Di awal jaraknya naik turun, bahkan sempat memburuk. Setelah suhunya turun, barulah ia mengunci.</p>\n<p><b>Artinya:</b> kekacauan di awal itu memang disengaja, supaya ia sempat melihat banyak bentuk rute.</p>"
+    ],
+    [
+     "Buat suhu awal 0, lalu jalankan beberapa kali.",
+     "Kalau hanya menerima yang membaik, apakah hasilnya sama?",
+     "<p>Kadang sama bagusnya, tapi rata-ratanya 51,0 km dan paling sialnya 54,2 km. Dengan suhu 2,0: 49,7 dan 52,8 km.</p>\n<p><b>Artinya:</b> tanpa keberanian, hasilnya bergantung pada keberuntungan awal.</p>"
+    ],
+    [
+     "Naikkan suhu awal ke 6,0.",
+     "Kalau sedikit berani itu baik, sangat berani lebih baik?",
+     "<p>Tidak. Rata-ratanya 50,0 km, tidak lebih baik daripada suhu 0,5 atau 2,0.</p>\n<p><b>Artinya:</b> waktu habis untuk mengembara. Yang penting bukan seberapa panas, tapi pendinginan yang cukup lama.</p>"
+    ],
+    [
+     "Bandingkan hasil akhirnya dengan cara terdekat dulu.",
+     "Untuk 30 alamat di demo ini, berapa bedanya?",
+     "<p>Terdekat dulu 54,4 km, sekitar 5 km lebih panjang daripada hasil rata-rata annealing.</p>\n<p><b>Artinya:</b> cara cepat sering sudah lumayan. Annealing dipakai ketika selisih beberapa persen berharga.</p>"
+    ]
+   ],
+   "refleksi": "<p>Jadi kurir yang menjauh dari rumahmu mungkin tidak salah jalan. Kalau ia mampir ke rumahmu sekarang, ia harus kembali ke kompleks sebelah nanti, dan total perjalanannya bertambah. Yang dihemat adalah hari kurirnya, bukan jarak ke rumahmu saja.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Terlalu banyak untuk dicoba semua",
+     "40 alamat punya sekitar 4 × 10⁴⁷ urutan."
+    ],
+    [
+     "Terdekat dulu itu lumayan",
+     "Tapi ia meninggalkan alamat jauh yang mahal di akhir hari."
+    ],
+    [
+     "Sesekali mundur supaya bisa maju",
+     "Menerima rute yang lebih buruk menolong keluar dari jebakan."
+    ],
+    [
+     "Dinginkan pelan-pelan",
+     "Berani di awal, hati-hati di akhir."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🔌 Desain chip",
+     "Menata jutaan komponen supaya kabelnya pendek."
+    ],
+    [
+     "📅 Jadwal kuliah",
+     "Menyusun kelas tanpa bentrok ruang dan dosen."
+    ],
+    [
+     "🧬 Lipatan protein",
+     "Mencari bentuk dengan energi terendah."
+    ],
+    [
+     "🏭 Pabrik",
+     "Mengurutkan pekerjaan di mesin."
+    ],
+    [
+     "🔭 Teleskop",
+     "Menyusun urutan bintang yang diamati semalam."
+    ],
+    [
+     "🧠 Pelatihan AI",
+     "Langkah besar di awal, langkah kecil di akhir."
+    ]
+   ],
+   "lakukan_judul": "Coba di akhir pekanmu",
+   "lakukan": [
+    "Tulis semua tempat yang harus didatangi, lalu cari dulu yang jauh dan sendirian. Jangan sisakan di akhir.",
+    "Gambar rutemu di peta. Kalau ada garis yang bersilangan, hampir pasti bisa dipendekkan.",
+    "Kalau rencanamu mentok, coba satu susunan yang sengaja berbeda, lalu perbaiki dari sana.",
+    "Beri kurirmu waktu. Titik yang menjauh di peta belum tentu tersesat."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Susun rute <span class=\"hl\">40 paket</span> dengan Python",
+  "sub": "Kita sebar 40 alamat, mencoba cara terdekat dulu, lalu menulis simulated annealing untuk memperpendeknya.",
+  "rencana": "Di akhir kita uji sendiri klaim yang paling aneh: apakah sesekali menerima rute yang lebih buruk benar-benar membantu?",
+  "sederhana": "Sistem sungguhan mengatur banyak kurir sekaligus dengan jalan asli, janji waktu, dan kapasitas. Kita memakai satu kurir dan jarak lurus.",
+  "alat": [
+   [
+    "numpy",
+    "jarak antaralamat dan langkah acak"
+   ],
+   [
+    "matplotlib",
+    "menggambar rute"
+   ]
+  ],
+  "data": "Satu gudang dan 40 alamat acak di kota simulasi berukuran 10 × 10 km.",
+  "data_singkat": "40 alamat acak di kota 10 × 10 km",
+  "ringkas": "Bandingkan rute terdekat dulu dengan simulated annealing untuk 40 alamat simulasi.",
+  "alur": [
+   "sebar alamat",
+   "terdekat dulu",
+   "balik potongan",
+   "dinginkan",
+   "bandingkan"
+  ],
+  "asumsi": [
+   [
+    "Jarak lurus.",
+    "Tidak ada jalan, lampu merah, atau macet."
+   ],
+   [
+    "Berangkat dan pulang ke gudang.",
+    "Rutenya sebuah lingkaran."
+   ],
+   [
+    "Tidak ada batas waktu.",
+    "Paket mana pun boleh lebih dulu."
+   ],
+   [
+    "Satu kurir.",
+    "Semua paket muat dalam satu perjalanan."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Sebar alamat dan hitung kemungkinannya",
+    "isi": "<p><code>D</code> menyimpan jarak setiap pasangan alamat, sehingga panjang rute tinggal dijumlahkan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Lima alamat hanya 60 rute. Empat puluh alamat 4,1 × 10⁴⁷ rute. Mencoba semuanya bukan pilihan.</p>",
+    "keluaran": " 5 alamat: 6.0e+01 rute berbeda\n10 alamat: 1.8e+06 rute berbeda\n40 alamat: 4.1e+47 rute berbeda"
+   },
+   {
+    "tag": "ml",
+    "judul": "Cara pertama: terdekat dulu",
+    "isi": "<p>Selama masih ada sisa, pilih alamat yang paling dekat dari posisi sekarang.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Totalnya 58,3 km. Sepuluh perjalanan pertama pendek (1,2 km), lima terakhir dua kali lebih panjang (2,6 km), karena yang jauh tertinggal.</p>",
+    "keluaran": "Terdekat dulu : 58.3 km\n  10 perjalanan pertama rata-rata 1.2 km, 5 terakhir 2.6 km"
+   },
+   {
+    "tag": "ml",
+    "judul": "Cara kedua: simulated annealing",
+    "isi": "<p>Setiap putaran membalik satu potongan rute. <code>beda</code> cukup dihitung dari dua sambungan yang berubah, jadi 60.000 putaran selesai dalam sekitar satu detik.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rute acak 196,7 km menyusut menjadi 50,2 km. Peluang menerima tambahan 1 km turun dari 61% ke 0,7% seiring pendinginan.</p>",
+    "keluaran": "Peluang menerima rute 1 km lebih panjang: suhu 2 -> 61%, suhu 0.2 -> 0.7%\nRute acak awal: 196.7 km -> akhirnya 50.2 km"
+   },
+   {
+    "tag": "ml",
+    "judul": "Uji: apakah suhu memang perlu?",
+    "isi": "<p>Jalankan masing-masing sepuluh kali dari rute awal yang berbeda.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Yang terbaik sama, 49,9 km. Bedanya ada di hari sial: tanpa suhu bisa 56,1 km, dengan suhu paling buruk 52,5 km. Suhu membuat hasilnya bisa diandalkan.</p>",
+    "keluaran": "10 kali percobaan  | terbaik | rata-rata | terburuk\ntanpa suhu         |    49.9 |      52.5 | 56.1\ndengan suhu        |    49.9 |      50.9 | 52.5\nHemat dibanding terdekat dulu: 14%"
+   }
+  ],
+  "hasil": "<p>Tiga gambar dari kiri ke kanan.</p>\n<ul><li><b>Terdekat dulu:</b> ada beberapa garis panjang yang memotong kota. Itulah perjalanan menjemput alamat yang tertinggal.</li><li><b>Simulated annealing:</b> rutenya hampir tidak bersilangan, seperti tali yang ditarik rapi.</li><li><b>Kurva jarak:</b> turun tajam di awal, bergetar di tengah karena masih menerima langkah buruk, lalu tenang di sekitar 50 km.</li></ul>\n<p>Getaran itu bukan kesalahan. Di sanalah algoritmanya sedang mencari jalan keluar dari jebakan.</p>",
+  "file": "statville_45_rutekurir.py",
+  "keluaran_penuh": " 5 alamat: 6.0e+01 rute berbeda\n10 alamat: 1.8e+06 rute berbeda\n40 alamat: 4.1e+47 rute berbeda\n\nTerdekat dulu : 58.3 km\n  10 perjalanan pertama rata-rata 1.2 km, 5 terakhir 2.6 km\n\nPeluang menerima rute 1 km lebih panjang: suhu 2 -> 61%, suhu 0.2 -> 0.7%\nRute acak awal: 196.7 km -> akhirnya 50.2 km\n\n10 kali percobaan  | terbaik | rata-rata | terburuk\ntanpa suhu         |    49.9 |      52.5 | 56.1\ndengan suhu        |    49.9 |      50.9 | 52.5\nHemat dibanding terdekat dulu: 14%",
+  "waktu": "2,6",
+  "grafik": "grafik/grafik_45.png"
+ }
+}
