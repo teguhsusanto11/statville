@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 76,
+ "judul": "Kenapa antibiotik tidak boleh diminum sembarangan, dan kenapa lamanya mengikuti resep dokter?",
+ "bidang": "Mikrobiologi",
+ "konsep": "Seleksi alam sebagai simulasi populasi stokastik",
+ "title": "Kenapa antibiotik tidak boleh diminum sembarangan, dan kenapa lamanya mengikuti resep dokter?",
+ "desc": "Kenapa bakteri kebal makin banyak, dan apakah aturan \"harus dihabiskan\" itu tepat? Dijelaskan dengan seleksi alam dan odds yang berlipat setiap hari.",
+ "sumber": "Antimicrobial Resistance Collaborators (2022). Global burden of bacterial antimicrobial resistance in 2019, The Lancet. Llewelyn, M. J., dkk. (2017). The antibiotic course has had its day, BMJ. Bakteri, pasien, dan jumlah hari di halaman ini simulasi, bukan anjuran pengobatan.",
+ "kerja": {
+  "hook": {
+   "h1": "Pilek tiga hari. <span class=\"hl\">Minum sisa antibiotik saja?</span>",
+   "cerita": "<p>Hidungmu mampet dan tenggorokanmu perih. Di laci ada sisa antibiotik dari sakit gigi tahun lalu. Tetangga bilang manjur. Dua butir saja, apa ruginya?</p>\n<p>Pilek dan flu disebabkan virus, dan antibiotik tidak bisa membunuh virus. Jadi obat itu tidak menolongmu. Tetapi ia juga tidak diam. Di ususmu ada triliunan bakteri baik yang ikut menelannya.</p>",
+   "hero_svg": "<g class=\"ink thin\"><path style=\"fill:none\" d=\"M150 60 q-60 10 -60 90 v90 q0 90 90 100 h200 q90 -10 90 -100 v-90 q0 -80 -60 -90\"/><rect x=\"130\" y=\"130\" width=\"62\" height=\"28\" rx=\"14\"/><rect x=\"220\" y=\"110\" width=\"62\" height=\"28\" rx=\"14\"/><rect x=\"320\" y=\"126\" width=\"62\" height=\"28\" rx=\"14\"/><rect x=\"140\" y=\"200\" width=\"62\" height=\"28\" rx=\"14\"/><rect x=\"360\" y=\"196\" width=\"62\" height=\"28\" rx=\"14\"/><rect x=\"170\" y=\"270\" width=\"62\" height=\"28\" rx=\"14\"/><path style=\"fill:none\" d=\"M142 118 l38 52 M180 118 l-38 52 M232 98 l38 52 M270 98 l-38 52 M332 114 l38 52 M370 114 l-38 52 M152 188 l38 52 M190 188 l-38 52 M372 184 l38 52 M410 184 l-38 52\"/></g><g class=\"acc\"><rect x=\"250\" y=\"206\" width=\"66\" height=\"30\" rx=\"15\"/><rect x=\"290\" y=\"262\" width=\"66\" height=\"30\" rx=\"15\"/><rect x=\"252\" y=\"20\" width=\"60\" height=\"30\" rx=\"15\"/></g><path class=\"ink thin\" style=\"fill:none\" d=\"M282 56 v34 M274 80 l8 12 l8 -12\"/><text x=\"325\" y=\"318\" class=\"hand acc-t\" text-anchor=\"middle\">yang kebal</text><text x=\"405\" y=\"42\" class=\"hand\" text-anchor=\"middle\">antibiotik</text><text x=\"280\" y=\"378\" class=\"hand\" text-anchor=\"middle\">bakteri di ususmu</text>",
+   "hero_alt": "Sketsa: sebutir obat masuk ke usus berisi bakteri, sebagian besar tercoret dan dua yang kebal tersisa",
+   "stats": [
+    [
+     "1,27 juta",
+     "Kematian di dunia pada 2019 yang disebabkan langsung oleh bakteri kebal obat.",
+     "Antimicrobial Resistance Collaborators, 2022"
+    ],
+    [
+     "0,1% → 11%",
+     "Porsi bakteri usus yang kebal di simulasi, sebelum dan setelah 7 hari minum antibiotik.",
+     "Simulasi StatVille"
+    ],
+    [
+     "0%",
+     "Manfaat antibiotik untuk flu dan pilek, karena keduanya disebabkan virus.",
+     "Prinsip dasar antibiotik"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Siapa yang sebenarnya menjadi kebal?",
+   "lead": "Bukan tubuhmu. Yang menjadi kebal adalah bakterinya, dan sebagian besar terjadi di tempat yang tidak kamu perhatikan.",
+   "isi": "<h3>Kebun dan racun rumput</h3>\n<p>Di kebunmu tumbuh seribu rumput. Satu di antaranya kebetulan tahan racun. Kamu menyemprot setiap hari. Rumput biasa mati, dan lahannya kosong. Siapa yang mengisi lahan kosong itu? Anak cucu si rumput tahan racun.</p>\n<p>Racunnya tidak <b>mengajari</b> rumput menjadi kebal. Ia hanya menyingkirkan saingannya. Itulah seleksi alam, dan pada bakteri yang membelah berkali-kali sehari, kejadiannya cepat.</p>\n<p>Antibiotik menyelamatkan sangat banyak nyawa ketika memang dibutuhkan. Persoalannya adalah pemakaian yang tidak perlu, atau lebih lama dari yang perlu.</p>\n<p class=\"note\">Jumlah hari di simulasi ini karangan. Jangan memakainya untuk menentukan lama pengobatanmu. Lama yang tepat berbeda untuk setiap penyakit, dan hanya dokter yang memeriksamu yang bisa menentukannya.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang terjadi di usus setiap hari minum?",
+     "t1"
+    ],
+    [
+     "Kenapa berhenti sendiri juga berisiko?",
+     "t2"
+    ],
+    [
+     "Apakah antibiotik harus selalu dihabiskan?",
+     "t3"
+    ],
+    [
+     "Apa urusannya dengan orang lain?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Seratus di antara seratus ribu",
+   "lead": "Ikuti 100.000 bakteri baik di usus. Di awal, 100 di antaranya kebetulan kebal.",
+   "langkah": [
+    {
+     "judul": "Setiap hari perbandingannya berlipat",
+     "label": "Di usus",
+     "isi": "<p>Di awal, untuk setiap 1 bakteri kebal ada 999 yang peka. Setiap hari minum obat, yang peka lebih banyak mati, sehingga perbandingannya menjadi dua kali lebih menguntungkan bagi yang kebal: 2 banding 999, lalu 4, 8, 16.</p>\n<p>Tiga hari pertama hampir tidak terasa, karena yang kebal belum sampai 1%. Setelah <b>7 hari</b> porsinya 11%. Kalau diteruskan sampai 14 hari, porsinya 94%.</p>\n<p>Pertumbuhan berlipat memang begitu: lama terlihat kecil, lalu tiba-tiba besar.</p>",
+     "tanya": [
+      "bakteri usus kan baik, kenapa khawatir?",
+      "Bakteri bisa saling memberi gen kebal. Bakteri usus yang kebal juga bisa menyebabkan sakit kalau berpindah tempat, misalnya ke saluran kemih."
+     ]
+    },
+    {
+     "judul": "Berhenti terlalu dini, penyakitnya bisa kembali",
+     "label": "Di tempat infeksi",
+     "isi": "<p>Sekarang lihat bakteri penyebab sakitnya. Obat menyisakan 35% setiap hari, dan daya tahan tubuh membersihkan sebagian lagi. Mulai dari satu juta: 330.000, lalu 95.500, lalu 13.425, lalu habis di hari keempat.</p>\n<p>Kalau obatnya berhenti di hari kedua, 95.500 bakteri yang tersisa membelah lagi. Tubuh tidak sanggup mengejar, dan sakitnya kambuh. Pasien yang infeksinya lebih berat butuh hari yang lebih banyak. Karena itu lamanya <b>tidak bisa disamaratakan</b>.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Jadi, harus dihabiskan atau tidak?",
+     "label": "Yang sedang diperdebatkan",
+     "isi": "<p>Dulu nasihatnya selalu sama: habiskan, supaya bakterinya tidak menjadi kebal. Pada 2017 sekelompok peneliti menulis di jurnal BMJ bahwa bukti untuk alasan itu lemah. Untuk banyak bakteri, minum <b>lebih lama dari perlu</b> justru memperbesar seleksi, dan beberapa penyakit terbukti cukup diobati lebih singkat.</p>\n<p>Ada pengecualian penting. Pada tuberkulosis, menghentikan obat terlalu dini memang berbahaya dan mendorong kekebalan.</p>",
+     "tanya": [
+      "lalu aku harus bagaimana?",
+      "Ikuti dosis dan lama yang ditulis dokter. Kalau sudah merasa sembuh, atau obatnya habis tetapi belum membaik, jangan memutuskan sendiri. Telepon atau datangi dokternya."
+     ]
+    },
+    {
+     "judul": "Bakterimu berpindah ke orang lain",
+     "label": "Dari satu usus ke satu kota",
+     "isi": "<p>Setelah obat berhenti, porsi bakteri kebal turun perlahan, sebab menjadi kebal ada ongkosnya. Tetapi turunnya jauh lebih lambat daripada naiknya. Di simulasi, sebulan kemudian porsinya masih 3,8%, dari awalnya 0,1%.</p>\n<p>Selama itu bakterinya bisa berpindah lewat tangan, makanan, dan air. Obat yang kamu minum tanpa perlu ikut menentukan apakah obat yang sama masih manjur untuk tetanggamu tahun depan.</p>",
+     "tanya": null
+    }
+   ],
+   "perlu": "<p>Orang sulit merasakan pertumbuhan berlipat. Tiga hari pertama tampak aman, jadi kita mengira empat belas hari hanya sedikit lebih buruk. Dengan menghitungnya hari demi hari, jaraknya kelihatan.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Perbandingan yang kebal dengan yang peka bernama odds. Keuntungan harian bernama koefisien seleksi, dan keacakannya diundi dengan distribusi binomial.",
+   "istilah": [
+    [
+     "Porsi yang kebal",
+     "frekuensi",
+     "p"
+    ],
+    [
+     "Yang kebal dibanding yang peka",
+     "odds",
+     "O = p/(1−p)"
+    ],
+    [
+     "Berlipat berapa setiap hari",
+     "rasio kebugaran",
+     "w"
+    ],
+    [
+     "Lama minum",
+     "jumlah hari",
+     "t"
+    ],
+    [
+     "Kebetulan saat jumlahnya sedikit",
+     "hanyutan genetik",
+     "–"
+    ],
+    [
+     "Bakteri lain yang ikut terseleksi",
+     "seleksi sampingan",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Tujuh kali berlipat dua",
+     "html": "<svg viewBox=\"0 0 640 250\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M50 205 H610\"/></g><g class=\"acc\"><rect x=\"70\" y=\"203\" width=\"44\" height=\"2\"/><rect x=\"138\" y=\"202\" width=\"44\" height=\"3\"/><rect x=\"206\" y=\"199\" width=\"44\" height=\"6\"/><rect x=\"274\" y=\"194\" width=\"44\" height=\"11\"/><rect x=\"342\" y=\"183\" width=\"44\" height=\"22\"/><rect x=\"410\" y=\"161\" width=\"44\" height=\"44\"/><rect x=\"478\" y=\"120\" width=\"44\" height=\"85\"/><rect x=\"546\" y=\"41\" width=\"44\" height=\"164\"/></g><text x=\"92\" y=\"192\" class=\"hand sm\" text-anchor=\"middle\">0,1</text><text x=\"160\" y=\"191\" class=\"hand sm\" text-anchor=\"middle\">0,2</text><text x=\"228\" y=\"188\" class=\"hand sm\" text-anchor=\"middle\">0,4</text><text x=\"296\" y=\"183\" class=\"hand sm\" text-anchor=\"middle\">0,8</text><text x=\"364\" y=\"172\" class=\"hand sm\" text-anchor=\"middle\">1,6</text><text x=\"432\" y=\"150\" class=\"hand sm\" text-anchor=\"middle\">3,1</text><text x=\"500\" y=\"109\" class=\"hand sm\" text-anchor=\"middle\">6,0</text><text x=\"568\" y=\"31\" class=\"hand acc-t\" text-anchor=\"middle\">11,4%</text><text x=\"92\" y=\"230\" class=\"hand sm\" text-anchor=\"middle\">awal</text><text x=\"296\" y=\"230\" class=\"hand sm\" text-anchor=\"middle\">hari 3</text><text x=\"568\" y=\"230\" class=\"hand sm\" text-anchor=\"middle\">hari 7</text></svg>",
+     "ket": "Porsi bakteri kebal dalam persen. Sampai hari ketiga nyaris tidak terlihat, padahal lipatannya selalu sama."
+    }
+   ],
+   "rumus": [
+    [
+     "Odds berlipat setiap hari",
+     "\\[ O_t = O_0 \\times w^{t} \\qquad O_7 = \\frac{100}{99.900} \\times 2^7 = 0{,}001 \\times 128 = 0{,}128 \\]",
+     "<p>Awalnya 100 yang kebal dan 99.900 yang peka, jadi O₀ = 0,001. Setiap hari dikali w = 2. Tujuh hari berarti dikali 2 tujuh kali, yaitu 128.</p>"
+    ],
+    [
+     "Kembalikan menjadi porsi",
+     "\\[ p_t = \\frac{O_t}{1 + O_t} = \\frac{0{,}128}{1{,}128} = 0{,}114 = 11{,}4\\% \\]",
+     "<p>Odds 0,128 berarti 128 yang kebal untuk setiap 1.000 yang peka. Dari 1.128 bakteri, 128 kebal. Untuk 14 hari: 0,001 × 16.384 = 16,4, sehingga porsinya 16,4 / 17,4 = <b>94%</b>.</p>"
+    ],
+    [
+     "Bakteri penyebab sakit",
+     "\\[ N_{t+1} = 0{,}35\\,N_t - 20.000 \\qquad 1.000.000 \\to 330.000 \\to 95.500 \\to 13.425 \\to 0 \\]",
+     "<p>0,35 adalah sisa setelah obat bekerja seharian. 20.000 adalah yang dibersihkan daya tahan tubuh. Hitungan pertama: 0,35 × 1.000.000 − 20.000 = 330.000. Tanpa obat, 0,35 diganti 2 karena bakterinya membelah.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Keuntungan harian tetap 2 kali lipat.",
+     "Kenyataannya bergantung pada jenis obat, dosis, dan bakterinya."
+    ],
+    [
+     "Semua orang mulai dengan 0,1% yang kebal.",
+     "Setiap orang membawa campuran bakteri yang berbeda."
+    ],
+    [
+     "Infeksinya hanya berisi bakteri peka.",
+     "Kalau sejak awal kebal, obatnya tidak akan bekerja."
+    ],
+    [
+     "Daya tahan tubuhnya sama.",
+     "Pada bayi, lansia, dan orang dengan penyakit tertentu, kemampuannya berbeda."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Ubah lamanya, lalu lihat dua akibatnya",
+   "lead": "Garis oranye adalah porsi bakteri usus yang kebal. Angka pertama di sampingnya menunjukkan berapa pasien yang infeksinya beres.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"370\" aria-label=\"Porsi bakteri usus yang kebal selama 30 hari\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"pn\"><button type=\"button\" class=\"on\" data-v=\"b\">Infeksi bakteri</button><button type=\"button\" data-v=\"v\">Flu (virus)</button></div></div><div class=\"ctrl col\"><label>Lama minum antibiotik <output id=\"dO\"></output><input type=\"range\" id=\"d\" min=\"0\" max=\"21\" value=\"7\" step=\"1\"></label><label>Keuntungan bakteri kebal per hari <output id=\"wO\"></output><input type=\"range\" id=\"w\" min=\"10\" max=\"30\" value=\"20\" step=\"1\"></label><label>Bakteri kebal di awal <output id=\"aO\"></output><input type=\"range\" id=\"a\" min=\"1\" max=\"100\" value=\"10\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Turunkan lama minum dari 7 menjadi 2 hari.",
+     "Bakteri usus yang kebal turun. Apakah ini kabar baik?",
+     "<p>Porsinya hanya 0,4%, tetapi pasien yang sembuh tinggal 25%.</p>\n<p><b>Artinya:</b> berhenti sendiri menukar masalah masa depan dengan penyakit yang kambuh sekarang.</p>"
+    ],
+    [
+     "Naikkan menjadi 14 hari.",
+     "Apakah pasiennya lebih sembuh daripada 7 hari?",
+     "<p>Tidak. Sama-sama 100% di simulasi ini, tetapi bakteri kebalnya melonjak dari 11% menjadi 94%.</p>\n<p><b>Artinya:</b> memperpanjang sendiri \"supaya lebih yakin\" tidak menambah manfaat, hanya menambah seleksi.</p>"
+    ],
+    [
+     "Pilih \"Flu (virus)\" dan atur 5 hari.",
+     "Apa yang didapat dan apa yang dibayar?",
+     "<p>Yang terbantu 0%. Bakteri usus yang kebal tetap naik menjadi 3,1%.</p>\n<p><b>Artinya:</b> untuk penyakit karena virus, seluruh harganya dibayar tanpa mendapat apa-apa.</p>"
+    ],
+    [
+     "Kembali ke infeksi bakteri, 7 hari, lalu naikkan bakteri kebal di awal menjadi 1%.",
+     "Seberapa besar pengaruh keadaan awal?",
+     "<p>Puncaknya menjadi 56%, bukan 11%.</p>\n<p><b>Artinya:</b> setiap pemakaian meninggalkan sisa yang membuat pemakaian berikutnya mulai dari tempat yang lebih buruk.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke laci obatmu. Dua butir sisa itu tidak menyembuhkan pilek, dan tidak cukup untuk mengobati apa pun. Yang ia lakukan hanya menyiangi kebun di perutmu untuk bakteri yang salah.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Obat menyeleksi, bukan mengajari",
+     "Yang kebal sudah ada, lalu kehilangan saingannya."
+    ],
+    [
+     "Tidak perlu berarti rugi",
+     "Untuk flu dan pilek, manfaatnya nol dan seleksinya tetap berjalan."
+    ],
+    [
+     "Terlalu singkat dan terlalu lama sama-sama berisiko",
+     "Yang satu kambuh, yang lain memperbanyak bakteri kebal."
+    ],
+    [
+     "Lamanya urusan dokter",
+     "Setiap infeksi butuh waktu yang berbeda."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🌾 Hama sawah",
+     "Racun yang sama terus-menerus menyisakan hama yang tahan."
+    ],
+    [
+     "🦟 Nyamuk",
+     "Beberapa obat semprot sudah tidak mempan."
+    ],
+    [
+     "🐄 Peternakan",
+     "Antibiotik pada hewan juga ikut menyeleksi."
+    ],
+    [
+     "🎗️ Kanker",
+     "Sel yang tahan obat bisa tersisa dan tumbuh lagi."
+    ],
+    [
+     "📧 Filter spam",
+     "Spam yang lolos adalah yang gayanya ditiru berikutnya."
+    ],
+    [
+     "🤖 Algoritma genetik",
+     "Komputer memakai seleksi untuk mencari jawaban."
+    ]
+   ],
+   "lakukan_judul": "Menjaga antibiotik tetap manjur",
+   "lakukan": [
+    "Minum antibiotik hanya dengan resep dokter, dengan dosis dan lama yang ditulis di resep.",
+    "Jangan berhenti atau memperpanjang sendiri. Tanyakan dulu ke dokter.",
+    "Jangan menyimpan sisa untuk nanti, dan jangan membaginya. Tanyakan ke apotek cara membuangnya.",
+    "Kalau hanya pilek, tanyakan ke dokter: \"apakah ini memang butuh antibiotik?\""
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Simulasikan <span class=\"hl\">seleksi bakteri</span> dengan Python",
+  "sub": "Kita ikuti dua populasi sekaligus: bakteri baik di usus dan bakteri penyebab sakit, lalu membandingkan empat cerita minum obat.",
+  "rencana": "Simulasi memperlihatkan dua akibat yang tidak mungkin dilihat bersamaan oleh pasien: sembuh atau tidak, dan berapa bakteri kebal yang ditinggalkan.",
+  "sederhana": "Ini model mainan untuk memahami arah perubahannya. Ia tidak bisa dipakai menentukan lama pengobatan.",
+  "alat": [
+   [
+    "numpy",
+    "undian binomial dan pasien simulasi"
+   ],
+   [
+    "matplotlib",
+    "porsi bakteri kebal per hari"
+   ]
+  ],
+  "data": "100.000 bakteri usus dengan 100 yang kebal di awal, dan 2.000 pasien simulasi dengan infeksi ringan sampai berat.",
+  "data_singkat": "bakteri dan 2.000 pasien simulasi",
+  "ringkas": "Hitung seleksi di usus, hitung kesembuhan, bandingkan empat cerita, lalu perluas ke satu kota.",
+  "alur": [
+   "seleksi harian",
+   "kesembuhan",
+   "empat cerita",
+   "satu kota"
+  ],
+  "asumsi": [
+   [
+    "Odds berlipat 2 per hari saat minum.",
+    "Menyusut 5% per hari setelah berhenti."
+   ],
+   [
+    "Obat menyisakan 35% per hari.",
+    "Berlaku untuk bakteri penyebab sakit yang peka."
+   ],
+   [
+    "Tubuh membersihkan 20.000 per hari.",
+    "Sama untuk semua pasien."
+   ],
+   [
+    "Resep 7 hari hanya contoh.",
+    "Bukan patokan untuk penyakit apa pun."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Jalankan seleksi di usus",
+    "isi": "<p>Setiap hari oddsnya dikali, diubah menjadi porsi, lalu 100.000 bakteri diundi dengan <code>rng.binomial</code>.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 0,10 menjadi 0,19, 0,38, 0,76, dan akhirnya 11,11%. Angkanya tidak tepat berlipat karena diundi.</p>",
+    "keluaran": "Hari minum ke- :      0      1      2      3      4      5      6      7\nPorsi kebal (%):   0.10   0.19   0.38   0.76   1.52   3.01   5.91  11.11"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung kesembuhan",
+    "isi": "<p>Fungsi <code>sembuh</code> mengulang satu baris rumus sampai bakterinya habis atau tidak terkendali.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dari 2 hari ke 7 hari, yang sembuh naik dari 24% menjadi 100%. Setelah itu tidak bertambah lagi, sedangkan bakteri kebalnya terus naik.</p>",
+    "keluaran": "Lama minum | sembuh | bakteri usus yang kebal di hari terakhir minum\n   1 hari  |     2% | 0.2%\n   2 hari  |    24% | 0.4%\n   3 hari  |    42% | 0.9%\n   5 hari  |    80% | 2.9%\n   7 hari  |   100% | 10.4%\n  10 hari  |   100% | 51.5%\n  14 hari  |   100% | 93.9%"
+   },
+   {
+    "tag": "s",
+    "judul": "Bandingkan empat cerita",
+    "isi": "<p>Setiap cerita punya lama minum sendiri. Untuk flu, tidak ada bakteri yang perlu dibunuh.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Yang sesuai resep mendapat 100% sembuh dan puncak 11,4%. Yang diperpanjang mendapat kesembuhan yang sama dengan puncak 94,7%.</p>",
+    "keluaran": "Cerita                         | sembuh berkat obat | porsi kebal tertinggi | sebulan kemudian\nsesuai resep (7 hari)          |               100% |                 11.4% | 3.8%\nberhenti sendiri (2 hari)      |                24% |                  0.4% | 0.1%\ndiperpanjang sendiri (14 hari) |               100% |                 94.7% | 89.2%\nminum untuk flu (5 hari)       |         0% (virus) |                  3.4% | 1.0%"
+   },
+   {
+    "tag": "s",
+    "judul": "Perluas ke satu kota",
+    "isi": "<p>Seribu orang memang butuh. Kita tambahkan orang yang minum tanpa perlu, sampai 60% dari seluruh pemakaian.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Orang yang membawa banyak bakteri kebal naik dari 713 menjadi 1.863. Kelebihannya seluruhnya berasal dari resep yang tidak perlu.</p>",
+    "keluaran": "Porsi resep yang tidak perlu | orang dengan bakteri kebal di atas 5% setelah minum obat\n                          0% | 713 orang dari 1000 yang minum\n                         30% | 1075 orang dari 1428 yang minum\n                         60% | 1863 orang dari 2500 yang minum"
+   }
+  ],
+  "hasil": "<p>Empat garis, satu untuk tiap cerita.</p>\n<ul><li><b>Oranye</b>, diperpanjang sendiri: naik mendekati 95% dan sebulan kemudian masih 89%.</li><li><b>Biru</b>, sesuai resep: puncaknya 11%, lalu turun perlahan.</li><li><b>Hijau</b>, minum untuk flu: puncaknya kecil, tetapi tidak ada manfaat yang ditukar dengannya.</li><li><b>Abu-abu</b>, berhenti sendiri di hari kedua: garisnya hampir rata di dasar. Yang tidak terlihat di grafik ini adalah 76% pasien yang sakitnya kambuh.</li></ul>",
+  "file": "statville_76_antibiotik.py",
+  "keluaran_penuh": "Hari minum ke- :      0      1      2      3      4      5      6      7\nPorsi kebal (%):   0.10   0.19   0.38   0.76   1.52   3.01   5.91  11.11\n\nLama minum | sembuh | bakteri usus yang kebal di hari terakhir minum\n   1 hari  |     2% | 0.2%\n   2 hari  |    24% | 0.4%\n   3 hari  |    42% | 0.9%\n   5 hari  |    80% | 2.9%\n   7 hari  |   100% | 10.4%\n  10 hari  |   100% | 51.5%\n  14 hari  |   100% | 93.9%\n\nCerita                         | sembuh berkat obat | porsi kebal tertinggi | sebulan kemudian\nsesuai resep (7 hari)          |               100% |                 11.4% | 3.8%\nberhenti sendiri (2 hari)      |                24% |                  0.4% | 0.1%\ndiperpanjang sendiri (14 hari) |               100% |                 94.7% | 89.2%\nminum untuk flu (5 hari)       |         0% (virus) |                  3.4% | 1.0%\n\nPorsi resep yang tidak perlu | orang dengan bakteri kebal di atas 5% setelah minum obat\n                          0% | 713 orang dari 1000 yang minum\n                         30% | 1075 orang dari 1428 yang minum\n                         60% | 1863 orang dari 2500 yang minum",
+  "waktu": "0,7",
+  "grafik": "grafik/grafik_76.png"
+ }
+}

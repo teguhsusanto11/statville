@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 71,
+ "judul": "Kenapa BMI \"normal\" belum tentu sehat, dan kenapa batas untuk orang Asia berbeda?",
+ "bidang": "Gizi klinis",
+ "konsep": "Indeks sebagai ukuran pengganti (proxy), korelasi, dan salah golongan",
+ "title": "Kenapa BMI \"normal\" belum tentu sehat, dan kenapa batas untuk orang Asia berbeda?",
+ "desc": "Kenapa atlet berotot disebut kegemukan dan orang berperut buncit disebut normal? Dijelaskan dengan ukuran pengganti, korelasi, dan salah golongan.",
+ "sumber": "WHO Expert Consultation (2004). Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies, The Lancet. Okorodudu, D. O., dkk. (2010). Diagnostic performance of body mass index to identify obesity as defined by body adiposity, International Journal of Obesity. Sommer, I., dkk. (2020). The performance of anthropometric tools to determine obesity, Scientific Reports. Dimas, Bagas, dan 2.000 orang di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Aplikasi bilang <span class=\"hl\">\"normal\"</span>. Perutmu bilang lain.",
+   "cerita": "<p>Dimas rajin angkat beban. Perutnya rata, lengannya keras. Aplikasi kesehatan menghitung BMI-nya 27,0 lalu memberi label merah: kelebihan berat badan.</p>\n<p>Bagas duduk di depan laptop sepuluh jam sehari. Celananya makin sempit di pinggang. BMI-nya 22,8, dan aplikasinya memberi centang hijau: normal. Siapa yang sebenarnya perlu diperingatkan?</p>",
+   "hero_svg": "<g class=\"ink\"><circle cx=\"165\" cy=\"90\" r=\"30\"/><path d=\"M165 120 v26 M112 146 h106 l-14 100 h-78 z M112 146 l-30 62 l18 40 M218 146 l30 62 l-18 40 M140 246 l-8 100 M190 246 l8 100\"/></g><g class=\"acc\"><circle cx=\"400\" cy=\"90\" r=\"30\"/><path d=\"M374 134 h52 q74 70 16 112 h-84 q-58 -42 16 -112 z\"/><path style=\"fill:none\" d=\"M400 120 v14 M374 136 l-46 50 l12 40 M426 136 l46 50 l-12 40 M382 246 l-6 100 M418 246 l6 100\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 352 H510\"/></g><text x=\"165\" y=\"395\" class=\"hand\" text-anchor=\"middle\">BMI 27,0: \"kelebihan\"</text><text x=\"400\" y=\"395\" class=\"hand acc-t\" text-anchor=\"middle\">BMI 22,8: \"normal\"</text>",
+   "hero_alt": "Sketsa: seorang atlet berbahu lebar dengan BMI 27,0 dan seorang berperut buncit dengan BMI 22,8",
+   "stats": [
+    [
+     "50%",
+     "Orang dengan lemak tubuh berlebih yang berhasil dikenali lewat BMI, gabungan 25 penelitian. Separuhnya lolos.",
+     "Okorodudu dkk., 2010"
+    ],
+    [
+     "23 dan 27,5",
+     "Titik BMI tambahan untuk tindakan pencegahan pada penduduk Asia, di samping batas umum 25 dan 30.",
+     "WHO Expert Consultation, 2004"
+    ],
+    [
+     "43% → 72%",
+     "Lemak berlebih yang tertangkap di simulasi kalau batasnya diturunkan dari 25 ke 23.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apa yang sebenarnya diukur BMI?",
+   "lead": "Yang ingin kita ketahui adalah lemak tubuh. Yang mudah diukur adalah berat dan tinggi badan.",
+   "isi": "<h3>Menebak isi koper dari beratnya</h3>\n<p>Petugas bandara menimbang kopermu: 20 kilogram. Dari angka itu ia tahu kopernya berat, tetapi tidak tahu isinya buku atau baju. Kalau kebanyakan penumpang membawa baju, tebakan \"banyak baju\" sering benar. Untuk penumpang yang membawa buku, tebakan itu salah.</p>\n<p>Timbangan badan juga begitu. Ia menjumlahkan lemak, otot, tulang, dan air tanpa memberi tahu porsinya. BMI membagi berat itu dengan tinggi badan, supaya orang tinggi tidak dirugikan. Isinya tetap tidak terlihat.</p>\n<p class=\"note\">Halaman ini untuk belajar statistika, bukan untuk mendiagnosis. Kalau khawatir dengan berat atau bentuk tubuhmu, bicarakan dengan dokter atau ahli gizi.</p>",
+   "pertanyaan": [
+    [
+     "Dari mana angka 27,0 itu?",
+     "t1"
+    ],
+    [
+     "Kenapa BMI tetap dipakai kalau tidak sempurna?",
+     "t2"
+    ],
+    [
+     "Siapa yang salah golongan?",
+     "t3"
+    ],
+    [
+     "Kenapa batas untuk orang Asia lebih rendah?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Dua koper dengan isi berbeda",
+   "lead": "Dimas dan Bagas sama-sama setinggi 170 cm. Kita bongkar kopernya satu per satu.",
+   "langkah": [
+    {
+     "judul": "Bongkar beratnya",
+     "label": "Dari mana angkanya",
+     "isi": "<p>Berat Dimas 78 kg. Hanya 12%-nya lemak, yaitu 9,4 kg. Sisanya, 68,6 kg, adalah otot, tulang, dan air.</p>\n<p>Berat Bagas 66 kg, lebih ringan 12 kg. Tetapi 29%-nya lemak, yaitu <b>19,1 kg</b>, dua kali lemak Dimas.</p>\n<p>BMI hanya melihat 78 dan 66. Karena itu Dimas tampak lebih bermasalah.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Untuk kebanyakan orang, tebakannya masuk akal",
+     "label": "Ukuran pengganti",
+     "isi": "<p>Orang seperti Dimas sedikit. Pada kebanyakan orang, berat yang bertambah setelah dewasa sebagian besar memang lemak. Jadi BMI dan lemak <b>naik bersama</b>, walaupun tidak selalu.</p>\n<p>Ukuran yang dipakai karena yang asli sulit didapat bernama ukuran pengganti. Mengukur lemak dengan teliti butuh alat khusus. Mengukur BMI cukup dengan timbangan dan meteran.</p>",
+     "tanya": [
+      "seberapa kuat hubungannya?",
+      "Di simulasi kita, korelasinya 0,67 pada pria dan 0,74 pada wanita. Angka 1 berarti selalu sejalan, dan 0 berarti tidak ada hubungan. Jadi kuat, tetapi masih banyak ruang untuk meleset."
+     ]
+    },
+    {
+     "judul": "Garis batas membuat dua macam salah",
+     "label": "Salah golongan",
+     "isi": "<p>Tarik garis di BMI 25. Sekarang ada dua kelompok yang keliru.</p>\n<ul><li><b>Ditandai, padahal lemaknya tidak berlebih</b>, seperti Dimas.</li><li><b>Lolos, padahal lemaknya berlebih</b>, seperti Bagas.</li></ul>\n<p>Kelompok kedua biasanya lebih banyak. Di simulasi, dari 823 orang berlemak berlebih, 473 lolos dari batas 25.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kenapa batasnya digeser untuk orang Asia",
+     "label": "23 dan 25",
+     "isi": "<p>Pada BMI yang sama, orang Asia rata-rata membawa lemak lebih banyak, terutama di sekitar perut, dan diabetes serta penyakit jantung mulai banyak muncul di BMI yang lebih rendah. Tinjauan pakar WHO tahun 2004 menemukan risikonya mulai terlihat di BMI 22 sampai 25, tergantung negaranya.</p>\n<p>Karena itu ditambahkan titik 23 dan 27,5 untuk tindakan pencegahan. Batas umum 25 dan 30 tidak dihapus. Di Indonesia, beberapa pedoman juga memakai angka yang berbeda, jadi jangan heran kalau dua aplikasi memberi label yang berlainan.</p>",
+     "tanya": [
+      "jadi angka mana yang benar?",
+      "Garis batas selalu hasil kesepakatan, bukan garis di alam. Tubuhmu tidak berubah saat BMI lewat dari 24,9 ke 25,0. Yang lebih berguna adalah arahnya dari tahun ke tahun, ditambah lingkar pinggang, tekanan darah, dan gula darah."
+     ]
+    }
+   ],
+   "perlu": "<p>Satu angka memang enak dibaca. Statistika memaksa kita bertanya dua hal lagi: seberapa erat angka itu dengan yang ingin kita ketahui, dan siapa yang dirugikan saat hubungannya tidak sempurna.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Angka yang menggantikan sesuatu yang sulit diukur bernama ukuran pengganti atau proxy.",
+   "istilah": [
+    [
+     "Berat dibagi tinggi kuadrat",
+     "indeks massa tubuh (BMI)",
+     "B / T²"
+    ],
+    [
+     "Lemak dibagi tinggi kuadrat",
+     "indeks massa lemak",
+     "FMI"
+    ],
+    [
+     "Bagian selain lemak dibagi tinggi kuadrat",
+     "indeks massa bebas lemak",
+     "FFMI"
+    ],
+    [
+     "Seberapa sejalan dua ukuran",
+     "korelasi",
+     "r"
+    ],
+    [
+     "Yang berlebih dan tertangkap",
+     "sensitivitas",
+     "Se"
+    ],
+    [
+     "Yang tidak berlebih tetapi ditandai",
+     "false positive",
+     "1 − Sp"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "BMI menumpuk dua hal yang berbeda",
+     "html": "<svg viewBox=\"0 0 640 230\" class=\"sk\"><g class=\"ink thin\"><rect x=\"150\" y=\"50\" width=\"380\" height=\"46\"/><rect x=\"150\" y=\"130\" width=\"259\" height=\"46\"/><path style=\"fill:none\" d=\"M518 34 V190\" stroke-dasharray=\"6 6\"/></g><g class=\"acc\"><rect x=\"530\" y=\"50\" width=\"52\" height=\"46\"/><rect x=\"409\" y=\"130\" width=\"106\" height=\"46\"/></g><text x=\"30\" y=\"80\" class=\"hand\">Dimas</text><text x=\"30\" y=\"160\" class=\"hand\">Bagas</text><text x=\"340\" y=\"80\" class=\"hand\" text-anchor=\"middle\">23,7 tanpa lemak</text><text x=\"280\" y=\"160\" class=\"hand\" text-anchor=\"middle\">16,2 tanpa lemak</text><text x=\"556\" y=\"80\" class=\"hand acc-t\" text-anchor=\"middle\">3,2</text><text x=\"462\" y=\"160\" class=\"hand acc-t\" text-anchor=\"middle\">6,6 lemak</text><text x=\"518\" y=\"214\" class=\"hand sm\" text-anchor=\"middle\">BMI 23</text></svg>",
+     "ket": "Panjang batang adalah BMI. Batang Dimas lebih panjang, tetapi bagian birunya, yaitu lemak, hanya separuh milik Bagas."
+    }
+   ],
+   "rumus": [
+    [
+     "Indeks massa tubuh",
+     "\\[ \\text{BMI} = \\frac{\\text{berat (kg)}}{\\text{tinggi (m)}^2} \\qquad \\frac{78}{1{,}70^2} = \\frac{78}{2{,}89} = 27{,}0 \\]",
+     "<p>Kuadratkan dulu tingginya: 1,70 × 1,70 = 2,89. Lalu bagi beratnya. Untuk Bagas: 66 / 2,89 = <b>22,8</b>. Persen lemak tidak muncul di mana pun dalam rumus ini.</p>"
+    ],
+    [
+     "Bongkar menjadi dua bagian",
+     "\\[ \\text{BMI} = \\underbrace{\\frac{\\text{lemak}}{T^2}}_{\\text{FMI}} + \\underbrace{\\frac{\\text{bebas lemak}}{T^2}}_{\\text{FFMI}} \\qquad 27{,}0 = \\frac{9{,}4}{2{,}89} + \\frac{68{,}6}{2{,}89} = 3{,}2 + 23{,}7 \\]",
+     "<p>Lemak Dimas 12% × 78 = 9,4 kg. Sisanya 78 − 9,4 = 68,6 kg. Untuk Bagas: 19,1 / 2,89 + 46,9 / 2,89 = 6,6 + 16,2 = 22,8. Dua jumlah yang mirip bisa disusun dari bahan yang sangat berbeda. (Selisih 0,1 pada Dimas berasal dari pembulatan.)</p>"
+    ],
+    [
+     "Berapa yang tertangkap di sebuah batas",
+     "\\[ \\text{Se} = \\frac{\\text{berlebih dan BMI} \\ge \\text{batas}}{\\text{semua yang berlebih}} = \\frac{823 - 473}{823} = \\frac{350}{823} \\approx 43\\% \\]",
+     "<p>Dari simulasi: 823 orang berlemak berlebih, dan 473 di antaranya lolos di batas 25. Di batas 23 yang lolos tinggal 228, sehingga (823 − 228) / 823 = <b>72%</b>. Bayarannya, orang yang ditandai padahal lemaknya tidak berlebih naik dari 6% menjadi 24%.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Lemak berlebih punya patokan sendiri.",
+     "Simulasi ini memakai 25% untuk pria dan 35% untuk wanita. Para ahli tidak sepakat pada satu angka."
+    ],
+    [
+     "Semua lemak dianggap sama.",
+     "Padahal lemak di dalam rongga perut lebih berbahaya daripada lemak di paha."
+    ],
+    [
+     "Datanya buatan.",
+     "Hubungan BMI dan lemak pada penduduk sungguhan berbeda menurut usia, jenis kelamin, dan asal daerah."
+    ],
+    [
+     "Berlaku untuk orang dewasa.",
+     "Anak-anak, ibu hamil, dan lansia memakai cara baca yang berbeda."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Geser tubuhnya, lalu geser batasnya",
+   "lead": "Titik gelap adalah satu orang yang kamu atur sendiri. Titik kecil adalah 900 orang simulasi. Daerah kuning adalah tempat BMI salah menggolongkan.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"400\" aria-label=\"Peta BMI dan persen lemak tubuh\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"jk\"><button type=\"button\" class=\"on\" data-v=\"p\">Pria</button><button type=\"button\" data-v=\"w\">Wanita</button></div></div><div class=\"ctrl col\"><label>Tinggi badan <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"145\" max=\"195\" value=\"170\" step=\"1\"></label><label>Berat badan <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"40\" max=\"120\" value=\"78\" step=\"1\"></label><label>Persen lemak tubuh <output id=\"lO\"></output><input type=\"range\" id=\"l\" min=\"5\" max=\"50\" value=\"12\" step=\"1\"></label><label>Batas BMI <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"20\" max=\"30\" value=\"25\" step=\"0.5\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Biarkan setelan awal: 170 cm, 78 kg, lemak 12%.",
+     "Di daerah mana Dimas berada?",
+     "<p>Di kotak kuning kanan bawah. BMI-nya 27,0 melewati batas, tetapi lemaknya jauh di bawah 25%.</p>\n<p><b>Artinya:</b> labelnya salah karena beratnya berasal dari otot.</p>"
+    ],
+    [
+     "Ubah berat menjadi 66 kg dan lemak menjadi 29%.",
+     "Sekarang ini Bagas. Apakah batas 25 menangkapnya?",
+     "<p>Tidak. BMI-nya 22,8, dan ia masuk ke kotak kuning kiri atas.</p>\n<p><b>Artinya:</b> \"normal\" menurut BMI tidak menjamin lemaknya normal.</p>"
+    ],
+    [
+     "Turunkan batas BMI dari 25 ke 23.",
+     "Berapa yang tertangkap, dan siapa yang dikorbankan?",
+     "<p>Yang tertangkap naik dari 42% menjadi 74%. Yang salah ditandai naik dari 6% menjadi 25%.</p>\n<p><b>Artinya:</b> menurunkan batas menangkap lebih banyak orang seperti Bagas, tetapi juga lebih banyak orang yang sebenarnya baik-baik saja. Bagas sendiri masih lolos tipis.</p>"
+    ],
+    [
+     "Pilih Wanita, tanpa mengubah angka lain.",
+     "Kenapa orang yang sama sekarang dinilai cocok?",
+     "<p>Patokan lemak untuk wanita 35%, jadi 29% tidak dihitung berlebih.</p>\n<p><b>Artinya:</b> angka yang sama bisa berarti lain pada tubuh yang berbeda. BMI sendiri tidak tahu jenis kelamin pemiliknya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke dua aplikasi tadi. Rumusnya tidak rusak. BMI memang dirancang untuk melihat sekumpulan besar orang dengan cepat dan murah. Ia mulai menyesatkan ketika dipakai sebagai vonis untuk satu orang.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "BMI adalah ukuran pengganti",
+     "Yang dicari lemak, yang diukur berat dan tinggi."
+    ],
+    [
+     "Korelasi kuat bukan berarti tepat",
+     "Dengan r sekitar 0,7 masih banyak orang salah golongan."
+    ],
+    [
+     "Batas selalu punya dua sisi",
+     "Diturunkan, yang lolos berkurang tetapi yang salah ditandai bertambah."
+    ],
+    [
+     "Tambahkan satu ukuran lagi",
+     "Lingkar pinggang memperbaiki tebakan tanpa alat mahal."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🎓 Nilai ujian",
+     "Dipakai menggantikan kemampuan, yang sulit dilihat."
+    ],
+    [
+     "📱 Durasi menonton",
+     "Dipakai aplikasi untuk menggantikan rasa suka."
+    ],
+    [
+     "💳 Skor kredit",
+     "Menggantikan niat dan kemampuan membayar."
+    ],
+    [
+     "🌙 Cahaya malam",
+     "Citra satelit dipakai menebak kegiatan ekonomi."
+    ],
+    [
+     "🧪 Tekanan darah",
+     "Menggantikan risiko penyakit jantung di masa depan."
+    ],
+    [
+     "⭐ Rating toko",
+     "Menggantikan mutu barang yang belum kamu pegang."
+    ]
+   ],
+   "lakukan_judul": "Saat aplikasi memberi label pada tubuhmu",
+   "lakukan": [
+    "Ukur lingkar pinggang. Patokan yang sering dipakai untuk orang Asia adalah 90 cm bagi pria dan 80 cm bagi wanita.",
+    "Lihat perubahan beberapa bulan, bukan satu angka hari ini.",
+    "Kalau kamu berotot, jangan panik dengan label dari BMI saja.",
+    "Untuk keputusan kesehatan, minta pemeriksaan tekanan darah dan gula darah di puskesmas atau dokter."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Uji <span class=\"hl\">seberapa jujur BMI</span> dengan Python",
+  "sub": "Kita buat 2.000 orang lengkap dengan lemak dan ototnya, menghitung BMI mereka, lalu melihat siapa saja yang salah golongan.",
+  "rencana": "Karena persen lemak setiap orang kita tentukan sendiri, kita bisa memeriksa label BMI satu per satu.",
+  "sederhana": "Di dunia nyata persen lemak harus diukur dengan alat khusus. Itulah alasan BMI dipakai.",
+  "alat": [
+   [
+    "numpy",
+    "membuat orang dan menghitung korelasi"
+   ],
+   [
+    "matplotlib",
+    "peta BMI dan persen lemak"
+   ]
+  ],
+  "data": "2.000 orang dewasa simulasi, separuh pria dan separuh wanita, dengan tinggi, massa lemak, dan massa bebas lemak yang berbeda-beda.",
+  "data_singkat": "2.000 orang dewasa simulasi",
+  "ringkas": "Hitung dua contoh, buat penduduknya, uji empat batas BMI, lalu tambahkan lingkar pinggang.",
+  "alur": [
+   "hitung dua orang",
+   "buat 2.000 orang",
+   "uji batas",
+   "tambah pinggang"
+  ],
+  "asumsi": [
+   [
+    "Lemak berlebih di atas 25% dan 35%.",
+    "Patokan simulasi untuk pria dan wanita."
+   ],
+   [
+    "Sebaran lemak dan otot ditentukan sendiri.",
+    "Bukan data penduduk Indonesia."
+   ],
+   [
+    "Lingkar pinggang mengikuti lemak.",
+    "Ditambah naik turun acak sekitar 3 cm."
+   ],
+   [
+    "Setiap orang diukur dengan benar.",
+    "Tidak ada yang mengurangi berat badan saat ditanya."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Hitung dua orang",
+    "isi": "<p>Fungsi <code>bmi</code> hanya satu baris: berat dibagi tinggi kuadrat.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dimas 27,0 dengan 9,4 kg lemak. Bagas 22,8 dengan 19,1 kg lemak. Urutan BMI terbalik dari urutan lemaknya.</p>",
+    "keluaran": "Dimas, atlet    | 78 / 1.7^2 = 27.0 | lemak 12% = 9.4 kg\nBagas, kantoran | 66 / 1.7^2 = 22.8 | lemak 29% = 19.1 kg"
+   },
+   {
+    "tag": "s",
+    "judul": "Buat 2.000 orang",
+    "isi": "<p>Berat dibangun dari dua bagian, lemak dan bukan lemak, lalu dikalikan tinggi kuadrat. Setelah itu BMI dihitung seperti biasa.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Korelasi BMI dengan persen lemak 0,67 pada pria dan 0,74 pada wanita. Cukup erat untuk melihat pola, belum cukup untuk memvonis satu orang.</p>",
+    "keluaran": "Rata-rata BMI 22.6 | rata-rata lemak pria 22%, wanita 34%\nKorelasi BMI dan persen lemak, pria: 0.67\nKorelasi BMI dan persen lemak, wanita: 0.74"
+   },
+   {
+    "tag": "s",
+    "judul": "Uji empat batas",
+    "isi": "<p>Fungsi <code>nilai</code> menghitung dua hal: berapa yang berlebih dan tertangkap, serta berapa yang tidak berlebih tetapi ikut ditandai.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Batas 25 menangkap 43% dan salah menandai 6%. Batas 23 menangkap 72% dan salah menandai 24%. Tidak ada batas yang bebas dari kesalahan.</p>",
+    "keluaran": "Lemak berlebih: 823 dari 2000 orang\nBatas BMI | lemak berlebih yang tertangkap | lolos | yang tidak berlebih ikut ditandai\n       30 |                             2% |   808 | 0%\n     27.5 |                            14% |   708 | 1%\n       25 |                            43% |   473 | 6%\n       23 |                            72% |   228 | 24%"
+   },
+   {
+    "tag": "s",
+    "judul": "Tambahkan pita ukur",
+    "isi": "<p>Tanda <code>|</code> berarti \"atau\": seseorang ditandai kalau BMI-nya tinggi atau pinggangnya besar.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dengan pinggang, yang tertangkap naik dari 43% menjadi 64%, sedangkan salah tandai hanya naik dari 6% menjadi 8%. Tambahan informasi lebih murah ongkosnya daripada menurunkan batas.</p>",
+    "keluaran": "BMI >= 25 saja                 | tertangkap 43% | salah tandai 6%\nBMI >= 25 atau pinggang besar  | tertangkap 64% | salah tandai 8%\nBMI >= 23 saja                 | tertangkap 72% | salah tandai 24%"
+   }
+  ],
+  "hasil": "<p>Setiap titik adalah satu pria simulasi. Titik biru berlemak berlebih.</p>\n<ul><li><b>Awan titiknya miring ke kanan atas</b>: makin besar BMI, makin tinggi persen lemaknya. Itulah korelasinya.</li><li><b>Awannya lebar</b>: di BMI yang sama, persen lemak bisa berbeda lebih dari 20 poin.</li><li><b>Titik biru di sebelah kiri garis 25</b> adalah orang-orang seperti Bagas. Garis putus-putus di 23 memindahkan sebagian dari mereka ke sisi yang ditandai.</li></ul>",
+  "file": "statville_71_bmi.py",
+  "keluaran_penuh": "Dimas, atlet    | 78 / 1.7^2 = 27.0 | lemak 12% = 9.4 kg\nBagas, kantoran | 66 / 1.7^2 = 22.8 | lemak 29% = 19.1 kg\n\nRata-rata BMI 22.6 | rata-rata lemak pria 22%, wanita 34%\nKorelasi BMI dan persen lemak, pria: 0.67\nKorelasi BMI dan persen lemak, wanita: 0.74\n\nLemak berlebih: 823 dari 2000 orang\nBatas BMI | lemak berlebih yang tertangkap | lolos | yang tidak berlebih ikut ditandai\n       30 |                             2% |   808 | 0%\n     27.5 |                            14% |   708 | 1%\n       25 |                            43% |   473 | 6%\n       23 |                            72% |   228 | 24%\nBMI >= 25 saja                 | tertangkap 43% | salah tandai 6%\nBMI >= 25 atau pinggang besar  | tertangkap 64% | salah tandai 8%\nBMI >= 23 saja                 | tertangkap 72% | salah tandai 24%",
+  "waktu": "1,0",
+  "grafik": "grafik/grafik_71.png"
+ }
+}

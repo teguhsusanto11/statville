@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 77,
+ "judul": "Kenapa obat diminum tiap 8 jam, bukan sekaligus tiga butir?",
+ "bidang": "Farmakologi",
+ "konsep": "Farmakokinetik: peluruhan eksponensial, waktu paruh, dan kadar tunak",
+ "title": "Kenapa obat diminum tiap 8 jam, bukan sekaligus tiga butir?",
+ "desc": "Kenapa jadwal minum obat penting, dan apa yang terjadi kalau lupa satu dosis? Dijelaskan dengan waktu paruh dan kadar tunak.",
+ "sumber": "SEPIA2, Clinical Pharmacology, Lausanne University Hospital, halaman paracetamol (waktu paruh 2,5 jam). Rumus satu kompartemen adalah model dasar farmakokinetik. Obat, batas efektif, dan batas aman di halaman ini fiktif.",
+ "kerja": {
+  "hook": {
+   "h1": "\"3 × 1 sehari.\" <span class=\"hl\">Kalau sekaligus tiga, kan sama?</span>",
+   "cerita": "<p>Resepnya tertulis: 1 butir setiap 8 jam. Kamu sibuk, dan alarm obat selalu berbunyi saat rapat. Tiga butir sehari, tiga butir sekaligus. Jumlahnya sama. Kenapa tidak dirapel saja di pagi hari?</p>\n<p>Jumlah yang masuk memang sama. Tetapi tubuhmu tidak menghitung jumlah per hari. Ia merasakan kadar di setiap jam.</p>",
+   "hero_svg": "<g class=\"ink thin\"><path style=\"fill:none\" d=\"M70 330 H510 M70 330 V60\"/><path style=\"fill:none\" d=\"M70 150 H510 M70 276 H510\" stroke-dasharray=\"8 8\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M70 330 V246 Q100 288 140 296 V212 Q172 266 212 276 V194 Q244 254 284 270 V188 Q316 250 356 266 V186 Q388 248 428 264 V185 Q460 244 500 260\"/></g><g class=\"ink\"><path style=\"fill:none\" d=\"M70 330 V80 Q130 270 284 312 V76 Q344 268 500 310\"/></g><text x=\"500\" y=\"140\" class=\"hand sm\" text-anchor=\"end\">terlalu tinggi</text><text x=\"500\" y=\"324\" class=\"hand sm\" text-anchor=\"end\">terlalu rendah</text><text x=\"150\" y=\"110\" class=\"hand\">tiga sekaligus</text><text x=\"400\" y=\"178\" class=\"hand acc-t\" text-anchor=\"middle\">tiap 8 jam</text><text x=\"290\" y=\"368\" class=\"hand\" text-anchor=\"middle\">jam demi jam</text>",
+   "hero_alt": "Sketsa: garis kadar obat tiap 8 jam yang bergerigi di dalam pita, dan garis tiga butir sekaligus yang melonjak keluar pita",
+   "stats": [
+    [
+     "32 vs 16,6",
+     "Kadar tertinggi (mg/L) kalau tiga butir diminum sekaligus, dan kalau dibagi tiap 8 jam. Batas aman obat fiktif kita 20.",
+     "Hitungan StatVille"
+    ],
+    [
+     "50%",
+     "Waktu yang dihabiskan di dalam batas yang tepat kalau tiga butir sekaligus. Dengan jadwal 8 jam, 100%.",
+     "Hitungan StatVille"
+    ],
+    [
+     "2,5 jam",
+     "Waktu paruh parasetamol. Setiap 2,5 jam, separuhnya sudah dibuang tubuh.",
+     "SEPIA2, CHUV Lausanne"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Ke mana perginya obat setelah ditelan?",
+   "lead": "Obat masuk ke darah, bekerja, dan pada saat yang sama sudah mulai dibuang.",
+   "isi": "<h3>Ember bocor</h3>\n<p>Bayangkan ember berlubang di dasarnya. Kamu menuang segayung air. Permukaannya naik, lalu perlahan turun. Makin tinggi airnya, makin deras bocornya.</p>\n<p>Kamu ditugasi menjaga air di antara dua garis. Di bawah garis bawah, tanaman kekeringan. Di atas garis atas, airnya meluap. Menuang tiga gayung sekaligus membuat ember meluap di pagi hari dan kosong di malam hari. Menuang segayung setiap delapan jam menjaganya di antara dua garis.</p>\n<p>Lubang di ember adalah hati dan ginjalmu. Garis bawah adalah kadar terendah yang masih bekerja. Garis atas adalah kadar ketika efek sampingnya mulai berbahaya.</p>\n<p class=\"note\">Obat di halaman ini fiktif. Obat sungguhan punya jadwal sendiri, dan ada obat yang memang dirancang untuk diminum sekali sehari. Ikuti aturan di resep dan tanyakan ke apoteker.</p>",
+   "pertanyaan": [
+    [
+     "Seberapa cepat obat dibuang?",
+     "t1"
+    ],
+    [
+     "Kenapa butir pertama belum terasa?",
+     "t2"
+    ],
+    [
+     "Bagaimana kalau lupa satu dosis?",
+     "t3"
+    ],
+    [
+     "Kenapa ada obat sekali sehari?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Satu butir, lalu satu butir lagi",
+   "lead": "Setiap butir menaikkan kadar obat fiktif kita sebesar 10 mg/L. Setiap 6 jam, separuhnya hilang.",
+   "langkah": [
+    {
+     "judul": "Selalu separuh, bukan selalu sebanyak itu",
+     "label": "Waktu paruh",
+     "isi": "<p>Pukul 6 pagi kadarnya 10. Pukul 12 siang tinggal 5. Pukul 6 sore tinggal 2,5. Tengah malam 1,25.</p>\n<p>Yang tetap bukan banyaknya yang hilang, melainkan <b>bagiannya</b>. Dari 10 hilang 5, dari 5 hanya hilang 2,5. Waktu yang dibutuhkan untuk kehilangan separuh bernama waktu paruh.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Butir berikutnya menumpang di atas sisa",
+     "label": "Menumpuk sampai seimbang",
+     "isi": "<p>Setelah 8 jam, tersisa sekitar 40% dari butir pertama: 3,97. Butir kedua menambah 10, jadi puncaknya 13,97. Butir ketiga 15,54. Keempat 16,17.</p>\n<p>Kenaikannya makin kecil, lalu berhenti di sekitar <b>16,6</b>. Pada titik itu, yang dibuang dalam 8 jam persis sama dengan satu butir yang masuk. Kadarnya sudah tunak.</p>",
+     "tanya": [
+      "jadi obatnya baru bekerja penuh setelah beberapa butir?",
+      "Untuk obat ini, ya. Setelah butir pertama kadarnya sempat turun ke 3,97, di bawah garis efektif. Kira-kira lima kali waktu paruh dibutuhkan sampai kadar tunak, di sini 30 jam. Untuk obat yang mendesak, dokter kadang memberi dosis awal yang lebih besar."
+     ]
+    },
+    {
+     "judul": "Lupa satu butir",
+     "label": "Lubang di jadwal",
+     "isi": "<p>Kalau butir di jam ke-56 terlewat, kadarnya terus meluncur turun sampai <b>2,6</b> sebelum butir berikutnya. Selama beberapa jam obatnya di bawah garis efektif.</p>\n<p>Godaannya: minum dua sekaligus untuk mengejar. Pada obat ini, dua butir mendorong kadar ke 22,6, melewati garis aman. Lubangnya sudah terjadi, dan menggandakan dosis tidak menambalnya.</p>",
+     "tanya": [
+      "jadi kalau lupa harus bagaimana?",
+      "Aturannya berbeda untuk setiap obat. Banyak brosur menyarankan minum begitu ingat, kecuali kalau jadwal berikutnya sudah dekat, dan jangan menggandakan dosis. Baca brosurnya atau tanyakan ke apoteker."
+     ]
+    },
+    {
+     "judul": "Lubang ember setiap obat berbeda",
+     "label": "Kenapa ada yang sekali sehari",
+     "isi": "<p>Obat dengan waktu paruh 1 jam hampir habis setelah 8 jam: tersisa 0,4%. Obat dengan waktu paruh 36 jam masih tersisa 63% setelah sehari penuh, jadi cukup diminum sekali sehari.</p>\n<p>Ada juga tablet yang dibuat melepaskan isinya perlahan. Itulah sebabnya beberapa tablet <b>tidak boleh digerus</b>: menggerusnya sama dengan menuang seluruh gayung sekaligus.</p>",
+     "tanya": null
+    }
+   ],
+   "perlu": "<p>\"Tiga kali sehari\" terdengar seperti soal jumlah. Dengan menggambar kadarnya jam demi jam, terlihat bahwa yang dijaga adalah pitanya: tidak terlalu rendah dan tidak terlalu tinggi, siang maupun malam.</p>"
+  },
+  "statistika": {
+   "h2": "Sekarang kita ubah ke bahasa matematika",
+   "lead": "Kehilangan bagian yang sama setiap jam bernama peluruhan eksponensial.",
+   "istilah": [
+    [
+     "Kadar obat di darah",
+     "konsentrasi",
+     "C(t)"
+    ],
+    [
+     "Kenaikan karena satu butir",
+     "dosis dibagi volume sebaran",
+     "C<sub>0</sub> = D/V"
+    ],
+    [
+     "Waktu sampai tinggal separuh",
+     "waktu paruh",
+     "t<sub>½</sub>"
+    ],
+    [
+     "Bagian yang hilang per jam",
+     "konstanta laju",
+     "k"
+    ],
+    [
+     "Sisa saat butir berikutnya",
+     "faktor sisa",
+     "q"
+    ],
+    [
+     "Yang masuk sama dengan yang keluar",
+     "kadar tunak (steady state)",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Setiap 6 jam tinggal separuh",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 200 H600\"/><path style=\"fill:none\" d=\"M100 40 Q160 104 210 120 T320 160 T430 180 T540 190\"/></g><g class=\"acc\"><rect x=\"85\" y=\"40\" width=\"30\" height=\"160\"/><rect x=\"195\" y=\"120\" width=\"30\" height=\"80\"/><rect x=\"305\" y=\"160\" width=\"30\" height=\"40\"/><rect x=\"415\" y=\"180\" width=\"30\" height=\"20\"/><rect x=\"525\" y=\"190\" width=\"30\" height=\"10\"/></g><text x=\"100\" y=\"30\" class=\"hand\" text-anchor=\"middle\">10</text><text x=\"210\" y=\"108\" class=\"hand\" text-anchor=\"middle\">5</text><text x=\"320\" y=\"148\" class=\"hand\" text-anchor=\"middle\">2,5</text><text x=\"430\" y=\"168\" class=\"hand\" text-anchor=\"middle\">1,25</text><text x=\"540\" y=\"178\" class=\"hand\" text-anchor=\"middle\">0,63</text><text x=\"100\" y=\"225\" class=\"hand sm\" text-anchor=\"middle\">minum</text><text x=\"210\" y=\"225\" class=\"hand sm\" text-anchor=\"middle\">6 jam</text><text x=\"320\" y=\"225\" class=\"hand sm\" text-anchor=\"middle\">12 jam</text><text x=\"430\" y=\"225\" class=\"hand sm\" text-anchor=\"middle\">18 jam</text><text x=\"540\" y=\"225\" class=\"hand sm\" text-anchor=\"middle\">24 jam</text></svg>",
+     "ket": "Yang tetap adalah bagiannya, separuh, bukan banyaknya."
+    }
+   ],
+   "rumus": [
+    [
+     "Kadar setelah satu butir",
+     "\\[ C(t) = C_0\\, e^{-kt} \\qquad k = \\frac{\\ln 2}{t_{1/2}} = \\frac{0{,}693}{6} = 0{,}1155 \\]",
+     "<p>k dipilih supaya setelah satu waktu paruh tepat tersisa separuh, dan dari sanalah ln 2 berasal. Setelah 8 jam: 10 × e^(−0,1155 × 8) = 10 × 0,397 = <b>3,97</b> mg/L.</p>"
+    ],
+    [
+     "Jumlahkan sisa semua butir",
+     "\\[ C(t) = \\sum_{j:\\, t_j \\le t} C_0\\, e^{-k(t - t_j)} \\]",
+     "<p>tⱼ adalah jam minum butir ke-j. Setiap butir meluruh sendiri-sendiri, lalu dijumlahkan. Sesaat setelah butir kedua di jam ke-8: 10 dari butir baru ditambah 3,97 sisa butir lama = <b>13,97</b>.</p>"
+    ],
+    [
+     "Puncak dan lembah saat tunak",
+     "\\[ C_{\\max} = \\frac{C_0}{1 - q} = \\frac{10}{1 - 0{,}397} = 16{,}6 \\qquad C_{\\min} = q\\,C_{\\max} = 6{,}6 \\]",
+     "<p>q = 0,397 adalah bagian yang tersisa setelah 8 jam. Asalnya: pada keadaan tunak, puncak = 10 + q × puncak. Pindahkan ruasnya, didapat puncak = 10 / (1 − q). Untuk tiga butir sekali sehari: q = 0,0625, sehingga puncaknya 30 / 0,9375 = <b>32</b>.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Obat langsung menyebar begitu ditelan.",
+     "Kenyataannya butuh setengah sampai beberapa jam, jadi puncaknya lebih tumpul."
+    ],
+    [
+     "Tubuh dianggap satu ember.",
+     "Banyak obat juga masuk ke lemak dan jaringan, lalu keluar lagi perlahan."
+    ],
+    [
+     "Bagian yang dibuang selalu sama.",
+     "Pada beberapa obat, pembuangannya bisa jenuh kalau dosisnya terlalu besar."
+    ],
+    [
+     "Batas 5 dan 20 berlaku untuk semua orang.",
+     "Usia, ginjal, hati, dan obat lain mengubah angkanya."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur jadwal minumnya",
+   "lead": "Pita biru adalah daerah yang tepat: di atas 5 dan di bawah 20 mg/L. Coba keluarkan garisnya dari pita, lalu kembalikan.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"380\" aria-label=\"Kadar obat selama empat hari\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Diminum setiap <output id=\"jO\"></output><input type=\"range\" id=\"j\" min=\"0\" max=\"4\" value=\"2\" step=\"1\"></label><label>Banyak butir sekali minum <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"1\" max=\"4\" value=\"1\" step=\"1\"></label><label>Waktu paruh <output id=\"pO\"></output><input type=\"range\" id=\"p\" min=\"1\" max=\"24\" value=\"6\" step=\"1\"></label><label>Lupa minum <output id=\"lO\"></output><input type=\"range\" id=\"l\" min=\"0\" max=\"12\" value=\"0\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Atur 3 butir setiap 24 jam.",
+     "Jumlah per harinya sama. Berapa lama garisnya di dalam pita?",
+     "<p>Hanya 50% waktu. Puncaknya 32 dan lembahnya 2,0.</p>\n<p><b>Artinya:</b> jumlah yang sama bisa sekaligus terlalu banyak di pagi hari dan terlalu sedikit di malam hari.</p>"
+    ],
+    [
+     "Kembalikan ke 1 butir tiap 8 jam, lalu lupakan dosis ke-8.",
+     "Seberapa dalam lembahnya?",
+     "<p>Turun ke 2,6, dan waktu di dalam pita tinggal 88%.</p>\n<p><b>Artinya:</b> satu butir yang terlewat meninggalkan lubang beberapa jam, lalu jadwalnya pulih sendiri dalam satu atau dua dosis.</p>"
+    ],
+    [
+     "Hapus lupanya, lalu ubah waktu paruh menjadi 12 jam, seperti pada orang yang ginjalnya melambat.",
+     "Jadwalnya tidak berubah. Apakah masih aman?",
+     "<p>Tidak. Kadarnya berayun di antara 16,4 dan 26,9.</p>\n<p><b>Artinya:</b> karena itulah dokter bertanya tentang penyakit ginjal dan hati sebelum menulis dosis.</p>"
+    ],
+    [
+     "Dengan waktu paruh 12 jam, ubah jadwalnya menjadi setiap 12 jam.",
+     "Apakah garisnya kembali ke dalam pita?",
+     "<p>Ya. Kadarnya di antara 9,7 dan 19,9.</p>\n<p><b>Artinya:</b> jadwal minum mengikuti waktu paruh, dan waktu paruh mengikuti orangnya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke resepmu. \"Tiap 8 jam\" bukan kebiasaan lama yang boleh ditawar. Ia hasil hitungan supaya air di ember tidak meluap dan tidak kering. Kalau jadwalnya sulit dijalani, tanyakan ke dokter apakah ada pilihan yang diminum lebih jarang.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Tubuh merasakan kadar, bukan jumlah harian",
+     "Tiga butir sekaligus dan tiga kali satu butir berbeda jauh."
+    ],
+    [
+     "Selalu hilang separuh",
+     "Setiap satu waktu paruh, berapa pun kadarnya."
+    ],
+    [
+     "Butuh waktu untuk tunak",
+     "Kira-kira lima kali waktu paruh."
+    ],
+    [
+     "Jangan menggandakan",
+     "Lubang karena lupa tidak tertambal oleh dosis ganda."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "☕ Kafein",
+     "Kopi sore masih tersisa saat jam tidur."
+    ],
+    [
+     "☢️ Zat radioaktif",
+     "Umur fosil dihitung dari waktu paruh karbon."
+    ],
+    [
+     "🔋 Kapasitor",
+     "Muatannya habis dengan pola yang sama."
+    ],
+    [
+     "🧠 Ingatan",
+     "Kurva lupa juga turun cepat lalu melambat."
+    ],
+    [
+     "📱 Feed",
+     "Kiriman lama diberi bobot yang meluruh menurut umur."
+    ],
+    [
+     "💧 Kolam renang",
+     "Klorin ditambah berkala karena terus menguap."
+    ]
+   ],
+   "lakukan_judul": "Supaya jadwal obatnya terjaga",
+   "lakukan": [
+    "Pasang alarm berulang, atau ikat dengan kebiasaan yang jamnya tetap.",
+    "Tanyakan ke apoteker: \"kalau lupa, saya harus bagaimana?\" sebelum pulang.",
+    "Jangan menggerus atau membelah tablet tanpa bertanya.",
+    "Beri tahu dokter kalau kamu punya gangguan ginjal atau hati, sedang hamil, atau minum obat lain."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Gambar <span class=\"hl\">naik turun kadar obat</span> dengan Python",
+  "sub": "Dengan satu rumus peluruhan dan satu penjumlahan, kita bandingkan empat jadwal minum selama empat hari.",
+  "rencana": "Tidak ada undian di topik ini. Semua angkanya bisa kamu periksa dengan kalkulator.",
+  "sederhana": "Program di rumah sakit memakai model yang lebih rinci dan menyesuaikannya dengan hasil tes darah pasien.",
+  "alat": [
+   [
+    "numpy",
+    "menghitung kadar setiap 3 menit"
+   ],
+   [
+    "matplotlib",
+    "dua gambar gerigi"
+   ]
+  ],
+  "data": "Tidak memakai data. Yang ditentukan hanya empat angka: kenaikan 10 mg/L per butir, waktu paruh 6 jam, batas efektif 5, dan batas aman 20.",
+  "data_singkat": "empat angka obat fiktif",
+  "ringkas": "Hitung satu butir, jumlahkan semua butir, bandingkan empat jadwal, lalu ganti waktu paruhnya.",
+  "alur": [
+   "satu butir",
+   "jumlahkan",
+   "empat jadwal",
+   "waktu paruh lain"
+  ],
+  "asumsi": [
+   [
+    "Obat langsung tersebar.",
+    "Tidak ada waktu tunggu dari lambung."
+   ],
+   [
+    "Satu butir menaikkan 10 mg/L.",
+    "Untuk semua orang dan setiap kali minum."
+   ],
+   [
+    "Batas 5 dan 20 mg/L.",
+    "Karangan untuk obat fiktif ini."
+   ],
+   [
+    "Hari ke-3 dan ke-4 yang dinilai.",
+    "Supaya kadarnya sudah tunak."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Hitung satu butir",
+    "isi": "<p>k didapat dari ln 2 dibagi waktu paruh.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Setelah 8 jam 3,97, dan setelah 24 jam 0,62. Sisanya tidak pernah tepat nol, hanya makin tidak berarti.</p>",
+    "keluaran": "k = ln 2 / 6 = 0.1155 per jam\nJam  :     0     4     8    12    16    20    24\nKadar: 10.00  6.30  3.97  2.50  1.57  0.99  0.62"
+   },
+   {
+    "tag": "s",
+    "judul": "Jumlahkan sisa semua butir",
+    "isi": "<p>Fungsi <code>kadar</code> menerima daftar (jam, banyak butir) lalu menjumlahkan peluruhan setiap butir. Pengulangan <code>p = p * sisa + NAIK</code> mengikuti puncaknya satu per satu.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Puncaknya 10,00, 13,97, 15,54, 16,17, dan seterusnya, mendekati 16,58 seperti kata rumus.</p>",
+    "keluaran": "Sisa setelah 8 jam: 0.397\nButir ke | puncak | terendah sebelum butir berikutnya\n       1 |  10.00 | 3.97\n       2 |  13.97 | 5.54\n       3 |  15.54 | 6.17\n       4 |  16.17 | 6.42\n       5 |  16.42 | 6.51\n       6 |  16.51 | 6.55\nRumus kadar tunak: puncak 16.58, terendah 6.58"
+   },
+   {
+    "tag": "s",
+    "judul": "Bandingkan empat jadwal",
+    "isi": "<p>Rata-rata dari deret benar dan salah menghasilkan bagian waktu yang dihabiskan di dalam pita.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tiap 8 jam 100% di dalam batas. Tiga sekaligus hanya 50%, dengan 33% terlalu rendah dan 17% terlalu tinggi. Setelah lupa, menggandakan tidak memperbaiki 12% waktu yang sudah hilang dan malah menambah 2% di atas batas.</p>",
+    "keluaran": "Jadwal                      | tertinggi | terendah | di dalam batas | di bawah | di atas\n1 butir tiap 8 jam               |  16.6 |   6.6 |   100% |    0% | 0%\n3 butir sekaligus, sehari sekali |  32.0 |   2.0 |    50% |   33% | 17%\nlupa satu butir                  |  16.6 |   2.6 |    88% |   12% | 0%\nlupa, lalu digandakan            |  22.6 |   2.6 |    86% |   12% | 2%"
+   },
+   {
+    "tag": "s",
+    "judul": "Ganti waktu paruhnya",
+    "isi": "<p>Sisa setelah sekian jam adalah 0,5 pangkat (jam dibagi waktu paruh).</p>",
+    "baca": "<p><b>Cara membacanya.</b> Waktu paruh 1 jam menyisakan 0,4% setelah 8 jam. Waktu paruh 36 jam menyisakan 63,0% setelah sehari, tetapi butuh 180 jam sampai tunak.</p>",
+    "keluaran": "Waktu paruh | sisa setelah 8 jam | sisa setelah 24 jam | waktu sampai kadar tunak (5 x paruh)\n      1 jam |               0.4% |                0.0% | 5 jam\n      3 jam |              15.7% |                0.4% | 15 jam\n      6 jam |              39.7% |                6.2% | 30 jam\n     12 jam |              63.0% |               25.0% | 60 jam\n     36 jam |              85.7% |               63.0% | 180 jam"
+   }
+  ],
+  "hasil": "<p>Pita biru muda adalah daerah antara batas efektif dan batas aman.</p>\n<ul><li><b>Atas</b>: jadwal 8 jam (biru) masuk ke pita sejak butir kedua dan tinggal di sana. Tiga butir sekaligus (oranye) menembus pita di kedua sisi setiap hari.</li><li><b>Bawah</b>: lubang setelah jam ke-56 adalah butir yang terlupa. Garis oranye, yang digandakan, melompat melewati batas aman lalu kembali ke pola semula.</li><li>Setelah sekitar dua hari, kedua garis di gambar bawah berimpit lagi. Kesalahan jadwal ikut meluruh bersama obatnya.</li></ul>",
+  "file": "statville_77_obat.py",
+  "keluaran_penuh": "k = ln 2 / 6 = 0.1155 per jam\nJam  :     0     4     8    12    16    20    24\nKadar: 10.00  6.30  3.97  2.50  1.57  0.99  0.62\n\nSisa setelah 8 jam: 0.397\nButir ke | puncak | terendah sebelum butir berikutnya\n       1 |  10.00 | 3.97\n       2 |  13.97 | 5.54\n       3 |  15.54 | 6.17\n       4 |  16.17 | 6.42\n       5 |  16.42 | 6.51\n       6 |  16.51 | 6.55\nRumus kadar tunak: puncak 16.58, terendah 6.58\n\nJadwal                      | tertinggi | terendah | di dalam batas | di bawah | di atas\n1 butir tiap 8 jam               |  16.6 |   6.6 |   100% |    0% | 0%\n3 butir sekaligus, sehari sekali |  32.0 |   2.0 |    50% |   33% | 17%\nlupa satu butir                  |  16.6 |   2.6 |    88% |   12% | 0%\nlupa, lalu digandakan            |  22.6 |   2.6 |    86% |   12% | 2%\n\nWaktu paruh | sisa setelah 8 jam | sisa setelah 24 jam | waktu sampai kadar tunak (5 x paruh)\n      1 jam |               0.4% |                0.0% | 5 jam\n      3 jam |              15.7% |                0.4% | 15 jam\n      6 jam |              39.7% |                6.2% | 30 jam\n     12 jam |              63.0% |               25.0% | 60 jam\n     36 jam |              85.7% |               63.0% | 180 jam",
+  "waktu": "0,8",
+  "grafik": "grafik/grafik_77.png"
+ }
+}
