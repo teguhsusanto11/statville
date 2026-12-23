@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 81,
+ "judul": "Kenapa sisa waktu download suka ngaco?",
+ "bidang": "Jaringan komputer",
+ "konsep": "Rata-rata harmonik dan pendugaan dari data terbaru",
+ "title": "Kenapa sisa waktu download suka ngaco?",
+ "desc": "Kenapa tulisan sisa 2 menit bisa berubah jadi 47 menit? Dijelaskan dengan rata-rata harmonik dan tebakan dari potongan terakhir.",
+ "sumber": "Jiang, J., Sekar, V., &amp; Zhang, H. (2012). Improving fairness, efficiency, and stability in HTTP-based adaptive video streaming with FESTIVE, CoNEXT. Koneksi dan download di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "\"Sisa 2 menit.\" Lima detik kemudian: <span class=\"hl\">47 menit.</span>",
+   "cerita": "<p>Kamu mau berangkat, tinggal menunggu satu film selesai diunduh. Layarnya bilang dua menit lagi. Kamu pakai sepatu, menengok lagi, dan sekarang tulisannya 47 menit. Belum sempat kesal, angkanya sudah turun ke 6 menit.</p>\n<p>Berkasnya sama, Wi-Fi-nya sama. Dari mana angka-angka itu?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"70\" y=\"60\" width=\"420\" height=\"230\" rx=\"14\"/><path style=\"fill:none\" d=\"M230 290 v36 M330 290 v36 M190 328 h180\"/></g><g class=\"ink thin\"><rect x=\"110\" y=\"180\" width=\"340\" height=\"34\" rx=\"17\"/><path style=\"fill:none\" d=\"M110 100 h150 M110 122 h90\"/></g><g class=\"acc\"><path d=\"M124 197 H250\" style=\"stroke-width:22\"/></g><text x=\"280\" y=\"160\" class=\"hand\" text-anchor=\"middle\">sisa 2 menit</text><path style=\"fill:none\" class=\"ink thin\" d=\"M222 154 H338\"/><text x=\"280\" y=\"256\" class=\"hand acc-t\" text-anchor=\"middle\" style=\"font-size:38px\">sisa 47 menit</text><text x=\"280\" y=\"376\" class=\"hand\" text-anchor=\"middle\">jadi berangkat nggak, nih?</text>",
+   "hero_alt": "Sketsa: layar laptop dengan bilah unduhan, tulisan sisa 2 menit dicoret dan diganti sisa 47 menit",
+   "stats": [
+    [
+     "6 atau 3,33",
+     "Kecepatan rata-rata (MB per detik) kalau separuh berkas diunduh pada 10 dan separuhnya pada 2. Yang benar 3,33.",
+     "Hitungan StatVille"
+    ],
+    [
+     "20 potongan",
+     "Banyaknya potongan terakhir yang dirata-rata secara harmonik oleh FESTIVE, sebuah pengatur mutu video streaming.",
+     "Jiang dkk., 2012"
+    ],
+    [
+     "42 → 2 detik",
+     "Lompatan tebakan setiap detik di simulasi, dari cara yang hanya melihat kecepatan sekarang ke rata-rata harmonik.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana komputer tahu kapan selesai?",
+   "lead": "Ia tidak tahu. Ia membagi sisa berkas dengan kecepatan, lalu berharap kecepatannya tidak berubah.",
+   "isi": "<h3>Menebak jam tiba dari spidometer</h3>\n<p>Kamu naik motor ke rumah nenek, masih 30 kilometer lagi. Kalau jarum spidometer menunjuk 60, kamu bilang setengah jam lagi sampai. Lalu kamu berhenti di lampu merah. Jarumnya nol. Apakah sekarang kamu tidak akan pernah sampai?</p>\n<p>Orang waras tidak menghitung begitu. Ia mengingat perjalanan sejauh ini: tadi lancar, sempat macet, jadi kira-kira sejam. Program download yang tebakannya melompat-lompat adalah pengendara yang hanya menatap spidometer.</p>\n<p>Mengingat perjalanan berarti merata-ratakan kecepatan. Di sinilah ada jebakan kecil, karena rata-rata yang biasa kita pakai di sekolah memberi jawaban yang terlalu optimis.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa angkanya melompat?",
+     "t1"
+    ],
+    [
+     "Kenapa rata-rata biasa salah?",
+     "t2"
+    ],
+    [
+     "Berapa jauh ke belakang harus diingat?",
+     "t3"
+    ],
+    [
+     "Kenapa tebakannya tetap bisa meleset?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Pergi 60, pulang 20",
+   "lead": "Kita pakai motor yang sama dulu, supaya jebakannya kelihatan tanpa rumus.",
+   "langkah": [
+    {
+     "judul": "Yang dilihat hanya detik ini",
+     "label": "Spidometer",
+     "isi": "<p>Sisa berkasnya 600 MB. Kalau detik ini kecepatannya 10 MB, tebakannya satu menit. Detik berikutnya adikmu membuka video, kecepatanmu turun ke 1 MB, dan tebakannya jadi sepuluh menit.</p>\n<p>Berkasnya cuma berkurang beberapa MB. Tebakannya berubah sepuluh kali lipat karena pembaginya berubah sepuluh kali lipat.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Rata-rata yang keliru",
+     "label": "40 atau 30?",
+     "isi": "<p>Rumah nenek berjarak 30 km. Pergi dengan 60 km/jam, pulang dengan 20 km/jam karena macet. Rata-ratanya berapa? Hampir semua orang menjawab 40.</p>\n<p>Coba hitung waktunya. Pergi setengah jam, pulang satu setengah jam. Total 60 km dalam 2 jam, jadi <b>30 km/jam</b>.</p>\n<p>Angka 40 salah karena menganggap kamu melaju 60 dan 20 sama lamanya. Padahal kamu terjebak di kecepatan 20 tiga kali lebih lama.</p>",
+     "tanya": [
+      "jadi kapan angka 40 itu benar?",
+      "Kalau waktunya yang sama, misalnya satu jam pada 60 dan satu jam pada 20. Di download, yang sama besar adalah potongan berkasnya, bukan waktunya."
+     ]
+    },
+    {
+     "judul": "Ingat secukupnya",
+     "label": "Potongan terakhir",
+     "isi": "<p>Berkas diunduh sepotong demi sepotong. Program mencatat kecepatan tiap potongan, lalu merata-ratakan beberapa yang terakhir.</p>\n<p>Kalau yang diingat terlalu sedikit, tebakannya gampang melompat. Kalau terlalu banyak, ia lambat sadar bahwa Wi-Fi-mu memang sudah memburuk. Dua puluh potongan terakhir adalah salah satu jalan tengahnya.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Masa depan tetap tidak kelihatan",
+     "label": "Batas kemampuan",
+     "isi": "<p>Di simulasi, pada detik ke-40 semua cara menebak sekitar 100 sampai 110 detik lagi. Kenyataannya masih <b>173 detik</b>, karena sesudah itu koneksinya beberapa kali tersendat.</p>\n<p>Tidak ada rata-rata yang bisa melihat adikmu akan membuka video lima menit lagi.</p>",
+     "tanya": [
+      "lalu apa gunanya cara yang lebih baik?",
+      "Supaya tebakannya tidak panik karena hal sesaat, dan tidak terlalu manis saat koneksi memang sedang buruk."
+     ]
+    }
+   ],
+   "perlu": "<p>Kita ingin satu angka kecepatan yang adil terhadap waktu yang benar-benar terpakai. Bagian lambat memakan waktu lebih banyak, jadi suaranya harus lebih besar.</p>"
+  },
+  "statistika": {
+   "h2": "Rata-rata yang menghitung waktu",
+   "lead": "Rata-rata harmonik adalah rata-rata untuk kecepatan ketika jaraknya yang sama. Di download, jarak itu adalah potongan berkas yang ukurannya sama. Kita mulai lagi dari perjalanan ke rumah nenek, lalu memindahkannya ke berkas 600 MB.",
+   "istilah": [
+    [
+     "Kecepatan satu potongan",
+     "kecepatan",
+     "v<sub>i</sub>"
+    ],
+    [
+     "Banyak potongan yang diingat",
+     "lebar jendela",
+     "n"
+    ],
+    [
+     "Rata-rata yang di sekolah",
+     "rata-rata aritmetika",
+     "v̄"
+    ],
+    [
+     "Rata-rata yang menghitung waktu",
+     "rata-rata harmonik",
+     "H"
+    ],
+    [
+     "Berkas yang belum turun",
+     "sisa",
+     "S"
+    ],
+    [
+     "Tebakan sisa waktu",
+     "estimasi",
+     "t̂ = S / H"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Bagian lambat memakan waktu lebih banyak",
+     "html": "<svg viewBox=\"0 0 640 210\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M70 150 H610 M70 142 v16 M610 142 v16\"/><rect x=\"70\" y=\"70\" width=\"90\" height=\"54\"/></g><g class=\"acc\"><rect x=\"160\" y=\"70\" width=\"450\" height=\"54\"/></g><text x=\"115\" y=\"104\" class=\"hand sm\" text-anchor=\"middle\">30 dtk</text><text x=\"385\" y=\"104\" class=\"hand acc-t\" text-anchor=\"middle\">150 detik pada 2 MB/detik</text><text x=\"115\" y=\"54\" class=\"hand sm\" text-anchor=\"middle\">10 MB/detik</text><text x=\"340\" y=\"184\" class=\"hand\" text-anchor=\"middle\">180 detik untuk 600 MB</text></svg>",
+     "ket": "Kedua kotak berisi 300 MB. Lebarnya menunjukkan waktu. Rata-rata biasa memberi keduanya suara yang sama, padahal yang kanan lima kali lebih lama."
+    }
+   ],
+   "rumus": [
+    [
+     "Rata-rata harmonik",
+     "\\[ H = \\frac{n}{\\frac{1}{v_1} + \\frac{1}{v_2} + \\dots + \\frac{1}{v_n}} \\qquad \\frac{2}{\\frac{1}{60} + \\frac{1}{20}} = \\frac{2}{\\frac{4}{60}} = 30 \\]",
+     "<p>1/v adalah waktu untuk menempuh satu satuan jarak. Jadi rumus ini menjumlahkan waktunya dulu, baru membaginya. Pergi 60 dan pulang 20 memberi 30, sama dengan hitungan manual tadi.</p>"
+    ],
+    [
+     "Untuk berkas 600 MB",
+     "\\[ H = \\frac{2}{\\frac{1}{10} + \\frac{1}{2}} = \\frac{2}{0{,}6} = 3{,}33 \\qquad \\frac{600}{30 + 150} = 3{,}33 \\]",
+     "<p>Separuh berkas pada 10 MB per detik, separuhnya pada 2. Rumus harmonik dan pembagian langsung memberi angka yang sama. Rata-rata biasa memberi (10 + 2) / 2 = 6, hampir dua kali terlalu cepat.</p>"
+    ],
+    [
+     "Tebakan sisa waktu",
+     "\\[ \\hat{t} = \\frac{S}{H} \\qquad \\frac{300}{3{,}33} = 90 \\text{ detik}, \\quad \\frac{300}{6} = 50 \\text{ detik} \\]",
+     "<p>Kalau tersisa 300 MB, rata-rata biasa menjanjikan 50 detik dan rata-rata harmonik 90 detik. Kalau koneksinya terus seperti tadi, yang 90 yang ditepati.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Potongannya sama besar.",
+     "Kalau ukurannya berbeda, setiap kecepatan harus diberi bobot menurut ukurannya."
+    ],
+    [
+     "Yang akan datang mirip yang baru lewat.",
+     "Gangguan yang belum terjadi tidak bisa ditebak."
+    ],
+    [
+     "Tidak ada kecepatan nol.",
+     "Potongan yang berhenti total harus ditangani tersendiri, karena 1/0 tidak punya nilai."
+    ],
+    [
+     "Setiap aplikasi punya resepnya sendiri.",
+     "Browser dan toko aplikasi tidak selalu mengumumkan cara mereka menebak."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur sendiri buruknya koneksi",
+   "lead": "Garis putus-putus adalah sisa waktu yang sebenarnya. Tiga garis lain adalah tebakan tiga cara. Makin dekat ke garis putus-putus makin baik.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"380\" aria-label=\"Tebakan sisa waktu download dengan tiga cara\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Naik turunnya koneksi <output id=\"gO\"></output><input type=\"range\" id=\"g\" min=\"0\" max=\"80\" value=\"30\" step=\"5\"></label><label>Tersendat selama download <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"0\" max=\"12\" value=\"5\" step=\"1\"></label><label>Dirata-rata dari <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"1\" max=\"40\" value=\"20\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Download lagi</button></div></div></div>",
+   "coba": [
+    [
+     "Lihat setelan awal, lalu ubah \"Dirata-rata dari\" menjadi 1 potongan.",
+     "Apa yang terjadi pada garis biru dan oranye?",
+     "<p>Keduanya berimpit dengan garis abu-abu yang melompat-lompat, dan melesetnya sama-sama sekitar 58 detik.</p>\n<p><b>Artinya:</b> rata-rata dari satu angka adalah angka itu sendiri. Tanpa ingatan, semua cara kembali menjadi spidometer.</p>"
+    ],
+    [
+     "Kembalikan ke 20, lalu atur tersendat menjadi tidak pernah.",
+     "Masih perlukah rata-rata yang rumit?",
+     "<p>Tidak. Kedua rata-rata hanya meleset sekitar 2 detik.</p>\n<p><b>Artinya:</b> kalau koneksinya tenang, cara mana pun kelihatan pintar.</p>"
+    ],
+    [
+     "Tetap tanpa tersendat, naikkan naik turunnya koneksi menjadi 80%.",
+     "Mana yang lebih dekat, biru atau oranye?",
+     "<p>Biru, rata-rata harmonik. Melesetnya sekitar 6 detik, sedangkan oranye 17 detik.</p>\n<p><b>Artinya:</b> makin bervariasi kecepatannya, makin besar jarak antara dua rata-rata itu. Yang biasa selalu condong terlalu cepat.</p>"
+    ],
+    [
+     "Kembalikan ke 30% dan tersendat 5 kali, lalu tekan \"Download lagi\" beberapa kali.",
+     "Apakah biru selalu menang?",
+     "<p>Tidak. Di setelan awal oranye malah sedikit lebih dekat, 24 lawan 29 detik, dan di ulangan berikutnya biru yang menang tipis.</p>\n<p><b>Artinya:</b> saat gangguannya acak dan singkat, keduanya sama-sama menebak. Rata-rata harmonik unggul terutama ketika koneksinya sungguh memburuk.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke sepatumu yang sudah terpasang. Angka 47 menit muncul karena programnya sempat menatap spidometer saat koneksi tersendat. Kalau tebakannya sering melompat, percayai rata-ratanya selama satu dua menit, bukan angka yang baru muncul.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Sisa waktu adalah tebakan",
+     "Sisa berkas dibagi kecepatan yang diduga."
+    ],
+    [
+     "Kecepatan dirata-rata lewat waktunya",
+     "60 dan 20 menjadi 30, bukan 40."
+    ],
+    [
+     "Bagian lambat lebih berpengaruh",
+     "Karena kita lebih lama berada di sana."
+    ],
+    [
+     "Ingatan harus secukupnya",
+     "Terlalu pendek membuat panik, terlalu panjang membuat lambat sadar."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🎬 Video streaming",
+     "Memilih mutu gambar dari kecepatan potongan sebelumnya."
+    ],
+    [
+     "🛵 Perkiraan tiba",
+     "Kecepatan rata-rata di beberapa ruas jalan."
+    ],
+    [
+     "🏃 Pelari",
+     "Pace tiap kilometer dirata-rata, bukan kecepatannya."
+    ],
+    [
+     "⛽ Konsumsi bensin",
+     "Rata-rata km per liter untuk jarak yang sama."
+    ],
+    [
+     "🔍 Skor F1",
+     "Menggabungkan dua ukuran mutu model AI."
+    ],
+    [
+     "📈 Investasi rutin",
+     "Harga beli rata-rata saat uangnya tetap tiap bulan."
+    ]
+   ],
+   "lakukan_judul": "Saat sisa waktunya melompat-lompat",
+   "lakukan": [
+    "Tunggu satu menit sebelum percaya, supaya rata-ratanya punya cukup potongan.",
+    "Lihat MB yang sudah turun. Angka itu fakta, sisa waktunya tebakan.",
+    "Kalau tebakannya naik terus, cari siapa yang sedang memakai Wi-Fi yang sama.",
+    "Untuk menghitung kecepatan rata-rata perjalanan, bagi total jarak dengan total waktu."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Tebak <span class=\"hl\">sisa waktu download</span> dengan Python",
+  "sub": "Kita buat koneksi rumah yang suka tersendat, mengunduh 1.200 MB, lalu membandingkan beberapa cara menebak sisa waktunya.",
+  "rencana": "Karena seluruh perjalanan download-nya kita simpan, setiap tebakan bisa dicocokkan dengan kenyataan.",
+  "sederhana": "Aplikasi sungguhan juga mengurus beberapa sambungan sekaligus, server yang membatasi kecepatan, dan download yang dijeda.",
+  "alat": [
+   [
+    "numpy",
+    "koneksi simulasi dan rata-ratanya"
+   ],
+   [
+    "matplotlib",
+    "grafik tebakan"
+   ]
+  ],
+  "data": "Koneksi simulasi sekitar 8 MB per detik yang naik turun dan kadang tersendat 8 sampai 24 detik.",
+  "data_singkat": "koneksi rumah simulasi",
+  "ringkas": "Bandingkan dua rata-rata, buat koneksinya, tebak sisa waktu setiap detik, lalu ulangi 300 kali.",
+  "alur": [
+   "dua rata-rata",
+   "koneksi",
+   "tebak tiap detik",
+   "300 download"
+  ],
+  "asumsi": [
+   [
+    "Potongan 10 MB.",
+    "Semua potongan sama besar."
+   ],
+   [
+    "Tersendat secara acak.",
+    "Peluangnya 1,5% setiap detik, dan kecepatannya turun menjadi 12%."
+   ],
+   [
+    "Satu kali melambat.",
+    "Di skenario kedua, kecepatan turun menjadi 40% setelah 400 MB."
+   ],
+   [
+    "Ukuran berkas diketahui.",
+    "Ada server yang tidak memberitahukannya."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Separuh cepat, separuh lambat",
+    "isi": "<p>Fungsi <code>harmonik</code> menjumlahkan 1/v, lalu membagi banyaknya potongan dengan jumlah itu.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 180 detik untuk 600 MB berarti 3,33 MB per detik. Rata-rata harmonik tepat sama, rata-rata biasa 6,00.</p>",
+    "keluaran": "Waktu: 30 + 150 = 180 detik untuk 600 MB\nKecepatan sebenarnya : 3.33 MB/detik\nRata-rata biasa      : 6.00 | rata-rata harmonik: 3.33"
+   },
+   {
+    "tag": "s",
+    "judul": "Buat koneksinya",
+    "isi": "<p>Kecepatan setiap detik mirip dengan detik sebelumnya, lalu sesekali dikalikan 0,12 saat tersendat.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Download selesai dalam 213 detik. Kecepatannya pernah 0,4 dan pernah 16,9 MB per detik.</p>",
+    "keluaran": "Selesai dalam 213 detik | kecepatan terendah 0.4, tertinggi 16.9 MB/detik"
+   },
+   {
+    "tag": "s",
+    "judul": "Tebak sisa waktunya setiap detik",
+    "isi": "<p>Ada tiga cara: kecepatan detik ini, rata-rata harmonik 20 potongan terakhir, dan rata-rata sejak awal.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pada detik ke-60 cara pertama menebak 607 detik, lalu 34 detik pada detik ke-80. Lompatannya rata-rata 42 detik setiap detik. Rata-rata harmonik hanya bergerak 2 detik.</p>",
+    "keluaran": "Cara menebak                   | tebakan di detik 40, 60, 80, 100 | lompatan antardetik\nyang sebenarnya                |     173     153     133     113\nkecepatan detik ini            |     112     607      34     291  | 42.4 detik\nrata-rata harmonik 20 potongan |     102      52      88     128  | 2.2 detik\nrata-rata sejak awal           |     109      72      72      84  | 1.1 detik"
+   },
+   {
+    "tag": "s",
+    "judul": "Ulangi 300 kali",
+    "isi": "<p>Tanda minus berarti tebakannya terlalu optimis. Angka dalam kurung adalah rata-rata meleset tanpa melihat arahnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Di koneksi stabil ketiganya mirip. Begitu koneksinya melambat di tengah jalan, rata-rata biasa terlalu cepat 81 detik, sedangkan harmonik 20 potongan 43 detik. Mengingat semua potongan juga 81 detik, karena masa lalu yang cepat ikut terbawa.</p>",
+    "keluaran": "Tebakan dikurangi kenyataan     | koneksi stabil | melambat di tengah\nbiasa, 20 potongan              |  -13 (±27) detik |  -81 (±85) detik\nharmonik, 20 potongan           |  +10 (±36) detik |  -43 (±70) detik\nharmonik, semua potongan        |   +8 (±32) detik |  -81 (±84) detik"
+   }
+  ],
+  "hasil": "<p>Garis putus-putus adalah kenyataan, turun lurus sampai nol.</p>\n<ul><li><b>Abu-abu</b> melonjak ke atas setiap kali koneksi tersendat.</li><li><b>Biru</b> bergerak pelan dan naik saat gangguannya memang sering.</li><li><b>Oranye</b> paling tenang, tetapi di tengah perjalanan lama berada di bawah kenyataan.</li><li>Sebelum detik ke-90 ketiganya sering terlalu optimis, karena gangguan berikutnya belum terjadi.</li></ul>",
+  "file": "statville_81_unduh.py",
+  "keluaran_penuh": "Waktu: 30 + 150 = 180 detik untuk 600 MB\nKecepatan sebenarnya : 3.33 MB/detik\nRata-rata biasa      : 6.00 | rata-rata harmonik: 3.33\n\nSelesai dalam 213 detik | kecepatan terendah 0.4, tertinggi 16.9 MB/detik\n\nCara menebak                   | tebakan di detik 40, 60, 80, 100 | lompatan antardetik\nyang sebenarnya                |     173     153     133     113\nkecepatan detik ini            |     112     607      34     291  | 42.4 detik\nrata-rata harmonik 20 potongan |     102      52      88     128  | 2.2 detik\nrata-rata sejak awal           |     109      72      72      84  | 1.1 detik\n\nTebakan dikurangi kenyataan     | koneksi stabil | melambat di tengah\nbiasa, 20 potongan              |  -13 (±27) detik |  -81 (±85) detik\nharmonik, 20 potongan           |  +10 (±36) detik |  -43 (±70) detik\nharmonik, semua potongan        |   +8 (±32) detik |  -81 (±84) detik",
+  "waktu": "5,6",
+  "grafik": "grafik/grafik_81.png"
+ }
+}

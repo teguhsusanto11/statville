@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 94,
+ "judul": "Offside beda sekuku, seberapa yakin VAR?",
+ "bidang": "Metrologi",
+ "konsep": "Ketidakpastian pengukuran",
+ "title": "Offside beda sekuku, seberapa yakin VAR?",
+ "desc": "Garis offside VAR kelihatan tegas sampai ujung sepatu. Seberapa tepat garis itu? Dijelaskan dengan ketidakpastian pengukuran.",
+ "sumber": "FIFA (2022). Semi-automated offside technology. JCGM 100:2008, Guide to the expression of uncertainty in measurement. Ragu menunjuk titik tubuh dan sebaran jarak pemain di halaman ini anggapan, bukan angka resmi VAR.",
+ "kerja": {
+  "hook": {
+   "h1": "Gol dibatalkan. <span class=\"hl\">Selisihnya sekuku.</span>",
+   "cerita": "<p>Menit ke-89. Gol. Tetangga sebelah sudah berteriak. Lalu wasit memegang telinganya, dan layar menampilkan dua garis yang nyaris menempel. Setelah tiga menit menunggu: offside. Selisihnya seujung jempol kaki.</p>\n<p>Garisnya setipis rambut dan terlihat sangat yakin. Tetapi gambar itu diambil dari pemain yang sedang berlari sekencang sepeda motor di jalan kampung. Tepatkah garis setipis itu?</p>",
+   "hero_svg": "<g class=\"ink\"><path style=\"fill:none\" d=\"M20 320 H540\"/><circle cx=\"180\" cy=\"100\" r=\"22\"/><path style=\"fill:none\" d=\"M180 122 v90 M180 212 l-40 104 M180 212 l52 100 l24 -4 M180 144 l-50 34 M180 144 l54 26\"/><circle cx=\"370\" cy=\"110\" r=\"22\"/><path style=\"fill:none\" d=\"M370 132 v88 M370 220 l-84 90 l-24 -6 M370 220 l36 96 M370 154 l-46 30 M370 154 l48 30\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M256 40 V340 M262 40 V340\"/><path style=\"fill:none\" d=\"M240 308 a18 18 0 1 0 38 0 a18 18 0 1 0 -38 0\"/></g><text x=\"370\" y=\"60\" class=\"hand\" text-anchor=\"middle\">penyerang</text><text x=\"160\" y=\"60\" class=\"hand\" text-anchor=\"middle\">bek</text><text x=\"280\" y=\"374\" class=\"hand acc-t\" text-anchor=\"middle\">1 cm. Offside?</text>",
+   "hero_alt": "Sketsa: bek dan penyerang yang berlari dengan dua garis tegak yang hampir menempel di ujung kaki mereka",
+   "stats": [
+    [
+     "16 cm",
+     "Jarak yang ditempuh penyerang berkecepatan 8 meter per detik di antara dua gambar kamera 50 gambar per detik.",
+     "Hitungan StatVille"
+    ],
+    [
+     "500 kali per detik",
+     "Pembacaan sensor di dalam bola Piala Dunia 2022. Kamera pelacak pemainnya 50 kali per detik.",
+     "FIFA, 2022"
+    ],
+    [
+     "62%",
+     "Keyakinan bahwa pemain benar offside saat terukur 2 sentimeter, dengan waktu operan dari kamera biasa.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Dari mana datangnya keraguan pada gambar yang jelas?",
+   "lead": "Dari dua hal: kapan tepatnya bola ditendang, dan di mana tepatnya ujung sepatu itu.",
+   "isi": "<h3>Memotret adikmu yang berlari</h3>\n<p>Kamu memotret adikmu saat melewati garis. Di foto pertama kakinya belum sampai. Di foto berikutnya ia sudah jauh di depan. Kapan tepatnya ia menginjak garis? Di antara kedua foto itu, dan kamu tidak punya gambarnya.</p>\n<p>Offside ditentukan pada saat bola ditendang ke arah penyerang. Kalau tendangannya terjadi di antara dua gambar, petugas harus memilih salah satunya. Sementara itu penyerang terus berlari.</p>\n<p>Garis di layar bisa dibuat setipis apa pun. Yang tidak bisa dibuat tipis adalah pengetahuan kita tentang saat dan tempatnya.</p>",
+   "pertanyaan": [
+    [
+     "Seberapa jauh pemain bergerak di antara dua gambar?",
+     "t1"
+    ],
+    [
+     "Bagaimana menggabungkan dua keraguan?",
+     "t2"
+    ],
+    [
+     "Terukur 2 cm, seberapa yakin?",
+     "t3"
+    ],
+    [
+     "Kenapa tidak diberi toleransi saja?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Satu operan, dua sumber ragu",
+   "lead": "Kita ikuti penyerang yang berlari 8 meter per detik, sementara bek bergerak pelan.",
+   "langkah": [
+    {
+     "judul": "Di antara dua gambar",
+     "label": "Ragu waktu",
+     "isi": "<p>Kamera 50 gambar per detik berarti ada jeda 0,02 detik. Dikalikan 8 meter per detik, penyerang bergeser <b>16 sentimeter</b> di antara dua gambar.</p>\n<p>Dengan sensor 500 kali per detik di dalam bola, jedanya menjadi 0,002 detik, dan pergeserannya 1,6 sentimeter. Sensor itu tidak melihat pemain. Ia hanya memberi tahu kapan bola ditendang.</p>",
+     "tanya": [
+      "bukannya kamera sekarang bisa sangat lambat?",
+      "Untuk tayangan ulang di TV, bisa. Tetapi untuk melacak posisi semua pemain, sistem Piala Dunia 2022 memakai kamera 50 gambar per detik, ditambah sensor bola tadi."
+     ]
+    },
+    {
+     "judul": "Di mana ujung sepatunya",
+     "label": "Ragu tempat",
+     "isi": "<p>Setelah saatnya dipilih, seseorang atau komputer harus menunjuk titik tubuh terdepan. Ada kaus yang berkibar dan kaki yang kabur karena gerak. Kita anggap goyangannya sekitar 1,5 sentimeter untuk setiap pemain.</p>\n<p>Kedua keraguan itu tidak dijumlah begitu saja, karena jarang keduanya meleset paling jauh ke arah yang sama. Gabungannya sekitar <b>5 sentimeter</b> untuk kamera biasa, dan 2 sentimeter dengan sensor bola.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Terukur dua sentimeter",
+     "label": "62%",
+     "isi": "<p>Layar menunjukkan offside 2 sentimeter. Dengan ragu 5 sentimeter, posisi sebenarnya bisa di mana saja di sekitarnya, termasuk <b>onside</b>. Keyakinannya hanya <b>62%</b>, sedikit di atas lempar koin.</p>\n<p>Dengan sensor bola naik menjadi 82%. Kalau terukur 20 sentimeter, dengan alat mana pun hampir 100%.</p>",
+     "tanya": [
+      "jadi keputusan VAR sering salah?",
+      "Untuk selisih puluhan sentimeter, sangat jarang. Yang meragukan hanya yang benar-benar tipis, dan itulah yang paling lama diperdebatkan."
+     ]
+    },
+    {
+     "judul": "Memberi ruang untuk ragu",
+     "label": "Zona toleransi",
+     "isi": "<p>Bagaimana kalau selisih di bawah 5 sentimeter dianggap tidak offside? Gol yang seharusnya sah tetapi dibatalkan turun dari 10,7% menjadi 2,1%.</p>\n<p>Bayarannya: offside yang lolos naik dari 10,6% menjadi 27%. Dan masalahnya hanya pindah, karena sekarang yang diperdebatkan adalah 4,9 atau 5,1 sentimeter.</p>",
+     "tanya": null
+    }
+   ],
+   "perlu": "<p>Gambar yang tajam membuat kita lupa bahwa ia hasil pengukuran. Menghitung keraguannya memberi tahu kapan garis itu layak dipercaya, dan kapan ia hanya terlihat yakin.</p>"
+  },
+  "statistika": {
+   "h2": "Ketidakpastian pengukuran",
+   "lead": "Setiap hasil ukur punya dua bagian: angkanya, dan seberapa jauh angka itu mungkin meleset. Bagian kedua disebut ketidakpastian. Garis VAR hanya menampilkan bagian pertama. Untuk penyerang yang terukur 2 sentimeter tadi, kita lengkapi bagian keduanya, dari saat tendangan sampai ujung sepatu.",
+   "istilah": [
+    [
+     "Kecepatan terhadap bek",
+     "kecepatan relatif",
+     "v = 8 m/dtk"
+    ],
+    [
+     "Jeda antara dua gambar",
+     "resolusi waktu",
+     "Δt = 0,02 dtk"
+    ],
+    [
+     "Ragu karena waktu",
+     "ketidakpastian baku",
+     "u<sub>waktu</sub>"
+    ],
+    [
+     "Ragu menunjuk titik",
+     "ketidakpastian baku",
+     "u<sub>titik</sub> = 1,5 cm"
+    ],
+    [
+     "Gabungan semuanya",
+     "ketidakpastian gabungan",
+     "u"
+    ],
+    [
+     "Rentang yang dilaporkan",
+     "rentang 95%",
+     "± 1,96 u"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Terukur 2 sentimeter, padahal bisa jadi onside",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M40 190 H620\"/><path style=\"fill:none\" d=\"M290 40 V200\" stroke-dasharray=\"5 5\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M60 188 C 190 186 240 60 330 60 C 420 60 470 186 600 188\"/><path style=\"fill:none\" d=\"M330 60 V190\"/><path style=\"fill:none\" d=\"M150 210 H510 M158 204 l-8 6 l8 6 M502 204 l8 6 l-8 6\"/></g><text x=\"280\" y=\"34\" class=\"hand\" text-anchor=\"middle\">garis bek</text><text x=\"344\" y=\"52\" class=\"hand acc-t\">terukur 2 cm</text><text x=\"160\" y=\"110\" class=\"hand sm\" text-anchor=\"middle\">onside 38%</text><text x=\"500\" y=\"110\" class=\"hand sm\" text-anchor=\"middle\">offside 62%</text><text x=\"330\" y=\"234\" class=\"hand sm\" text-anchor=\"middle\">± 10 cm</text></svg>",
+     "ket": "Lengkungan menunjukkan letak sebenarnya yang masih mungkin. Sebagian besar di kanan garis, tetapi tidak semuanya."
+    }
+   ],
+   "rumus": [
+    [
+     "Ragu karena waktu",
+     "\\[ u_{\\text{waktu}} = \\frac{v \\, \\Delta t}{\\sqrt{12}} = \\frac{8 \\times 0{,}02}{\\sqrt{12}} = \\frac{16 \\text{ cm}}{3{,}46} = 4{,}6 \\text{ cm} \\]",
+     "<p>Tendangan bisa terjadi kapan saja di dalam jeda itu, semuanya sama mungkin. Simpangan baku dari sebaran rata selebar 16 sentimeter adalah lebarnya dibagi akar 12.</p>"
+    ],
+    [
+     "Gabungkan dengan ragu tempat",
+     "\\[ u = \\sqrt{u_{\\text{waktu}}^2 + u_{\\text{titik}}^2 + u_{\\text{titik}}^2} = \\sqrt{4{,}6^2 + 1{,}5^2 + 1{,}5^2} = 5{,}1 \\text{ cm} \\]",
+     "<p>Dua kali u titik, karena ada penyerang dan ada bek. Dijumlahkan dalam bentuk kuadrat karena kesalahannya tidak saling berkaitan, seperti sisi miring segitiga. Rentang 95%-nya 1,96 × 5,1 = 10 sentimeter.</p>"
+    ],
+    [
+     "Keyakinan pada keputusannya",
+     "\\[ P(\\text{benar offside}) \\approx \\Phi\\!\\left(\\frac{d}{u}\\right) \\qquad \\text{simulasi: } d = 2 \\text{ cm} \\Rightarrow 62\\% \\]",
+     "<p>Φ adalah luas di bawah kurva lonceng sampai titik itu. Rumus ini memberi 65%. Simulasinya 62%, karena ragu waktunya berbentuk kotak, bukan lonceng.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Ragu titik 1,5 sentimeter.",
+     "Anggapan kita. Pembuat sistemnya tidak kita jadikan sumber untuk angka ini."
+    ],
+    [
+     "Tendangan jatuh acak di antara dua gambar.",
+     "Petugas yang teliti bisa menebaknya sedikit lebih baik."
+    ],
+    [
+     "Sebelum diukur, semua jarak sama mungkin.",
+     "Kalau striker jarang offside, keyakinannya ikut berubah."
+    ],
+    [
+     "Hanya satu arah.",
+     "Sudut kamera dan lengkung lensa tidak dihitung."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Tarik garisnya",
+   "lead": "Bukit itu menunjukkan letak penyerang yang sebenarnya dan masih mungkin. Bagian biru di kanan garis bek berarti offside.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"340\" aria-label=\"Peluang posisi penyerang yang sebenarnya\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Garis di layar menunjukkan <output id=\"dO\"></output><input type=\"range\" id=\"d\" min=\"-30\" max=\"30\" value=\"4\" step=\"1\"></label><label>Selisih kecepatan kedua pemain <output id=\"vO\"></output><input type=\"range\" id=\"v\" min=\"0\" max=\"24\" value=\"16\" step=\"1\"></label><label>Gambar kamera <output id=\"fO\"></output><input type=\"range\" id=\"f\" min=\"0\" max=\"4\" value=\"1\" step=\"1\"></label><label>Ragu menandai ujung badan <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"5\" max=\"50\" value=\"15\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Mulai dari 2 sentimeter, lalu naikkan menjadi 10.",
+     "Mulai dari selisih berapa kamu mau percaya?",
+     "<p>Dari 62% menjadi 99%.</p>\n<p><b>Artinya:</b> sepuluh sentimeter adalah batas kasar ketika kamera 50 gambar per detik mulai benar-benar yakin.</p>"
+    ],
+    [
+     "Kembali ke 2 sentimeter. Ganti menjadi 500 pembacaan per detik.",
+     "Apakah keraguannya hilang?",
+     "<p>Rentangnya menyempit dari ±10,0 menjadi ±4,3 sentimeter, dan keyakinannya 82%.</p>\n<p><b>Artinya:</b> sensor bola hampir menghapus ragu waktu. Yang tersisa adalah ragu menunjuk titik tubuh.</p>"
+    ],
+    [
+     "Kembali ke 50 gambar, lalu turunkan kecepatannya menjadi 0.",
+     "Apa yang berubah?",
+     "<p>Rentangnya menjadi ±4,2 sentimeter, hampir sama dengan memakai sensor bola.</p>\n<p><b>Artinya:</b> jeda kamera hanya merugikan kalau ada yang bergerak. Makin cepat serangannya, makin ragu garisnya.</p>"
+    ],
+    [
+     "Atur kecepatan 8 lagi dan ragu titiknya menjadi 0,5 sentimeter.",
+     "Seberapa besar perbaikannya?",
+     "<p>Hampir tidak ada, dari 62% ke 63%.</p>\n<p><b>Artinya:</b> saat satu keraguan jauh lebih besar, memperbaiki yang kecil tidak menolong. Kerjakan yang terbesar dulu.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke menit ke-89. Garis di layar itu menjawab \"di mana pengukurannya jatuh\", bukan \"seberapa yakin kita\". Untuk selisih seujung jempol, jawaban jujurnya adalah: mungkin offside. Peraturannya tetap harus memilih satu, dan itu urusan aturan, bukan urusan garis.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Garis tipis bukan berarti tepat",
+     "Ketebalan garis dipilih oleh pembuat gambar."
+    ],
+    [
+     "Ragu bisa dihitung",
+     "Kecepatan dikali jeda, lalu dibagi akar 12."
+    ],
+    [
+     "Gabungkan dengan kuadrat",
+     "Keraguan terbesar yang menentukan."
+    ],
+    [
+     "Toleransi memindahkan masalah",
+     "Yang satu berkurang, yang lain bertambah."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🚓 Kamera kecepatan",
+     "Ada toleransi sebelum surat tilang dikirim."
+    ],
+    [
+     "⚖️ Timbangan pasar",
+     "Ditera ulang secara berkala."
+    ],
+    [
+     "🌡️ Termometer",
+     "37,4 dan 37,6 bisa jadi sama."
+    ],
+    [
+     "🏗️ Bangunan",
+     "Setiap ukuran punya batas selisih."
+    ],
+    [
+     "🧪 Laboratorium",
+     "Hasil tes dilaporkan dengan rentangnya."
+    ],
+    [
+     "🗳️ Survei",
+     "Selisih di bawah batas galat belum berarti unggul."
+    ]
+   ],
+   "lakukan_judul": "Saat melihat angka yang tampak pasti",
+   "lakukan": [
+    "Tanyakan plus-minusnya. Kalau tidak disebut, bukan berarti nol.",
+    "Bandingkan selisihnya dengan plus-minus itu. Lebih kecil berarti belum jelas.",
+    "Cari sumber ragu terbesar sebelum membeli alat yang lebih mahal.",
+    "Untuk offside yang tipis, perdebatkan aturannya, bukan garisnya."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Hitung <span class=\"hl\">keyakinan garis VAR</span> dengan Python",
+  "sub": "Kita ukur pergeseran di antara dua gambar, menggabungkan keraguannya, menghitung keyakinan, lalu mencoba memberi toleransi.",
+  "rencana": "Letak pemain yang sebenarnya kita tentukan sendiri, jadi kita bisa menghitung berapa keputusan yang keliru.",
+  "sederhana": "Sistem sungguhan melacak sampai 29 titik tubuh dengan 12 kamera dan menghitung posisinya dalam tiga dimensi.",
+  "alat": [
+   [
+    "numpy",
+    "pengukuran simulasi"
+   ],
+   [
+    "matplotlib",
+    "kurva keyakinan"
+   ]
+  ],
+  "data": "Dua juta operan simulasi dengan kecepatan 8 meter per detik dan ragu titik 1,5 sentimeter.",
+  "data_singkat": "dua juta operan simulasi",
+  "ringkas": "Hitung pergeserannya, gabungkan ragunya, ukur keyakinannya, lalu coba zona ragu.",
+  "alur": [
+   "geser antargambar",
+   "gabungkan ragu",
+   "keyakinan",
+   "zona ragu"
+  ],
+  "asumsi": [
+   [
+    "Penyerang 8 meter per detik lebih cepat dari bek.",
+    "Serangan balik yang kencang."
+   ],
+   [
+    "Ragu titik 1,5 sentimeter per pemain.",
+    "Anggapan."
+   ],
+   [
+    "Jarak sebenarnya tersebar rata di sekitar garis.",
+    "Yang dihitung hanya kejadian yang tipis."
+   ],
+   [
+    "Kesalahan tidak saling berkaitan.",
+    "Waktu dan titik meleset sendiri-sendiri."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Ukur pergeserannya",
+    "isi": "<p>Kecepatan dibagi jumlah gambar per detik.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pada 8 meter per detik: 32 sentimeter untuk 25 gambar, 16 untuk 50, dan 1,6 untuk 500.</p>",
+    "keluaran": "Selisih kecepatan        | 25 gambar/detik | 50 gambar/detik | 500 cuplikan/detik\nberjalan, 1,5 m/detik    |          6.0 cm |          3.0 cm | 0.3 cm\nlari biasa, 5 m/detik    |         20.0 cm |         10.0 cm | 1.0 cm\nadu lari, 8 m/detik      |         32.0 cm |         16.0 cm | 1.6 cm"
+   },
+   {
+    "tag": "s",
+    "judul": "Gabungkan keraguannya",
+    "isi": "<p>Ragu waktu dibagi akar 12, lalu dikuadratkan bersama dua ragu titik.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rentang 95%-nya ±18,6, ±10,0, dan ±4,3 sentimeter.</p>",
+    "keluaran": "Gambar per detik | ragu dari waktu | ragu gabungan | rentang 95%\n              25 |          9.2 cm |        9.5 cm | ±18.6 cm\n              50 |          4.6 cm |        5.1 cm | ±10.0 cm\n             500 |          0.5 cm |        2.2 cm | ±4.3 cm"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung keyakinannya",
+    "isi": "<p>Dari dua juta operan simulasi, diambil yang terukur hampir sama, lalu dihitung berapa yang benar-benar offside.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Terukur 2 sentimeter: 62% dengan kamera, 82% dengan sensor bola. Terukur 1 sentimeter: 57% dan 67%.</p>",
+    "keluaran": "Terukur offside | benar offside, 50 gambar/detik | 500 cuplikan/detik\n           1 cm |                            57% | 67%\n           2 cm |                            62% | 82%\n           5 cm |                            81% | 99%\n          10 cm |                            99% | 100%\n          20 cm |                           100% | 100%"
+   },
+   {
+    "tag": "s",
+    "judul": "Coba zona ragu",
+    "isi": "<p>Selisih yang lebih kecil daripada zona dianggap tidak offside.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Zona 5 sentimeter menurunkan gol sah yang dibatalkan ke 2,1%, dan menaikkan offside yang lolos ke 27,0%.</p>",
+    "keluaran": "Zona ragu | gol sah yang dibatalkan | offside yang diloloskan\n     0 cm |                   10.7% | 10.6%\n     2 cm |                    6.4% | 16.2%\n     5 cm |                    2.1% | 27.0%\n    10 cm |                    0.1% | 49.9%"
+   }
+  ],
+  "hasil": "<p>Mendatar jarak yang terukur, tegak keyakinan bahwa pemain itu benar offside.</p>\n<ul><li><b>Di angka 0</b> semua garis bertemu di 50%. Terukur tepat sejajar berarti tidak tahu.</li><li><b>Garis biru, 500 per detik</b>, curam. Lima sentimeter saja sudah 99%.</li><li><b>Garis oranye, 50 per detik</b>, landai. Lima sentimeter masih menyisakan ragu 19%.</li><li>Tidak ada garis yang tegak lurus. Setiap alat punya jarak yang tidak sanggup ia putuskan.</li></ul>",
+  "file": "statville_94_offside.py",
+  "keluaran_penuh": "Selisih kecepatan        | 25 gambar/detik | 50 gambar/detik | 500 cuplikan/detik\nberjalan, 1,5 m/detik    |          6.0 cm |          3.0 cm | 0.3 cm\nlari biasa, 5 m/detik    |         20.0 cm |         10.0 cm | 1.0 cm\nadu lari, 8 m/detik      |         32.0 cm |         16.0 cm | 1.6 cm\n\nGambar per detik | ragu dari waktu | ragu gabungan | rentang 95%\n              25 |          9.2 cm |        9.5 cm | ±18.6 cm\n              50 |          4.6 cm |        5.1 cm | ±10.0 cm\n             500 |          0.5 cm |        2.2 cm | ±4.3 cm\n\nTerukur offside | benar offside, 50 gambar/detik | 500 cuplikan/detik\n           1 cm |                            57% | 67%\n           2 cm |                            62% | 82%\n           5 cm |                            81% | 99%\n          10 cm |                            99% | 100%\n          20 cm |                           100% | 100%\n\nZona ragu | gol sah yang dibatalkan | offside yang diloloskan\n     0 cm |                   10.7% | 10.6%\n     2 cm |                    6.4% | 16.2%\n     5 cm |                    2.1% | 27.0%\n    10 cm |                    0.1% | 49.9%",
+  "waktu": "1,5",
+  "grafik": "grafik/grafik_94.png"
+ }
+}

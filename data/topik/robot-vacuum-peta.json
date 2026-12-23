@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 86,
+ "judul": "Dari mana robot vacuum tahu denah rumahmu?",
+ "bidang": "Robotika",
+ "konsep": "Peta peluang (occupancy grid) dan pembaruan Bayes",
+ "title": "Dari mana robot vacuum tahu denah rumahmu?",
+ "desc": "Bagaimana robot yang tidak punya mata tahu letak tembok dan sofa? Dijelaskan dengan peluang yang diperbarui sedikit demi sedikit.",
+ "sumber": "Moravec, H. P., &amp; Elfes, A. (1985). High resolution maps from wide angle sonar, IEEE International Conference on Robotics and Automation. Rumah, robot, dan sensor di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Belum pernah ke sini, <span class=\"hl\">sudah hafal letak sofamu.</span>",
+   "cerita": "<p>Robot vacuum baru dikeluarkan dari kotaknya. Hari pertama ia menabrak kaki meja, mundur, lalu berputar di depan kulkas. Hari ketiga ia menyapu dalam garis lurus, belok tepat sebelum sofa, dan di HP-mu muncul denah rumah yang lumayan benar.</p>\n<p>Kamu tidak pernah memberinya denah. Ia menggambarnya sendiri, dalam gelap, dari jarak sepuluh sentimeter di atas lantai.</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M50 60 H510 V340 H50 Z M290 60 V150 M290 240 V340\"/></g><g class=\"ink thin\"><rect x=\"80\" y=\"84\" width=\"110\" height=\"52\" rx=\"8\"/><rect x=\"390\" y=\"230\" width=\"90\" height=\"70\" rx=\"6\"/><path d=\"M400 80 h70 v40 h-70 z\"/></g><g class=\"acc\"><circle cx=\"190\" cy=\"240\" r=\"30\"/><circle cx=\"190\" cy=\"240\" r=\"8\"/><path style=\"fill:none\" d=\"M190 208 V140 M222 240 H400 M212 218 L284 150 M168 218 L120 140 M158 240 H54 M190 272 V336 M212 262 L284 330\"/></g><text x=\"135\" y=\"118\" class=\"hand sm\" text-anchor=\"middle\">sofa</text><text x=\"435\" y=\"270\" class=\"hand sm\" text-anchor=\"middle\">meja</text><text x=\"280\" y=\"386\" class=\"hand\" text-anchor=\"middle\">tembak, ukur, catat, ulangi</text>",
+   "hero_alt": "Sketsa: denah rumah dari atas dengan robot vacuum yang memancarkan garis pengukuran ke segala arah",
+   "stats": [
+    [
+     "1985",
+     "Tahun peta kotak berisi peluang ini diperkenalkan, dengan robot bersensor bunyi di sebuah laboratorium.",
+     "Moravec &amp; Elfes, 1985"
+    ],
+    [
+     "Beberapa ratus",
+     "Pembacaan sensor yang waktu itu dibutuhkan untuk menggambar satu ruangan.",
+     "Moravec &amp; Elfes, 1985"
+    ],
+    [
+     "89,9% → 99,7%",
+     "Kotak yang ditebak benar di simulasi, dari satu titik pengukuran sampai 108 titik.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana percaya pada sensor yang suka salah?",
+   "lead": "Jangan percaya satu laporan. Kumpulkan laporannya, dan biarkan keyakinanmu bergerak sedikit demi sedikit.",
+   "isi": "<h3>Mencari sakelar di kamar hotel yang gelap</h3>\n<p>Kamu masuk kamar hotel, lampunya mati. Tanganmu meraba tembok. Terasa ada tonjolan. Sakelar? Mungkin juga bingkai foto. Kamu raba lagi dari sisi lain. Masih terasa kotak dan licin. Sekarang kamu cukup yakin.</p>\n<p>Kamu tidak menunggu sampai yakin seratus persen, dan kamu tidak langsung percaya pada sentuhan pertama. Setiap rabaan menggeser keyakinanmu.</p>\n<p>Robot vacuum meraba dengan sinar laser atau kamera. Pantulannya kadang salah: kaki kursi yang tipis terlewat, kaca tembus, lantai mengilap membingungkan. Jadi ia memecah rumahmu menjadi kotak-kotak kecil dan menyimpan satu angka untuk setiap kotak: seberapa yakin kotak itu berisi sesuatu.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang disimpan robot?",
+     "t1"
+    ],
+    [
+     "Bagaimana satu laporan mengubah keyakinan?",
+     "t2"
+    ],
+    [
+     "Bagaimana satu sinar memberi banyak kabar?",
+     "t3"
+    ],
+    [
+     "Bagaimana kalau kursinya dipindah?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Satu kotak lantai, lima laporan",
+   "lead": "Sebelum melihat seluruh rumah, ikuti satu kotak dulu.",
+   "langkah": [
+    {
+     "judul": "Mulai dari tidak tahu",
+     "label": "50 banding 50",
+     "isi": "<p>Kotak ini di dekat dinding dapur. Robot belum pernah melihatnya, jadi keyakinannya setengah-setengah: mungkin isi, mungkin kosong.</p>\n<p>Kalau dibuka di HP-mu, kotak seperti ini biasanya digambar abu-abu.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Setiap laporan menggeser, tidak memutuskan",
+     "label": "78%, 92%, 82%",
+     "isi": "<p>Sensor melapor \"isi\". Sensor ini benar 70% kalau kotaknya memang isi, dan salah melapor 20% kalau kotaknya kosong. Jadi laporan \"isi\" 3,5 kali lebih mungkin datang dari kotak yang isi.</p>\n<p>Keyakinan naik dari 50% menjadi <b>78%</b>. Laporan kedua juga \"isi\": <b>92%</b>. Laporan ketiga \"kosong\": turun ke <b>82%</b>, tidak kembali ke nol. Dua laporan \"isi\" berikutnya membawanya ke <b>98%</b>.</p>",
+     "tanya": [
+      "kenapa satu laporan \"kosong\" tidak menghapus semuanya?",
+      "Karena sensor memang kadang melewatkan benda, tiga dari sepuluh kali. Satu laporan yang berbeda masih masuk akal sebagai kesalahan."
+     ]
+    },
+    {
+     "judul": "Satu sinar, banyak kabar",
+     "label": "Yang dilewati dan yang ditabrak",
+     "isi": "<p>Sinar berangkat dari robot, melewati lantai, lalu memantul di tembok. Kotak tempat ia memantul mendapat laporan \"isi\". Semua kotak yang ia <b>lewati</b> mendapat laporan \"kosong\".</p>\n<p>Dengan 60 sinar ke segala arah, satu putaran memberi kabar tentang ratusan kotak. Di simulasi, satu titik sudah memperlihatkan 26% rumah. Setelah 36 titik, 86%.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Yakin boleh, keras kepala jangan",
+     "label": "Kursi yang dipindah",
+     "isi": "<p>Kursi sudah empat puluh kali dilaporkan \"isi\". Lalu kamu memindahkannya. Berapa laporan \"kosong\" sampai robot percaya?</p>\n<p>Tanpa batas keyakinan, <b>52 laporan</b>. Robot akan menghindari kursi hantu berhari-hari. Kalau keyakinannya dibatasi, cukup 4 sampai 7.</p>",
+     "tanya": [
+      "berarti robot sengaja dibuat tidak terlalu yakin?",
+      "Benar. Rumah berubah: pintu ditutup, tas ditaruh di lantai. Peta yang masih mau berubah lebih berguna daripada peta yang sudah pasti."
+     ]
+    }
+   ],
+   "perlu": "<p>Kalau setiap laporan langsung dipercaya, petanya berkedip-kedip. Kalau robot menunggu kepastian, petanya tidak pernah jadi. Menyimpan peluang memungkinkan ia bekerja sambil ragu.</p>"
+  },
+  "statistika": {
+   "h2": "Pembaruan Bayes",
+   "lead": "Pembaruan Bayes adalah cara menghitung keyakinan baru dari keyakinan lama dan bukti yang baru datang. Peta robot adalah pembaruan itu, dikerjakan sendiri-sendiri di setiap kotak lantai. Kita tulis ulang kotak dekat dapur tadi, dari 50% sampai 98%.",
+   "istilah": [
+    [
+     "Keyakinan kotak berisi",
+     "peluang",
+     "p"
+    ],
+    [
+     "Isi dibanding kosong",
+     "odds",
+     "p / (1 − p)"
+    ],
+    [
+     "Laporan sensor",
+     "bukti",
+     "z"
+    ],
+    [
+     "Kekuatan sebuah laporan",
+     "rasio kemungkinan",
+     "P(z|isi) / P(z|kosong)"
+    ],
+    [
+     "Odds yang dilogaritmakan",
+     "log-odds",
+     "l"
+    ],
+    [
+     "Rumah yang dipecah menjadi kotak",
+     "occupancy grid",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Satu sinar memberi kabar ke sembilan kotak",
+     "html": "<svg viewBox=\"0 0 640 200\" class=\"sk\"><g class=\"ink thin\"><path d=\"M60 60 H600 V120 H60 Z M120 60 V120 M180 60 V120 M240 60 V120 M300 60 V120 M360 60 V120 M420 60 V120 M480 60 V120 M540 60 V120\"/><circle cx=\"90\" cy=\"90\" r=\"16\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M108 90 H540 M528 82 l12 8 l-12 8\"/><rect x=\"544\" y=\"64\" width=\"52\" height=\"52\"/></g><text x=\"90\" y=\"46\" class=\"hand sm\" text-anchor=\"middle\">robot</text><text x=\"330\" y=\"150\" class=\"hand\" text-anchor=\"middle\">dilewati: odds × 0,375</text><text x=\"570\" y=\"150\" class=\"hand acc-t\" text-anchor=\"middle\">odds × 3,5</text><text x=\"570\" y=\"46\" class=\"hand sm acc-t\" text-anchor=\"middle\">memantul</text><text x=\"330\" y=\"184\" class=\"hand sm\" text-anchor=\"middle\">makin kosong</text></svg>",
+     "ket": "Kotak yang dilewati menjadi lebih yakin kosong, kotak tempat memantul lebih yakin isi. Kotak di belakangnya tidak mendapat kabar apa pun."
+    }
+   ],
+   "rumus": [
+    [
+     "Odds dikalikan kekuatan laporan",
+     "\\[ \\frac{p_{\\text{baru}}}{1 - p_{\\text{baru}}} = \\frac{p}{1 - p} \\times \\frac{P(z \\mid \\text{isi})}{P(z \\mid \\text{kosong})} \\qquad 1 \\times \\frac{0{,}7}{0{,}2} = 3{,}5 \\Rightarrow \\frac{3{,}5}{4{,}5} = 78\\% \\]",
+     "<p>Odds 1 berarti setengah-setengah. Laporan \"isi\" mengalikannya dengan 0,7 / 0,2 = 3,5. Untuk kembali ke peluang, bagi odds dengan odds ditambah satu.</p>"
+    ],
+    [
+     "Laporan yang berlawanan",
+     "\\[ 3{,}5 \\times 3{,}5 \\times \\frac{0{,}3}{0{,}8} = 12{,}25 \\times 0{,}375 = 4{,}59 \\Rightarrow 82\\% \\]",
+     "<p>Laporan \"kosong\" punya kekuatan 0,3 / 0,8, karena sensor melewatkan benda 30% dan benar melapor kosong 80%. Angkanya di bawah 1, jadi odds-nya turun.</p>"
+    ],
+    [
+     "Tambah lebih mudah daripada kali",
+     "\\[ l_{\\text{baru}} = l + \\ln\\frac{P(z \\mid \\text{isi})}{P(z \\mid \\text{kosong})} \\qquad \\ln 3{,}5 = +1{,}25, \\quad \\ln 0{,}375 = -0{,}98 \\]",
+     "<p>Dengan logaritma, setiap laporan tinggal ditambahkan. Robot cukup menyimpan satu angka per kotak: \"isi\" menambah 1,25, \"kosong\" mengurangi 0,98. Membatasi keyakinan berarti melarang angka ini lewat dari batas tertentu.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Robot tahu posisinya sendiri.",
+     "Kenyataannya rodanya selip, jadi ia harus menebak peta dan posisinya sekaligus. Masalah ini bernama SLAM."
+    ],
+    [
+     "Setiap kotak berdiri sendiri.",
+     "Padahal tembok biasanya panjang dan lurus."
+    ],
+    [
+     "Laporan tidak saling mempengaruhi.",
+     "Dua sinar yang bersebelahan sering salah bersama."
+    ],
+    [
+     "Rumahnya diam.",
+     "Kucing yang lewat bisa tercatat sebentar sebagai perabot."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Jadi robotnya",
+   "lead": "Abu-abu berarti belum tahu, putih yakin kosong, biru tua yakin isi. Klik lantai untuk memindahkan robot ke sana dan langsung memindai.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"380\" aria-label=\"Peta denah yang digambar robot\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Sensor bilang isi, padahal isi <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"55\" max=\"95\" value=\"80\" step=\"5\"></label><label>Sensor bilang isi, padahal kosong <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"5\" max=\"50\" value=\"15\" step=\"5\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"pd\">Pindai dari sini</button><button type=\"button\" class=\"btn\" id=\"kl\">Keliling rumah</button><button type=\"button\" class=\"btn\" id=\"ul\">Hapus peta</button></div></div></div>",
+   "coba": [
+    [
+     "Tekan \"Pindai dari sini\" dua kali.",
+     "Bagian mana yang tetap abu-abu?",
+     "<p>Kamar sebelah dan bagian di belakang sofa. Rumah yang terlihat sekitar 67%, dan 89% tebakannya benar.</p>\n<p><b>Artinya:</b> memindai ulang dari tempat yang sama memperjelas yang sudah kelihatan, tetapi tidak menembus tembok.</p>"
+    ],
+    [
+     "Tekan \"Keliling rumah\".",
+     "Seberapa jauh naiknya?",
+     "<p>Yang terlihat menjadi 96%, dan yang benar sekitar 98%.</p>\n<p><b>Artinya:</b> berpindah tempat lebih berharga daripada mengukur berkali-kali di satu titik.</p>"
+    ],
+    [
+     "Ubah sensornya menjadi hampir asal: 55% dan 50%. Lalu keliling tiga kali.",
+     "Apakah banyak data bisa menyelamatkan sensor yang buruk?",
+     "<p>Hampir tidak. Yang benar tertahan di sekitar 60%.</p>\n<p><b>Artinya:</b> laporan \"isi\" kini hanya mengalikan odds dengan 1,1. Laporannya hampir tidak membawa kabar.</p>"
+    ],
+    [
+     "Ubah menjadi 95% dan 5%, lalu keliling sekali.",
+     "Berapa yang benar sekarang?",
+     "<p>Sekitar 99,8% dari satu putaran.</p>\n<p><b>Artinya:</b> setiap laporan mengalikan odds dengan 19. Sensor yang bagus menghemat banyak perjalanan.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke robot yang menabrak kaki meja di hari pertama. Tabrakan itu bukan kebodohan, melainkan laporan. Setiap sinar dan setiap benturan menggeser angka di satu kotak, dan setelah ribuan geseran, angka-angka itu menyerupai rumahmu.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Peta adalah kumpulan keyakinan",
+     "Satu peluang untuk setiap kotak lantai."
+    ],
+    [
+     "Bukti menggeser, tidak memutuskan",
+     "Odds dikalikan kekuatan laporannya."
+    ],
+    [
+     "Yang dilewati juga kabar",
+     "Sinar yang lewat berarti kotaknya kosong."
+    ],
+    [
+     "Keyakinan perlu dibatasi",
+     "Supaya peta mau berubah saat perabot dipindah."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🚗 Mobil otonom",
+     "Peta sekitar yang diperbarui puluhan kali per detik."
+    ],
+    [
+     "🏭 Robot gudang",
+     "Menghindari rak dan pekerja."
+    ],
+    [
+     "🚢 Pemetaan dasar laut",
+     "Pantulan bunyi digabung dari banyak lintasan."
+    ],
+    [
+     "🩺 Diagnosis",
+     "Setiap hasil tes menggeser dugaan dokter."
+    ],
+    [
+     "✉️ Penyaring spam",
+     "Setiap kata menggeser peluang."
+    ],
+    [
+     "🔦 Tim SAR",
+     "Peta peluang lokasi korban yang diperbarui."
+    ]
+   ],
+   "lakukan_judul": "Supaya petanya cepat jadi",
+   "lakukan": [
+    "Biarkan robot berkeliling penuh di hari pertama, dengan pintu kamar terbuka.",
+    "Rapikan kabel dan kaus kaki. Benda tipis paling sering terlewat sensor.",
+    "Kalau menata ulang perabot, minta aplikasi memetakan ulang supaya tidak ada kursi hantu.",
+    "Denah rumah adalah data pribadi. Periksa di aplikasinya apakah peta itu dikirim ke server."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Buat <span class=\"hl\">peta rumah</span> dari sensor yang suka salah",
+  "sub": "Kita hitung keyakinan satu kotak, membangun rumah kecil, lalu mengirim robot berkeliling sambil menggambar.",
+  "rencana": "Rumahnya kita buat sendiri, jadi peta robot bisa dicocokkan kotak demi kotak.",
+  "sederhana": "Robot sungguhan tidak tahu persis posisinya, sehingga ia harus menebak peta dan posisi bersamaan.",
+  "alat": [
+   [
+    "numpy",
+    "rumah, sinar, dan log-odds"
+   ],
+   [
+    "matplotlib",
+    "gambar peta"
+   ]
+  ],
+  "data": "Satu rumah simulasi 40 × 30 kotak, satu kotak 15 cm, dengan tembok, dua pintu, dan tiga perabot.",
+  "data_singkat": "satu rumah simulasi 6 × 4,5 meter",
+  "ringkas": "Perbarui satu kotak, buat rumahnya, kirim robot ke 108 titik, lalu pindahkan kursinya.",
+  "alur": [
+   "satu kotak",
+   "rumah",
+   "keliling",
+   "kursi dipindah"
+  ],
+  "asumsi": [
+   [
+    "Sensor benar 70%, salah lapor 20%.",
+    "Sengaja dibuat lebih buruk daripada sensor sungguhan."
+   ],
+   [
+    "Posisi robot diketahui.",
+    "Rodanya tidak selip."
+   ],
+   [
+    "60 sinar per titik.",
+    "Jarak paling jauh sekitar 25 kotak."
+   ],
+   [
+    "Belum pernah dilihat berarti 50%.",
+    "Log-odds nol."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Perbarui satu kotak",
+    "isi": "<p>Odds dikalikan 3,5 saat laporannya \"isi\", dan 0,375 saat \"kosong\".</p>",
+    "baca": "<p><b>Cara membacanya.</b> Urutannya 78%, 92%, 82%, 94%, 98%. Satu laporan yang berbeda hanya menurunkannya sepuluh poin.</p>",
+    "keluaran": "laporan | odds isi | peluang isi\nisi     |     3.50 | 78%\nisi     |    12.25 | 92%\nkosong  |     4.59 | 82%\nisi     |    16.08 | 94%\nisi     |    56.27 | 98%"
+   },
+   {
+    "tag": "s",
+    "judul": "Bangun rumahnya",
+    "isi": "<p>Rumah adalah tabel benar-salah. Robot berjalan lewat sepuluh titik belok, melewati kedua pintu.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 219 dari 1.200 kotak berisi tembok atau perabot.</p>",
+    "keluaran": "Isi: 219 kotak dari 1200 | robot berhenti di 108 titik"
+   },
+   {
+    "tag": "ml",
+    "judul": "Kirim robot berkeliling",
+    "isi": "<p>Fungsi <code>sinar</code> mengembalikan kotak yang dilewati. Kotak terakhir ditambah log-odds isi, sisanya ditambah log-odds kosong.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Setelah satu titik 26% rumah terlihat dan 89,9% tebakannya benar. Setelah 108 titik 96% terlihat dan 99,7% benar.</p>",
+    "keluaran": "Titik | sudah pernah dilihat | tebakan benar\n    1 |                 26%  | 89.9%\n   12 |                 61%  | 97.3%\n   36 |                 86%  | 98.0%\n   72 |                 95%  | 99.5%\n  108 |                 96%  | 99.7%"
+   },
+   {
+    "tag": "s",
+    "judul": "Pindahkan kursinya",
+    "isi": "<p>Kursi yang sudah 40 kali dilaporkan isi punya log-odds 50. Setiap laporan kosong menguranginya 0,98.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tanpa batas butuh 52 laporan. Dengan batas 6 cukup 7, dengan batas 3 cukup 4.</p>",
+    "keluaran": "Batas keyakinan | pindaian \"kosong\" sampai peluang isi di bawah 50%\ntanpa batas     | 52\nodds e^6        | 7\nodds e^3        | 4"
+   }
+  ],
+  "hasil": "<p>Gambar paling kiri adalah rumah aslinya, tiga lainnya peta buatan robot. Biru tua berarti yakin isi, putih yakin kosong, biru muda belum tahu.</p>\n<ul><li><b>Setelah 1 titik</b>, yang terlihat hanya kipas sinar di pojok kiri bawah.</li><li><b>Setelah 36 titik</b>, sebagian besar tembok sudah terbentuk, dan kamar kanan atas mulai terisi.</li><li><b>Setelah 108 titik</b>, petanya hampir sama dengan rumah aslinya.</li><li><b>Isi perabot tetap biru muda</b>, karena sinar berhenti di tepinya. Robot memang tidak pernah tahu isi sofamu.</li></ul>",
+  "file": "statville_86_vacuum.py",
+  "keluaran_penuh": "laporan | odds isi | peluang isi\nisi     |     3.50 | 78%\nisi     |    12.25 | 92%\nkosong  |     4.59 | 82%\nisi     |    16.08 | 94%\nisi     |    56.27 | 98%\n\nIsi: 219 kotak dari 1200 | robot berhenti di 108 titik\n\nTitik | sudah pernah dilihat | tebakan benar\n    1 |                 26%  | 89.9%\n   12 |                 61%  | 97.3%\n   36 |                 86%  | 98.0%\n   72 |                 95%  | 99.5%\n  108 |                 96%  | 99.7%\n\nBatas keyakinan | pindaian \"kosong\" sampai peluang isi di bawah 50%\ntanpa batas     | 52\nodds e^6        | 7\nodds e^3        | 4",
+  "waktu": "1,3",
+  "grafik": "grafik/grafik_86.png"
+ }
+}

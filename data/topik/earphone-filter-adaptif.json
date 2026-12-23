@@ -1,0 +1,338 @@
+{
+ "template": "standar",
+ "no": 85,
+ "judul": "Bagaimana earphone menghapus suara bising?",
+ "bidang": "Akustik",
+ "konsep": "Filter adaptif dan algoritma LMS",
+ "title": "Bagaimana earphone menghapus suara bising?",
+ "desc": "Bagaimana bunyi bisa dilawan dengan bunyi? Dijelaskan dengan gelombang kebalikan dan filter yang belajar dari sisa bising.",
+ "sumber": "Widrow, B., dkk. (1975). Adaptive noise cancelling: Principles and applications, Proceedings of the IEEE. Paten Amerika Serikat 2.043.416 oleh Paul Lueg (1936). Wikipedia, Active noise control. Semua suara di halaman ini simulasi, bukan pengukuran merek tertentu.",
+ "kerja": {
+  "hook": {
+   "h1": "Mesin pesawat <span class=\"hl\">lenyap.</span> Bayi di belakang masih terdengar.",
+   "cerita": "<p>Kamu menekan satu tombol di earphone, dan dengung mesin pesawat seperti disedot keluar kabin. Tenang sekali. Lalu bayi di kursi belakang menangis, dan suaranya masuk hampir utuh.</p>\n<p>Kalau alat itu bisa menghapus mesin sebesar itu, kenapa tidak bisa menghapus seorang bayi?</p>",
+   "hero_svg": "<g class=\"ink\"><path style=\"fill:none\" d=\"M200 200 a80 90 0 0 1 160 0\"/><rect x=\"178\" y=\"190\" width=\"42\" height=\"80\" rx=\"16\"/><rect x=\"340\" y=\"190\" width=\"42\" height=\"80\" rx=\"16\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M20 150 q20 -46 40 0 t40 0 t40 0\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M20 270 q20 46 40 0 t40 0 t40 0\"/></g><g class=\"ink\"><path style=\"fill:none\" d=\"M402 210 h140\"/></g><text x=\"80\" y=\"104\" class=\"hand\" text-anchor=\"middle\">bising mesin</text><text x=\"80\" y=\"336\" class=\"hand acc-t\" text-anchor=\"middle\">kebalikannya</text><text x=\"80\" y=\"216\" class=\"hand\" text-anchor=\"middle\" style=\"font-size:34px\">+</text><text x=\"472\" y=\"196\" class=\"hand\" text-anchor=\"middle\">hampir sunyi</text><text x=\"280\" y=\"386\" class=\"hand\" text-anchor=\"middle\">bunyi dilawan dengan bunyi</text>",
+   "hero_alt": "Sketsa: earphone di antara gelombang bising dan gelombang kebalikannya, dengan garis datar di sisi lain",
+   "stats": [
+    [
+     "1936",
+     "Paten pertama untuk melawan bunyi dengan kebalikannya, atas nama Paul Lueg.",
+     "Paten AS 2.043.416"
+    ],
+    [
+     "Di atas 1.000 Hz",
+     "Peredaman aktif mulai sulit diandalkan. Di sana bantalan earphone yang bekerja.",
+     "Wikipedia, Active noise control"
+    ],
+    [
+     "−35 dB",
+     "Sisa bising di simulasi setelah filter belajar tiga detik. Tinggal sekitar 2% ayunannya.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana bunyi bisa menghapus bunyi?",
+   "lead": "Bunyi adalah udara yang didorong dan ditarik. Dorongan bertemu tarikan yang sama kuat menghasilkan udara diam.",
+   "isi": "<h3>Dua orang mendorong pintu</h3>\n<p>Kamu mendorong pintu dari luar, temanmu mendorong dari dalam dengan tenaga yang sama. Pintunya diam. Kalau temanmu terlambat setengah detik, pintunya sudah terbuka, dan dorongannya datang saat pintu sedang berayun balik. Malah makin kencang terbanting.</p>\n<p>Earphone punya mikrofon di luar yang mendengar bising lebih dulu, lalu pengeras suara di dalam yang mendorong sebaliknya. Ia harus tahu <b>seberapa kuat</b> dan <b>kapan</b>. Kalau salah sedikit, bisingnya tersisa. Kalau salah banyak, bisingnya bertambah.</p>\n<p>Masalahnya, bentuk telinga orang berbeda-beda, dan earphone-mu bergeser saat kamu menguap. Tidak ada setelan pabrik yang pas untuk semua. Jadi ia harus belajar sendiri, sambil dipakai.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa kebalikannya menghapus?",
+     "t1"
+    ],
+    [
+     "Bagaimana ia belajar seberapa kuat?",
+     "t2"
+    ],
+    [
+     "Kenapa musiknya tidak ikut hilang?",
+     "t3"
+    ],
+    [
+     "Kenapa suara bayi tetap masuk?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Belajar dari yang tersisa",
+   "lead": "Kita ikuti apa yang dilakukan earphone, mulai dari bunyi yang paling sederhana.",
+   "langkah": [
+    {
+     "judul": "Naik dilawan turun",
+     "label": "Kebalikan",
+     "isi": "<p>Dengung mesin naik turun dengan teratur. Saat ia naik, earphone mengeluarkan bunyi yang turun, sama besar. Jumlahnya nol, dan gendang telingamu diam.</p>\n<p>Kalau lawannya 10% kurang keras, tersisa 10%. Untuk dengung 100 kali per detik, terlambat seperseribu detik saja sudah menyisakan <b>62%</b>. Terlambat lima perseribu detik, bisingnya menjadi dua kali lipat.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Dengar sisanya, lalu betulkan",
+     "label": "Belajar",
+     "isi": "<p>Ada satu mikrofon lagi di dalam, dekat gendang telinga. Tugasnya mendengar apa yang <b>masih tersisa</b>.</p>\n<p>Mulai dari tidak melawan sama sekali, sisanya 0,8. Naikkan lawannya sedikit. Sisanya tinggal 0,4. Naikkan lagi, tinggal 0,1. Begitu seterusnya, ribuan kali per detik.</p>\n<p>Ia tidak pernah diberi tahu jawaban yang benar. Ia hanya terus mengecilkan sisanya.</p>",
+     "tanya": [
+      "kenapa tidak langsung dinaikkan penuh?",
+      "Kalau langkahnya terlalu besar, ia melewati titik yang pas, lalu berbalik terlalu jauh, dan bisingnya malah membesar."
+     ]
+    },
+    {
+     "judul": "Musik tidak dianggap bising",
+     "label": "Hanya melawan yang ia dengar di luar",
+     "isi": "<p>Mikrofon luar mendengar mesin, tetapi tidak mendengar musikmu. Filter hanya boleh menyusun lawannya dari yang didengar mikrofon luar.</p>\n<p>Musik tidak bisa disusun dari dengung mesin, jadi musiknya dibiarkan lewat.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Bunyi tinggi terlalu cepat",
+     "label": "Kenapa bayi lolos",
+     "isi": "<p>Dengung mesin berayun sekitar 100 kali per detik. Terlambat sepersepuluh ribu detik hampir tidak terasa, sisanya 6%.</p>\n<p>Tangis bayi punya banyak nada di atas 1.000 ayunan per detik. Dengan keterlambatan yang sama, sisanya <b>62%</b>. Pada 3.000 ayunan, lawannya datang di saat yang salah dan membuatnya 162%, lebih keras dari semula.</p>",
+     "tanya": [
+      "jadi earphone membiarkan nada tinggi?",
+      "Ya, sengaja. Untuk nada tinggi ia mengandalkan bantalan yang menutup telinga. Selain itu tangis bayi berubah-ubah, sehingga lebih sulit diikuti daripada dengung yang itu-itu saja."
+     ]
+    }
+   ],
+   "perlu": "<p>Setelan tetap hanya cocok untuk satu telinga dan satu macam bising. Dengan mendengar sisa kesalahannya sendiri, earphone bisa menyesuaikan diri tanpa perlu diukur di laboratorium.</p>"
+  },
+  "statistika": {
+   "h2": "Filter adaptif",
+   "lead": "Filter adaptif adalah rumus yang angkanya diperbaiki terus-menerus berdasarkan kesalahannya sendiri. Di earphone, kesalahan itu adalah bising yang masih terdengar. Kita ulangi angka 0,8, 0,4, 0,1 tadi dengan simbolnya, lalu menambah banyak bobot.",
+   "istilah": [
+    [
+     "Bising di mikrofon luar",
+     "masukan acuan",
+     "x"
+    ],
+    [
+     "Bising yang tembus ke telinga",
+     "sinyal target",
+     "d"
+    ],
+    [
+     "Seberapa kuat dilawan",
+     "bobot",
+     "w"
+    ],
+    [
+     "Yang masih terdengar",
+     "galat",
+     "e"
+    ],
+    [
+     "Seberapa besar koreksinya",
+     "laju belajar",
+     "μ"
+    ],
+    [
+     "Cara belajar ini",
+     "least mean squares",
+     "LMS"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Lingkaran belajar di dalam earphone",
+     "html": "<svg viewBox=\"0 0 640 230\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"80\" cy=\"60\" r=\"26\"/><rect x=\"220\" y=\"124\" width=\"120\" height=\"50\" rx=\"8\"/><circle cx=\"480\" cy=\"60\" r=\"20\"/><path style=\"fill:none\" d=\"M106 60 H456 M446 52 l12 8 l-12 8\"/><path style=\"fill:none\" d=\"M150 60 V150 H216 M206 142 l12 8 l-12 8\"/><path style=\"fill:none\" d=\"M340 150 H480 V84 M472 96 l8 -12 l8 12\"/><path style=\"fill:none\" d=\"M500 60 H606 M596 52 l12 8 l-12 8\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M560 60 V206 H280 V178 M272 190 l8 -12 l8 12\"/></g><text x=\"80\" y=\"66\" class=\"hand sm\" text-anchor=\"middle\">luar</text><text x=\"280\" y=\"156\" class=\"hand\" text-anchor=\"middle\">bobot w</text><text x=\"300\" y=\"50\" class=\"hand sm\" text-anchor=\"middle\">tembus lewat bantalan</text><text x=\"480\" y=\"66\" class=\"hand sm\" text-anchor=\"middle\">+</text><text x=\"410\" y=\"142\" class=\"hand sm\" text-anchor=\"middle\">lawan</text><text x=\"566\" y=\"48\" class=\"hand sm acc-t\" text-anchor=\"middle\">sisa</text><text x=\"430\" y=\"226\" class=\"hand sm acc-t\" text-anchor=\"middle\">sisa dipakai memperbaiki bobot</text></svg>",
+     "ket": "Sisa bising kembali ke filter. Selama masih ada sisa, bobotnya terus diubah."
+    }
+   ],
+   "rumus": [
+    [
+     "Yang tersisa",
+     "\\[ e = d - w\\,x \\qquad 0{,}8 - 0 \\times 1 = 0{,}8 \\]",
+     "<p>Di awal, bobotnya nol. Bising di luar 1, yang tembus ke telinga 0,8, dan semuanya masih terdengar.</p>"
+    ],
+    [
+     "Perbaiki bobotnya",
+     "\\[ w \\leftarrow w + \\mu\\, e\\, x \\qquad 0 + 0{,}5 \\times 0{,}8 \\times 1 = 0{,}4 \\;\\to\\; 0{,}6 \\;\\to\\; \\dots \\;\\to\\; 0{,}8 \\]",
+     "<p>Kalau sisanya searah dengan bising, lawannya kurang kuat, jadi bobotnya dinaikkan. μ = 0,5 berarti dikoreksi separuhnya. Bobotnya mendekati 0,8, yaitu bagian bising yang tembus.</p>"
+    ],
+    [
+     "Banyak bobot untuk bunyi yang rumit",
+     "\\[ e_t = d_t - \\sum_{i=0}^{31} w_i\\, x_{t-i} \\]",
+     "<p>Bunyi tidak hanya mengecil saat menembus bantalan. Ia juga sedikit bergema. Dengan 32 bobot, filter bisa memakai 32 cuplikan terakhir dan meniru gema itu. Aturan belajarnya sama untuk setiap bobot.</p>"
+    ],
+    [
+     "Sisa karena terlambat",
+     "\\[ \\text{sisa} = 2\\,\\lvert \\sin(\\pi f \\tau) \\rvert \\qquad f = 100,\\ \\tau = 0{,}0001 \\Rightarrow 6\\%, \\quad f = 1000 \\Rightarrow 62\\% \\]",
+     "<p>f adalah nada dan τ keterlambatan dalam detik. Yang menentukan hasil kalinya. Nada sepuluh kali lebih tinggi menuntut lawan yang sepuluh kali lebih tepat waktu.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Jalurnya berubah pelan.",
+     "Kalau earphone digoyang-goyang, filter harus belajar ulang."
+    ],
+    [
+     "Mikrofon luar mendengar lebih dulu.",
+     "Bising yang datang dari arah lain memberi waktu lebih sedikit."
+    ],
+    [
+     "Pengeras suaranya sempurna.",
+     "Earphone sungguhan juga harus memperhitungkan sifat pengerasnya sendiri."
+    ],
+    [
+     "Musik tidak mirip bising.",
+     "Nada musik yang sama dengan dengung mesin bisa ikut berkurang."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Lawan bising dengan tanganmu sendiri",
+   "lead": "Garis abu-abu bising, garis biru lawannya, garis oranye yang sampai ke telingamu. Usahakan garis oranye datar.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"370\" aria-label=\"Gelombang bising, lawannya, dan sisanya\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Nada bising <output id=\"fO\"></output><input type=\"range\" id=\"f\" min=\"50\" max=\"3000\" value=\"100\" step=\"50\"></label><label>Kerasnya lawan <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"0\" max=\"150\" value=\"100\" step=\"5\"></label><label>Lawan terlambat <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"0\" max=\"100\" value=\"10\" step=\"1\"></label><label>Langkah belajar <output id=\"lO\"></output><input type=\"range\" id=\"l\" min=\"5\" max=\"250\" value=\"50\" step=\"5\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Di nada 100 Hz, ubah keterlambatan menjadi 0, lalu kembalikan ke 0,10 milidetik.",
+     "Seberapa berbahaya terlambat sepersepuluh ribu detik?",
+     "<p>Sisanya naik dari 0% menjadi 6%. Nyaris tidak terdengar.</p>\n<p><b>Artinya:</b> untuk dengung rendah, sedikit terlambat masih dimaafkan.</p>"
+    ],
+    [
+     "Dengan keterlambatan yang sama, naikkan nadanya ke 1.000 Hz, lalu 2.500 Hz.",
+     "Kapan earphone lebih baik diam?",
+     "<p>Pada 1.000 Hz tersisa 62%. Pada 2.500 Hz menjadi 141%, bertambah keras.</p>\n<p><b>Artinya:</b> inilah suara bayi tadi. Bukan bisingnya yang lebih kuat, tetapi waktunya yang lebih sempit.</p>"
+    ],
+    [
+     "Kembali ke 100 Hz tanpa terlambat, lalu ubah kerasnya lawan menjadi 0,50×.",
+     "Berapa yang tersisa?",
+     "<p>Tepat 50%.</p>\n<p><b>Artinya:</b> kerasnya salah separuh menyisakan separuh. Karena itu bobotnya harus dipelajari, tidak bisa dikira-kira.</p>"
+    ],
+    [
+     "Geser langkah belajar dari 0,10 ke 0,50, lalu ke 1,90 dan 2,10.",
+     "Makin besar makin cepat?",
+     "<p>Pada 0,10 butuh 44 putaran, pada 0,50 cukup 7. Pada 1,90 kembali 44, karena terus kebablasan. Pada 2,10 ia tidak pernah selesai.</p>\n<p><b>Artinya:</b> langkah belajar punya batas aman. Aturan yang sama berlaku saat melatih model AI.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke kabin pesawat. Mesin itu mudah dihapus karena nadanya rendah dan selalu sama. Bayinya lolos karena nadanya tinggi dan tidak bisa ditebak. Earphone-mu tidak pilih kasih, ia hanya kalah cepat.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Bunyi dilawan kebalikannya",
+     "Harus sama kuat dan tepat waktu."
+    ],
+    [
+     "Belajar dari sisa kesalahan",
+     "Bobot diperbaiki sebanding dengan yang masih terdengar."
+    ],
+    [
+     "Nada rendah lebih mudah",
+     "Keterlambatan yang sama lebih merugikan nada tinggi."
+    ],
+    [
+     "Langkah belajar ada batasnya",
+     "Terlalu kecil lambat, terlalu besar kacau."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📞 Penghapus gema",
+     "Suaramu sendiri tidak kembali saat rapat daring."
+    ],
+    [
+     "❤️ Rekam jantung",
+     "Dengung listrik 50 Hz dibuang dari EKG."
+    ],
+    [
+     "🤰 Detak janin",
+     "Dipisahkan dari detak jantung ibunya."
+    ],
+    [
+     "🚗 Kabin mobil",
+     "Dengung mesin dilawan lewat pengeras suara."
+    ],
+    [
+     "📡 Modem",
+     "Menyesuaikan diri dengan saluran yang bergema."
+    ],
+    [
+     "🧠 Jaringan saraf",
+     "Dilatih dengan aturan perbaikan yang mirip."
+    ]
+   ],
+   "lakukan_judul": "Supaya peredam bisingnya bekerja baik",
+   "lakukan": [
+    "Pastikan bantalannya rapat. Celah kecil merusak bagian yang seharusnya menahan nada tinggi.",
+    "Untuk suara orang mengobrol, tambahkan musik pelan. Peredam aktif saja tidak cukup.",
+    "Matikan peredam atau pakai mode tembus suara saat berjalan di pinggir jalan.",
+    "Jangan memakainya sebagai pelindung telinga di tempat kerja yang sangat bising. Itu butuh alat khusus."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Buat <span class=\"hl\">peredam bising</span> yang belajar sendiri",
+  "sub": "Kita lawan satu nada, melatih satu bobot dengan tangan, lalu membangun filter 32 bobot untuk bising kabin yang rumit.",
+  "rencana": "Bising yang tembus ke telinga dibuat dengan rumus yang kita ketahui, jadi bobot hasil belajarnya bisa diperiksa.",
+  "sederhana": "Earphone sungguhan memakai beberapa mikrofon, chip khusus, dan harus menghitung sifat pengeras suaranya sendiri.",
+  "alat": [
+   [
+    "numpy",
+    "suara dan filternya"
+   ],
+   [
+    "matplotlib",
+    "bising sebelum dan sesudah"
+   ]
+  ],
+  "data": "Empat detik suara simulasi: dengung mesin, deru udara, dan potongan musik, 8.000 cuplikan per detik.",
+  "data_singkat": "empat detik suara kabin simulasi",
+  "ringkas": "Lawan satu nada, latih satu bobot, latih 32 bobot, lalu periksa batas nadanya.",
+  "alur": [
+   "kebalikan",
+   "satu bobot",
+   "32 bobot",
+   "batas nada"
+  ],
+  "asumsi": [
+   [
+    "Jalur dari luar ke telinga tetap.",
+    "Earphone tidak bergeser selama empat detik."
+   ],
+   [
+    "Mikrofon luar tidak mendengar musik.",
+    "Di dunia nyata sedikit bocor."
+   ],
+   [
+    "Bisingnya berulang.",
+    "Ditambah deru acak bernada rendah."
+   ],
+   [
+    "Pengeras suara tidak menambah keterlambatan.",
+    "Pengaruhnya diperiksa terpisah di langkah 4."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Lawan dengan kebalikannya",
+    "isi": "<p>Kebalikan sebuah gelombang cukup diberi tanda minus.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Lawan yang telat 1 milidetik menyisakan 62%. Telat 5 milidetik, tepat setengah ayunan, membuat bising dua kali lipat.</p>",
+    "keluaran": "Lawan bising yang ... | sisa bising\ntepat                 | 0%\nkurang keras 10%      | 10%\ntelat 1 milidetik     | 62%\ntelat 5 milidetik     | 200%"
+   },
+   {
+    "tag": "ml",
+    "judul": "Latih satu bobot",
+    "isi": "<p>Setiap putaran hanya satu baris: <code>w = w + langkah * e * x</code>.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Bobotnya 0, 0,4, 0,6, 0,625, lalu 0,713, menuju 0,8. Putaran ketiga hanya maju sedikit karena bisingnya sedang pelan.</p>",
+    "keluaran": "putaran | w     | sisa\n      1 | 0.000 | +0.800\n      2 | 0.400 | -0.400\n      3 | 0.600 | +0.100\n      4 | 0.625 | +0.175\n      5 | 0.713 | -0.087"
+   },
+   {
+    "tag": "ml",
+    "judul": "Latih 32 bobot",
+    "isi": "<p><code>u</code> berisi 32 cuplikan terakhir. Langkahnya dibagi kekuatan suara supaya tetap aman saat bisingnya mengeras.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Sisa bising turun dari −7 dB menjadi −35 dB. Lima bobot pertamanya hampir sama dengan jalur asli yang kita sembunyikan.</p>",
+    "keluaran": "Detik ke- | bising yang tersisa di telinga\n   0 - 0.05 |   -6.8 dB\n0.05 - 0.2  |  -14.0 dB\n 0.2 - 1    |  -23.0 dB\n   3 - 4    |  -35.2 dB\nlima bobot pertama: [0.69 0.54 0.37 0.22 0.08] | jalur asli: [0.7  0.54 0.37 0.21 0.07]"
+   },
+   {
+    "tag": "s",
+    "judul": "Cari batas nadanya",
+    "isi": "<p>Rumus 2 |sin(π f τ)| dihitung untuk keterlambatan 0,1 milidetik.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pada 1.667 Hz lawannya tidak berguna lagi, dan di atasnya bisingnya malah bertambah.</p>",
+    "keluaran": "Nada (Hz) | sisa kalau lawan telat 0,1 milidetik\n      100 |   6%\n      300 |  19%\n     1000 |  62%\n     1667 | 100%\n     3000 | 162%  (malah lebih keras)"
+   }
+  ],
+  "hasil": "<p>Kiri adalah 0,3 detik pertama, kanan batas kemampuannya.</p>\n<ul><li><b>Kiri</b>: garis biru mulai hampir setinggi garis abu-abu, lalu mengecil. Itulah filter yang sedang belajar.</li><li><b>Kanan</b>: sisa bising naik seiring nadanya, dan melewati 100% di sekitar 1.667 Hz.</li><li>Dua gambar ini menjelaskan pesawat dan bayi: yang satu punya waktu untuk dipelajari, yang lain terlalu cepat.</li></ul>",
+  "file": "statville_85_earphone.py",
+  "keluaran_penuh": "Lawan bising yang ... | sisa bising\ntepat                 | 0%\nkurang keras 10%      | 10%\ntelat 1 milidetik     | 62%\ntelat 5 milidetik     | 200%\n\nputaran | w     | sisa\n      1 | 0.000 | +0.800\n      2 | 0.400 | -0.400\n      3 | 0.600 | +0.100\n      4 | 0.625 | +0.175\n      5 | 0.713 | -0.087\n\nDetik ke- | bising yang tersisa di telinga\n   0 - 0.05 |   -6.8 dB\n0.05 - 0.2  |  -14.0 dB\n 0.2 - 1    |  -23.0 dB\n   3 - 4    |  -35.2 dB\nlima bobot pertama: [0.69 0.54 0.37 0.22 0.08] | jalur asli: [0.7  0.54 0.37 0.21 0.07]\n\nNada (Hz) | sisa kalau lawan telat 0,1 milidetik\n      100 |   6%\n      300 |  19%\n     1000 |  62%\n     1667 | 100%\n     3000 | 162%  (malah lebih keras)",
+  "waktu": "1,0",
+  "grafik": "grafik/grafik_85.png"
+ }
+}

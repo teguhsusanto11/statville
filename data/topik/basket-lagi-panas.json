@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 93,
+ "judul": "Pemain basket \"lagi panas\", nyata atau perasaan saja?",
+ "bidang": "Psikologi olahraga",
+ "konsep": "Uji runtun (runs test)",
+ "title": "Pemain basket \"lagi panas\", nyata atau perasaan saja?",
+ "desc": "Kalau pemain sudah masuk empat kali beruntun, apakah tembakan kelima lebih mungkin masuk? Dijelaskan dengan menghitung runtun.",
+ "sumber": "Gilovich, T., Vallone, R., &amp; Tversky, A. (1985). The hot hand in basketball, Cognitive Psychology. Miller, J. B., &amp; Sanjurjo, A. (2018). Surprised by the hot hand fallacy? A truth in the law of small numbers, Econometrica. Deret tembakan di halaman ini contoh dan simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Empat kali masuk beruntun. <span class=\"hl\">Oper ke dia lagi!</span>",
+   "cerita": "<p>Final antarkelas. Nomor 7 baru memasukkan empat tembakan berturut-turut. Seluruh kelas berteriak supaya bola dioper kepadanya, dan lawan mulai menempelnya dengan dua orang. Tangannya lagi panas.</p>\n<p>Semua orang di lapangan merasakannya. Tetapi kalau kamu melempar koin dua puluh kali, sisi yang sama juga sering muncul empat kali beruntun, dan tidak ada yang menyebut koinnya sedang panas. Jadi yang kita rasakan itu nyata atau tidak?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M390 60 H520 V160 H390 Z\"/><ellipse cx=\"420\" cy=\"176\" rx=\"40\" ry=\"10\"/><path style=\"fill:none\" d=\"M382 180 l14 54 h48 l14 -54\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M20 340 H540 M520 100 V340\"/><circle cx=\"110\" cy=\"170\" r=\"24\"/><path style=\"fill:none\" d=\"M110 194 v80 M110 274 l-26 64 M110 274 l28 64 M110 214 l44 -40 M110 214 l30 -56\"/></g><g class=\"acc\"><circle cx=\"190\" cy=\"130\" r=\"17\"/><circle cx=\"250\" cy=\"90\" r=\"17\"/><circle cx=\"312\" cy=\"86\" r=\"17\"/><circle cx=\"368\" cy=\"116\" r=\"17\"/><path style=\"fill:none\" d=\"M96 130 q-18 -20 4 -44 q0 18 14 22 q12 -8 8 -22 q22 26 2 46\"/></g><text x=\"84\" y=\"236\" class=\"hand\" text-anchor=\"middle\">7</text><text x=\"250\" y=\"50\" class=\"hand acc-t\" text-anchor=\"middle\">oper ke dia!</text><text x=\"280\" y=\"380\" class=\"hand\" text-anchor=\"middle\">masuk, masuk, masuk, masuk…</text>",
+   "hero_alt": "Sketsa: pemain basket nomor tujuh dengan api di atas kepalanya dan empat bola menuju ring",
+   "stats": [
+    [
+     "91%",
+     "Penggemar basket yang percaya pemain lebih mungkin memasukkan bola setelah dua atau tiga kali masuk.",
+     "Gilovich dkk., 1985"
+    ],
+    [
+     "48%",
+     "Pertandingan ketika pemain tanpa tangan panas tetap mencetak empat atau lebih beruntun, dari 20 tembakan.",
+     "Simulasi StatVille"
+    ],
+    [
+     "+3 → +13 poin",
+     "Pengaruh tangan panas dari data lama yang sama, sebelum dan sesudah sebuah kekeliruan hitung dibetulkan.",
+     "Miller &amp; Sanjurjo, 2018"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana membedakan tangan panas dari keberuntungan?",
+   "lead": "Bukan dengan melihat rentetan terpanjang, tetapi dengan bertanya: seberapa sering rentetan seperti ini muncul kalau tembakannya hanya untung-untungan?",
+   "isi": "<h3>Lagu acak yang terasa tidak acak</h3>\n<p>Kamu memutar daftar lagu dalam mode acak, dan tiga lagu dari penyanyi yang sama muncul berurutan. \"Ini rusak,\" katamu. Padahal acak memang begitu. Yang benar-benar acak sering bergerombol.</p>\n<p>Kita terbiasa membayangkan acak sebagai bergantian: masuk, gagal, masuk, gagal. Begitu ada empat yang sama berurutan, kita mencari sebabnya.</p>\n<p>Untuk memeriksa nomor 7, kita butuh pembanding: nomor 7 yang lain, yang memasukkan bola sama banyaknya, tetapi urutannya dikocok.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang dihitung?",
+     "t1"
+    ],
+    [
+     "Seperti apa kalau hanya kebetulan?",
+     "t2"
+    ],
+    [
+     "Jadi tangan panas itu tidak ada?",
+     "t3"
+    ],
+    [
+     "Berapa banyak tembakan yang dibutuhkan?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Dua puluh tembakan nomor 7",
+   "lead": "M berarti masuk, G berarti gagal: MMMM GG MMM GGG MMMMM GGG.",
+   "langkah": [
+    {
+     "judul": "Hitung rombongannya",
+     "label": "Runtun",
+     "isi": "<p>Satu runtun adalah satu rombongan hasil yang sama. Deret nomor 7 terbagi menjadi <b>6 runtun</b>: empat masuk, dua gagal, tiga masuk, tiga gagal, lima masuk, tiga gagal.</p>\n<p>Kalau ia panas-dingin, rombongannya panjang dan jumlahnya <b>sedikit</b>. Kalau hasilnya terlalu sering bergantian, runtunnya banyak.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kocok urutannya",
+     "label": "10,6 runtun",
+     "isi": "<p>Ia memasukkan 12 dan gagal 8. Tulis di 20 kartu, kocok, lalu hitung runtunnya. Ulangi dua puluh ribu kali.</p>\n<p>Rata-rata muncul 10,6 runtun. Enam atau kurang hanya terjadi di <b>2,5%</b> kocokan. Jadi deret nomor 7 cukup jarang kalau hanya kebetulan. Ada petunjuk, walaupun belum bukti yang kuat.</p>",
+     "tanya": [
+      "bukannya empat beruntun sudah cukup sebagai bukti?",
+      "Belum. Pemain yang peluangnya tetap 50% pun mencetak empat beruntun atau lebih di hampir separuh pertandingan. Kita baru curiga kalau <b>seluruh</b> deretnya bergerombol."
+     ]
+    },
+    {
+     "judul": "Penelitian yang membalik jawabannya",
+     "label": "1985 dan 2018",
+     "isi": "<p>Pada 1985 tiga psikolog memeriksa tembakan tim profesional dan tim kampus. Hampir tidak ada bedanya antara tembakan setelah masuk dan setelah gagal. Tangan panas pun disebut ilusi selama tiga puluh tahun.</p>\n<p>Pada 2018 dua ekonom menemukan kekeliruan yang halus. Dalam deret yang pendek, pemain <b>tanpa</b> tangan panas kelihatan lebih buruk setelah tiga kali masuk. Di simulasi kita, pemain 50% terlihat hanya 46%. Jadi hasil \"tidak ada bedanya\" sebenarnya berarti \"sedikit lebih baik\". Setelah dibetulkan, bedanya menjadi 13 poin.</p>",
+     "tanya": [
+      "kenapa bisa kelihatan lebih buruk?",
+      "Karena setelah tiga M, tembakan berikutnya yang juga M memperpanjang rombongan yang sama, sedangkan G menutupnya. Kalau dihitung per deret lalu dirata-rata, deret dengan sedikit kesempatan ikut dihitung sama berat, dan hasilnya condong ke bawah."
+     ]
+    },
+    {
+     "judul": "Alatnya butuh banyak data",
+     "label": "13%, 33%, 98%",
+     "isi": "<p>Kita buat pemain yang benar-benar panas-dingin: 70% saat panas, 30% saat dingin. Apakah uji runtun menemukannya?</p>\n<p>Dari 20 tembakan hanya <b>13%</b> yang ketahuan. Dari 100 tembakan 33%. Dari 1.000 tembakan 98%. Jadi hasil \"tidak terbukti\" dari satu pertandingan hampir tidak berarti apa-apa.</p>",
+     "tanya": null
+    }
+   ],
+   "perlu": "<p>Mata kita pandai menemukan pola, termasuk pola yang tidak ada. Mengocok urutannya memberi ukuran seberapa aneh sebuah deret, dan menguji pemain yang memang panas memberi ukuran seberapa peka alat kita.</p>"
+  },
+  "statistika": {
+   "h2": "Uji runtun",
+   "lead": "Uji runtun memeriksa apakah urutan dari dua macam hasil bergerombol lebih daripada yang wajar. Dugaan awalnya: urutannya acak, seperti kartu yang dikocok. Untuk nomor 7, pertanyaannya menjadi: apakah 6 runtun terlalu sedikit untuk 12 masuk dan 8 gagal? Tanpa mengocok dua puluh ribu kali pun, angka 10,6 tadi bisa dihitung.",
+   "istilah": [
+    [
+     "Tembakan masuk dan gagal",
+     "jumlah tiap jenis",
+     "n₁ = 12, n₂ = 8"
+    ],
+    [
+     "Rombongan hasil yang sama",
+     "runtun",
+     "R = 6"
+    ],
+    [
+     "Yang diharapkan kalau acak",
+     "nilai harapan",
+     "μ"
+    ],
+    [
+     "Lebar goyangan wajarnya",
+     "simpangan baku",
+     "σ"
+    ],
+    [
+     "Seberapa jauh dari wajar",
+     "skor z",
+     "z"
+    ],
+    [
+     "Peluang seaneh ini kalau acak",
+     "nilai p",
+     "p"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dua puluh tembakan, enam runtun",
+     "html": "<svg viewBox=\"0 0 640 170\" class=\"sk\"><g class=\"acc\"><circle cx=\"40.0\" cy=\"80\" r=\"11\"/></g><text x=\"40.0\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">M</text><g class=\"acc\"><circle cx=\"70.5\" cy=\"80\" r=\"11\"/></g><text x=\"70.5\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">M</text><g class=\"acc\"><circle cx=\"101.0\" cy=\"80\" r=\"11\"/></g><text x=\"101.0\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">M</text><g class=\"acc\"><circle cx=\"131.5\" cy=\"80\" r=\"11\"/></g><text x=\"131.5\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">M</text><g class=\"ink thin\"><circle cx=\"162.0\" cy=\"80\" r=\"11\"/></g><text x=\"162.0\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">G</text><g class=\"ink thin\"><circle cx=\"192.5\" cy=\"80\" r=\"11\"/></g><text x=\"192.5\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">G</text><g class=\"acc\"><circle cx=\"223.0\" cy=\"80\" r=\"11\"/></g><text x=\"223.0\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">M</text><g class=\"acc\"><circle cx=\"253.5\" cy=\"80\" r=\"11\"/></g><text x=\"253.5\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">M</text><g class=\"acc\"><circle cx=\"284.0\" cy=\"80\" r=\"11\"/></g><text x=\"284.0\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">M</text><g class=\"ink thin\"><circle cx=\"314.5\" cy=\"80\" r=\"11\"/></g><text x=\"314.5\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">G</text><g class=\"ink thin\"><circle cx=\"345.0\" cy=\"80\" r=\"11\"/></g><text x=\"345.0\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">G</text><g class=\"ink thin\"><circle cx=\"375.5\" cy=\"80\" r=\"11\"/></g><text x=\"375.5\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">G</text><g class=\"acc\"><circle cx=\"406.0\" cy=\"80\" r=\"11\"/></g><text x=\"406.0\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">M</text><g class=\"acc\"><circle cx=\"436.5\" cy=\"80\" r=\"11\"/></g><text x=\"436.5\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">M</text><g class=\"acc\"><circle cx=\"467.0\" cy=\"80\" r=\"11\"/></g><text x=\"467.0\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">M</text><g class=\"acc\"><circle cx=\"497.5\" cy=\"80\" r=\"11\"/></g><text x=\"497.5\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">M</text><g class=\"acc\"><circle cx=\"528.0\" cy=\"80\" r=\"11\"/></g><text x=\"528.0\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">M</text><g class=\"ink thin\"><circle cx=\"558.5\" cy=\"80\" r=\"11\"/></g><text x=\"558.5\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">G</text><g class=\"ink thin\"><circle cx=\"589.0\" cy=\"80\" r=\"11\"/></g><text x=\"589.0\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">G</text><g class=\"ink thin\"><circle cx=\"619.5\" cy=\"80\" r=\"11\"/></g><text x=\"619.5\" y=\"86\" class=\"hand sm\" text-anchor=\"middle\">G</text><g class=\"ink thin\"><path style=\"fill:none\" d=\"M28.0 106 v8 H143.5 v-8\"/></g><text x=\"85.8\" y=\"138\" class=\"hand\" text-anchor=\"middle\">1</text><g class=\"ink thin\"><path style=\"fill:none\" d=\"M150.0 106 v8 H204.5 v-8\"/></g><text x=\"177.2\" y=\"138\" class=\"hand\" text-anchor=\"middle\">2</text><g class=\"ink thin\"><path style=\"fill:none\" d=\"M211.0 106 v8 H296.0 v-8\"/></g><text x=\"253.5\" y=\"138\" class=\"hand\" text-anchor=\"middle\">3</text><g class=\"ink thin\"><path style=\"fill:none\" d=\"M302.5 106 v8 H387.5 v-8\"/></g><text x=\"345.0\" y=\"138\" class=\"hand\" text-anchor=\"middle\">4</text><g class=\"ink thin\"><path style=\"fill:none\" d=\"M394.0 106 v8 H540.0 v-8\"/></g><text x=\"467.0\" y=\"138\" class=\"hand\" text-anchor=\"middle\">5</text><g class=\"ink thin\"><path style=\"fill:none\" d=\"M546.5 106 v8 H631.5 v-8\"/></g><text x=\"589.0\" y=\"138\" class=\"hand\" text-anchor=\"middle\">6</text></svg>",
+     "ket": "Setiap kurung satu runtun. Kalau urutannya dikocok, biasanya ada sepuluh atau sebelas."
+    }
+   ],
+   "rumus": [
+    [
+     "Berapa runtun yang wajar",
+     "\\[ \\mu = \\frac{2 n_1 n_2}{n_1 + n_2} + 1 = \\frac{2 \\times 12 \\times 8}{20} + 1 = 10{,}6 \\]",
+     "<p>Runtun baru dimulai setiap kali dua hasil bersebelahan berbeda. Dari 19 pasangan yang bersebelahan, rata-rata 9,6 berbeda. Tambah satu untuk runtun pertama.</p>"
+    ],
+    [
+     "Seberapa goyah angka itu",
+     "\\[ \\sigma = \\sqrt{\\frac{2 n_1 n_2 (2 n_1 n_2 - n_1 - n_2)}{(n_1 + n_2)^2 (n_1 + n_2 - 1)}} = \\sqrt{\\frac{192 \\times 172}{400 \\times 19}} = 2{,}08 \\]",
+     "<p>Kocokan biasa menghasilkan sekitar 8 sampai 13 runtun, yaitu 10,6 kurang lebih 2,08.</p>"
+    ],
+    [
+     "Seberapa jauh nomor 7",
+     "\\[ z = \\frac{R - \\mu}{\\sigma} = \\frac{6 - 10{,}6}{2{,}08} = -2{,}21 \\]",
+     "<p>Lebih dari dua simpangan baku di bawah yang wajar. Minus berarti runtunnya terlalu sedikit, jadi bergerombol. Hitungan kocokan langsung memberi peluang 2,5%.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Kesulitan tembakannya sama.",
+     "Kenyataannya pemain yang merasa panas sering mencoba tembakan yang lebih sulit, dan lawan menempelnya lebih ketat."
+    ],
+    [
+     "Peluangnya tetap sepanjang laga.",
+     "Itulah dugaan yang diuji. Kelelahan juga bisa membuat hasil bergerombol."
+    ],
+    [
+     "Contohnya buatan.",
+     "Deret nomor 7 kita pilih supaya mudah dihitung."
+    ],
+    [
+     "p kecil bukan kepastian.",
+     "Dari 40 pemain biasa, rata-rata satu akan sejarang ini."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Panas atau kebetulan?",
+   "lead": "Klik bola untuk mengubah hasilnya. Grafik di bawah menunjukkan jumlah runtun kalau urutannya dikocok ribuan kali.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"340\" aria-label=\"Dua puluh tembakan dan runtunnya\"></canvas></div>\n<div class=\"card\"><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ac\">Pemain tanpa tangan panas</button><button type=\"button\" class=\"btn\" id=\"pn\">Pemain dengan tangan panas</button></div></div></div>",
+   "coba": [
+    [
+     "Lihat deret nomor 7.",
+     "Seberapa jauh batang oranyenya dari tengah?",
+     "<p>Di ekor kiri. Hanya sekitar 2% kocokan yang sesedikit itu runtunnya.</p>\n<p><b>Artinya:</b> bergerombolnya cukup mencolok, bukan hanya karena ada lima beruntun.</p>"
+    ],
+    [
+     "Tekan \"Pemain tanpa tangan panas\" enam kali.",
+     "Apakah kamu melihat rentetan panjang?",
+     "<p>Hampir pasti ada. Di salah satu contoh ia masuk enam kali beruntun, padahal deretnya biasa saja, 42%.</p>\n<p><b>Artinya:</b> satu rentetan yang bagus tidak membuktikan apa pun.</p>"
+    ],
+    [
+     "Tekan \"Pemain dengan tangan panas\" beberapa kali.",
+     "Apakah ujinya selalu menangkapnya?",
+     "<p>Tidak. Kadang 2,4%, kadang 41%, kadang 95%.</p>\n<p><b>Artinya:</b> dua puluh tembakan terlalu sedikit. Pemain yang benar-benar panas pun sering terlihat biasa.</p>"
+    ],
+    [
+     "Buat deret yang bergantian: masuk, gagal, masuk, gagal.",
+     "Apakah itu terlihat acak?",
+     "<p>Bagi mata kita ya, bagi hitungannya tidak. Runtunnya terlalu banyak, di ujung kanan grafik.</p>\n<p><b>Artinya:</b> yang kita kira acak sering kali terlalu rapi.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke nomor 7 dan teriakan sekelas. Tangan panas kemungkinan memang ada, tetapi lebih kecil daripada yang kita rasakan, dan satu pertandingan hampir tidak pernah cukup untuk membuktikannya. Empat kali masuk adalah alasan untuk senang, bukan bukti untuk tembakan kelima.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Acak sering bergerombol",
+     "Empat beruntun itu biasa."
+    ],
+    [
+     "Hitung runtunnya",
+     "Terlalu sedikit berarti bergerombol."
+    ],
+    [
+     "Kocok untuk membandingkan",
+     "Seberapa sering kebetulan menghasilkan deret seperti ini?"
+    ],
+    [
+     "\"Tidak terbukti\" bukan \"tidak ada\"",
+     "Alat yang kurang peka melewatkan yang nyata."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏭 Pabrik",
+     "Barang cacat yang berderet berarti mesinnya bergeser."
+    ],
+    [
+     "📈 Saham",
+     "Hari naik berturut-turut belum tentu tren."
+    ],
+    [
+     "🌧️ Cuaca",
+     "Hari hujan memang bergerombol."
+    ],
+    [
+     "🎵 Mode acak",
+     "Pemutar lagu sengaja dibuat kurang acak supaya terasa acak."
+    ],
+    [
+     "🎰 Judi",
+     "Mesin tidak pernah sedang panas."
+    ],
+    [
+     "🧬 Genetika",
+     "Memeriksa urutan yang bergerombol."
+    ]
+   ],
+   "lakukan_judul": "Saat merasa sedang beruntung",
+   "lakukan": [
+    "Catat semuanya, termasuk yang gagal. Ingatan lebih suka menyimpan rentetan bagus.",
+    "Tanyakan seberapa sering rentetan seperti itu muncul dari koin.",
+    "Di olahraga, tetap pilih tembakan yang baik. Jangan memaksa karena merasa panas.",
+    "Di judi, tidak ada tangan panas. Hasil sebelumnya tidak mengubah peluang berikutnya."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Uji <span class=\"hl\">tangan panas</span> dengan Python",
+  "sub": "Kita hitung runtun nomor 7, mengocok urutannya, membongkar kekeliruan tahun 1985, lalu mengukur kepekaan alatnya.",
+  "rencana": "Semua langkah hanya butuh deret M dan G, jadi bisa dicoba dengan catatan pertandinganmu sendiri.",
+  "sederhana": "Penelitian sungguhan memakai ribuan tembakan dan memperhitungkan jarak serta penjagaan lawan.",
+  "alat": [
+   [
+    "numpy",
+    "kocokan dan simulasi"
+   ],
+   [
+    "matplotlib",
+    "sebaran runtun"
+   ]
+  ],
+  "data": "Satu deret contoh berisi 20 tembakan, ditambah puluhan ribu deret simulasi.",
+  "data_singkat": "deret contoh 20 tembakan dan puluhan ribu deret simulasi",
+  "ringkas": "Hitung runtunnya, kocok, periksa jebakannya, lalu ukur kepekaannya.",
+  "alur": [
+   "hitung runtun",
+   "kocok",
+   "jebakan 1985",
+   "kepekaan"
+  ],
+  "asumsi": [
+   [
+    "Peluang tembakan tetap.",
+    "Untuk pemain pembanding."
+   ],
+   [
+    "Pemain panas-dingin 70/30.",
+    "Jauh lebih panas daripada pemain sungguhan."
+   ],
+   [
+    "Uji satu arah.",
+    "Yang dicari hanya bergerombol."
+   ],
+   [
+    "Batas curiga 5%.",
+    "Kesepakatan umum, bukan hukum alam."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Hitung runtunnya",
+    "isi": "<p>Runtun baru dimulai setiap kali hasilnya berbeda dari yang sebelumnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 6 runtun, harapannya 10,6, simpangan bakunya 2,08, sehingga z = −2,21.</p>",
+    "keluaran": "MMMMGGMMMGGGMMMMMGGG | masuk 12, gagal 8\nruntun 6, kalau acak rata-rata 10.6, simpangan 2.08, z = -2.21"
+   },
+   {
+    "tag": "s",
+    "judul": "Kocok urutannya",
+    "isi": "<p>Dua puluh ribu kali: jumlah masuknya tetap, urutannya acak.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Enam runtun atau kurang muncul di 2,5% kocokan.</p>",
+    "keluaran": "Dari 20.000 kocokan, runtunnya 6 atau kurang: 2.5%"
+   },
+   {
+    "tag": "s",
+    "judul": "Bongkar jebakannya",
+    "isi": "<p>Untuk setiap pemain, dihitung porsi masuk setelah tiga kali masuk, lalu dirata-rata.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pemain yang peluangnya tepat 50% terlihat hanya 46%. Membandingkannya dengan 50% berarti menyembunyikan tangan panas.</p>",
+    "keluaran": "Pemain 50% tanpa tangan panas, 20 tembakan: masuk 4 kali berturut-turut atau lebih di 48% pertandingan\nJebakan: di 100 tembakan acak, rata-rata porsi masuk setelah tiga kali masuk = 46%, bukan 50%"
+   },
+   {
+    "tag": "s",
+    "judul": "Ukur kepekaannya",
+    "isi": "<p>Uji yang sama dijalankan pada pemain yang benar-benar panas-dingin.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Untuk pemain 70/30: 13% ketahuan dari 20 tembakan, 33% dari 100, dan 98% dari 1.000.</p>",
+    "keluaran": "Peluang masuk saat dingin / panas | terdeteksi di 20 | 100 | 1.000 tembakan\n         50% / 50%               |               5% |  5% | 4%\n         40% / 60%               |               7% |  8% | 25%\n         30% / 70%               |              13% | 33% | 98%"
+   }
+  ],
+  "hasil": "<p>Kiri jumlah runtun dari dua puluh ribu kocokan, kanan kepekaan ujinya.</p>\n<ul><li><b>Kiri</b>: kocokan berkumpul di sekitar 10 dan 11. Garis oranye, nomor 7, berada di ekor kiri. Jarang, tetapi masih mungkin terjadi.</li><li><b>Kanan, garis biru</b>: pemain 30/70 baru hampir selalu ketahuan setelah 1.000 tembakan.</li><li><b>Kanan, garis tengah</b>: pemain 40/60 hanya ketahuan 25%, bahkan setelah 1.000 tembakan. Kalau tangan panas sungguhan sekecil itu, wajar perdebatannya berlangsung puluhan tahun.</li></ul>",
+  "file": "statville_93_panas.py",
+  "keluaran_penuh": "MMMMGGMMMGGGMMMMMGGG | masuk 12, gagal 8\nruntun 6, kalau acak rata-rata 10.6, simpangan 2.08, z = -2.21\n\nDari 20.000 kocokan, runtunnya 6 atau kurang: 2.5%\n\nPemain 50% tanpa tangan panas, 20 tembakan: masuk 4 kali berturut-turut atau lebih di 48% pertandingan\nJebakan: di 100 tembakan acak, rata-rata porsi masuk setelah tiga kali masuk = 46%, bukan 50%\n\nPeluang masuk saat dingin / panas | terdeteksi di 20 | 100 | 1.000 tembakan\n         50% / 50%               |               5% |  5% | 4%\n         40% / 60%               |               7% |  8% | 25%\n         30% / 70%               |              13% | 33% | 98%",
+  "waktu": "4,2",
+  "grafik": "grafik/grafik_93.png"
+ }
+}

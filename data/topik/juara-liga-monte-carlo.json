@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 95,
+ "judul": "Apa juara liga selalu tim terbaik?",
+ "bidang": "Analitik olahraga",
+ "konsep": "Simulasi Monte Carlo",
+ "title": "Apa juara liga selalu tim terbaik?",
+ "desc": "Seberapa sering tim terkuat benar-benar juara? Dijelaskan dengan memutar ulang satu musim sepuluh ribu kali.",
+ "sumber": "Oxera, tentang peluang Leicester City 2015/16. Metropolis, N., &amp; Ulam, S. (1949). The Monte Carlo method, Journal of the American Statistical Association. Liga, tim, dan kekuatannya di halaman ini fiktif.",
+ "kerja": {
+  "hook": {
+   "h1": "Mereka juara. <span class=\"hl\">Mereka yang terbaik?</span>",
+   "cerita": "<p>Peluit akhir musim. Tim kesayanganmu kedua, kalah dua poin. Sepanjang musim mereka bermain lebih bagus, tiga kali membentur tiang, sekali kebobolan di menit ke-94. Di grup, temanmu mengirim satu kalimat: \"Tabel nggak bohong.\"</p>\n<p>Benarkah? Kalau musim yang sama diputar ulang, dengan pemain yang sama, apakah juaranya akan sama?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"60\" y=\"60\" width=\"250\" height=\"260\" rx=\"8\"/><path style=\"fill:none\" d=\"M60 112 H310\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 164 H310 M60 216 H310 M60 268 H310 M250 60 V320\"/></g><g class=\"acc\"><path d=\"M390 90 H490 V150 Q490 206 440 214 Q390 206 390 150 Z M440 214 V262 M400 290 h80 M410 262 h60 v28 h-60 Z M390 108 H362 Q358 160 398 170 M490 108 H518 Q522 160 482 170\"/></g><text x=\"80\" y=\"96\" class=\"hand\">1. mereka</text><text x=\"280\" y=\"96\" class=\"hand\" text-anchor=\"middle\">74</text><text x=\"80\" y=\"148\" class=\"hand acc-t\">2. kita</text><text x=\"280\" y=\"148\" class=\"hand acc-t\" text-anchor=\"middle\">72</text><text x=\"80\" y=\"200\" class=\"hand\">3. …</text><text x=\"440\" y=\"336\" class=\"hand\" text-anchor=\"middle\">tabel nggak bohong?</text>",
+   "hero_alt": "Sketsa: klasemen akhir dengan selisih dua poin di samping sebuah piala",
+   "stats": [
+    [
+     "5.000 : 1",
+     "Taruhan untuk Leicester City menjuarai Liga Inggris 2015/16. Mereka juara.",
+     "Oxera, tentang musim 2015/16"
+    ],
+    [
+     "38%",
+     "Musim ketika tim terkuat benar-benar juara, dari 10.000 musim simulasi.",
+     "Simulasi StatVille"
+    ],
+    [
+     "55 sampai 78",
+     "Rentang poin yang biasa didapat tim yang sama dengan kekuatan yang sama.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana memutar ulang musim yang sudah lewat?",
+   "lead": "Tidak bisa di lapangan. Tetapi kita bisa membuat liga tiruan di komputer, dan di sana musim boleh diulang sesuka kita.",
+   "isi": "<h3>Lomba lari yang diselingi lempar koin</h3>\n<p>Bayangkan lomba lari di kampung. Setiap selesai satu putaran, semua peserta melempar koin: gambar maju dua langkah, angka mundur dua langkah. Pelari tercepat tetap paling sering menang, tetapi tidak setiap kali.</p>\n<p>Sepak bola mirip itu. Gol jarang terjadi, jadi satu pantulan bisa mengubah hasilnya. Tim yang lebih kuat mendapat lebih banyak peluang, bukan jaminan.</p>\n<p>Untuk tahu seberapa sering yang tercepat menang, tonton satu lomba tidak cukup. Tonton sepuluh ribu.</p>",
+   "pertanyaan": [
+    [
+     "Seberapa tidak pasti satu laga?",
+     "t1"
+    ],
+    [
+     "Bagaimana membuat satu musim tiruan?",
+     "t2"
+    ],
+    [
+     "Apa kata sepuluh ribu musim?",
+     "t3"
+    ],
+    [
+     "Bagaimana supaya yang terbaik lebih sering juara?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Delapan belas tim yang kekuatannya kita ketahui",
+   "lead": "Di liga tiruan ini Tim 1 memang yang terkuat. Kita sendiri yang membuatnya begitu.",
+   "langkah": [
+    {
+     "judul": "Satu laga",
+     "label": "54, 23, 23",
+     "isi": "<p>Tim yang lebih kuat bermain di kandang. Rata-rata ia mencetak 1,8 gol, lawannya 1,1. Kedengarannya jauh.</p>\n<p>Jumlah gol sebenarnya diundi di sekitar angka itu. Hasilnya: menang 54%, seri 23%, kalah <b>23%</b>. Hampir satu dari empat laga dimenangkan tim yang lebih lemah.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Satu musim",
+     "label": "306 undian",
+     "isi": "<p>Delapan belas tim saling bertemu kandang dan tandang, jadi 306 laga. Setiap laga diundi, poinnya dijumlahkan, lalu klasemennya disusun.</p>\n<p>Di musim pertama yang kita jalankan, juaranya Tim 2 dengan 74 poin. Tim 1, yang terkuat, berada di urutan kelima dengan 62 poin. Kalau kamu hanya melihat musim ini, kamu akan yakin Tim 1 biasa saja.</p>",
+     "tanya": [
+      "dari mana kekuatan setiap tim?",
+      "Kita karang, dari yang terkuat sampai yang terlemah dengan jarak yang wajar. Di liga sungguhan kekuatan harus ditaksir dari hasil laga, dan itu menambah satu lapis keraguan."
+     ]
+    },
+    {
+     "judul": "Sepuluh ribu musim",
+     "label": "38%",
+     "isi": "<p>Sekarang ulangi dengan kekuatan yang sama, sepuluh ribu kali. Tim 1 juara di <b>38%</b> musim. Tim 2 25%, Tim 3 16%, Tim 4 10%. Bahkan Tim 10 sesekali juara, sekali dalam seribu musim.</p>\n<p>Tidak ada tim lain yang lebih sering juara daripada Tim 1. Namun di 62% musim, pialanya diangkat tim yang bukan terkuat.</p>",
+     "tanya": [
+      "berarti juara itu cuma untung?",
+      "Tidak. Tim terlemah tidak pernah juara. Juara hampir selalu salah satu tim yang kuat. Untung menentukan yang mana di antara mereka."
+     ]
+    },
+    {
+     "judul": "Lebih banyak laga, lebih jujur",
+     "label": "51%, 71%, 18%",
+     "isi": "<p>Kalau liganya tiga kali lebih panjang, Tim 1 juara di 51% musim. Sepuluh kali lebih panjang, 71%. Untung dan sial saling menghapus.</p>\n<p>Kalau kompetisinya sistem gugur, sekali kalah pulang, Tim 1 hanya juara <b>18%</b>. Itulah sebabnya piala penuh kejutan, dan kenapa orang menontonnya.</p>",
+     "tanya": null
+    }
+   ],
+   "perlu": "<p>Satu musim memberi satu jawaban, tanpa memberi tahu seberapa kebetulan jawaban itu. Rumus untuk 306 laga yang saling berkait terlalu rumit untuk ditulis. Mengundi ribuan kali lalu menghitung jauh lebih mudah.</p>"
+  },
+  "statistika": {
+   "h2": "Simulasi Monte Carlo",
+   "lead": "Simulasi Monte Carlo menjawab pertanyaan peluang dengan cara mengundi keadaannya berkali-kali, lalu menghitung seberapa sering sesuatu terjadi. Namanya diambil dari kota kasino. Untuk liga kita, yang diundi adalah gol, dan yang dihitung adalah juaranya. Sepuluh ribu musim tadi dibangun dari tiga langkah, mulai dari satu laga.",
+   "istilah": [
+    [
+     "Rata-rata gol sebuah tim di satu laga",
+     "laju",
+     "λ"
+    ],
+    [
+     "Undian jumlah gol",
+     "sebaran Poisson",
+     "k"
+    ],
+    [
+     "Kekuatan tim",
+     "parameter",
+     "a<sub>i</sub>"
+    ],
+    [
+     "Satu musim lengkap",
+     "satu ulangan",
+     "–"
+    ],
+    [
+     "Banyak musim",
+     "banyak ulangan",
+     "N"
+    ],
+    [
+     "Goyangan jawabannya",
+     "galat simulasi",
+     "SE"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dari undian ke peluang",
+     "html": "<svg viewBox=\"0 0 640 210\" class=\"sk\"><g class=\"ink thin\"><rect x=\"30\" y=\"60\" width=\"120\" height=\"70\" rx=\"8\"/><rect x=\"200\" y=\"60\" width=\"120\" height=\"70\" rx=\"8\"/><rect x=\"370\" y=\"60\" width=\"120\" height=\"70\" rx=\"8\"/><path style=\"fill:none\" d=\"M154 95 H194 M186 88 l8 7 l-8 7 M324 95 H364 M356 88 l8 7 l-8 7\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M494 95 H534 M526 88 l8 7 l-8 7\"/><rect x=\"540\" y=\"60\" width=\"90\" height=\"70\" rx=\"8\"/><path style=\"fill:none\" d=\"M430 138 C 430 180 90 180 90 138 M84 148 l6 -10 l8 8\"/></g><text x=\"90\" y=\"102\" class=\"hand\" text-anchor=\"middle\">undi 306 laga</text><text x=\"260\" y=\"102\" class=\"hand\" text-anchor=\"middle\">jumlah poin</text><text x=\"430\" y=\"102\" class=\"hand\" text-anchor=\"middle\">catat juara</text><text x=\"585\" y=\"102\" class=\"hand acc-t\" text-anchor=\"middle\">38%</text><text x=\"260\" y=\"198\" class=\"hand sm\" text-anchor=\"middle\">ulangi 10.000 musim</text><text x=\"585\" y=\"156\" class=\"hand sm\" text-anchor=\"middle\">Tim 1</text></svg>",
+     "ket": "Tidak ada rumus untuk peluang juara di sini. Yang ada hanya undian yang diulang dan hasil yang dihitung."
+    }
+   ],
+   "rumus": [
+    [
+     "Undi golnya",
+     "\\[ P(k \\text{ gol}) = \\frac{\\lambda^k e^{-\\lambda}}{k!} \\qquad \\lambda = 1{,}8: \\;\\; P(0) = 17\\%, \\;\\; P(1) = 30\\%, \\;\\; P(2) = 27\\% \\]",
+     "<p>Sebaran Poisson cocok untuk kejadian yang jarang dan datang sendiri-sendiri, seperti gol. Tim dengan rata-rata 1,8 gol pun tidak mencetak gol sama sekali di satu dari enam laga.</p>"
+    ],
+    [
+     "Poin yang diharapkan",
+     "\\[ 3 \\times P(\\text{menang}) + 1 \\times P(\\text{seri}) = 3 \\times 0{,}54 + 0{,}23 \\approx 1{,}84 \\]",
+     "<p>Kalau semua laga seperti ini, tim itu mengumpulkan sekitar 63 poin dari 34 laga. Tetapi itu rata-rata. Musim sungguhan berayun di sekitarnya.</p>"
+    ],
+    [
+     "Peluang juara dan galatnya",
+     "\\[ \\hat{p} = \\frac{\\text{musim ketika Tim 1 juara}}{N} = 38{,}1\\% \\qquad SE = \\sqrt{\\frac{\\hat{p}(1 - \\hat{p})}{N}} = \\sqrt{\\frac{0{,}381 \\times 0{,}619}{10.000}} = 0{,}5\\% \\]",
+     "<p>Topi di atas p berarti taksiran. Sepuluh ribu ulangan membuatnya goyah hanya setengah persen. Dengan 300 ulangan, hampir 3%.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Kekuatan tim tetap sepanjang musim.",
+     "Tidak ada cedera, pelatih baru, atau pemain yang dijual."
+    ],
+    [
+     "Setiap laga diundi sendiri.",
+     "Tidak ada rentetan percaya diri."
+    ],
+    [
+     "Jarak kekuatannya dikarang.",
+     "Liga dengan satu tim yang sangat kaya akan memberi angka yang lebih tinggi."
+    ],
+    [
+     "Simulasi mewarisi anggapannya.",
+     "Sejuta ulangan dari anggapan yang salah tetap salah."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Putar ulang musimnya",
+   "lead": "Setiap batang menunjukkan berapa persen musim sebuah tim menjadi juara. Tim 1 selalu yang terkuat.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"380\" aria-label=\"Klasemen dan peluang juara dari simulasi\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Yang terkuat dibanding yang terlemah <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"0\" max=\"80\" value=\"32\" step=\"4\"></label><label>Laga per tim semusim <output id=\"rO\"></output><input type=\"range\" id=\"r\" min=\"1\" max=\"6\" value=\"1\" step=\"1\"></label><label>Untungnya main di kandang <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"0\" max=\"40\" value=\"12\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"m1\">Mainkan 1 musim</button><button type=\"button\" class=\"btn\" id=\"mb\">Mainkan 1.000 musim</button></div></div></div>",
+   "coba": [
+    [
+     "Lihat 300 musim pertama, lalu tekan \"Mainkan 1.000 musim\".",
+     "Apa yang berubah?",
+     "<p>Angkanya tetap di sekitar 38%, tetapi goyangannya mengecil dari ±5,4 menjadi ±2,6.</p>\n<p><b>Artinya:</b> ulangan memperjelas jawaban, bukan mengubah peluangnya.</p>"
+    ],
+    [
+     "Buat semua tim sama kuat.",
+     "Berapa sering Tim 1 juara?",
+     "<p>Sekitar 5 atau 6 dari 100 musim, sama seperti yang lain: satu dari delapan belas.</p>\n<p><b>Artinya:</b> tetap ada juara setiap musim, padahal tidak ada yang lebih baik.</p>"
+    ],
+    [
+     "Buat perbedaannya besar.",
+     "Apakah jadi membosankan?",
+     "<p>Tim 1 juara di sekitar 59% musim. Masih ada empat dari sepuluh musim yang dimenangkan tim lain.</p>\n<p><b>Artinya:</b> bahkan di liga yang timpang, kejutan tidak hilang.</p>"
+    ],
+    [
+     "Kembalikan perbedaannya, lalu perpanjang musimnya menjadi 204 laga per tim.",
+     "Seberapa besar pengaruhnya?",
+     "<p>Naik menjadi sekitar 61%.</p>\n<p><b>Artinya:</b> jumlah laga adalah cara termudah membuat klasemen lebih jujur, tetapi pemainnya tidak akan sanggup.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke grup dan kalimat \"tabel nggak bohong\". Tabelnya memang tidak bohong tentang poin. Tetapi selisih dua poin jauh lebih kecil daripada ayunan wajar satu tim, yang bisa dua puluh poin. Juaranya sah. \"Terbaik\" adalah pertanyaan lain.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Satu musim adalah satu undian",
+     "Dari banyak musim yang mungkin terjadi."
+    ],
+    [
+     "Ulangi untuk melihat peluangnya",
+     "Monte Carlo mengganti rumus dengan hitungan."
+    ],
+    [
+     "Lebih banyak laga, lebih sedikit kebetulan",
+     "Sistem gugur paling penuh kejutan."
+    ],
+    [
+     "Simulasi sebaik anggapannya",
+     "Periksa isinya sebelum percaya angkanya."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🌦️ Ramalan cuaca",
+     "Puluhan simulasi memberi \"peluang hujan 60%\"."
+    ],
+    [
+     "💼 Dana pensiun",
+     "Apakah tabungan cukup di berbagai keadaan pasar."
+    ],
+    [
+     "🏗️ Jadwal proyek",
+     "Peluang selesai sebelum tenggat."
+    ],
+    [
+     "⚛️ Fisika",
+     "Tempat cara ini pertama kali dipakai."
+    ],
+    [
+     "🗳️ Prakiraan pemilu",
+     "Ribuan pemilu tiruan dari hasil survei."
+    ],
+    [
+     "🎬 Film",
+     "Cahaya di animasi dihitung dari jutaan undian."
+    ]
+   ],
+   "lakukan_judul": "Saat menilai pemenang",
+   "lakukan": [
+    "Lihat selisihnya. Dua poin setelah 34 laga hampir tidak membedakan apa pun.",
+    "Nilai tim dari beberapa musim, bukan dari satu piala.",
+    "Coba bayangkan musimnya diulang. Apakah kamu berani bertaruh juaranya sama?",
+    "Pakai juga untuk lomba lain: juara kelas, karyawan terbaik bulan ini, konten paling ramai."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Putar ulang <span class=\"hl\">sepuluh ribu musim</span> dengan Python",
+  "sub": "Kita undi satu laga, menyusun satu musim, mengulanginya sepuluh ribu kali, lalu mengubah bentuk kompetisinya.",
+  "rencana": "Kekuatan setiap tim kita tentukan sendiri, jadi untuk sekali ini kita benar-benar tahu siapa yang terbaik.",
+  "sederhana": "Peramal sungguhan menaksir kekuatan dari hasil laga, skuad, dan cedera, lalu memperbaruinya setiap pekan.",
+  "alat": [
+   [
+    "numpy",
+    "undian gol dan klasemen"
+   ],
+   [
+    "matplotlib",
+    "grafik juara"
+   ]
+  ],
+  "data": "Liga fiktif berisi 18 tim dengan kekuatan yang berjenjang, masing-masing 34 laga.",
+  "data_singkat": "liga fiktif berisi 18 tim",
+  "ringkas": "Undi satu laga, susun satu musim, ulangi sepuluh ribu kali, lalu ubah panjang musimnya.",
+  "alur": [
+   "satu laga",
+   "satu musim",
+   "10.000 musim",
+   "ubah format"
+  ],
+  "asumsi": [
+   [
+    "Gol mengikuti undian Poisson.",
+    "Tanpa memedulikan skor yang sedang berjalan."
+   ],
+   [
+    "Tuan rumah sedikit diuntungkan.",
+    "Rata-rata golnya lebih besar."
+   ],
+   [
+    "Kekuatan tidak berubah.",
+    "Sepanjang musim dan di semua ulangan."
+   ],
+   [
+    "Poin sama diurutkan dengan selisih gol.",
+    "Lalu diundi kalau masih sama."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Undi satu laga",
+    "isi": "<p><code>P</code> menghitung peluang setiap jumlah gol, lalu semua pasangan skor dijumlahkan. Bagian ini belum memakai undian.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Menang 54%, seri 23%, kalah 23%, dengan rata-rata 1,84 poin.</p>",
+    "keluaran": "tim kuat menang 54%, seri 23%, kalah 23% | poin rata-rata 1.84 per laga"
+   },
+   {
+    "tag": "s",
+    "judul": "Susun satu musim",
+    "isi": "<p>Semua pasangan tim diundi sekaligus dalam satu tabel 18 × 18.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Juaranya Tim 2 dengan 74 poin. Tim 1 yang terkuat hanya mendapat 62.</p>",
+    "keluaran": "Klasemen satu musim: tim 2: 74 | tim 4: 68 | tim 3: 66 | tim 7: 64 | tim 1: 62"
+   },
+   {
+    "tag": "s",
+    "judul": "Ulangi 10.000 musim",
+    "isi": "<p>Yang dicatat hanya siapa juaranya dan berapa poinnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tim 1 juara 38,1%, dengan poin antara 55 dan 78. Di 62% musim, juaranya bukan yang terkuat.</p>",
+    "keluaran": "Tim | juara | poin rata-rata | 90% musim di antara\n  1 | 38.1% |           66.6 | 55 sampai 78\n  2 | 24.8% |           64.3 | 53 sampai 76\n  3 | 16.0% |           61.9 | 50 sampai 74\n  4 |  9.6% |           59.7 | 48 sampai 72\n  6 |  3.0% |           55.1 | 43 sampai 67\n 10 |  0.1% |           45.5 | 34 sampai 57\nJuara bukan tim terbaik: 62% musim"
+   },
+   {
+    "tag": "s",
+    "judul": "Ubah bentuk kompetisinya",
+    "isi": "<p>Musim diperpanjang, lalu dibandingkan dengan piala sistem gugur.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 102 laga 51%, 340 laga 71%, sistem gugur 18%.</p>",
+    "keluaran": "Cara menentukan juara    | tim terbaik juara\nliga, 34 laga            | 38%\nliga, 102 laga           | 51%\nliga, 340 laga           | 71%\npiala, sistem gugur      | 18%"
+   }
+  ],
+  "hasil": "<p>Kiri peluang juara sepuluh tim teratas, kanan poin Tim 1 dan Tim 4 di sepuluh ribu musim.</p>\n<ul><li><b>Kiri</b>: batangnya menurun, jadi klasemen memang memihak yang kuat. Tetapi batang tertinggi pun belum separuh.</li><li><b>Kanan</b>: tim yang sama, kekuatan yang sama, bisa mendapat 55 atau 78 poin. Bukit Tim 4 hampir menutupi bukitnya, jadi Tim 4 sering berada di atasnya.</li><li>Musim yang kamu tonton di televisi adalah satu titik dari sebaran ini.</li></ul>",
+  "file": "statville_95_juara.py",
+  "keluaran_penuh": "tim kuat menang 54%, seri 23%, kalah 23% | poin rata-rata 1.84 per laga\n\nKlasemen satu musim: tim 2: 74 | tim 4: 68 | tim 3: 66 | tim 7: 64 | tim 1: 62\n\nTim | juara | poin rata-rata | 90% musim di antara\n  1 | 38.1% |           66.6 | 55 sampai 78\n  2 | 24.8% |           64.3 | 53 sampai 76\n  3 | 16.0% |           61.9 | 50 sampai 74\n  4 |  9.6% |           59.7 | 48 sampai 72\n  6 |  3.0% |           55.1 | 43 sampai 67\n 10 |  0.1% |           45.5 | 34 sampai 57\nJuara bukan tim terbaik: 62% musim\n\nCara menentukan juara    | tim terbaik juara\nliga, 34 laga            | 38%\nliga, 102 laga           | 51%\nliga, 340 laga           | 71%\npiala, sistem gugur      | 18%",
+  "waktu": "2,3",
+  "grafik": "grafik/grafik_95.png"
+ }
+}

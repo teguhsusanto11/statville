@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 83,
+ "judul": "Kenapa foto jadi buram setelah dikirim lewat chat?",
+ "bidang": "Pengolahan citra",
+ "konsep": "Kompresi gambar: transformasi kosinus (DCT) dan kuantisasi",
+ "title": "Kenapa foto jadi buram setelah dikirim lewat chat?",
+ "desc": "Kenapa foto tajam jadi kotak-kotak dan tulisannya kabur setelah dikirim? Dijelaskan dengan gelombang kosinus dan pembulatan.",
+ "sumber": "Wallace, G. K. (1992). The JPEG still picture compression standard, IEEE Transactions on Consumer Electronics. IEEE Spectrum, Why JPEGs still rule the web. Foto, tulisan, dan tingkat mutu di halaman ini contoh buatan. Setiap aplikasi chat memakai setelannya sendiri dan bisa mengubahnya.",
+ "kerja": {
+  "hook": {
+   "h1": "Di HP-mu tajam. <span class=\"hl\">Di grup keluarga, kabur.</span>",
+   "cerita": "<p>Kamu memotret papan pengumuman sekolah. Hurufnya jelas semua. Kamu kirim ke grup, lalu ibumu membalas: \"Itu jam berapa? Tidak kebaca.\"</p>\n<p>Kamu membuka fotonya dari chat. Hurufnya bergerigi, tepinya kotor, dan langitnya kotak-kotak. Siapa yang mengambil ketajamannya di tengah jalan?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"50\" y=\"70\" width=\"150\" height=\"250\" rx=\"18\"/><rect x=\"360\" y=\"70\" width=\"150\" height=\"250\" rx=\"18\"/></g><g class=\"ink thin\"><rect x=\"66\" y=\"110\" width=\"118\" height=\"130\"/><path style=\"fill:none\" d=\"M66 220 l36 -44 l26 26 l18 -20 l38 38\"/><circle cx=\"150\" cy=\"142\" r=\"14\"/><path style=\"fill:none\" d=\"M214 190 q66 -50 132 0 M334 178 l14 13 l-18 4\"/></g><g class=\"acc\"><path d=\"M376 110 h30 v26 h-30 z M436 110 h30 v26 h-30 z M406 136 h30 v26 h-30 z M466 136 h28 v26 h-28 z M376 162 h30 v26 h-30 z M436 162 h30 v26 h-30 z M406 188 h30 v26 h-30 z M466 188 h28 v26 h-28 z M376 214 h30 v26 h-30 z M436 214 h30 v26 h-30 z\"/></g><text x=\"125\" y=\"280\" class=\"hand\" text-anchor=\"middle\">jam 07.30</text><text x=\"435\" y=\"280\" class=\"hand acc-t\" text-anchor=\"middle\">jam 0?.?0</text><text x=\"280\" y=\"140\" class=\"hand\" text-anchor=\"middle\">kirim</text><text x=\"280\" y=\"372\" class=\"hand\" text-anchor=\"middle\">ada yang dibuang di perjalanan</text>",
+   "hero_alt": "Sketsa: foto tajam di satu HP dikirim ke HP lain dan berubah menjadi kotak-kotak",
+   "stats": [
+    [
+     "13,7 → 2,6 MB",
+     "Ukuran satu foto hutan yang disimpan sebagai JPEG mutu 50%. Seperlima dari aslinya.",
+     "IEEE Spectrum"
+    ],
+    [
+     "1992",
+     "Tahun standar JPEG terbit. Sampai sekarang masih salah satu format foto yang paling banyak dipakai.",
+     "Wallace, 1992"
+    ],
+    [
+     "3 dari 64",
+     "Angka yang tersisa di tiap potongan foto kita pada mutu 50. Sisanya jadi nol.",
+     "Percobaan StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apa yang dibuang, dan kenapa yang itu?",
+   "lead": "Bagian yang paling sulit dilihat matamu dibuang lebih dulu. Sayangnya, tepi huruf ikut kena.",
+   "isi": "<h3>Pindahan ke kamar kos yang kecil</h3>\n<p>Kamu pindah ke kamar kos dan hanya boleh membawa satu koper. Kasur dan baju harian masuk dulu. Lalu koleksi tiket bioskop, kabel cadangan, dan boneka kecil ditinggal. Kamarmu yang baru masih terasa seperti kamarmu.</p>\n<p>Aplikasi chat menghadapi masalah yang sama. Jutaan foto lewat setiap saat, dan setiap foto harus cepat sampai walaupun sinyal penerimanya jelek. Jadi fotonya dibongkar menjadi \"barang besar\" dan \"barang kecil\", lalu barang kecilnya ditinggal.</p>\n<p>Untuk foto langit, barang kecilnya memang tidak penting. Untuk foto tulisan, justru barang kecil itu yang membuat huruf terbaca.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana foto dibongkar?",
+     "t1"
+    ],
+    [
+     "Bagian mana yang ditinggal?",
+     "t2"
+    ],
+    [
+     "Kenapa tulisan lebih rusak daripada langit?",
+     "t3"
+    ],
+    [
+     "Makin sering diteruskan makin buram?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Bongkar satu potongan kecil",
+   "lead": "Foto dipotong menjadi ubin 8 × 8 piksel. Kita lihat satu baris saja dari satu ubin.",
+   "langkah": [
+    {
+     "judul": "Dari terang-gelap menjadi gelombang",
+     "label": "Delapan piksel",
+     "isi": "<p>Delapan piksel berurutan: 100, 102, 105, 110, 118, 125, 128, 130. Pelan-pelan makin terang.</p>\n<p>Daripada menyimpan delapan angka itu, kita bertanya: berapa terang rata-ratanya? Seberapa kuat perubahan pelan dari kiri ke kanan? Seberapa kuat getaran yang cepat?</p>\n<p>Jawabannya juga delapan angka, tetapi hanya dua yang besar: <b>−37,5</b> dan <b>−31,9</b>. Enam lainnya hampir nol.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Bulatkan, dan yang kecil hilang",
+     "label": "Pembulatan",
+     "isi": "<p>Setiap angka dibagi 20 lalu dibulatkan. Hasilnya −2, −2, 0, 0, 0, 0, 0, 0. Enam nol berderet bisa ditulis singkat: \"sisanya nol\".</p>\n<p>Saat dibuka lagi, pikselnya menjadi 94, 97, 103, 110, 118, 125, 130, 133. Bergeser beberapa angka, dan matamu tidak akan menyadarinya.</p>",
+     "tanya": [
+      "jadi yang hilang tidak bisa kembali?",
+      "Tidak bisa. Angka 0,9 dan −0,7 sama-sama menjadi nol. Setelah itu tidak ada yang tahu mana yang mana."
+     ]
+    },
+    {
+     "judul": "Langit tenang, huruf ribut",
+     "label": "Tepi yang tajam",
+     "isi": "<p>Langit berubah pelan, jadi cukup satu dua gelombang. Huruf hitam di kertas putih melompat dari gelap ke terang dalam satu piksel. Untuk menggambar lompatan setajam itu dibutuhkan <b>banyak gelombang cepat</b>, dan gelombang cepat adalah yang pertama dibuang.</p>\n<p>Di percobaan kita dengan mutu 50, langit meleset 2,1 dari skala 255, sedangkan tulisan meleset 10,1.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Diteruskan sepuluh kali",
+     "label": "Kerusakan yang menumpuk",
+     "isi": "<p>Banyak orang mengira foto makin rusak setiap kali diteruskan. Di percobaan kita, menyimpan ulang sepuluh kali dengan setelan yang sama hampir tidak menambah kerusakan: tetap <b>10,1</b>. Angkanya sudah bulat, jadi dibulatkan lagi pun tidak berubah.</p>\n<p>Yang merusak adalah perubahan di antaranya. Sepuluh kali tangkapan layar yang bergeser satu piksel menaikkannya menjadi <b>23,7</b>. Diperkecil separuh lalu dibesarkan lagi, sekali saja sudah <b>49,2</b>.</p>",
+     "tanya": [
+      "jadi penyebab utamanya apa?",
+      "Untuk foto tulisan, biasanya pengecilan ukuran. Huruf setinggi dua belas piksel yang diperkecil separuh tinggal enam piksel, dan tidak ada cara menebak bentuk aslinya."
+     ]
+    }
+   ],
+   "perlu": "<p>Menyimpan setiap piksel apa adanya terlalu besar. Mengurangi piksel secara rata merusak semuanya. Dengan mengubahnya ke gelombang, kita bisa memilih apa yang dibuang.</p>"
+  },
+  "statistika": {
+   "h2": "Transformasi kosinus dan kuantisasi",
+   "lead": "Transformasi kosinus diskret menulis ulang piksel sebagai campuran gelombang, dari yang rata sampai yang paling rapat. Kuantisasi adalah pembulatannya. Fotomu buram karena langkah kedua. Mari ikuti lagi delapan piksel tadi, sekarang dengan simbolnya.",
+   "istilah": [
+    [
+     "Terang satu titik",
+     "piksel",
+     "x<sub>i</sub>"
+    ],
+    [
+     "Kekuatan satu gelombang",
+     "koefisien DCT",
+     "X<sub>k</sub>"
+    ],
+    [
+     "Gelombang pelan dan cepat",
+     "frekuensi",
+     "k = 0 … 7"
+    ],
+    [
+     "Besar pembulatan",
+     "langkah kuantisasi",
+     "q"
+    ],
+    [
+     "Angka setelah dibulatkan",
+     "koefisien terkuantisasi",
+     "X̂<sub>k</sub>"
+    ],
+    [
+     "Selisih asli dan hasil",
+     "akar rata-rata kuadrat galat",
+     "RMSE"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Delapan piksel, dua gelombang yang penting",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M40 200 H290 M350 130 H610\"/><path d=\"M52 200 v-50 M84 200 v-54 M116 200 v-60 M148 200 v-70 M180 200 v-86 M212 200 v-100 M244 200 v-106 M276 200 v-110\" style=\"stroke-width:16\"/><path d=\"M430 130 v-2 M460 130 v-4 M490 130 v2 M520 130 v2 M550 130 v-1 M580 130 v1\" style=\"stroke-width:16\"/><path style=\"fill:none\" d=\"M302 150 h30 M322 142 l12 8 l-12 8\"/></g><g class=\"acc\"><path d=\"M370 130 v75 M400 130 v64\" style=\"stroke-width:16\"/></g><text x=\"165\" y=\"226\" class=\"hand sm\" text-anchor=\"middle\">piksel, dari gelap ke terang</text><text x=\"480\" y=\"100\" class=\"hand sm\" text-anchor=\"middle\">hampir nol, dibuang</text><text x=\"430\" y=\"200\" class=\"hand sm acc-t\">−37,5 dan −31,9</text></svg>",
+     "ket": "Kiri: terang tiap piksel. Kanan: kekuatan tiap gelombang. Hampir semua informasinya berkumpul di dua batang pertama."
+    }
+   ],
+   "rumus": [
+    [
+     "Kekuatan setiap gelombang",
+     "\\[ X_k = c_k \\sum_{i=0}^{7} x_i \\cos\\!\\left(\\frac{(2i+1)k\\pi}{16}\\right) \\qquad c_0 = \\frac{1}{\\sqrt{8}},\\; c_k = \\frac{1}{2} \\]",
+     "<p>Piksel dikurangi 128 dulu, lalu dikalikan dengan bentuk gelombang ke-k dan dijumlahkan. Untuk k = 0 gelombangnya rata, jadi hasilnya rata-rata terang: jumlah (−28 − 26 − 23 − 18 − 10 − 3 + 0 + 2) = −106, dibagi √8 = <b>−37,5</b>.</p>"
+    ],
+    [
+     "Bulatkan",
+     "\\[ \\hat{X}_k = \\text{bulat}\\!\\left(\\frac{X_k}{q}\\right) \\qquad \\frac{-37{,}5}{20} = -1{,}9 \\to -2, \\quad \\frac{0{,}9}{20} = 0{,}05 \\to 0 \\]",
+     "<p>q = 20 adalah contoh. Di JPEG, q berbeda untuk setiap gelombang: kecil untuk yang pelan, besar untuk yang cepat. Menurunkan mutu berarti memperbesar semua q.</p>"
+    ],
+    [
+     "Kembalikan",
+     "\\[ x_i \\approx 128 + \\sum_{k=0}^{7} c_k\\, q\\,\\hat{X}_k \\cos\\!\\left(\\frac{(2i+1)k\\pi}{16}\\right) \\]",
+     "<p>Saat foto dibuka, −2 dikalikan 20 lagi menjadi −40, bukan −37,5. Selisih 2,5 itulah yang muncul sebagai bergesernya warna. Untuk ubin 8 × 8, hitungan yang sama dilakukan ke samping lalu ke bawah.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Mata kurang peka pada getaran rapat.",
+     "Benar untuk foto alam, kurang tepat untuk tulisan."
+    ],
+    [
+     "Setiap ubin dihitung sendiri.",
+     "Karena itu batas antarubin kelihatan saat mutunya rendah."
+    ],
+    [
+     "Ini cara JPEG.",
+     "Format baru seperti WebP dan HEIC memakai gagasan mirip dengan ubin yang lebih luwes."
+    ],
+    [
+     "Setelan aplikasi tidak kita ketahui.",
+     "Yang diuji di sini cara kerjanya, bukan aplikasi tertentu."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Kirim foto yang sama berkali-kali",
+   "lead": "Kiri foto asli, kanan foto setelah dikirim. Angka pastinya bisa sedikit berbeda di perangkatmu karena bentuk hurufnya berbeda.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"350\" aria-label=\"Foto asli dan foto setelah dikompresi\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"jk\"><button type=\"button\" class=\"on\" data-v=\"t\">Foto tulisan</button><button type=\"button\" data-v=\"l\">Foto pemandangan</button></div></div><div class=\"ctrl col\"><label>Mutu penyimpanan <output id=\"qO\"></output><input type=\"range\" id=\"q\" min=\"2\" max=\"95\" value=\"50\" step=\"1\"></label><label>Diperkecil dulu <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"0\" max=\"1\" value=\"0\" step=\"1\"></label><label>Diteruskan <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"1\" max=\"10\" value=\"1\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Turunkan mutu dari 50 ke 10.",
+     "Bagian mana yang rusak lebih dulu?",
+     "<p>Sekitar huruf muncul bercak seperti semut, dan huruf kecil di bawah paling dulu sulit dibaca. Angka yang disimpan turun dari sekitar 19 menjadi 9 per ubin.</p>\n<p><b>Artinya:</b> bercak itu adalah gelombang cepat yang hilang sebagian.</p>"
+    ],
+    [
+     "Tetap di mutu 10, pilih Foto pemandangan.",
+     "Apakah serusak tulisan?",
+     "<p>Tidak. Melesetnya sekitar 8, padahal tulisan sekitar 24. Tetapi langitnya mulai terlihat bertangga.</p>\n<p><b>Artinya:</b> mutu yang sama cocok untuk satu jenis foto dan buruk untuk yang lain.</p>"
+    ],
+    [
+     "Kembali ke Foto tulisan dengan mutu 50, lalu naikkan \"Diteruskan\" sampai 10 kali.",
+     "Seberapa parah jadinya?",
+     "<p>Hampir tidak berubah, dari sekitar 11,1 menjadi 11,3.</p>\n<p><b>Artinya:</b> kerusakan terbesar terjadi pada pembulatan pertama.</p>"
+    ],
+    [
+     "Kembalikan ke 1 kali, lalu nyalakan \"Diperkecil dulu\". Naikkan mutunya setinggi mungkin.",
+     "Bisakah mutu tinggi menyelamatkannya?",
+     "<p>Tidak. Melesetnya tetap sekitar 35.</p>\n<p><b>Artinya:</b> yang hilang karena pengecilan tidak bisa dibayar dengan mutu penyimpanan yang tinggi.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke papan pengumuman tadi. Foto itu dikecilkan dan dibulatkan supaya cepat sampai ke semua anggota grup. Untuk foto liburan, ibumu tidak akan sadar. Untuk jadwal sekolah, kirimlah sebagai dokumen.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Foto dipotong 8 × 8 lalu diubah ke gelombang",
+     "Kebanyakan gelombang hampir nol."
+    ],
+    [
+     "Buram datang dari pembulatan",
+     "Dan pembulatan tidak bisa dibatalkan."
+    ],
+    [
+     "Tulisan paling dirugikan",
+     "Tepi tajam butuh gelombang cepat."
+    ],
+    [
+     "Pengecilan lebih merusak daripada diteruskan",
+     "Selama setelannya sama."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🎵 MP3",
+     "Membuang bunyi yang tertutup bunyi lain."
+    ],
+    [
+     "📹 Panggilan video",
+     "Kotak-kotak muncul saat sinyal lemah."
+    ],
+    [
+     "🩻 Foto rontgen",
+     "Disimpan dengan mutu tinggi atau tanpa dibuang."
+    ],
+    [
+     "🛰️ Citra satelit",
+     "Dikompresi sebelum dikirim ke Bumi."
+    ],
+    [
+     "🔎 Forensik foto",
+     "Pola ubin membantu menemukan bagian yang ditempel."
+    ],
+    [
+     "🤖 Pengenal gambar",
+     "Gelombang membantu meringkas tekstur."
+    ]
+   ],
+   "lakukan_judul": "Saat fotonya harus tetap tajam",
+   "lakukan": [
+    "Kirim sebagai dokumen atau pilih kualitas HD kalau aplikasimu menyediakannya.",
+    "Untuk tulisan, potret lebih dekat supaya hurufnya besar.",
+    "Simpan tangkapan layar tulisan sebagai PNG, yang tidak membuang apa pun.",
+    "Kalau menerima foto buram, minta pengirim mengirim ulang dari aslinya, bukan dari chat."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Buat <span class=\"hl\">kompresi mirip JPEG</span> dengan Python",
+  "sub": "Kita bongkar delapan piksel menjadi gelombang, menerapkannya ke satu foto penuh, lalu meniru apa yang terjadi saat foto diteruskan.",
+  "rencana": "Semua langkahnya ditulis sendiri dengan perkalian matriks, jadi kelihatan persis di mana ketajamannya hilang.",
+  "sederhana": "JPEG sungguhan juga memisahkan warna dari terang-gelap dan memampatkan angkanya dengan kode Huffman.",
+  "alat": [
+   [
+    "numpy",
+    "gelombang, pembulatan, dan fotonya"
+   ],
+   [
+    "matplotlib",
+    "perbandingan gambar"
+   ]
+  ],
+  "data": "Satu foto buatan 256 × 256 piksel berisi langit, bulan, bukit, dan sebaris pola mirip tulisan.",
+  "data_singkat": "satu foto buatan",
+  "ringkas": "Ubah delapan piksel, buat fotonya, simpan dengan empat mutu, lalu tiru foto yang diteruskan.",
+  "alur": [
+   "8 piksel",
+   "foto buatan",
+   "4 tingkat mutu",
+   "diteruskan 10 kali"
+  ],
+  "asumsi": [
+   [
+    "Hanya terang dan gelap.",
+    "Warna tidak ikut dihitung."
+   ],
+   [
+    "Tabel pembulatannya tabel contoh standar JPEG.",
+    "Kamera dan aplikasi boleh memakai tabel lain."
+   ],
+   [
+    "Ukuran file tidak dihitung.",
+    "Kita memakai banyaknya angka bukan nol sebagai gambaran."
+   ],
+   [
+    "Tulisannya pola kotak acak.",
+    "Setiap kotaknya 4 piksel, kira-kira setebal garis huruf kecil."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Ubah delapan piksel",
+    "isi": "<p><code>C</code> adalah tabel gelombang. Mengalikannya dengan piksel memberi kekuatan setiap gelombang, dan <code>C.T</code> mengembalikannya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Hanya dua angka yang selamat dari pembulatan. Piksel yang kembali meleset paling banyak 6.</p>",
+    "keluaran": "piksel       100   102   105   110   118   125   128   130\ngelombang  -37.5 -31.9   0.9   2.1  -0.7  -0.9   0.4  -0.1\ndibulatkan    -2    -2     0     0     0     0     0     0\nkembali       94    97   103   110   118   125   130   133"
+   },
+   {
+    "tag": "s",
+    "judul": "Buat fotonya",
+    "isi": "<p>Langit dibuat bergradasi, lalu ditambah bulan, bukit, dan pola tulisan. Sedikit bintik ditambahkan supaya seperti hasil kamera.</p>",
+    "baca": "",
+    "keluaran": ""
+   },
+   {
+    "tag": "s",
+    "judul": "Simpan dengan empat mutu",
+    "isi": "<p>Fungsi <code>simpan</code> memotong foto menjadi ubin 8 × 8, mengubah, membulatkan, lalu mengembalikan semuanya sekaligus.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pada mutu 50 hanya 4,7% angkanya yang bukan nol, atau 3 dari 64. Langit meleset 2,1 dan tulisan 10,1. Pada mutu 5, tulisan meleset 27,9.</p>",
+    "keluaran": "Mutu | angka yang bukan nol | meleset di langit | meleset di tulisan\n  90 |                19.7% |               1.8 | 2.8\n  50 |                 4.7% |               2.1 | 10.1\n  20 |                 3.5% |               2.5 | 18.0\n   5 |                 2.5% |               6.2 | 27.9"
+   },
+   {
+    "tag": "s",
+    "judul": "Teruskan sepuluh kali",
+    "isi": "<p><code>np.roll</code> menggeser foto satu piksel, meniru tangkapan layar yang tidak persis sejajar dengan ubin sebelumnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Diteruskan 10 kali tetap 10,1. Tangkapan layar 10 kali menjadi 23,7. Diperkecil separuh, sekali saja, 49,2.</p>",
+    "keluaran": "Perlakuan                       | meleset di tulisan\ndikirim 1 kali                  | 10.1\nditeruskan 10 kali              | 10.1\n10 kali tangkapan layar         | 23.7\ndiperkecil separuh, 1 kali      | 49.2"
+   }
+  ],
+  "hasil": "<p>Empat potongan dari tempat yang sama.</p>\n<ul><li><b>Mutu 50</b> sulit dibedakan dari aslinya kalau dilihat sekilas.</li><li><b>Mutu 5</b> memunculkan tangga di lereng bukit dan bercak di sekitar tulisan.</li><li><b>Diperkecil lalu mutu 50</b> membuat kotak hitam putihnya melebur, padahal mutunya sama dengan gambar kedua.</li></ul>",
+  "file": "statville_83_jpeg.py",
+  "keluaran_penuh": "piksel       100   102   105   110   118   125   128   130\ngelombang  -37.5 -31.9   0.9   2.1  -0.7  -0.9   0.4  -0.1\ndibulatkan    -2    -2     0     0     0     0     0     0\nkembali       94    97   103   110   118   125   130   133\n\nMutu | angka yang bukan nol | meleset di langit | meleset di tulisan\n  90 |                19.7% |               1.8 | 2.8\n  50 |                 4.7% |               2.1 | 10.1\n  20 |                 3.5% |               2.5 | 18.0\n   5 |                 2.5% |               6.2 | 27.9\n\nPerlakuan                       | meleset di tulisan\ndikirim 1 kali                  | 10.1\nditeruskan 10 kali              | 10.1\n10 kali tangkapan layar         | 23.7\ndiperkecil separuh, 1 kali      | 49.2",
+  "waktu": "0,9",
+  "grafik": "grafik/grafik_83.png"
+ }
+}

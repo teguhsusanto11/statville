@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 98,
+ "judul": "Kenapa banyak atlet muda lahir di awal tahun?",
+ "bidang": "Pendidikan olahraga",
+ "konsep": "Uji chi-square",
+ "title": "Kenapa banyak atlet muda lahir di awal tahun?",
+ "desc": "Kenapa akademi sepak bola penuh anak kelahiran Januari sampai Maret? Dijelaskan dengan membandingkan yang ada dan yang diharapkan.",
+ "sumber": "Rubajczyk, K., &amp; Rokita, A. (2018). The relative age effect in Poland's elite youth soccer players, Journal of Human Kinetics. Helsen, W. F., dkk. (2005). The relative age effect in youth soccer across Europe, Journal of Sports Sciences. Nilai chi-square dihitung sendiri dari jumlah pemain di makalah pertama.",
+ "kerja": {
+  "hook": {
+   "h1": "Lahir Desember. <span class=\"hl\">Kalah sebelum seleksi?</span>",
+   "cerita": "<p>Seleksi tim U-14. Dua anak berdiri bersebelahan. Yang satu tinggi, suaranya sudah berat. Yang lain masih seperti anak SD, bajunya kebesaran. Pelatih memilih yang pertama.</p>\n<p>Keduanya lahir di tahun yang sama. Yang satu 4 Januari, yang lain 28 Desember. Hampir setahun bedanya, dan di formulir mereka masuk kelompok umur yang sama. Apakah pelatih baru saja memilih bakat, atau memilih tanggal lahir?</p>",
+   "hero_svg": "<g class=\"ink\"><circle cx=\"170\" cy=\"90\" r=\"26\"/><path style=\"fill:none\" d=\"M170 116 v110 M170 226 l-28 100 M170 226 l28 100 M170 144 l-46 50 M170 144 l46 50\"/><circle cx=\"330\" cy=\"164\" r=\"21\"/><path style=\"fill:none\" d=\"M330 185 v72 M330 257 l-18 69 M330 257 l18 69 M330 204 l-30 34 M330 204 l30 34\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M90 326 H420\"/><path d=\"M296 196 h68 v64 h-68 z\"/></g><g class=\"acc\"><path d=\"M450 90 h80 v70 h-80 z M450 108 h80 M466 82 v16 M514 82 v16 M450 230 h80 v70 h-80 z M450 248 h80 M466 222 v16 M514 222 v16\"/></g><text x=\"490\" y=\"146\" class=\"hand acc-t\" text-anchor=\"middle\">4 Jan</text><text x=\"490\" y=\"286\" class=\"hand acc-t\" text-anchor=\"middle\">28 Des</text><text x=\"250\" y=\"370\" class=\"hand\" text-anchor=\"middle\">sama-sama U-14</text>",
+   "hero_alt": "Sketsa: dua anak seumur di atas kertas, satu tinggi dan satu kecil, dengan kalender 4 Januari dan 28 Desember",
+   "stats": [
+    [
+     "64 dan 17",
+     "Pemain kelahiran Januari sampai Maret, dan Oktober sampai Desember, dari 158 pemain junior terbaik Polandia.",
+     "Rubajczyk &amp; Rokita, 2018"
+    ],
+    [
+     "10 negara",
+     "Eropa menunjukkan pola yang sama pada 2.175 pemain muda.",
+     "Helsen dkk., 2005"
+    ],
+    [
+     "2 dari 200.000",
+     "Undian acak yang setimpang data itu.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana tahu ini bukan kebetulan?",
+   "lead": "Bandingkan dengan jumlah yang seharusnya, lalu tanyakan seberapa sering kebetulan bisa sejauh itu.",
+   "isi": "<h3>Kantong permen yang mencurigakan</h3>\n<p>Kamu membeli sekantong permen empat rasa. Di bungkusnya tertulis isinya sama banyak. Dari 40 permen, kamu berharap sekitar sepuluh untuk setiap rasa. Kalau dapat 12, 9, 11, 8, kamu tidak akan protes.</p>\n<p>Kalau dapat 16, 11, 9, 4? Kamu mulai curiga. Tidak ada yang mustahil, tetapi kantongnya terasa tidak diaduk rata.</p>\n<p>Bulan lahir atlet bisa diperiksa seperti itu. Kalau bulan lahir tidak ada hubungannya dengan seleksi, keempat kelompok bulan seharusnya hampir sama banyak.</p>",
+   "pertanyaan": [
+    [
+     "Berapa yang seharusnya?",
+     "t1"
+    ],
+    [
+     "Bagaimana mengukur kejanggalannya?",
+     "t2"
+    ],
+    [
+     "Bisakah kebetulan sejauh itu?",
+     "t3"
+    ],
+    [
+     "Dari mana untungnya?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "158 pemain, empat kelompok bulan",
+   "lead": "Datanya sungguhan: pemain di babak akhir liga junior Polandia musim 2013/14.",
+   "langkah": [
+    {
+     "judul": "Hitung yang diharapkan",
+     "label": "39,5 per kelompok",
+     "isi": "<p>158 dibagi empat adalah 39,5. Itulah jumlah yang kita harapkan di setiap kelompok kalau bulan lahir tidak berpengaruh.</p>\n<p>Kenyataannya: 64, 43, 34, dan 17. Januari sampai Maret kelebihan 24,5 pemain. Oktober sampai Desember kekurangan 22,5.</p>",
+     "tanya": [
+      "bukankah jumlah kelahiran memang tidak sama setiap bulan?",
+      "Memang berbeda sedikit, biasanya beberapa persen. Itu tidak cukup untuk membuat satu kelompok hampir empat kali kelompok lainnya."
+     ]
+    },
+    {
+     "judul": "Jumlahkan kejanggalannya",
+     "label": "29,1",
+     "isi": "<p>Selisihnya dikuadratkan supaya kelebihan dan kekurangan tidak saling menghapus, lalu dibagi 39,5 supaya adil untuk ukuran kelompok.</p>\n<p>Januari sampai Maret menyumbang 15,2. Oktober sampai Desember 12,8. Dua kelompok tengah hampir tidak menyumbang. Totalnya <b>29,1</b>.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Tanya kepada kebetulan",
+     "label": "2 dari 200.000",
+     "isi": "<p>Angka 29,1 besar atau kecil? Suruh komputer membuat 158 pemain dengan bulan lahir yang benar-benar acak, lalu hitung angka yang sama. Ulangi 200.000 kali.</p>\n<p>Rata-ratanya 3,0. Sembilan puluh lima persen di bawah 7,7. Yang mencapai 29,1 hanya <b>dua kali</b>.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Untung kecil di pintu seleksi",
+     "label": "Dari 25% menjadi 40%",
+     "isi": "<p>Di simulasi, kita buat 40.000 anak dengan bakat yang sama rata di semua bulan. Yang lahir Januari diberi untung kecil karena badannya lebih matang. Lalu 2% terbaik lolos.</p>\n<p>Untung sebesar 0,6 simpangan baku, jauh lebih kecil daripada beda bakat antaranak, sudah membuat kelahiran awal tahun mengisi <b>40%</b> tim, dan akhir tahun hanya 15%. Sangat mirip dengan data Polandia.</p>",
+     "tanya": [
+      "kenapa untung sekecil itu berakibat sebesar itu?",
+      "Karena yang diambil hanya yang paling atas. Di dekat garis lolos, sedikit dorongan sudah memisahkan yang masuk dan yang pulang. Setelah masuk, mereka dilatih lebih baik, sehingga bedanya makin besar."
+     ]
+    }
+   ],
+   "perlu": "<p>Melihat beberapa atlet terkenal kelahiran Januari tidak membuktikan apa pun, karena mudah mencari contoh. Menghitung semua pemain dan membandingkannya dengan yang diharapkan memberi satu angka yang bisa diuji.</p>"
+  },
+  "statistika": {
+   "h2": "Uji chi-square",
+   "lead": "Uji chi-square membandingkan jumlah yang ada dengan jumlah yang diharapkan di beberapa kelompok, lalu meringkas semua selisihnya menjadi satu angka, ditulis χ² dan dibaca \"kai kuadrat\". Kantong permen tadi dan tim junior Polandia adalah soal yang sama. Kita ulangi hitungan 29,1 itu, kelompok demi kelompok.",
+   "istilah": [
+    [
+     "Yang benar-benar dihitung",
+     "observasi",
+     "O"
+    ],
+    [
+     "Yang seharusnya kalau tidak ada pengaruh",
+     "harapan",
+     "E = 39,5"
+    ],
+    [
+     "Dugaan \"tidak ada pengaruh\"",
+     "hipotesis nol",
+     "H₀"
+    ],
+    [
+     "Kejanggalan total",
+     "statistik uji",
+     "χ²"
+    ],
+    [
+     "Kelompok yang bebas berubah",
+     "derajat bebas",
+     "4 − 1 = 3"
+    ],
+    [
+     "Peluang seaneh ini kalau H₀ benar",
+     "nilai p",
+     "p"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Kelebihan di awal, kekurangan di akhir",
+     "html": "<svg viewBox=\"0 0 640 250\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 210 H610\"/><path style=\"fill:none\" d=\"M60 111 H610\" stroke-dasharray=\"7 6\"/><rect x=\"220\" y=\"102\" width=\"80\" height=\"108\"/><rect x=\"350\" y=\"125\" width=\"80\" height=\"85\"/></g><g class=\"acc\"><rect x=\"90\" y=\"50\" width=\"80\" height=\"160\"/><rect x=\"480\" y=\"167\" width=\"80\" height=\"43\"/></g><text x=\"130\" y=\"40\" class=\"hand acc-t\" text-anchor=\"middle\">64</text><text x=\"260\" y=\"92\" class=\"hand\" text-anchor=\"middle\">43</text><text x=\"390\" y=\"146\" class=\"hand\" text-anchor=\"middle\">34</text><text x=\"520\" y=\"158\" class=\"hand acc-t\" text-anchor=\"middle\">17</text><text x=\"606\" y=\"102\" class=\"hand sm\" text-anchor=\"end\">harapan 39,5</text><text x=\"130\" y=\"236\" class=\"hand sm\" text-anchor=\"middle\">Jan–Mar</text><text x=\"260\" y=\"236\" class=\"hand sm\" text-anchor=\"middle\">Apr–Jun</text><text x=\"390\" y=\"236\" class=\"hand sm\" text-anchor=\"middle\">Jul–Sep</text><text x=\"520\" y=\"236\" class=\"hand sm\" text-anchor=\"middle\">Okt–Des</text></svg>",
+     "ket": "Dua kelompok biru, yang paling jauh dari garis putus-putus, menyumbang hampir seluruh nilai chi-square."
+    }
+   ],
+   "rumus": [
+    [
+     "Satu kelompok",
+     "\\[ \\frac{(O - E)^2}{E} = \\frac{(64 - 39{,}5)^2}{39{,}5} = \\frac{600{,}25}{39{,}5} = 15{,}20 \\]",
+     "<p>Selisih 24,5 pemain terasa besar karena yang diharapkan hanya 39,5. Kalau yang diharapkan 4.000, selisih yang sama tidak berarti.</p>"
+    ],
+    [
+     "Jumlahkan semuanya",
+     "\\[ \\chi^2 = \\sum \\frac{(O - E)^2}{E} = 15{,}20 + 0{,}31 + 0{,}77 + 12{,}82 = 29{,}1 \\]",
+     "<p>Kalau semua kelompok tepat sama dengan harapannya, χ² bernilai nol. Makin besar, makin sulit dijelaskan sebagai kebetulan. Makalah aslinya melaporkan nilai yang lebih kecil, 15,4, dari pengujian mereka sendiri. Kesimpulannya sama: tidak wajar kalau hanya kebetulan.</p>"
+    ],
+    [
+     "Bandingkan dengan kebetulan",
+     "\\[ p = P(\\chi^2_3 \\ge 29{,}1) \\approx 0{,}000002 \\qquad \\text{batas curiga: } \\chi^2 > 7{,}8 \\]",
+     "<p>Tiga derajat bebas, karena setelah tiga kelompok diketahui, yang keempat tinggal sisanya. Batas 7,8 sesuai dengan kocokan kita: 95% di bawah 7,7.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Kelahiran tersebar rata sepanjang tahun.",
+     "Penelitian yang lebih teliti memakai jumlah kelahiran sungguhan di negaranya."
+    ],
+    [
+     "Setiap pemain dihitung sekali.",
+     "Kembar dan pemain yang tercatat dua kali merusak hitungan."
+    ],
+    [
+     "Harapannya minimal sekitar lima per kelompok.",
+     "Kalau kurang, hitungan ini kurang tepat."
+    ],
+    [
+     "Uji ini tidak menjelaskan sebabnya.",
+     "Ia hanya bilang polanya bukan kebetulan. Penjelasan kematangan badan datang dari penelitian lain."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Susun timmu",
+   "lead": "Geser jumlah pemain di setiap kelompok bulan. Grafik di bawahnya menunjukkan seberapa jauh angkamu dari kebetulan.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"390\" aria-label=\"Banyak pemain menurut bulan lahir\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Lahir Januari sampai Maret <output id=\"aO\"></output><input type=\"range\" id=\"a\" min=\"0\" max=\"100\" value=\"64\" step=\"1\"></label><label>Lahir April sampai Juni <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"0\" max=\"100\" value=\"43\" step=\"1\"></label><label>Lahir Juli sampai September <output id=\"cO\"></output><input type=\"range\" id=\"c\" min=\"0\" max=\"100\" value=\"34\" step=\"1\"></label><label>Lahir Oktober sampai Desember <output id=\"dO\"></output><input type=\"range\" id=\"d\" min=\"1\" max=\"100\" value=\"17\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Buat keempatnya hampir sama: 43, 40, 39, 36.",
+     "Mencurigakan?",
+     "<p>Tidak. χ² hanya 0,6, dan 90% undian acak setidaknya setimpang itu.</p>\n<p><b>Artinya:</b> tidak pernah persis sama itu wajar.</p>"
+    ],
+    [
+     "Ubah menjadi 50, 40, 36, 32.",
+     "Sekarang bagaimana?",
+     "<p>χ² 4,5. Satu dari lima undian acak setimpang itu.</p>\n<p><b>Artinya:</b> kelihatannya miring, tetapi belum cukup untuk menuduh seleksinya.</p>"
+    ],
+    [
+     "Ambil porsi yang sama dengan data Polandia, tetapi hanya 39 pemain: 16, 11, 8, 4.",
+     "Apakah kesimpulannya tetap kuat?",
+     "<p>χ² turun menjadi 7,9, dan peluang kebetulannya 4,7%.</p>\n<p><b>Artinya:</b> pola yang sama lebih meyakinkan kalau datanya banyak. Satu tim sekolah jarang cukup.</p>"
+    ],
+    [
+     "Kembalikan ke data pemain: 64, 43, 34, 17.",
+     "Seberapa jauh dari kerumunan?",
+     "<p>Jauh di kanan, hampir tidak ada undian acak yang sampai ke sana.</p>\n<p><b>Artinya:</b> bulan lahir memang ikut menentukan siapa yang masuk tim.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke dua anak di lapangan. Pelatihnya tidak berniat jahat. Ia memilih yang paling siap <b>hari itu</b>, dan yang lahir Januari sudah hampir setahun lebih lama tumbuh. Di simulasi kita, anak akhir tahun yang berhasil lolos rata-rata malah lebih berbakat: 2,63 lawan 2,25. Mereka harus lebih hebat untuk melewati pintu yang sama.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Bandingkan dengan yang diharapkan",
+     "39,5 pemain di setiap kelompok."
+    ],
+    [
+     "Ringkas kejanggalannya",
+     "Kuadratkan selisih, bagi harapan, jumlahkan."
+    ],
+    [
+     "Tanya kepada kebetulan",
+     "Hanya 2 dari 200.000 undian setimpang itu."
+    ],
+    [
+     "Untung kecil diperbesar seleksi",
+     "Yang diambil hanya yang paling atas."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏫 Sekolah",
+     "Anak termuda di kelas sering dinilai kurang mampu."
+    ],
+    [
+     "🎲 Dadu",
+     "Memeriksa apakah dadunya adil."
+    ],
+    [
+     "🧬 Genetika",
+     "Mencocokkan perbandingan warna bunga."
+    ],
+    [
+     "🛒 Toko",
+     "Apakah hari belanja benar-benar berbeda."
+    ],
+    [
+     "🗳️ Survei",
+     "Hubungan pilihan dengan kelompok umur."
+    ],
+    [
+     "🏥 Rumah sakit",
+     "Apakah kelahiran menumpuk di hari kerja."
+    ]
+   ],
+   "lakukan_judul": "Kalau kamu pelatih, guru, atau orang tua",
+   "lakukan": [
+    "Catat tanggal lahir di formulir penilaian, dan bandingkan anak dengan yang lahir berdekatan.",
+    "Sisihkan beberapa tempat untuk yang belum matang badannya.",
+    "Seleksi lebih dari sekali. Beda setahun mengecil seiring umur.",
+    "Untuk kamu yang lahir Desember: gagal di seleksi U-14 belum mengatakan banyak tentang dirimu di umur 20."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Uji <span class=\"hl\">bulan lahir atlet</span> dengan Python",
+  "sub": "Kita hitung chi-square dari data sungguhan, membandingkannya dengan undian acak, lalu membuat seleksi tiruan untuk mencari sebabnya.",
+  "rencana": "Datanya hanya empat angka, jadi seluruh hitungannya bisa diperiksa dengan kalkulator.",
+  "sederhana": "Penelitian yang lebih lengkap membandingkan dengan jumlah kelahiran sebenarnya di setiap bulan.",
+  "alat": [
+   [
+    "numpy",
+    "chi-square dan undian"
+   ],
+   [
+    "matplotlib",
+    "grafik jumlah dan sebaran"
+   ]
+  ],
+  "data": "Bulan lahir 158 pemain junior Polandia dari Rubajczyk dan Rokita (2018), ditambah 40.000 anak simulasi.",
+  "data_singkat": "bulan lahir 158 pemain junior sungguhan",
+  "ringkas": "Hitung kejanggalannya, undi 200.000 tim, jalankan seleksi, lalu lihat siapa yang lolos.",
+  "alur": [
+   "chi-square",
+   "undian acak",
+   "seleksi",
+   "siapa berbakat"
+  ],
+  "asumsi": [
+   [
+    "Kelahiran sama rata di setiap kelompok bulan.",
+    "Sebagai harapannya."
+   ],
+   [
+    "Tahun kelompok umur dimulai Januari.",
+    "Di beberapa negara atau sekolah mulainya Juli atau September."
+   ],
+   [
+    "Bakat tidak bergantung pada bulan lahir.",
+    "Di simulasi kita, itu dijamin."
+   ],
+   [
+    "Seleksi mengambil 2% teratas.",
+    "800 dari 40.000 anak."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Hitung chi-square",
+    "isi": "<p>Selisih dikuadratkan, dibagi harapan, lalu dijumlahkan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 15,20, 0,31, 0,77, dan 12,82, totalnya 29,1.</p>",
+    "keluaran": "Lahir   | ada | harapan | (ada - harapan)^2 / harapan\nJan-Mar |  64 |    39.5 | 15.20\nApr-Jun |  43 |    39.5 | 0.31\nJul-Sep |  34 |    39.5 | 0.77\nOkt-Des |  17 |    39.5 | 12.82\nchi-square = 29.1"
+   },
+   {
+    "tag": "s",
+    "judul": "Undi 200.000 tim acak",
+    "isi": "<p><code>rng.multinomial</code> membagi 158 pemain ke empat kelompok dengan peluang yang sama.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-ratanya 3,0. Hanya 2 undian yang mencapai 29,1.</p>",
+    "keluaran": "Di undian acak: rata-rata 3.0, 95% di bawah 7.7, tertinggi 30.7\nYang mencapai 29.1: 2 dari 200.000"
+   },
+   {
+    "tag": "s",
+    "judul": "Jalankan seleksinya",
+    "isi": "<p>Yang lahir awal tahun mendapat tambahan nilai menurut selisih umurnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tanpa untung, porsinya 23, 23, 26, 27. Dengan untung 0,6, menjadi 40, 27, 19, 15.</p>",
+    "keluaran": "Untung setahun lebih tua | Jan-Mar Apr-Jun Jul-Sep Okt-Des\n                     0.0 |     23%     23%     26%     27%\n                     0.3 |     31%     27%     19%     23%\n                     0.6 |     40%     27%     19%     15%\n                     1.0 |     52%     26%     16%      6%"
+   },
+   {
+    "tag": "s",
+    "judul": "Lihat siapa yang lolos",
+    "isi": "<p>Bakat aslinya dibandingkan, bukan yang tampak saat seleksi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Yang lolos dari akhir tahun rata-rata lebih berbakat, 2,63 lawan 2,25. Kalau tempatnya dibagi rata per kelompok bulan, bakat rata-rata tim naik sedikit, dari 2,373 menjadi 2,406.</p>",
+    "keluaran": "Rata-rata bakat yang lolos (0 = anak biasa): Jan-Mar 2.25, Apr-Jun 2.42, Jul-Sep 2.55, Okt-Des 2.63\nBakat rata-rata: seleksi biasa 2.373 | 200 terbaik dari tiap kelompok lahir 2.406"
+   }
+  ],
+  "hasil": "<p>Kiri jumlah pemain, kanan chi-square dari 200.000 undian acak.</p>\n<ul><li><b>Kiri</b>: biru jauh di atas garis harapan, oranye jauh di bawahnya.</li><li><b>Kanan</b>: hampir semua undian acak bernilai di bawah 10. Data pemain berada sendirian di ujung kanan.</li><li>Grafik kanan tidak menyebutkan sebabnya. Ia hanya menutup kemungkinan \"kebetulan saja\".</li></ul>",
+  "file": "statville_98_bulanlahir.py",
+  "keluaran_penuh": "Lahir   | ada | harapan | (ada - harapan)^2 / harapan\nJan-Mar |  64 |    39.5 | 15.20\nApr-Jun |  43 |    39.5 | 0.31\nJul-Sep |  34 |    39.5 | 0.77\nOkt-Des |  17 |    39.5 | 12.82\nchi-square = 29.1\n\nDi undian acak: rata-rata 3.0, 95% di bawah 7.7, tertinggi 30.7\nYang mencapai 29.1: 2 dari 200.000\n\nUntung setahun lebih tua | Jan-Mar Apr-Jun Jul-Sep Okt-Des\n                     0.0 |     23%     23%     26%     27%\n                     0.3 |     31%     27%     19%     23%\n                     0.6 |     40%     27%     19%     15%\n                     1.0 |     52%     26%     16%      6%\n\nRata-rata bakat yang lolos (0 = anak biasa): Jan-Mar 2.25, Apr-Jun 2.42, Jul-Sep 2.55, Okt-Des 2.63\nBakat rata-rata: seleksi biasa 2.373 | 200 terbaik dari tiap kelompok lahir 2.406",
+  "waktu": "1,1",
+  "grafik": "grafik/grafik_98.png"
+ }
+}

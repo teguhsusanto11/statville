@@ -1,0 +1,347 @@
+{
+ "template": "standar",
+ "no": 82,
+ "judul": "QR code robek kok masih bisa dibaca?",
+ "bidang": "Teori informasi",
+ "konsep": "Koreksi galat dan kode Reed-Solomon",
+ "title": "QR code robek kok masih bisa dibaca?",
+ "desc": "Kenapa QR yang sobek masih terbaca, dan kapan ia menyerah? Dijelaskan dengan garis lurus, titik cadangan, dan batas kesalahan.",
+ "sumber": "IEEE Spectrum, How a board game and skyscrapers inspired the development of the QR code. Makalah tentang QR code di Synthesiology, AIST. Seagull Scientific, QR code error correction. Jawa Pos (10 April 2023), 50 stiker QRIS kotak amal palsu ditemukan di Masjid Istiqlal. Percobaan memakai satu QR berisi alamat situs ini. QR lain dan pembaca lain bisa memberi hasil berbeda.",
+ "kerja": {
+  "hook": {
+   "h1": "QR-nya sobek. <span class=\"hl\">Eh, langsung kebaca.</span>",
+   "cerita": "<p>Kamu habis makan bakso dan mau bayar. Kertas QR-nya sobek, pojok kanan bawahnya hilang. Kamu coba scan saja, dan ternyata langsung terbaca.</p>\n<p>Padahal sebagian kodenya sudah tidak ada. Dari mana HP-mu tahu isinya?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M150 60 h230 v150 l-26 18 l10 30 l-40 38 h-174 z\"/><rect x=\"172\" y=\"82\" width=\"58\" height=\"58\"/><rect x=\"300\" y=\"82\" width=\"58\" height=\"58\"/><rect x=\"172\" y=\"216\" width=\"58\" height=\"58\"/></g><g class=\"ink thin\"><rect x=\"188\" y=\"98\" width=\"26\" height=\"26\"/><rect x=\"316\" y=\"98\" width=\"26\" height=\"26\"/><rect x=\"188\" y=\"232\" width=\"26\" height=\"26\"/><path style=\"fill:none\" d=\"M250 90 v20 M264 120 h20 M250 140 v24 M180 170 h40 M240 184 h50 M310 160 v30 M340 176 h26 M250 220 v40 M274 240 h22 M300 214 h20\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M384 206 l-26 20 l10 30 l-42 42\"/></g><g class=\"ink\"><path d=\"M420 330 h110 q-8 54 -55 54 q-47 0 -55 -54 z\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M456 316 q-8 -14 0 -26 M486 316 q-8 -14 0 -26\"/></g><text x=\"430\" y=\"250\" class=\"hand acc-t\" text-anchor=\"middle\">hilang</text><text x=\"250\" y=\"350\" class=\"hand\" text-anchor=\"middle\">tapi masih kebaca</text>",
+   "hero_alt": "Sketsa: kertas QR code yang sobek di pojok kanan bawah di samping mangkuk bakso",
+   "stats": [
+    [
+     "1994",
+     "Tahun QR code dibuat di Denso, Jepang, untuk melacak komponen mobil. Sejak awal dirancang untuk kode yang kotor atau rusak.",
+     "IEEE Spectrum, AIST"
+    ],
+    [
+     "7 sampai 30%",
+     "Potongan data yang bisa dipulihkan, tergantung tingkat cadangan yang dipilih pembuat QR.",
+     "Seagull Scientific"
+    ],
+    [
+     "1.000, 459, 0",
+     "Berapa kali QR kita terbaca dari 1.000 percobaan, dengan noda seluas 6, 10, dan 15 persen.",
+     "Percobaan StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana sesuatu yang hilang bisa kembali?",
+   "lead": "Hanya kalau sebelumnya sudah ada cadangan yang mengikuti pola.",
+   "isi": "<h3>Mengeja nama lewat telepon</h3>\n<p>Sambungan teleponmu putus-putus. Kamu mengeja nama: \"T seperti Tono, E seperti Edi, G seperti Gani.\" Kata Tono, Edi, dan Gani tidak menambah informasi apa pun tentang namamu. Tetapi kalau satu huruf tertelan suara motor, lawan bicaramu masih bisa menebaknya dari kata yang terdengar.</p>\n<p>QR code melakukan hal yang sama. Kotak hitam putihnya menyimpan pesan <b>dan</b> cadangannya sekaligus. Bedanya, cadangan QR bukan pengulangan. Ia dihitung dengan pola, jadi sedikit cadangan bisa melindungi banyak pesan.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana angka yang hilang ditemukan?",
+     "t1"
+    ],
+    [
+     "Bagaimana kalau angkanya salah, bukan hilang?",
+     "t2"
+    ],
+    [
+     "Seberapa rusak yang masih boleh?",
+     "t3"
+    ],
+    [
+     "Kenapa pojok kanan bawah?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "3, 5, 7, kosong, 11, 13",
+   "lead": "Kamu sudah tahu cara kerjanya. Coba isi yang kosong.",
+   "langkah": [
+    {
+     "judul": "Polanya menutup lubang",
+     "label": "Deret naik dua",
+     "isi": "<p>3, 5, 7, kosong, 11, 13. Yang kosong itu <b>9</b>, karena deretnya selalu naik dua.</p>\n<p>Kamu tidak pernah diberi tahu angka 9. Kamu mendapatkannya dari angka-angka lain yang masih ada.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Yang salah pun ketahuan",
+     "label": "9 terbaca 4",
+     "isi": "<p>Sekarang kertasnya kena kuah, dan 9 terbaca 4. Deretnya jadi 3, 5, 7, 4, 11, 13.</p>\n<p>Kamu langsung menunjuk angka 4. Lima angka lain setuju dengan pola naik dua, dan hanya satu yang menyimpang. Yang menyimpang itulah yang salah, dan polanya sekaligus memberi tahu angka yang benar.</p>",
+     "tanya": [
+      "bagaimana kalau dua angka yang rusak?",
+      "Masih bisa, karena empat angka lain tetap kompak. Kalau tiga dari enam rusak, belum tentu. Tiga yang rusak bisa saja kebetulan membentuk pola sendiri."
+     ]
+    },
+    {
+     "judul": "Ada batasnya",
+     "label": "Pesan dan cadangan",
+     "isi": "<p>Misalkan pesannya hanya dua angka pertama, 3 dan 5. Empat sisanya cadangan. Dengan empat cadangan, dua kesalahan pasti bisa dibetulkan.</p>\n<p>Setiap kesalahan memakan dua cadangan: satu untuk menemukan <b>letaknya</b>, satu lagi untuk menemukan <b>nilainya</b>.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Pojok yang tidak boleh hilang",
+     "label": "Tiga kotak besar",
+     "isi": "<p>Tiga pojok QR punya kotak besar. Kotak itu dipakai kamera untuk menemukan QR dan mengetahui arahnya. Pojok kanan bawah tidak punya.</p>\n<p>Waktu pojok kanan bawah dihapus, QR kita terbaca. Waktu salah satu dari tiga pojok lain dihapus, dengan luas yang sama, QR-nya <b>tidak terbaca</b>.</p>",
+     "tanya": [
+      "padahal cadangannya masih cukup?",
+      "Cukup, tetapi pembacanya tidak sempat memakainya. Ia bahkan tidak tahu ada QR di gambar itu."
+     ]
+    }
+   ],
+   "perlu": "<p>Mengulang seluruh pesan dua kali akan memakan tempat dua kali lipat, dan kalau kedua salinan berbeda kita tidak tahu mana yang benar. Pola memberi cara memeriksa dan membetulkan dengan tambahan yang lebih hemat.</p>"
+  },
+  "statistika": {
+   "h2": "Koreksi galat",
+   "lead": "Galat artinya kesalahan. Koreksi galat berarti memberi data tambahan yang mengikuti pola, sehingga bagian yang melenceng bisa ditemukan dan dibetulkan. Di QR tadi, yang melenceng adalah bagian yang sobek. Supaya kelihatan langkahnya, kita pakai lagi deret 3, 5, 7, 9, 11, 13.",
+   "istilah": [
+    [
+     "Isi yang mau dikirim",
+     "pesan",
+     "k angka"
+    ],
+    [
+     "Tambahan yang mengikuti pola",
+     "cadangan (redundansi)",
+     "n − k"
+    ],
+    [
+     "Semua yang dikirim",
+     "panjang kode",
+     "n"
+    ],
+    [
+     "Pola naik dua",
+     "garis lurus",
+     "y = a + b·x"
+    ],
+    [
+     "Kesalahan yang pasti bisa dibetulkan",
+     "kemampuan koreksi",
+     "t"
+    ],
+    [
+     "Kode yang dipakai QR",
+     "kode Reed-Solomon",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Lima titik setuju, satu menyimpang",
+     "html": "<svg viewBox=\"0 0 640 260\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 225 H600\"/><path style=\"fill:none\" d=\"M80 199 L560 59\"/></g><g class=\"acc\"><circle cx=\"100\" cy=\"193\" r=\"8\"/><circle cx=\"190\" cy=\"167\" r=\"8\"/></g><g class=\"ink\"><circle cx=\"280\" cy=\"141\" r=\"8\"/><circle cx=\"460\" cy=\"88\" r=\"8\"/><circle cx=\"550\" cy=\"62\" r=\"8\"/><circle cx=\"370\" cy=\"180\" r=\"8\"/></g><path style=\"fill:none\" class=\"ink thin\" d=\"M370 170 V118\" stroke-dasharray=\"5 5\"/><text x=\"100\" y=\"180\" class=\"hand sm acc-t\" text-anchor=\"middle\">3</text><text x=\"190\" y=\"152\" class=\"hand sm acc-t\" text-anchor=\"middle\">5</text><text x=\"280\" y=\"126\" class=\"hand sm\" text-anchor=\"middle\">7</text><text x=\"392\" y=\"190\" class=\"hand\">4</text><text x=\"352\" y=\"108\" class=\"hand\">9</text><text x=\"460\" y=\"74\" class=\"hand sm\" text-anchor=\"middle\">11</text><text x=\"550\" y=\"48\" class=\"hand sm\" text-anchor=\"middle\">13</text><text x=\"146\" y=\"248\" class=\"hand sm acc-t\" text-anchor=\"middle\">pesan</text><text x=\"420\" y=\"248\" class=\"hand sm\" text-anchor=\"middle\">cadangan</text></svg>",
+     "ket": "Garis y = 1 + 2x melewati lima dari enam titik. Titik ke-4 seharusnya 9, tetapi terbaca 4."
+    }
+   ],
+   "rumus": [
+    [
+     "Buat cadangannya",
+     "\\[ y = a + b\\,x \\qquad b = 5 - 3 = 2, \\quad a = 3 - 2 = 1 \\;\\Rightarrow\\; y = 1 + 2x \\]",
+     "<p>Dua angka pesan digambar sebagai dua titik, dan dua titik selalu bisa dihubungkan dengan satu garis. b adalah kenaikan tiap langkah, a adalah titik mulainya, selangkah sebelum 3. Garisnya diteruskan ke x = 3, 4, 5, 6, dan keluarlah cadangannya: 7, 9, 11, 13.</p>"
+    ],
+    [
+     "Cari yang salah",
+     "\\[ \\text{pilih garis yang cocok dengan titik terbanyak:} \\quad y = 1 + 2x \\;\\to\\; 5 \\text{ dari } 6 \\]",
+     "<p>Setelah 9 terbaca 4, coba semua garis yang melewati dua titik. Garis tadi cocok dengan lima titik. Garis lain paling banyak dua. Jadi yang salah titik ke-4, dan nilainya seharusnya 1 + 2 × 4 = <b>9</b>.</p>"
+    ],
+    [
+     "Batas kesalahannya",
+     "\\[ t = \\frac{n - k}{2} \\qquad \\frac{6 - 2}{2} = 2 \\qquad \\frac{50 - 32}{2} = 9 \\]",
+     "<p>Enam angka dengan dua pesan tahan dua kesalahan. QR yang kita uji membagi datanya menjadi dua kelompok, masing-masing 50 potongan dengan 32 di antaranya pesan. Jadi tiap kelompok tahan <b>9 potongan</b> rusak.</p>"
+    ],
+    [
+     "Di QR sungguhan garisnya melengkung",
+     "\\[ p(x) = m_0 + m_1 x + m_2 x^2 + \\dots + m_{k-1} x^{k-1} \\]",
+     "<p>Kalau pesannya 32 angka, yang dipakai kurva dengan 32 angka penentu. Hitungan batasnya tetap sama. Inilah kode Reed-Solomon. Pembaca QR menemukan letak kesalahannya dengan menyelesaikan persamaan, tidak mencoba kurva satu per satu.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Garis lurus adalah penyederhanaan.",
+     "QR memakai jenis bilangan khusus yang hanya punya 256 nilai."
+    ],
+    [
+     "Kerusakannya di bawah batas.",
+     "Sedikit saja lewat, pembacaannya gagal."
+    ],
+    [
+     "Kameranya menemukan QR-nya.",
+     "Tiga kotak besar dan tepi putih harus terlihat."
+    ],
+    [
+     "Terbaca belum berarti benar.",
+     "Koreksi galat menjaga isi kode, bukan menjamin siapa pemiliknya."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Rusak angkanya satu per satu",
+   "lead": "Dua titik biru adalah pesan, titik abu-abu cadangan. Tombol \"Rusak satu angka\" mengganti satu angka dengan nilai sembarang, seperti kena kuah.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"380\" aria-label=\"Garis pesan dan titik cadangan\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Angka saat mulai <output id=\"aO\"></output><input type=\"range\" id=\"a\" min=\"1\" max=\"9\" value=\"3\" step=\"1\"></label><label>Kenaikan tiap langkah <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"0\" max=\"5\" value=\"2\" step=\"1\"></label><label>Banyak angka yang dikirim <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"3\" max=\"12\" value=\"6\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"rs\">Rusak satu angka</button><button type=\"button\" class=\"btn\" id=\"ul\">Pulihkan semua</button></div></div></div>",
+   "coba": [
+    [
+     "Tekan \"Rusak satu angka\" dua kali.",
+     "Apakah pesannya masih 3 dan 5?",
+     "<p>Masih. Setelah dua kerusakan, garis terbaiknya cocok dengan empat dari enam titik, dan pesannya kembali utuh.</p>\n<p><b>Artinya:</b> dua kesalahan ada di dalam batas (6 − 2) ÷ 2 = 2.</p>"
+    ],
+    [
+     "Tekan sekali lagi, lalu sekali lagi.",
+     "Kapan ia menyerah?",
+     "<p>Kesalahan ketiga di percobaan ini kebetulan masih bisa dibetulkan. Pada kesalahan keempat ada beberapa garis yang sama kuat, dan pesannya gagal dibaca.</p>\n<p><b>Artinya:</b> di atas batas, berhasil atau tidaknya tergantung keberuntungan. Yang dijamin hanya sampai dua.</p>"
+    ],
+    [
+     "Pulihkan semua, naikkan banyak angka menjadi 10, lalu rusak empat angka.",
+     "Berapa yang sekarang aman?",
+     "<p>Empat kerusakan tetap terbaca, sesuai (10 − 2) ÷ 2 = 4.</p>\n<p><b>Artinya:</b> cadangan lebih banyak berarti lebih tahan rusak, dengan bayaran kode yang lebih panjang. Karena itu QR dengan cadangan besar terlihat lebih padat.</p>"
+    ],
+    [
+     "Turunkan menjadi 3 angka, lalu rusak satu.",
+     "Cukupkah satu cadangan?",
+     "<p>Tidak. Beberapa garis sama kuat, jadi kita tahu ada yang salah tetapi tidak tahu yang mana.</p>\n<p><b>Artinya:</b> satu cadangan hanya bisa memberi tanda bahaya. Untuk membetulkan butuh dua.</p>"
+    ]
+   ],
+   "refleksi": "<p>QR di meja bakso itu terbaca karena bagian yang sobek masih bisa dihitung dari bagian yang tersisa. Untung yang sobek pojok kanan bawah. Satu hal yang tidak bisa dibetulkan kode apa pun: uangmu dikirim ke siapa. Pada 2023 ditemukan 50 stiker QRIS palsu di Masjid Istiqlal, dan semuanya terbaca dengan sempurna.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Cadangan yang berpola",
+     "Bagian yang hilang dihitung dari bagian yang tersisa."
+    ],
+    [
+     "Yang menyimpang ketahuan",
+     "Pilih pola yang disetujui titik terbanyak."
+    ],
+    [
+     "Dua cadangan per kesalahan",
+     "Satu untuk letaknya, satu untuk nilainya."
+    ],
+    [
+     "Luas noda bukan persen data",
+     "Noda 10% luas merusak rata-rata 17,5 dari 100 potongan."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "💿 CD dan DVD",
+     "Goresan kecil tidak membuat lagunya hilang."
+    ],
+    [
+     "🛰️ Wahana antariksa",
+     "Foto dari jauh dikirim dengan cadangan."
+    ],
+    [
+     "📺 Siaran digital",
+     "Gangguan sinyal dibetulkan sebelum tampil."
+    ],
+    [
+     "💾 Pusat data",
+     "Berkas selamat walaupun satu piringan rusak."
+    ],
+    [
+     "🧬 DNA",
+     "Pasangan basa menyimpan salinan untuk perbaikan."
+    ],
+    [
+     "🏷️ Barcode",
+     "Angka terakhirnya untuk memeriksa salah baca."
+    ]
+   ],
+   "lakukan_judul": "Saat membayar dengan QR",
+   "lakukan": [
+    "Cek nama penerimanya sebelum menekan bayar, terutama kalau QR-nya stiker tempelan.",
+    "Kalau QR sobek tidak terbaca, lihat apakah ketiga kotak besarnya masih utuh.",
+    "Kalau mencetak QR sendiri, sisakan tepi putih dan pilih tingkat cadangan lebih tinggi untuk tempat yang mudah kotor.",
+    "Jangan menaruh logo terlalu besar di tengah QR. Logo itu dihitung sebagai kerusakan."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Sobek <span class=\"hl\">QR sungguhan</span> dengan Python",
+  "sub": "Kita perbaiki deret angka yang rusak, membuat QR berisi alamat situs ini, lalu menyobek dan menodainya ribuan kali.",
+  "rencana": "Bagian pertama memakai garis lurus supaya caranya kelihatan. Bagian berikutnya memakai QR sungguhan dan program pembaca sungguhan.",
+  "sederhana": "Pembaca QR di HP juga meluruskan foto yang miring dan mengurus cahaya yang tidak rata.",
+  "alat": [
+   [
+    "segno",
+    "membuat QR"
+   ],
+   [
+    "zxing-cpp",
+    "membaca QR"
+   ],
+   [
+    "numpy",
+    "gambar dan nodanya"
+   ],
+   [
+    "matplotlib",
+    "grafik"
+   ]
+  ],
+  "data": "Satu QR versi 4 tingkat M berisi alamat situs StatVille, 33 × 33 kotak.",
+  "data_singkat": "satu QR berisi alamat situs ini",
+  "ringkas": "Perbaiki deret, buat QR, sobek pojoknya, lalu beri noda acak.",
+  "alur": [
+   "perbaiki deret",
+   "buat QR",
+   "sobek pojok",
+   "noda acak"
+  ],
+  "asumsi": [
+   [
+    "Satu QR contoh.",
+    "Tingkat cadangannya 15%. QR lain punya batas lain."
+   ],
+   [
+    "Nodanya bulat dan putih.",
+    "Noda sungguhan bentuknya macam-macam."
+   ],
+   [
+    "Noda tidak mengenai tiga kotak besar.",
+    "Supaya yang diuji hanya koreksi galatnya."
+   ],
+   [
+    "Gambarnya tegak dan terang.",
+    "Foto dari HP lebih sulit dibaca."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Betulkan deret yang rusak",
+    "isi": "<p><code>combinations</code> mencoba semua pasangan titik. <code>Fraction</code> dipakai supaya kecocokannya diperiksa tepat, tanpa pembulatan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Garis y = 1 + 2x cocok dengan 5 titik, garis terbaik berikutnya hanya 2. Titik ke-4 seharusnya 9.</p>",
+    "keluaran": "dikirim  [3, 5, 7, 9, 11, 13] \nditerima [3, 5, 7, 4, 11, 13]\ngaris y = 1 + 2x cocok dengan 5 dari 6 titik\ngaris y = 8/3 + 1/3x cocok dengan 2 dari 6 titik\ntitik ke-4 seharusnya 9 | batas kesalahan (6 - 2) / 2 = 2"
+   },
+   {
+    "tag": "s",
+    "judul": "Buat QR sungguhan",
+    "isi": "<p>Setiap kotak QR digambar 8 × 8 piksel. Fungsi <code>baca</code> mengembalikan benar hanya kalau isinya persis sama.</p>",
+    "baca": "<p><b>Cara membacanya.</b> QR-nya 33 × 33 kotak, dua kelompok, dan tiap kelompok tahan 9 potongan rusak.</p>",
+    "keluaran": "QR 33 x 33 kotak | 2 kelompok, batas tiap kelompok (50 - 32) / 2 = 9 potongan | utuh terbaca: True"
+   },
+   {
+    "tag": "s",
+    "judul": "Sobek satu pojok",
+    "isi": "<p>Pojok 8 × 8 kotak diganti putih, sekitar 5,9% dari luas QR.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Hanya pojok kanan bawah yang boleh hilang. Tiga lainnya membuat QR gagal ditemukan.</p>",
+    "keluaran": "Pojok yang hilang (5.9% luas) | terbaca?\nkiri atas                      | tidak\nkanan atas                     | tidak\nkiri bawah                     | tidak\nkanan bawah                    | ya"
+   },
+   {
+    "tag": "s",
+    "judul": "Beri noda 1.000 kali",
+    "isi": "<p>Noda bulat dijatuhkan di tempat acak. Kalau menyentuh kotak besar, diundi lagi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Sampai 6% luas semuanya terbaca. Pada 10% tinggal 459 dari 1.000. Pada 15% tidak ada yang terbaca.</p>",
+    "keluaran": "Luas noda | terbaca dari 1.000\n       2% |  1000\n       4% |  1000\n       6% |  1000\n       8% |   938\n      10% |   459\n      12% |    59\n      15% |     0"
+   }
+  ],
+  "hasil": "<p>Kiri dan tengah adalah QR yang benar-benar dibaca program, kanan ringkasan 7.000 percobaan.</p>\n<ul><li><b>Kurvanya jatuh curam</b> di antara 8% dan 12%. Itulah batas 9 potongan per kelompok yang mulai terlampaui.</li><li><b>Pada 10%</b> nasibnya tergantung letak noda: ada yang merusak kedua kelompok merata, ada yang menumpuk di satu kelompok.</li><li><b>Persen di sumbu mendatar adalah luas</b>, bukan persen data yang rusak.</li></ul>",
+  "install": "pip install segno zxing-cpp numpy matplotlib",
+  "file": "statville_82_qr.py",
+  "keluaran_penuh": "dikirim  [3, 5, 7, 9, 11, 13] \nditerima [3, 5, 7, 4, 11, 13]\ngaris y = 1 + 2x cocok dengan 5 dari 6 titik\ngaris y = 8/3 + 1/3x cocok dengan 2 dari 6 titik\ntitik ke-4 seharusnya 9 | batas kesalahan (6 - 2) / 2 = 2\n\nQR 33 x 33 kotak | 2 kelompok, batas tiap kelompok (50 - 32) / 2 = 9 potongan | utuh terbaca: True\n\nPojok yang hilang (5.9% luas) | terbaca?\nkiri atas                      | tidak\nkanan atas                     | tidak\nkiri bawah                     | tidak\nkanan bawah                    | ya\n\nLuas noda | terbaca dari 1.000\n       2% |  1000\n       4% |  1000\n       6% |  1000\n       8% |   938\n      10% |   459\n      12% |    59\n      15% |     0",
+  "waktu": "5,6",
+  "grafik": "grafik/grafik_82.png"
+ }
+}

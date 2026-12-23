@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 99,
+ "judul": "Bagaimana klub kecil menemukan pemain murah yang jago?",
+ "bidang": "Ekonomi olahraga",
+ "konsep": "Regresi berganda",
+ "title": "Bagaimana klub kecil menemukan pemain murah yang jago?",
+ "desc": "Klub dengan uang pas-pasan kadang mengalahkan klub kaya. Caranya dijelaskan dengan memisahkan apa yang dibayar pasar dan apa yang memberi poin.",
+ "sumber": "Hakes, J. K., &amp; Sauer, R. D. (2006). An economic evaluation of the Moneyball hypothesis, Journal of Economic Perspectives. Lewis, M. (2003). Moneyball. Pemain, harga, dan poin di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Uangnya sepersepuluh. <span class=\"hl\">Kok bisa menang?</span>",
+   "cerita": "<p>Klub besar membeli penyerang yang semua orang tahu namanya. Klub kotamu membeli tiga pemain yang belum pernah kamu dengar, dari klub yang baru turun kasta. Grup suporter marah. \"Hemat atau pelit?\"</p>\n<p>Di akhir musim, klub kotamu berada dua peringkat di atas klub besar itu. Apa yang dilihat orang-orang di belakang meja, yang tidak dilihat pasar?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"50\" y=\"90\" width=\"150\" height=\"190\" rx=\"8\"/><rect x=\"360\" y=\"90\" width=\"150\" height=\"190\" rx=\"8\"/><circle cx=\"125\" cy=\"150\" r=\"26\"/><path style=\"fill:none\" d=\"M85 230 q40 -56 80 0\"/><circle cx=\"435\" cy=\"150\" r=\"26\"/><path style=\"fill:none\" d=\"M395 230 q40 -56 80 0\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M216 180 H344\"/></g><g class=\"acc\"><path d=\"M440 60 l8 18 h18 l-14 12 l6 18 l-18 -11 l-18 11 l6 -18 l-14 -12 h18 z\" transform=\"translate(-315 4)\"/><path style=\"fill:none\" d=\"M262 166 l-16 14 l16 14 M298 166 l16 14 l-16 14\"/></g><text x=\"125\" y=\"264\" class=\"hand\" text-anchor=\"middle\">20 gol</text><text x=\"435\" y=\"264\" class=\"hand\" text-anchor=\"middle\">90 rebutan bola</text><text x=\"125\" y=\"316\" class=\"hand\" text-anchor=\"middle\">Rp60 miliar</text><text x=\"435\" y=\"316\" class=\"hand acc-t\" text-anchor=\"middle\">Rp12 miliar</text><text x=\"280\" y=\"370\" class=\"hand\" text-anchor=\"middle\">mana yang memberi lebih banyak poin?</text>",
+   "hero_alt": "Sketsa: dua kartu pemain, pencetak gol yang mahal dan perebut bola yang murah",
+   "stats": [
+    [
+     "2 : 1",
+     "Pengaruh sering sampai ke base dibanding kekuatan pukulan terhadap kemenangan di bisbol.",
+     "Hakes &amp; Sauer, 2006"
+    ],
+    [
+     "2004",
+     "Tahun ketika gaji pemain mulai menghargai kemampuan itu, setelah bukunya terbit dan semua klub ikut mencari.",
+     "Hakes &amp; Sauer, 2006"
+    ],
+    [
+     "108 → 129 poin",
+     "Tim simulasi dengan uang yang sama, dari membeli pencetak gol ke membeli yang memberi poin.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Apa bedanya harga dan nilai?",
+   "lead": "Harga ditentukan oleh apa yang dikagumi orang. Nilai ditentukan oleh apa yang membuat tim menang. Keduanya sering dekat, tetapi tidak selalu.",
+   "isi": "<h3>Mangga yang bopeng</h3>\n<p>Di pasar, mangga yang mulus dijual mahal. Yang kulitnya berbintik dijual separuh harga, padahal rasanya sama. Tukang jus tidak peduli kulitnya. Ia membeli yang berbintik, dan untungnya lebih besar daripada penjual lain.</p>\n<p>Tukang jus itu tahu satu hal yang tidak dipikirkan pembeli lain: kulit memengaruhi harga, bukan rasa.</p>\n<p>Di bursa pemain, gol adalah kulit yang mulus. Semua orang melihatnya. Klub kecil perlu mencari tahu apa rasa sebenarnya, lalu membeli yang berbintik.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang membuat pemain mahal?",
+     "t1"
+    ],
+    [
+     "Kenapa tidak bisa dilihat satu per satu?",
+     "t2"
+    ],
+    [
+     "Di mana barang murahnya?",
+     "t3"
+    ],
+    [
+     "Apakah selamanya murah?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Empat ratus pemain di bursa",
+   "lead": "Di pasar simulasi kita, setiap pemain punya tiga angka: gol, umpan kunci, dan rebut bola.",
+   "langkah": [
+    {
+     "judul": "Yang dikagumi",
+     "label": "Harga ikut gol",
+     "isi": "<p>Harga pemain bergerak hampir seiring dengan golnya. Hubungannya 0,92 dari paling besar 1. Umpan kunci 0,66. Rebut bola hanya <b>0,11</b>: hampir tidak ada yang membayarnya.</p>\n<p>Itu belum berarti pasar salah. Mungkin rebut bola memang tidak berguna. Kita harus memeriksa apa yang memberi poin.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Gol dan umpan sering datang bersama",
+     "label": "1,62 menjadi 0,87",
+     "isi": "<p>Kalau hanya melihat gol, setiap kenaikan satu tingkat tampak menambah 1,62 poin. Tetapi pemain yang banyak mencetak gol biasanya juga banyak memberi umpan. Sebagian jasa umpan ikut tercatat sebagai jasa gol.</p>\n<p>Kalau ketiganya dihitung <b>bersama</b>, jasa gol tinggal 0,87, umpan kunci 1,29, dan rebut bola 1,11. Yang kita tanam 1,0, 1,2, dan 1,1.</p>",
+     "tanya": [
+      "bagaimana cara menghitungnya bersama?",
+      "Bayangkan membandingkan dua pemain yang umpan dan rebut bolanya sama, tetapi golnya berbeda. Hitungannya melakukan perbandingan seperti itu untuk semua pemain sekaligus."
+     ]
+    },
+    {
+     "judul": "Harga untuk satu poin",
+     "label": "7,8 lawan 0,6 miliar",
+     "isi": "<p>Lakukan hitungan yang sama untuk harga. Satu tingkat gol dibayar pasar 6,8 miliar dan memberi 0,87 poin, jadi <b>7,8 miliar</b> per poin. Satu tingkat rebut bola dibayar 0,7 miliar dan memberi 1,11 poin, jadi <b>0,6 miliar</b> per poin.</p>\n<p>Itulah mangga yang berbintik. Dengan 200 miliar untuk sebelas pemain, tim pengejar gol mendapat 108 poin. Tim pengejar dugaan poin mendapat <b>129</b>, dan malah menghemat sedikit.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kalau semua orang tahu",
+     "label": "Murahnya hilang",
+     "isi": "<p>Ini pernah terjadi di bisbol. Pemain yang sering sampai ke base ternyata sangat membantu kemenangan, tetapi gajinya tidak mencerminkannya. Sebuah klub yang uangnya sedikit memanfaatkannya. Setahun setelah kisahnya dibukukan, gaji untuk kemampuan itu melonjak.</p>\n<p>Barang murah tidak murah selamanya. Yang perlu dimiliki klub kecil adalah cara mencarinya, bukan daftar pemainnya.</p>",
+     "tanya": [
+      "berarti sekarang percuma?",
+      "Tidak, tetapi harus mencari kemampuan lain yang belum dihargai, dan itu makin sulit karena semua klub sudah punya ahli data."
+     ]
+    }
+   ],
+   "perlu": "<p>Mata kita menilai pemain dari yang paling kelihatan. Menghitung satu per satu pun masih mencampuradukkan jasa. Menghitung semuanya bersama, sekali untuk poin dan sekali untuk harga, menunjukkan celah di antara keduanya.</p>"
+  },
+  "statistika": {
+   "h2": "Regresi berganda",
+   "lead": "Regresi berganda menaksir pengaruh beberapa hal sekaligus terhadap satu hasil, dengan menganggap yang lain tetap. Tukang jus memakainya tanpa sadar: ia membandingkan mangga yang sama manis tetapi beda kulit. Untuk 400 pemain tadi, kita tulis poin dan harga sebagai penjumlahan jasa ketiga kemampuannya.",
+   "istilah": [
+    [
+     "Kemampuan pemain",
+     "peubah penjelas",
+     "x₁, x₂, x₃"
+    ],
+    [
+     "Poin yang disumbangkan",
+     "peubah hasil",
+     "y"
+    ],
+    [
+     "Jasa satu tingkat kemampuan",
+     "koefisien",
+     "b₁, b₂, b₃"
+    ],
+    [
+     "Satu tingkat",
+     "simpangan baku",
+     "–"
+    ],
+    [
+     "Jasa yang tertukar",
+     "peubah pengganggu",
+     "–"
+    ],
+    [
+     "Bayaran untuk satu poin",
+     "harga ÷ jasa",
+     "h / b"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dibayar mahal, dan memberi banyak",
+     "html": "<svg viewBox=\"0 0 640 250\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M320 44 V80 M320 106 V142 M320 168 V204\"/><path d=\"M318 50 H92 V74 H318 Z M318 112 H254 V136 H318 Z M318 174 H296 V198 H318 Z\"/></g><g class=\"acc\"><path d=\"M322 50 H474 V74 H322 Z M322 112 H548 V136 H322 Z M322 174 H516 V198 H322 Z\"/></g><text x=\"200\" y=\"24\" class=\"hand\" text-anchor=\"middle\">dibayar pasar (miliar)</text><text x=\"440\" y=\"24\" class=\"hand acc-t\" text-anchor=\"middle\">memberi poin</text><text x=\"84\" y=\"70\" class=\"hand sm\" text-anchor=\"end\">6,8</text><text x=\"246\" y=\"132\" class=\"hand sm\" text-anchor=\"end\">1,9</text><text x=\"288\" y=\"194\" class=\"hand sm\" text-anchor=\"end\">0,7</text><text x=\"484\" y=\"70\" class=\"hand sm\">0,87</text><text x=\"556\" y=\"132\" class=\"hand sm\">1,29</text><text x=\"524\" y=\"194\" class=\"hand sm\">1,11</text><text x=\"320\" y=\"96\" class=\"hand\" text-anchor=\"middle\">gol</text><text x=\"320\" y=\"158\" class=\"hand\" text-anchor=\"middle\">umpan kunci</text><text x=\"320\" y=\"220\" class=\"hand\" text-anchor=\"middle\">rebut bola</text></svg>",
+     "ket": "Batang kiri panjang dengan batang kanan pendek berarti kemahalan. Batang kiri pendek dengan batang kanan panjang berarti celah."
+    }
+   ],
+   "rumus": [
+    [
+     "Poin sebagai penjumlahan jasa",
+     "\\[ \\hat{y} = b_0 + b_1 \\, \\text{gol} + b_2 \\, \\text{umpan} + b_3 \\, \\text{rebut} \\qquad (0{,}87;\\; 1{,}29;\\; 1{,}11) \\]",
+     "<p>Setiap kemampuan diukur dalam simpangan baku: nol berarti rata-rata, +1 berarti lebih baik daripada sekitar 84% pemain.</p>"
+    ],
+    [
+     "Mencari jasanya",
+     "\\[ \\mathbf{b} = (X^{\\top} X)^{-1} X^{\\top} \\mathbf{y} \\]",
+     "<p>X adalah tabel pemain dan kemampuannya. XᵀX mencatat seberapa sering kemampuan itu datang bersama, dan kebalikannya memisahkan jasanya. Hasilnya adalah angka-angka yang membuat total kuadrat melesetnya paling kecil.</p>"
+    ],
+    [
+     "Harga untuk satu poin",
+     "\\[ \\frac{h_{\\text{gol}}}{b_{\\text{gol}}} = \\frac{6{,}8}{0{,}87} = 7{,}8 \\text{ miliar} \\qquad \\frac{h_{\\text{rebut}}}{b_{\\text{rebut}}} = \\frac{0{,}7}{1{,}11} = 0{,}6 \\text{ miliar} \\]",
+     "<p>h didapat dari regresi yang sama, tetapi yang diramalkan adalah harganya. Yang paling murah per poin itulah yang dicari.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Jasa bisa dijumlahkan.",
+     "Kenyataannya sebelas perebut bola tidak akan mencetak gol. Posisi dan kerja sama tidak dihitung di sini."
+    ],
+    [
+     "Semua kemampuan bisa diukur.",
+     "Kepemimpinan dan kecocokan dengan pelatih sulit diberi angka."
+    ],
+    [
+     "Musim depan mirip musim ini.",
+     "Pemain bisa cedera, menua, atau hanya sedang beruntung."
+    ],
+    [
+     "Hubungan bukan sebab.",
+     "Pemain bisa punya banyak poin karena rekan setimnya hebat."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Jadilah pencari bakat",
+   "lead": "Setiap titik adalah pemain. Yang biru dibeli dengan mengejar dugaan poin, yang dilingkari oranye dengan mengejar gol.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"390\" aria-label=\"Harga dan dugaan sumbangan poin pemain\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Pasar membayar gol <output id=\"gO\"></output><input type=\"range\" id=\"g\" min=\"0\" max=\"100\" value=\"70\" step=\"1\"></label><label>Pasar membayar umpan kunci <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"0\" max=\"100\" value=\"20\" step=\"1\"></label><label>Pasar membayar rebut bola <output id=\"rO\"></output><input type=\"range\" id=\"r\" min=\"0\" max=\"100\" value=\"8\" step=\"1\"></label><label>Uang belanja 11 pemain <output id=\"uO\"></output><input type=\"range\" id=\"u\" min=\"100\" max=\"350\" value=\"200\" step=\"10\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Bandingkan kedua tim di awal.",
+     "Berapa selisihnya?",
+     "<p>133 lawan 98 poin, dengan uang yang hampir sama.</p>\n<p><b>Artinya:</b> bedanya bukan pada uangnya, melainkan pada apa yang dibeli dengan uang itu.</p>"
+    ],
+    [
+     "Buat pasar menjadi adil: bayaran gol 1,0, umpan 1,2, rebut bola 1,1.",
+     "Apakah masih ada barang murah?",
+     "<p>Selisihnya mengecil menjadi 134 lawan 125.</p>\n<p><b>Artinya:</b> kalau harga sudah mengikuti nilainya, kepintaran memilih tidak banyak menambah.</p>"
+    ],
+    [
+     "Kembalikan, lalu naikkan bayaran rebut bola menjadi 9,0, seperti setelah rahasianya bocor.",
+     "Apa yang sekarang termurah?",
+     "<p>Umpan kunci. Tim biru pindah ke sana dan masih unggul, 125 lawan 102.</p>\n<p><b>Artinya:</b> celahnya berpindah. Yang bertahan adalah kebiasaan menghitung ulang.</p>"
+    ],
+    [
+     "Kembalikan, lalu turunkan uangnya menjadi 120 miliar.",
+     "Siapa yang paling menderita?",
+     "<p>Tim pengejar gol jatuh ke 82 poin, tim biru masih 114.</p>\n<p><b>Artinya:</b> makin sedikit uangmu, makin mahal harga sebuah kesalahan.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke grup suporter yang marah. Tiga pemain tak dikenal itu mungkin bukan tanda pelit. Mungkin seseorang di klub sudah menghitung bahwa yang mereka kerjakan memberi poin, dan pasar belum menyadarinya.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Harga bukan nilai",
+     "Yang satu soal kekaguman, yang lain soal poin."
+    ],
+    [
+     "Hitung bersama, bukan satu per satu",
+     "Supaya jasanya tidak tertukar."
+    ],
+    [
+     "Cari yang murah per poin",
+     "Bagi harga dengan jasanya."
+    ],
+    [
+     "Celah selalu tertutup",
+     "Begitu semua tahu, murahnya hilang."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏠 Harga rumah",
+     "Memisahkan pengaruh luas, lokasi, dan umur."
+    ],
+    [
+     "💼 Gaji",
+     "Memeriksa apakah ada kelompok yang dibayar kurang."
+    ],
+    [
+     "📢 Iklan",
+     "Saluran mana yang benar-benar mendatangkan pembeli."
+    ],
+    [
+     "🎓 Sekolah",
+     "Memisahkan jasa sekolah dan latar belakang murid."
+    ],
+    [
+     "🍜 Kuliner",
+     "Mencari menu yang murah bahannya tetapi laris."
+    ],
+    [
+     "📱 HP bekas",
+     "Fitur yang mahal tetapi jarang kamu pakai."
+    ]
+   ],
+   "lakukan_judul": "Saat berbelanja dengan uang pas-pasan",
+   "lakukan": [
+    "Tulis dulu apa yang kamu butuhkan, baru lihat harganya.",
+    "Tanyakan ciri mana yang membuat barang itu mahal, dan apakah kamu memakainya.",
+    "Bandingkan dua barang yang sama dalam segala hal kecuali satu.",
+    "Jangan menyimpulkan dari satu angka. Pencetak gol terbanyak belum tentu yang paling berjasa."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Bangun <span class=\"hl\">tim murah yang jago</span> dengan Python",
+  "sub": "Kita buat 400 pemain, memisahkan jasa setiap kemampuan, mencari celah harga, lalu membelanjakan 200 miliar.",
+  "rencana": "Jasa sebenarnya kita tanam sendiri, jadi hasil regresinya bisa dicocokkan.",
+  "sederhana": "Klub sungguhan memakai puluhan ukuran per pemain, umur, riwayat cedera, dan pengamatan langsung.",
+  "alat": [
+   [
+    "numpy",
+    "pemain, regresi, dan belanja"
+   ],
+   [
+    "matplotlib",
+    "harga lawan dugaan poin"
+   ]
+  ],
+  "data": "400 pemain simulasi dengan tiga kemampuan. Pasarnya sengaja dibuat terpikat gol.",
+  "data_singkat": "400 pemain simulasi",
+  "ringkas": "Lihat harganya, pisahkan jasanya, cari celahnya, lalu belanja.",
+  "alur": [
+   "400 pemain",
+   "pisahkan jasa",
+   "harga per poin",
+   "belanja"
+  ],
+  "asumsi": [
+   [
+    "Pasar terpikat gol.",
+    "Satu tingkat gol menambah 7 miliar."
+   ],
+   [
+    "Jasa sebenarnya 1,0, 1,2, dan 1,1.",
+    "Hampir sama besar."
+   ],
+   [
+    "Posisi pemain diabaikan.",
+    "Tim sungguhan tetap butuh kiper dan penyerang."
+   ],
+   [
+    "Poin yang dicetak berskala sendiri.",
+    "Dipakai untuk membandingkan, bukan poin klasemen."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat pemain dan pasarnya",
+    "isi": "<p>Gol dan umpan kunci dibuat berhubungan, karena keduanya datang dari kemampuan menyerang.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Hubungan harga dengan gol 0,92, dengan rebut bola 0,11.</p>",
+    "keluaran": "Korelasi dengan harga: gol 0.92, umpan kunci 0.66, rebut bola 0.11"
+   },
+   {
+    "tag": "s",
+    "judul": "Pisahkan jasanya",
+    "isi": "<p><code>regresi</code> dipanggil dua cara: satu kemampuan saja, lalu ketiganya bersama.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Jasa gol turun dari 1,62 menjadi 0,87. Yang ditanam 1,0.</p>",
+    "keluaran": "Sumbangan poin untuk tiap kenaikan 1 simpangan baku\nfitur       | sendiri-sendiri | bersama | yang ditanam\ngol         |            1.62 |    0.87 | 1.0\numpan kunci |            1.82 |    1.29 | 1.2\nrebut bola  |            1.17 |    1.11 | 1.1"
+   },
+   {
+    "tag": "s",
+    "judul": "Cari celah harganya",
+    "isi": "<p>Regresi kedua meramalkan harga, lalu hasilnya dibagi dengan jasa.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Satu poin dari gol 7,8 miliar, dari umpan kunci 1,5 miliar, dari rebut bola 0,6 miliar.</p>",
+    "keluaran": "fitur       | dibayar pasar (miliar) | memberi poin | harga per poin\ngol         |                    6.8 |         0.87 | 7.8 miliar\numpan kunci |                    1.9 |         1.29 | 1.5 miliar\nrebut bola  |                    0.7 |         1.11 | 0.6 miliar"
+   },
+   {
+    "tag": "ml",
+    "judul": "Belanja 11 pemain",
+    "isi": "<p>Harga makin dihukum sampai uangnya cukup, lalu timnya dimainkan 500 musim.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Mengejar gol: 185 miliar, 108 poin. Mengejar dugaan poin: 181 miliar, 129 poin. Pilihan acak malah 223 miliar dan 110 poin.</p>",
+    "keluaran": "Cara memilih 11 pemain | belanja (miliar) | gol, umpan kunci, rebut bola rata-rata | poin musim depan\nmengejar gol           |              185 | +0.6, -0.7, -0.0                       | 108\nmengejar dugaan poin   |              181 | -0.4, +0.6, +1.6                       | 129\n11 pemain acak         |              223 | +0.0, +0.0, +0.0                       | 110"
+   }
+  ],
+  "hasil": "<p>Mendatar harga, tegak dugaan sumbangan poin.</p>\n<ul><li><b>Garis oranye</b> adalah sumbangan yang wajar untuk setiap harga.</li><li><b>Titik biru</b> semuanya jauh di atas garis. Itulah pemain yang memberi lebih banyak daripada bayarannya.</li><li><b>Di kanan bawah</b> ada pemain mahal dengan sumbangan biasa. Mereka juga yang paling sering masuk berita.</li></ul>",
+  "file": "statville_99_murah.py",
+  "keluaran_penuh": "Korelasi dengan harga: gol 0.92, umpan kunci 0.66, rebut bola 0.11\n\nSumbangan poin untuk tiap kenaikan 1 simpangan baku\nfitur       | sendiri-sendiri | bersama | yang ditanam\ngol         |            1.62 |    0.87 | 1.0\numpan kunci |            1.82 |    1.29 | 1.2\nrebut bola  |            1.17 |    1.11 | 1.1\n\nfitur       | dibayar pasar (miliar) | memberi poin | harga per poin\ngol         |                    6.8 |         0.87 | 7.8 miliar\numpan kunci |                    1.9 |         1.29 | 1.5 miliar\nrebut bola  |                    0.7 |         1.11 | 0.6 miliar\n\nCara memilih 11 pemain | belanja (miliar) | gol, umpan kunci, rebut bola rata-rata | poin musim depan\nmengejar gol           |              185 | +0.6, -0.7, -0.0                       | 108\nmengejar dugaan poin   |              181 | -0.4, +0.6, +1.6                       | 129\n11 pemain acak         |              223 | +0.0, +0.0, +0.0                       | 110",
+  "waktu": "1,0",
+  "grafik": "grafik/grafik_99.png"
+ }
+}
