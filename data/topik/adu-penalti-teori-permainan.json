@@ -1,0 +1,336 @@
+{
+ "template": "standar",
+ "no": 91,
+ "judul": "Adu penalti: kenapa kiper jarang diam di tengah?",
+ "bidang": "Teori permainan",
+ "konsep": "Strategi campuran dan keseimbangan Nash",
+ "title": "Adu penalti: kenapa kiper jarang diam di tengah?",
+ "desc": "Kenapa kiper memilih terbang ke samping padahal diam di tengah kelihatannya lebih aman? Dijelaskan dengan teori permainan.",
+ "sumber": "Bar-Eli, M., dkk. (2007). Action bias among elite soccer goalkeepers: The case of penalty kicks, Journal of Economic Psychology. Palacios-Huerta, I. (2003). Professionals play minimax, Review of Economic Studies. Peluang menahan di halaman ini dibulatkan dari penelitian pertama.",
+ "kerja": {
+  "hook": {
+   "h1": "Bolanya ke tengah. <span class=\"hl\">Kipernya sudah terbang.</span>",
+   "cerita": "<p>Adu penalti, skor imbang. Satu kampung menahan napas di depan layar tancap. Penendang berlari, kiper melompat ke kiri, dan bolanya menggelinding pelan ke tengah gawang, tepat ke tempat kiper tadi berdiri.</p>\n<p>\"Tinggal diam aja kok nggak bisa!\" teriak seseorang dari belakang. Kelihatannya memang begitu. Tetapi kalau diam semudah itu, kenapa kiper terbaik di dunia hampir tidak pernah melakukannya?</p>",
+   "hero_svg": "<g class=\"ink\"><path style=\"fill:none\" d=\"M40 300 V70 H520 V300\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M120 70 V300 M200 70 V300 M280 70 V300 M360 70 V300 M440 70 V300 M40 128 H520 M40 186 H520 M40 244 H520 M10 300 H550\"/></g><g class=\"acc\"><circle cx=\"104\" cy=\"150\" r=\"18\"/><path style=\"fill:none\" d=\"M120 160 L190 186 L258 214 M190 186 l-6 40 M120 160 l-44 -26 M124 154 l-36 -44 M258 214 l50 -8 M258 214 l44 22\"/></g><g class=\"ink\"><circle cx=\"290\" cy=\"268\" r=\"17\"/><path style=\"fill:none\" d=\"M290 340 v-40 M280 312 l10 -12 l10 12\"/></g><text x=\"380\" y=\"46\" class=\"hand\" text-anchor=\"middle\">tinggal diam aja kok!</text><text x=\"290\" y=\"376\" class=\"hand\" text-anchor=\"middle\">bolanya ke sini</text>",
+   "hero_alt": "Sketsa: kiper terbang ke kiri gawang sementara bola bergulir pelan ke tengah",
+   "stats": [
+    [
+     "6,3%",
+     "Penalti ketika kipernya tetap di tengah, dari 286 tendangan liga dan kejuaraan top.",
+     "Bar-Eli dkk., 2007"
+    ],
+    [
+     "6 dari 18",
+     "Penalti yang tertahan saat kiper diam. Saat ke kiri 20 dari 141, saat ke kanan 16 dari 127.",
+     "Bar-Eli dkk., 2007"
+    ],
+    [
+     "18,5%",
+     "Porsi diam yang seimbang menurut hitungan di halaman ini, dengan angka yang dibulatkan.",
+     "Hitungan StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kalau diam lebih sering menahan, kenapa tidak diam terus?",
+   "lead": "Karena penendangnya juga menonton. Begitu kiper punya kebiasaan, kebiasaan itu menjadi petunjuk.",
+   "isi": "<h3>Suit melawan adikmu</h3>\n<p>Adikmu selalu mengeluarkan batu. Dua kali pertama kamu kalah, ketiga kalinya kamu mengeluarkan kertas, dan seterusnya kamu selalu menang. Batu bukan pilihan yang buruk. Yang buruk adalah <b>selalu</b> batu.</p>\n<p>Kalau adikmu cerdik, ia akan mengacak. Bukan karena ia bingung, melainkan karena apa pun pola yang ia pakai bisa kamu baca.</p>\n<p>Kiper dan penendang sedang suit. Bola sampai ke gawang dalam waktu kurang dari setengah detik, jadi kiper harus memilih hampir bersamaan dengan penendang. Bedanya, tiga pilihan mereka tidak sama kuat. Kalau kiper menebak \"tengah\" dengan benar, bolanya lebih mudah ditahan daripada bola yang ditendang ke sudut.</p>",
+   "pertanyaan": [
+    [
+     "Seberapa berharga tebakan yang benar?",
+     "t1"
+    ],
+    [
+     "Apa yang terjadi kalau kiper selalu diam?",
+     "t2"
+    ],
+    [
+     "Berapa sering sebaiknya diam?",
+     "t3"
+    ],
+    [
+     "Lalu kenapa kiper sungguhan lebih jarang diam?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Tiga arah, dua orang yang saling menebak",
+   "lead": "Kiper hanya punya harapan kalau arahnya sama dengan arah bola. Kalau beda, anggap saja gol.",
+   "langkah": [
+    {
+     "judul": "Tebakan benar pun belum tentu menahan",
+     "label": "Kekuatan tiap arah",
+     "isi": "<p>Dari penelitian 286 penalti: saat kiper dan bola sama-sama ke kiri, sekitar 30% tertahan. Sama-sama ke kanan, sekitar 25%. Sama-sama di tengah, sekitar <b>60%</b>, karena bolanya datang ke badan.</p>\n<p>Jadi menebak tengah dengan benar memang paling berharga. Penonton di belakang itu tidak sepenuhnya salah.</p>",
+     "tanya": [
+      "seberapa bisa dipercaya angka 60% itu?",
+      "Hati-hati. Hanya ada sekitar sepuluh tendangan ketika kiper dan bola sama-sama di tengah. Angkanya bisa meleset jauh, jadi pakailah sebagai contoh, bukan resep."
+     ]
+    },
+    {
+     "judul": "Selalu diam",
+     "label": "Tertahan 0%",
+     "isi": "<p>Misalkan kiper timnas kita memutuskan selalu diam. Penendang pertama kaget. Penendang kedua sudah tahu, lalu menendang ke sudut. Setelah itu tidak ada bola yang ke tengah lagi.</p>\n<p>Yang tertahan: <b>nol</b>. Pilihan yang paling kuat menjadi paling lemah begitu lawan bisa menebaknya.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Mengacak dengan takaran",
+     "label": "37, 19, 44",
+     "isi": "<p>Sekarang kiper mengacak rata: sepertiga untuk setiap arah. Penendang mencari arah yang paling lemah, dan itu kanan: sepertiga dari 25% hanya <b>8,3%</b>.</p>\n<p>Supaya tidak ada arah yang lemah, arah yang tahanannya lemah harus dijaga lebih sering, dan arah yang kuat cukup dijaga lebih jarang. Takarannya kira-kira 37% kiri, 18,5% tengah, 44,5% kanan. Dengan takaran itu, ke mana pun bola ditendang, peluang tertahannya sama: <b>11,1%</b>.</p>",
+     "tanya": [
+      "jadi tengah dijaga paling jarang karena paling kuat?",
+      "Ya. Sedikit saja kemungkinan kiper diam sudah cukup membuat penendang takut menendang ke tengah."
+     ]
+    },
+    {
+     "judul": "Kiper sungguhan lebih jarang lagi",
+     "label": "6,3%",
+     "isi": "<p>Hitungan tadi menyarankan diam hampir seperlima waktu. Kiper sungguhan hanya 6,3%. Penelitinya menduga ada alasan yang bukan hitungan: kebobolan setelah melompat terasa lebih bisa dimaafkan daripada kebobolan sambil berdiri.</p>\n<p>Penonton memarahi kiper yang diam, bukan kiper yang terbang ke arah yang salah.</p>",
+     "tanya": [
+      "apakah kiper benar-benar keliru?",
+      "Belum tentu separah itu. Penelitian lain pada penalti di liga Eropa menemukan arah pilihan kiper dan penendang sudah dekat dengan takaran seimbang, kalau hanya dua sudut yang dihitung."
+     ]
+    }
+   ],
+   "perlu": "<p>Pertanyaan \"arah mana yang terbaik?\" tidak punya jawaban tetap, karena jawabannya berubah begitu lawan mengetahuinya. Yang bisa dicari adalah takaran acakan yang tidak bisa dimanfaatkan siapa pun.</p>"
+  },
+  "statistika": {
+   "h2": "Keseimbangan Nash dan strategi campuran",
+   "lead": "Strategi campuran berarti memilih secara acak dengan takaran tertentu. Keseimbangan Nash adalah keadaan ketika tidak ada pemain yang bisa untung dengan mengubah takarannya sendirian. Pada adu penalti, itu berarti penendang tidak lagi punya arah favorit. Dari mana angka 37, 18,5, dan 44,5 tadi? Kita cari dari syarat itu.",
+   "istilah": [
+    [
+     "Kiper dan penendang",
+     "pemain",
+     "–"
+    ],
+    [
+     "Memilih arah dengan takaran",
+     "strategi campuran",
+     "q<sub>kiri</sub>, q<sub>tengah</sub>, q<sub>kanan</sub>"
+    ],
+    [
+     "Peluang menahan kalau arahnya sama",
+     "imbalan",
+     "s"
+    ],
+    [
+     "Peluang tertahan di setiap arah",
+     "nilai harapan",
+     "q × s"
+    ],
+    [
+     "Tidak ada yang mau berubah",
+     "keseimbangan Nash",
+     "–"
+    ],
+    [
+     "Hasil saat seimbang",
+     "nilai permainan",
+     "V"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Arah yang kuat cukup dijaga sebentar",
+     "html": "<svg viewBox=\"0 0 640 230\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 180 H600\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M80 180 V106 H200 V180 M270 180 V143 H390 V180 M460 180 V91 H580 V180\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M140 60 v26 M330 60 v62 M520 60 v14\" stroke-dasharray=\"4 4\"/></g><text x=\"140\" y=\"48\" class=\"hand sm\" text-anchor=\"middle\">tahan 30%</text><text x=\"330\" y=\"48\" class=\"hand sm\" text-anchor=\"middle\">tahan 60%</text><text x=\"520\" y=\"48\" class=\"hand sm\" text-anchor=\"middle\">tahan 25%</text><text x=\"140\" y=\"150\" class=\"hand acc-t\" text-anchor=\"middle\">37%</text><text x=\"330\" y=\"168\" class=\"hand acc-t\" text-anchor=\"middle\">18,5%</text><text x=\"520\" y=\"144\" class=\"hand acc-t\" text-anchor=\"middle\">44,5%</text><text x=\"140\" y=\"212\" class=\"hand\" text-anchor=\"middle\">kiri</text><text x=\"330\" y=\"212\" class=\"hand\" text-anchor=\"middle\">tengah</text><text x=\"520\" y=\"212\" class=\"hand\" text-anchor=\"middle\">kanan</text></svg>",
+     "ket": "Tinggi batang adalah seberapa sering kiper memilih arah itu. Makin kuat tahanannya, makin pendek batangnya. Hasil kalinya sama di ketiga arah."
+    }
+   ],
+   "rumus": [
+    [
+     "Syaratnya: semua arah sama sulit",
+     "\\[ q_{\\text{kiri}} \\times 0{,}30 = q_{\\text{tengah}} \\times 0{,}60 = q_{\\text{kanan}} \\times 0{,}25 = V \\]",
+     "<p>q × s adalah peluang bola tertahan kalau ditendang ke arah itu: kiper harus memilih arahnya dulu, lalu berhasil menahan. Kalau ketiganya sama, penendang tidak punya arah yang lebih enak.</p>"
+    ],
+    [
+     "Jumlah takarannya harus 100%",
+     "\\[ \\frac{V}{0{,}30} + \\frac{V}{0{,}60} + \\frac{V}{0{,}25} = 1 \\;\\Rightarrow\\; V\\,(3{,}33 + 1{,}67 + 4) = 1 \\;\\Rightarrow\\; V = \\frac{1}{9} = 11{,}1\\% \\]",
+     "<p>Dari baris pertama, q = V dibagi s. Ketiga q dijumlahkan harus 1. Angka 3,33 berasal dari 1 / 0,30, dan seterusnya.</p>"
+    ],
+    [
+     "Kembali ke takarannya",
+     "\\[ q_{\\text{kiri}} = \\frac{3{,}33}{9} = 37\\% \\qquad q_{\\text{tengah}} = \\frac{1{,}67}{9} = 18{,}5\\% \\qquad q_{\\text{kanan}} = \\frac{4}{9} = 44{,}4\\% \\]",
+     "<p>Penendang yang mencari arah teraman juga sampai pada takaran yang sama. Kalau tidak, kiper punya arah favorit.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Arah yang salah berarti gol.",
+     "Kenyataannya sesekali tertahan atau meleset, sekitar beberapa persen."
+    ],
+    [
+     "Angka menahan dibulatkan.",
+     "Angka tengah berasal dari sekitar sepuluh tendangan saja."
+    ],
+    [
+     "Memilih bersamaan.",
+     "Sebagian kiper menunggu dan membaca gerak kaki."
+    ],
+    [
+     "Kiri dan kanan dari sisi kiper.",
+     "Penendang kidal dan kanan punya sisi alami yang berbeda."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur kipermu",
+   "lead": "Geser takaran kiper. Penendang di demo ini cerdik: ia sudah mempelajari kebiasaanmu dan memilih arah terlemah.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"345\" aria-label=\"Gawang dibagi tiga, dengan kebiasaan kiper\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Kiper ke kiri <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"0\" max=\"100\" value=\"49\" step=\"1\"></label><label>Kiper diam di tengah <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"0\" max=\"100\" value=\"6\" step=\"1\"></label><label>Kiper ke kanan <output id=\"rO\"></output><input type=\"range\" id=\"r\" min=\"0\" max=\"100\" value=\"45\" step=\"1\"></label><label>Tertahan kalau bola ke tengah dan kiper diam <output id=\"mO\"></output><input type=\"range\" id=\"m\" min=\"30\" max=\"95\" value=\"60\" step=\"5\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Buat kiper selalu diam di tengah: 0, 100, 0.",
+     "Berapa yang tertahan?",
+     "<p>0%. Kedua sudutnya kosong, dan ke sanalah semua bola pergi.</p>\n<p><b>Artinya:</b> yang membuat tengah berbahaya bagi penendang adalah keraguannya, bukan kipernya yang berdiri di sana.</p>"
+    ],
+    [
+     "Buat ketiganya sama besar.",
+     "Arah mana yang diserang?",
+     "<p>Kanan, dengan peluang tertahan 8,3%, karena di sana tahanannya paling lemah.</p>\n<p><b>Artinya:</b> membagi rata belum tentu seimbang.</p>"
+    ],
+    [
+     "Cari takaran yang membuat angka \"tertahan\" sama di ketiga arah.",
+     "Berapa porsi tengahnya?",
+     "<p>Sekitar 37, 19, dan 44, dengan ketiganya mendekati 11%.</p>\n<p><b>Artinya:</b> di titik ini penendang tidak bisa berbuat lebih baik, ke mana pun ia menendang.</p>"
+    ],
+    [
+     "Turunkan peluang menahan di tengah dari 60% menjadi 30%.",
+     "Kiper harus lebih sering atau lebih jarang diam?",
+     "<p>Lebih <b>sering</b>: takaran seimbangnya menjadi 31, 31, 37, dan jaminannya turun ke 9,4%.</p>\n<p><b>Artinya:</b> terasa terbalik, tetapi arah yang lemah memang butuh penjagaan lebih banyak.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke teriakan \"tinggal diam aja\". Penonton melihat satu tendangan yang sudah selesai. Kiper memilih sebelum bolanya ditendang, melawan orang yang juga sedang menebaknya. Ia memang mungkin terlalu jarang diam, tetapi kalau ia menuruti teriakan itu setiap kali, tidak ada lagi bola yang datang ke tengah.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Lawan ikut berpikir",
+     "Pilihan terbaik berubah begitu bisa ditebak."
+    ],
+    [
+     "Acak dengan takaran",
+     "Semua arah harus sama sulit bagi penendang."
+    ],
+    [
+     "Yang kuat dijaga lebih jarang",
+     "Sedikit ancaman sudah cukup."
+    ],
+    [
+     "Kebiasaan bukan hanya hitungan",
+     "Diam terlihat malas, dan kiper juga manusia."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🎾 Servis tenis",
+     "Kiri, kanan, atau ke badan."
+    ],
+    [
+     "🎫 Razia tiket",
+     "Diacak supaya tidak bisa dihafal."
+    ],
+    [
+     "🔒 Patroli keamanan",
+     "Rute yang berubah lebih sulit dihindari."
+    ],
+    [
+     "🃏 Poker",
+     "Menggertak sesekali supaya lawan ragu."
+    ],
+    [
+     "🏷️ Diskon toko",
+     "Kalau jadwalnya tetap, semua orang menunggu."
+    ],
+    [
+     "🛡️ Keamanan siber",
+     "Memilih apa yang diperiksa hari ini."
+    ]
+   ],
+   "lakukan_judul": "Saat berhadapan dengan orang yang menebakmu",
+   "lakukan": [
+    "Kalau pilihanmu mudah ditebak, acak dengan bantuan benda, misalnya angka detik di jam. Manusia buruk dalam mengacak.",
+    "Jangan bagi rata begitu saja. Jaga lebih sering tempat yang paling lemah.",
+    "Nilai keputusan dari yang diketahui saat itu, bukan dari hasilnya.",
+    "Saat adu penalti, perhatikan berapa kali kiper diam. Hitung bersama temanmu."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Cari <span class=\"hl\">takaran kiper</span> yang tidak bisa dibaca",
+  "sub": "Kita hitung data 286 penalti, mencoba beberapa takaran, menyelesaikan keseimbangannya, lalu membiarkan dua pemain belajar sendiri.",
+  "rencana": "Datanya cukup beberapa baris, jadi setiap angka bisa diperiksa dengan kalkulator.",
+  "sederhana": "Tim sungguhan menghitung per penendang: kaki dominan, ancang-ancang, dan kebiasaannya di bawah tekanan.",
+  "alat": [
+   [
+    "numpy",
+    "matriks dan simulasinya"
+   ],
+   [
+    "matplotlib",
+    "grafik belajar"
+   ]
+  ],
+  "data": "Ringkasan 286 penalti dari Bar-Eli dkk. (2007) dan peluang menahan yang dibulatkan: 30, 60, dan 25 persen.",
+  "data_singkat": "ringkasan 286 penalti sungguhan",
+  "ringkas": "Baca datanya, uji beberapa takaran, cari yang seimbang, lalu adu dua pemain yang belajar.",
+  "alur": [
+   "286 penalti",
+   "uji takaran",
+   "seimbang",
+   "belajar sendiri"
+  ],
+  "asumsi": [
+   [
+    "Arah yang salah selalu gol.",
+    "Beberapa persen yang tertahan diabaikan."
+   ],
+   [
+    "Peluang menahan dibulatkan.",
+    "Sel tengah hanya punya sekitar sepuluh tendangan."
+   ],
+   [
+    "Semua penendang sama.",
+    "Tidak dibedakan menurut kakinya."
+   ],
+   [
+    "Pemain belajar dari sejarah.",
+    "Setiap kali memilih balasan terbaik untuk kebiasaan lawan."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Baca data penaltinya",
+    "isi": "<p>Jumlah tertahan dibagi jumlah tendangan, untuk setiap arah kiper.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Kiri 14,2%, tengah 33,3%, kanan 12,6%. Diam kelihatannya jauh lebih baik, tetapi hanya dari 18 kejadian.</p>",
+    "keluaran": "Kiper bergerak ke | seberapa sering | tendangan yang ditahan\nkiri              |           49.3% | 20 dari 141 = 14.2%\ntengah            |            6.3% | 6 dari 18 = 33.3%\nkanan             |           44.4% | 16 dari 127 = 12.6%\nBola diarahkan ke : kiri 32%, tengah 29%, kanan 39%"
+   },
+   {
+    "tag": "s",
+    "judul": "Uji beberapa takaran",
+    "isi": "<p>Penendang yang cerdik memilih arah dengan peluang tertahan paling kecil, karena itu dipakai <code>min</code>.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Selalu diam menghasilkan 0%. Kebiasaan kiper sungguhan paling lemah di tengah, 3,6%.</p>",
+    "keluaran": "Kebiasaan kiper (kiri, tengah, kanan) | tertahan kalau bola ke kiri, tengah, kanan | pilihan penendang\n0%, 100%, 0%                          | 0.0%, 60.0%, 0.0%                          | kiri, tertahan 0.0%\n49%, 6%, 45%                          | 14.7%, 3.6%, 11.2%                         | tengah, tertahan 3.6%\n33%, 33%, 33%                         | 10.0%, 20.0%, 8.3%                         | kanan, tertahan 8.3%"
+   },
+   {
+    "tag": "s",
+    "judul": "Cari yang seimbang",
+    "isi": "<p>Porsi setiap arah sebanding dengan satu dibagi peluang menahannya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 37,0%, 18,5%, dan 44,4%. Ke mana pun bola ditendang, 11,1% tertahan.</p>",
+    "keluaran": "1/0,30 = 3.33, 1/0,60 = 1.67, 1/0,25 = 4.00, jumlah 9\nKiper sebaiknya: kiri 37.0%, tengah 18.5%, kanan 44.4% | tertahan ke arah mana pun: 11.1%, 11.1%, 11.1%"
+   },
+   {
+    "tag": "s",
+    "judul": "Biarkan mereka belajar",
+    "isi": "<p>Setiap tendangan, masing-masing membalas kebiasaan lawan sejauh ini. Tidak ada yang diberi rumusnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Setelah 1.000 tendangan takarannya 37,5, 18,6, dan 43,9. Mereka sampai di titik yang sama dengan hitungan.</p>",
+    "keluaran": "Setelah tendangan ke- | kiper: kiri, tengah, kanan\n                   10 | 38.5%, 23.1%, 38.5%\n                  100 | 35.9%, 18.4%, 45.6%\n                 1000 | 37.5%, 18.6%, 43.9%\n                20000 | 37.0%, 18.8%, 44.2%"
+   }
+  ],
+  "hasil": "<p>Kiri membandingkan kiper sungguhan dengan titik seimbang. Kanan menunjukkan takaran kiper yang belajar sendiri selama 2.000 tendangan pertama.</p>\n<ul><li><b>Batang tengah</b> paling berbeda: 6,3% di lapangan, 18,5% menurut hitungan.</li><li><b>Garis di kanan</b> berayun lebar di awal, karena beberapa tendangan saja sudah mengubah kebiasaan.</li><li><b>Lalu ketiganya menempel</b> pada garis titik-titik, yaitu hasil hitungannya.</li><li>Tidak ada pelatih yang memberi tahu angkanya. Dua orang yang saling memanfaatkan kelemahan akhirnya memaksa satu sama lain mengacak dengan takaran itu.</li></ul>",
+  "file": "statville_91_penalti.py",
+  "keluaran_penuh": "Kiper bergerak ke | seberapa sering | tendangan yang ditahan\nkiri              |           49.3% | 20 dari 141 = 14.2%\ntengah            |            6.3% | 6 dari 18 = 33.3%\nkanan             |           44.4% | 16 dari 127 = 12.6%\nBola diarahkan ke : kiri 32%, tengah 29%, kanan 39%\n\nKebiasaan kiper (kiri, tengah, kanan) | tertahan kalau bola ke kiri, tengah, kanan | pilihan penendang\n0%, 100%, 0%                          | 0.0%, 60.0%, 0.0%                          | kiri, tertahan 0.0%\n49%, 6%, 45%                          | 14.7%, 3.6%, 11.2%                         | tengah, tertahan 3.6%\n33%, 33%, 33%                         | 10.0%, 20.0%, 8.3%                         | kanan, tertahan 8.3%\n\n1/0,30 = 3.33, 1/0,60 = 1.67, 1/0,25 = 4.00, jumlah 9\nKiper sebaiknya: kiri 37.0%, tengah 18.5%, kanan 44.4% | tertahan ke arah mana pun: 11.1%, 11.1%, 11.1%\n\nSetelah tendangan ke- | kiper: kiri, tengah, kanan\n                   10 | 38.5%, 23.1%, 38.5%\n                  100 | 35.9%, 18.4%, 45.6%\n                 1000 | 37.5%, 18.6%, 43.9%\n                20000 | 37.0%, 18.8%, 44.2%",
+  "waktu": "1,0",
+  "grafik": "grafik/grafik_91.png"
+ }
+}

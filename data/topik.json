@@ -1268,5 +1268,326 @@
    "Kesehatan",
    "Pendidikan dan sains"
   ]
+ },
+ {
+  "no": 81,
+  "slug": "sisa-waktu-download",
+  "judul": "Kenapa sisa waktu download suka ngaco?",
+  "konsep": "Rata-rata harmonik dan pendugaan dari data terbaru",
+  "bidang": "Jaringan komputer",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"24\" y=\"44\" width=\"152\" height=\"26\" rx=\"13\"/><path style=\"fill:none\" d=\"M34 88 h40 M34 100 h24\"/></g><g class=\"acc\"><path d=\"M28 57 H96\" style=\"stroke-width:14\"/></g><text x=\"100\" y=\"32\" class=\"hand sm\" text-anchor=\"middle\">sisa 2 menit … 47 menit</text><text x=\"150\" y=\"98\" class=\"hand sm acc-t\" text-anchor=\"middle\">???</text></svg>",
+  "tema": [
+   "HP dan foto"
+  ]
+ },
+ {
+  "no": 82,
+  "slug": "qr-koreksi-galat",
+  "judul": "QR code robek kok masih bisa dibaca?",
+  "konsep": "Koreksi galat dan kode Reed-Solomon",
+  "bidang": "Teori informasi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M56 16 h88 v52 l-12 8 l4 12 l-16 16 h-64 z\"/><rect x=\"64\" y=\"24\" width=\"22\" height=\"22\"/><rect x=\"114\" y=\"24\" width=\"22\" height=\"22\"/><rect x=\"64\" y=\"74\" width=\"22\" height=\"22\"/><path style=\"fill:none\" d=\"M96 28 v12 M96 52 h14 M64 58 h18 M98 72 v18 M108 62 h10 M124 56 v12\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M146 66 l-12 9 l4 12 l-16 17\"/></g></svg>",
+  "tema": [
+   "Ekonomi dan belanja",
+   "HP dan foto",
+   "Keamanan digital"
+  ]
+ },
+ {
+  "no": 83,
+  "slug": "foto-buram-jpeg",
+  "judul": "Kenapa foto jadi buram setelah dikirim lewat chat?",
+  "konsep": "Kompresi gambar: transformasi kosinus (DCT) dan kuantisasi",
+  "bidang": "Pengolahan citra",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"18\" y=\"22\" width=\"70\" height=\"76\" rx=\"6\"/><path style=\"fill:none\" d=\"M26 86 l18 -26 l14 16 l10 -12 l12 22\"/><circle cx=\"66\" cy=\"42\" r=\"8\"/><path style=\"fill:none\" d=\"M96 60 h14 M104 54 l8 6 l-8 6\"/></g><g class=\"acc\"><path d=\"M120 24 h16 v18 h-16 z M136 42 h18 v18 h-18 z M154 24 h18 v18 h-18 z M120 60 h16 v18 h-16 z M154 60 h18 v18 h-18 z M136 78 h18 v18 h-18 z\"/></g></svg>",
+  "tema": [
+   "Media sosial",
+   "HP dan foto"
+  ]
+ },
+ {
+  "no": 84,
+  "slug": "war-tiket-antrean",
+  "judul": "War tiket konser: kenapa antreannya nggak maju-maju?",
+  "konsep": "Teori antrean: tingkat kesibukan dan hukum Little",
+  "bidang": "Riset operasi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"24\" cy=\"50\" r=\"8\"/><circle cx=\"48\" cy=\"50\" r=\"8\"/><circle cx=\"72\" cy=\"50\" r=\"8\"/><circle cx=\"96\" cy=\"50\" r=\"8\"/><path style=\"fill:none\" d=\"M24 58 v24 M48 58 v24 M72 58 v24 M96 58 v24\"/><rect x=\"136\" y=\"30\" width=\"44\" height=\"54\" rx=\"4\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M108 66 h18 M120 60 l8 6 l-8 6\"/></g><text x=\"158\" y=\"62\" class=\"hand sm\" text-anchor=\"middle\">tiket</text><text x=\"60\" y=\"108\" class=\"hand sm acc-t\" text-anchor=\"middle\">nomor 84.213</text></svg>",
+  "tema": [
+   "Ekonomi dan belanja",
+   "Olahraga dan hiburan"
+  ]
+ },
+ {
+  "no": 85,
+  "slug": "earphone-filter-adaptif",
+  "judul": "Bagaimana earphone menghapus suara bising?",
+  "konsep": "Filter adaptif dan algoritma LMS",
+  "bidang": "Akustik",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 70 a40 44 0 0 1 80 0\"/><rect x=\"48\" y=\"64\" width=\"20\" height=\"34\" rx=\"8\"/><rect x=\"132\" y=\"64\" width=\"20\" height=\"34\" rx=\"8\"/><path style=\"fill:none\" d=\"M6 50 q8 -18 16 0 t16 0\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M6 80 q8 18 16 0 t16 0\"/><path style=\"fill:none\" d=\"M164 66 h30\"/></g></svg>",
+  "tema": [
+   "HP dan foto",
+   "Olahraga dan hiburan"
+  ]
+ },
+ {
+  "no": 86,
+  "slug": "robot-vacuum-peta",
+  "judul": "Dari mana robot vacuum tahu denah rumahmu?",
+  "konsep": "Peta peluang (occupancy grid) dan pembaruan Bayes",
+  "bidang": "Robotika",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 16 H180 V104 H20 Z M100 16 V48 M100 74 V104\"/><rect x=\"34\" y=\"26\" width=\"34\" height=\"18\"/><rect x=\"134\" y=\"66\" width=\"30\" height=\"24\"/></g><g class=\"acc\"><circle cx=\"66\" cy=\"76\" r=\"13\"/><path style=\"fill:none\" d=\"M66 63 V46 M79 76 H98 M54 70 L30 56 M76 84 L96 98\"/></g></svg>",
+  "tema": [
+   "AI dan bahasa",
+   "HP dan foto"
+  ]
+ },
+ {
+  "no": 87,
+  "slug": "mobil-otonom-cnn",
+  "judul": "Bagaimana mobil tanpa sopir mengenali orang menyeberang?",
+  "konsep": "Jaringan saraf konvolusi (CNN)",
+  "bidang": "Visi komputer",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M14 88 q2 -22 24 -24 l12 -18 h40 l16 18 q22 2 22 24 z\"/><circle cx=\"42\" cy=\"90\" r=\"11\"/><circle cx=\"100\" cy=\"90\" r=\"11\"/><path style=\"fill:none\" d=\"M8 102 H192\"/></g><g class=\"acc\"><rect x=\"148\" y=\"36\" width=\"36\" height=\"66\" stroke-dasharray=\"6 4\"/><circle cx=\"166\" cy=\"50\" r=\"7\"/><path style=\"fill:none\" d=\"M166 57 v22 M166 79 l-8 18 M166 79 l8 18 M156 66 h20\"/></g></svg>",
+  "tema": [
+   "AI dan bahasa",
+   "Transportasi"
+  ]
+ },
+ {
+  "no": 88,
+  "slug": "asisten-suara-roc",
+  "judul": "Nggak dipanggil, kok asisten suara di HP menyahut?",
+  "konsep": "Kurva ROC dan pemilihan batas keputusan",
+  "bidang": "Teori deteksi sinyal",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"24\" y=\"14\" width=\"48\" height=\"92\" rx=\"9\"/><path style=\"fill:none\" d=\"M40 96 h16\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M36 56 v10 M44 46 v30 M52 52 v18 M60 58 v6\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M104 104 V20 M104 104 H188\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M104 104 C 106 44 130 26 188 22\"/><circle cx=\"116\" cy=\"54\" r=\"6\"/></g></svg>",
+  "tema": [
+   "AI dan bahasa",
+   "HP dan foto"
+  ]
+ },
+ {
+  "no": 89,
+  "slug": "captcha-suara-mayoritas",
+  "judul": "Kenapa kamu disuruh memilih gambar lampu merah?",
+  "konsep": "Suara mayoritas dan teorema juri Condorcet",
+  "bidang": "Komputasi manusia",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"24\" y=\"14\" width=\"92\" height=\"92\" rx=\"4\"/><path style=\"fill:none\" d=\"M54 14 V106 M86 14 V106 M24 44 H116 M24 76 H116\"/><rect x=\"62\" y=\"18\" width=\"14\" height=\"24\" rx=\"4\"/><rect x=\"94\" y=\"50\" width=\"14\" height=\"24\" rx=\"4\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M58 20 l8 10 l16 -14 M90 54 l8 10 l16 -14\"/></g><g class=\"ink thin\"><circle cx=\"146\" cy=\"36\" r=\"9\"/><circle cx=\"174\" cy=\"36\" r=\"9\"/><circle cx=\"160\" cy=\"70\" r=\"9\"/></g><text x=\"160\" y=\"104\" class=\"hand sm acc-t\" text-anchor=\"middle\">2 lawan 1</text></svg>",
+  "tema": [
+   "AI dan bahasa",
+   "Keamanan digital"
+  ]
+ },
+ {
+  "no": 90,
+  "slug": "sampul-film-bandit",
+  "judul": "Film yang sama, kok gambar sampulnya beda di HP temanmu?",
+  "konsep": "Multi-armed bandit dan Thompson sampling",
+  "bidang": "Teori keputusan",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><rect x=\"22\" y=\"20\" width=\"34\" height=\"50\" rx=\"4\"/><rect x=\"62\" y=\"20\" width=\"34\" height=\"50\" rx=\"4\"/><rect x=\"142\" y=\"20\" width=\"34\" height=\"50\" rx=\"4\"/><path style=\"fill:none\" d=\"M30 60 q9 -14 18 0 M150 60 q9 -14 18 0\"/><circle cx=\"39\" cy=\"38\" r=\"6\"/><circle cx=\"159\" cy=\"38\" r=\"6\"/><path style=\"fill:none\" d=\"M68 34 l22 22 M90 34 l-22 22\"/></g><g class=\"acc\"><rect x=\"100\" y=\"12\" width=\"38\" height=\"60\" rx=\"4\"/><path d=\"M119 26 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1 z\"/><path d=\"M39 100 v-8 M79 100 v-12 M119 100 v-20 M159 100 v-10\" style=\"stroke-width:14\"/></g></svg>",
+  "tema": [
+   "Olahraga dan hiburan"
+  ]
+ },
+ {
+  "no": 91,
+  "slug": "adu-penalti-teori-permainan",
+  "judul": "Adu penalti: kenapa kiper jarang diam di tengah?",
+  "konsep": "Strategi campuran dan keseimbangan Nash",
+  "bidang": "Teori permainan",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink\"><path style=\"fill:none\" d=\"M24 98 V18 H176 V98\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M50 18 V98 M76 18 V98 M124 18 V98 M150 18 V98 M24 44 H176 M24 70 H176\"/></g><g class=\"acc\"><circle cx=\"58\" cy=\"50\" r=\"8\"/><path style=\"fill:none\" d=\"M66 56 L92 66 L122 82 M92 66 l4 -16 M66 56 l-14 -8 M122 82 l18 -4 M122 82 l14 10\"/><circle cx=\"100\" cy=\"106\" r=\"7\"/></g></svg>",
+  "tema": [
+   "Psikologi",
+   "Olahraga dan hiburan"
+  ]
+ },
+ {
+  "no": 92,
+  "slug": "tuan-rumah-tanpa-penonton",
+  "judul": "Tanpa penonton, apa tuan rumah masih diuntungkan?",
+  "konsep": "Difference-in-differences",
+  "bidang": "Ekonometrika",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M14 96 Q100 30 186 96 M30 96 Q100 48 170 96 M14 96 H186\"/><path style=\"fill:none\" d=\"M50 84 h100 M64 74 h72\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M30 26 L96 34 M96 34 L166 58\"/><path style=\"fill:none\" d=\"M30 36 L96 42 L166 46\" stroke-dasharray=\"5 5\"/><path style=\"fill:none\" d=\"M174 46 v12\"/></g></svg>",
+  "tema": [
+   "Sosial",
+   "Olahraga dan hiburan"
+  ]
+ },
+ {
+  "no": 93,
+  "slug": "basket-lagi-panas",
+  "judul": "Pemain basket \"lagi panas\", nyata atau perasaan saja?",
+  "konsep": "Uji runtun (runs test)",
+  "bidang": "Psikologi olahraga",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M130 20 H184 V60 H130 Z\"/><ellipse cx=\"146\" cy=\"66\" rx=\"18\" ry=\"5\"/><path style=\"fill:none\" d=\"M130 68 l6 22 h20 l6 -22\"/></g><g class=\"acc\"><circle cx=\"30\" cy=\"92\" r=\"9\"/><circle cx=\"50\" cy=\"66\" r=\"9\"/><circle cx=\"78\" cy=\"44\" r=\"9\"/><circle cx=\"110\" cy=\"38\" r=\"9\"/><path style=\"fill:none\" d=\"M34 30 q-12 -12 2 -24 q0 12 10 14 q4 10 -12 10\"/></g></svg>",
+  "tema": [
+   "Psikologi",
+   "Olahraga dan hiburan"
+  ]
+ },
+ {
+  "no": 94,
+  "slug": "offside-var-ketidakpastian",
+  "judul": "Offside beda sekuku, seberapa yakin VAR?",
+  "konsep": "Ketidakpastian pengukuran",
+  "bidang": "Metrologi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M14 104 H186\"/><circle cx=\"66\" cy=\"30\" r=\"9\"/><path style=\"fill:none\" d=\"M66 39 v32 M66 71 l-14 30 M66 71 l18 30 M66 50 l-18 14 M66 50 l20 10\"/><circle cx=\"124\" cy=\"32\" r=\"9\"/><path style=\"fill:none\" d=\"M124 41 v32 M124 73 l-18 28 M124 73 l14 30 M124 52 l-16 16 M124 52 l18 12\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M96 12 V108 M100 12 V108\"/><path style=\"fill:none\" d=\"M90 12 h16 M90 108 h16\" /></g></svg>",
+  "tema": [
+   "Olahraga dan hiburan"
+  ]
+ },
+ {
+  "no": 95,
+  "slug": "juara-liga-monte-carlo",
+  "judul": "Apa juara liga selalu tim terbaik?",
+  "konsep": "Simulasi Monte Carlo",
+  "bidang": "Analitik olahraga",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"acc\"><path d=\"M72 16 H128 V46 Q128 74 100 78 Q72 74 72 46 Z M100 78 V94 M84 94 h32 v10 h-32 Z M76 104 h48 M72 26 H56 Q54 52 76 56 M128 26 H144 Q146 52 124 56\"/></g><g class=\"ink thin\"><rect x=\"22\" y=\"80\" width=\"22\" height=\"22\" rx=\"4\"/><circle cx=\"28\" cy=\"86\" r=\"1.5\"/><circle cx=\"38\" cy=\"96\" r=\"1.5\"/><circle cx=\"33\" cy=\"91\" r=\"1.5\"/><rect x=\"156\" y=\"80\" width=\"22\" height=\"22\" rx=\"4\"/><circle cx=\"163\" cy=\"87\" r=\"1.5\"/><circle cx=\"171\" cy=\"95\" r=\"1.5\"/></g></svg>",
+  "tema": [
+   "Olahraga dan hiburan"
+  ]
+ },
+ {
+  "no": 96,
+  "slug": "batas-lari-100-meter",
+  "judul": "Seberapa cepat manusia bisa lari 100 meter?",
+  "konsep": "Teori nilai ekstrem",
+  "bidang": "Biomekanika",
+  "k": [
+   "s"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M12 100 H188 M12 88 H188 M176 20 V100\"/><circle cx=\"70\" cy=\"28\" r=\"8\"/><path style=\"fill:none\" d=\"M68 36 l-8 28 M60 64 l24 12 l-6 22 M60 64 l-18 14 l-18 -4 M66 44 l20 10 l12 -10 M66 44 l-20 8 l-6 -12\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M108 30 h26 M104 44 h30 M108 58 h26\" /></g><text x=\"150\" y=\"18\" class=\"hand sm acc-t\" text-anchor=\"middle\">9,58</text></svg>",
+  "tema": [
+   "Olahraga dan hiburan"
+  ]
+ },
+ {
+  "no": 97,
+  "slug": "maraton-km-30",
+  "judul": "Kenapa banyak pelari maraton tumbang di km 30?",
+  "konsep": "Regresi titik patah",
+  "bidang": "Fisiologi olahraga",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M20 12 V104 H188\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M28 76 L120 70 L180 66\" stroke-dasharray=\"5 5\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M28 78 L128 72 L180 24\"/><circle cx=\"128\" cy=\"72\" r=\"7\"/></g><text x=\"128\" y=\"98\" class=\"hand sm acc-t\" text-anchor=\"middle\">km 30</text></svg>",
+  "tema": [
+   "Kesehatan",
+   "Olahraga dan hiburan"
+  ]
+ },
+ {
+  "no": 98,
+  "slug": "bulan-lahir-atlet",
+  "judul": "Kenapa banyak atlet muda lahir di awal tahun?",
+  "konsep": "Uji chi-square",
+  "bidang": "Pendidikan olahraga",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M20 14 V104 H188\"/><path style=\"fill:none\" d=\"M20 58 H188\" stroke-dasharray=\"6 5\"/><rect x=\"72\" y=\"50\" width=\"26\" height=\"54\"/><rect x=\"110\" y=\"62\" width=\"26\" height=\"42\"/></g><g class=\"acc\"><rect x=\"34\" y=\"24\" width=\"26\" height=\"80\"/><rect x=\"148\" y=\"83\" width=\"26\" height=\"21\"/></g><text x=\"47\" y=\"16\" class=\"hand sm acc-t\" text-anchor=\"middle\">Jan</text><text x=\"161\" y=\"76\" class=\"hand sm acc-t\" text-anchor=\"middle\">Des</text></svg>",
+  "tema": [
+   "Pendidikan dan sains",
+   "Olahraga dan hiburan"
+  ]
+ },
+ {
+  "no": 99,
+  "slug": "pemain-murah-regresi",
+  "judul": "Bagaimana klub kecil menemukan pemain murah yang jago?",
+  "konsep": "Regresi berganda",
+  "bidang": "Ekonomi olahraga",
+  "k": [
+   "s",
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M20 12 V104 H188 M30 96 L180 30\" stroke-dasharray=\"0\"/><circle cx=\"60\" cy=\"88\" r=\"4\"/><circle cx=\"90\" cy=\"76\" r=\"4\"/><circle cx=\"110\" cy=\"54\" r=\"4\"/><circle cx=\"130\" cy=\"66\" r=\"4\"/><circle cx=\"150\" cy=\"38\" r=\"4\"/><circle cx=\"165\" cy=\"50\" r=\"4\"/><circle cx=\"80\" cy=\"62\" r=\"4\"/></g><g class=\"acc\"><circle cx=\"52\" cy=\"46\" r=\"8\"/><circle cx=\"76\" cy=\"34\" r=\"8\"/></g><text x=\"80\" y=\"16\" class=\"hand sm acc-t\" text-anchor=\"middle\">murah, jago</text></svg>",
+  "tema": [
+   "Ekonomi dan belanja",
+   "Olahraga dan hiburan"
+  ]
+ },
+ {
+  "no": 100,
+  "slug": "kok-jatuh-di-garis",
+  "judul": "Bulu tangkis: dari mana kamera tahu kok jatuh di luar garis?",
+  "konsep": "Kuadrat terkecil (least squares)",
+  "bidang": "Fotogrametri",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M10 100 H190 M150 92 V108\"/><path style=\"fill:none\" d=\"M20 24 C 80 14 140 40 164 98\"/></g><g class=\"acc\"><circle cx=\"40\" cy=\"20\" r=\"3\"/><circle cx=\"66\" cy=\"22\" r=\"3\"/><circle cx=\"92\" cy=\"28\" r=\"3\"/><circle cx=\"116\" cy=\"40\" r=\"3\"/><circle cx=\"138\" cy=\"58\" r=\"3\"/><path d=\"M156 84 l16 2 l-6 14 z\"/><circle cx=\"164\" cy=\"103\" r=\"4\"/></g><text x=\"150\" y=\"82\" class=\"hand sm\" text-anchor=\"end\">in / out?</text></svg>",
+  "tema": [
+   "Olahraga dan hiburan"
+  ]
  }
 ]

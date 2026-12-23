@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 88,
+ "judul": "Nggak dipanggil, kok asisten suara di HP menyahut?",
+ "bidang": "Teori deteksi sinyal",
+ "konsep": "Kurva ROC dan pemilihan batas keputusan",
+ "title": "Nggak dipanggil, kok asisten suara di HP menyahut?",
+ "desc": "Kenapa asisten suara menyahut suara TV tetapi kadang tidak mendengar kita? Dijelaskan dengan batas skor dan kurva ROC.",
+ "sumber": "Dubois, D. J., dkk. (2020). When speakers are all ears: Characterizing misactivations of IoT smart speakers, Proceedings on Privacy Enhancing Technologies. Skor suara dan jumlah suara per hari di halaman ini simulasi, bukan pengukuran merek tertentu.",
+ "kerja": {
+  "hook": {
+   "h1": "\"Maaf, saya tidak mengerti.\" <span class=\"hl\">Padahal nggak ada yang bertanya.</span>",
+   "cerita": "<p>Kamu sedang menonton sinetron. Tokohnya baru saja berteriak ke mantan suaminya, dan HP di meja tiba-tiba menyala: \"Berikut hasil pencarian untuk...\" Semua orang di ruang tamu menoleh.</p>\n<p>Besok paginya, dengan tangan penuh sabun, kamu memanggil asisten yang sama tiga kali. Diam saja. Kenapa ia menyahut saat tidak dipanggil, dan tuli saat dibutuhkan?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"40\" y=\"80\" width=\"190\" height=\"130\" rx=\"10\"/><path style=\"fill:none\" d=\"M100 210 v24 M170 210 v24 M80 236 h110\"/><rect x=\"380\" y=\"110\" width=\"110\" height=\"210\" rx=\"18\"/></g><g class=\"ink thin\"><circle cx=\"135\" cy=\"130\" r=\"20\"/><path style=\"fill:none\" d=\"M126 140 q9 10 18 0 M110 196 q25 -44 50 0\"/><path style=\"fill:none\" d=\"M246 120 q20 24 0 50 M266 106 q34 40 0 78\"/><path style=\"fill:none\" d=\"M340 340 H530\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M410 206 v20 M424 190 v52 M438 198 v36 M452 184 v64 M466 206 v20\"/></g><text x=\"135\" y=\"60\" class=\"hand\" text-anchor=\"middle\">\"Heh, sini kamu!\"</text><text x=\"435\" y=\"90\" class=\"hand acc-t\" text-anchor=\"middle\">ya, ada apa?</text><text x=\"280\" y=\"386\" class=\"hand\" text-anchor=\"middle\">siapa yang manggil?</text>",
+   "hero_alt": "Sketsa: televisi dengan tokoh yang berteriak dan HP di sebelahnya yang tiba-tiba menyahut",
+   "stats": [
+    [
+     "0,95 kali per jam",
+     "Rata-rata pengeras suara pintar salah menyahut saat diputarkan acara televisi.",
+     "Dubois dkk., 2020"
+    ],
+    [
+     "134 jam",
+     "Tayangan yang diputar di setiap putaran penelitian itu, tanpa seorang pun memanggil.",
+     "Dubois dkk., 2020"
+    ],
+    [
+     "81% dan 31 kali",
+     "Panggilan yang disahut dan salah menyahut per hari, pada satu batas yang sama di simulasi.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kenapa tidak dibuat supaya selalu tepat?",
+   "lead": "Karena yang ia punya hanya skor kemiripan, dan skor panggilan sungguhan kadang lebih rendah daripada skor teriakan di TV.",
+   "isi": "<h3>Satpam yang mengenali wajah penghuni</h3>\n<p>Satpam baru di kompleksmu diminta membukakan gerbang hanya untuk penghuni. Kalau ia terlalu ketat, kamu yang baru potong rambut ditahan di depan gerbang. Kalau ia terlalu longgar, semua orang yang mirip penghuni lewat begitu saja.</p>\n<p>Memecatnya tidak menyelesaikan masalah. Satpam mana pun harus memilih seberapa mirip yang dianggap cukup mirip.</p>\n<p>Asisten suara juga begitu. Ia mendengarkan terus dan memberi setiap potongan suara satu angka: seberapa mirip dengan kata pemanggilnya. Lalu ada satu garis batas. Di atas garis ia menyahut, di bawahnya ia diam.</p>",
+   "pertanyaan": [
+    [
+     "Dari mana keputusan menyahut?",
+     "t1"
+    ],
+    [
+     "Kenapa tidak bisa benar semua?",
+     "t2"
+    ],
+    [
+     "Bagaimana membandingkan dua asisten?",
+     "t3"
+    ],
+    [
+     "Kenapa salahnya tetap banyak?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Sepuluh suara dan satu garis",
+   "lead": "Pagi ini HP-mu mendengar sepuluh suara. Lima memang panggilanmu, lima bukan.",
+   "langkah": [
+    {
+     "judul": "Urutkan menurut kemiripan",
+     "label": "Skor",
+     "isi": "<p>Dari yang paling mirip: panggilan 0,95, panggilan 0,90, <b>TV 0,82</b>, panggilan 0,74, panggilan 0,66, obrolan 0,61, radio 0,48, <b>panggilan 0,35</b>, dan dua suara lain yang jauh di bawah.</p>\n<p>Panggilan 0,35 itu kamu, dengan mulut penuh sikat gigi. TV 0,82 itu tokoh sinetron yang kebetulan mengucapkan suku kata yang mirip.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Geser garisnya",
+     "label": "Untung dan rugi",
+     "isi": "<p>Garis di 0,85: dua panggilan disahut, tidak ada salah sahut. Garis di 0,70: tiga disahut, TV ikut. Garis di 0,50: empat disahut, dua salah. Garis di 0,30: <b>semua</b> panggilanmu disahut, beserta tiga suara yang bukan.</p>\n<p>Tidak ada letak garis yang menyahut kelima panggilan tanpa satu pun kesalahan, karena TV berada di atas sikat gigi.</p>",
+     "tanya": [
+      "berarti menurunkan garis selalu merugikan?",
+      "Tidak selalu. Tergantung apa yang lebih menyebalkan bagimu, dipanggil tidak menyahut atau tidak dipanggil menyahut."
+     ]
+    },
+    {
+     "judul": "Menilai asistennya, bukan garisnya",
+     "label": "Kurva ROC",
+     "isi": "<p>Untuk membandingkan dua asisten, jangan lihat satu garis saja. Coba <b>semua</b> garis, lalu gambar hasilnya: ke atas berapa panggilan yang disahut, ke kanan berapa suara lain yang ikut.</p>\n<p>Asisten yang bagus langsung melesat ke pojok kiri atas. Asisten yang menebak asal berjalan lurus di diagonal.</p>\n<p>Ada satu angka ringkasnya. Ambil satu panggilan dan satu suara lain secara acak, lalu lihat siapa yang skornya lebih tinggi. Dari 25 pasangan kita, panggilan menang 20 kali, jadi nilainya <b>0,80</b>.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Yang jarang kalah oleh yang banyak",
+     "label": "Dalam sehari",
+     "isi": "<p>Asisten di simulasi kita sangat bagus, nilainya 0,992. Pada satu garis tertentu ia hanya salah menyahut 0,62% suara lain. Kecil sekali.</p>\n<p>Tetapi sehari ada ribuan potongan suara. 0,62% dari 5.000 adalah <b>31 kali</b>. Sementara kamu memanggilnya hanya 20 kali. Jadi dari semua sahutannya, hanya sepertiga yang benar-benar kamu minta.</p>",
+     "tanya": [
+      "lalu bagaimana HP sungguhan mengatasinya?",
+      "Dengan pemeriksaan kedua. Suara yang lolos didengar ulang oleh model yang lebih teliti. Di simulasi, cara ini menyahut 85% panggilan dengan 5 kesalahan sehari."
+     ]
+    }
+   ],
+   "perlu": "<p>Persen kesalahan saja tidak cukup untuk menilai. Kita perlu melihat semua kemungkinan batas, lalu memilih satu dengan menghitung akibatnya dalam sehari.</p>"
+  },
+  "statistika": {
+   "h2": "Kurva ROC",
+   "lead": "ROC singkatan dari <i>receiver operating characteristic</i>, istilah dari masa operator radar harus memutuskan apakah titik di layar itu pesawat atau kawanan burung. Asisten suaramu menghadapi soal yang sama: titiknya suara, pesawatnya panggilanmu. Kita beri nama pada sepuluh suara tadi.",
+   "istilah": [
+    [
+     "Angka kemiripan",
+     "skor",
+     "s"
+    ],
+    [
+     "Garis untuk menyahut",
+     "ambang",
+     "b"
+    ],
+    [
+     "Panggilan yang disahut",
+     "true positive rate",
+     "TPR"
+    ],
+    [
+     "Suara lain yang ikut disahut",
+     "false positive rate",
+     "FPR"
+    ],
+    [
+     "Semua garis dalam satu gambar",
+     "kurva ROC",
+     "TPR terhadap FPR"
+    ],
+    [
+     "Peluang panggilan mengungguli suara lain",
+     "luas di bawah kurva",
+     "AUC"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Sepuluh suara menjadi satu kurva",
+     "html": "<svg viewBox=\"0 0 640 280\" class=\"sk\"><g class=\"ink thin\"><path d=\"M200 240 H440 V30 H200 Z\"/><path style=\"fill:none\" d=\"M200 240 L440 30\" stroke-dasharray=\"6 6\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M200 240 V156 H248 V72 H344 V30 H440\"/><circle cx=\"248\" cy=\"114\" r=\"7\"/></g><text x=\"190\" y=\"50\" class=\"hand sm\" text-anchor=\"end\">5 dari 5</text><text x=\"190\" y=\"244\" class=\"hand sm\" text-anchor=\"end\">0</text><text x=\"320\" y=\"268\" class=\"hand\" text-anchor=\"middle\">suara lain yang disahut →</text><text x=\"260\" y=\"102\" class=\"hand sm acc-t\">garis di 0,70</text><text x=\"450\" y=\"60\" class=\"hand sm\">AUC 0,80</text><text x=\"450\" y=\"200\" class=\"hand sm\">menebak asal: 0,50</text></svg>",
+     "ket": "Mulai dari garis tertinggi. Setiap panggilan membuat kurvanya naik satu langkah, setiap suara lain membuatnya ke kanan satu langkah."
+    }
+   ],
+   "rumus": [
+    [
+     "Dua ukuran untuk satu garis",
+     "\\[ \\text{TPR} = \\frac{\\text{panggilan yang disahut}}{\\text{semua panggilan}} = \\frac{3}{5} = 60\\% \\qquad \\text{FPR} = \\frac{\\text{suara lain yang disahut}}{\\text{semua suara lain}} = \\frac{1}{5} = 20\\% \\]",
+     "<p>Untuk garis di 0,70. Penyebutnya berbeda: yang pertama hanya menghitung panggilanmu, yang kedua hanya menghitung yang bukan.</p>"
+    ],
+    [
+     "Luas di bawah kurva",
+     "\\[ \\text{AUC} = P(s_{\\text{panggilan}} > s_{\\text{lain}}) = \\frac{5 + 5 + 4 + 4 + 2}{25} = \\frac{20}{25} = 0{,}80 \\]",
+     "<p>Dua panggilan teratas mengalahkan kelima suara lain. Panggilan 0,74 dan 0,66 kalah hanya dari TV, jadi menang 4. Panggilan 0,35 hanya mengalahkan dua yang terbawah.</p>"
+    ],
+    [
+     "Akibatnya dalam sehari",
+     "\\[ \\text{sahutan yang benar} = \\frac{20 \\times 0{,}813}{20 \\times 0{,}813 + 5000 \\times 0{,}0062} = \\frac{16{,}3}{16{,}3 + 31} = 34\\% \\]",
+     "<p>TPR 81,3% dan FPR 0,62% terdengar hebat. Tetapi suara lain 250 kali lebih banyak daripada panggilan, sehingga kesalahan kecil itu tetap lebih banyak daripada sahutan yang benar.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Skornya berupa satu angka.",
+     "Semua kerumitan suara diringkas menjadi satu nilai kemiripan."
+    ],
+    [
+     "5.000 potongan suara sehari.",
+     "Angka karangan. Rumah yang TV-nya selalu menyala punya lebih banyak."
+    ],
+    [
+     "AUC tidak tahu rugi mana yang lebih berat.",
+     "Dua model dengan AUC sama bisa berbeda di bagian kurva yang kamu pakai."
+    ],
+    [
+     "Suaranya tidak berubah.",
+     "Logat, batuk, dan kipas angin menggeser skor."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur garisnya sendiri",
+   "lead": "Bukit kiri adalah suara lain, bukit kanan panggilanmu. Bagian yang berwarna di kanan garis adalah yang disahut. Titik oranye menunjukkan tempatmu di kurva.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"420\" aria-label=\"Sebaran skor dan kurva ROC\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Batas skor untuk menyahut <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"0\" max=\"50\" value=\"25\" step=\"1\"></label><label>Kepintaran model <output id=\"mO\"></output><input type=\"range\" id=\"m\" min=\"5\" max=\"50\" value=\"34\" step=\"1\"></label><label>Suara lain sehari <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"500\" max=\"20000\" value=\"5000\" step=\"500\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Turunkan batasnya dari 2,5 ke 1,5.",
+     "Asisten jadi lebih peka. Apa bayarannya?",
+     "<p>Panggilan yang disahut naik dari 82% menjadi 97%, dan salah menyahut naik dari 31 menjadi 334 kali sehari.</p>\n<p><b>Artinya:</b> lima belas poin terakhir sangat mahal, karena garisnya mulai masuk ke bukit yang besar.</p>"
+    ],
+    [
+     "Naikkan batasnya ke 3,5.",
+     "Sepi, tetapi berguna?",
+     "<p>Salah menyahut tinggal sekitar sekali sehari, tetapi lebih dari separuh panggilanmu diabaikan.</p>\n<p><b>Artinya:</b> inilah asisten yang diam saat tanganmu penuh sabun.</p>"
+    ],
+    [
+     "Kembalikan ke 2,5, lalu turunkan kepintaran modelnya ke 2,0. Setelah itu naikkan ke 4,5.",
+     "Apa yang berubah pada kurvanya?",
+     "<p>Pada 2,0 kurvanya mendekati diagonal, AUC 0,921, dan hanya 31% panggilan disahut. Pada 4,5 AUC-nya 0,999 dan 98% disahut, dengan salah sahut yang sama banyak.</p>\n<p><b>Artinya:</b> menggeser garis memindahkan titik di sepanjang kurva. Memperbaiki model memindahkan kurvanya.</p>"
+    ],
+    [
+     "Kembalikan ke 3,4, lalu naikkan suara lain menjadi 20.000 per hari.",
+     "Asistennya sama. Apakah rasanya sama?",
+     "<p>Salah menyahutnya menjadi 124 kali, dan hanya 12% sahutan yang memang diminta.</p>\n<p><b>Artinya:</b> alat yang sama terasa bagus di kamar sepi dan menyebalkan di ruang tamu dengan TV menyala.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke ruang tamu dan sinetron tadi. Teriakan tokohnya kebetulan berada di atas garis, dan panggilanmu dengan tangan bersabun di bawahnya. Pembuatnya memilih letak garis itu untuk jutaan rumah sekaligus, bukan untuk ruang tamumu.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Keputusan lahir dari skor dan garis",
+     "Garisnya dipilih manusia."
+    ],
+    [
+     "Satu garis, dua macam salah",
+     "Mengurangi yang satu menambah yang lain."
+    ],
+    [
+     "ROC menilai semua garis",
+     "AUC adalah peluang panggilan mengungguli suara lain."
+    ],
+    [
+     "Hitung akibatnya dalam sehari",
+     "Persen kecil dari jumlah besar tetap banyak."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🩺 Tes kesehatan",
+     "Menentukan mulai angka berapa disebut positif."
+    ],
+    [
+     "💳 Deteksi penipuan",
+     "Memilih transaksi mana yang ditahan."
+    ],
+    [
+     "🛂 Pemindai bandara",
+     "Alarm terlalu peka membuat antrean panjang."
+    ],
+    [
+     "📧 Penyaring spam",
+     "Email penting jangan sampai ikut terbuang."
+    ],
+    [
+     "🌋 Peringatan dini",
+     "Terlalu sering salah membuat warga tidak percaya."
+    ],
+    [
+     "👮 Pengenalan wajah",
+     "Batasnya menentukan siapa yang salah tangkap."
+    ]
+   ],
+   "lakukan_judul": "Saat asistennya terlalu cerewet",
+   "lakukan": [
+    "Cari setelan kepekaan kata pemanggil. Itulah garis batas yang bisa kamu geser.",
+    "Jauhkan perangkat dari TV dan pengeras suara.",
+    "Buka riwayat suara di akunmu, dan hapus rekaman dari panggilan yang tidak kamu buat.",
+    "Matikan mikrofon dengan tombol fisiknya saat membicarakan hal pribadi."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Buat <span class=\"hl\">kurva ROC</span> asisten suara dengan Python",
+  "sub": "Kita beri garis pada sepuluh suara, mengulanginya untuk ratusan ribu suara, lalu menghitung berapa kali asistennya salah menyahut dalam sehari.",
+  "rencana": "Skor panggilan dan suara lain kita buat sendiri, jadi TPR dan FPR bisa dihitung untuk garis mana pun.",
+  "sederhana": "Asisten sungguhan mendapat skornya dari jaringan saraf yang mendengarkan suara, bukan dari undian.",
+  "alat": [
+   [
+    "numpy",
+    "skor dan hitungannya"
+   ],
+   [
+    "matplotlib",
+    "sebaran dan kurva"
+   ]
+  ],
+  "data": "20.000 skor panggilan dan 400.000 skor suara lain, semuanya simulasi.",
+  "data_singkat": "skor simulasi untuk 420.000 suara",
+  "ringkas": "Nilai sepuluh suara, hitung AUC, terjemahkan ke hitungan per hari, lalu tambah pemeriksaan kedua.",
+  "alur": [
+   "10 suara",
+   "AUC",
+   "per hari",
+   "dua tahap"
+  ],
+  "asumsi": [
+   [
+    "Skornya berbentuk lonceng.",
+    "Rata-rata panggilan 3,4 simpangan baku di atas suara lain."
+   ],
+   [
+    "20 panggilan dan 5.000 suara lain sehari.",
+    "Angka karangan."
+   ],
+   [
+    "Pemeriksaan kedua lebih teliti.",
+    "Tetapi sebagian kesalahannya sama dengan pemeriksaan pertama."
+   ],
+   [
+    "Semua suara setara.",
+    "Salah menyahut tengah malam dan siang dihitung sama."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Pasang garis pada sepuluh suara",
+    "isi": "<p>Setiap batas dibandingkan dengan skor, terpisah untuk panggilan dan suara lain.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dari batas 0,85 ke 0,30, yang disahut naik dari 40% menjadi 100%, dan yang salah naik dari 0% menjadi 60%. AUC-nya 0,80.</p>",
+    "keluaran": "batas | panggilan yang disahut | suara lain yang ikut disahut\n 0.85 | 2 dari 5 =  40%        | 0 dari 5 = 0%\n 0.70 | 3 dari 5 =  60%        | 1 dari 5 = 20%\n 0.50 | 4 dari 5 =  80%        | 2 dari 5 = 40%\n 0.30 | 5 dari 5 = 100%        | 3 dari 5 = 60%\nAUC = 20 dari 25 pasangan = 0.80"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung AUC untuk banyak suara",
+    "isi": "<p>Seratus ribu pasangan diundi, lalu dihitung berapa kali panggilan mendapat skor lebih tinggi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 0,992. Hampir sempurna sebagai pembeda, dan tetap akan salah setiap hari.</p>",
+    "keluaran": "AUC = 0.992: panggilan asli hampir selalu mendapat skor lebih tinggi"
+   },
+   {
+    "tag": "s",
+    "judul": "Terjemahkan ke satu hari",
+    "isi": "<p>FPR dikalikan 5.000 suara, TPR dikalikan 20 panggilan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pada batas 2,5 ada 31 salah sahut dan hanya 34% sahutan yang benar. Pada batas 3,5 tinggal 1,3 salah sahut, tetapi 54% panggilan diabaikan.</p>",
+    "keluaran": "batas | panggilan disahut | salah tanggap | salah menyahut per hari | sahutan yang benar\n  1.5 |             97.1% |         6.69% |                   334.4 | 5%\n  2.0 |             91.8% |         2.24% |                   112.1 | 14%\n  2.5 |             81.3% |         0.62% |                    30.9 | 34%\n  3.0 |             65.4% |         0.13% |                     6.5 | 67%\n  3.5 |             46.0% |         0.03% |                     1.3 | 88%"
+   },
+   {
+    "tag": "ml",
+    "judul": "Tambah pemeriksaan kedua",
+    "isi": "<p>Batas pertama dilonggarkan supaya panggilan tidak lolos. Yang lolos diperiksa lagi dengan batas 2,7.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Panggilan yang disahut naik dari 65,4% menjadi 85,0%, dan salah sahut justru turun dari 6,5 menjadi 4,9 kali sehari.</p>",
+    "keluaran": "Cara                        | disahut | salah menyahut per hari\nsatu tahap, batas 3         |   65.4% | 6.5\ndua tahap, batas 2 lalu 2,7 |   85.0% | 4.9"
+   }
+  ],
+  "hasil": "<p>Kiri sebaran skor, kanan kurva ROC.</p>\n<ul><li><b>Kiri</b>: kedua bukit hampir terpisah, tetapi ekor bukit abu-abu melewati garis oranye. Karena suaranya banyak sekali, ekor tipis itu sudah cukup untuk mengganggu.</li><li><b>Kanan</b>: kurvanya menempel di pojok kiri atas. Tiga titik oranye adalah tiga pilihan garis pada asisten yang sama.</li><li>Tidak ada titik yang \"benar\". Yang ada hanya titik yang cocok dengan kebutuhanmu.</li></ul>",
+  "file": "statville_88_asisten.py",
+  "keluaran_penuh": "batas | panggilan yang disahut | suara lain yang ikut disahut\n 0.85 | 2 dari 5 =  40%        | 0 dari 5 = 0%\n 0.70 | 3 dari 5 =  60%        | 1 dari 5 = 20%\n 0.50 | 4 dari 5 =  80%        | 2 dari 5 = 40%\n 0.30 | 5 dari 5 = 100%        | 3 dari 5 = 60%\nAUC = 20 dari 25 pasangan = 0.80\n\nAUC = 0.992: panggilan asli hampir selalu mendapat skor lebih tinggi\n\nbatas | panggilan disahut | salah tanggap | salah menyahut per hari | sahutan yang benar\n  1.5 |             97.1% |         6.69% |                   334.4 | 5%\n  2.0 |             91.8% |         2.24% |                   112.1 | 14%\n  2.5 |             81.3% |         0.62% |                    30.9 | 34%\n  3.0 |             65.4% |         0.13% |                     6.5 | 67%\n  3.5 |             46.0% |         0.03% |                     1.3 | 88%\n\nCara                        | disahut | salah menyahut per hari\nsatu tahap, batas 3         |   65.4% | 6.5\ndua tahap, batas 2 lalu 2,7 |   85.0% | 4.9",
+  "waktu": "1,1",
+  "grafik": "grafik/grafik_88.png"
+ }
+}

@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 92,
+ "judul": "Tanpa penonton, apa tuan rumah masih diuntungkan?",
+ "bidang": "Ekonometrika",
+ "konsep": "Difference-in-differences",
+ "title": "Tanpa penonton, apa tuan rumah masih diuntungkan?",
+ "desc": "Saat stadion kosong di masa pandemi, apa yang hilang dari keuntungan tuan rumah? Dijelaskan dengan membandingkan dua perubahan.",
+ "sumber": "Bryson, A., dkk. (2021). Causal effects of an absent crowd on performances and refereeing decisions during Covid-19, Economics Letters. Data 20 liga di halaman ini simulasi dengan pengaruh penonton yang kita tanam sendiri.",
+ "kerja": {
+  "hook": {
+   "h1": "Stadion kosong. <span class=\"hl\">Wasitnya jadi lain?</span>",
+   "cerita": "<p>Tahun 2020. Pertandingan jalan terus, tetapi kursinya kosong. Dari televisi terdengar pelatih berteriak dan bola ditendang, hal yang biasanya tenggelam oleh nyanyian suporter.</p>\n<p>Biasanya tim tamu disoraki setiap kali menyentuh lawan, dan kartu kuningnya sering lebih banyak. Sekarang tidak ada yang menyoraki. Apakah tuan rumah kehilangan keuntungannya? Dan bagaimana kita tahu itu karena penontonnya, bukan karena hal lain yang juga berubah tahun itu?</p>",
+   "hero_svg": "<g class=\"ink\"><path style=\"fill:none\" d=\"M30 300 Q280 60 530 300 M90 300 Q280 130 470 300 M30 300 H530\"/></g><g class=\"ink thin\"><path d=\"M150 300 H410 V340 H150 Z M280 300 V340\"/><circle cx=\"280\" cy=\"320\" r=\"12\"/><path style=\"fill:none\" d=\"M130 220 h10 M160 196 h10 M200 172 h10 M250 160 h10 M300 160 h10 M350 172 h10 M390 196 h10 M420 220 h10 M110 246 h10 M440 246 h10\"/></g><g class=\"acc\"><rect x=\"262\" y=\"60\" width=\"28\" height=\"40\" rx=\"3\" transform=\"rotate(10 276 80)\"/></g><text x=\"280\" y=\"264\" class=\"hand\" text-anchor=\"middle\">(sepi)</text><text x=\"306\" y=\"70\" class=\"hand acc-t\">masih buat tim tamu?</text><text x=\"280\" y=\"376\" class=\"hand\" text-anchor=\"middle\">\"MAN ON!\" kedengeran</text>",
+   "hero_alt": "Sketsa: stadion dengan kursi kosong, lapangan kecil di tengah, dan kartu kuning di atasnya",
+   "stats": [
+    [
+     "6.481 laga",
+     "Dari 23 liga di 17 negara, 1.498 di antaranya tanpa penonton, dipakai untuk memeriksa pertanyaan ini.",
+     "Bryson dkk., 2021"
+    ],
+    [
+     "±0,2 kartu",
+     "Berkurangnya kartu kuning tim tamu per laga saat stadion tertutup. Hasil pertandingannya sendiri tidak terbukti berubah.",
+     "Bryson dkk., 2021"
+    ],
+    [
+     "−0,41 → −0,25",
+     "Pengaruh yang kelihatan sebelum dan sesudah memakai liga pembanding di simulasi.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kenapa tidak cukup membandingkan sebelum dan sesudah?",
+   "lead": "Karena pandemi mengubah banyak hal sekaligus: jadwal padat, latihan terhenti, pergantian pemain ditambah.",
+   "isi": "<h3>Pupuk baru dan musim hujan</h3>\n<p>Pak Tani memakai pupuk baru, dan panennya naik dua karung. Ia senang, sampai tetangganya yang memakai pupuk lama bercerita bahwa panennya juga naik satu karung. Tahun itu hujannya bagus.</p>\n<p>Jadi berapa jasa pupuknya? Bukan dua karung. Kenaikan satu karung akan datang juga tanpa pupuk itu. Sisanya, satu karung, baru layak disebut jasa pupuk.</p>\n<p>Untuk stadion kosong kita butuh tetangga yang sama: liga yang musimnya juga berubah, tetapi penontonnya tetap datang.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang diukur?",
+     "t1"
+    ],
+    [
+     "Bagaimana memakai liga pembanding?",
+     "t2"
+    ],
+    [
+     "Kapan perbandingannya adil?",
+     "t3"
+    ],
+    [
+     "Seberapa yakin hasilnya?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Dua kelompok liga, dua waktu",
+   "lead": "Kita pakai satu angka per laga: kartu kuning tim tamu dikurangi kartu kuning tuan rumah.",
+   "langkah": [
+    {
+     "judul": "Ukur keuntungannya",
+     "label": "Selisih kartu",
+     "isi": "<p>Kalau tamu mendapat 2 kartu dan tuan rumah 1, angkanya +1. Rata-rata sebelum pandemi di simulasi kita sekitar <b>+0,38</b>. Artinya, dalam sepuluh laga tamu mendapat kira-kira empat kartu lebih banyak.</p>\n<p>Sebelum stadion ditutup, kedua kelompok liga hampir sama: 0,38 dan 0,39.</p>",
+     "tanya": [
+      "kenapa kartu, bukan kemenangan?",
+      "Kartu diputuskan wasit di depan penonton, dan terjadi beberapa kali per laga. Kemenangan dipengaruhi jauh lebih banyak hal, sehingga pengaruh penontonnya lebih sulit terlihat."
+     ]
+    },
+    {
+     "judul": "Kurangi dua kali",
+     "label": "−0,41 dan −0,16",
+     "isi": "<p>Di 12 liga yang stadionnya kosong, angkanya turun dari 0,38 menjadi −0,02, yaitu <b>−0,41</b> (dari angka sebelum dibulatkan).</p>\n<p>Di 8 liga yang penontonnya tetap datang, angkanya <b>juga</b> turun, dari 0,39 menjadi 0,23: <b>−0,16</b>. Mungkin karena jadwal, mungkin karena arahan baru untuk wasit. Apa pun sebabnya, itu bukan stadion kosong.</p>\n<p>Yang tersisa: −0,41 dikurangi −0,16 sama dengan <b>−0,25</b>.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Syaratnya: tadinya berjalan searah",
+     "label": "Periksa masa lalu",
+     "isi": "<p>Cara ini menganggap liga berpenonton menunjukkan apa yang <b>akan</b> terjadi di liga kosong seandainya tidak ditutup. Itu masuk akal kalau sebelumnya keduanya bergerak bersama.</p>\n<p>Tiga periode sebelum penutupan: 0,44, 0,37, 0,34 dan 0,40, 0,40, 0,37. Tidak persis sejajar. Kalau kita berpura-pura penutupannya terjadi lebih awal, muncul \"pengaruh\" −0,07 yang seharusnya nol. Itu ukuran seberapa besar kebetulan bisa menipu.</p>",
+     "tanya": [
+      "berarti hasilnya tidak sah?",
+      "Masih bisa dipakai, karena −0,07 jauh lebih kecil daripada −0,25. Tetapi kalau angka palsunya hampir sebesar hasilnya, kita harus berhenti percaya."
+     ]
+    },
+    {
+     "judul": "Bukan satu angka, tetapi rentang",
+     "label": "−0,40 sampai −0,11",
+     "isi": "<p>Kalau liga yang ikut dihitung diambil ulang secara acak ribuan kali, pengaruhnya berada di antara −0,40 dan −0,11. Semuanya di bawah nol.</p>\n<p>Jadi di simulasi ini penonton memang berpengaruh, tetapi besarnya belum pasti. Penelitian sungguhan menemukan arah yang sama untuk kartu, sedangkan pengaruh pada <b>hasil</b> pertandingan tidak terbukti.</p>",
+     "tanya": null
+    }
+   ],
+   "perlu": "<p>Membandingkan sebelum dan sesudah saja mencampur penonton dengan semua perubahan tahun itu. Membandingkan dua kelompok saja mencampur dengan perbedaan bawaan liganya. Mengurangi dua kali membuang keduanya sekaligus.</p>"
+  },
+  "statistika": {
+   "h2": "Difference-in-differences",
+   "lead": "Difference-in-differences, atau selisih dari selisih, menaksir sebuah pengaruh dengan membandingkan <b>perubahan</b> di kelompok yang terkena dengan <b>perubahan</b> di kelompok yang tidak. Di kasus ini, yang terkena adalah liga dengan stadion kosong. Pupuk Pak Tani dihitung dengan cara yang persis sama.",
+   "istilah": [
+    [
+     "Liga dengan stadion kosong",
+     "kelompok perlakuan",
+     "T"
+    ],
+    [
+     "Liga yang tetap berpenonton",
+     "kelompok kontrol",
+     "K"
+    ],
+    [
+     "Perubahan masing-masing",
+     "selisih",
+     "Ȳ<sub>sesudah</sub> − Ȳ<sub>sebelum</sub>"
+    ],
+    [
+     "Selisih dari kedua perubahan",
+     "difference-in-differences",
+     "δ"
+    ],
+    [
+     "Yang akan terjadi tanpa penutupan",
+     "kontrafaktual",
+     "–"
+    ],
+    [
+     "Tadinya berjalan searah",
+     "tren sejajar",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Garis putus-putus yang tidak pernah terjadi",
+     "html": "<svg viewBox=\"0 0 640 270\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M90 30 V220 H600\"/><path style=\"fill:none\" d=\"M340 30 V220\" stroke-dasharray=\"3 6\"/><path style=\"fill:none\" d=\"M130 60 L560 92\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M130 66 L560 190\"/><path style=\"fill:none\" d=\"M130 66 L560 98\" stroke-dasharray=\"7 6\"/><path style=\"fill:none\" d=\"M574 100 V188 M568 108 l6 -8 l6 8 M568 180 l6 8 l6 -8\"/></g><text x=\"350\" y=\"60\" class=\"hand sm\">tetap berpenonton: −0,16</text><text x=\"120\" y=\"176\" class=\"hand acc-t\">stadion kosong: −0,41</text><text x=\"586\" y=\"150\" class=\"hand acc-t\">−0,25</text><text x=\"130\" y=\"246\" class=\"hand sm\" text-anchor=\"middle\">sebelum</text><text x=\"560\" y=\"246\" class=\"hand sm\" text-anchor=\"middle\">sesudah</text></svg>",
+     "ket": "Garis putus-putus biru adalah dugaan: liga kosong seandainya ikut berubah seperti liga pembanding. Jarak dari sana ke kenyataan adalah pengaruh penonton."
+    }
+   ],
+   "rumus": [
+    [
+     "Perubahan di setiap kelompok",
+     "\\[ \\Delta_T = \\bar{Y}_{T,\\text{sesudah}} - \\bar{Y}_{T,\\text{sebelum}} = -0{,}41 \\qquad \\Delta_K = 0{,}23 - 0{,}39 = -0{,}16 \\]",
+     "<p>Y bergaris atas adalah rata-rata selisih kartu. Dari angka yang sudah dibulatkan kamu mungkin mendapat −0,40. Komputer menyimpan angka di belakang koma yang lebih panjang.</p>"
+    ],
+    [
+     "Selisih dari selisih",
+     "\\[ \\delta = \\Delta_T - \\Delta_K = -0{,}41 - (-0{,}16) = -0{,}25 \\]",
+     "<p>Artinya, tanpa penonton keuntungan kartu tuan rumah berkurang seperempat kartu per laga, atau satu kartu setiap empat laga.</p>"
+    ],
+    [
+     "Rentang dari pengacakan liga",
+     "\\[ \\delta^{*}_1, \\delta^{*}_2, \\dots, \\delta^{*}_{5000} \\;\\Rightarrow\\; \\text{95\\% di tengah: } [-0{,}40;\\; -0{,}11] \\]",
+     "<p>Setiap ulangan mengambil liga secara acak, boleh terambil lagi, lalu menghitung δ. Yang diacak liganya, bukan laganya, karena laga dalam satu liga dipimpin wasit dengan aturan yang sama.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Tren sejajar.",
+     "Tanpa penutupan, kedua kelompok akan berubah sama besar. Ini tidak bisa dibuktikan, hanya bisa dibuat masuk akal."
+    ],
+    [
+     "Liga pembanding tidak ikut terkena.",
+     "Kalau penontonnya juga dibatasi, pengaruhnya kelihatan lebih kecil."
+    ],
+    [
+     "Tidak ada kejadian lain yang hanya menimpa satu kelompok.",
+     "Misalnya aturan wasit baru di liga yang kosong saja."
+    ],
+    [
+     "Angkanya simulasi.",
+     "Pengaruh sebenarnya kita tanam −0,30, dan hitungannya mendapat −0,25."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Tutup stadionnya",
+   "lead": "Biru adalah liga dengan stadion kosong, abu-abu liga pembanding. Garis putus-putus menunjukkan dugaan seandainya stadion tidak ditutup.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"390\" aria-label=\"Dua kelompok liga sebelum dan sesudah stadion kosong\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Pengaruh penonton hilang <output id=\"eO\"></output><input type=\"range\" id=\"e\" min=\"-80\" max=\"40\" value=\"-30\" step=\"5\"></label><label>Tren umum semua liga <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"-10\" max=\"10\" value=\"-3\" step=\"1\"></label><label>Beda tren kelompok kosong <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"-10\" max=\"10\" value=\"0\" step=\"1\"></label><label>Laga per liga tiap periode <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"20\" max=\"400\" value=\"150\" step=\"10\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Ulangi musimnya</button></div></div></div>",
+   "coba": [
+    [
+     "Lihat angka awalnya.",
+     "Mana yang lebih dekat dengan pengaruh sebenarnya, −0,30?",
+     "<p>Selisih dari selisih, −0,28. Perubahan sebelum-sesudah saja −0,38.</p>\n<p><b>Artinya:</b> sepersepuluh kartu dari perubahan itu akan terjadi juga dengan penonton.</p>"
+    ],
+    [
+     "Perbesar perubahan yang dialami semua liga menjadi −0,10 per periode.",
+     "Apakah hasilnya ikut berubah?",
+     "<p>Sebelum-sesudah menjadi −0,59, tetapi selisih dari selisih tetap −0,28.</p>\n<p><b>Artinya:</b> apa pun yang dialami kedua kelompok sama besar akan terhapus dengan sendirinya.</p>"
+    ],
+    [
+     "Kembalikan, lalu beri tren sendiri −0,05 pada liga yang kosong.",
+     "Masih bisa dipercaya?",
+     "<p>Hasilnya menjadi −0,43, terlalu besar.</p>\n<p><b>Artinya:</b> kalau sejak awal kedua kelompok sudah saling menjauh, cara ini menganggap selisihnya sebagai pengaruh penonton. Karena itu masa sebelum penutupan harus diperiksa.</p>"
+    ],
+    [
+     "Kembalikan, lalu atur pengaruh penontonnya menjadi 0.",
+     "Apa kata sebelum-sesudah?",
+     "<p>Masih turun 0,08. Selisih dari selisihnya +0,02, hampir nol.</p>\n<p><b>Artinya:</b> tanpa pembanding, kita akan menyalahkan stadion kosong untuk sesuatu yang tidak ia lakukan.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke siaran yang sepi itu. Kartu untuk tim tamu memang berkurang, dan sebagian besar bisa dikaitkan dengan kursi kosong. Tetapi hasil pertandingannya tidak terbukti ikut berubah. Tuan rumah masih punya kasurnya sendiri, lapangan yang ia kenal, dan perjalanan yang pendek.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Sebelum-sesudah saja menipu",
+     "Banyak hal berubah di waktu yang sama."
+    ],
+    [
+     "Cari tetangga yang tidak terkena",
+     "Perubahannya menunjukkan apa yang akan terjadi juga."
+    ],
+    [
+     "Kurangi dua kali",
+     "Yang sama di kedua kelompok akan terhapus."
+    ],
+    [
+     "Periksa masa lalunya",
+     "Kedua kelompok harus tadinya berjalan searah."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "💰 Upah minimum",
+     "Membandingkan daerah yang naik dan tetangganya."
+    ],
+    [
+     "🚭 Larangan merokok",
+     "Melihat kunjungan rumah sakit di dua kota."
+    ],
+    [
+     "🏫 Program sekolah",
+     "Sekolah yang ikut dan yang belum."
+    ],
+    [
+     "🚌 Jalur bus baru",
+     "Harga rumah di dekat dan di luar jalur."
+    ],
+    [
+     "📱 Fitur aplikasi",
+     "Dirilis di satu kota lebih dulu."
+    ],
+    [
+     "🌳 Aturan lingkungan",
+     "Kualitas udara di kedua sisi perbatasan."
+    ]
+   ],
+   "lakukan_judul": "Saat mendengar \"sejak ada X, Y berubah\"",
+   "lakukan": [
+    "Tanyakan apa lagi yang berubah di waktu yang sama.",
+    "Cari kelompok serupa yang tidak mengalami X. Apakah Y-nya juga berubah?",
+    "Lihat beberapa tahun sebelumnya. Mungkin Y sudah bergerak sejak dulu.",
+    "Bedakan pengaruh pada keputusan wasit dari pengaruh pada skor. Keduanya bukan hal yang sama."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Hitung <span class=\"hl\">pengaruh penonton</span> dengan Python",
+  "sub": "Kita buat 18.000 laga, menghitung selisih dari selisih, memberi rentangnya, lalu memeriksa apakah perbandingannya adil.",
+  "rencana": "Pengaruh penonton kita tanam sendiri sebesar −0,30, jadi kita tahu seberapa jauh hitungannya meleset.",
+  "sederhana": "Penelitian sungguhan memakai data laga nyata dan ikut memperhitungkan kekuatan tim serta wasit yang bertugas.",
+  "alat": [
+   [
+    "numpy",
+    "laga simulasi dan hitungannya"
+   ],
+   [
+    "matplotlib",
+    "grafik dua kelompok"
+   ]
+  ],
+  "data": "20 liga, 6 periode, 150 laga per periode. Dua belas liga ditutup mulai periode keempat.",
+  "data_singkat": "18.000 laga simulasi dari 20 liga",
+  "ringkas": "Buat laganya, kurangi dua kali, hitung rentangnya, lalu periksa trennya.",
+  "alur": [
+   "18.000 laga",
+   "dua selisih",
+   "rentang",
+   "tren sejajar"
+  ],
+  "asumsi": [
+   [
+    "Pengaruh penonton −0,30 kartu.",
+    "Ditanam, dan tidak dipakai saat menaksir."
+   ],
+   [
+    "Semua liga berubah bersama.",
+    "Selisih kartunya menyusut perlahan."
+   ],
+   [
+    "Yang dibuat langsung rata-rata per periode.",
+    "Rata-rata 150 laga, dengan goyangan sebesar yang wajar untuk jumlah itu."
+   ],
+   [
+    "Liga punya watak sendiri.",
+    "Ada yang sejak awal lebih ramah kepada tamu."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Buat 18.000 laga",
+    "isi": "<p>Setiap angka di tabel <code>D</code> adalah rata-rata selisih kartu dari 150 laga: watak liganya, tren umum, pengaruh penonton, lalu kebetulan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dua belas liga masuk kelompok kosong, delapan tetap berpenonton.</p>",
+    "keluaran": "18000 laga simulasi | pengaruh penonton yang ditanam: -0,30 kartu"
+   },
+   {
+    "tag": "s",
+    "judul": "Kurangi dua kali",
+    "isi": "<p>Empat rata-rata cukup: dua kelompok, dua masa.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Liga kosong −0,41, liga berpenonton −0,16, dan selisihnya −0,25.</p>",
+    "keluaran": "Selisih kartu          | sebelum | sesudah | berubah\nstadion jadi kosong    |    0.38 |   -0.02 | -0.41\nstadion tetap ramai    |    0.39 |    0.23 | -0.16\nSelisih dari selisih   : (-0.41) - (-0.16) = -0.25"
+   },
+   {
+    "tag": "s",
+    "judul": "Hitung rentangnya",
+    "isi": "<p>Liga diambil ulang secara acak 5.000 kali.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 95% hasilnya berada di antara −0,40 dan −0,11. Kalau seluruh musim diulang 1.000 kali, sebelum-sesudah rata-rata −0,39, sedangkan selisih dari selisih tepat −0,30.</p>",
+    "keluaran": "Rentang 95%: -0.40 sampai -0.11\nDiulang 1.000 musim: sebelum-sesudah saja -0.39 | selisih dari selisih -0.30"
+   },
+   {
+    "tag": "s",
+    "judul": "Periksa trennya",
+    "isi": "<p>Rata-rata per periode dicetak, lalu dicoba penutupan pura-pura sebelum waktunya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pengaruh palsunya −0,07. Tidak nol, tetapi jauh lebih kecil daripada −0,25.</p>",
+    "keluaran": "Periode                  |      1      2      3      4      5      6\nstadion jadi kosong      |   0.44   0.37   0.34   0.02  -0.04  -0.06\nstadion tetap ramai      |   0.40   0.40   0.37   0.23   0.23   0.22\nUji palsu (periode 1 ke 3, belum ada yang kosong): -0.07, seharusnya dekat 0"
+   }
+  ],
+  "hasil": "<p>Setiap titik adalah rata-rata satu periode.</p>\n<ul><li><b>Sebelum garis tegak</b>, kedua garis turun perlahan dan berdekatan. Itulah alasan kita berani membandingkannya.</li><li><b>Sesudahnya</b>, garis biru jatuh dan garis abu-abu hanya turun sedikit.</li><li><b>Garis putus-putus</b> adalah liga kosong seandainya ikut turun seperti pembandingnya. Jarak vertikalnya adalah yang kita cari.</li></ul>",
+  "file": "statville_92_tuanrumah.py",
+  "keluaran_penuh": "18000 laga simulasi | pengaruh penonton yang ditanam: -0,30 kartu\n\nSelisih kartu          | sebelum | sesudah | berubah\nstadion jadi kosong    |    0.38 |   -0.02 | -0.41\nstadion tetap ramai    |    0.39 |    0.23 | -0.16\nSelisih dari selisih   : (-0.41) - (-0.16) = -0.25\n\nRentang 95%: -0.40 sampai -0.11\nDiulang 1.000 musim: sebelum-sesudah saja -0.39 | selisih dari selisih -0.30\n\nPeriode                  |      1      2      3      4      5      6\nstadion jadi kosong      |   0.44   0.37   0.34   0.02  -0.04  -0.06\nstadion tetap ramai      |   0.40   0.40   0.37   0.23   0.23   0.22\nUji palsu (periode 1 ke 3, belum ada yang kosong): -0.07, seharusnya dekat 0",
+  "waktu": "1,0",
+  "grafik": "grafik/grafik_92.png"
+ }
+}

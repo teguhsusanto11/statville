@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 84,
+ "judul": "War tiket konser: kenapa antreannya nggak maju-maju?",
+ "bidang": "Riset operasi",
+ "konsep": "Teori antrean: tingkat kesibukan dan hukum Little",
+ "title": "War tiket konser: kenapa antreannya nggak maju-maju?",
+ "desc": "Kenapa antrean online bisa puluhan menit lalu tiketnya habis? Dijelaskan dengan teori antrean, tingkat kesibukan, dan hukum Little.",
+ "sumber": "Ticketmaster (2022). Taylor Swift | The Eras Tour onsale explained. Little, J. D. C. (1961). A proof for the queuing formula L = λW, Operations Research. Konser, pembeli, dan server di halaman ini simulasi, bukan penyelenggara tertentu.",
+ "kerja": {
+  "hook": {
+   "h1": "Nomor antreanmu <span class=\"hl\">84.213.</span> Jangan tutup halaman ini.",
+   "cerita": "<p>Pukul 10.00 tepat kamu menekan tombol beli. Kuota penuh, Wi-Fi kencang, tiga tab terbuka. Yang muncul gambar orang berjalan dan tulisan \"Kamu di urutan 84.213\".</p>\n<p>Sepuluh menit, orangnya masih berjalan. Dua puluh menit. Lalu: tiket habis. Apa yang sebenarnya terjadi di balik gambar itu?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"60\" y=\"50\" width=\"200\" height=\"310\" rx=\"22\"/></g><g class=\"ink thin\"><circle cx=\"130\" cy=\"150\" r=\"13\"/><path style=\"fill:none\" d=\"M130 163 v40 M130 203 l-16 30 M130 203 l18 28 M130 176 l-18 14 M130 176 l20 8\"/><path style=\"fill:none\" d=\"M90 260 h140\"/></g><g class=\"acc\"><path d=\"M90 260 h38\" style=\"stroke-width:9\"/></g><text x=\"160\" y=\"104\" class=\"hand\" text-anchor=\"middle\">Kamu di urutan</text><text x=\"160\" y=\"312\" class=\"hand acc-t\" text-anchor=\"middle\" style=\"font-size:36px\">84.213</text><g class=\"ink thin\"><circle cx=\"310\" cy=\"190\" r=\"10\"/><circle cx=\"345\" cy=\"190\" r=\"10\"/><circle cx=\"380\" cy=\"190\" r=\"10\"/><circle cx=\"415\" cy=\"190\" r=\"10\"/><circle cx=\"450\" cy=\"190\" r=\"10\"/><path style=\"fill:none\" d=\"M310 200 v34 M345 200 v34 M380 200 v34 M415 200 v34 M450 200 v34\"/><rect x=\"480\" y=\"140\" width=\"60\" height=\"96\"/></g><text x=\"510\" y=\"194\" class=\"hand\" text-anchor=\"middle\">loket</text><text x=\"410\" y=\"290\" class=\"hand\" text-anchor=\"middle\">satu pintu, 100.000 orang</text>",
+   "hero_alt": "Sketsa: layar HP dengan nomor antrean 84.213 dan barisan orang di depan satu loket",
+   "stats": [
+    [
+     "3,5 juta",
+     "Penggemar yang mendaftar untuk prapenjualan tur Taylor Swift di Amerika Serikat, November 2022.",
+     "Ticketmaster, 2022"
+    ],
+    [
+     "3,5 miliar",
+     "Permintaan yang masuk ke sistemnya hari itu, empat kali rekor sebelumnya.",
+     "Ticketmaster, 2022"
+    ],
+    [
+     "Nomor 15.739",
+     "Orang terakhir yang kebagian di simulasi kita, dari 100.000 orang untuk 40.000 tiket.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kenapa menunggunya lama, dan kenapa sudah menunggu pun tidak dapat?",
+   "lead": "Dua hal yang berbeda: kecepatan pintu menentukan lamanya, banyaknya tiket menentukan nasibnya.",
+   "isi": "<h3>Satu kasir minimarket</h3>\n<p>Minimarket dekat rumahmu punya satu kasir yang melayani sepuluh orang per menit. Kalau yang datang lima orang per menit, kamu hampir tidak pernah mengantre. Kalau yang datang sembilan, masih di bawah kemampuannya, tetapi kamu sering menunggu. Kalau yang datang sebelas, barisannya memanjang tanpa akhir.</p>\n<p>Anehnya, menunggu sudah terasa jauh sebelum kasirnya kewalahan. Orang tidak datang dengan jarak yang rapi. Kadang tiga orang sekaligus, kadang sepi. Waktu sepi tidak bisa ditabung untuk waktu ramai.</p>\n<p>War tiket adalah minimarket yang didatangi seratus ribu orang pada detik yang sama.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa antre padahal kasirnya cukup?",
+     "t1"
+    ],
+    [
+     "Kenapa macetnya mendadak?",
+     "t2"
+    ],
+    [
+     "Apa yang terjadi saat war?",
+     "t3"
+    ],
+    [
+     "Apakah server lebih cepat menolong?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Dari kasir ke war tiket",
+   "lead": "Kita mulai dari hari biasa, karena rumus antrean paling mudah dilihat di sana.",
+   "langkah": [
+    {
+     "judul": "Datangnya bergerombol",
+     "label": "Hari biasa",
+     "isi": "<p>Kasir sanggup sepuluh orang per menit, yang datang rata-rata lima. Seharusnya tidak pernah antre. Tetapi pada menit tertentu yang datang delapan, dan menit berikutnya dua.</p>\n<p>Yang delapan itu menumpuk sebentar. Selama kasirnya masih punya banyak waktu luang, tumpukannya cepat habis.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Makin penuh makin tidak bisa bernapas",
+     "label": "Kesibukan",
+     "isi": "<p>Naikkan pendatang dari 5 menjadi 9 per menit. Lama di dalam sistem naik dari 12 detik menjadi 1 menit. Naikkan lagi menjadi 9,9. Tambahannya tidak sampai satu orang per menit, tetapi lamanya menjadi <b>10 menit</b>.</p>\n<p>Setiap tumpukan butuh waktu luang untuk dihabiskan. Kasir yang sibuk 99% hampir tidak punya waktu luang.</p>",
+     "tanya": [
+      "kenapa tidak dibuat saja kasirnya sibuk 100%?",
+      "Karena tidak ada lagi waktu untuk mengejar ketinggalan. Satu gerombolan saja akan meninggalkan antrean yang tidak pernah habis."
+     ]
+    },
+    {
+     "judul": "Hari war",
+     "label": "Semua datang bersamaan",
+     "isi": "<p>Seratus ribu orang masuk pada detik yang sama. Server menyelesaikan 1.500 pembeli per menit. Kalau semua ditunggu, butuh 67 menit.</p>\n<p>Tetapi tiketnya hanya 40.000, dan setiap orang membeli rata-rata 2,55 lembar. Jadi hanya sekitar <b>15.700 orang</b> pertama yang kebagian. Tiketnya habis di menit ke-10.</p>\n<p>Nomor 40.000 baru dipanggil di menit ke-27. Tujuh belas menit sebelumnya, tiketnya sudah tidak ada.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Server lebih cepat hanya mempercepat kabar buruk",
+     "label": "Yang mengubah nasib",
+     "isi": "<p>Gandakan kecepatan server. Tiket habis di menit ke-5, dan yang kebagian tetap 16%. Antreannya lebih singkat, peluangnya sama.</p>\n<p>Yang menaikkan peluang adalah jumlah tiket dan cara membaginya. Batas dua tiket per orang menaikkannya menjadi 22%. Menambah satu hari konser menjadi 31%.</p>",
+     "tanya": [
+      "kalau begitu buat apa ruang antre?",
+      "Supaya servernya tidak tumbang. Tanpa pintu yang membatasi, seratus ribu orang menekan tombol bersamaan dan tidak ada satu pun yang bisa menyelesaikan pembayaran."
+     ]
+    }
+   ],
+   "perlu": "<p>Perasaan kita menilai antrean dari panjangnya. Teori antrean memisahkan tiga hal yang sering tercampur: seberapa cepat orang datang, seberapa cepat dilayani, dan apakah barangnya cukup.</p>"
+  },
+  "statistika": {
+   "h2": "Teori antrean",
+   "lead": "Teori antrean adalah cabang peluang yang mempelajari orang yang datang secara acak ke tempat pelayanan yang kemampuannya terbatas. Kasir minimarket dan server tiket termasuk di dalamnya. Kita beri simbol pada kasir tadi dulu, baru kembali ke nomor 84.213.",
+   "istilah": [
+    [
+     "Yang datang per menit",
+     "laju kedatangan",
+     "λ"
+    ],
+    [
+     "Yang sanggup dilayani per menit",
+     "laju pelayanan",
+     "μ"
+    ],
+    [
+     "Seberapa sibuk kasirnya",
+     "utilisasi",
+     "ρ = λ / μ"
+    ],
+    [
+     "Lama dari datang sampai selesai",
+     "waktu dalam sistem",
+     "W"
+    ],
+    [
+     "Banyak orang di dalam",
+     "panjang sistem",
+     "L"
+    ],
+    [
+     "Datang acak, satu pelayan",
+     "antrean M/M/1",
+     "–"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Lamanya melonjak di ujung kanan",
+     "html": "<svg viewBox=\"0 0 640 260\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M70 215 H600 M70 215 V30\"/><path style=\"fill:none\" d=\"M335 215 v6 M494 215 v6 M547 215 v6\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M70 213 C 300 210 440 204 494 194 C 540 184 570 150 590 40\"/><circle cx=\"335\" cy=\"209\" r=\"6\"/><circle cx=\"547\" cy=\"172\" r=\"6\"/></g><text x=\"335\" y=\"240\" class=\"hand sm\" text-anchor=\"middle\">50%</text><text x=\"494\" y=\"240\" class=\"hand sm\" text-anchor=\"middle\">80%</text><text x=\"550\" y=\"240\" class=\"hand sm\" text-anchor=\"middle\">90%</text><text x=\"335\" y=\"192\" class=\"hand sm\" text-anchor=\"middle\">12 detik</text><text x=\"500\" y=\"156\" class=\"hand sm acc-t\" text-anchor=\"middle\">1 menit</text><text x=\"560\" y=\"40\" class=\"hand acc-t\" text-anchor=\"end\">10 menit di 99%</text><text x=\"86\" y=\"44\" class=\"hand sm\">lama menunggu</text></svg>",
+     "ket": "Sumbu mendatar adalah kesibukan kasir. Dari 0 sampai 80% hampir tidak terasa. Setelah itu setiap persen sangat mahal."
+    }
+   ],
+   "rumus": [
+    [
+     "Lama di dalam sistem",
+     "\\[ W = \\frac{1}{\\mu - \\lambda} \\qquad \\frac{1}{10 - 5} = 0{,}2 \\text{ menit}, \\quad \\frac{1}{10 - 9{,}9} = 10 \\text{ menit} \\]",
+     "<p>μ − λ adalah kemampuan yang tersisa. Saat sisanya mengecil dari 5 menjadi 0,1, lamanya naik lima puluh kali. Rumus ini berlaku untuk satu pelayan dengan kedatangan dan lama layanan yang acak, dan hanya kalau λ lebih kecil dari μ.</p>"
+    ],
+    [
+     "Hukum Little",
+     "\\[ L = \\lambda W \\qquad 9 \\times 1 = 9 \\text{ orang} \\]",
+     "<p>Sembilan orang datang tiap menit dan masing-masing berada di dalam selama satu menit, jadi rata-rata ada 9 orang di dalam. Hukum ini berlaku untuk hampir semua antrean yang stabil, dari kasir sampai rumah sakit.</p>"
+    ],
+    [
+     "Giliranmu saat war",
+     "\\[ \\text{menit giliran} = \\frac{\\text{nomor}}{\\mu} = \\frac{40.000}{1.500} = 27 \\qquad \\text{yang kebagian} \\approx \\frac{40.000 \\text{ tiket}}{2{,}55} \\approx 15.700 \\]",
+     "<p>Saat war, orangnya tidak lagi datang acak. Semuanya sudah di dalam, jadi cukup pembagian. Bandingkan nomormu dengan banyak pembeli yang kebagian, dan kamu tahu nasibmu sejak menit pertama. Untuk nomor 84.213: menit ke-56, jauh setelah tiketnya habis.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Orang tidak menyerah.",
+     "Kenyataannya banyak yang menutup halaman, sehingga antrean bergerak lebih cepat dari hitungan."
+    ],
+    [
+     "Laju server tetap.",
+     "Saat beban tinggi, server sering justru melambat."
+    ],
+    [
+     "Satu orang satu nomor.",
+     "Bot dan banyak tab membuat antrean lebih panjang daripada jumlah orangnya."
+    ],
+    [
+     "Urutannya jujur.",
+     "Sebagian situs mengundi nomor bagi yang datang sebelum pintu dibuka."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Jaga loketnya sendiri",
+   "lead": "Mulai dari hari biasa, lalu pindah ke hari war. Server war di sini selalu sanggup 1.500 pembeli per menit.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"380\" aria-label=\"Panjang antrean di hari biasa atau hari war\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"jk\"><button type=\"button\" class=\"on\" data-v=\"b\">Hari biasa</button><button type=\"button\" data-v=\"w\">Hari war</button></div></div><div class=\"ctrl col\"><label>Pembeli yang datang <output id=\"dO\"></output><input type=\"range\" id=\"d\" min=\"1\" max=\"12\" value=\"5\" step=\"1\"></label><label>Yang sanggup dilayani <output id=\"lO\"></output><input type=\"range\" id=\"l\" min=\"5\" max=\"20\" value=\"10\" step=\"1\"></label><label>Orang yang ikut war <output id=\"oO\"></output><input type=\"range\" id=\"o\" min=\"10\" max=\"300\" value=\"100\" step=\"10\"></label><label>Tiket yang dijual <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"5\" max=\"100\" value=\"40\" step=\"5\"></label><label>Nomor antreanmu <output id=\"pO\"></output><input type=\"range\" id=\"p\" min=\"1000\" max=\"200000\" value=\"40000\" step=\"1000\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Di hari biasa, naikkan yang datang dari 5 ke 8, lalu ke 9 orang per menit.",
+     "Apakah lamanya naik sebanding?",
+     "<p>Tidak. Menurut rumus 12 detik menjadi 30 detik, lalu 60 detik.</p>\n<p><b>Artinya:</b> tambahan satu orang dari 8 ke 9 sama mahalnya dengan tambahan tiga orang dari 5 ke 8.</p>"
+    ],
+    [
+     "Naikkan menjadi 10, sama dengan kemampuan loket.",
+     "Apakah antreannya pas?",
+     "<p>Rumusnya menyerah. Di simulasi, isi antreannya rata-rata 17 orang dan terus berayun makin tinggi.</p>\n<p><b>Artinya:</b> pas-pasan tidak cukup. Naikkan kemampuannya menjadi 12, dan lamanya kembali ke 30 detik.</p>"
+    ],
+    [
+     "Pindah ke Hari war dan lihat nomor 40.000. Lalu ubah nomormu menjadi 10.000.",
+     "Berapa beda nasibnya?",
+     "<p>Nomor 40.000 dipanggil di menit ke-27 dan tiketnya sudah habis. Nomor 10.000 dipanggil di menit ke-7 dan masih kebagian.</p>\n<p><b>Artinya:</b> nasibmu ditentukan saat nomornya dibagi, bukan oleh kesabaranmu menunggu.</p>"
+    ],
+    [
+     "Naikkan orang yang ikut war menjadi 300 ribu, lalu kembalikan ke 100 ribu dan naikkan tiketnya menjadi 80 ribu.",
+     "Mana yang lebih menentukan?",
+     "<p>Dengan 300 ribu orang peluangnya tinggal 5%. Dengan 80 ribu tiket peluangnya 31%.</p>\n<p><b>Artinya:</b> yang bekerja adalah perbandingan tiket dan orang. Kecepatan internetmu hanya mengubah nomor.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke layar dengan orang yang terus berjalan itu. Antreannya sebenarnya maju, 1.500 orang setiap menit. Yang tidak ditulis di layar: tiketnya habis di menit ke-10, dan nomormu baru sampai di menit ke-56.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Sibuk 80% dan 99% sangat berbeda",
+     "Lama menunggu melonjak di dekat batas kemampuan."
+    ],
+    [
+     "Banyak orang = laju × lama",
+     "Hukum Little berlaku hampir di mana saja."
+    ],
+    [
+     "Saat war, cukup pembagian",
+     "Nomormu dibagi laju server."
+    ],
+    [
+     "Server cepat tidak menambah tiket",
+     "Yang menambah peluang adalah stok dan batas pembelian."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏥 IGD",
+     "Menentukan jumlah dokter jaga supaya tidak penuh 100%."
+    ],
+    [
+     "🚦 Jalan tol",
+     "Macet muncul mendadak saat hampir penuh."
+    ],
+    [
+     "📞 Pusat panggilan",
+     "Menghitung jumlah petugas per jam."
+    ],
+    [
+     "☁️ Server awan",
+     "Ditambah otomatis sebelum sibuk 80%."
+    ],
+    [
+     "🏦 Bank",
+     "Satu barisan untuk banyak loket lebih adil."
+    ],
+    [
+     "📦 Gudang",
+     "Barang menumpuk di mesin yang paling sibuk."
+    ]
+   ],
+   "lakukan_judul": "Sebelum war berikutnya",
+   "lakukan": [
+    "Masuk sebelum pintu dibuka kalau situsnya menyediakan ruang tunggu. Yang datang sebelum itu sering diundi.",
+    "Bagi nomormu dengan laju yang terlihat di layar, dan putuskan apakah perlu terus menunggu.",
+    "Siapkan akun, data, dan pembayaran. Waktu yang terbuang di formulir juga membatalkan pesanan.",
+    "Kalau gagal, tunggu penjualan berikutnya atau pengembalian resmi. Hindari calo dan tautan dari komentar."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Simulasikan <span class=\"hl\">war tiket</span> dengan Python",
+  "sub": "Kita hitung lama antre di hari biasa, memeriksanya dengan ratusan ribu pembeli, lalu membuka penjualan untuk seratus ribu orang sekaligus.",
+  "rencana": "Dua bagian pertama memeriksa rumus antrean. Dua bagian berikutnya menunjukkan kapan rumus itu tidak lagi cocok dan harus diganti.",
+  "sederhana": "Sistem tiket sungguhan juga memegang tiket selama pembayaran dan mengembalikannya kalau batal.",
+  "alat": [
+   [
+    "numpy",
+    "kedatangan acak dan pembelian"
+   ],
+   [
+    "matplotlib",
+    "dua grafik antrean"
+   ]
+  ],
+  "data": "400.000 pembeli di hari biasa dan 100.000 orang di hari war, semuanya simulasi.",
+  "data_singkat": "pembeli simulasi di hari biasa dan hari war",
+  "ringkas": "Hitung rumusnya, periksa dengan simulasi, jalankan hari war, lalu coba empat perubahan.",
+  "alur": [
+   "rumus",
+   "periksa",
+   "hari war",
+   "ubah aturan"
+  ],
+  "asumsi": [
+   [
+    "Datang dan dilayani secara acak.",
+    "Di hari biasa, jarak antarorang mengikuti sebaran eksponensial."
+   ],
+   [
+    "Server menyelesaikan 1.500 pembeli per menit.",
+    "Angka karangan."
+   ],
+   [
+    "Pembelian 1 sampai 4 tiket.",
+    "Paling sering 2, karena orang jarang menonton sendirian."
+   ],
+   [
+    "Tidak ada yang menyerah.",
+    "Semua menunggu sampai dipanggil."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Hitung hari biasa",
+    "isi": "<p>Lamanya 1 / (10 − λ), dan banyak orang di dalam dihitung dengan hukum Little.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dari 9 ke 9,9 pembeli per menit, lamanya naik dari 1 menit menjadi 10 menit.</p>",
+    "keluaran": "Datang per menit | kesibukan | lama di sistem (menit) | orang di dalam\n               5 |       50% |                    0.2 | 1\n               8 |       80% |                    0.5 | 4\n               9 |       90% |                    1.0 | 9\n             9.5 |       95% |                    2.0 | 19\n             9.9 |       99% |                   10.0 | 99"
+   },
+   {
+    "tag": "s",
+    "judul": "Periksa dengan simulasi",
+    "isi": "<p>Seseorang mulai dilayani kalau ia sudah datang <b>dan</b> orang di depannya sudah selesai. <code>np.maximum.accumulate</code> menghitungnya untuk semua orang sekaligus.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Simulasi memberi 0,20, 0,49, dan 1,00 menit, sangat dekat dengan rumusnya.</p>",
+    "keluaran": "Kesibukan | rumus | simulasi\n      50% |  0.20 | 0.20\n      80% |  0.50 | 0.49\n      90% |  1.00 | 1.00"
+   },
+   {
+    "tag": "s",
+    "judul": "Buka penjualan",
+    "isi": "<p><code>np.cumsum(beli)</code> menjumlahkan tiket yang sudah diambil. Orang pertama yang membuatnya negatif adalah batasnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tiket habis setelah 15.739 pembeli, di menit ke-10. Nomor 15.000 kebagian tipis, nomor 40.000 tidak.</p>",
+    "keluaran": "Rata-rata 2.55 tiket per pembeli | habis setelah 15739 pembeli, menit ke-10\nnomor   5000: giliran menit ke-   3 | dapat\nnomor  15000: giliran menit ke-  10 | dapat\nnomor  40000: giliran menit ke-  27 | sudah habis\nnomor  90000: giliran menit ke-  60 | sudah habis"
+   },
+   {
+    "tag": "s",
+    "judul": "Ubah aturannya",
+    "isi": "<p>Peluang dihitung dari tiket dibagi rata-rata pembelian, lalu dibagi jumlah orang.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Server dua kali lebih cepat tetap 16%. Maksimal dua tiket 22%. Tambah satu hari konser 31%.</p>",
+    "keluaran": "Perubahan                 | peluang dapat | tiket habis di menit ke-\nsetelan awal                |         16% | 10\nserver dua kali lebih cepat |         16% | 5\nmaksimal 2 tiket per orang  |         22% | 14\ntambah satu hari konser     |         31% | 21"
+   }
+  ],
+  "hasil": "<p>Dua gambar untuk dua macam antrean.</p>\n<ul><li><b>Kiri, hari biasa</b>: garisnya hampir datar sampai kesibukan 80%, lalu naik seperti tebing.</li><li><b>Kanan, hari war</b>: garisnya turun lurus, karena semua orang sudah ada di dalam sejak awal.</li><li><b>Garis putus-putus</b> menandai saat tiket habis. Semua orang di sebelah kanannya sedang menunggu sesuatu yang sudah tidak ada.</li></ul>",
+  "file": "statville_84_antrean.py",
+  "keluaran_penuh": "Datang per menit | kesibukan | lama di sistem (menit) | orang di dalam\n               5 |       50% |                    0.2 | 1\n               8 |       80% |                    0.5 | 4\n               9 |       90% |                    1.0 | 9\n             9.5 |       95% |                    2.0 | 19\n             9.9 |       99% |                   10.0 | 99\n\nKesibukan | rumus | simulasi\n      50% |  0.20 | 0.20\n      80% |  0.50 | 0.49\n      90% |  1.00 | 1.00\n\nRata-rata 2.55 tiket per pembeli | habis setelah 15739 pembeli, menit ke-10\nnomor   5000: giliran menit ke-   3 | dapat\nnomor  15000: giliran menit ke-  10 | dapat\nnomor  40000: giliran menit ke-  27 | sudah habis\nnomor  90000: giliran menit ke-  60 | sudah habis\n\nPerubahan                 | peluang dapat | tiket habis di menit ke-\nsetelan awal                |         16% | 10\nserver dua kali lebih cepat |         16% | 5\nmaksimal 2 tiket per orang  |         22% | 14\ntambah satu hari konser     |         31% | 21",
+  "waktu": "0,8",
+  "grafik": "grafik/grafik_84.png"
+ }
+}

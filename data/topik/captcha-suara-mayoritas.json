@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 89,
+ "judul": "Kenapa kamu disuruh memilih gambar lampu merah?",
+ "bidang": "Komputasi manusia",
+ "konsep": "Suara mayoritas dan teorema juri Condorcet",
+ "title": "Kenapa kamu disuruh memilih gambar lampu merah?",
+ "desc": "Kenapa klikmu di gambar lampu merah berguna, dan bagaimana komputer tahu jawabannya benar? Dijelaskan dengan suara mayoritas.",
+ "sumber": "von Ahn, L., dkk. (2008). reCAPTCHA: Human-based character recognition via web security measures, Science. Condorcet (1785), teorema juri. Pengguna dan gambar di halaman ini simulasi. Cara kerja lengkap CAPTCHA masa kini tidak diumumkan pembuatnya.",
+ "kerja": {
+  "hook": {
+   "h1": "\"Pilih semua gambar lampu merah.\" <span class=\"hl\">Tiangnya ikut dihitung nggak?</span>",
+   "cerita": "<p>Kamu cuma mau masuk ke satu situs. Muncul sembilan kotak foto jalanan yang buram, dan perintah memilih lampu merah. Kamu klik tiga. Di kotak keempat hanya kelihatan ujung tiangnya. Klik atau tidak?</p>\n<p>Kamu ragu, menebak, dan lolos. Lalu terpikir: kalau komputer sudah tahu jawabannya, kenapa bertanya padaku? Kalau ia belum tahu, dari mana ia tahu aku benar?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"60\" y=\"50\" width=\"280\" height=\"280\" rx=\"6\"/><path style=\"fill:none\" d=\"M153 50 V330 M247 50 V330 M60 143 H340 M60 237 H340\"/></g><g class=\"ink thin\"><rect x=\"90\" y=\"66\" width=\"30\" height=\"58\" rx=\"9\"/><circle cx=\"105\" cy=\"80\" r=\"7\"/><circle cx=\"105\" cy=\"96\" r=\"7\"/><circle cx=\"105\" cy=\"112\" r=\"7\"/><rect x=\"278\" y=\"160\" width=\"30\" height=\"58\" rx=\"9\"/><circle cx=\"293\" cy=\"174\" r=\"7\"/><circle cx=\"293\" cy=\"190\" r=\"7\"/><circle cx=\"293\" cy=\"206\" r=\"7\"/><path style=\"fill:none\" d=\"M200 330 V252 M196 252 h8\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M70 70 l12 14 l24 -28 M258 162 l12 14 l24 -28\"/></g><text x=\"200\" y=\"370\" class=\"hand acc-t\" text-anchor=\"middle\">yang ini tiangnya doang…</text><g class=\"ink\"><circle cx=\"440\" cy=\"140\" r=\"26\"/><path style=\"fill:none\" d=\"M440 166 v60 M440 226 l-22 60 M440 226 l24 60 M440 186 l-40 14 M440 186 l30 -36\"/></g><text x=\"450\" y=\"98\" class=\"hand\" text-anchor=\"middle\">klik nggak ya?</text>",
+   "hero_alt": "Sketsa: sembilan kotak foto dengan dua lampu lalu lintas dicentang dan satu kotak yang hanya berisi tiang",
+   "stats": [
+    [
+     "440 juta kata",
+     "Dibaca dengan benar oleh pengguna reCAPTCHA dalam setahun, untuk mendigitalkan koran dan buku lama.",
+     "von Ahn dkk., 2008"
+    ],
+    [
+     "99,1%",
+     "Ketepatan gabungan jawaban orang. Program pembaca teks waktu itu hanya 83,5%.",
+     "von Ahn dkk., 2008"
+    ],
+    [
+     "80% → 89,6%",
+     "Dari ketepatan satu orang menjadi keputusan mayoritas tiga orang.",
+     "Hitungan StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana jawaban orang yang ragu bisa menjadi kunci jawaban?",
+   "lead": "Dengan menanyakan hal yang sama ke beberapa orang yang tidak saling mencontek.",
+   "isi": "<h3>Tanya jalan di kota orang</h3>\n<p>Kamu tersesat dan bertanya ke seorang bapak: stasiun ke mana? \"Kiri.\" Kamu belum yakin, jadi bertanya ke dua orang lagi. \"Kiri.\" \"Kanan.\" Kamu belok kiri.</p>\n<p>Kamu tidak tahu siapa di antara mereka yang hafal kota ini. Kamu hanya tahu orang lebih sering benar daripada salah, dan dua orang yang salah dengan cara yang sama lebih jarang terjadi.</p>\n<p>Versi pertama reCAPTCHA memakai gagasan ini. Kamu diminta mengetik dua kata. Satu kata sudah diketahui jawabannya, untuk memeriksa apakah kamu manusia. Kata yang lain <b>belum</b>, dan jawabanmu dikumpulkan sebagai suara. Gambar lampu merah yang kamu lihat sekarang adalah keturunannya, walaupun rincian cara kerjanya tidak diumumkan.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa tiga orang lebih baik daripada satu?",
+     "t1"
+    ],
+    [
+     "Makin banyak selalu makin baik?",
+     "t2"
+    ],
+    [
+     "Bagaimana dengan yang asal klik?",
+     "t3"
+    ],
+    [
+     "Kapan mayoritas malah salah?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Tiga orang menilai satu tiang",
+   "lead": "Setiap orang benar 8 dari 10 kali. Mereka menjawab sendiri-sendiri.",
+   "langkah": [
+    {
+     "judul": "Hitung kemungkinan mayoritas benar",
+     "label": "Tiga orang",
+     "isi": "<p>Mayoritas benar kalau ketiganya benar, atau tepat dua yang benar.</p>\n<p>Ketiganya benar: 0,8 × 0,8 × 0,8 = <b>0,512</b>. Tepat dua yang benar: 0,8 × 0,8 × 0,2 = 0,128, dan ada tiga susunan karena yang salah bisa siapa saja, jadi <b>0,384</b>.</p>\n<p>Jumlahnya <b>0,896</b>. Tidak ada satu pun dari mereka yang benar 90%, tetapi bertiga mereka hampir mencapainya.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Tambah orang, tambah yakin",
+     "label": "Lima, sembilan, dua puluh satu",
+     "isi": "<p>Dengan lima orang 94,2%. Dengan sembilan orang 98,0%. Dengan dua puluh satu orang 99,9%.</p>\n<p>Supaya mayoritas dari 21 orang salah, sebelas orang harus salah bersamaan. Kalau setiap orang hanya salah dua dari sepuluh, itu hampir tidak pernah terjadi.</p>",
+     "tanya": [
+      "kenapa tidak langsung tanya seratus orang?",
+      "Boros. Tambahan dari sembilan ke dua puluh satu hanya dua poin. Lebih baik tenaga itu dipakai untuk gambar lain."
+     ]
+    },
+    {
+     "judul": "Yang asal klik",
+     "label": "Bobot suara",
+     "isi": "<p>Sebagian orang menekan apa saja supaya cepat selesai. Di simulasi, seperempat pengguna begitu. Mayoritas lima orang tetap benar 91,1%, padahal satu orang rata-rata hanya 77,4%.</p>\n<p>Bisa diperbaiki lagi. Selipkan beberapa gambar yang jawabannya <b>sudah diketahui</b>. Yang sering salah di sana suaranya dikecilkan. Hasilnya naik menjadi 94,1%.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kalau kebanyakan orang keliru",
+     "label": "Di bawah 50%",
+     "isi": "<p>Sekarang gambarnya menipu: lampu hias toko yang mirip lampu lalu lintas. Setiap orang hanya benar 4 dari 10 kali. Mayoritas tiga orang benar 35,2%. Dua puluh satu orang <b>17,4%</b>.</p>\n<p>Makin banyak yang ditanya, makin yakin mereka pada jawaban yang salah.</p>",
+     "tanya": [
+      "berarti suara terbanyak tidak selalu benar?",
+      "Betul. Suara terbanyak memperkuat kecenderungan orang-orangnya. Kalau condong ke benar ia menolong, kalau condong ke salah ia menyesatkan."
+     ]
+    }
+   ],
+   "perlu": "<p>Satu jawaban manusia tidak cukup untuk dijadikan kunci. Dengan menghitung peluang mayoritas, kita tahu berapa orang yang perlu ditanya, siapa yang perlu didengar lebih, dan gambar mana yang tidak boleh diputuskan lewat suara terbanyak.</p>"
+  },
+  "statistika": {
+   "h2": "Teorema juri Condorcet",
+   "lead": "Pada 1785 Condorcet bertanya kapan keputusan sekelompok juri lebih baik daripada satu orang. Jawabannya: kalau setiap juri lebih sering benar daripada salah dan mereka menilai sendiri-sendiri, makin banyak juri makin tepat keputusannya. Pengguna yang mengeklik lampu merah adalah juri itu. Kita ulangi hitungan tiga orang tadi untuk berapa pun jumlahnya.",
+   "istilah": [
+    [
+     "Banyak orang yang ditanya",
+     "ukuran juri",
+     "n"
+    ],
+    [
+     "Seberapa sering satu orang benar",
+     "kemampuan",
+     "p"
+    ],
+    [
+     "Banyak susunan",
+     "kombinasi",
+     "C(n, k)"
+    ],
+    [
+     "Peluang mayoritas benar",
+     "teorema Condorcet",
+     "P<sub>n</sub>"
+    ],
+    [
+     "Gambar yang jawabannya sudah diketahui",
+     "pertanyaan emas",
+     "–"
+    ],
+    [
+     "Suara menurut ketepatan orangnya",
+     "mayoritas berbobot",
+     "w<sub>i</sub>"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Tiga orang, delapan kemungkinan",
+     "html": "<svg viewBox=\"0 0 640 220\" class=\"sk\"><g class=\"acc\"><rect x=\"40\" y=\"50\" width=\"256\" height=\"80\"/><rect x=\"296\" y=\"50\" width=\"192\" height=\"80\"/><path style=\"fill:none\" d=\"M360 50 V130 M424 50 V130\"/></g><g class=\"ink\"><rect x=\"488\" y=\"50\" width=\"52\" height=\"80\"/></g><text x=\"168\" y=\"98\" class=\"hand\" text-anchor=\"middle\">BBB 0,512</text><text x=\"328\" y=\"98\" class=\"hand sm\" text-anchor=\"middle\">BBS</text><text x=\"392\" y=\"98\" class=\"hand sm\" text-anchor=\"middle\">BSB</text><text x=\"456\" y=\"98\" class=\"hand sm\" text-anchor=\"middle\">SBB</text><text x=\"514\" y=\"98\" class=\"hand sm\" text-anchor=\"middle\">sisanya</text><text x=\"264\" y=\"166\" class=\"hand acc-t\" text-anchor=\"middle\">mayoritas benar: 0,512 + 0,384 = 0,896</text><text x=\"514\" y=\"36\" class=\"hand sm\" text-anchor=\"middle\">0,104</text><text x=\"392\" y=\"36\" class=\"hand sm\" text-anchor=\"middle\">masing-masing 0,128</text></svg>",
+     "ket": "B berarti benar dan S salah. Lebar kotak sebanding dengan peluangnya. Hanya kotak paling kanan yang membuat keputusan mayoritas salah."
+    }
+   ],
+   "rumus": [
+    [
+     "Tiga orang",
+     "\\[ P_3 = p^3 + 3\\,p^2 (1 - p) \\qquad 0{,}512 + 3 \\times 0{,}128 = 0{,}896 \\]",
+     "<p>p³ untuk ketiganya benar. Angka 3 menghitung siapa yang salah: orang pertama, kedua, atau ketiga.</p>"
+    ],
+    [
+     "Berapa pun orangnya",
+     "\\[ P_n = \\sum_{k > n/2} \\binom{n}{k} p^k (1 - p)^{n - k} \\qquad P_5 = 94{,}2\\%, \\;\\; P_{21} = 99{,}9\\% \\]",
+     "<p>Jumlahkan semua keadaan dengan yang benar lebih dari separuh. Kombinasi menghitung banyaknya susunan. n dibuat ganjil supaya tidak seri. Kalau p tepat 0,5, hasilnya selalu 0,5, berapa pun orangnya.</p>"
+    ],
+    [
+     "Bobot untuk setiap orang",
+     "\\[ w_i = \\ln\\frac{p_i}{1 - p_i} \\qquad p_i = \\frac{\\text{benar} + 1}{20 + 2}: \\;\\; \\ln\\frac{21}{1} = 3{,}0, \\quad \\ln\\frac{17}{5} = 1{,}2, \\quad \\ln\\frac{11}{11} = 0 \\]",
+     "<p>Ketepatan setiap orang ditaksir dari 20 gambar uji. Yang benar semuanya mendapat bobot 3, yang benar 16 mendapat 1,2, dan yang setengah-setengah mendapat nol, artinya tidak didengar. Tambahan 1 dan 2 mencegah pembagian dengan nol.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Orang menjawab sendiri-sendiri.",
+     "Kalau saling mencontek, sepuluh suara bisa setara dengan satu."
+    ],
+    [
+     "Gambarnya sama sulit.",
+     "Kenyataannya ada gambar yang membuat hampir semua orang keliru."
+    ],
+    [
+     "Hanya ada dua pilihan.",
+     "Banyak pilihan membutuhkan hitungan lain."
+    ],
+    [
+     "Kesalahan orang tidak searah.",
+     "Foto yang menipu membuat semua orang salah bersama."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Kumpulkan suaranya",
+   "lead": "Batang biru adalah keadaan ketika mayoritas benar. Kurva di bawah menunjukkan apa yang terjadi kalau orangnya ditambah.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"400\" aria-label=\"Peluang keputusan mayoritas benar\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Yang ditanya <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"1\" max=\"41\" value=\"3\" step=\"2\"></label><label>Kemampuan tiap orang <output id=\"pO\"></output><input type=\"range\" id=\"p\" min=\"30\" max=\"99\" value=\"80\" step=\"1\"></label><label>Yang asal klik <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"0\" max=\"90\" value=\"0\" step=\"5\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Mulai dari satu orang, lalu tiga, lalu sembilan.",
+     "Tambahan mana yang paling berharga?",
+     "<p>80%, 89,6%, lalu 98,0%. Dua orang pertama menambah hampir sepuluh poin, enam orang berikutnya delapan poin.</p>\n<p><b>Artinya:</b> kurvanya cepat naik lalu mendatar, jadi sedikit pengulangan sudah banyak menolong.</p>"
+    ],
+    [
+     "Kembali ke tiga orang, dan buat separuh pengguna asal klik.",
+     "Apakah mayoritas masih berguna?",
+     "<p>Masih, tetapi tinggal 71,8%. Setelah ditambah menjadi 21 orang, 92,3%.</p>\n<p><b>Artinya:</b> yang asal klik tidak mengarahkan ke jawaban salah, hanya menambah kebisingan. Kebisingan bisa dikalahkan dengan jumlah.</p>"
+    ],
+    [
+     "Hilangkan yang asal klik, turunkan kemampuan menjadi 40%, lalu bandingkan 3 dan 41 orang.",
+     "Apakah 41 orang memperbaiki keadaan?",
+     "<p>Memperburuk. Dari 35,2% menjadi 9,7%.</p>\n<p><b>Artinya:</b> kesalahan yang searah tidak hilang dengan menambah orang. Ia justru menguat.</p>"
+    ],
+    [
+     "Atur kemampuan tepat 50%, lalu 60%, tetap 41 orang.",
+     "Seberapa besar beda sepuluh poin?",
+     "<p>Pada 50% hasilnya 50%. Pada 60% hasilnya 90,3%.</p>\n<p><b>Artinya:</b> sedikit saja di atas setengah sudah cukup, asalkan orangnya banyak dan tidak saling mencontek.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke kotak yang hanya berisi tiang. Kamu ragu, dan pengguna lain juga ragu. Suaranya akan terbelah, dan itu sendiri sudah menjadi kabar: gambar ini tidak jelas. Komputer bisa menanyakannya ke lebih banyak orang, atau membuangnya.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Tiga penebak lebih baik daripada satu",
+     "Selama masing-masing lebih sering benar."
+    ],
+    [
+     "Garis batasnya 50%",
+     "Di bawah itu, mayoritas memperkuat kesalahan."
+    ],
+    [
+     "Suara tidak harus sama berat",
+     "Yang terbukti teliti lebih didengar."
+    ],
+    [
+     "Harus menjawab sendiri-sendiri",
+     "Contekan menghapus keuntungan jumlah."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🌲 Random forest",
+     "Banyak pohon keputusan memberi suara."
+    ],
+    [
+     "🩻 Panel dokter",
+     "Beberapa ahli membaca foto yang sama."
+    ],
+    [
+     "📚 Wikipedia",
+     "Suntingan banyak orang saling membetulkan."
+    ],
+    [
+     "🔭 Sains warga",
+     "Relawan menggolongkan foto galaksi."
+    ],
+    [
+     "🤖 Melatih AI",
+     "Contoh diberi label oleh beberapa orang."
+    ],
+    [
+     "⚖️ Juri",
+     "Berunding sendiri-sendiri dulu, baru bersama."
+    ]
+   ],
+   "lakukan_judul": "Saat mengandalkan suara orang banyak",
+   "lakukan": [
+    "Tanyakan pendapat orang sebelum mereka mendengar pendapat orang lain.",
+    "Untuk soal yang menipu, cari satu ahli, bukan seratus suara.",
+    "Kalau suaranya terbelah, anggap itu tanda soalnya tidak jelas.",
+    "Hati-hati dengan CAPTCHA palsu yang meminta menekan tombol papan ketik atau menyalin perintah. Yang asli hanya meminta memilih gambar atau mencentang."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Ubah <span class=\"hl\">klik banyak orang</span> menjadi kunci jawaban",
+  "sub": "Kita hitung mayoritas tiga orang dengan tangan, mengumpulkan klik 600 pengguna, lalu memberi bobot kepada yang teliti.",
+  "rencana": "Jawaban setiap gambar kita tentukan sendiri, jadi ketepatan mayoritasnya bisa diperiksa.",
+  "sederhana": "Sistem sungguhan juga menilai gerakan tetikus, kecepatan, dan riwayat perangkat, bukan hanya jawabannya.",
+  "alat": [
+   [
+    "numpy",
+    "pengguna dan kliknya"
+   ],
+   [
+    "matplotlib",
+    "kurva mayoritas"
+   ]
+  ],
+  "data": "3.000 gambar dan 600 pengguna simulasi. Seperempat pengguna mengeklik asal, sisanya benar 75 sampai 97%.",
+  "data_singkat": "3.000 gambar dan 600 pengguna simulasi",
+  "ringkas": "Hitung tiga orang, ubah jumlah dan kemampuannya, kumpulkan klik, lalu timbang suaranya.",
+  "alur": [
+   "tiga orang",
+   "tabel Condorcet",
+   "kumpulkan klik",
+   "beri bobot"
+  ],
+  "asumsi": [
+   [
+    "Setiap gambar dinilai lima orang.",
+    "Dipilih acak dari 600 pengguna."
+   ],
+   [
+    "Seperempat asal klik.",
+    "Peluang benarnya tepat setengah."
+   ],
+   [
+    "20 gambar uji per orang.",
+    "Jawabannya sudah diketahui."
+   ],
+   [
+    "Semua gambar sama sulit.",
+    "Tidak ada foto yang menipu."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Tiga orang dengan tangan",
+    "isi": "<p>Fungsi <code>mayoritas</code> menjumlahkan peluang dari lebih separuh sampai semuanya benar.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 0,384 ditambah 0,512 sama dengan 0,896, sama dengan hitungan di halaman cara kerjanya.</p>",
+    "keluaran": "tepat 2 benar: 3 x 0,8 x 0,8 x 0,2 = 0.384 | ketiganya benar: 0.512 | jumlah 0.896"
+   },
+   {
+    "tag": "s",
+    "judul": "Ubah jumlah dan kemampuannya",
+    "isi": "<p>Fungsi yang sama dipakai untuk lima tingkat kemampuan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Baris 50% tidak pernah bergerak. Baris 40% makin buruk, sampai 17,4% dengan 21 orang.</p>",
+    "keluaran": "Banyak orang  |      1      3      5      9     21\ntiap orang 90% |  90.0%  97.2%  99.1%  99.9% 100.0%\ntiap orang 80% |  80.0%  89.6%  94.2%  98.0%  99.9%\ntiap orang 60% |  60.0%  64.8%  68.3%  73.3%  82.6%\ntiap orang 50% |  50.0%  50.0%  50.0%  50.0%  50.0%\ntiap orang 40% |  40.0%  35.2%  31.7%  26.7%  17.4%"
+   },
+   {
+    "tag": "ml",
+    "judul": "Kumpulkan klik sungguhan",
+    "isi": "<p>Setiap gambar dibagikan ke lima pengguna acak, termasuk yang asal klik.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Satu orang benar 77,4%. Mayoritas lima orang 91,1%.</p>",
+    "keluaran": "Satu orang: 77.4% benar | mayoritas lima orang: 91.1% benar"
+   },
+   {
+    "tag": "ml",
+    "judul": "Timbang suaranya",
+    "isi": "<p><code>uji</code> menghitung berapa dari 20 gambar uji yang dijawab benar, lalu diubah menjadi bobot.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Naik menjadi 94,1%. Pada tiga perempat gambar yang suaranya kompak, 99,2% benar. Sisanya dikirim ke orang lain.</p>",
+    "keluaran": "Bobot kalau benar 20: 3.0 | benar 16: 1.2 | benar 10: 0.0\nMayoritas berbobot: 94.1% benar\nHanya yang suaranya kompak (75% gambar): 99.2% benar | sisanya ditanyakan lagi ke orang lain"
+   }
+  ],
+  "hasil": "<p>Setiap garis adalah satu tingkat kemampuan orang.</p>\n<ul><li><b>Dua garis teratas</b> cepat mencapai hampir 100%.</li><li><b>Garis 60%</b> naik pelan. Kemampuan yang pas-pasan masih bisa ditolong, tetapi butuh banyak orang.</li><li><b>Garis 50%</b> datar. Menanyai banyak orang yang menebak tidak menghasilkan apa pun.</li><li><b>Garis 40%</b> turun. Di sana menambah orang berarti menambah kesalahan.</li></ul>",
+  "file": "statville_89_captcha.py",
+  "keluaran_penuh": "tepat 2 benar: 3 x 0,8 x 0,8 x 0,2 = 0.384 | ketiganya benar: 0.512 | jumlah 0.896\n\nBanyak orang  |      1      3      5      9     21\ntiap orang 90% |  90.0%  97.2%  99.1%  99.9% 100.0%\ntiap orang 80% |  80.0%  89.6%  94.2%  98.0%  99.9%\ntiap orang 60% |  60.0%  64.8%  68.3%  73.3%  82.6%\ntiap orang 50% |  50.0%  50.0%  50.0%  50.0%  50.0%\ntiap orang 40% |  40.0%  35.2%  31.7%  26.7%  17.4%\n\nSatu orang: 77.4% benar | mayoritas lima orang: 91.1% benar\nBobot kalau benar 20: 3.0 | benar 16: 1.2 | benar 10: 0.0\nMayoritas berbobot: 94.1% benar\nHanya yang suaranya kompak (75% gambar): 99.2% benar | sisanya ditanyakan lagi ke orang lain",
+  "waktu": "1,0",
+  "grafik": "grafik/grafik_89.png"
+ }
+}

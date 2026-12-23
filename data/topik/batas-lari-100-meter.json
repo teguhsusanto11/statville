@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 96,
+ "judul": "Seberapa cepat manusia bisa lari 100 meter?",
+ "bidang": "Biomekanika",
+ "konsep": "Teori nilai ekstrem",
+ "title": "Seberapa cepat manusia bisa lari 100 meter?",
+ "desc": "Rekor 100 meter terus turun. Apakah ada dasarnya? Dijelaskan dengan ilmu tentang kejadian paling ekstrem.",
+ "sumber": "Accurate estimates of ultimate 100-meter records (2025), arXiv 2502.04085. Catatan rekor dunia World Athletics: Usain Bolt 9,58 detik (Berlin, 2009). Pelari di halaman ini simulasi dengan batas yang kita tanam sendiri.",
+ "kerja": {
+  "hook": {
+   "h1": "9,58 detik. <span class=\"hl\">Bisa lebih cepat lagi?</span>",
+   "cerita": "<p>Ambil napas, hitung sampai sembilan setengah. Dalam waktu itu Usain Bolt sudah berlari dari satu ujung lapangan bola ke ujung lainnya. Rekor itu dibuat tahun 2009, dan sampai sekarang belum ada yang memecahkannya.</p>\n<p>Dulu orang mengira 10 detik adalah batasnya. Lalu dilewati. Apakah suatu hari akan ada yang berlari 9 detik? Atau 8? Pasti ada batasnya, tetapi bagaimana mencari batas yang belum pernah dicapai siapa pun?</p>",
+   "hero_svg": "<g class=\"ink thin\"><path style=\"fill:none\" d=\"M20 330 H540 M20 290 H540 M470 60 V330\"/></g><g class=\"ink\"><circle cx=\"230\" cy=\"100\" r=\"24\"/><path style=\"fill:none\" d=\"M222 124 l-22 84 M200 208 l74 36 l-20 70 M200 208 l-54 44 l-56 -12 M216 146 l60 30 l36 -34 M216 146 l-58 26 l-18 -38\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M330 120 h90 M320 160 h100 M330 200 h90\"/><path style=\"fill:none\" d=\"M500 60 V330\" stroke-dasharray=\"8 8\"/></g><text x=\"470\" y=\"46\" class=\"hand\" text-anchor=\"end\">rekor 9,58</text><text x=\"516\" y=\"46\" class=\"hand acc-t\" text-anchor=\"middle\">batas?</text><text x=\"280\" y=\"374\" class=\"hand\" text-anchor=\"middle\">di mana garis terakhirnya?</text>",
+   "hero_alt": "Sketsa: pelari melewati garis rekor, dengan garis putus-putus batas yang belum diketahui di depannya",
+   "stats": [
+    [
+     "9,58 detik",
+     "Rekor dunia 100 meter putra, Usain Bolt, Berlin 2009.",
+     "World Athletics"
+    ],
+    [
+     "9,56 detik",
+     "Taksiran batas putra dari catatan 5.618 pelari. Untuk putri 10,34 detik, dari 2.528 pelari.",
+     "arXiv 2502.04085, 2025"
+    ],
+    [
+     "9,31 sampai 9,66",
+     "Rentang taksiran batas di simulasi kita, padahal batas yang ditanam 9,52.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana menaksir sesuatu yang belum pernah terjadi?",
+   "lead": "Dengan memperhatikan orang-orang yang paling mendekati, bukan rata-ratanya.",
+   "isi": "<h3>Bekas air di dinding</h3>\n<p>Kampungmu sering banjir. Kamu ingin tahu setinggi apa air bisa naik. Menghitung rata-rata tinggi air sepanjang tahun tidak menolong, karena hampir setiap hari tingginya nol.</p>\n<p>Yang berguna adalah bekas air di dinding dari banjir-banjir terbesar. Kalau bekasnya makin ke atas makin rapat, seperti tertahan sesuatu, mungkin ada batasnya. Kalau jaraknya makin renggang, banjir berikutnya bisa jauh lebih tinggi.</p>\n<p>Rekor lari juga meninggalkan bekas: catatan waktu para pelari tercepat. Cara mereka menipis di ujung memberi petunjuk tentang letak dindingnya.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa rekor terus membaik?",
+     "t1"
+    ],
+    [
+     "Siapa yang perlu dilihat?",
+     "t2"
+    ],
+    [
+     "Bagaimana ekornya menunjukkan batas?",
+     "t3"
+    ],
+    [
+     "Seberapa yakin taksirannya?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Pelari tercepat dari sepuluh ribu orang",
+   "lead": "Di dunia simulasi kita, batasnya sudah ditentukan: 9,52 detik. Mari lihat apakah batas itu bisa ditemukan dari catatannya.",
+   "langkah": [
+    {
+     "judul": "Lebih banyak yang mencoba",
+     "label": "Rekor turun, makin pelan",
+     "isi": "<p>Dari 10 pelari elite, yang tercepat rata-rata 10,08 detik. Dari 100 pelari 9,88. Dari 1.000 pelari 9,75. Dari 10.000 pelari 9,66.</p>\n<p>Tidak ada pelari yang berubah menjadi lebih hebat. Hanya makin banyak orang yang mencoba. Dan setiap kali jumlahnya dikali sepuluh, perbaikannya mengecil: 0,20, lalu 0,13, lalu 0,09. Itulah tanda pertama bahwa ada dinding di depan.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Buang yang biasa-biasa",
+     "label": "5% tercepat",
+     "isi": "<p>Dari 5.600 pelari, kita hanya memakai 280 yang tercepat, yaitu yang di bawah 10,07 detik. Pelari yang finis 10,3 detik tidak memberi kabar apa pun tentang batas.</p>",
+     "tanya": [
+      "bukankah membuang data itu buruk?",
+      "Biasanya ya. Tetapi kalau pertanyaannya tentang ujung, data di tengah malah bisa menyesatkan. Yang dicari adalah bentuk ujungnya."
+     ]
+    },
+    {
+     "judul": "Lihat bagaimana mereka menipis",
+     "label": "231, 132, 82, 45",
+     "isi": "<p>Di atas ambang itu, 231 pelari lebih cepat 0,1 km/jam. 132 lebih cepat 0,3. 82 lebih cepat 0,5. Tinggal 45 yang lebih cepat 0,7.</p>\n<p>Kalau jumlahnya habis dengan cepat seperti ini, ekornya punya <b>ujung</b>. Kita cocokkan lengkungan yang pas, lalu lihat di mana ia menyentuh nol. Hasilnya 38,00 km/jam, setara <b>9,47 detik</b>. Yang ditanam 9,52. Meleset lima perseratus detik.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Jawaban yang goyah",
+     "label": "9,31 sampai 9,66",
+     "isi": "<p>Kalau dunia diulang dengan 500 generasi pelari yang berbeda, rekornya hampir selalu di antara 9,62 dan 9,73. Tetapi taksiran batasnya melebar dari <b>9,31 sampai 9,66</b>.</p>\n<p>Artinya, dari satu dunia saja kita bisa yakin ada batas dan kira-kira di mana, tetapi tidak sampai perseratus detik.</p>",
+     "tanya": [
+      "lalu taksiran 9,56 untuk manusia sungguhan itu?",
+      "Penelitinya memakai cara yang mirip pada catatan sungguhan, dan juga memberi rentang: bisa sampai 9,49 detik. Itu untuk manusia, sepatu, dan lintasan seperti sekarang."
+     ]
+    }
+   ],
+   "perlu": "<p>Menarik garis lurus dari rekor lama ke masa depan suatu saat menghasilkan nol detik, dan itu mustahil. Memakai rata-rata semua pelari tidak memberi tahu apa pun tentang yang tercepat. Ekornya yang harus dipelajari.</p>"
+  },
+  "statistika": {
+   "h2": "Teori nilai ekstrem",
+   "lead": "Teori nilai ekstrem mempelajari ekor sebuah sebaran: banjir terbesar, kerugian terparah, pelari tercepat. Hasil utamanya mengejutkan: di atas ambang yang cukup tinggi, hampir semua ekor bisa digambarkan dengan satu keluarga lengkungan yang sama. Kita pakai lengkungan itu pada 280 pelari tadi. Kecepatan dipakai sebagai ganti waktu, karena batas kecepatan ada di ujung atas.",
+   "istilah": [
+    [
+     "Ambang untuk disebut ekstrem",
+     "threshold",
+     "u"
+    ],
+    [
+     "Kelebihan di atas ambang",
+     "excess",
+     "x = v − u"
+    ],
+    [
+     "Lengkungan ekornya",
+     "sebaran Pareto umum",
+     "GPD(ξ, σ)"
+    ],
+    [
+     "Ada ujungnya atau tidak",
+     "parameter bentuk",
+     "ξ"
+    ],
+    [
+     "Lebar ekornya",
+     "parameter skala",
+     "σ"
+    ],
+    [
+     "Batas yang ditaksir",
+     "titik ujung",
+     "u − σ/ξ"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Tiga macam ekor",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 200 H610\"/><path style=\"fill:none\" d=\"M60 50 C 130 130 300 176 600 184\"/><path style=\"fill:none\" d=\"M60 50 C 120 150 260 196 520 199\" stroke-dasharray=\"6 5\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M60 50 C 100 130 190 196 330 200\"/><path style=\"fill:none\" d=\"M330 186 V214\"/></g><text x=\"330\" y=\"234\" class=\"hand acc-t\" text-anchor=\"middle\">ξ negatif: ada ujungnya</text><text x=\"540\" y=\"168\" class=\"hand sm\" text-anchor=\"middle\">ξ positif: ekor panjang</text><text x=\"60\" y=\"226\" class=\"hand sm\">ambang</text><text x=\"560\" y=\"226\" class=\"hand sm\" text-anchor=\"middle\">makin ekstrem →</text></svg>",
+     "ket": "Kecepatan manusia mengikuti yang biru. Kerugian bencana sering mengikuti yang positif, yang tidak punya batas jelas."
+    }
+   ],
+   "rumus": [
+    [
+     "Berapa yang masih tersisa",
+     "\\[ P(X > x) = \\left(1 + \\xi \\, \\frac{x}{\\sigma}\\right)^{-1/\\xi} \\]",
+     "<p>X adalah kelebihan kecepatan di atas ambang. Kalau ξ negatif, isi kurungnya menyusut saat x membesar dan suatu saat menjadi nol. Di titik itu tidak ada lagi pelari.</p>"
+    ],
+    [
+     "Di mana ujungnya",
+     "\\[ 1 + \\xi \\, \\frac{x}{\\sigma} = 0 \\;\\Rightarrow\\; x_{\\text{maks}} = -\\frac{\\sigma}{\\xi} \\qquad v_{\\text{batas}} = u - \\frac{\\sigma}{\\xi} = 38{,}00 \\text{ km/jam} \\]",
+     "<p>Komputer mencoba banyak nilai ξ dan σ, lalu memilih yang membuat catatan 280 pelari paling masuk akal. Hasilnya ξ = −0,20.</p>"
+    ],
+    [
+     "Ubah menjadi detik",
+     "\\[ t = \\frac{100 \\text{ m}}{v} = \\frac{360}{v \\text{ (km/jam)}} = \\frac{360}{38{,}00} = 9{,}47 \\text{ detik} \\]",
+     "<p>Angka 360 datang dari 100 meter dikali 3,6, pengubah meter per detik menjadi km per jam.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Pelarinya sejenis.",
+     "Kalau latihan, sepatu, atau lintasannya berubah besar, batasnya ikut bergeser."
+    ],
+    [
+     "Tidak ada doping.",
+     "Catatan yang curang akan menarik taksiran."
+    ],
+    [
+     "Ambangnya cukup tinggi.",
+     "Terlalu rendah ikut membawa pelari biasa, terlalu tinggi tinggal sedikit data."
+    ],
+    [
+     "Batas statistik, bukan hukum tubuh.",
+     "Angka ini berasal dari catatan, bukan dari otot dan tulang."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Cari dindingnya",
+   "lead": "Batang biru adalah pelari tercepat yang dipakai menaksir. Garis gelap adalah rekor, garis oranye taksiran batasnya, dan garis hijau batas yang ditanam, 9,52 detik.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"380\" aria-label=\"Sebaran catatan waktu dan taksiran batasnya\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Banyak pelari elite <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"20\" max=\"45\" value=\"37\" step=\"1\"></label><label>Yang dipakai menaksir, tercepat <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"1\" max=\"20\" value=\"5\" step=\"1\"></label><label>Batas yang sebenarnya <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"930\" max=\"970\" value=\"952\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Generasi pelari lain</button></div></div></div>",
+   "coba": [
+    [
+     "Tekan \"Generasi pelari lain\" beberapa kali.",
+     "Mana yang lebih goyah, rekor atau taksiran batasnya?",
+     "<p>Taksiran batasnya. Rekornya bergerak di sekitar 9,6 sampai 9,7, taksirannya bisa meloncat lebih jauh.</p>\n<p><b>Artinya:</b> menaksir dinding dari luar jangkauan data selalu lebih sulit daripada mengukur apa yang sudah terjadi.</p>"
+    ],
+    [
+     "Kurangi pelarinya menjadi 100, lalu ulangi beberapa kali.",
+     "Masih bisa dipercaya?",
+     "<p>Tidak. Taksirannya bisa 9,65, 9,28, bahkan 8,39 detik.</p>\n<p><b>Artinya:</b> lima pelari tercepat terlalu sedikit untuk menunjukkan bentuk ekor.</p>"
+    ],
+    [
+     "Naikkan pelarinya sampai sekitar 31.600.",
+     "Apakah batasnya ketemu?",
+     "<p>Mendekati: 9,51 atau 9,53.</p>\n<p><b>Artinya:</b> semakin banyak bekas air di dinding, semakin jelas letak batasnya.</p>"
+    ],
+    [
+     "Ubah bagian yang dipakai dari 5% menjadi 1%, lalu 20%.",
+     "Mana yang lebih baik?",
+     "<p>Pada 1% hasilnya mudah meloncat karena datanya sedikit. Pada 20% lebih tenang, dan di sini kebetulan tetap tepat, karena pelari simulasi kita rapi.</p>\n<p><b>Artinya:</b> memilih ambang adalah tawar-menawar. Untuk data sungguhan, ambang yang terlalu longgar biasanya menyesatkan.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke 9,58. Kalau taksiran 9,56 itu benar, Bolt berlari hanya dua perseratus detik dari dinding. Rekornya mungkin masih bisa dipecahkan, tetapi pelari yang mencapai 9 detik kemungkinan besar tidak akan pernah kita lihat, kecuali manusianya, sepatunya, atau aturannya berubah.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Rekor membaik karena yang mencoba banyak",
+     "Dan perbaikannya makin kecil."
+    ],
+    [
+     "Pelajari ekornya, bukan rata-ratanya",
+     "Hanya yang ekstrem yang memberi kabar tentang batas."
+    ],
+    [
+     "Bentuk ekor menunjukkan ada tidaknya ujung",
+     "ξ negatif berarti ada dinding."
+    ],
+    [
+     "Sertakan rentangnya",
+     "Batas selalu lebih goyah daripada rekor."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🌊 Tanggul",
+     "Setinggi apa untuk banjir seratus tahunan."
+    ],
+    [
+     "🌬️ Jembatan",
+     "Angin terkencang yang harus ditahan."
+    ],
+    [
+     "🏦 Asuransi",
+     "Kerugian terbesar yang masih mungkin."
+    ],
+    [
+     "👵 Umur manusia",
+     "Apakah ada batas usia paling tua."
+    ],
+    [
+     "🌡️ Gelombang panas",
+     "Suhu tertinggi yang harus disiapkan kota."
+    ],
+    [
+     "🖥️ Server",
+     "Lonjakan pengunjung terparah."
+    ]
+   ],
+   "lakukan_judul": "Saat mendengar kata \"rekor\"",
+   "lakukan": [
+    "Tanyakan berapa banyak yang mencoba. Rekor dari sepuluh orang dan sepuluh juta orang tidak sebanding.",
+    "Jangan meneruskan tren rekor dengan garis lurus.",
+    "Untuk bersiap menghadapi bencana, lihat kejadian terparah, bukan rata-ratanya.",
+    "Kalau seseorang menyebut batas pasti, tanyakan rentangnya."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Taksir <span class=\"hl\">batas lari 100 meter</span> dengan Python",
+  "sub": "Kita lihat rekor membaik, mengambil pelari tercepat, mencocokkan bentuk ekornya, lalu mengukur kegoyahan taksirannya.",
+  "rencana": "Batasnya kita tanam sendiri, jadi taksirannya bisa dinilai. Hal itu tidak mungkin dilakukan dengan manusia sungguhan.",
+  "sederhana": "Penelitian sungguhan memakai catatan ribuan atlet, dengan perhatian pada angin, ketinggian tempat, dan doping.",
+  "alat": [
+   [
+    "numpy",
+    "pelari simulasi dan pencocokan"
+   ],
+   [
+    "matplotlib",
+    "ekor dan sebaran taksiran"
+   ]
+  ],
+  "data": "5.600 pelari elite simulasi per generasi, dengan batas 37,8 km/jam atau 9,52 detik.",
+  "data_singkat": "5.600 pelari simulasi per generasi",
+  "ringkas": "Hitung rekor untuk berbagai jumlah pelari, ambil 5% tercepat, cocokkan ekornya, lalu ulangi 500 generasi.",
+  "alur": [
+   "rekor",
+   "5% tercepat",
+   "bentuk ekor",
+   "500 generasi"
+  ],
+  "asumsi": [
+   [
+    "Batasnya 9,52 detik.",
+    "Ditanam, tidak diberitahukan kepada penaksirnya."
+   ],
+   [
+    "Satu catatan terbaik per pelari.",
+    "Bukan semua lombanya."
+   ],
+   [
+    "Bentuk ekor −0,20.",
+    "Dipilih mirip dengan yang ditemukan pada pelari sungguhan."
+   ],
+   [
+    "Ambangnya 5% teratas.",
+    "280 pelari."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Lihat rekornya membaik",
+    "isi": "<p>Untuk setiap jumlah pelari, lombanya diulang 400 kali dan rekornya dirata-rata.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 10,08, 9,88, 9,75, 9,66. Perbaikannya makin kecil.</p>",
+    "keluaran": "Batas yang ditanam: 9.52 detik\nBanyak pelari | rekor rata-rata\n           10 | 10.08 detik\n          100 | 9.88 detik\n        1.000 | 9.75 detik\n       10.000 | 9.66 detik"
+   },
+   {
+    "tag": "s",
+    "judul": "Ambil yang tercepat",
+    "isi": "<p>Pelari diurutkan, lalu dihitung kelebihannya di atas ambang.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Ambangnya 10,07 detik. Yang tersisa menipis dari 231 menjadi 45 pelari dalam 0,6 km/jam.</p>",
+    "keluaran": "Tercepat 9.63 detik | ambang 5% teratas 10.07 detik\nlebih 0.1 km/jam dari ambang: 231 pelari\nlebih 0.3 km/jam dari ambang: 132 pelari\nlebih 0.5 km/jam dari ambang: 82 pelari\nlebih 0.7 km/jam dari ambang: 45 pelari"
+   },
+   {
+    "tag": "s",
+    "judul": "Cocokkan bentuk ekornya",
+    "isi": "<p>Fungsi <code>cocokkan</code> mencoba 400 letak ujung dan memilih yang paling masuk akal menurut datanya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Bentuknya −0,20, dan batasnya 38,00 km/jam atau 9,47 detik.</p>",
+    "keluaran": "bentuk ekor -0.20 (yang ditanam -0.20) | batas 38.00 km/jam = 9.47 detik"
+   },
+   {
+    "tag": "s",
+    "judul": "Ukur kegoyahannya",
+    "isi": "<p>Seluruh proses diulang untuk 500 generasi baru.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rekornya 9,62 sampai 9,73. Taksiran batasnya 9,31 sampai 9,66, dengan nilai tengah 9,54.</p>",
+    "keluaran": "Rekor nyata : 90% di antara 9.62 dan 9.73 detik\nTaksiran batas: tengah 9.54, 90% di antara 9.31 dan 9.66 detik"
+   }
+  ],
+  "hasil": "<p>Kiri ekor 280 pelari tercepat, kanan hasil 500 generasi.</p>\n<ul><li><b>Kiri</b>: batang abu-abu menipis ke kanan, dan lengkungan biru menyentuh nol di taksiran batasnya.</li><li><b>Kanan, abu-abu</b>: rekor setiap generasi, rapat dan selalu lebih lambat daripada batasnya.</li><li><b>Kanan, biru</b>: taksiran batasnya berpusat di dekat garis oranye, tetapi jauh lebih lebar.</li></ul>",
+  "file": "statville_96_sprint.py",
+  "keluaran_penuh": "Batas yang ditanam: 9.52 detik\nBanyak pelari | rekor rata-rata\n           10 | 10.08 detik\n          100 | 9.88 detik\n        1.000 | 9.75 detik\n       10.000 | 9.66 detik\n\nTercepat 9.63 detik | ambang 5% teratas 10.07 detik\nlebih 0.1 km/jam dari ambang: 231 pelari\nlebih 0.3 km/jam dari ambang: 132 pelari\nlebih 0.5 km/jam dari ambang: 82 pelari\nlebih 0.7 km/jam dari ambang: 45 pelari\n\nbentuk ekor -0.20 (yang ditanam -0.20) | batas 38.00 km/jam = 9.47 detik\n\nRekor nyata : 90% di antara 9.62 dan 9.73 detik\nTaksiran batas: tengah 9.54, 90% di antara 9.31 dan 9.66 detik",
+  "waktu": "2,5",
+  "grafik": "grafik/grafik_96.png"
+ }
+}

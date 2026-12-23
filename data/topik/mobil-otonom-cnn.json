@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 87,
+ "judul": "Bagaimana mobil tanpa sopir mengenali orang menyeberang?",
+ "bidang": "Visi komputer",
+ "konsep": "Jaringan saraf konvolusi (CNN)",
+ "title": "Bagaimana mobil tanpa sopir mengenali orang menyeberang?",
+ "desc": "Bagaimana kamera membedakan orang dari tiang listrik? Dijelaskan dengan filter kecil yang digeser di atas gambar dan belajar dari contoh.",
+ "sumber": "WHO (2023). Global status report on road safety 2023. LeCun, Y., dkk. (1998). Gradient-based learning applied to document recognition, Proceedings of the IEEE. Gambar orang, tiang, dan rambu di halaman ini buatan komputer berukuran 24 × 16 piksel, bukan rekaman jalan.",
+ "kerja": {
+  "hook": {
+   "h1": "Sepersekian detik untuk memutuskan: <span class=\"hl\">orang atau tiang?</span>",
+   "cerita": "<p>Hujan, malam, lampu mobil dari arah depan menyilaukan. Di pinggir jalan ada sesuatu yang tegak dan gelap. Kamu memicingkan mata, lalu kakimu menginjak rem sebelum kamu sempat berpikir. Ternyata seorang bapak dengan jas hujan.</p>\n<p>Mobil tanpa sopir harus memutuskan hal yang sama, tetapi yang ia punya hanya tabel angka terang dan gelap. Bagaimana angka-angka itu menjadi \"orang\"?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M30 330 q6 -70 74 -76 l40 -60 h120 l48 60 q66 6 70 76 z\"/><circle cx=\"116\" cy=\"332\" r=\"34\"/><circle cx=\"296\" cy=\"332\" r=\"34\"/></g><g class=\"ink thin\"><path d=\"M10 368 H550 M160 206 h90 l30 46 h-150 z\"/><path style=\"fill:none\" d=\"M384 230 L440 120 M384 250 L440 330\" stroke-dasharray=\"7 6\"/></g><g class=\"acc\"><rect x=\"440\" y=\"110\" width=\"90\" height=\"230\" stroke-dasharray=\"10 7\"/><circle cx=\"485\" cy=\"146\" r=\"18\"/><path style=\"fill:none\" d=\"M485 164 v80 M485 244 l-20 76 M485 244 l22 76 M485 186 l-28 34 M485 186 l28 30\"/></g><text x=\"485\" y=\"96\" class=\"hand acc-t\" text-anchor=\"middle\">orang? 97%</text><text x=\"210\" y=\"150\" class=\"hand\" text-anchor=\"middle\">rem!</text>",
+   "hero_alt": "Sketsa: mobil dengan kamera menyorot seorang pejalan kaki yang diberi kotak dan tulisan orang 97 persen",
+   "stats": [
+    [
+     "23%",
+     "Bagian pejalan kaki dari 1,19 juta kematian di jalan setiap tahun di dunia.",
+     "WHO, 2023"
+    ],
+    [
+     "98,3% dan 82,0%",
+     "Gambar yang ditebak benar oleh jaringan konvolusi, dan oleh cara yang menimbang piksel satu per satu.",
+     "Simulasi StatVille"
+    ],
+    [
+     "60,7%",
+     "Orang yang terlewat saat gambar yang sama dibuat gelap, karena jaringannya tidak pernah berlatih malam hari.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana mengenali bentuk yang tidak pernah sama?",
+   "lead": "Orang bisa berdiri di mana saja, tinggi atau pendek, melangkah atau diam. Tidak ada satu gambar contoh yang cukup.",
+   "isi": "<h3>Mencari Wally dengan lubang intip</h3>\n<p>Kamu mencari Wally di halaman yang penuh orang. Kamu tidak menghafal seluruh halamannya. Matamu bergeser dari pojok ke pojok, mencari satu hal kecil: garis merah putih.</p>\n<p>Kalau ketemu garis merah putih, kamu lihat sekelilingnya. Ada topi? Ada kacamata? Kalau ketiganya berdekatan, itu Wally. Tidak masalah ia ada di pojok kiri atau kanan, karena yang kamu bawa adalah <b>pola kecil</b> yang sama ke mana-mana.</p>\n<p>Jaringan konvolusi bekerja seperti itu. Ia punya beberapa lubang intip kecil. Setiap lubang mencari satu pola, digeser ke seluruh gambar, lalu temuannya digabung.</p>\n<p class=\"note\">Halaman ini menjelaskan cara kerja pengenal gambar dengan contoh yang sangat kecil. Mobil sungguhan memakai jaringan yang jauh lebih besar, beberapa kamera, dan sering kali radar atau laser.</p>",
+   "pertanyaan": [
+    [
+     "Apa yang dicari lubang intip itu?",
+     "t1"
+    ],
+    [
+     "Bagaimana temuannya digabung?",
+     "t2"
+    ],
+    [
+     "Siapa yang menentukan polanya?",
+     "t3"
+    ],
+    [
+     "Kapan ia salah?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Dari tepi tegak menjadi orang",
+   "lead": "Kita mulai dari pola paling sederhana: batas antara gelap dan terang.",
+   "langkah": [
+    {
+     "judul": "Satu lubang intip mencari tepi",
+     "label": "Filter",
+     "isi": "<p>Bayangkan tiga baris piksel: 0, 0, 9, 9, 0. Gelap, gelap, terang, terang, gelap. Lubang intipnya selebar dua piksel dan bertanya: apakah sebelah kanan lebih terang daripada sebelah kiri?</p>\n<p>Digeser dari kiri ke kanan, jawabannya 0, <b>27</b>, 0, −27. Angka 27 muncul tepat di tempat gelap berubah menjadi terang. Itulah tepi sebuah benda.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Simpan yang terkuat, lalu gabungkan",
+     "label": "Temuan per wilayah",
+     "isi": "<p>Setelah digeser, lubang intip meninggalkan peta temuan. Gambar lalu dibagi menjadi beberapa wilayah, dan dari tiap wilayah hanya temuan <b>terkuat</b> yang disimpan.</p>\n<p>Jadi catatannya berbunyi kira-kira: \"di bagian atas ada sesuatu yang bulat, di bawah ada dua garis tegak berdampingan\". Kepala di atas dan dua kaki di bawah berarti orang. Satu garis tegak dari atas sampai bawah berarti tiang.</p>",
+     "tanya": [
+      "kenapa hanya yang terkuat?",
+      "Supaya orang yang bergeser beberapa piksel tetap memberi catatan yang sama. Yang penting ada kaki di bawah, bukan di piksel ke berapa."
+     ]
+    },
+    {
+     "judul": "Polanya tidak ditulis manusia",
+     "label": "Belajar",
+     "isi": "<p>Di awal, isi semua lubang intip acak, dan tebakannya setara lempar koin. Lalu ia diberi 2.000 gambar beserta jawabannya. Setiap kali salah, isi lubangnya digeser sedikit ke arah yang mengurangi kesalahan.</p>\n<p>Setelah satu putaran benarnya baru 54%. Setelah tiga putaran <b>98,3%</b>. Tidak ada yang memberi tahu bahwa kaki itu penting. Ia menemukannya karena kaki membantunya menjawab benar.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Ia hanya tahu yang pernah dilihat",
+     "label": "Batas",
+     "isi": "<p>Gambar latihannya semua siang hari. Gambar uji yang dibuat gelap menjatuhkan nilainya dari 98,3% menjadi <b>68%</b>, dan enam dari sepuluh orang terlewat.</p>\n<p>Bagi kita orangnya masih sama. Bagi jaringan, angka-angkanya sudah berbeda dari semua yang ia pelajari.</p>",
+     "tanya": [
+      "jadi tinggal ditambah gambar malam?",
+      "Itu yang dilakukan pembuatnya, ditambah hujan, kabut, orang membawa payung, orang berkursi roda. Yang sulit adalah keadaan yang belum terpikir oleh siapa pun."
+     ]
+    }
+   ],
+   "perlu": "<p>Menulis aturan \"orang adalah...\" dengan tangan selalu gagal di kasus berikutnya. Membandingkan piksel satu per satu gagal begitu orangnya bergeser. Pola kecil yang digeser dan dipelajari dari contoh menyelesaikan keduanya.</p>"
+  },
+  "statistika": {
+   "h2": "Konvolusi",
+   "lead": "Konvolusi adalah mengalikan sebuah jendela kecil berisi angka dengan bagian gambar di bawahnya, menjumlahkannya, lalu menggeser jendelanya. Jaringan saraf konvolusi berisi banyak jendela seperti itu, dan angkanya dipelajari dari contoh. Kita mulai lagi dari tepi tegak yang menghasilkan 27.",
+   "istilah": [
+    [
+     "Lubang intip",
+     "filter (kernel)",
+     "F"
+    ],
+    [
+     "Hasil setelah digeser",
+     "peta fitur",
+     "A"
+    ],
+    [
+     "Buang yang negatif",
+     "fungsi aktivasi ReLU",
+     "maks(0, a)"
+    ],
+    [
+     "Ambil yang terkuat per wilayah",
+     "max pooling",
+     "–"
+    ],
+    [
+     "Bobot untuk setiap temuan",
+     "bobot",
+     "w"
+    ],
+    [
+     "Keyakinan akhir",
+     "peluang",
+     "p"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Dari piksel ke keyakinan",
+     "html": "<svg viewBox=\"0 0 640 230\" class=\"sk\"><g class=\"ink thin\"><rect x=\"30\" y=\"50\" width=\"90\" height=\"120\"/><rect x=\"190\" y=\"40\" width=\"70\" height=\"92\"/><rect x=\"204\" y=\"54\" width=\"70\" height=\"92\"/><rect x=\"218\" y=\"68\" width=\"70\" height=\"92\"/><rect x=\"370\" y=\"60\" width=\"26\" height=\"100\"/><path style=\"fill:none\" d=\"M370 80 h26 M370 100 h26 M370 120 h26 M370 140 h26\"/><circle cx=\"530\" cy=\"110\" r=\"34\"/><path style=\"fill:none\" d=\"M130 110 H180 M170 102 l12 8 l-12 8 M300 110 H358 M348 102 l12 8 l-12 8 M406 110 H488 M478 102 l12 8 l-12 8\"/></g><g class=\"acc\"><rect x=\"56\" y=\"76\" width=\"28\" height=\"28\"/><circle cx=\"75\" cy=\"72\" r=\"8\"/><path style=\"fill:none\" d=\"M75 80 v40 M75 120 l-10 34 M75 120 l12 34\"/></g><text x=\"75\" y=\"200\" class=\"hand sm\" text-anchor=\"middle\">gambar</text><text x=\"240\" y=\"200\" class=\"hand sm\" text-anchor=\"middle\">8 peta temuan</text><text x=\"384\" y=\"200\" class=\"hand sm\" text-anchor=\"middle\">64 temuan terkuat</text><text x=\"530\" y=\"118\" class=\"hand acc-t\" text-anchor=\"middle\">p</text><text x=\"530\" y=\"200\" class=\"hand sm\" text-anchor=\"middle\">orang?</text></svg>",
+     "ket": "Jaringan kecil di halaman ini: 8 filter, 8 wilayah, 64 temuan, lalu satu keputusan."
+    }
+   ],
+   "rumus": [
+    [
+     "Geser, kali, jumlahkan",
+     "\\[ A_{r,c} = \\sum_{i}\\sum_{j} F_{i,j}\\, X_{r+i,\\,c+j} \\qquad F = \\begin{pmatrix} -1 & 1 \\\\ -1 & 1 \\\\ -1 & 1 \\end{pmatrix}, \\;\\; 3 \\times (9 - 0) = 27 \\]",
+     "<p>Kolom kiri filter mengurangi, kolom kanan menambah. Di tempat gelap bertemu terang, setiap baris menyumbang 9, jadi totalnya 27. Di tempat yang rata, sumbangannya saling menghapus menjadi 0.</p>"
+    ],
+    [
+     "Gabungkan menjadi keyakinan",
+     "\\[ p = \\frac{1}{1 + e^{-(w_1 v_1 + w_2 v_2 + \\dots + w_{64} v_{64} + b)}} \\]",
+     "<p>v adalah 64 temuan terkuat: 8 filter di 8 wilayah. Temuan yang mendukung \"orang\" mendapat bobot positif. Fungsinya menjepit hasil di antara 0 dan 1.</p>"
+    ],
+    [
+     "Belajar dari kesalahan",
+     "\\[ F \\leftarrow F - \\eta \\, \\frac{\\partial\\, \\text{kesalahan}}{\\partial F} \\]",
+     "<p>Turunan memberi tahu ke arah mana setiap angka di filter harus digeser supaya kesalahannya berkurang. η adalah besar langkahnya. Hitungan ini dirambatkan mundur dari jawaban ke filter, karena itu disebut <i>backpropagation</i>.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Gambarnya sangat sederhana.",
+     "Hanya orang tegak, tiang, rambu, dan kotak, masing-masing 24 × 16 piksel."
+    ],
+    [
+     "Satu benda per gambar.",
+     "Di jalan, jaringan juga harus mencari letaknya."
+    ],
+    [
+     "Latihan mirip ujian.",
+     "Begitu keadaannya berbeda, nilainya jatuh."
+    ],
+    [
+     "Keyakinan 97% bukan jaminan.",
+     "Jaringan bisa sangat yakin dan tetap salah."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Geser lubang intipnya",
+   "lead": "Kiri adalah gambar dari kamera, kanan peta temuan sebuah filter. Makin biru makin cocok. Kotak oranye menandai tempat yang paling cocok.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"350\" aria-label=\"Gambar kamera dan peta temuan filter\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"jk\"><button type=\"button\" class=\"on\" data-v=\"t\">Filter tegak</button><button type=\"button\" data-v=\"d\">Filter datar</button><button type=\"button\" data-v=\"b\">Filter bidang</button></div></div><div class=\"ctrl col\"><label>Benda di depan <output id=\"oO\"></output><input type=\"range\" id=\"o\" min=\"0\" max=\"2\" value=\"0\" step=\"1\"></label><label>Posisi <output id=\"pO\"></output><input type=\"range\" id=\"p\" min=\"3\" max=\"16\" value=\"9\" step=\"1\"></label><label>Terangnya benda <output id=\"cO\"></output><input type=\"range\" id=\"c\" min=\"10\" max=\"100\" value=\"90\" step=\"5\"></label><label>Bintik kamera <output id=\"gO\"></output><input type=\"range\" id=\"g\" min=\"0\" max=\"50\" value=\"5\" step=\"5\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>",
+   "coba": [
+    [
+     "Dengan Filter tegak, geser posisi orang dari 9 ke 4.",
+     "Apakah filternya harus dilatih ulang?",
+     "<p>Tidak. Kotak oranyenya ikut pindah dari kolom 10 ke kolom 5, dan nilainya tetap tinggi.</p>\n<p><b>Artinya:</b> filter yang sama dipakai di semua tempat. Karena itu orang di pinggir gambar tetap ditemukan.</p>"
+    ],
+    [
+     "Ganti bendanya menjadi tiang.",
+     "Bisakah filter tegak membedakannya dari orang?",
+     "<p>Belum. Nilai tertingginya hampir sama, sekitar 6. Bedanya, pada orang ada dua garis berdampingan di bawah, pada tiang satu garis dari atas ke bawah.</p>\n<p><b>Artinya:</b> satu filter tidak cukup. Keputusan datang dari susunan beberapa temuan.</p>"
+    ],
+    [
+     "Pilih kotak, lalu ganti ke Filter bidang.",
+     "Mana yang lebih cocok untuk benda lebar?",
+     "<p>Filter tegak hanya mencapai 3,6 dari 8. Filter bidang mencapai 14,4 dari 16, dan cocok di banyak tempat.</p>\n<p><b>Artinya:</b> jaringan butuh beberapa jenis lubang intip.</p>"
+    ],
+    [
+     "Kembali ke orang dan Filter tegak. Turunkan terangnya menjadi 20%, lalu naikkan bintik kamera menjadi 30%.",
+     "Masih ketemu?",
+     "<p>Nilainya jatuh menjadi 1,4 saat gelap. Setelah ditambah bintik, kotak oranyenya bisa menempel pada bintik acak.</p>\n<p><b>Artinya:</b> inilah malam hari. Karena itu mobil juga memakai radar dan laser, yang tidak bergantung pada cahaya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke bapak dengan jas hujan. Kamu mengerem karena pernah melihat ribuan orang dalam ribuan keadaan. Jaringan belajar dengan cara yang mirip, dan ia hanya sebaik keadaan yang pernah diperlihatkan kepadanya.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Filter mencari pola kecil",
+     "Digeser ke seluruh gambar, jadi posisi tidak masalah."
+    ],
+    [
+     "Temuan digabung menjadi bentuk",
+     "Kepala di atas, dua kaki di bawah."
+    ],
+    [
+     "Polanya dipelajari",
+     "Dari ribuan contoh yang sudah diberi jawaban."
+    ],
+    [
+     "Di luar latihan, ia rapuh",
+     "Gambar gelap menurunkan 98% menjadi 68%."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🩻 Foto rontgen",
+     "Menandai bagian yang perlu dilihat dokter."
+    ],
+    [
+     "📱 Kamera HP",
+     "Mengenali wajah untuk mengatur fokus."
+    ],
+    [
+     "🌾 Pertanian",
+     "Menemukan daun yang berpenyakit."
+    ],
+    [
+     "🏭 Pabrik",
+     "Memisahkan barang cacat di ban berjalan."
+    ],
+    [
+     "🦜 Konservasi",
+     "Menghitung satwa dari kamera jebak."
+    ],
+    [
+     "✍️ Tulisan tangan",
+     "Membaca angka di formulir."
+    ]
+   ],
+   "lakukan_judul": "Saat berada di dekat mobil berbantuan AI",
+   "lakukan": [
+    "Tetap menyeberang seolah mobilnya tidak melihatmu. Kontak mata dengan pengemudi masih lebih aman.",
+    "Malam hari, pakai baju terang atau pantulan cahaya. Itu membantu manusia dan kamera.",
+    "Kalau kamu yang menyetir dengan fitur bantuan, tanganmu tetap di kemudi. Fitur itu membantu, bukan menggantikan.",
+    "Saat membaca klaim ketepatan 99%, tanyakan diuji di cuaca dan jam berapa."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Latih <span class=\"hl\">pengenal orang</span> dari nol dengan Python",
+  "sub": "Kita geser satu filter, membuat ribuan gambar jalan yang mungil, lalu melatih jaringan konvolusi tanpa pustaka AI.",
+  "rencana": "Semua hitungan maju dan mundurnya ditulis dengan <code>numpy</code>, sehingga kelihatan bahwa isinya hanya perkalian, penjumlahan, dan pembetulan.",
+  "sederhana": "Di pekerjaan sungguhan orang memakai PyTorch atau TensorFlow, jutaan gambar, dan jaringan yang ribuan kali lebih besar.",
+  "alat": [
+   [
+    "numpy",
+    "gambar, filter, dan latihannya"
+   ],
+   [
+    "matplotlib",
+    "gambar dan isi filter"
+   ]
+  ],
+  "data": "3.000 gambar buatan 24 × 16 piksel: orang dengan berbagai langkah, tiang, rambu, dan kotak, ditambah bintik kamera.",
+  "data_singkat": "3.000 gambar buatan",
+  "ringkas": "Geser satu filter, buat gambarnya, latih 8 filter, lalu uji di tiga keadaan.",
+  "alur": [
+   "satu filter",
+   "gambar jalan",
+   "latih 12 putaran",
+   "uji gelap"
+  ],
+  "asumsi": [
+   [
+    "Separuh gambar berisi orang.",
+    "Di jalan sungguhan orang jauh lebih jarang."
+   ],
+   [
+    "Tidak ada orang yang tertutup benda.",
+    "Padahal inilah yang sering terjadi."
+   ],
+   [
+    "Latihan hanya gambar terang.",
+    "Sengaja, supaya kegagalannya kelihatan."
+   ],
+   [
+    "8 filter berukuran 5 × 5.",
+    "Cukup untuk bentuk sesederhana ini."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "ml",
+    "judul": "Geser satu filter",
+    "isi": "<p>Filter <code>tegak</code> mengurangkan kolom kiri dari kolom kanan, di empat posisi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Hasilnya 0, 27, 0, −27. Tepi kiri benda memberi 27, tepi kanannya −27.</p>",
+    "keluaran": "hasil filter tepi tegak: [0, 27, 0, -27]"
+   },
+   {
+    "tag": "ml",
+    "judul": "Buat gambar jalan",
+    "isi": "<p>Orang disusun dari kepala, badan, dan dua kaki dengan jarak yang diundi. Tiang, rambu, dan kotak menjadi pengecohnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 2.000 gambar untuk latihan dan 1.000 gambar baru untuk ujian.</p>",
+    "keluaran": "latihan 2000 gambar, uji 1000 gambar, orang 50%"
+   },
+   {
+    "tag": "ml",
+    "judul": "Latih jaringannya",
+    "isi": "<p><code>petak</code> memotong semua jendela 5 × 5 sekaligus. Fungsi <code>maju</code> menghitung tebakan, lalu baris-baris di bawahnya merambatkan kesalahan kembali ke filter.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dari 54% setelah putaran pertama menjadi 98,3% setelah putaran ketiga dan 99,7% di putaran ke-12.</p>",
+    "keluaran": "putaran | benar di gambar latihan\n      1 | 54.0%\n      3 | 98.3%\n      6 | 99.1%\n     12 | 99.7%"
+   },
+   {
+    "tag": "ml",
+    "judul": "Uji di tiga keadaan",
+    "isi": "<p>Pembandingnya menimbang setiap piksel langsung, tanpa filter.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pada gambar baru 98,3% lawan 82,0%. Saat orangnya di pinggir 93,2% lawan 68,4%. Saat gelap, jaringan konvolusi pun jatuh ke 68,0% dan melewatkan 60,7% orang.</p>",
+    "keluaran": "Ujian                | konvolusi | menimbang piksel\ngambar baru          |     98.3% | 82.0%   (orang terlewat 2.8%)\norangnya di pinggir  |     93.2% | 68.4%   (orang terlewat 12.1%)\nmalam (redup 65%)    |     68.0% | 61.1%   (orang terlewat 60.7%)"
+   }
+  ],
+  "hasil": "<p>Baris atas gambar uji dengan keyakinannya, baris bawah isi kedelapan filter setelah belajar.</p>\n<ul><li><b>Empat gambar kiri</b> adalah orang, dan jaringannya hampir selalu yakin.</li><li><b>Empat gambar kanan</b> tiang, rambu, dan kotak, dengan keyakinan mendekati 0%.</li><li><b>Filter</b> biru menambah dan merah mengurangi, atau sebaliknya. Beberapa mirip pencari tepi, padahal tidak ada yang menyuruhnya.</li></ul>",
+  "file": "statville_87_kamera.py",
+  "keluaran_penuh": "hasil filter tepi tegak: [0, 27, 0, -27]\n\nlatihan 2000 gambar, uji 1000 gambar, orang 50%\n\nputaran | benar di gambar latihan\n      1 | 54.0%\n      3 | 98.3%\n      6 | 99.1%\n     12 | 99.7%\n\nUjian                | konvolusi | menimbang piksel\ngambar baru          |     98.3% | 82.0%   (orang terlewat 2.8%)\norangnya di pinggir  |     93.2% | 68.4%   (orang terlewat 12.1%)\nmalam (redup 65%)    |     68.0% | 61.1%   (orang terlewat 60.7%)",
+  "waktu": "3,3",
+  "grafik": "grafik/grafik_87.png"
+ }
+}

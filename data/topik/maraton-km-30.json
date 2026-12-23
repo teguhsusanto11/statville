@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 97,
+ "judul": "Kenapa banyak pelari maraton tumbang di km 30?",
+ "bidang": "Fisiologi olahraga",
+ "konsep": "Regresi titik patah",
+ "title": "Kenapa banyak pelari maraton tumbang di km 30?",
+ "desc": "Kenapa pelari yang tadinya segar tiba-tiba melambat setelah km 30? Dijelaskan dengan garis yang boleh patah.",
+ "sumber": "Smyth, B. (2021). How recreational marathon runners hit the wall: A large-scale data analysis of late-race pacing collapse in the marathon, PLOS ONE. Catatan pelari di halaman ini simulasi. Bukan panduan latihan atau saran medis.",
+ "kerja": {
+  "hook": {
+   "h1": "Km 29 masih senyum. <span class=\"hl\">Km 31 jalan kaki.</span>",
+   "cerita": "<p>Temanmu ikut maraton pertamanya. Di km 10 ia melambai ke kamera. Di km 25 masih mengobrol. Di km 32 kamu menemukannya duduk di trotoar, memegang pisang, memandang aspal.</p>\n<p>\"Kakiku habis,\" katanya. Padahal sejam sebelumnya ia masih kencang. Pelari menyebutnya <i>hit the wall</i>, menabrak tembok. Benarkah ada tembok di sekitar km 30, atau itu hanya cerita sesama pelari?</p>",
+   "hero_svg": "<g class=\"ink\"><path style=\"fill:none\" d=\"M20 320 H540\"/><circle cx=\"110\" cy=\"130\" r=\"20\"/><path style=\"fill:none\" d=\"M106 150 l-10 70 M96 220 l50 26 l-14 60 M96 220 l-40 40 l-30 -8 M104 170 l44 18 l26 -22 M104 170 l-40 16 l-10 -28\"/></g><g class=\"acc\"><path d=\"M300 110 H380 V320 H300 Z M300 152 H380 M300 194 H380 M300 236 H380 M300 278 H380 M340 110 V152 M320 152 V194 M360 152 V194 M340 194 V236 M320 236 V278 M360 236 V278 M340 278 V320\"/></g><g class=\"ink\"><circle cx=\"460\" cy=\"230\" r=\"20\"/><path style=\"fill:none\" d=\"M458 250 l-8 50 h50 M500 300 v20 M456 266 l34 14 l10 -10\"/></g><text x=\"340\" y=\"94\" class=\"hand acc-t\" text-anchor=\"middle\">km 30</text><text x=\"110\" y=\"92\" class=\"hand\" text-anchor=\"middle\">gampang!</text><text x=\"470\" y=\"194\" class=\"hand\" text-anchor=\"middle\">pisang…</text>",
+   "hero_alt": "Sketsa: pelari yang segar menuju tembok bertuliskan km 30, dan pelari yang terduduk sesudahnya",
+   "stats": [
+    [
+     "28% dan 17%",
+     "Pelari putra dan putri yang pernah menabrak tembok, dari jutaan catatan lomba.",
+     "Smyth, 2021"
+    ],
+    [
+     "± km 29,5",
+     "Rata-rata tempat perlambatannya mulai, dan berlanjut sekitar 10,7 km.",
+     "Smyth, 2021"
+    ],
+    [
+     "26% → 84%",
+     "Peluang menabrak tembok saat start sesuai kemampuan, dan saat start 6% terlalu cepat.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana menemukan tembok di dalam catatan waktu?",
+   "lead": "Kalau pelari hanya capek pelan-pelan, kecepatannya turun seperti garis lurus. Kalau ada tembok, garisnya patah.",
+   "isi": "<h3>Motor yang kehabisan bensin</h3>\n<p>Motormu berjalan lancar dari Bandung. Jarum bensin turun, tetapi kecepatannya tetap. Di km 95 mesinnya batuk, dan setelah itu kamu mendorong.</p>\n<p>Kalau seseorang menggambar kecepatan rata-ratamu dengan satu garis lurus, kelihatannya kamu melambat sedikit demi sedikit sejak awal. Padahal tidak. Kamu baik-baik saja, <b>lalu</b> tidak.</p>\n<p>Tubuh pelari menyimpan bahan bakar cepat bernama glikogen, dan persediaannya terbatas. Setelah menipis, tubuh lebih banyak memakai lemak, yang tenaganya datang lebih lambat. Tembok pelari kemungkinan besar adalah saat itu, walaupun kaki yang rusak dan kepala yang lelah juga ikut.</p>",
+   "pertanyaan": [
+    [
+     "Seperti apa catatannya?",
+     "t1"
+    ],
+    [
+     "Kenapa satu garis tidak cukup?",
+     "t2"
+    ],
+    [
+     "Bagaimana mencari tempat patahnya?",
+     "t3"
+    ],
+    [
+     "Kenapa start terlalu cepat mahal?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Catatan jam tangan temanmu",
+   "lead": "Jamnya mencatat waktu untuk setiap kilometer. Makin besar angkanya, makin lambat larinya.",
+   "langkah": [
+    {
+     "judul": "Lihat per enam kilometer",
+     "label": "5:34 menjadi 7:52",
+     "isi": "<p>Enam kilometer pertama rata-rata 5 menit 34 detik per km. Lalu 5:37, 5:39, 5:45, 5:37. Selama tiga puluh kilometer hampir tidak berubah.</p>\n<p>Enam kilometer berikutnya <b>6:32</b>. Enam terakhir <b>7:52</b>. Ia kehilangan lebih dari dua menit di setiap kilometer.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Satu garis selalu keliru di kedua sisi",
+     "label": "Sisa 11,61",
+     "isi": "<p>Kalau catatan itu dipaksa mengikuti satu garis lurus, garisnya mulai terlalu rendah, lalu terlalu tinggi di tengah, dan terlalu rendah lagi di akhir.</p>\n<p>Kita ukur kelirunya: jarak setiap titik ke garis, dikuadratkan, lalu dijumlahkan. Untuk satu garis: <b>11,61</b>.</p>",
+     "tanya": [
+      "kenapa dikuadratkan?",
+      "Supaya meleset ke atas dan ke bawah tidak saling menghapus, dan meleset jauh dihukum lebih berat."
+     ]
+    },
+    {
+     "judul": "Coba patahkan di setiap kilometer",
+     "label": "Km 30: sisa 0,57",
+     "isi": "<p>Sekarang garisnya boleh berbelok satu kali. Belok di km 20: sisanya 4,99. Km 25: 2,35. Km 28: 1,00. Km 30: <b>0,57</b>. Km 32 naik lagi menjadi 1,03, dan km 35 menjadi 3,00.</p>\n<p>Yang paling kecil ada di km 30. Sebelum titik itu ia melambat 0,3 detik setiap km. Sesudahnya <b>13,6 detik</b> setiap km.</p>",
+     "tanya": [
+      "apakah tidak curang mencoba semua tempat?",
+      "Sedikit. Garis yang boleh patah pasti lebih pas daripada garis lurus, meskipun tidak ada tembok. Karena itu kita harus melihat <b>seberapa besar</b> perbaikannya. Dari 11,61 ke 0,57 terlalu besar untuk kebetulan."
+     ]
+    },
+    {
+     "judul": "Tembok yang dibangun sejak km 1",
+     "label": "8, 26, 56, 84, 98",
+     "isi": "<p>Di simulasi seribu pelari, setiap orang punya tangki sendiri. Makin cepat larinya, makin boros bahan bakarnya.</p>\n<p>Start 3% lebih pelan daripada kemampuan: 8% menabrak tembok. Tepat sesuai kemampuan: 26%. Start 3% terlalu cepat: 56%. Terlalu cepat 6%: <b>84%</b>. Enam persen hanya sekitar dua puluh detik per km, dan di km 5 rasanya tidak ada bedanya.</p>",
+     "tanya": null
+    }
+   ],
+   "perlu": "<p>Rata-rata seluruh lomba menyembunyikan temboknya. Satu garis lurus menyebarkannya ke seluruh lomba. Garis yang boleh patah memberi satu jawaban yang berguna: di kilometer berapa keadaannya berubah.</p>"
+  },
+  "statistika": {
+   "h2": "Regresi titik patah",
+   "lead": "Regresi mencari garis yang paling dekat dengan titik-titik data. Regresi titik patah memberi garis itu satu engsel, lalu mencari letak engsel terbaik. Kalau motormu mogok, engselnya adalah km 95. Untuk catatan temanmu, kita beri nama setiap bagian garisnya, lalu cari engselnya.",
+   "istilah": [
+    [
+     "Waktu per kilometer",
+     "yang diramalkan",
+     "y"
+    ],
+    [
+     "Kilometer ke berapa",
+     "peubah penjelas",
+     "x"
+    ],
+    [
+     "Letak engselnya",
+     "titik patah",
+     "c"
+    ],
+    [
+     "Melambat sebelum engsel",
+     "kemiringan awal",
+     "b"
+    ],
+    [
+     "Tambahan setelah engsel",
+     "perubahan kemiringan",
+     "d"
+    ],
+    [
+     "Total meleset",
+     "jumlah kuadrat sisa",
+     "SSE"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Engsel hanya bekerja di sebelah kanannya",
+     "html": "<svg viewBox=\"0 0 640 240\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M50 200 H610 M50 30 V200\"/><path style=\"fill:none\" d=\"M400 164 L590 160\" stroke-dasharray=\"6 5\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M60 170 L400 164 L590 50\"/><circle cx=\"400\" cy=\"164\" r=\"9\"/><path style=\"fill:none\" d=\"M560 74 V156 M554 84 l6 -10 l6 10 M554 146 l6 10 l6 -10\"/></g><text x=\"230\" y=\"152\" class=\"hand\" text-anchor=\"middle\">kemiringan b</text><text x=\"400\" y=\"226\" class=\"hand acc-t\" text-anchor=\"middle\">c = km 30</text><text x=\"552\" y=\"148\" class=\"hand sm acc-t\" text-anchor=\"end\">d × (x − c)</text><text x=\"60\" y=\"24\" class=\"hand sm\">menit per km</text></svg>",
+     "ket": "Sebelum engsel, tambahannya nol. Sesudahnya tambahannya membesar setiap kilometer."
+    }
+   ],
+   "rumus": [
+    [
+     "Garis dengan satu engsel",
+     "\\[ \\hat{y} = a + b\\,x + d \\cdot \\max(0,\\; x - c) \\]",
+     "<p>Bagian max bernilai nol sebelum c, sehingga hanya b yang bekerja. Setelah c, kemiringannya menjadi b + d. Garisnya tidak meloncat, hanya berbelok.</p>"
+    ],
+    [
+     "Cari engsel terbaik",
+     "\\[ \\text{SSE}(c) = \\sum_{x=1}^{42} (y_x - \\hat{y}_x)^2 \\qquad \\hat{c} = \\arg\\min_c \\text{SSE}(c) = 30 \\]",
+     "<p>Untuk setiap calon c, komputer mencari a, b, dan d terbaik, lalu mencatat SSE-nya. Calonnya dari km 5 sampai km 40, setiap setengah km. Yang SSE-nya paling kecil menang.</p>"
+    ],
+    [
+     "Baca hasilnya",
+     "\\[ b = 0{,}3 \\text{ detik/km} \\qquad b + d = 13{,}6 \\text{ detik/km} \\]",
+     "<p>Setelah km 30, setiap kilometer lebih lambat 13,6 detik daripada kilometer sebelumnya. Di km 42 sudah terkumpul hampir tiga menit. Dengan mengocok sisanya seribu kali, letak engselnya berada di km 29,5 sampai 30,5.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Hanya ada satu patahan.",
+     "Tanjakan, toilet, dan air minum bisa membuat patahan lain."
+    ],
+    [
+     "Patahannya tajam.",
+     "Kadang perlambatannya datang berangsur."
+    ],
+    [
+     "Catatan jamnya bersih.",
+     "GPS di antara gedung tinggi sering meloncat."
+    ],
+    [
+     "Patahan bukan sebab.",
+     "Hitungan ini menunjukkan di mana, bukan kenapa."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Tebak temboknya",
+   "lead": "Geser tebakan titik patahmu dan lihat sisa kuadratnya. Batang hijau di bawah adalah jawaban terbaik menurut komputer.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"420\" aria-label=\"Kecepatan per kilometer dan titik patah\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Tebakan titik patahmu <output id=\"cO\"></output><input type=\"range\" id=\"c\" min=\"5\" max=\"39\" value=\"20\" step=\"1\"></label><label>Titik patah sebenarnya <output id=\"pO\"></output><input type=\"range\" id=\"p\" min=\"15\" max=\"43\" value=\"30\" step=\"1\"></label><label>Melambat setelah itu <output id=\"lO\"></output><input type=\"range\" id=\"l\" min=\"0\" max=\"25\" value=\"13\" step=\"1\"></label><label>Naik turun tiap km <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"1\" max=\"40\" value=\"7\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Pelari lain</button></div></div></div>",
+   "coba": [
+    [
+     "Mulai dari km 20, lalu geser ke km 30.",
+     "Seberapa jauh kelirunya turun?",
+     "<p>Dari sekitar 18.000 menjadi 1.900, lalu naik lagi menjadi 12.700 di km 36.</p>\n<p><b>Artinya:</b> letak engsel punya satu lembah yang jelas. Kamu bisa menemukannya hanya dengan menggeser.</p>"
+    ],
+    [
+     "Perbesar naik turunnya menjadi 40 detik, lalu tekan \"Pelari lain\" beberapa kali.",
+     "Masih di km 30?",
+     "<p>Berayun: 30, 33, 28.</p>\n<p><b>Artinya:</b> pada catatan yang berantakan, letak temboknya hanya bisa ditebak dalam beberapa kilometer.</p>"
+    ],
+    [
+     "Kembalikan, lalu kecilkan perlambatannya menjadi 2 detik per km.",
+     "Apakah temboknya masih kelihatan?",
+     "<p>Komputer memberi km 28, dan perbaikannya dibanding garis lurus tinggal sekitar separuh.</p>\n<p><b>Artinya:</b> patahan yang kecil masih bisa ditemukan, tetapi letaknya kurang tepat.</p>"
+    ],
+    [
+     "Geser \"Titik patah sebenarnya\" ke ujung kanan, sehingga tidak ada tembok sama sekali.",
+     "Apa yang dijawab komputer?",
+     "<p>Ia tetap memberi angka, misalnya km 26, padahal perbaikannya kecil, sekitar 17%.</p>\n<p><b>Artinya:</b> selalu ada pemenang, meskipun tidak ada tembok. Bandingkan dulu dengan garis lurus.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke trotoar dan pisang itu. Temboknya nyata, dan di jutaan catatan lomba letaknya memang di sekitar km 30. Tetapi banyak pelari tidak pernah bertemu dengannya. Yang menentukan sering kali bukan km 30, melainkan seberapa sabar mereka di km 1.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Tembok adalah patahan",
+     "Bukan lelah yang bertambah pelan-pelan."
+    ],
+    [
+     "Garis lurus menyembunyikannya",
+     "Kelirunya 11,61 lawan 0,57."
+    ],
+    [
+     "Coba semua letak engsel",
+     "Ambil yang sisanya paling kecil."
+    ],
+    [
+     "Selalu ada pemenang",
+     "Pastikan perbaikannya besar sebelum percaya."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🌡️ Iklim",
+     "Tahun ketika suhu mulai naik lebih cepat."
+    ],
+    [
+     "🏭 Mesin",
+     "Kapan getarannya mulai tidak wajar."
+    ],
+    [
+     "🦠 Wabah",
+     "Tanggal ketika penularan mulai melambat."
+    ],
+    [
+     "📱 Baterai",
+     "Titik ketika kapasitasnya mulai jatuh."
+    ],
+    [
+     "💰 Ekonomi",
+     "Perubahan setelah kebijakan baru."
+    ],
+    [
+     "🫁 Latihan",
+     "Batas ketika laktat naik tajam."
+    ]
+   ],
+   "lakukan_judul": "Kalau kamu atau temanmu mau ikut maraton",
+   "lakukan": [
+    "Mulai lebih pelan daripada yang terasa enak. Di km 5 semua orang merasa hebat.",
+    "Coba makanan dan minuman lomba saat latihan panjang, bukan pertama kali di hari lomba.",
+    "Setelah lomba, gambar waktu per kilometermu dan cari patahannya.",
+    "Kalau pusing, nyeri dada, atau bingung, berhenti dan cari petugas medis. Itu bukan tembok biasa."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Cari <span class=\"hl\">tembok maraton</span> dengan Python",
+  "sub": "Kita baca catatan satu pelari, membandingkan garis lurus dan garis patah, mencari engselnya, lalu melombakan seribu pelari.",
+  "rencana": "Titik patahnya kita tanam di km 30, jadi tebakan komputernya bisa diperiksa.",
+  "sederhana": "Dengan data sungguhan, unduh catatan per kilometer dari jam atau aplikasi larimu.",
+  "alat": [
+   [
+    "numpy",
+    "regresi dan simulasi"
+   ],
+   [
+    "matplotlib",
+    "grafik garis patah"
+   ]
+  ],
+  "data": "Catatan 42 kilometer satu pelari simulasi, ditambah 5.000 pelari dengan tangki yang berbeda-beda.",
+  "data_singkat": "catatan 42 kilometer satu pelari simulasi",
+  "ringkas": "Ringkas catatannya, bandingkan garisnya, coba semua engsel, lalu ubah kecepatan startnya.",
+  "alur": [
+   "catatan lari",
+   "garis lurus",
+   "cari engsel",
+   "1.000 pelari"
+  ],
+  "asumsi": [
+   [
+    "Tembok ditanam di km 30.",
+    "Melambat 13,5 detik per km sesudahnya."
+   ],
+   [
+    "Bahan bakar makin boros kalau kencang.",
+    "Pangkat empat. Ini anggapan untuk simulasi, bukan ukuran tubuh."
+   ],
+   [
+    "Menabrak tembok berarti melambat 25%.",
+    "Selama minimal 5 km setelah km 20, seperti definisi Smyth."
+   ],
+   [
+    "Cuaca dan tanjakan tidak dihitung.",
+    "Lintasannya datar."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Baca catatannya",
+    "isi": "<p>Waktu per km diringkas setiap enam kilometer.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tiga puluh km pertama antara 5:34 dan 5:45. Enam km terakhir 7:52.</p>",
+    "keluaran": "km     | menit per km\n 1- 6  | 5:34\n 7-12  | 5:37\n13-18  | 5:39\n19-24  | 5:45\n25-30  | 5:37\n31-36  | 6:32\n37-42  | 7:52"
+   },
+   {
+    "tag": "s",
+    "judul": "Bandingkan dua macam garis",
+    "isi": "<p>Fungsi <code>garis</code> mengembalikan jumlah kuadrat sisa.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Garis lurus 11,61. Garis patah di km 30 hanya 0,57.</p>",
+    "keluaran": "satu garis        : jumlah kuadrat sisa 11.61\npatah di km 20    : jumlah kuadrat sisa 4.99\npatah di km 25    : jumlah kuadrat sisa 2.35\npatah di km 28    : jumlah kuadrat sisa 1.00\npatah di km 30    : jumlah kuadrat sisa 0.57\npatah di km 32    : jumlah kuadrat sisa 1.03\npatah di km 35    : jumlah kuadrat sisa 3.00"
+   },
+   {
+    "tag": "s",
+    "judul": "Coba semua engsel",
+    "isi": "<p>71 calon dari km 5 sampai km 40. Rentangnya didapat dengan mengocok sisa seribu kali.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Terbaik di km 30,0, dengan rentang 29,5 sampai 30,5.</p>",
+    "keluaran": "titik patah km 30.0 | sebelum: tambah 0.3 detik tiap km | sesudah: tambah 13.6 detik tiap km\nrentang 95%: km 29.5 sampai 30.5"
+   },
+   {
+    "tag": "s",
+    "judul": "Lombakan seribu pelari",
+    "isi": "<p>Setiap pelari punya tangki sendiri, dan start yang terlalu cepat membuatnya lebih boros.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dari 8% saat start 3% lebih pelan menjadi 98% saat start 10% terlalu cepat.</p>",
+    "keluaran": "Start dibanding kemampuan | menabrak tembok\n                     -3%  | 8%\n                     +0%  | 26%\n                     +3%  | 56%\n                     +6%  | 84%\n                    +10%  | 98%"
+   }
+  ],
+  "hasil": "<p>Titik abu-abu waktu per kilometer. Makin tinggi makin lambat.</p>\n<ul><li><b>Garis putus-putus</b> adalah satu garis lurus. Di tengah ia terlalu tinggi, di akhir terlalu rendah.</li><li><b>Garis biru</b> hampir mendatar sampai km 30, lalu menanjak.</li><li><b>Garis oranye</b> menandai engselnya. Di sanalah temanmu mulai mencari trotoar.</li></ul>",
+  "file": "statville_97_maraton.py",
+  "keluaran_penuh": "km     | menit per km\n 1- 6  | 5:34\n 7-12  | 5:37\n13-18  | 5:39\n19-24  | 5:45\n25-30  | 5:37\n31-36  | 6:32\n37-42  | 7:52\n\nsatu garis        : jumlah kuadrat sisa 11.61\npatah di km 20    : jumlah kuadrat sisa 4.99\npatah di km 25    : jumlah kuadrat sisa 2.35\npatah di km 28    : jumlah kuadrat sisa 1.00\npatah di km 30    : jumlah kuadrat sisa 0.57\npatah di km 32    : jumlah kuadrat sisa 1.03\npatah di km 35    : jumlah kuadrat sisa 3.00\n\ntitik patah km 30.0 | sebelum: tambah 0.3 detik tiap km | sesudah: tambah 13.6 detik tiap km\nrentang 95%: km 29.5 sampai 30.5\n\nStart dibanding kemampuan | menabrak tembok\n                     -3%  | 8%\n                     +0%  | 26%\n                     +3%  | 56%\n                     +6%  | 84%\n                    +10%  | 98%",
+  "waktu": "1,2",
+  "grafik": "grafik/grafik_97.png"
+ }
+}

@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 90,
+ "judul": "Film yang sama, kok gambar sampulnya beda di HP temanmu?",
+ "bidang": "Teori keputusan",
+ "konsep": "Multi-armed bandit dan Thompson sampling",
+ "title": "Film yang sama, kok gambar sampulnya beda di HP temanmu?",
+ "desc": "Bagaimana aplikasi film memilih gambar sampul untukmu? Dijelaskan dengan mesin berlengan banyak dan undian Thompson.",
+ "sumber": "Netflix (2016). The power of a picture. Netflix (2017), tulisan tentang personalisasi gambar sampul dengan contextual bandit. Thompson, W. R. (1933). On the likelihood that one unknown probability exceeds another, Biometrika. Peluang dan penonton di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Filmnya sama. <span class=\"hl\">Sampulnya beda.</span>",
+   "cerita": "<p>Kamu dan temanmu janjian menonton film yang sama. Di HP-mu sampulnya dua orang tertawa di bawah payung. Di HP temanmu, sampulnya mobil meledak. Kalian sempat bertengkar tentang film mana yang dimaksud.</p>\n<p>Tidak ada yang salah alamat. Aplikasinya sengaja memperlihatkan gambar yang berbeda. Untuk apa, dan bagaimana ia memilihnya?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"70\" y=\"60\" width=\"160\" height=\"270\" rx=\"20\"/><rect x=\"330\" y=\"60\" width=\"160\" height=\"270\" rx=\"20\"/></g><g class=\"ink thin\"><rect x=\"90\" y=\"96\" width=\"120\" height=\"150\" rx=\"6\"/><path d=\"M110 150 q40 -46 80 0 z M150 126 v60\"/><circle cx=\"134\" cy=\"182\" r=\"10\"/><circle cx=\"168\" cy=\"182\" r=\"10\"/><path style=\"fill:none\" d=\"M134 192 v34 M168 192 v34\"/><rect x=\"350\" y=\"96\" width=\"120\" height=\"150\" rx=\"6\"/><path d=\"M370 220 h80 l-8 -22 h-20 l-12 -14 h-20 l-8 14 h-8 z\"/></g><g class=\"acc\"><path d=\"M410 116 l8 22 l22 -10 l-8 22 l22 8 l-24 8 l6 20 l-22 -10 l-14 14 l-6 -20 l-24 4 l14 -18 l-16 -16 l24 0 z\"/></g><text x=\"150\" y=\"280\" class=\"hand\" text-anchor=\"middle\">Judul Film</text><text x=\"410\" y=\"280\" class=\"hand\" text-anchor=\"middle\">Judul Film</text><text x=\"150\" y=\"366\" class=\"hand\" text-anchor=\"middle\">HP-mu</text><text x=\"410\" y=\"366\" class=\"hand acc-t\" text-anchor=\"middle\">HP temanmu</text>",
+   "hero_alt": "Sketsa: dua HP menampilkan film dengan judul yang sama tetapi gambar sampulnya berbeda, satu romantis dan satu laga",
+   "stats": [
+    [
+     "82%",
+     "Perhatian penonton saat memilih film yang tertuju pada gambar, menurut riset Netflix.",
+     "Netflix, 2016"
+    ],
+    [
+     "1,8 detik",
+     "Rata-rata waktu yang diberikan pada setiap judul.",
+     "Netflix, 2016"
+    ],
+    [
+     "1.152 → 1.556",
+     "Film diputar dari 20.000 tayangan simulasi, dari membagi rata sampul ke memilih sambil belajar.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Bagaimana mencari yang terbaik tanpa membuang banyak kesempatan?",
+   "lead": "Setiap kali mencoba sampul yang jelek, satu penonton hilang. Tetapi tanpa mencoba, kita tidak tahu mana yang jelek.",
+   "isi": "<h3>Warung makan di kota yang baru</h3>\n<p>Kamu pindah ke kota baru. Hari pertama kamu makan di warung A dan rasanya enak. Besok ke mana?</p>\n<p>Kembali ke A berarti aman. Mencoba B berarti mungkin kecewa, mungkin menemukan yang lebih enak. Kalau kamu selalu kembali ke A, kamu bisa melewatkan warung terbaik di kota itu. Kalau setiap hari mencoba yang baru, kamu jarang makan enak.</p>\n<p>Kebanyakan orang menyelesaikannya dengan wajar: sering mencoba di minggu-minggu awal, lalu makin sering kembali ke favorit, sambil sesekali mencoba yang belum jelas rasanya. Aplikasi film melakukan hal yang sama dengan sampulnya, ribuan kali per menit.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa tidak diuji dulu, baru dipilih?",
+     "t1"
+    ],
+    [
+     "Bagaimana menghargai yang belum jelas?",
+     "t2"
+    ],
+    [
+     "Bagaimana mengundinya?",
+     "t3"
+    ],
+    [
+     "Kenapa sampulku beda dengan temanku?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Empat sampul, dua puluh ribu penonton",
+   "lead": "Sebuah film punya empat sampul: A, B, C, D. Tidak ada yang tahu bahwa C yang paling ampuh.",
+   "langkah": [
+    {
+     "judul": "Uji dulu, lalu pilih",
+     "label": "Cara yang rapi",
+     "isi": "<p>Cara pertama: bagi rata terus. Setiap sampul mendapat seperempat penonton. Tiga perempat penonton melihat sampul yang bukan terbaik, selamanya. Film diputar <b>1.152</b> kali.</p>\n<p>Cara kedua: bagi rata untuk 2.000 penonton pertama, lalu pakai pemenangnya. Hasilnya <b>1.545</b>, jauh lebih baik. Tetapi seseorang harus memutuskan angka 2.000 itu. Terlalu sedikit bisa salah memilih, terlalu banyak membuang penonton.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Yang jarang dicoba belum tentu jelek",
+     "label": "Rentang tebakan",
+     "isi": "<p>Sampul C sudah ditayangkan 1.000 kali dan diputar 50 kali. Peluangnya hampir pasti di sekitar 5%, paling jauh antara 4,0 dan 6,3%.</p>\n<p>Sampul B baru ditayangkan 5 kali dan diputar sekali. Peluangnya bisa 6%, bisa juga 58%. Kita belum tahu apa-apa tentang B, dan <b>ketidaktahuan itu alasan untuk mencobanya</b>.</p>",
+     "tanya": [
+      "kenapa tidak bilang saja 1 dari 5 berarti 20%?",
+      "Karena satu orang lagi yang tidak memutar mengubahnya menjadi 17%, dan satu yang memutar menjadi 33%. Angka dari lima orang terlalu mudah berpindah."
+     ]
+    },
+    {
+     "judul": "Undi satu angka dari setiap rentang",
+     "label": "Undian Thompson",
+     "isi": "<p>Untuk setiap penonton, aplikasi mengundi satu tebakan dari rentang masing-masing sampul. Yang undiannya tertinggi ditayangkan.</p>\n<p>Rentang yang lebar kadang menghasilkan angka tinggi, jadi sampul yang belum jelas mendapat giliran. Setelah sering dicoba, rentangnya menyempit. Kalau memang bagus, ia terus menang. Kalau jelek, ia berhenti muncul dengan sendirinya.</p>\n<p>Dengan cara ini film diputar <b>1.556</b> kali dari paling banyak sekitar 1.600, tanpa perlu menentukan lama masa uji.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Yang terbaik untukmu bukan yang terbaik untuk temanmu",
+     "label": "Konteks",
+     "isi": "<p>Penonton yang suka komedi lebih sering memutar film kalau sampulnya lucu. Penyuka laga lebih tertarik pada ledakan. Kalau semua orang diberi satu sampul, hasilnya 1.362 kali diputar. Kalau dipisah menurut selera, <b>1.867</b> kali.</p>\n<p>Karena itu sampulmu berbeda.</p>",
+     "tanya": [
+      "apakah aplikasinya tahu seleraku?",
+      "Ia menebak dari yang pernah kamu tonton. Tebakan itu juga bisa mengurungmu: kamu terus melihat sisi lucu dari setiap film, dan tidak sadar ada sisi lainnya."
+     ]
+    }
+   ],
+   "perlu": "<p>Membagi rata membuang penonton. Langsung memilih pemenang sementara bisa terjebak pada keberuntungan. Yang dibutuhkan adalah aturan yang mencoba lebih banyak saat ragu dan lebih sedikit saat yakin.</p>"
+  },
+  "statistika": {
+   "h2": "Multi-armed bandit",
+   "lead": "Namanya berasal dari mesin judi berlengan satu. Bayangkan deretan mesin dengan peluang menang yang berbeda dan tidak diketahui, dan kamu harus menentukan lengan mana yang ditarik berikutnya. Setiap sampul adalah satu lengan, dan film yang diputar adalah kemenangannya. Mari hitung rentang sampul A yang baru ditayangkan 20 kali.",
+   "istilah": [
+    [
+     "Pilihan sampul",
+     "lengan (arm)",
+     "a"
+    ],
+    [
+     "Film diputar atau tidak",
+     "imbalan (reward)",
+     "1 atau 0"
+    ],
+    [
+     "Mencoba yang belum jelas",
+     "eksplorasi",
+     "–"
+    ],
+    [
+     "Memakai yang sudah terbukti",
+     "eksploitasi",
+     "–"
+    ],
+    [
+     "Rentang tebakan peluang",
+     "sebaran Beta",
+     "Beta(1 + s, 1 + g)"
+    ],
+    [
+     "Penonton yang terbuang",
+     "penyesalan (regret)",
+     "R"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Rentang lebar masih punya harapan",
+     "html": "<svg viewBox=\"0 0 640 250\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M50 210 H610\"/><path style=\"fill:none\" d=\"M50 208 C 90 200 100 60 122 60 C 144 60 154 206 190 208\"/><path style=\"fill:none\" d=\"M50 210 v6 M190 210 v6 M330 210 v6 M470 210 v6 M610 210 v6\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M50 206 C 90 150 150 130 210 136 C 320 150 420 196 600 208\"/><path style=\"fill:none\" d=\"M340 110 v66 M332 164 l8 12 l8 -12\"/></g><text x=\"50\" y=\"238\" class=\"hand sm\" text-anchor=\"middle\">0%</text><text x=\"330\" y=\"238\" class=\"hand sm\" text-anchor=\"middle\">20%</text><text x=\"610\" y=\"238\" class=\"hand sm\" text-anchor=\"middle\">40%</text><text x=\"122\" y=\"48\" class=\"hand sm\" text-anchor=\"middle\">C: 1.000 tayangan</text><text x=\"360\" y=\"100\" class=\"hand acc-t\" text-anchor=\"middle\">undian B kadang jatuh di sini</text></svg>",
+     "ket": "Kurva C tinggi dan sempit karena datanya banyak. Kurva B rendah dan lebar. Sesekali undiannya jauh lebih tinggi daripada C, dan saat itulah B dicoba lagi."
+    }
+   ],
+   "rumus": [
+    [
+     "Tebakan setelah s kali diputar dan g kali tidak",
+     "\\[ p \\sim \\text{Beta}(1 + s,\\; 1 + g) \\qquad \\text{rata-rata} = \\frac{1 + s}{2 + s + g} = \\frac{1 + 2}{2 + 20} = 13{,}6\\% \\]",
+     "<p>Sampul A: 20 tayangan, 2 diputar, 18 tidak. Angka 1 di setiap sisi berarti \"sebelum ada data, semua peluang dianggap mungkin\". Rentang 90%-nya masih dari 4% sampai 27%.</p>"
+    ],
+    [
+     "Undian Thompson",
+     "\\[ \\tilde{p}_a \\sim \\text{Beta}(1 + s_a,\\; 1 + g_a) \\qquad \\text{pilih } a = \\arg\\max_a \\tilde{p}_a \\]",
+     "<p>Untuk setiap sampul, undi satu angka dari rentangnya. arg max berarti \"sampul yang angkanya paling tinggi\". Setelah penonton memilih, s atau g sampul itu bertambah satu, dan rentangnya berubah.</p>"
+    ],
+    [
+     "Berapa yang terbuang",
+     "\\[ R = n\\,p^{*} - \\text{yang diputar} \\qquad 20.000 \\times 0{,}08 - 1.556 = 44 \\]",
+     "<p>p* adalah peluang sampul terbaik. Kalau sejak awal kita tahu C yang terbaik, hasilnya sekitar 1.600. Undian Thompson hanya kehilangan 44 pemutaran, membagi rata kehilangan 448.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Peluang setiap sampul tetap.",
+     "Padahal orang bisa bosan dengan gambar yang sama."
+    ],
+    [
+     "Hasilnya langsung diketahui.",
+     "Kalau harus menunggu film selesai ditonton, belajarnya lebih lambat."
+    ],
+    [
+     "Yang dikejar hanya diputar.",
+     "Sampul yang menipu bisa menang, lalu penontonnya kecewa."
+    ],
+    [
+     "Dua kelompok selera.",
+     "Di aplikasi sungguhan kelompoknya jauh lebih halus."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Biarkan aplikasinya belajar",
+   "lead": "Lebar setiap warna menunjukkan seberapa sering sampul itu ditayangkan, dari penonton pertama di kiri sampai terakhir di kanan.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"400\" aria-label=\"Porsi tampilan empat sampul film\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"jk\"><button type=\"button\" class=\"on\" data-v=\"b\">Bandit</button><button type=\"button\" data-v=\"u\">Uji dulu 20%</button><button type=\"button\" data-v=\"r\">Bagi rata</button></div></div><div class=\"ctrl col\"><label>Sampul A diputar <output id=\"aO\"></output><input type=\"range\" id=\"a\" min=\"1\" max=\"15\" value=\"4\" step=\"1\"></label><label>Sampul B diputar <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"1\" max=\"15\" value=\"5\" step=\"1\"></label><label>Sampul C diputar <output id=\"cO\"></output><input type=\"range\" id=\"c\" min=\"1\" max=\"15\" value=\"8\" step=\"1\"></label><label>Sampul D diputar <output id=\"dO\"></output><input type=\"range\" id=\"d\" min=\"1\" max=\"15\" value=\"6\" step=\"1\"></label><label>Penonton <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"1000\" max=\"20000\" value=\"10000\" step=\"1000\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Ulangi</button></div></div></div>",
+   "coba": [
+    [
+     "Lihat cara Bandit, lalu pindah ke \"Bagi rata\".",
+     "Berapa pemutaran yang hilang?",
+     "<p>Dari 771 menjadi 536. Dengan bagi rata, warna-warnanya tetap sama lebar sampai akhir.</p>\n<p><b>Artinya:</b> datanya terkumpul, tetapi tidak pernah dipakai.</p>"
+    ],
+    [
+     "Pilih \"Uji dulu 20%\".",
+     "Apakah kalah jauh dari bandit?",
+     "<p>Tidak, 750 lawan 771. Kelihatan jelas masa ujinya di kiri, lalu satu warna saja.</p>\n<p><b>Artinya:</b> cara sederhana pun cukup bagus. Keunggulan bandit adalah tidak perlu menebak lama masa ujinya.</p>"
+    ],
+    [
+     "Kembali ke Bandit, turunkan penonton menjadi 1.000, lalu ulangi beberapa kali.",
+     "Apakah sampul terbaik selalu ketemu?",
+     "<p>Belum tentu. Sampul C hanya mendapat 37 sampai 55% tayangan.</p>\n<p><b>Artinya:</b> beda antara 8% dan 6% butuh ribuan penonton untuk terlihat. Film yang sepi penonton sulit dipelajari.</p>"
+    ],
+    [
+     "Naikkan penonton menjadi 20.000 dan samakan semua peluang menjadi 8%.",
+     "Sampul mana yang dipilih?",
+     "<p>Salah satu bisa mendapat separuh tayangan, padahal tidak lebih baik.</p>\n<p><b>Artinya:</b> pemenang belum tentu istimewa. Kalau semuanya sama, memilih yang mana pun tidak merugikan.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke pertengkaran kecil tentang payung dan mobil meledak. Kalian berdua sedang ikut percobaan yang tidak pernah selesai. Setiap kali kamu memutar atau melewati sebuah film, rentang tebakannya menyempit sedikit.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Coba saat ragu, pakai saat yakin",
+     "Keseimbangan eksplorasi dan eksploitasi."
+    ],
+    [
+     "Ketidaktahuan adalah alasan mencoba",
+     "Lima tayangan belum membuktikan apa pun."
+    ],
+    [
+     "Undian Thompson menyeimbangkan sendiri",
+     "Rentang lebar mendapat giliran, yang kalah menghilang."
+    ],
+    [
+     "Yang terbaik tergantung orangnya",
+     "Selera membuat sampulmu berbeda."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "💊 Uji klinis adaptif",
+     "Lebih banyak pasien mendapat obat yang tampak lebih baik."
+    ],
+    [
+     "📰 Judul berita",
+     "Beberapa judul dicoba di jam pertama."
+    ],
+    [
+     "📢 Iklan",
+     "Anggaran dialihkan ke iklan yang bekerja."
+    ],
+    [
+     "🎮 Tingkat kesulitan",
+     "Permainan mencari tantangan yang pas."
+    ],
+    [
+     "🛵 Rute pengiriman",
+     "Sesekali mencoba jalan yang belum dikenal."
+    ],
+    [
+     "🧪 Resep produk",
+     "Memilih campuran berikutnya untuk diuji."
+    ]
+   ],
+   "lakukan_judul": "Saat memilih tontonan",
+   "lakukan": [
+    "Baca sinopsisnya. Sampul dipilih supaya kamu menekan tombol, bukan supaya kamu tahu isinya.",
+    "Coba buka film yang sama di akun lain dan bandingkan sampulnya.",
+    "Sesekali tonton yang di luar kebiasaan, supaya tebakan tentang seleramu melebar.",
+    "Pakai cara yang sama untuk dirimu: sering mencoba di awal, lalu nikmati favoritmu."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Buat <span class=\"hl\">pemilih sampul film</span> dengan Python",
+  "sub": "Kita hitung rentang tebakan setiap sampul, melombakan tiga cara membagi tayangan, lalu memisahkan penonton menurut seleranya.",
+  "rencana": "Peluang setiap sampul kita tentukan sendiri, jadi kita tahu berapa pemutaran yang terbuang oleh setiap cara.",
+  "sederhana": "Aplikasi sungguhan mempertimbangkan ribuan ciri penonton dan menjaga supaya sampulnya tidak berganti setiap kali dibuka.",
+  "alat": [
+   [
+    "numpy",
+    "undian Beta dan penontonnya"
+   ],
+   [
+    "matplotlib",
+    "porsi tayangan"
+   ]
+  ],
+  "data": "Empat sampul dengan peluang diputar 4, 5, 8, dan 6 persen, dan 20.000 penonton simulasi per lomba.",
+  "data_singkat": "empat sampul dan 20.000 penonton simulasi",
+  "ringkas": "Hitung rentangnya, lombakan tiga cara, ikuti satu lomba, lalu pisahkan menurut selera.",
+  "alur": [
+   "rentang tebakan",
+   "tiga cara",
+   "satu lomba",
+   "menurut selera"
+  ],
+  "asumsi": [
+   [
+    "Peluangnya tetap 4, 5, 8, dan 6 persen.",
+    "Aplikasinya tidak diberi tahu."
+   ],
+   [
+    "Setiap penonton melihat satu sampul.",
+    "Hanya sekali."
+   ],
+   [
+    "200 lomba untuk setiap cara.",
+    "Supaya hasilnya tidak bergantung pada satu keberuntungan."
+   ],
+   [
+    "Dua kelompok selera sama besar.",
+    "Penyuka komedi dan penyuka laga."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Hitung rentang tebakannya",
+    "isi": "<p><code>rng.beta</code> mengundi 200.000 kemungkinan peluang untuk setiap sampul, lalu diambil bagian tengahnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Setelah 1.000 tayangan rentangnya 4,0 sampai 6,3%. Setelah 5 tayangan masih 6,3 sampai 58,1%.</p>",
+    "keluaran": "sampul | diputar | rata-rata tebakan | rentang 90%\nA      |  2 /   20 |             13.6% | 4.0% sampai 27.0%\nB      |  1 /    5 |             28.6% | 6.3% sampai 58.1%\nC      | 50 / 1000 |              5.1% | 4.0% sampai 6.3%"
+   },
+   {
+    "tag": "ml",
+    "judul": "Lombakan tiga cara",
+    "isi": "<p>Baris Thompson hanya satu: undi angka untuk setiap sampul, lalu ambil yang tertinggi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Bagi rata 1.152, uji dulu 1.545, dan bandit 1.556. Dua cara terakhir hampir seri. Pada 10% lomba yang paling sial pun bandit masih mencapai 1.508.</p>",
+    "keluaran": "Cara                 | film diputar | 10% lomba tersial | mendapat sampul terbaik\nbagi rata terus      |         1152 |              1110 | 25%\nbagi rata 2.000 dulu |         1545 |              1497 | 90%\nbandit (Thompson)    |         1556 |              1508 | 91%\nkalau sudah tahu     |         1600 |                 - | 100%"
+   },
+   {
+    "tag": "ml",
+    "judul": "Ikuti satu lomba",
+    "isi": "<p>Porsi tayangan dihitung dari 500 penonton terakhir.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pada penonton ke-500, sampul B yang memimpin dengan 54%. Baru pada penonton ke-1.000 C mengambil alih. Pada penonton ke-5.000, C mendapat 92%.</p>",
+    "keluaran": "Penonton ke- | porsi A  B  C  D di 500 penonton terakhir\n         500 |  11%  54%  26%  10%\n        1000 |   1%   4%  94%   2%\n        2000 |   2%   7%  70%  21%\n        5000 |   1%   2%  92%   6%"
+   },
+   {
+    "tag": "ml",
+    "judul": "Pisahkan menurut selera",
+    "isi": "<p>Setiap kelompok mempunyai catatan sendiri, jadi ada dua bandit yang belajar terpisah.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Satu sampul untuk semua memilih D dengan 1.362 pemutaran. Dipisah, penyuka komedi mendapat A dan penyuka laga mendapat D, dengan 1.867 pemutaran.</p>",
+    "keluaran": "satu sampul untuk semua : 1362 kali diputar | sampul terbanyak: D\ndipisah menurut selera  : 1867 kali diputar | sampul terbanyak: A, D"
+   }
+  ],
+  "hasil": "<p>Satu lomba dari penonton ke-200 sampai ke-5.000.</p>\n<ul><li><b>Awalnya B memimpin</b>, karena beberapa penonton pertama kebetulan memutarnya.</li><li><b>Lalu biru melebar</b>: sampul C terbukti lebih baik, dan yang lain menyusut.</li><li><b>D sempat kembali</b> sekitar penonton ke-2.000. Peluangnya 6%, cukup dekat dengan 8% untuk dicoba lagi.</li><li><b>Yang lain tidak pernah benar-benar hilang</b>. Sesekali masih dicoba, untuk berjaga-jaga.</li></ul>",
+  "file": "statville_90_sampul.py",
+  "keluaran_penuh": "sampul | diputar | rata-rata tebakan | rentang 90%\nA      |  2 /   20 |             13.6% | 4.0% sampai 27.0%\nB      |  1 /    5 |             28.6% | 6.3% sampai 58.1%\nC      | 50 / 1000 |              5.1% | 4.0% sampai 6.3%\n\nCara                 | film diputar | 10% lomba tersial | mendapat sampul terbaik\nbagi rata terus      |         1152 |              1110 | 25%\nbagi rata 2.000 dulu |         1545 |              1497 | 90%\nbandit (Thompson)    |         1556 |              1508 | 91%\nkalau sudah tahu     |         1600 |                 - | 100%\n\nPenonton ke- | porsi A  B  C  D di 500 penonton terakhir\n         500 |  11%  54%  26%  10%\n        1000 |   1%   4%  94%   2%\n        2000 |   2%   7%  70%  21%\n        5000 |   1%   2%  92%   6%\n\nsatu sampul untuk semua : 1362 kali diputar | sampul terbanyak: D\ndipisah menurut selera  : 1867 kali diputar | sampul terbanyak: A, D",
+  "waktu": "3,7",
+  "grafik": "grafik/grafik_90.png"
+ }
+}

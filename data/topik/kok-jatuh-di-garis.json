@@ -1,0 +1,333 @@
+{
+ "template": "standar",
+ "no": 100,
+ "judul": "Bulu tangkis: dari mana kamera tahu kok jatuh di luar garis?",
+ "bidang": "Fotogrametri",
+ "konsep": "Kuadrat terkecil (least squares)",
+ "title": "Bulu tangkis: dari mana kamera tahu kok jatuh di luar garis?",
+ "desc": "Bagaimana kamera memutuskan kok masuk atau keluar beberapa milimeter saja? Dijelaskan dengan kuadrat terkecil dan hambatan udara.",
+ "sumber": "Cohen, C., dkk. (2015). The physics of badminton, New Journal of Physics. Collins, H., &amp; Evans, R. (2008). You cannot be serious! Public understanding of technology with special reference to \"Hawk-Eye\", Public Understanding of Science. Lintasan di halaman ini simulasi, dan rincian sistem yang dipakai di turnamen tidak diumumkan.",
+ "kerja": {
+  "hook": {
+   "h1": "Pemain angkat tangan. <span class=\"hl\">Challenge!</span>",
+   "cerita": "<p>Skor 20–19. Smes keras, kok mendarat di dekat garis belakang. Hakim garis merentangkan tangan: keluar. Pemain menggeleng dan meminta tayangan ulang. Satu stadion bertepuk tangan mengikuti irama, menunggu satu kata.</p>\n<p>Di layar muncul gambar kok melayang, lalu bayangan kecil di lantai: IN, beda beberapa milimeter. Tetapi gambar itu bukan rekaman. Itu gambar buatan komputer. Dari mana komputer tahu persis tempat jatuhnya?</p>",
+   "hero_svg": "<g class=\"ink\"><path style=\"fill:none\" d=\"M30 320 H540 M430 300 V340\"/></g><g class=\"ink thin\"><path style=\"fill:none\" d=\"M60 110 C 220 70 380 120 456 316\" stroke-dasharray=\"7 7\"/><rect x=\"40\" y=\"30\" width=\"46\" height=\"30\" rx=\"5\"/><path style=\"fill:none\" d=\"M86 40 l18 -8 v26 l-18 -8\"/><rect x=\"470\" y=\"30\" width=\"46\" height=\"30\" rx=\"5\"/><path style=\"fill:none\" d=\"M470 40 l-18 -8 v26 l18 -8\"/></g><g class=\"acc\"><circle cx=\"100\" cy=\"101\" r=\"6\"/><circle cx=\"160\" cy=\"94\" r=\"6\"/><circle cx=\"220\" cy=\"98\" r=\"6\"/><circle cx=\"278\" cy=\"116\" r=\"6\"/><circle cx=\"332\" cy=\"146\" r=\"6\"/><circle cx=\"380\" cy=\"188\" r=\"6\"/><path d=\"M436 256 l32 10 l-18 34 z\"/><path style=\"fill:none\" d=\"M440 322 a16 6 0 1 0 32 0 a16 6 0 1 0 -32 0\"/></g><text x=\"420\" y=\"366\" class=\"hand\" text-anchor=\"end\">garis</text><text x=\"490\" y=\"366\" class=\"hand acc-t\" text-anchor=\"middle\">in? out?</text>",
+   "hero_alt": "Sketsa: dua kamera mengikuti titik-titik lintasan kok yang jatuh di dekat garis",
+   "stats": [
+    [
+     "493 km/jam",
+     "Pukulan kok tercepat yang dicatat penelitian ini, sebelum udara mengeremnya.",
+     "Cohen dkk., 2015"
+    ],
+    [
+     "6,7 m/detik",
+     "Kecepatan jatuh paling tinggi sebuah kok, sekitar 24 km/jam. Bulunya menahan udara.",
+     "Cohen dkk., 2015"
+    ],
+    [
+     "3,6 mm",
+     "Rata-rata melesetnya sistem serupa di tenis, menurut pembuatnya.",
+     "Collins &amp; Evans, 2008"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Kenapa tidak langsung dilihat saja di rekamannya?",
+   "lead": "Karena di antara dua gambar koknya sudah berpindah, dan saat mendarat sering tertutup badan pemain.",
+   "isi": "<h3>Menebak ujung jejak di pasir</h3>\n<p>Kamu menemukan jejak kaki di pantai yang ujungnya terhapus ombak. Kamu masih bisa menebak ke mana orangnya berjalan. Kamu melihat beberapa jejak terakhir, membayangkan jalur yang paling cocok dengan semuanya, lalu meneruskannya.</p>\n<p>Tidak ada satu jejak yang tepat di jalur itu. Ada yang sedikit ke kiri, ada yang ke kanan. Jalur terbaik adalah yang paling dekat dengan <b>semuanya sekaligus</b>.</p>\n<p>Kamera melakukannya dengan kok. Setiap gambar memberi satu titik yang sedikit goyah. Dari puluhan titik, komputer mencari jalur terbaik, lalu meneruskannya sampai lantai.</p>",
+   "pertanyaan": [
+    [
+     "Apa artinya jalur terbaik?",
+     "t1"
+    ],
+    [
+     "Jalurnya berbentuk apa?",
+     "t2"
+    ],
+    [
+     "Bagaimana bagian yang tertutup?",
+     "t3"
+    ],
+    [
+     "Seberapa tepat hasilnya?",
+     "t4"
+    ]
+   ]
+  },
+  "intuisi": {
+   "h2": "Dari empat titik sampai satu smes",
+   "lead": "Kita mulai dengan garis lurus, lalu mengganti garisnya dengan terbang seekor kok.",
+   "langkah": [
+    {
+     "judul": "Paling dekat dengan semuanya",
+     "label": "0,20 lawan 0,50",
+     "isi": "<p>Sebuah benda tercatat di ketinggian 10, 7, 5, dan 2 pada detik 0, 1, 2, dan 3. Tidak ada garis lurus yang melewati keempatnya.</p>\n<p>Garis terbaik mulai dari 9,9 dan turun 2,6 setiap detik. Melesetnya 0,1, −0,3, 0,3, dan −0,1. Kalau dikuadratkan dan dijumlahkan: <b>0,20</b>. Garis lain, 10 turun 2,5, kelihatannya juga pas, tetapi jumlahnya 0,50.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Kok bukan bola",
+     "label": "Parabola meleset 1,3 meter",
+     "isi": "<p>Bola yang dilempar bergerak hampir seperti parabola. Kok tidak. Di simulasi kita, kok berangkat 38 meter per detik dan tiba di lantai tinggal <b>6</b>. Udara mengeremnya habis-habisan, lalu ia jatuh hampir tegak.</p>\n<p>Kalau komputer mencocokkan parabola, jawabannya 8,29 meter. Yang sebenarnya <b>9,57</b>. Garisnya pas dengan titik-titik yang terlihat, tetapi salah di bagian yang tidak terlihat.</p>",
+     "tanya": [
+      "lalu bentuk apa yang dipakai?",
+      "Tidak perlu bentuk siap pakai. Komputer menghitung geraknya langkah demi langkah: gravitasi menarik ke bawah, udara mengerem sesuai kuadrat kecepatannya."
+     ]
+    },
+    {
+     "judul": "Cari pukulan yang paling cocok",
+     "label": "Empat angka awal",
+     "isi": "<p>Seluruh lintasan ditentukan oleh empat angka: letak awal (mendatar dan tinggi) serta kecepatan awal (mendatar dan tegak). Komputer mencoba satu dugaan, melihat melesetnya terhadap 73 titik, lalu membetulkan empat angka itu. Lima kali pembetulan sudah cukup.</p>\n<p>Setelah pukulannya ketemu, kok diterbangkan ulang sampai lantai, termasuk 0,15 detik terakhir yang tertutup badan pemain. Jawabannya 9,571 meter. Yang sebenarnya 9,566.</p>",
+     "tanya": null
+    },
+    {
+     "judul": "Tepat, tetapi tidak sempurna",
+     "label": "Rata-rata 16 mm",
+     "isi": "<p>Dari dua ratus smes tiruan, cara ini rata-rata meleset 16 milimeter. Kameranya memang kita buat sederhana. Sistem sungguhan lebih teliti, tetapi tetap tidak nol.</p>\n<p>Akibatnya: kok yang terukur 5 milimeter di luar benar-benar di luar hanya <b>59%</b>. Yang terukur 30 milimeter, 93%.</p>",
+     "tanya": [
+      "jadi tayangan IN itu bisa salah?",
+      "Bisa, untuk selisih yang lebih kecil daripada ragunya. Tetapi ia tetap lebih teliti daripada mata yang melihat kok melintas, dan tidak memihak siapa pun."
+     ]
+    }
+   ],
+   "perlu": "<p>Melihat satu gambar saja tidak cukup, karena saat mendarat sering tidak terekam. Meneruskan garis sembarangan bisa meleset satu meter. Yang dibutuhkan adalah bentuk gerak yang benar dan cara memilih yang paling cocok dengan semua titik.</p>"
+  },
+  "statistika": {
+   "h2": "Kuadrat terkecil",
+   "lead": "Kuadrat terkecil memilih jalur yang membuat jumlah kuadrat jarak dari semua titik ke jalur itu sekecil mungkin. Cara ini dipakai sejak awal 1800-an untuk menemukan kembali benda langit dari beberapa pengamatan yang goyah. Untuk kok, bendanya lebih kecil dan waktunya kurang dari satu detik. Kita mulai dari garis lurus yang jumlah kuadratnya 0,20.",
+   "istilah": [
+    [
+     "Titik dari kamera",
+     "pengamatan",
+     "P<sub>i</sub>"
+    ],
+    [
+     "Titik menurut jalur dugaan",
+     "model",
+     "F<sub>i</sub>(s)"
+    ],
+    [
+     "Jarak antara keduanya",
+     "sisa (residual)",
+     "P<sub>i</sub> − F<sub>i</sub>"
+    ],
+    [
+     "Empat angka awal pukulan",
+     "parameter",
+     "s"
+    ],
+    [
+     "Total kuadrat jaraknya",
+     "jumlah kuadrat sisa",
+     "S"
+    ],
+    [
+     "Kecepatan jatuh tertinggi",
+     "kecepatan terminal",
+     "v<sub>∞</sub>"
+    ]
+   ],
+   "ilustrasi": [
+    {
+     "judul": "Pas di yang terlihat, berpisah di yang tertutup",
+     "html": "<svg viewBox=\"0 0 640 250\" class=\"sk\"><g class=\"ink thin\"><path style=\"fill:none\" d=\"M40 210 H620\"/><path style=\"fill:none\" d=\"M332.9 70.5 C 390 96 430 150 446 210\" stroke-dasharray=\"7 6\"/><path style=\"fill:none\" d=\"M360 34 V214\" stroke-dasharray=\"3 6\"/></g><g class=\"acc\"><path style=\"fill:none\" d=\"M60 60 C 220 44 380 60 470 130 C 510 164 524 186 530 210\"/><circle cx=\"88.8\" cy=\"57.5\" r=\"4\"/><circle cx=\"131.8\" cy=\"55.0\" r=\"4\"/><circle cx=\"174.2\" cy=\"54.3\" r=\"4\"/><circle cx=\"215.9\" cy=\"55.4\" r=\"4\"/><circle cx=\"256.4\" cy=\"58.4\" r=\"4\"/><circle cx=\"295.5\" cy=\"63.4\" r=\"4\"/><circle cx=\"332.9\" cy=\"70.5\" r=\"4\"/></g><text x=\"200\" y=\"110\" class=\"hand\" text-anchor=\"middle\">terlihat kamera</text><text x=\"500\" y=\"60\" class=\"hand\" text-anchor=\"middle\">tertutup badan</text><text x=\"440\" y=\"238\" class=\"hand sm\" text-anchor=\"middle\">parabola</text><text x=\"546\" y=\"238\" class=\"hand sm acc-t\" text-anchor=\"middle\">dengan udara</text></svg>",
+     "ket": "Kedua jalur hampir berimpit di titik-titik yang terlihat. Bentuk yang salah baru ketahuan di tempat yang tidak bisa diperiksa. Jaraknya dilebih-lebihkan di gambar."
+    }
+   ],
+   "rumus": [
+    [
+     "Yang dibuat sekecil mungkin",
+     "\\[ S(s) = \\sum_{i} \\lVert P_i - F_i(s) \\rVert^2 \\qquad (0{,}1)^2 + (-0{,}3)^2 + (0{,}3)^2 + (-0{,}1)^2 = 0{,}20 \\]",
+     "<p>Contohnya dari garis lurus tadi. Kuadrat membuat satu titik yang meleset jauh lebih mahal daripada beberapa titik yang meleset sedikit.</p>"
+    ],
+    [
+     "Gerak kok",
+     "\\[ \\vec{a} = \\vec{g} - \\frac{g}{v_\\infty^2} \\, |\\vec{v}| \\, \\vec{v} \\qquad v_\\infty = 6{,}7 \\text{ m/detik} \\]",
+     "<p>Bagian kedua adalah rem udara, berlawanan dengan arah geraknya. Saat kok melaju 38 meter per detik, remnya (38 / 6,7)² = 32 kali gravitasi. Pada 6,7 meter per detik, rem dan gravitasi seimbang.</p>"
+    ],
+    [
+     "Membetulkan dugaan",
+     "\\[ s_{\\text{baru}} = s + (J^{\\top} J)^{-1} J^{\\top} (P - F(s)) \\]",
+     "<p>J mencatat seberapa jauh setiap titik bergeser kalau satu angka awal diubah sedikit. Dari situ dihitung perubahan yang paling mengurangi sisanya. Cara ini bernama Gauss-Newton.</p>"
+    ]
+   ],
+   "asumsi": [
+    [
+     "Tidak ada angin.",
+     "Di stadion ber-AC, embusan angin kecil saja sudah berpengaruh pada kok."
+    ],
+    [
+     "Koknya sesuai standar.",
+     "Bulu yang patah mengubah remnya. Di simulasi, setiap kok sedikit berbeda."
+    ],
+    [
+     "Kamera sudah disetel.",
+     "Letak garis dan kamera diketahui dengan tepat."
+    ],
+    [
+     "Goyangan titiknya 20 milimeter.",
+     "Anggapan kita, lebih kasar daripada sistem sungguhan."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Jadi kamera garis",
+   "lead": "Titik-titik adalah kok yang terlihat kamera. Gambar di bawahnya memperbesar garis lapangan: titik abu-abu tempat jatuh yang sebenarnya, titik lainnya hasil hitungan komputer.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"390\" aria-label=\"Lintasan kok dan titik jatuhnya\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"jk\"><button type=\"button\" class=\"on\" data-v=\"f\">Dengan hambatan udara</button><button type=\"button\" data-v=\"p\">Parabola biasa</button></div></div><div class=\"ctrl col\"><label>Kecepatan pukulan <output id=\"vO\"></output><input type=\"range\" id=\"v\" min=\"20\" max=\"60\" value=\"38\" step=\"1\"></label><label>Goyangan kamera <output id=\"gO\"></output><input type=\"range\" id=\"g\" min=\"0\" max=\"60\" value=\"20\" step=\"1\"></label><label>Tertutup sebelum jatuh <output id=\"hO\"></output><input type=\"range\" id=\"h\" min=\"0\" max=\"40\" value=\"15\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Ukur ulang</button></div></div></div>",
+   "coba": [
+    [
+     "Ganti dari \"Dengan hambatan udara\" ke \"Parabola biasa\".",
+     "Apakah garisnya kelihatan salah di bagian yang terlihat?",
+     "<p>Tidak terlalu. Tetapi jatuhnya meleset lebih dari satu meter, padahal dengan hambatan udara hanya beberapa milimeter.</p>\n<p><b>Artinya:</b> pas dengan data yang ada tidak menjamin benar di luar data itu.</p>"
+    ],
+    [
+     "Kembali ke hambatan udara. Tekan \"Ukur ulang\" beberapa kali.",
+     "Kenapa jawabannya berubah?",
+     "<p>Melesetnya berpindah, misalnya 4, 1, 0, lalu 4 milimeter.</p>\n<p><b>Artinya:</b> goyangan titiknya berbeda setiap kali. Sistem apa pun punya ragu seperti ini.</p>"
+    ],
+    [
+     "Perpanjang bagian yang tertutup menjadi 0,40 detik.",
+     "Seberapa parah?",
+     "<p>Kadang masih tepat, kadang meleset belasan milimeter.</p>\n<p><b>Artinya:</b> makin panjang bagian yang harus ditebak, makin besar ragunya. Karena itu dipasang banyak kamera dari berbagai arah.</p>"
+    ],
+    [
+     "Kembalikan ke 0,15 detik, perbesar goyangan kameranya menjadi 60 milimeter, lalu tekan \"Ukur ulang\" sepuluh kali.",
+     "Beranikah kamu memutuskan?",
+     "<p>Melesetnya bisa sampai 15 milimeter, padahal koknya hanya 10 milimeter di dalam garis. Keputusannya masih \"masuk\" selama melesetnya mengarah ke dalam.</p>\n<p><b>Artinya:</b> sebagian keputusan benar karena beruntung. Di sekitar garis, keputusan paling jujur adalah keputusan yang menyertakan ragunya. Peraturan memilih satu supaya permainan bisa lanjut.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke skor 20–19 dan tepuk tangan yang berirama. Layar tidak memutar rekaman kok yang mendarat. Ia memperlihatkan jalur yang paling cocok dengan puluhan titik, diteruskan sampai lantai. Hasilnya hampir selalu lebih baik daripada mata kita, dan tetap sebuah taksiran.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Jalur terbaik dekat dengan semua titik",
+     "Jumlah kuadrat melesetnya paling kecil."
+    ],
+    [
+     "Bentuk geraknya harus benar",
+     "Parabola meleset satu meter lebih."
+    ],
+    [
+     "Yang tertutup diteruskan",
+     "Dari empat angka awal pukulannya."
+    ],
+    [
+     "Gambar ulang adalah taksiran",
+     "Selisih beberapa milimeter tetap menyimpan ragu."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🛰️ Satelit",
+     "Menebak orbit dari beberapa pengamatan."
+    ],
+    [
+     "📍 GPS",
+     "Mencari posisi yang paling cocok dengan semua satelit."
+    ],
+    [
+     "🌠 Asteroid",
+     "Memeriksa apakah jalurnya mendekati bumi."
+    ],
+    [
+     "🗺️ Peta dari drone",
+     "Menyatukan ratusan foto menjadi satu."
+    ],
+    [
+     "🏹 Forensik",
+     "Menelusuri asal peluru dari bekasnya."
+    ],
+    [
+     "📈 Garis tren",
+     "Garis lurus di lembar kerja memakai cara yang sama."
+    ]
+   ],
+   "lakukan_judul": "Saat menonton tayangan ulang",
+   "lakukan": [
+    "Ingat bahwa yang kamu lihat gambar buatan komputer, bukan rekaman.",
+    "Kalau selisihnya beberapa milimeter, terima keputusannya tanpa merasa ada yang curang.",
+    "Saat main di lapangan kampung, minta orang yang berdiri sejajar garis untuk menilai.",
+    "Kalau menarik garis tren di lembar kerja, jangan meneruskannya terlalu jauh."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Buat <span class=\"hl\">kamera garis</span> bulu tangkis dengan Python",
+  "sub": "Kita cocokkan satu garis, menerbangkan sebuah kok, menebak tempat jatuhnya, lalu mengukur melesetnya dari dua ratus smes.",
+  "rencana": "Tempat jatuh yang sebenarnya kita ketahui, jadi melesetnya bisa dihitung dalam milimeter.",
+  "sederhana": "Sistem sungguhan menggabungkan beberapa kamera menjadi titik tiga dimensi sebelum mencocokkan lintasannya.",
+  "alat": [
+   [
+    "numpy",
+    "gerak kok dan pencocokan"
+   ],
+   [
+    "matplotlib",
+    "gambar lintasan"
+   ]
+  ],
+  "data": "Smes simulasi dengan hambatan udara, dilihat kamera 100 gambar per detik yang titiknya goyah 20 milimeter.",
+  "data_singkat": "200 smes simulasi",
+  "ringkas": "Cocokkan garis lurus, terbangkan kok, bandingkan dua bentuk, lalu ulangi dua ratus kali.",
+  "alur": [
+   "garis lurus",
+   "terbangkan kok",
+   "dua bentuk",
+   "200 smes"
+  ],
+  "asumsi": [
+   [
+    "Kecepatan jatuh tertinggi 6,7 meter per detik.",
+    "Dari Cohen dkk. Setiap kok sedikit berbeda."
+   ],
+   [
+    "0,15 detik terakhir tertutup.",
+    "Harus ditebak."
+   ],
+   [
+    "Geraknya di satu bidang.",
+    "Kok tidak membelok ke samping."
+   ],
+   [
+    "Goyangan titik 20 milimeter.",
+    "Sengaja kasar supaya ragunya terlihat."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Cocokkan satu garis",
+    "isi": "<p>Kemiringan dan awalnya dihitung langsung dari rata-rata.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 9,9 dan −2,6, dengan jumlah kuadrat 0,20. Garis lain yang tampak pas mendapat 0,50.</p>",
+    "keluaran": "garis y = 9.9 + (-2.6) t | sisa: [ 0.1 -0.3  0.3 -0.1] | jumlah kuadrat 0.20\ngaris lain, y = 10 - 2,5 t       | jumlah kuadrat 0.5"
+   },
+   {
+    "tag": "s",
+    "judul": "Terbangkan sebuah kok",
+    "isi": "<p>Setiap seperseratus detik kecepatannya dikurangi rem udara dan ditarik gravitasi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Jatuh di 9,566 meter setelah 0,88 detik. Kecepatannya turun dari 38 menjadi 6 meter per detik.</p>",
+    "keluaran": "Kok jatuh 9.566 m dari pemukul setelah 0.88 detik | melambat dari 38 menjadi 6 m/detik"
+   },
+   {
+    "tag": "s",
+    "judul": "Tebak tempat jatuhnya",
+    "isi": "<p><code>lengkung</code> memakai parabola, <code>fisika</code> membetulkan empat angka awal lima kali.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Parabola 8,293 meter, dengan hambatan udara 9,571 meter.</p>",
+    "keluaran": "73 titik terlihat | parabola: 8.293 m | dengan hambatan udara: 9.571 m | sebenarnya 9.566 m"
+   },
+   {
+    "tag": "s",
+    "judul": "Ulangi 200 smes",
+    "isi": "<p>Kecepatan, tinggi pukulan, dan koknya dibuat berbeda-beda.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Parabola rata-rata meleset 1.356 milimeter, cara fisika 16. Terukur 5 milimeter di luar berarti benar di luar 59%.</p>",
+    "keluaran": "Cara      | rata-rata meleset | 95% di bawah\nparabola  |           1356 mm | 1638 mm\nfisika    |             16 mm | 37 mm\nSimpangan cara fisika 20 mm. Kok yang terukur 5 mm di luar benar-benar di luar: 59% | 30 mm: 93%"
+   }
+  ],
+  "hasil": "<p>Lintasan satu smes dari samping.</p>\n<ul><li><b>Garis abu-abu tebal</b> adalah jalur sebenarnya. Di ujung kanan ia hampir tegak lurus.</li><li><b>Titik biru tua</b> adalah yang dilihat kamera, berhenti sebelum kok mendarat.</li><li><b>Garis oranye</b> adalah parabola. Ia menempel pada titik-titiknya, lalu jatuh lebih dari satu meter terlalu dekat.</li></ul>",
+  "file": "statville_100_kok.py",
+  "keluaran_penuh": "garis y = 9.9 + (-2.6) t | sisa: [ 0.1 -0.3  0.3 -0.1] | jumlah kuadrat 0.20\ngaris lain, y = 10 - 2,5 t       | jumlah kuadrat 0.5\n\nKok jatuh 9.566 m dari pemukul setelah 0.88 detik | melambat dari 38 menjadi 6 m/detik\n\n73 titik terlihat | parabola: 8.293 m | dengan hambatan udara: 9.571 m | sebenarnya 9.566 m\n\nCara      | rata-rata meleset | 95% di bawah\nparabola  |           1356 mm | 1638 mm\nfisika    |             16 mm | 37 mm\nSimpangan cara fisika 20 mm. Kok yang terukur 5 mm di luar benar-benar di luar: 59% | 30 mm: 93%",
+  "waktu": "6,8",
+  "grafik": "grafik/grafik_100.png"
+ }
+}
