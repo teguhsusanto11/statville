@@ -427,3 +427,19 @@ figure.ilus svg{display:block;width:100%;max-width:720px;height:auto;margin:6px 
 figure.ilus figcaption{text-align:center;margin-top:6px}
 .card.refleksi{margin-top:26px;border-left:4px solid var(--navy)}
 ol.mini{padding-left:20px;margin:8px 0 14px}ol.mini li{margin:6px 0}
+/* ===== susunan "metode": dasar -> masalah -> pengembangan ===== */
+nav.jalur.j8{grid-template-columns:repeat(4,1fr)}
+@media(max-width:620px){nav.jalur.j8{grid-template-columns:1fr 1fr}}
+.mas-t{background:rgba(245,158,11,.16);color:#92400E}
+.dlm{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:0 16px 16px 0;background:#fff;padding:18px 22px;margin-top:22px}
+.dlm .eyebrow{margin-bottom:8px;text-transform:none;letter-spacing:0;font-size:14.5px}
+.dlm p:last-child{margin-bottom:0}
+.step figure.ilus{margin:22px 0}
+.step table{margin:14px 0}
+.peta td{vertical-align:top;min-width:120px}
+.peta tr.mas td{background:#FFFBEB}
+.peta tr.kem td{background:rgba(37,99,235,.05)}
+tr.pilih td{background:rgba(37,99,235,.09);font-weight:600;color:var(--navy)}
+.sk .sumbu{filter:none;font:13px Inter,sans-serif;fill:var(--gray)}
+@media(max-width:620px){.sk .sumbu{font-size:19px}.step .ilus .hand{font-size:27px}.step figure.ilus{padding:10px}}
+nav.top a[data-nav],nav.top a.home-link,nav.top .brand{flex:none}

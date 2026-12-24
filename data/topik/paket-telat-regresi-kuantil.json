@@ -1,0 +1,469 @@
+{
+ "template": "metode",
+ "no": 105,
+ "judul": "Katanya paket sampai Rabu, kok baru datang Jumat?",
+ "bidang": "Logistik",
+ "konsep": "Regresi linear → regresi kuantil",
+ "title": "Katanya paket sampai Rabu, kok baru datang Jumat?",
+ "desc": "Perkiraan tiba sering meleset padahal hitungannya benar. Dijelaskan dari regresi linear, masalahnya, lalu regresi kuantil.",
+ "sumber": "Koenker, R., &amp; Bassett, G. (1978). Regression Quantiles, Econometrica 46(1), 33–50. Koenker, R., &amp; Hallock, K. F. (2001). Quantile Regression, Journal of Economic Perspectives 15(4). Preethi V, Sundaram, N., &amp; Tallamraju, R. B. Online Fashion Commerce: Modelling Customer Promise Date, arXiv 2105.00315. Ketepatan 36,56% dan 68,10% berasal dari data satu minggu bulan September. Paket di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Katanya Rabu. <span class=\"hl\">Kok baru datang Jumat?</span>",
+   "cerita": "<p>Minggu malam kamu memesan sepatu untuk kondangan hari Kamis. Di aplikasi tertulis: tiba hari Rabu. Aman.</p>\n<p>Rabu sore, paketnya masih di gudang transit. Kamis kamu berangkat dengan sepatu lama. Jumat siang, kurir mengetuk pintu.</p>\n<p>Angka Rabu itu hasil hitungan, dan hitungannya tidak salah. Lalu apa yang keliru?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"40\" y=\"70\" width=\"190\" height=\"290\" rx=\"24\"/><path d=\"M110 92 h50\"/><rect x=\"66\" y=\"130\" width=\"138\" height=\"74\" rx=\"10\"/></g><g class=\"ink thin\"><path d=\"M66 236 H204 M66 262 H170 M66 312 H204\"/><circle cx=\"80\" cy=\"312\" r=\"7\"/><circle cx=\"130\" cy=\"312\" r=\"7\"/></g><g class=\"acc\"><path d=\"M330 214 L430 182 L520 214 V318 L424 352 L330 318 Z M330 214 L424 248 L520 214 M424 248 V352 M376 198 L472 231 V262\"/></g><g class=\"ink thin\"><path d=\"M292 250 H252 M296 280 H262 M292 310 H246\"/></g><text x=\"135\" y=\"160\" class=\"hand\" text-anchor=\"middle\">tiba hari</text><text x=\"135\" y=\"190\" class=\"hand acc-t\" text-anchor=\"middle\">Rabu</text><text x=\"425\" y=\"120\" class=\"hand\" text-anchor=\"middle\">Jumat siang:</text><text x=\"425\" y=\"150\" class=\"hand\" text-anchor=\"middle\">“Pakeeet!”</text>",
+   "hero_alt": "Sketsa: layar HP bertuliskan tiba hari Rabu, dan kotak paket yang baru datang hari Jumat",
+   "stats": [
+    [
+     "40%",
+     "paket telat kalau janjinya memakai tebakan rata-rata.",
+     "Simulasi StatVille, 1.000 paket"
+    ],
+    [
+     "37% → 68%",
+     "janji tanggal tiba yang tepat di Myntra, toko baju daring India, setelah aturan manual diganti model regresi kuantil.",
+     "Preethi V, Sundaram &amp; Tallamraju, arXiv 2105.00315"
+    ],
+    [
+     "1978",
+     "tahun regresi kuantil diperkenalkan oleh Koenker dan Bassett.",
+     "Econometrica 46(1)"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "“Kapan sampai?” punya dua arti",
+   "lead": "Pembeli dan aplikasi memakai kalimat yang sama, tetapi yang dimaksud bisa berbeda.",
+   "isi": "<h3>Film jam tujuh</h3>\n<p>Perjalanan ke bioskop biasanya 30 menit. Kadang 20, kadang 50 kalau macet. Kalau filmnya mulai jam tujuh, kamu tidak akan berangkat tepat setengah tujuh. Kamu berangkat lebih awal, karena menunggu sebentar di lobi lebih enak daripada ketinggalan awal film.</p>\n<p>Jadi ada dua pertanyaan. <b>Biasanya berapa lama?</b> Jawabannya 30 menit. <b>Berapa lama supaya hampir pasti tidak telat?</b> Jawabannya lebih dekat ke 50.</p>\n<p>Waktu melihat “tiba hari Rabu”, kamu membacanya sebagai jawaban kedua. Padahal yang dihitung adalah jawaban pertama.</p>",
+   "pertanyaan": [
+    [
+     "Dari mana angka Rabu itu?",
+     "d4"
+    ],
+    [
+     "Kenapa hitungan yang benar bisa mengecewakan?",
+     "m1"
+    ],
+    [
+     "Kenapa tidak ditambah sehari dua hari saja?",
+     "m2"
+    ],
+    [
+     "Bagaimana membuat janji yang aman?",
+     "p2"
+    ],
+    [
+     "Kapan cara lama masih cukup?",
+     "banding"
+    ]
+   ],
+   "peta": {
+    "judul": "Peta pemecahan masalahnya",
+    "lead": "Setiap langkah untuk menyelesaikan masalah paketmu adalah satu tahap dari metodenya.",
+    "baris": [
+     [
+      "Dasar",
+      "Mengumpulkan catatan paket lama, menarik garis, membaca tebakannya",
+      "Regresi linear: data, persamaan garis, kuadrat terkecil, prediksi",
+      ""
+     ],
+     [
+      "Masalah",
+      "40% paket telat, dan cadangan yang sama tidak adil untuk paket jauh",
+      "Yang ditebak rata-rata, sebarannya melebar, hukumannya setimbang",
+      "mas"
+     ],
+     [
+      "Pengembangan",
+      "Menentukan batas aman, menghukum telat lebih berat, menarik garis baru, memeriksa janjinya",
+      "Regresi kuantil: memilih τ, pinball loss, prediksi kuantil, cakupan",
+      "kem"
+     ]
+    ]
+   }
+  },
+  "dasar": {
+   "nama": "regresi linear",
+   "h2": "Menebak dari kebiasaan",
+   "lead": "Regresi linear mencari satu garis lurus yang menggambarkan hubungan dua hal. Untuk paketmu, dua hal itu adalah jarak kirim dan lamanya di jalan. Begitu garisnya ketemu, paket yang belum sampai pun bisa ditebak.",
+   "langkah": [
+    {
+     "judul": "Kumpulkan catatan paket yang sudah sampai",
+     "label": "Apa yang sudah kita tahu?",
+     "isi": "<p>Toko ingin menebak kapan paketmu tiba. Bahan yang dipunyai adalah catatan 1.000 paket lama: seberapa jauh dikirim, dan berapa hari sampainya.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Jarak</th><th>Rata-rata sampai</th><th>9 dari 10 sampai dalam</th></tr><tr><td>Dekat, 50–500 km</td><td>1,5 hari</td><td>2,2 hari</td></tr><tr><td>Sedang, 500–1.000 km</td><td>2,8 hari</td><td>4,3 hari</td></tr><tr><td>Jauh, 1.000–1.500 km</td><td>4,2 hari</td><td>6,4 hari</td></tr></table></div>\n<p>Makin jauh makin lama, itu sudah bisa diduga. Simpan dulu kolom terakhir, karena nanti kita kembali ke sana.</p>",
+     "metode": {
+      "nama": "data berpasangan",
+      "rumus": "\\[ (x_1, y_1),\\; (x_2, y_2),\\; \\dots,\\; (x_{1000}, y_{1000}) \\]",
+      "baca": "<p>x adalah jarak dalam km dan y adalah lama kirim dalam hari. Satu pasang angka mewakili satu paket.</p>"
+     }
+    },
+    {
+     "judul": "Tarik satu garis di antara titik-titiknya",
+     "label": "Seperti apa polanya?",
+     "isi": "<p>Setiap paket digambar sebagai satu titik. Titik-titiknya naik ke kanan, jadi hubungannya bisa diringkas dengan satu garis. Garis itu cukup dijelaskan dengan dua angka: tingginya di pangkal, dan seberapa curam naiknya.</p>",
+     "metode": {
+      "nama": "persamaan garis",
+      "rumus": "\\[ \\hat{y} = b_0 + b_1 x \\]",
+      "baca": "<p>ŷ (dibaca “y topi”) adalah lama kirim yang ditebak. b₀ adalah pangkalnya, dan b₁ adalah tambahan hari untuk setiap tambahan 1 km.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 330\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><text x=\"46.0\" y=\"306\" text-anchor=\"middle\">0</text><text x=\"160.8\" y=\"306\" text-anchor=\"middle\">300</text><text x=\"275.6\" y=\"306\" text-anchor=\"middle\">600</text><text x=\"390.4\" y=\"306\" text-anchor=\"middle\">900</text><text x=\"505.2\" y=\"306\" text-anchor=\"middle\">1.200</text><text x=\"634.0\" y=\"306\" text-anchor=\"end\">1.500</text><text x=\"38\" y=\"222.5\" text-anchor=\"end\">3</text><path d=\"M46 218.5 H620\" stroke=\"#E5E7EB\"/><text x=\"38\" y=\"155.0\" text-anchor=\"end\">6</text><path d=\"M46 151.0 H620\" stroke=\"#E5E7EB\"/><text x=\"38\" y=\"87.5\" text-anchor=\"end\">9</text><path d=\"M46 83.5 H620\" stroke=\"#E5E7EB\"/><text x=\"38\" y=\"20.0\" text-anchor=\"end\">12</text><path d=\"M46 16.0 H620\" stroke=\"#E5E7EB\"/></g><g style=\"filter:none;fill:#B4BCC8\"><circle cx=\"419.2\" cy=\"208.9\" r=\"3\"/><circle cx=\"615.3\" cy=\"211.0\" r=\"3\"/><circle cx=\"118.8\" cy=\"237.2\" r=\"3\"/><circle cx=\"346.3\" cy=\"211.7\" r=\"3\"/><circle cx=\"285.1\" cy=\"207.4\" r=\"3\"/><circle cx=\"179.4\" cy=\"258.0\" r=\"3\"/><circle cx=\"555.3\" cy=\"192.9\" r=\"3\"/><circle cx=\"365.0\" cy=\"163.2\" r=\"3\"/><circle cx=\"404.8\" cy=\"205.5\" r=\"3\"/><circle cx=\"223.5\" cy=\"238.8\" r=\"3\"/><circle cx=\"373.7\" cy=\"244.1\" r=\"3\"/><circle cx=\"472.2\" cy=\"230.8\" r=\"3\"/><circle cx=\"175.5\" cy=\"254.2\" r=\"3\"/><circle cx=\"212.0\" cy=\"257.8\" r=\"3\"/><circle cx=\"245.7\" cy=\"253.1\" r=\"3\"/><circle cx=\"350.5\" cy=\"244.6\" r=\"3\"/><circle cx=\"318.1\" cy=\"214.8\" r=\"3\"/><circle cx=\"339.5\" cy=\"247.1\" r=\"3\"/><circle cx=\"398.9\" cy=\"223.0\" r=\"3\"/><circle cx=\"501.6\" cy=\"236.8\" r=\"3\"/><circle cx=\"473.0\" cy=\"232.9\" r=\"3\"/><circle cx=\"401.2\" cy=\"216.2\" r=\"3\"/><circle cx=\"510.1\" cy=\"231.7\" r=\"3\"/><circle cx=\"276.0\" cy=\"226.1\" r=\"3\"/><circle cx=\"260.2\" cy=\"219.2\" r=\"3\"/><circle cx=\"186.9\" cy=\"243.2\" r=\"3\"/><circle cx=\"466.8\" cy=\"199.4\" r=\"3\"/><circle cx=\"274.3\" cy=\"238.7\" r=\"3\"/><circle cx=\"274.3\" cy=\"216.5\" r=\"3\"/><circle cx=\"419.7\" cy=\"204.8\" r=\"3\"/><circle cx=\"258.5\" cy=\"246.6\" r=\"3\"/><circle cx=\"441.2\" cy=\"201.9\" r=\"3\"/><circle cx=\"404.9\" cy=\"154.3\" r=\"3\"/><circle cx=\"346.4\" cy=\"235.8\" r=\"3\"/><circle cx=\"421.0\" cy=\"219.0\" r=\"3\"/><circle cx=\"416.5\" cy=\"224.4\" r=\"3\"/><circle cx=\"252.7\" cy=\"255.6\" r=\"3\"/><circle cx=\"430.6\" cy=\"240.0\" r=\"3\"/><circle cx=\"188.5\" cy=\"246.2\" r=\"3\"/><circle cx=\"209.6\" cy=\"231.2\" r=\"3\"/><circle cx=\"374.0\" cy=\"213.7\" r=\"3\"/><circle cx=\"157.6\" cy=\"254.0\" r=\"3\"/><circle cx=\"394.6\" cy=\"155.5\" r=\"3\"/><circle cx=\"542.0\" cy=\"239.3\" r=\"3\"/><circle cx=\"539.1\" cy=\"198.3\" r=\"3\"/><circle cx=\"242.4\" cy=\"227.9\" r=\"3\"/><circle cx=\"151.7\" cy=\"261.1\" r=\"3\"/><circle cx=\"214.8\" cy=\"236.9\" r=\"3\"/><circle cx=\"444.0\" cy=\"188.9\" r=\"3\"/><circle cx=\"377.6\" cy=\"204.7\" r=\"3\"/><circle cx=\"367.3\" cy=\"214.8\" r=\"3\"/><circle cx=\"509.5\" cy=\"190.1\" r=\"3\"/><circle cx=\"82.7\" cy=\"262.8\" r=\"3\"/><circle cx=\"557.3\" cy=\"183.2\" r=\"3\"/><circle cx=\"336.0\" cy=\"232.5\" r=\"3\"/><circle cx=\"300.9\" cy=\"252.6\" r=\"3\"/><circle cx=\"467.2\" cy=\"144.1\" r=\"3\"/><circle cx=\"206.8\" cy=\"239.0\" r=\"3\"/><circle cx=\"575.4\" cy=\"191.4\" r=\"3\"/><circle cx=\"404.1\" cy=\"231.7\" r=\"3\"/><circle cx=\"523.7\" cy=\"183.4\" r=\"3\"/><circle cx=\"113.8\" cy=\"262.2\" r=\"3\"/><circle cx=\"144.5\" cy=\"259.6\" r=\"3\"/><circle cx=\"567.3\" cy=\"214.3\" r=\"3\"/><circle cx=\"118.0\" cy=\"263.3\" r=\"3\"/><circle cx=\"473.9\" cy=\"194.4\" r=\"3\"/><circle cx=\"71.8\" cy=\"260.5\" r=\"3\"/><circle cx=\"208.5\" cy=\"249.0\" r=\"3\"/><circle cx=\"217.5\" cy=\"258.1\" r=\"3\"/><circle cx=\"532.6\" cy=\"213.0\" r=\"3\"/><circle cx=\"238.3\" cy=\"241.6\" r=\"3\"/><circle cx=\"184.8\" cy=\"258.3\" r=\"3\"/><circle cx=\"76.9\" cy=\"256.9\" r=\"3\"/><circle cx=\"226.7\" cy=\"246.1\" r=\"3\"/><circle cx=\"547.1\" cy=\"111.7\" r=\"3\"/><circle cx=\"364.6\" cy=\"231.0\" r=\"3\"/><circle cx=\"83.2\" cy=\"259.4\" r=\"3\"/><circle cx=\"113.4\" cy=\"248.5\" r=\"3\"/><circle cx=\"211.4\" cy=\"247.6\" r=\"3\"/><circle cx=\"493.0\" cy=\"216.7\" r=\"3\"/><circle cx=\"174.2\" cy=\"227.6\" r=\"3\"/><circle cx=\"73.6\" cy=\"267.3\" r=\"3\"/><circle cx=\"615.2\" cy=\"144.6\" r=\"3\"/><circle cx=\"594.4\" cy=\"192.4\" r=\"3\"/><circle cx=\"410.6\" cy=\"239.6\" r=\"3\"/><circle cx=\"181.2\" cy=\"248.7\" r=\"3\"/><circle cx=\"390.3\" cy=\"219.4\" r=\"3\"/><circle cx=\"195.5\" cy=\"243.1\" r=\"3\"/><circle cx=\"429.7\" cy=\"230.0\" r=\"3\"/><circle cx=\"86.1\" cy=\"264.6\" r=\"3\"/><circle cx=\"473.1\" cy=\"234.5\" r=\"3\"/><circle cx=\"560.6\" cy=\"185.1\" r=\"3\"/><circle cx=\"511.4\" cy=\"212.8\" r=\"3\"/><circle cx=\"200.7\" cy=\"256.5\" r=\"3\"/><circle cx=\"112.1\" cy=\"243.2\" r=\"3\"/><circle cx=\"602.3\" cy=\"158.0\" r=\"3\"/><circle cx=\"319.7\" cy=\"209.8\" r=\"3\"/><circle cx=\"478.4\" cy=\"219.6\" r=\"3\"/><circle cx=\"589.6\" cy=\"214.4\" r=\"3\"/><circle cx=\"208.7\" cy=\"238.9\" r=\"3\"/><circle cx=\"616.8\" cy=\"157.1\" r=\"3\"/><circle cx=\"256.3\" cy=\"230.5\" r=\"3\"/><circle cx=\"412.0\" cy=\"240.1\" r=\"3\"/><circle cx=\"500.2\" cy=\"217.9\" r=\"3\"/><circle cx=\"368.8\" cy=\"158.2\" r=\"3\"/><circle cx=\"442.8\" cy=\"221.8\" r=\"3\"/><circle cx=\"564.2\" cy=\"220.3\" r=\"3\"/><circle cx=\"289.2\" cy=\"210.9\" r=\"3\"/><circle cx=\"77.0\" cy=\"260.4\" r=\"3\"/><circle cx=\"314.0\" cy=\"113.1\" r=\"3\"/><circle cx=\"549.0\" cy=\"146.0\" r=\"3\"/><circle cx=\"78.4\" cy=\"263.7\" r=\"3\"/><circle cx=\"480.1\" cy=\"182.8\" r=\"3\"/><circle cx=\"226.3\" cy=\"242.5\" r=\"3\"/><circle cx=\"475.6\" cy=\"207.8\" r=\"3\"/><circle cx=\"316.9\" cy=\"188.6\" r=\"3\"/><circle cx=\"488.7\" cy=\"200.8\" r=\"3\"/><circle cx=\"427.5\" cy=\"175.3\" r=\"3\"/><circle cx=\"139.7\" cy=\"256.6\" r=\"3\"/><circle cx=\"164.5\" cy=\"252.7\" r=\"3\"/><circle cx=\"350.2\" cy=\"239.3\" r=\"3\"/><circle cx=\"499.0\" cy=\"193.2\" r=\"3\"/><circle cx=\"444.9\" cy=\"237.7\" r=\"3\"/><circle cx=\"425.5\" cy=\"181.6\" r=\"3\"/><circle cx=\"301.8\" cy=\"226.6\" r=\"3\"/><circle cx=\"606.9\" cy=\"215.8\" r=\"3\"/><circle cx=\"597.0\" cy=\"228.0\" r=\"3\"/><circle cx=\"186.2\" cy=\"249.0\" r=\"3\"/><circle cx=\"257.4\" cy=\"203.6\" r=\"3\"/><circle cx=\"370.3\" cy=\"237.9\" r=\"3\"/><circle cx=\"81.4\" cy=\"266.6\" r=\"3\"/><circle cx=\"404.7\" cy=\"203.2\" r=\"3\"/><circle cx=\"297.4\" cy=\"242.1\" r=\"3\"/><circle cx=\"393.2\" cy=\"177.7\" r=\"3\"/><circle cx=\"174.5\" cy=\"247.2\" r=\"3\"/><circle cx=\"616.3\" cy=\"233.5\" r=\"3\"/><circle cx=\"125.7\" cy=\"246.9\" r=\"3\"/><circle cx=\"555.8\" cy=\"221.6\" r=\"3\"/><circle cx=\"234.4\" cy=\"238.2\" r=\"3\"/><circle cx=\"569.7\" cy=\"189.8\" r=\"3\"/><circle cx=\"583.3\" cy=\"104.3\" r=\"3\"/><circle cx=\"269.9\" cy=\"240.6\" r=\"3\"/><circle cx=\"315.4\" cy=\"231.0\" r=\"3\"/><circle cx=\"521.5\" cy=\"176.8\" r=\"3\"/><circle cx=\"288.4\" cy=\"241.5\" r=\"3\"/><circle cx=\"198.3\" cy=\"243.2\" r=\"3\"/><circle cx=\"168.6\" cy=\"254.1\" r=\"3\"/><circle cx=\"115.2\" cy=\"262.9\" r=\"3\"/><circle cx=\"70.9\" cy=\"262.7\" r=\"3\"/><circle cx=\"397.6\" cy=\"175.5\" r=\"3\"/><circle cx=\"612.9\" cy=\"195.3\" r=\"3\"/><circle cx=\"433.2\" cy=\"157.2\" r=\"3\"/><circle cx=\"92.6\" cy=\"256.4\" r=\"3\"/><circle cx=\"500.0\" cy=\"101.1\" r=\"3\"/><circle cx=\"224.2\" cy=\"242.5\" r=\"3\"/><circle cx=\"288.5\" cy=\"203.0\" r=\"3\"/><circle cx=\"442.8\" cy=\"236.0\" r=\"3\"/><circle cx=\"208.5\" cy=\"254.2\" r=\"3\"/><circle cx=\"293.1\" cy=\"250.6\" r=\"3\"/><circle cx=\"475.4\" cy=\"206.9\" r=\"3\"/><circle cx=\"276.5\" cy=\"246.1\" r=\"3\"/><circle cx=\"110.5\" cy=\"264.0\" r=\"3\"/><circle cx=\"549.8\" cy=\"179.4\" r=\"3\"/><circle cx=\"381.6\" cy=\"222.3\" r=\"3\"/><circle cx=\"409.4\" cy=\"65.8\" r=\"3\"/><circle cx=\"399.5\" cy=\"222.6\" r=\"3\"/><circle cx=\"80.4\" cy=\"264.1\" r=\"3\"/><circle cx=\"202.7\" cy=\"253.8\" r=\"3\"/><circle cx=\"180.6\" cy=\"254.9\" r=\"3\"/><circle cx=\"124.2\" cy=\"263.1\" r=\"3\"/><circle cx=\"164.0\" cy=\"239.8\" r=\"3\"/><circle cx=\"463.0\" cy=\"235.0\" r=\"3\"/><circle cx=\"325.6\" cy=\"232.6\" r=\"3\"/><circle cx=\"413.2\" cy=\"172.7\" r=\"3\"/><circle cx=\"215.0\" cy=\"256.6\" r=\"3\"/><circle cx=\"580.5\" cy=\"231.7\" r=\"3\"/><circle cx=\"165.1\" cy=\"248.8\" r=\"3\"/><circle cx=\"472.4\" cy=\"67.9\" r=\"3\"/><circle cx=\"500.3\" cy=\"216.0\" r=\"3\"/><circle cx=\"433.8\" cy=\"187.4\" r=\"3\"/><circle cx=\"201.0\" cy=\"217.9\" r=\"3\"/><circle cx=\"343.5\" cy=\"196.5\" r=\"3\"/><circle cx=\"72.7\" cy=\"264.2\" r=\"3\"/><circle cx=\"614.8\" cy=\"186.6\" r=\"3\"/><circle cx=\"215.5\" cy=\"223.0\" r=\"3\"/><circle cx=\"87.0\" cy=\"261.6\" r=\"3\"/><circle cx=\"291.0\" cy=\"241.2\" r=\"3\"/><circle cx=\"388.1\" cy=\"215.4\" r=\"3\"/><circle cx=\"357.0\" cy=\"222.8\" r=\"3\"/><circle cx=\"429.4\" cy=\"178.1\" r=\"3\"/><circle cx=\"277.0\" cy=\"234.7\" r=\"3\"/><circle cx=\"450.0\" cy=\"195.0\" r=\"3\"/><circle cx=\"482.3\" cy=\"197.8\" r=\"3\"/><circle cx=\"588.6\" cy=\"224.5\" r=\"3\"/><circle cx=\"111.4\" cy=\"265.1\" r=\"3\"/><circle cx=\"527.5\" cy=\"143.5\" r=\"3\"/><circle cx=\"332.2\" cy=\"196.8\" r=\"3\"/><circle cx=\"121.6\" cy=\"262.1\" r=\"3\"/><circle cx=\"544.4\" cy=\"127.5\" r=\"3\"/><circle cx=\"575.4\" cy=\"228.5\" r=\"3\"/><circle cx=\"134.8\" cy=\"259.8\" r=\"3\"/><circle cx=\"164.7\" cy=\"246.0\" r=\"3\"/><circle cx=\"604.7\" cy=\"195.2\" r=\"3\"/><circle cx=\"553.0\" cy=\"211.2\" r=\"3\"/><circle cx=\"493.6\" cy=\"188.1\" r=\"3\"/><circle cx=\"347.3\" cy=\"104.1\" r=\"3\"/><circle cx=\"270.9\" cy=\"212.1\" r=\"3\"/><circle cx=\"399.0\" cy=\"208.7\" r=\"3\"/><circle cx=\"443.4\" cy=\"207.9\" r=\"3\"/><circle cx=\"362.4\" cy=\"221.3\" r=\"3\"/><circle cx=\"611.2\" cy=\"180.0\" r=\"3\"/><circle cx=\"351.9\" cy=\"231.7\" r=\"3\"/><circle cx=\"312.7\" cy=\"246.0\" r=\"3\"/><circle cx=\"168.3\" cy=\"219.2\" r=\"3\"/><circle cx=\"573.2\" cy=\"213.7\" r=\"3\"/><circle cx=\"334.4\" cy=\"235.0\" r=\"3\"/><circle cx=\"389.3\" cy=\"232.8\" r=\"3\"/><circle cx=\"604.8\" cy=\"219.3\" r=\"3\"/><circle cx=\"543.1\" cy=\"214.1\" r=\"3\"/><circle cx=\"76.5\" cy=\"254.3\" r=\"3\"/><circle cx=\"111.5\" cy=\"264.2\" r=\"3\"/><circle cx=\"387.4\" cy=\"207.9\" r=\"3\"/><circle cx=\"216.6\" cy=\"209.9\" r=\"3\"/><circle cx=\"303.0\" cy=\"243.2\" r=\"3\"/><circle cx=\"80.8\" cy=\"262.5\" r=\"3\"/><circle cx=\"502.8\" cy=\"237.6\" r=\"3\"/><circle cx=\"517.1\" cy=\"238.5\" r=\"3\"/><circle cx=\"256.6\" cy=\"257.0\" r=\"3\"/><circle cx=\"441.9\" cy=\"243.9\" r=\"3\"/><circle cx=\"65.7\" cy=\"262.1\" r=\"3\"/><circle cx=\"266.5\" cy=\"194.2\" r=\"3\"/><circle cx=\"203.7\" cy=\"256.2\" r=\"3\"/><circle cx=\"184.7\" cy=\"243.5\" r=\"3\"/><circle cx=\"282.8\" cy=\"222.5\" r=\"3\"/><circle cx=\"87.1\" cy=\"262.3\" r=\"3\"/><circle cx=\"507.2\" cy=\"222.8\" r=\"3\"/><circle cx=\"233.1\" cy=\"230.9\" r=\"3\"/><circle cx=\"312.6\" cy=\"247.4\" r=\"3\"/><circle cx=\"212.3\" cy=\"252.2\" r=\"3\"/><circle cx=\"280.5\" cy=\"227.2\" r=\"3\"/><circle cx=\"528.8\" cy=\"199.5\" r=\"3\"/><circle cx=\"531.3\" cy=\"219.2\" r=\"3\"/><circle cx=\"507.0\" cy=\"213.6\" r=\"3\"/><circle cx=\"570.6\" cy=\"189.1\" r=\"3\"/><circle cx=\"170.4\" cy=\"248.8\" r=\"3\"/><circle cx=\"614.5\" cy=\"48.2\" r=\"3\"/><circle cx=\"522.0\" cy=\"207.0\" r=\"3\"/><circle cx=\"133.7\" cy=\"259.5\" r=\"3\"/><circle cx=\"489.0\" cy=\"105.9\" r=\"3\"/><circle cx=\"331.7\" cy=\"205.0\" r=\"3\"/><circle cx=\"357.7\" cy=\"166.7\" r=\"3\"/><circle cx=\"71.7\" cy=\"267.8\" r=\"3\"/><circle cx=\"424.2\" cy=\"211.5\" r=\"3\"/><circle cx=\"82.8\" cy=\"261.0\" r=\"3\"/><circle cx=\"437.5\" cy=\"229.7\" r=\"3\"/><circle cx=\"352.5\" cy=\"238.6\" r=\"3\"/><circle cx=\"263.4\" cy=\"249.9\" r=\"3\"/><circle cx=\"454.7\" cy=\"223.5\" r=\"3\"/><circle cx=\"477.3\" cy=\"198.0\" r=\"3\"/></g><path d=\"M46 286 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"343.0\" y=\"326\" class=\"hand sm\" text-anchor=\"middle\">jarak kirim (km)</text><text x=\"52\" y=\"28\" class=\"hand sm\">sampai dalam (hari)</text><g class=\"ink\"><path d=\"M65.1 264.9 L620.0 176.6\"/></g><text x=\"539.6\" y=\"160.0\" class=\"hand\" text-anchor=\"middle\">garis tebakan</text></svg>",
+     "ket": "Titik abu-abu adalah paket. Supaya tidak penuh, yang digambar 260 dari 1.000 paket."
+    },
+    {
+     "judul": "Pilih garis yang selisihnya paling kecil",
+     "label": "Garis mana yang dipakai?",
+     "isi": "<p>Banyak garis bisa ditarik. Untuk memilih, lihat jarak tegak dari setiap titik ke garisnya. Itulah <b>sisa</b>, yaitu selisih antara kenyataan dan tebakan.</p>\n<p>Titik di atas garis berarti paketnya lebih lambat dari tebakan. Titik di bawahnya berarti lebih cepat. Kalau selisihnya langsung dijumlahkan, yang lambat dan yang cepat saling menghapus. Karena itu setiap selisih dikuadratkan dulu, lalu dicari garis dengan jumlah paling kecil.</p>",
+     "metode": {
+      "nama": "kuadrat terkecil",
+      "rumus": "\\[ \\min_{b_0,\\,b_1} \\sum_{i=1}^{1000} \\left(y_i - b_0 - b_1 x_i\\right)^2 \\;\\Rightarrow\\; b_1 = \\frac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum (x_i - \\bar{x})^2}, \\quad b_0 = \\bar{y} - b_1 \\bar{x} \\]",
+      "baca": "<p>Garis di atas huruf berarti rata-rata. Dari 1.000 paket tadi didapat b₀ = 0,80 hari dan b₁ = 0,0027 hari per km, atau 0,27 hari untuk setiap 100 km.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 330\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><text x=\"46.0\" y=\"306\" text-anchor=\"middle\">0</text><text x=\"160.8\" y=\"306\" text-anchor=\"middle\">300</text><text x=\"275.6\" y=\"306\" text-anchor=\"middle\">600</text><text x=\"390.4\" y=\"306\" text-anchor=\"middle\">900</text><text x=\"505.2\" y=\"306\" text-anchor=\"middle\">1.200</text><text x=\"634.0\" y=\"306\" text-anchor=\"end\">1.500</text><text x=\"38\" y=\"222.5\" text-anchor=\"end\">3</text><path d=\"M46 218.5 H620\" stroke=\"#E5E7EB\"/><text x=\"38\" y=\"155.0\" text-anchor=\"end\">6</text><path d=\"M46 151.0 H620\" stroke=\"#E5E7EB\"/><text x=\"38\" y=\"87.5\" text-anchor=\"end\">9</text><path d=\"M46 83.5 H620\" stroke=\"#E5E7EB\"/><text x=\"38\" y=\"20.0\" text-anchor=\"end\">12</text><path d=\"M46 16.0 H620\" stroke=\"#E5E7EB\"/></g><g style=\"filter:none;fill:#B4BCC8\"></g><path d=\"M46 286 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"343.0\" y=\"326\" class=\"hand sm\" text-anchor=\"middle\">jarak kirim (km)</text><text x=\"52\" y=\"28\" class=\"hand sm\">sampai dalam (hari)</text><g class=\"ink\"><path d=\"M65.1 264.9 L620.0 176.6\"/></g><g class=\"ink thin\"><path d=\"M419.2 208.6 V208.9\"/><path d=\"M615.3 177.4 V211.0\"/><path d=\"M118.8 256.4 V237.2\"/><path d=\"M346.3 220.2 V211.7\"/><path d=\"M285.1 229.9 V207.4\"/><path d=\"M179.4 246.7 V258.0\"/><path d=\"M555.3 186.9 V192.9\"/><path d=\"M365.0 217.2 V163.2\"/><path d=\"M404.8 210.9 V205.5\"/><path d=\"M223.5 239.7 V238.8\"/><path d=\"M373.7 215.8 V244.1\"/><path d=\"M472.2 200.1 V230.8\"/><path d=\"M175.5 247.4 V254.2\"/><path d=\"M212.0 241.5 V257.8\"/></g><circle cx=\"419.2\" cy=\"208.9\" r=\"5\" fill=\"#13315C\"/><circle cx=\"615.3\" cy=\"211.0\" r=\"5\" fill=\"#13315C\"/><circle cx=\"118.8\" cy=\"237.2\" r=\"5\" fill=\"#F59E0B\"/><circle cx=\"346.3\" cy=\"211.7\" r=\"5\" fill=\"#F59E0B\"/><circle cx=\"285.1\" cy=\"207.4\" r=\"5\" fill=\"#F59E0B\"/><circle cx=\"179.4\" cy=\"258.0\" r=\"5\" fill=\"#13315C\"/><circle cx=\"555.3\" cy=\"192.9\" r=\"5\" fill=\"#13315C\"/><circle cx=\"365.0\" cy=\"163.2\" r=\"5\" fill=\"#F59E0B\"/><circle cx=\"404.8\" cy=\"205.5\" r=\"5\" fill=\"#F59E0B\"/><circle cx=\"223.5\" cy=\"238.8\" r=\"5\" fill=\"#F59E0B\"/><circle cx=\"373.7\" cy=\"244.1\" r=\"5\" fill=\"#13315C\"/><circle cx=\"472.2\" cy=\"230.8\" r=\"5\" fill=\"#13315C\"/><circle cx=\"175.5\" cy=\"254.2\" r=\"5\" fill=\"#13315C\"/><circle cx=\"212.0\" cy=\"257.8\" r=\"5\" fill=\"#13315C\"/></svg>",
+     "ket": "Empat belas paket sebagai contoh. Kuning lebih lambat dari tebakan, biru tua lebih cepat."
+    },
+    {
+     "judul": "Baca tebakan untuk paketmu",
+     "label": "Kapan sepatunya sampai?",
+     "isi": "<p>Gudangnya berjarak 800 km dari rumahmu. Masukkan jarak itu ke garisnya: pangkal 0,80 hari, ditambah delapan kali 0,27 hari. Hasilnya 3,0 hari. Kamu memesan hari Minggu, jadi aplikasi menulis <b>tiba hari Rabu</b>.</p>",
+     "metode": {
+      "nama": "prediksi",
+      "rumus": "\\[ \\hat{y} = 0{,}80 + 0{,}27 \\times \\frac{800}{100} = 0{,}80 + 2{,}16 \\approx 3{,}0 \\text{ hari} \\]",
+      "baca": "<p>Hitungannya benar. Datanya juga benar. Lalu kenapa sepatunya baru datang hari Jumat?</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 330\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><text x=\"46.0\" y=\"306\" text-anchor=\"middle\">0</text><text x=\"160.8\" y=\"306\" text-anchor=\"middle\">300</text><text x=\"275.6\" y=\"306\" text-anchor=\"middle\">600</text><text x=\"390.4\" y=\"306\" text-anchor=\"middle\">900</text><text x=\"505.2\" y=\"306\" text-anchor=\"middle\">1.200</text><text x=\"634.0\" y=\"306\" text-anchor=\"end\">1.500</text><text x=\"38\" y=\"222.5\" text-anchor=\"end\">3</text><path d=\"M46 218.5 H620\" stroke=\"#E5E7EB\"/><text x=\"38\" y=\"155.0\" text-anchor=\"end\">6</text><path d=\"M46 151.0 H620\" stroke=\"#E5E7EB\"/><text x=\"38\" y=\"87.5\" text-anchor=\"end\">9</text><path d=\"M46 83.5 H620\" stroke=\"#E5E7EB\"/><text x=\"38\" y=\"20.0\" text-anchor=\"end\">12</text><path d=\"M46 16.0 H620\" stroke=\"#E5E7EB\"/></g><g style=\"filter:none;fill:#B4BCC8\"><circle cx=\"419.2\" cy=\"208.9\" r=\"3\"/><circle cx=\"615.3\" cy=\"211.0\" r=\"3\"/><circle cx=\"118.8\" cy=\"237.2\" r=\"3\"/><circle cx=\"346.3\" cy=\"211.7\" r=\"3\"/><circle cx=\"285.1\" cy=\"207.4\" r=\"3\"/><circle cx=\"179.4\" cy=\"258.0\" r=\"3\"/><circle cx=\"555.3\" cy=\"192.9\" r=\"3\"/><circle cx=\"365.0\" cy=\"163.2\" r=\"3\"/><circle cx=\"404.8\" cy=\"205.5\" r=\"3\"/><circle cx=\"223.5\" cy=\"238.8\" r=\"3\"/><circle cx=\"373.7\" cy=\"244.1\" r=\"3\"/><circle cx=\"472.2\" cy=\"230.8\" r=\"3\"/><circle cx=\"175.5\" cy=\"254.2\" r=\"3\"/><circle cx=\"212.0\" cy=\"257.8\" r=\"3\"/><circle cx=\"245.7\" cy=\"253.1\" r=\"3\"/><circle cx=\"350.5\" cy=\"244.6\" r=\"3\"/><circle cx=\"318.1\" cy=\"214.8\" r=\"3\"/><circle cx=\"339.5\" cy=\"247.1\" r=\"3\"/><circle cx=\"398.9\" cy=\"223.0\" r=\"3\"/><circle cx=\"501.6\" cy=\"236.8\" r=\"3\"/><circle cx=\"473.0\" cy=\"232.9\" r=\"3\"/><circle cx=\"401.2\" cy=\"216.2\" r=\"3\"/><circle cx=\"510.1\" cy=\"231.7\" r=\"3\"/><circle cx=\"276.0\" cy=\"226.1\" r=\"3\"/><circle cx=\"260.2\" cy=\"219.2\" r=\"3\"/><circle cx=\"186.9\" cy=\"243.2\" r=\"3\"/><circle cx=\"466.8\" cy=\"199.4\" r=\"3\"/><circle cx=\"274.3\" cy=\"238.7\" r=\"3\"/><circle cx=\"274.3\" cy=\"216.5\" r=\"3\"/><circle cx=\"419.7\" cy=\"204.8\" r=\"3\"/><circle cx=\"258.5\" cy=\"246.6\" r=\"3\"/><circle cx=\"441.2\" cy=\"201.9\" r=\"3\"/><circle cx=\"404.9\" cy=\"154.3\" r=\"3\"/><circle cx=\"346.4\" cy=\"235.8\" r=\"3\"/><circle cx=\"421.0\" cy=\"219.0\" r=\"3\"/><circle cx=\"416.5\" cy=\"224.4\" r=\"3\"/><circle cx=\"252.7\" cy=\"255.6\" r=\"3\"/><circle cx=\"430.6\" cy=\"240.0\" r=\"3\"/><circle cx=\"188.5\" cy=\"246.2\" r=\"3\"/><circle cx=\"209.6\" cy=\"231.2\" r=\"3\"/><circle cx=\"374.0\" cy=\"213.7\" r=\"3\"/><circle cx=\"157.6\" cy=\"254.0\" r=\"3\"/><circle cx=\"394.6\" cy=\"155.5\" r=\"3\"/><circle cx=\"542.0\" cy=\"239.3\" r=\"3\"/><circle cx=\"539.1\" cy=\"198.3\" r=\"3\"/><circle cx=\"242.4\" cy=\"227.9\" r=\"3\"/><circle cx=\"151.7\" cy=\"261.1\" r=\"3\"/><circle cx=\"214.8\" cy=\"236.9\" r=\"3\"/><circle cx=\"444.0\" cy=\"188.9\" r=\"3\"/><circle cx=\"377.6\" cy=\"204.7\" r=\"3\"/><circle cx=\"367.3\" cy=\"214.8\" r=\"3\"/><circle cx=\"509.5\" cy=\"190.1\" r=\"3\"/><circle cx=\"82.7\" cy=\"262.8\" r=\"3\"/><circle cx=\"557.3\" cy=\"183.2\" r=\"3\"/><circle cx=\"336.0\" cy=\"232.5\" r=\"3\"/><circle cx=\"300.9\" cy=\"252.6\" r=\"3\"/><circle cx=\"467.2\" cy=\"144.1\" r=\"3\"/><circle cx=\"206.8\" cy=\"239.0\" r=\"3\"/><circle cx=\"575.4\" cy=\"191.4\" r=\"3\"/><circle cx=\"404.1\" cy=\"231.7\" r=\"3\"/><circle cx=\"523.7\" cy=\"183.4\" r=\"3\"/><circle cx=\"113.8\" cy=\"262.2\" r=\"3\"/><circle cx=\"144.5\" cy=\"259.6\" r=\"3\"/><circle cx=\"567.3\" cy=\"214.3\" r=\"3\"/><circle cx=\"118.0\" cy=\"263.3\" r=\"3\"/><circle cx=\"473.9\" cy=\"194.4\" r=\"3\"/><circle cx=\"71.8\" cy=\"260.5\" r=\"3\"/><circle cx=\"208.5\" cy=\"249.0\" r=\"3\"/><circle cx=\"217.5\" cy=\"258.1\" r=\"3\"/><circle cx=\"532.6\" cy=\"213.0\" r=\"3\"/><circle cx=\"238.3\" cy=\"241.6\" r=\"3\"/><circle cx=\"184.8\" cy=\"258.3\" r=\"3\"/><circle cx=\"76.9\" cy=\"256.9\" r=\"3\"/><circle cx=\"226.7\" cy=\"246.1\" r=\"3\"/><circle cx=\"547.1\" cy=\"111.7\" r=\"3\"/><circle cx=\"364.6\" cy=\"231.0\" r=\"3\"/><circle cx=\"83.2\" cy=\"259.4\" r=\"3\"/><circle cx=\"113.4\" cy=\"248.5\" r=\"3\"/><circle cx=\"211.4\" cy=\"247.6\" r=\"3\"/><circle cx=\"493.0\" cy=\"216.7\" r=\"3\"/><circle cx=\"174.2\" cy=\"227.6\" r=\"3\"/><circle cx=\"73.6\" cy=\"267.3\" r=\"3\"/><circle cx=\"615.2\" cy=\"144.6\" r=\"3\"/><circle cx=\"594.4\" cy=\"192.4\" r=\"3\"/><circle cx=\"410.6\" cy=\"239.6\" r=\"3\"/><circle cx=\"181.2\" cy=\"248.7\" r=\"3\"/><circle cx=\"390.3\" cy=\"219.4\" r=\"3\"/><circle cx=\"195.5\" cy=\"243.1\" r=\"3\"/><circle cx=\"429.7\" cy=\"230.0\" r=\"3\"/><circle cx=\"86.1\" cy=\"264.6\" r=\"3\"/><circle cx=\"473.1\" cy=\"234.5\" r=\"3\"/><circle cx=\"560.6\" cy=\"185.1\" r=\"3\"/><circle cx=\"511.4\" cy=\"212.8\" r=\"3\"/><circle cx=\"200.7\" cy=\"256.5\" r=\"3\"/><circle cx=\"112.1\" cy=\"243.2\" r=\"3\"/><circle cx=\"602.3\" cy=\"158.0\" r=\"3\"/><circle cx=\"319.7\" cy=\"209.8\" r=\"3\"/><circle cx=\"478.4\" cy=\"219.6\" r=\"3\"/><circle cx=\"589.6\" cy=\"214.4\" r=\"3\"/><circle cx=\"208.7\" cy=\"238.9\" r=\"3\"/><circle cx=\"616.8\" cy=\"157.1\" r=\"3\"/><circle cx=\"256.3\" cy=\"230.5\" r=\"3\"/><circle cx=\"412.0\" cy=\"240.1\" r=\"3\"/><circle cx=\"500.2\" cy=\"217.9\" r=\"3\"/><circle cx=\"368.8\" cy=\"158.2\" r=\"3\"/><circle cx=\"442.8\" cy=\"221.8\" r=\"3\"/><circle cx=\"564.2\" cy=\"220.3\" r=\"3\"/><circle cx=\"289.2\" cy=\"210.9\" r=\"3\"/><circle cx=\"77.0\" cy=\"260.4\" r=\"3\"/><circle cx=\"314.0\" cy=\"113.1\" r=\"3\"/><circle cx=\"549.0\" cy=\"146.0\" r=\"3\"/><circle cx=\"78.4\" cy=\"263.7\" r=\"3\"/><circle cx=\"480.1\" cy=\"182.8\" r=\"3\"/><circle cx=\"226.3\" cy=\"242.5\" r=\"3\"/><circle cx=\"475.6\" cy=\"207.8\" r=\"3\"/><circle cx=\"316.9\" cy=\"188.6\" r=\"3\"/><circle cx=\"488.7\" cy=\"200.8\" r=\"3\"/><circle cx=\"427.5\" cy=\"175.3\" r=\"3\"/><circle cx=\"139.7\" cy=\"256.6\" r=\"3\"/><circle cx=\"164.5\" cy=\"252.7\" r=\"3\"/><circle cx=\"350.2\" cy=\"239.3\" r=\"3\"/><circle cx=\"499.0\" cy=\"193.2\" r=\"3\"/><circle cx=\"444.9\" cy=\"237.7\" r=\"3\"/><circle cx=\"425.5\" cy=\"181.6\" r=\"3\"/><circle cx=\"301.8\" cy=\"226.6\" r=\"3\"/><circle cx=\"606.9\" cy=\"215.8\" r=\"3\"/><circle cx=\"597.0\" cy=\"228.0\" r=\"3\"/><circle cx=\"186.2\" cy=\"249.0\" r=\"3\"/><circle cx=\"257.4\" cy=\"203.6\" r=\"3\"/><circle cx=\"370.3\" cy=\"237.9\" r=\"3\"/><circle cx=\"81.4\" cy=\"266.6\" r=\"3\"/><circle cx=\"404.7\" cy=\"203.2\" r=\"3\"/><circle cx=\"297.4\" cy=\"242.1\" r=\"3\"/><circle cx=\"393.2\" cy=\"177.7\" r=\"3\"/><circle cx=\"174.5\" cy=\"247.2\" r=\"3\"/><circle cx=\"616.3\" cy=\"233.5\" r=\"3\"/><circle cx=\"125.7\" cy=\"246.9\" r=\"3\"/><circle cx=\"555.8\" cy=\"221.6\" r=\"3\"/><circle cx=\"234.4\" cy=\"238.2\" r=\"3\"/><circle cx=\"569.7\" cy=\"189.8\" r=\"3\"/><circle cx=\"583.3\" cy=\"104.3\" r=\"3\"/><circle cx=\"269.9\" cy=\"240.6\" r=\"3\"/><circle cx=\"315.4\" cy=\"231.0\" r=\"3\"/><circle cx=\"521.5\" cy=\"176.8\" r=\"3\"/><circle cx=\"288.4\" cy=\"241.5\" r=\"3\"/><circle cx=\"198.3\" cy=\"243.2\" r=\"3\"/><circle cx=\"168.6\" cy=\"254.1\" r=\"3\"/><circle cx=\"115.2\" cy=\"262.9\" r=\"3\"/><circle cx=\"70.9\" cy=\"262.7\" r=\"3\"/><circle cx=\"397.6\" cy=\"175.5\" r=\"3\"/><circle cx=\"612.9\" cy=\"195.3\" r=\"3\"/><circle cx=\"433.2\" cy=\"157.2\" r=\"3\"/><circle cx=\"92.6\" cy=\"256.4\" r=\"3\"/><circle cx=\"500.0\" cy=\"101.1\" r=\"3\"/><circle cx=\"224.2\" cy=\"242.5\" r=\"3\"/><circle cx=\"288.5\" cy=\"203.0\" r=\"3\"/><circle cx=\"442.8\" cy=\"236.0\" r=\"3\"/><circle cx=\"208.5\" cy=\"254.2\" r=\"3\"/><circle cx=\"293.1\" cy=\"250.6\" r=\"3\"/><circle cx=\"475.4\" cy=\"206.9\" r=\"3\"/><circle cx=\"276.5\" cy=\"246.1\" r=\"3\"/><circle cx=\"110.5\" cy=\"264.0\" r=\"3\"/><circle cx=\"549.8\" cy=\"179.4\" r=\"3\"/><circle cx=\"381.6\" cy=\"222.3\" r=\"3\"/><circle cx=\"409.4\" cy=\"65.8\" r=\"3\"/><circle cx=\"399.5\" cy=\"222.6\" r=\"3\"/><circle cx=\"80.4\" cy=\"264.1\" r=\"3\"/><circle cx=\"202.7\" cy=\"253.8\" r=\"3\"/><circle cx=\"180.6\" cy=\"254.9\" r=\"3\"/><circle cx=\"124.2\" cy=\"263.1\" r=\"3\"/><circle cx=\"164.0\" cy=\"239.8\" r=\"3\"/><circle cx=\"463.0\" cy=\"235.0\" r=\"3\"/><circle cx=\"325.6\" cy=\"232.6\" r=\"3\"/><circle cx=\"413.2\" cy=\"172.7\" r=\"3\"/><circle cx=\"215.0\" cy=\"256.6\" r=\"3\"/><circle cx=\"580.5\" cy=\"231.7\" r=\"3\"/><circle cx=\"165.1\" cy=\"248.8\" r=\"3\"/><circle cx=\"472.4\" cy=\"67.9\" r=\"3\"/><circle cx=\"500.3\" cy=\"216.0\" r=\"3\"/><circle cx=\"433.8\" cy=\"187.4\" r=\"3\"/><circle cx=\"201.0\" cy=\"217.9\" r=\"3\"/><circle cx=\"343.5\" cy=\"196.5\" r=\"3\"/><circle cx=\"72.7\" cy=\"264.2\" r=\"3\"/><circle cx=\"614.8\" cy=\"186.6\" r=\"3\"/><circle cx=\"215.5\" cy=\"223.0\" r=\"3\"/><circle cx=\"87.0\" cy=\"261.6\" r=\"3\"/><circle cx=\"291.0\" cy=\"241.2\" r=\"3\"/><circle cx=\"388.1\" cy=\"215.4\" r=\"3\"/><circle cx=\"357.0\" cy=\"222.8\" r=\"3\"/><circle cx=\"429.4\" cy=\"178.1\" r=\"3\"/><circle cx=\"277.0\" cy=\"234.7\" r=\"3\"/><circle cx=\"450.0\" cy=\"195.0\" r=\"3\"/><circle cx=\"482.3\" cy=\"197.8\" r=\"3\"/><circle cx=\"588.6\" cy=\"224.5\" r=\"3\"/><circle cx=\"111.4\" cy=\"265.1\" r=\"3\"/><circle cx=\"527.5\" cy=\"143.5\" r=\"3\"/><circle cx=\"332.2\" cy=\"196.8\" r=\"3\"/><circle cx=\"121.6\" cy=\"262.1\" r=\"3\"/><circle cx=\"544.4\" cy=\"127.5\" r=\"3\"/><circle cx=\"575.4\" cy=\"228.5\" r=\"3\"/><circle cx=\"134.8\" cy=\"259.8\" r=\"3\"/><circle cx=\"164.7\" cy=\"246.0\" r=\"3\"/><circle cx=\"604.7\" cy=\"195.2\" r=\"3\"/><circle cx=\"553.0\" cy=\"211.2\" r=\"3\"/><circle cx=\"493.6\" cy=\"188.1\" r=\"3\"/><circle cx=\"347.3\" cy=\"104.1\" r=\"3\"/><circle cx=\"270.9\" cy=\"212.1\" r=\"3\"/><circle cx=\"399.0\" cy=\"208.7\" r=\"3\"/><circle cx=\"443.4\" cy=\"207.9\" r=\"3\"/><circle cx=\"362.4\" cy=\"221.3\" r=\"3\"/><circle cx=\"611.2\" cy=\"180.0\" r=\"3\"/><circle cx=\"351.9\" cy=\"231.7\" r=\"3\"/><circle cx=\"312.7\" cy=\"246.0\" r=\"3\"/><circle cx=\"168.3\" cy=\"219.2\" r=\"3\"/><circle cx=\"573.2\" cy=\"213.7\" r=\"3\"/><circle cx=\"334.4\" cy=\"235.0\" r=\"3\"/><circle cx=\"389.3\" cy=\"232.8\" r=\"3\"/><circle cx=\"604.8\" cy=\"219.3\" r=\"3\"/><circle cx=\"543.1\" cy=\"214.1\" r=\"3\"/><circle cx=\"76.5\" cy=\"254.3\" r=\"3\"/><circle cx=\"111.5\" cy=\"264.2\" r=\"3\"/><circle cx=\"387.4\" cy=\"207.9\" r=\"3\"/><circle cx=\"216.6\" cy=\"209.9\" r=\"3\"/><circle cx=\"303.0\" cy=\"243.2\" r=\"3\"/><circle cx=\"80.8\" cy=\"262.5\" r=\"3\"/><circle cx=\"502.8\" cy=\"237.6\" r=\"3\"/><circle cx=\"517.1\" cy=\"238.5\" r=\"3\"/><circle cx=\"256.6\" cy=\"257.0\" r=\"3\"/><circle cx=\"441.9\" cy=\"243.9\" r=\"3\"/><circle cx=\"65.7\" cy=\"262.1\" r=\"3\"/><circle cx=\"266.5\" cy=\"194.2\" r=\"3\"/><circle cx=\"203.7\" cy=\"256.2\" r=\"3\"/><circle cx=\"184.7\" cy=\"243.5\" r=\"3\"/><circle cx=\"282.8\" cy=\"222.5\" r=\"3\"/><circle cx=\"87.1\" cy=\"262.3\" r=\"3\"/><circle cx=\"507.2\" cy=\"222.8\" r=\"3\"/><circle cx=\"233.1\" cy=\"230.9\" r=\"3\"/><circle cx=\"312.6\" cy=\"247.4\" r=\"3\"/><circle cx=\"212.3\" cy=\"252.2\" r=\"3\"/><circle cx=\"280.5\" cy=\"227.2\" r=\"3\"/><circle cx=\"528.8\" cy=\"199.5\" r=\"3\"/><circle cx=\"531.3\" cy=\"219.2\" r=\"3\"/><circle cx=\"507.0\" cy=\"213.6\" r=\"3\"/><circle cx=\"570.6\" cy=\"189.1\" r=\"3\"/><circle cx=\"170.4\" cy=\"248.8\" r=\"3\"/><circle cx=\"614.5\" cy=\"48.2\" r=\"3\"/><circle cx=\"522.0\" cy=\"207.0\" r=\"3\"/><circle cx=\"133.7\" cy=\"259.5\" r=\"3\"/><circle cx=\"489.0\" cy=\"105.9\" r=\"3\"/><circle cx=\"331.7\" cy=\"205.0\" r=\"3\"/><circle cx=\"357.7\" cy=\"166.7\" r=\"3\"/><circle cx=\"71.7\" cy=\"267.8\" r=\"3\"/><circle cx=\"424.2\" cy=\"211.5\" r=\"3\"/><circle cx=\"82.8\" cy=\"261.0\" r=\"3\"/><circle cx=\"437.5\" cy=\"229.7\" r=\"3\"/><circle cx=\"352.5\" cy=\"238.6\" r=\"3\"/><circle cx=\"263.4\" cy=\"249.9\" r=\"3\"/><circle cx=\"454.7\" cy=\"223.5\" r=\"3\"/><circle cx=\"477.3\" cy=\"198.0\" r=\"3\"/></g><path d=\"M46 286 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"343.0\" y=\"326\" class=\"hand sm\" text-anchor=\"middle\">jarak kirim (km)</text><text x=\"52\" y=\"28\" class=\"hand sm\">sampai dalam (hari)</text><g class=\"ink\"><path d=\"M65.1 264.9 L620.0 176.6\"/></g><g class=\"ink thin\"><path d=\"M352.1 286 V219.2\" stroke-dasharray=\"4 6\"/><path d=\"M352.1 219.2 H46\" stroke-dasharray=\"4 6\"/></g><circle cx=\"352.1\" cy=\"219.2\" r=\"6\" fill=\"#F59E0B\"/><text x=\"348.3\" y=\"263.5\" class=\"hand\" text-anchor=\"start\">paketmu</text></svg>",
+     "ket": "Dari 800 km naik ke garis, lalu ke kiri: 3,0 hari."
+    }
+   ]
+  },
+  "masalah": {
+   "h2": "Garisnya benar, janjinya meleset",
+   "lead": "Tidak ada yang salah hitung. Masalahnya baru terlihat saat tebakan itu dipakai sebagai janji.",
+   "langkah": [
+    {
+     "judul": "Empat dari sepuluh paket telat",
+     "label": "Gejalanya",
+     "isi": "<p>Bandingkan 1.000 paket tadi dengan garisnya. Ternyata <b>40%</b> sampai lebih lambat dari tebakan.</p>\n<p>Ini wajar, karena garis regresi linear lewat di tengah-tengah kerumunan titik. Selalu ada yang di atasnya. Kalau garis tengah itu ditulis sebagai “tiba hari Rabu”, empat dari sepuluh pembeli akan kecewa.</p>",
+     "metode": {
+      "nama": "yang ditebak adalah rata-rata",
+      "rumus": "\\[ \\hat{y} = \\text{rata-rata lama kirim untuk jarak } x \\]",
+      "baca": "<p>Kenapa 40%, bukan separuh? Sebagian kecil paket tertahan sangat lama dan menarik rata-ratanya ke atas. Akibatnya lebih dari separuh paket ada di bawah garis.</p>"
+     }
+    },
+    {
+     "judul": "Tambah saja sekian hari untuk semua?",
+     "label": "Tambalan pertama",
+     "isi": "<p>Cara paling cepat adalah menambahkan cadangan. Supaya 90% paket aman, semua janji perlu ditambah 1,3 hari. Secara keseluruhan memang berhasil: tinggal 10% yang telat. Tetapi lihat kalau dipisah menurut jarak.</p>\n<p>Pembeli yang dekat diberi janji yang terlalu longgar. Pembeli yang jauh tetap sering kecewa. Lihat lagi kolom terakhir di tabel pertama: paket dekat hampir selalu sampai di sekitar hari yang sama, sedangkan paket jauh bisa cepat, bisa juga lama sekali. Satu cadangan tidak cocok untuk keduanya.</p>",
+     "metode": {
+      "nama": "sebaran sisa yang tidak sama (heteroskedastisitas)",
+      "rumus": "",
+      "baca": "<p>Regresi linear yang ditambah cadangan tetap menganggap sebaran titik di sekitar garis sama lebarnya di semua jarak. Di sini sebarannya melebar seperti corong.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 212\" class=\"sk\" role=\"img\"><text x=\"172\" y=\"44\" class=\"hand\" text-anchor=\"end\">paket dekat</text><rect x=\"186\" y=\"22\" width=\"33.0\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".35\" stroke=\"#B45309\" stroke-width=\"1.6\"/><text x=\"229.0\" y=\"44\" class=\"hand\">2% telat</text><text x=\"172\" y=\"96\" class=\"hand\" text-anchor=\"end\">paket sedang</text><rect x=\"186\" y=\"74\" width=\"181.5\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".35\" stroke=\"#B45309\" stroke-width=\"1.6\"/><text x=\"377.5\" y=\"96\" class=\"hand\">11% telat</text><text x=\"172\" y=\"148\" class=\"hand\" text-anchor=\"end\">paket jauh</text><rect x=\"186\" y=\"126\" width=\"280.5\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".35\" stroke=\"#B45309\" stroke-width=\"1.6\"/><text x=\"476.5\" y=\"148\" class=\"hand\">17% telat</text><path d=\"M351.0 10 V182\" stroke=\"#2563EB\" stroke-width=\"2.4\" stroke-dasharray=\"6 6\"/><text x=\"351.0\" y=\"202\" class=\"hand sm acc-t\" text-anchor=\"middle\">yang diinginkan: 10%</text></svg>",
+     "ket": "Bagian paket yang tetap telat setelah semua janji ditambah 1,3 hari."
+    },
+    {
+     "judul": "Bagi garisnya, cepat dan telat sama saja",
+     "label": "Akar masalahnya",
+     "isi": "<p>Ambil contoh kecil: sebelas paket dengan jarak yang sama. Lama kirimnya 2,0, 2,1, 2,2, 2,3, 2,5, 2,7, 2,9, 3,2, 3,6, 4,6, dan 4,9 hari. Jumlahnya 33, dibagi sebelas menjadi rata-rata <b>3,0 hari</b>.</p>\n<p>Empat paket telat dari 3,0. Total telatnya 0,2 + 0,6 + 1,6 + 1,9 = <b>4,3 hari</b>. Tujuh paket lebih cepat, dan total kecepatannya juga <b>4,3 hari</b>.</p>\n<p>Rata-rata memang selalu berhenti di titik seimbang itu. Baginya, sampai sehari lebih cepat sama buruknya dengan telat sehari. Buat kamu yang butuh sepatu hari Kamis, jelas tidak sama.</p>",
+     "metode": {
+      "nama": "hukuman yang setimbang",
+      "rumus": "\\[ \\sum_{\\text{telat}} (y_i - \\hat{y}) = \\sum_{\\text{cepat}} (\\hat{y} - y_i) = 4{,}3 \\]",
+      "baca": "<p>Kuadrat pada regresi linear tidak peduli tanda. Selisih +1 dan −1 sama-sama dihukum 1.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 146\" class=\"sk\" role=\"img\"><path d=\"M40 110 H600\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><path d=\"M98.9 106 V114\" stroke=\"#3A3A3A\"/><text x=\"98.9\" y=\"134\" class=\"hand sm\" text-anchor=\"middle\">hari ke-2</text><path d=\"M246.3 106 V114\" stroke=\"#3A3A3A\"/><text x=\"246.3\" y=\"134\" class=\"hand sm\" text-anchor=\"middle\">hari ke-3</text><path d=\"M393.7 106 V114\" stroke=\"#3A3A3A\"/><text x=\"393.7\" y=\"134\" class=\"hand sm\" text-anchor=\"middle\">hari ke-4</text><path d=\"M541.1 106 V114\" stroke=\"#3A3A3A\"/><text x=\"541.1\" y=\"134\" class=\"hand sm\" text-anchor=\"middle\">hari ke-5</text><rect x=\"90.9\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"105.7\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"120.4\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"135.2\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"164.6\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"194.1\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"223.6\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"267.8\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#F59E0B\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"326.7\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#F59E0B\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"474.1\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#F59E0B\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"518.3\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#F59E0B\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><path d=\"M246.3 48 V118\" stroke=\"#13315C\" stroke-width=\"3\"/><text x=\"246.3\" y=\"38\" class=\"hand\" text-anchor=\"middle\" style=\"fill:#13315C\">janji 3,0 hari</text></svg>",
+     "ket": "Setiap kotak satu paket. Yang kuning telat dari janji 3,0 hari."
+    }
+   ],
+   "perlu": "<p>Dari tiga hal tadi, metode yang baru harus bisa dua hal:</p>\n<ul><li><b>Telat dihukum lebih berat</b> daripada terlalu cepat, karena pembeli juga merasakannya begitu.</li><li><b>Jarak amannya ikut melebar</b> untuk paket yang memang lebih sulit ditebak.</li></ul>\n<p>Garis lurusnya tidak perlu dibuang. Cukup cara memilih garisnya yang diganti.</p>"
+  },
+  "pengembangan": {
+   "nama": "regresi kuantil",
+   "h2": "Garisnya tetap lurus, hukumannya diubah",
+   "lead": "Regresi kuantil diperkenalkan Roger Koenker dan Gilbert Bassett pada 1978. Garisnya tidak lagi lewat di tengah, tetapi di batas yang kita pilih sendiri. Untuk paketmu: batas yang tidak dilewati oleh sembilan dari sepuluh paket.",
+   "langkah": [
+    {
+     "judul": "Tentukan seberapa aman janjinya",
+     "label": "Berapa paket yang boleh telat?",
+     "isi": "<p>Ini keputusan toko, bukan hasil hitungan. Misalnya toko ingin sembilan dari sepuluh paket sampai sesuai janji.</p>\n<p>Pada sebelas paket tadi, urutkan dari yang tercepat. Sembilan puluh persen dari sebelas adalah 9,9, jadi yang diambil urutan ke-10, yaitu <b>4,6 hari</b>. Hanya satu paket yang lebih lambat dari itu.</p>",
+     "metode": {
+      "nama": "kuantil",
+      "rumus": "\\[ \\tau = 0{,}9 \\qquad \\lceil 0{,}9 \\times 11 \\rceil = 10 \\;\\Rightarrow\\; q_{0{,}9} = y_{(10)} = 4{,}6 \\text{ hari} \\]",
+      "baca": "<p>τ (tau) adalah bagian paket yang harus aman. Kuantil 0,9 adalah nilai yang tidak dilewati oleh sekitar 90% data. Kalau τ = 0,5, namanya median.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 146\" class=\"sk\" role=\"img\"><path d=\"M40 110 H600\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><path d=\"M98.9 106 V114\" stroke=\"#3A3A3A\"/><text x=\"98.9\" y=\"134\" class=\"hand sm\" text-anchor=\"middle\">hari ke-2</text><path d=\"M246.3 106 V114\" stroke=\"#3A3A3A\"/><text x=\"246.3\" y=\"134\" class=\"hand sm\" text-anchor=\"middle\">hari ke-3</text><path d=\"M393.7 106 V114\" stroke=\"#3A3A3A\"/><text x=\"393.7\" y=\"134\" class=\"hand sm\" text-anchor=\"middle\">hari ke-4</text><path d=\"M541.1 106 V114\" stroke=\"#3A3A3A\"/><text x=\"541.1\" y=\"134\" class=\"hand sm\" text-anchor=\"middle\">hari ke-5</text><rect x=\"90.9\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"105.7\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"120.4\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"135.2\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"164.6\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"194.1\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"223.6\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"267.8\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"326.7\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"474.1\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#C3CEDB\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><rect x=\"518.3\" y=\"88\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#F59E0B\" stroke=\"#3A3A3A\" stroke-width=\"1.3\"/><path d=\"M482.1 48 V118\" stroke=\"#2563EB\" stroke-width=\"3\"/><text x=\"482.1\" y=\"38\" class=\"hand\" text-anchor=\"middle\" style=\"fill:#2563EB\">janji 4,6 hari</text></svg>",
+     "ket": "Dengan janji 4,6 hari, tinggal satu paket yang telat."
+    },
+    {
+     "judul": "Hukum telat sembilan kali lebih berat",
+     "label": "Bagaimana hitungan bisa memilih 4,6?",
+     "isi": "<p>Mengurutkan gampang kalau jaraknya sama semua. Paket sungguhan jaraknya berbeda-beda, jadi kita butuh aturan hukuman yang membawa hitungan ke batas yang sama.</p>\n<p>Aturannya: telat sehari dihukum 9, terlalu cepat sehari dihukum 1. Coba beberapa janji pada sebelas paket tadi.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Janji</th><th>Total telat</th><th>Total kecepatan</th><th>Hukuman</th></tr><tr><td>3,0 hari</td><td>4,3</td><td>4,3</td><td>9 × 4,3 + 4,3 = <b>43,0</b></td></tr><tr><td>3,6 hari</td><td>2,3</td><td>8,9</td><td>9 × 2,3 + 8,9 = <b>29,6</b></td></tr><tr class=\"pilih\"><td>4,6 hari</td><td>0,3</td><td>17,9</td><td>9 × 0,3 + 17,9 = <b>20,6</b></td></tr><tr><td>4,9 hari</td><td>0,0</td><td>20,9</td><td>9 × 0,0 + 20,9 = <b>20,9</b></td></tr><tr><td>5,5 hari</td><td>0,0</td><td>27,5</td><td>9 × 0,0 + 27,5 = <b>27,5</b></td></tr></table></div>\n<p>Hukuman terkecil jatuh di <b>4,6 hari</b>, sama dengan hasil mengurutkan. Kenapa perbandingannya 9 : 1? Bayangkan janjinya digeser sedikit lebih lama. Setiap paket yang telat menghemat 9, dan setiap paket yang cepat menambah 1. Menggeser baru berhenti menguntungkan saat paket yang cepat sudah sembilan kali lebih banyak. Itulah 90%.</p>",
+     "metode": {
+      "nama": "fungsi hukuman kuantil (pinball loss)",
+      "rumus": "\\[ \\rho_\\tau(y - \\hat{y}) = \\begin{cases} \\tau \\, (y - \\hat{y}) & \\text{kalau telat} \\\\ (1 - \\tau)\\,(\\hat{y} - y) & \\text{kalau lebih cepat} \\end{cases} \\]",
+      "baca": "<p>Dengan τ = 0,9 hukumannya 0,9 dan 0,1, perbandingan yang sama dengan 9 dan 1. Kalau τ diganti 0,8, perbandingannya menjadi 4 : 1.</p>"
+     }
+    },
+    {
+     "judul": "Tarik garis dengan hukuman yang baru",
+     "label": "Bagaimana kalau jaraknya berbeda-beda?",
+     "isi": "<p>Sekarang kembali ke 1.000 paket. Langkahnya persis seperti regresi linear: coba banyak garis, lalu pilih yang total hukumannya paling kecil. Yang diganti hanya cara menghukumnya.</p>\n<p>Garis barunya lebih curam. Untuk jarak 100 km, bedanya dari garis rata-rata hanya sekitar seperempat hari. Untuk 1.400 km, bedanya 2,7 hari. Jarak amannya melebar sendiri mengikuti corong titik-titiknya, tanpa perlu ditambal.</p>",
+     "metode": {
+      "nama": "regresi kuantil",
+      "rumus": "\\[ \\min_{b_0,\\,b_1} \\sum_{i=1}^{1000} \\rho_{0{,}9}\\!\\left(y_i - b_0 - b_1 x_i\\right) \\;\\Rightarrow\\; b_0 = 0{,}86, \\quad b_1 = 0{,}46 \\text{ hari per 100 km} \\]",
+      "baca": "<p>Bandingkan dengan rumus kuadrat terkecil di bagian 03. Bentuknya sama, hanya kuadratnya diganti ρ. Tidak ada rumus langsung untuk jawabannya, jadi komputer yang mencarinya.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 330\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><text x=\"46.0\" y=\"306\" text-anchor=\"middle\">0</text><text x=\"160.8\" y=\"306\" text-anchor=\"middle\">300</text><text x=\"275.6\" y=\"306\" text-anchor=\"middle\">600</text><text x=\"390.4\" y=\"306\" text-anchor=\"middle\">900</text><text x=\"505.2\" y=\"306\" text-anchor=\"middle\">1.200</text><text x=\"634.0\" y=\"306\" text-anchor=\"end\">1.500</text><text x=\"38\" y=\"222.5\" text-anchor=\"end\">3</text><path d=\"M46 218.5 H620\" stroke=\"#E5E7EB\"/><text x=\"38\" y=\"155.0\" text-anchor=\"end\">6</text><path d=\"M46 151.0 H620\" stroke=\"#E5E7EB\"/><text x=\"38\" y=\"87.5\" text-anchor=\"end\">9</text><path d=\"M46 83.5 H620\" stroke=\"#E5E7EB\"/><text x=\"38\" y=\"20.0\" text-anchor=\"end\">12</text><path d=\"M46 16.0 H620\" stroke=\"#E5E7EB\"/></g><g style=\"filter:none;fill:#B4BCC8\"><circle cx=\"419.2\" cy=\"208.9\" r=\"3\"/><circle cx=\"615.3\" cy=\"211.0\" r=\"3\"/><circle cx=\"118.8\" cy=\"237.2\" r=\"3\"/><circle cx=\"346.3\" cy=\"211.7\" r=\"3\"/><circle cx=\"285.1\" cy=\"207.4\" r=\"3\"/><circle cx=\"179.4\" cy=\"258.0\" r=\"3\"/><circle cx=\"555.3\" cy=\"192.9\" r=\"3\"/><circle cx=\"365.0\" cy=\"163.2\" r=\"3\"/><circle cx=\"404.8\" cy=\"205.5\" r=\"3\"/><circle cx=\"223.5\" cy=\"238.8\" r=\"3\"/><circle cx=\"373.7\" cy=\"244.1\" r=\"3\"/><circle cx=\"472.2\" cy=\"230.8\" r=\"3\"/><circle cx=\"175.5\" cy=\"254.2\" r=\"3\"/><circle cx=\"212.0\" cy=\"257.8\" r=\"3\"/><circle cx=\"245.7\" cy=\"253.1\" r=\"3\"/><circle cx=\"350.5\" cy=\"244.6\" r=\"3\"/><circle cx=\"318.1\" cy=\"214.8\" r=\"3\"/><circle cx=\"339.5\" cy=\"247.1\" r=\"3\"/><circle cx=\"398.9\" cy=\"223.0\" r=\"3\"/><circle cx=\"501.6\" cy=\"236.8\" r=\"3\"/><circle cx=\"473.0\" cy=\"232.9\" r=\"3\"/><circle cx=\"401.2\" cy=\"216.2\" r=\"3\"/><circle cx=\"510.1\" cy=\"231.7\" r=\"3\"/><circle cx=\"276.0\" cy=\"226.1\" r=\"3\"/><circle cx=\"260.2\" cy=\"219.2\" r=\"3\"/><circle cx=\"186.9\" cy=\"243.2\" r=\"3\"/><circle cx=\"466.8\" cy=\"199.4\" r=\"3\"/><circle cx=\"274.3\" cy=\"238.7\" r=\"3\"/><circle cx=\"274.3\" cy=\"216.5\" r=\"3\"/><circle cx=\"419.7\" cy=\"204.8\" r=\"3\"/><circle cx=\"258.5\" cy=\"246.6\" r=\"3\"/><circle cx=\"441.2\" cy=\"201.9\" r=\"3\"/><circle cx=\"404.9\" cy=\"154.3\" r=\"3\"/><circle cx=\"346.4\" cy=\"235.8\" r=\"3\"/><circle cx=\"421.0\" cy=\"219.0\" r=\"3\"/><circle cx=\"416.5\" cy=\"224.4\" r=\"3\"/><circle cx=\"252.7\" cy=\"255.6\" r=\"3\"/><circle cx=\"430.6\" cy=\"240.0\" r=\"3\"/><circle cx=\"188.5\" cy=\"246.2\" r=\"3\"/><circle cx=\"209.6\" cy=\"231.2\" r=\"3\"/><circle cx=\"374.0\" cy=\"213.7\" r=\"3\"/><circle cx=\"157.6\" cy=\"254.0\" r=\"3\"/><circle cx=\"394.6\" cy=\"155.5\" r=\"3\"/><circle cx=\"542.0\" cy=\"239.3\" r=\"3\"/><circle cx=\"539.1\" cy=\"198.3\" r=\"3\"/><circle cx=\"242.4\" cy=\"227.9\" r=\"3\"/><circle cx=\"151.7\" cy=\"261.1\" r=\"3\"/><circle cx=\"214.8\" cy=\"236.9\" r=\"3\"/><circle cx=\"444.0\" cy=\"188.9\" r=\"3\"/><circle cx=\"377.6\" cy=\"204.7\" r=\"3\"/><circle cx=\"367.3\" cy=\"214.8\" r=\"3\"/><circle cx=\"509.5\" cy=\"190.1\" r=\"3\"/><circle cx=\"82.7\" cy=\"262.8\" r=\"3\"/><circle cx=\"557.3\" cy=\"183.2\" r=\"3\"/><circle cx=\"336.0\" cy=\"232.5\" r=\"3\"/><circle cx=\"300.9\" cy=\"252.6\" r=\"3\"/><circle cx=\"467.2\" cy=\"144.1\" r=\"3\"/><circle cx=\"206.8\" cy=\"239.0\" r=\"3\"/><circle cx=\"575.4\" cy=\"191.4\" r=\"3\"/><circle cx=\"404.1\" cy=\"231.7\" r=\"3\"/><circle cx=\"523.7\" cy=\"183.4\" r=\"3\"/><circle cx=\"113.8\" cy=\"262.2\" r=\"3\"/><circle cx=\"144.5\" cy=\"259.6\" r=\"3\"/><circle cx=\"567.3\" cy=\"214.3\" r=\"3\"/><circle cx=\"118.0\" cy=\"263.3\" r=\"3\"/><circle cx=\"473.9\" cy=\"194.4\" r=\"3\"/><circle cx=\"71.8\" cy=\"260.5\" r=\"3\"/><circle cx=\"208.5\" cy=\"249.0\" r=\"3\"/><circle cx=\"217.5\" cy=\"258.1\" r=\"3\"/><circle cx=\"532.6\" cy=\"213.0\" r=\"3\"/><circle cx=\"238.3\" cy=\"241.6\" r=\"3\"/><circle cx=\"184.8\" cy=\"258.3\" r=\"3\"/><circle cx=\"76.9\" cy=\"256.9\" r=\"3\"/><circle cx=\"226.7\" cy=\"246.1\" r=\"3\"/><circle cx=\"547.1\" cy=\"111.7\" r=\"3\"/><circle cx=\"364.6\" cy=\"231.0\" r=\"3\"/><circle cx=\"83.2\" cy=\"259.4\" r=\"3\"/><circle cx=\"113.4\" cy=\"248.5\" r=\"3\"/><circle cx=\"211.4\" cy=\"247.6\" r=\"3\"/><circle cx=\"493.0\" cy=\"216.7\" r=\"3\"/><circle cx=\"174.2\" cy=\"227.6\" r=\"3\"/><circle cx=\"73.6\" cy=\"267.3\" r=\"3\"/><circle cx=\"615.2\" cy=\"144.6\" r=\"3\"/><circle cx=\"594.4\" cy=\"192.4\" r=\"3\"/><circle cx=\"410.6\" cy=\"239.6\" r=\"3\"/><circle cx=\"181.2\" cy=\"248.7\" r=\"3\"/><circle cx=\"390.3\" cy=\"219.4\" r=\"3\"/><circle cx=\"195.5\" cy=\"243.1\" r=\"3\"/><circle cx=\"429.7\" cy=\"230.0\" r=\"3\"/><circle cx=\"86.1\" cy=\"264.6\" r=\"3\"/><circle cx=\"473.1\" cy=\"234.5\" r=\"3\"/><circle cx=\"560.6\" cy=\"185.1\" r=\"3\"/><circle cx=\"511.4\" cy=\"212.8\" r=\"3\"/><circle cx=\"200.7\" cy=\"256.5\" r=\"3\"/><circle cx=\"112.1\" cy=\"243.2\" r=\"3\"/><circle cx=\"602.3\" cy=\"158.0\" r=\"3\"/><circle cx=\"319.7\" cy=\"209.8\" r=\"3\"/><circle cx=\"478.4\" cy=\"219.6\" r=\"3\"/><circle cx=\"589.6\" cy=\"214.4\" r=\"3\"/><circle cx=\"208.7\" cy=\"238.9\" r=\"3\"/><circle cx=\"616.8\" cy=\"157.1\" r=\"3\"/><circle cx=\"256.3\" cy=\"230.5\" r=\"3\"/><circle cx=\"412.0\" cy=\"240.1\" r=\"3\"/><circle cx=\"500.2\" cy=\"217.9\" r=\"3\"/><circle cx=\"368.8\" cy=\"158.2\" r=\"3\"/><circle cx=\"442.8\" cy=\"221.8\" r=\"3\"/><circle cx=\"564.2\" cy=\"220.3\" r=\"3\"/><circle cx=\"289.2\" cy=\"210.9\" r=\"3\"/><circle cx=\"77.0\" cy=\"260.4\" r=\"3\"/><circle cx=\"314.0\" cy=\"113.1\" r=\"3\"/><circle cx=\"549.0\" cy=\"146.0\" r=\"3\"/><circle cx=\"78.4\" cy=\"263.7\" r=\"3\"/><circle cx=\"480.1\" cy=\"182.8\" r=\"3\"/><circle cx=\"226.3\" cy=\"242.5\" r=\"3\"/><circle cx=\"475.6\" cy=\"207.8\" r=\"3\"/><circle cx=\"316.9\" cy=\"188.6\" r=\"3\"/><circle cx=\"488.7\" cy=\"200.8\" r=\"3\"/><circle cx=\"427.5\" cy=\"175.3\" r=\"3\"/><circle cx=\"139.7\" cy=\"256.6\" r=\"3\"/><circle cx=\"164.5\" cy=\"252.7\" r=\"3\"/><circle cx=\"350.2\" cy=\"239.3\" r=\"3\"/><circle cx=\"499.0\" cy=\"193.2\" r=\"3\"/><circle cx=\"444.9\" cy=\"237.7\" r=\"3\"/><circle cx=\"425.5\" cy=\"181.6\" r=\"3\"/><circle cx=\"301.8\" cy=\"226.6\" r=\"3\"/><circle cx=\"606.9\" cy=\"215.8\" r=\"3\"/><circle cx=\"597.0\" cy=\"228.0\" r=\"3\"/><circle cx=\"186.2\" cy=\"249.0\" r=\"3\"/><circle cx=\"257.4\" cy=\"203.6\" r=\"3\"/><circle cx=\"370.3\" cy=\"237.9\" r=\"3\"/><circle cx=\"81.4\" cy=\"266.6\" r=\"3\"/><circle cx=\"404.7\" cy=\"203.2\" r=\"3\"/><circle cx=\"297.4\" cy=\"242.1\" r=\"3\"/><circle cx=\"393.2\" cy=\"177.7\" r=\"3\"/><circle cx=\"174.5\" cy=\"247.2\" r=\"3\"/><circle cx=\"616.3\" cy=\"233.5\" r=\"3\"/><circle cx=\"125.7\" cy=\"246.9\" r=\"3\"/><circle cx=\"555.8\" cy=\"221.6\" r=\"3\"/><circle cx=\"234.4\" cy=\"238.2\" r=\"3\"/><circle cx=\"569.7\" cy=\"189.8\" r=\"3\"/><circle cx=\"583.3\" cy=\"104.3\" r=\"3\"/><circle cx=\"269.9\" cy=\"240.6\" r=\"3\"/><circle cx=\"315.4\" cy=\"231.0\" r=\"3\"/><circle cx=\"521.5\" cy=\"176.8\" r=\"3\"/><circle cx=\"288.4\" cy=\"241.5\" r=\"3\"/><circle cx=\"198.3\" cy=\"243.2\" r=\"3\"/><circle cx=\"168.6\" cy=\"254.1\" r=\"3\"/><circle cx=\"115.2\" cy=\"262.9\" r=\"3\"/><circle cx=\"70.9\" cy=\"262.7\" r=\"3\"/><circle cx=\"397.6\" cy=\"175.5\" r=\"3\"/><circle cx=\"612.9\" cy=\"195.3\" r=\"3\"/><circle cx=\"433.2\" cy=\"157.2\" r=\"3\"/><circle cx=\"92.6\" cy=\"256.4\" r=\"3\"/><circle cx=\"500.0\" cy=\"101.1\" r=\"3\"/><circle cx=\"224.2\" cy=\"242.5\" r=\"3\"/><circle cx=\"288.5\" cy=\"203.0\" r=\"3\"/><circle cx=\"442.8\" cy=\"236.0\" r=\"3\"/><circle cx=\"208.5\" cy=\"254.2\" r=\"3\"/><circle cx=\"293.1\" cy=\"250.6\" r=\"3\"/><circle cx=\"475.4\" cy=\"206.9\" r=\"3\"/><circle cx=\"276.5\" cy=\"246.1\" r=\"3\"/><circle cx=\"110.5\" cy=\"264.0\" r=\"3\"/><circle cx=\"549.8\" cy=\"179.4\" r=\"3\"/><circle cx=\"381.6\" cy=\"222.3\" r=\"3\"/><circle cx=\"409.4\" cy=\"65.8\" r=\"3\"/><circle cx=\"399.5\" cy=\"222.6\" r=\"3\"/><circle cx=\"80.4\" cy=\"264.1\" r=\"3\"/><circle cx=\"202.7\" cy=\"253.8\" r=\"3\"/><circle cx=\"180.6\" cy=\"254.9\" r=\"3\"/><circle cx=\"124.2\" cy=\"263.1\" r=\"3\"/><circle cx=\"164.0\" cy=\"239.8\" r=\"3\"/><circle cx=\"463.0\" cy=\"235.0\" r=\"3\"/><circle cx=\"325.6\" cy=\"232.6\" r=\"3\"/><circle cx=\"413.2\" cy=\"172.7\" r=\"3\"/><circle cx=\"215.0\" cy=\"256.6\" r=\"3\"/><circle cx=\"580.5\" cy=\"231.7\" r=\"3\"/><circle cx=\"165.1\" cy=\"248.8\" r=\"3\"/><circle cx=\"472.4\" cy=\"67.9\" r=\"3\"/><circle cx=\"500.3\" cy=\"216.0\" r=\"3\"/><circle cx=\"433.8\" cy=\"187.4\" r=\"3\"/><circle cx=\"201.0\" cy=\"217.9\" r=\"3\"/><circle cx=\"343.5\" cy=\"196.5\" r=\"3\"/><circle cx=\"72.7\" cy=\"264.2\" r=\"3\"/><circle cx=\"614.8\" cy=\"186.6\" r=\"3\"/><circle cx=\"215.5\" cy=\"223.0\" r=\"3\"/><circle cx=\"87.0\" cy=\"261.6\" r=\"3\"/><circle cx=\"291.0\" cy=\"241.2\" r=\"3\"/><circle cx=\"388.1\" cy=\"215.4\" r=\"3\"/><circle cx=\"357.0\" cy=\"222.8\" r=\"3\"/><circle cx=\"429.4\" cy=\"178.1\" r=\"3\"/><circle cx=\"277.0\" cy=\"234.7\" r=\"3\"/><circle cx=\"450.0\" cy=\"195.0\" r=\"3\"/><circle cx=\"482.3\" cy=\"197.8\" r=\"3\"/><circle cx=\"588.6\" cy=\"224.5\" r=\"3\"/><circle cx=\"111.4\" cy=\"265.1\" r=\"3\"/><circle cx=\"527.5\" cy=\"143.5\" r=\"3\"/><circle cx=\"332.2\" cy=\"196.8\" r=\"3\"/><circle cx=\"121.6\" cy=\"262.1\" r=\"3\"/><circle cx=\"544.4\" cy=\"127.5\" r=\"3\"/><circle cx=\"575.4\" cy=\"228.5\" r=\"3\"/><circle cx=\"134.8\" cy=\"259.8\" r=\"3\"/><circle cx=\"164.7\" cy=\"246.0\" r=\"3\"/><circle cx=\"604.7\" cy=\"195.2\" r=\"3\"/><circle cx=\"553.0\" cy=\"211.2\" r=\"3\"/><circle cx=\"493.6\" cy=\"188.1\" r=\"3\"/><circle cx=\"347.3\" cy=\"104.1\" r=\"3\"/><circle cx=\"270.9\" cy=\"212.1\" r=\"3\"/><circle cx=\"399.0\" cy=\"208.7\" r=\"3\"/><circle cx=\"443.4\" cy=\"207.9\" r=\"3\"/><circle cx=\"362.4\" cy=\"221.3\" r=\"3\"/><circle cx=\"611.2\" cy=\"180.0\" r=\"3\"/><circle cx=\"351.9\" cy=\"231.7\" r=\"3\"/><circle cx=\"312.7\" cy=\"246.0\" r=\"3\"/><circle cx=\"168.3\" cy=\"219.2\" r=\"3\"/><circle cx=\"573.2\" cy=\"213.7\" r=\"3\"/><circle cx=\"334.4\" cy=\"235.0\" r=\"3\"/><circle cx=\"389.3\" cy=\"232.8\" r=\"3\"/><circle cx=\"604.8\" cy=\"219.3\" r=\"3\"/><circle cx=\"543.1\" cy=\"214.1\" r=\"3\"/><circle cx=\"76.5\" cy=\"254.3\" r=\"3\"/><circle cx=\"111.5\" cy=\"264.2\" r=\"3\"/><circle cx=\"387.4\" cy=\"207.9\" r=\"3\"/><circle cx=\"216.6\" cy=\"209.9\" r=\"3\"/><circle cx=\"303.0\" cy=\"243.2\" r=\"3\"/><circle cx=\"80.8\" cy=\"262.5\" r=\"3\"/><circle cx=\"502.8\" cy=\"237.6\" r=\"3\"/><circle cx=\"517.1\" cy=\"238.5\" r=\"3\"/><circle cx=\"256.6\" cy=\"257.0\" r=\"3\"/><circle cx=\"441.9\" cy=\"243.9\" r=\"3\"/><circle cx=\"65.7\" cy=\"262.1\" r=\"3\"/><circle cx=\"266.5\" cy=\"194.2\" r=\"3\"/><circle cx=\"203.7\" cy=\"256.2\" r=\"3\"/><circle cx=\"184.7\" cy=\"243.5\" r=\"3\"/><circle cx=\"282.8\" cy=\"222.5\" r=\"3\"/><circle cx=\"87.1\" cy=\"262.3\" r=\"3\"/><circle cx=\"507.2\" cy=\"222.8\" r=\"3\"/><circle cx=\"233.1\" cy=\"230.9\" r=\"3\"/><circle cx=\"312.6\" cy=\"247.4\" r=\"3\"/><circle cx=\"212.3\" cy=\"252.2\" r=\"3\"/><circle cx=\"280.5\" cy=\"227.2\" r=\"3\"/><circle cx=\"528.8\" cy=\"199.5\" r=\"3\"/><circle cx=\"531.3\" cy=\"219.2\" r=\"3\"/><circle cx=\"507.0\" cy=\"213.6\" r=\"3\"/><circle cx=\"570.6\" cy=\"189.1\" r=\"3\"/><circle cx=\"170.4\" cy=\"248.8\" r=\"3\"/><circle cx=\"614.5\" cy=\"48.2\" r=\"3\"/><circle cx=\"522.0\" cy=\"207.0\" r=\"3\"/><circle cx=\"133.7\" cy=\"259.5\" r=\"3\"/><circle cx=\"489.0\" cy=\"105.9\" r=\"3\"/><circle cx=\"331.7\" cy=\"205.0\" r=\"3\"/><circle cx=\"357.7\" cy=\"166.7\" r=\"3\"/><circle cx=\"71.7\" cy=\"267.8\" r=\"3\"/><circle cx=\"424.2\" cy=\"211.5\" r=\"3\"/><circle cx=\"82.8\" cy=\"261.0\" r=\"3\"/><circle cx=\"437.5\" cy=\"229.7\" r=\"3\"/><circle cx=\"352.5\" cy=\"238.6\" r=\"3\"/><circle cx=\"263.4\" cy=\"249.9\" r=\"3\"/><circle cx=\"454.7\" cy=\"223.5\" r=\"3\"/><circle cx=\"477.3\" cy=\"198.0\" r=\"3\"/></g><path d=\"M46 286 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"343.0\" y=\"326\" class=\"hand sm\" text-anchor=\"middle\">jarak kirim (km)</text><text x=\"52\" y=\"28\" class=\"hand sm\">sampai dalam (hari)</text><g class=\"ink\"><path d=\"M65.1 264.9 L620.0 176.6\" stroke-dasharray=\"9 7\"/></g><g class=\"acc\"><path d=\"M65.1 261.5 L620.0 112.0\"/></g><text x=\"478.4\" y=\"112.8\" class=\"hand acc-t\" text-anchor=\"middle\">90% paket di bawah garis ini</text><text x=\"558.8\" y=\"214.0\" class=\"hand\" text-anchor=\"middle\">rata-rata</text></svg>",
+     "ket": "Garis putus-putus dari regresi linear, garis biru dari regresi kuantil."
+    },
+    {
+     "judul": "Baca janji yang baru",
+     "label": "Jadi, kapan sepatunya sampai?",
+     "isi": "<p>Masukkan lagi 800 km. Hasilnya 4,5 hari, berarti paketnya tiba di hari kelima. Kamu memesan hari Minggu, jadi yang seharusnya tertulis adalah <b>paling lambat Jumat</b>. Dan memang hari itu sepatunya datang. Paketmu tidak lambat luar biasa. Janjinya yang terlalu berani.</p>",
+     "metode": {
+      "nama": "prediksi kuantil",
+      "rumus": "\\[ \\hat{q}_{0{,}9} = 0{,}86 + 0{,}46 \\times \\frac{800}{100} = 0{,}86 + 3{,}68 \\approx 4{,}5 \\text{ hari} \\]",
+      "baca": "<p>Dibaca: untuk paket yang dikirim sejauh 800 km, sekitar 90% sampai dalam 4,5 hari.</p>"
+     }
+    },
+    {
+     "judul": "Periksa pada paket yang belum pernah dilihat",
+     "label": "Janjinya ditepati?",
+     "isi": "<p>Garisnya dibuat dari 1.000 paket lama. Ujian sebenarnya adalah paket baru, jadi ketiga cara dicoba pada 20.000 paket lain.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Paket yang telat dari janji</th><th>Semua</th><th>Dekat</th><th>Sedang</th><th>Jauh</th></tr><tr><td>Garis rata-rata</td><td>40%</td><td>38%</td><td>41%</td><td>41%</td></tr><tr><td>Rata-rata + 1,3 hari</td><td>12%</td><td>3%</td><td>13%</td><td>20%</td></tr><tr class=\"pilih\"><td>Regresi kuantil 90%</td><td>11%</td><td>11%</td><td>11%</td><td>11%</td></tr></table></div>\n<p>Angka totalnya hampir sama dengan cara tambalan. Bedanya ada di tiga kolom terakhir: sekarang pembeli yang dekat dan yang jauh mendapat janji yang sama amannya.</p>",
+     "metode": {
+      "nama": "cakupan",
+      "rumus": "\\[ \\text{cakupan} = \\frac{\\text{paket yang sampai sesuai janji}}{\\text{semua paket}} = 89\\% \\]",
+      "baca": "<p>Targetnya 90%. Meleset satu persen wajar, karena garisnya hanya belajar dari 1.000 paket.</p>"
+     }
+    }
+   ],
+   "banding": {
+    "judul": "Kapan memakai yang mana?",
+    "kepala": [
+     "",
+     "Regresi linear",
+     "Regresi kuantil"
+    ],
+    "baris": [
+     [
+      "Pertanyaan yang dijawab",
+      "Biasanya berapa lama?",
+      "Berapa lama supaya 90% aman?"
+     ],
+     [
+      "Cara menghukum selisih",
+      "Dikuadratkan, telat dan cepat sama",
+      "Telat 9, cepat 1. Bisa diatur lewat τ"
+     ],
+     [
+      "Untuk paketmu",
+      "3,0 hari, tiba Rabu",
+      "4,5 hari, paling lambat Jumat"
+     ],
+     [
+      "Cocok untuk",
+      "Menghitung total, misalnya biaya kirim atau banyak kurir sebulan",
+      "Membuat janji dan menyiapkan batas aman"
+     ],
+     [
+      "Kelemahannya",
+      "Tidak memberi tahu seberapa jauh bisa meleset",
+      "Butuh data lebih banyak, apalagi untuk τ di dekat 1"
+     ]
+    ]
+   },
+   "asumsi": [
+    [
+     "Hubungannya lurus.",
+     "Kalau pengiriman antarpulau tiba-tiba melonjak karena kapal, garis lurus tidak cukup."
+    ],
+    [
+     "Paket baru mirip paket lama.",
+     "Garis yang dibuat dari hari biasa akan meleset saat musim belanja atau banjir."
+    ],
+    [
+     "Penyebabnya bukan cuma jarak.",
+     "Toko sungguhan juga memakai kurir, jam pesan, cuaca, dan hari libur."
+    ],
+    [
+     "90% bukan jaminan.",
+     "Satu dari sepuluh paket tetap telat. Janji yang selalu tepat akan terlalu lama untuk menarik pembeli."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Buat janji untuk paketmu",
+   "lead": "Setiap titik adalah paket yang sudah sampai. Atur jarak rumahmu dan seberapa aman janjinya, lalu bandingkan tiga cara tadi. Batang di bawah menunjukkan berapa paket yang telat di setiap kelompok jarak.",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"440\" aria-label=\"Titik paket, garis janji, dan bagian paket yang telat per kelompok jarak\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"cr\"><button type=\"button\" class=\"on\" data-v=\"r\">Rata-rata</button><button type=\"button\" data-v=\"c\">+ cadangan</button><button type=\"button\" data-v=\"k\">Kuantil</button></div></div><div class=\"ctrl col\"><label>Jarak rumahmu <output id=\"dO\"></output><input type=\"range\" id=\"d\" min=\"50\" max=\"1500\" value=\"800\" step=\"50\"></label><label>Yang harus sesuai janji <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"50\" max=\"98\" value=\"90\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><p class=\"small mute\">Pada cara “Rata-rata”, target tidak mengubah garisnya.</p><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Ganti 1.000 paket lain</button></div></div></div>",
+   "coba": [
+    [
+     "Biarkan di “Rata-rata”, lalu geser jaraknya dari dekat sampai jauh.",
+     "Di jarak berapa janjinya aman?",
+     "<p>Tidak ada. Sekitar 40% paket telat, baik yang dekat, sedang, maupun jauh.</p>\n<p><b>Artinya:</b> garis rata-rata tidak dibuat untuk menjadi janji, di jarak mana pun.</p>"
+    ],
+    [
+     "Pilih “+ cadangan” dengan target 90%. Perhatikan ketiga batangnya.",
+     "Apakah semua pembeli sama amannya?",
+     "<p>Tidak. Paket dekat hanya 2% yang telat, paket jauh 18%. Pembeli yang jaraknya 100 km malah diberi janji 2,4 hari, padahal 1,3 hari sudah cukup.</p>\n<p><b>Artinya:</b> angka totalnya terlihat bagus, tetapi menutupi perbedaan antarkelompok.</p>"
+    ],
+    [
+     "Pindah ke “Kuantil”, target tetap 90%.",
+     "Apa yang terjadi pada batangnya?",
+     "<p>Ketiganya hampir rata di garis target: 10%, 11%, dan 11%. Garisnya menanjak lebih curam daripada garis rata-rata.</p>\n<p><b>Artinya:</b> jarak amannya melebar hanya untuk paket yang memang sulit ditebak.</p>"
+    ],
+    [
+     "Masih di “Kuantil”, coba target 50%, lalu 98%. Di 98%, ganti paketnya beberapa kali.",
+     "Kenapa toko tidak memakai 98% saja?",
+     "<p>Target 50% memberi 2,7 hari dan hampir separuh paket telat. Target 98% memberi sekitar 6 hari, dan angkanya mudah berubah saat paketnya diganti.</p>\n<p><b>Artinya:</b> makin aman janjinya, makin lama tanggalnya. Untuk batas setinggi itu, hanya sekitar 20 dari 1.000 paket yang menentukan letak garisnya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke sepatu kondangan. Kalau aplikasi menulis “paling lambat Jumat”, kamu mungkin membeli di toko dekat rumah, dan tidak kesal pada siapa pun. Janji yang lebih lama kadang lebih berguna daripada janji yang lebih cepat, asalkan bisa dipegang.</p>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Rata-rata bukan janji",
+     "Ia menjawab “biasanya”, dan sebagian paket selalu lebih lambat dari biasanya."
+    ],
+    [
+     "Lihat sebarannya, bukan cuma garisnya",
+     "Cadangan yang sama untuk semua membuat paket jauh tetap sering telat."
+    ],
+    [
+     "Hukuman menentukan jawaban",
+     "Telat dihukum 9 kali lebih berat, maka garisnya naik ke batas 90%."
+    ],
+    [
+     "Metode baru berangkat dari kelemahan yang lama",
+     "Garisnya sama. Yang diganti cara menilai salahnya."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🛵 Ojek daring",
+     "Menulis waktu tiba yang jarang meleset, bukan yang rata-rata."
+    ],
+    [
+     "👶 Kurva tumbuh anak",
+     "Garis persentil menunjukkan posisi seorang anak di antara anak seumurnya."
+    ],
+    [
+     "🥬 Stok pasar",
+     "Menyiapkan barang supaya jarang kehabisan."
+    ],
+    [
+     "🏥 Ruang tunggu",
+     "Memberi tahu pasien batas waktu tunggu yang aman."
+    ],
+    [
+     "⚡ Beban listrik",
+     "Menyiapkan daya untuk malam yang paling ramai."
+    ],
+    [
+     "🏠 Harga rumah",
+     "Melihat harga kelas bawah dan kelas atas secara terpisah."
+    ]
+   ],
+   "lakukan_judul": "Saat membaca perkiraan tiba",
+   "lakukan": [
+    "Anggap satu tanggal sebagai “biasanya”, kecuali tertulis “paling lambat”.",
+    "Untuk barang yang ada tenggatnya, pakai tanggal terakhir dari rentangnya.",
+    "Makin jauh pengirimannya, makin besar cadangan yang perlu kamu siapkan.",
+    "Kalau kamu yang berjualan, tulis janji yang bisa ditepati sembilan dari sepuluh kali."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Buat <span class=\"hl\">janji tiba yang aman</span> dengan Python",
+  "sub": "Kita mulai dari regresi linear, melihat di mana janjinya meleset, lalu mengubah hukumannya menjadi regresi kuantil.",
+  "rencana": "Kedua metode ditulis dari nol supaya kelihatan bahwa bedanya hanya pada cara menghukum selisih.",
+  "sederhana": "Toko sungguhan memakai banyak penyebab sekaligus dan model yang lebih lentur. Untuk regresi kuantil yang siap pakai ada <code>QuantileRegressor</code> di scikit-learn dan <code>quantreg</code> di statsmodels.",
+  "alat": [
+   [
+    "numpy",
+    "paket simulasi dan kedua garis"
+   ],
+   [
+    "matplotlib",
+    "titik paket dan garisnya"
+   ]
+  ],
+  "data": "1.000 paket simulasi untuk membuat garis, lalu 20.000 paket lain untuk mengujinya. Lama kirimnya sengaja dibuat makin sulit ditebak kalau jaraknya makin jauh.",
+  "data_singkat": "1.000 paket simulasi, diuji pada 20.000 paket baru",
+  "ringkas": "Tarik garis rata-rata, lihat janjinya meleset, ganti hukumannya, lalu uji pada paket baru.",
+  "alur": [
+   "catatan paket",
+   "regresi linear",
+   "janji meleset",
+   "ganti hukuman",
+   "regresi kuantil"
+  ],
+  "asumsi": [
+   [
+    "Jarak 50 sampai 1.500 km.",
+    "Tersebar merata."
+   ],
+   [
+    "Hanya jarak yang dipakai.",
+    "Kurir, cuaca, dan hari libur tidak dihitung."
+   ],
+   [
+    "Sebagian kecil paket sangat lambat.",
+    "Seperti paket yang tertahan di gudang transit."
+   ],
+   [
+    "Target 90%.",
+    "Pilihan kita, bisa diganti."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "Kumpulkan catatan pengiriman",
+    "isi": "<p>Fungsi <code>kirim</code> membuat paket dengan jarak acak. Tambahan waktunya dikalikan jarak, sehingga titiknya menyebar seperti corong.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Paket jauh rata-rata 4,2 hari, tetapi satu dari sepuluhnya lebih dari 6,4 hari.</p>",
+    "keluaran": "jarak                  | paket | rata-rata | 9 dari 10 sampai dalam\ndekat (50-500 km)      |   337 |  1.5 hari |  2.2 hari\nsedang (500-1.000 km)  |   337 |  2.8 hari |  4.3 hari\njauh (1.000-1.500 km)  |   326 |  4.2 hari |  6.4 hari"
+   },
+   {
+    "tag": "s",
+    "judul": "Metode dasar: regresi linear",
+    "isi": "<p>Dua baris pertama adalah rumus kuadrat terkecil untuk kemiringan dan pangkal garis.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Paketmu ditebak 3,0 hari. Tetapi 40% paket lebih lambat dari tebakannya.</p>",
+    "keluaran": "garis rata-rata : 0.80 + 0.27 hari tiap 100 km\npaketmu, 800 km : 3.0 hari\ntelat dari tebakan: 40% paket"
+   },
+   {
+    "tag": "s",
+    "judul": "Tambal dengan cadangan yang sama",
+    "isi": "<p>Cadangannya diambil dari sisa, yaitu nilai yang tidak dilewati 90% paket.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Paket dekat hanya 2% yang telat, paket jauh masih 17%. Satu cadangan tidak cocok untuk semua.</p>",
+    "keluaran": "cadangan untuk semua paket: 1.3 hari\ndekat (50-500 km)      | telat 2%\nsedang (500-1.000 km)  | telat 11%\njauh (1.000-1.500 km)  | telat 17%"
+   },
+   {
+    "tag": "s",
+    "judul": "Ganti aturan hukumannya",
+    "isi": "<p>Sebelas paket kecil dipakai supaya hitungannya bisa diperiksa dengan kalkulator.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Di 3,0 hari total telat dan total kecepatan sama besar. Dengan hukuman 9 : 1, yang terkecil ada di 4,6 hari.</p>",
+    "keluaran": "janji    | total telat | total kecepatan | hukuman 9 : 1\n2.7 hari |         5.7 |             2.4 |          53.7\n3.0 hari |         4.3 |             4.3 |          43.0\n3.6 hari |         2.3 |             8.9 |          29.6\n4.6 hari |         0.3 |            17.9 |          20.6\n4.9 hari |         0.0 |            20.9 |          20.9\n5.5 hari |         0.0 |            27.5 |          27.5"
+   },
+   {
+    "tag": "ml",
+    "judul": "Metode pengembangan: regresi kuantil",
+    "isi": "<p>Untuk satu kemiringan, pangkal terbaiknya adalah kuantil dari sisanya. Jadi yang perlu dicari hanya kemiringannya. Rentangnya dipersempit sampai hukumannya paling kecil.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Garis 90% naik 0,46 hari tiap 100 km, lebih curam daripada garis rata-rata. Paketmu menjadi 4,5 hari.</p>",
+    "keluaran": "garis     | pangkal | tiap 100 km | paketmu, 800 km\nkuantil 50% | 0.78    | 0.24 hari   | 2.7 hari\nkuantil 80% | 0.88    | 0.35 hari   | 3.7 hari\nkuantil 90% | 0.86    | 0.46 hari   | 4.5 hari\nkuantil 95% | 0.87    | 0.55 hari   | 5.3 hari"
+   },
+   {
+    "tag": "ml",
+    "judul": "Uji pada paket baru",
+    "isi": "<p>Paket ini tidak dipakai saat membuat garis.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Regresi kuantil telat 11% di semua jarak. Cara tambalan 3% di dekat dan 20% di jauh.</p>",
+    "keluaran": "paket yang telat dari janji | semua | dekat | sedang | jauh\nrata-rata                   |   40% |   38% |    41% |  41%\nrata-rata + cadangan        |   12% |    3% |    13% |  20%\nkuantil 90%                 |   11% |   11% |    11% |  11%"
+   }
+  ],
+  "hasil": "<p>Mendatar jarak, tegak lama kirim.</p>\n<ul><li><b>Garis putus-putus</b> lewat di tengah titik. Itulah tebakan rata-rata.</li><li><b>Garis biru</b> lewat di atas sekitar 90% titik, dan makin menjauh dari garis rata-rata ke arah kanan.</li><li><b>Garis kuning</b> adalah paketmu, 800 km. Perhatikan seberapa jauh kedua garis berbeda di sana.</li></ul>",
+  "file": "statville_105_paket.py",
+  "keluaran_penuh": "jarak                  | paket | rata-rata | 9 dari 10 sampai dalam\ndekat (50-500 km)      |   337 |  1.5 hari |  2.2 hari\nsedang (500-1.000 km)  |   337 |  2.8 hari |  4.3 hari\njauh (1.000-1.500 km)  |   326 |  4.2 hari |  6.4 hari\n\ngaris rata-rata : 0.80 + 0.27 hari tiap 100 km\npaketmu, 800 km : 3.0 hari\ntelat dari tebakan: 40% paket\n\ncadangan untuk semua paket: 1.3 hari\ndekat (50-500 km)      | telat 2%\nsedang (500-1.000 km)  | telat 11%\njauh (1.000-1.500 km)  | telat 17%\n\njanji    | total telat | total kecepatan | hukuman 9 : 1\n2.7 hari |         5.7 |             2.4 |          53.7\n3.0 hari |         4.3 |             4.3 |          43.0\n3.6 hari |         2.3 |             8.9 |          29.6\n4.6 hari |         0.3 |            17.9 |          20.6\n4.9 hari |         0.0 |            20.9 |          20.9\n5.5 hari |         0.0 |            27.5 |          27.5\n\ngaris     | pangkal | tiap 100 km | paketmu, 800 km\nkuantil 50% | 0.78    | 0.24 hari   | 2.7 hari\nkuantil 80% | 0.88    | 0.35 hari   | 3.7 hari\nkuantil 90% | 0.86    | 0.46 hari   | 4.5 hari\nkuantil 95% | 0.87    | 0.55 hari   | 5.3 hari\n\npaket yang telat dari janji | semua | dekat | sedang | jauh\nrata-rata                   |   40% |   38% |    41% |  41%\nrata-rata + cadangan        |   12% |    3% |    13% |  20%\nkuantil 90%                 |   11% |   11% |    11% |  11%",
+  "waktu": "0,6",
+  "grafik": "grafik/grafik_105.png"
+ }
+}
