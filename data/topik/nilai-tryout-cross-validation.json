@@ -1,0 +1,403 @@
+{
+ "template": "metode",
+ "no": 111,
+ "judul": "Nilai try out 95, kenapa ujiannya cuma 70?",
+ "bidang": "Pendidikan",
+ "konsep": "Satu kali bagi data → k-fold",
+ "title": "Nilai try out 95, kenapa ujiannya cuma 70?",
+ "desc": "Model yang hafal soal latihan tampak pintar. Dijelaskan dari satu kali bagi data sampai k-fold cross-validation.",
+ "sumber": "Stone, Cross-Validatory Choice and Assessment of Statistical Predictions (JRSS B, 1974). Kohavi, A Study of Cross-Validation and Bootstrap for Accuracy Estimation and Model Selection (IJCAI, 1995). Nilai di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Try out 95. <span class=\"hl\">Ujian asli 70.</span>",
+   "cerita": "<p>Selama sebulan kamu mengerjakan paket soal yang sama. Nilainya terus naik: 70, 85, 95. Kamu berangkat ujian dengan tenang.</p>\n<p>Soal ujiannya baru. Nilaimu 70.</p>\n<p>Kamu tidak menjadi bodoh dalam semalam. Angka 95 itu mengukur hal lain: seberapa hafal kamu pada paket soal itu. Model komputer juga bisa tertipu dengan cara yang sama. Lalu bagaimana mengujinya dengan jujur?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"50\" y=\"80\" width=\"190\" height=\"240\" rx=\"8\"/><path d=\"M76 130 H214 M76 158 H214 M76 186 H180 M76 214 H200\"/></g><g class=\"acc\"><rect x=\"320\" y=\"80\" width=\"190\" height=\"240\" rx=\"8\"/></g><g class=\"ink thin\"><path d=\"M346 130 H484 M346 158 H470 M346 186 H484 M346 214 H440\"/></g><text x=\"145\" y=\"280\" class=\"hand\" text-anchor=\"middle\" style=\"font-size:40px\">95</text><text x=\"415\" y=\"280\" class=\"hand acc-t\" text-anchor=\"middle\" style=\"font-size:40px\">70</text><text x=\"145\" y=\"352\" class=\"hand\" text-anchor=\"middle\">try out</text><text x=\"415\" y=\"352\" class=\"hand\" text-anchor=\"middle\">ujian asli</text>",
+   "hero_alt": "Sketsa: lembar try out bernilai 95 dan lembar ujian asli bernilai 70",
+   "stats": [
+    [
+     "4,3",
+     "angka, melesetnya model paling rumit di soal yang sudah ia pelajari.",
+     "Simulasi StatVille"
+    ],
+    [
+     "130,6",
+     "angka, melesetnya model yang sama di ujian sebenarnya.",
+     "Simulasi StatVille"
+    ],
+    [
+     "5 atau 10",
+     "banyak bagian yang paling lazim dipakai saat membagi data.",
+     "Kohavi, 1995, menyarankan 10"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Menguji harus memakai soal yang belum pernah dilihat",
+   "lead": "Yang ingin diketahui adalah kemampuan pada soal baru. Mengukurnya dengan soal lama pasti terlalu manis.",
+   "isi": "<h3>Juri yang mencicipi satu gigitan</h3>\n<p>Kamu menyisihkan beberapa soal dan tidak menyentuhnya sampai hari simulasi. Itu ide yang bagus. Tetapi kalau yang tersisih kebetulan bab favoritmu, nilaimu tetap terlalu tinggi. Kalau kebetulan bab yang paling kamu benci, terlalu rendah.</p>\n<p>Satu kali pembagian adalah satu gigitan. Untuk menilai sepiring nasi goreng, gigitannya perlu dari beberapa sisi.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa nilai latihan menipu?",
+     "d1"
+    ],
+    [
+     "Bagaimana cara menyisihkan soal?",
+     "d2"
+    ],
+    [
+     "Kenapa satu kali menyisihkan masih goyah?",
+     "m1"
+    ],
+    [
+     "Bagaimana memakai semua soal secara adil?",
+     "p1"
+    ]
+   ],
+   "peta": {
+    "judul": "Peta pemecahan masalahnya",
+    "lead": "Setiap langkah untuk menyelesaikan masalahnya adalah satu tahap dari metodenya.",
+    "baris": [
+     [
+      "Dasar",
+      "Menyembunyikan sebagian soal, lalu mengujinya",
+      "Pembagian data latih dan data uji (hold-out)",
+      ""
+     ],
+     [
+      "Masalah",
+      "Hasilnya tergantung soal mana yang kebetulan tersisih",
+      "Ragam taksiran yang besar",
+      "mas"
+     ],
+     [
+      "Pengembangan",
+      "Setiap bagian bergiliran menjadi soal ujian",
+      "K-fold cross-validation",
+      "kem"
+     ]
+    ]
+   }
+  },
+  "dasar": {
+   "nama": "satu kali bagi data",
+   "h2": "Sisihkan sebagian untuk menguji",
+   "lead": "Membagi data berarti sebagian dipakai belajar dan sebagian disembunyikan untuk menguji. Seperti paket soal yang tidak dibuka sampai hari simulasi.",
+   "langkah": [
+    {
+     "judul": "Lihat dulu apa yang terjadi tanpa disisihkan",
+     "label": "Kenapa nilai latihan menipu?",
+     "isi": "<p>Ada catatan 40 murid: jam belajar per hari dan nilainya. Model diminta menarik garis lengkung untuk menebak nilai dari jam belajar. <b>Pangkat</b> mengatur seberapa bebas garisnya berkelok.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Pangkat</th><th>Meleset di soal latihan</th><th>Meleset di ujian sebenarnya</th></tr><tr><td>1 (garis lurus)</td><td>8,7</td><td>8,4</td></tr><tr class=\"pilih\"><td>2</td><td>6,3</td><td><b>7,4</b></td></tr><tr><td>6</td><td>5,4</td><td>13,0</td></tr><tr><td>10</td><td>4,7</td><td>35,3</td></tr><tr><td>14</td><td><b>4,3</b></td><td>130,6</td></tr></table></div>\n<p>Semakin bebas garisnya, semakin bagus nilai latihannya. Di ujian sebenarnya justru hancur. Garis itu menghafal 40 murid, termasuk kebetulan-kebetulannya.</p>",
+     "metode": {
+      "nama": "overfitting",
+      "rumus": "\\[ \\text{meleset} = \\sqrt{\\frac{1}{n} \\sum_{i=1}^{n} (y_i - \\hat{y}_i)^2} \\]",
+      "baca": "<p>ŷ adalah nilai tebakan. Overfitting terjadi saat kesalahan di data lama kecil, tetapi di data baru besar.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 330\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 252.2 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"257.2\" text-anchor=\"end\">40</text><path d=\"M50 188.8 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"193.8\" text-anchor=\"end\">60</text><path d=\"M50 125.2 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"130.2\" text-anchor=\"end\">80</text><path d=\"M50 61.8 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"66.8\" text-anchor=\"end\">100</text><text x=\"50.0\" y=\"304\" text-anchor=\"middle\">0</text><text x=\"192.5\" y=\"304\" text-anchor=\"middle\">2</text><text x=\"335.0\" y=\"304\" text-anchor=\"middle\">4</text><text x=\"477.5\" y=\"304\" text-anchor=\"middle\">6</text><text x=\"620.0\" y=\"304\" text-anchor=\"end\">8</text></g><g style=\"filter:none;fill:#9CA3AF\"><circle cx=\"137.6\" cy=\"207.8\" r=\"4\"/><circle cx=\"146.5\" cy=\"202.3\" r=\"4\"/><circle cx=\"338.4\" cy=\"115.8\" r=\"4\"/><circle cx=\"425.1\" cy=\"82.3\" r=\"4\"/><circle cx=\"487.5\" cy=\"151.8\" r=\"4\"/><circle cx=\"112.3\" cy=\"192.6\" r=\"4\"/><circle cx=\"504.6\" cy=\"121.7\" r=\"4\"/><circle cx=\"602.2\" cy=\"150.7\" r=\"4\"/><circle cx=\"190.8\" cy=\"154.4\" r=\"4\"/><circle cx=\"162.6\" cy=\"193.5\" r=\"4\"/><circle cx=\"242.8\" cy=\"169.7\" r=\"4\"/><circle cx=\"457.8\" cy=\"112.0\" r=\"4\"/><circle cx=\"95.0\" cy=\"237.8\" r=\"4\"/><circle cx=\"287.1\" cy=\"128.4\" r=\"4\"/><circle cx=\"276.7\" cy=\"160.2\" r=\"4\"/><circle cx=\"585.1\" cy=\"71.7\" r=\"4\"/><circle cx=\"224.1\" cy=\"150.5\" r=\"4\"/><circle cx=\"397.1\" cy=\"125.9\" r=\"4\"/><circle cx=\"472.1\" cy=\"113.2\" r=\"4\"/><circle cx=\"94.4\" cy=\"239.6\" r=\"4\"/><circle cx=\"537.4\" cy=\"97.6\" r=\"4\"/><circle cx=\"345.8\" cy=\"112.6\" r=\"4\"/><circle cx=\"544.3\" cy=\"152.5\" r=\"4\"/><circle cx=\"310.9\" cy=\"132.2\" r=\"4\"/><circle cx=\"572.5\" cy=\"98.0\" r=\"4\"/><circle cx=\"573.0\" cy=\"93.2\" r=\"4\"/><circle cx=\"193.7\" cy=\"183.3\" r=\"4\"/><circle cx=\"113.3\" cy=\"221.6\" r=\"4\"/><circle cx=\"177.2\" cy=\"181.3\" r=\"4\"/><circle cx=\"307.9\" cy=\"119.3\" r=\"4\"/><circle cx=\"554.9\" cy=\"101.2\" r=\"4\"/><circle cx=\"152.4\" cy=\"185.6\" r=\"4\"/><circle cx=\"485.9\" cy=\"114.3\" r=\"4\"/><circle cx=\"166.2\" cy=\"203.8\" r=\"4\"/><circle cx=\"97.1\" cy=\"248.1\" r=\"4\"/><circle cx=\"150.7\" cy=\"182.7\" r=\"4\"/><circle cx=\"117.1\" cy=\"216.5\" r=\"4\"/><circle cx=\"265.0\" cy=\"143.0\" r=\"4\"/><circle cx=\"323.7\" cy=\"74.7\" r=\"4\"/><circle cx=\"498.8\" cy=\"139.9\" r=\"4\"/></g><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"2.6\" stroke-linejoin=\"round\" d=\"M92.8 238.6 L95.3 241.2 L97.8 240.4 L100.4 237.3 L102.9 232.9 L105.5 227.7 L108.0 222.5 L110.5 217.4 L113.1 212.8 L115.6 208.7 L118.2 205.4 L120.7 202.8 L123.3 200.8 L125.8 199.4 L128.3 198.5 L130.9 198.1 L133.4 197.9 L136.0 197.9 L138.5 198.1 L141.0 198.2 L143.6 198.3 L146.1 198.3 L148.7 198.0 L151.2 197.6 L153.8 196.9 L156.3 196.0 L158.8 194.8 L161.4 193.4 L163.9 191.8 L166.5 189.9 L169.0 187.9 L171.6 185.7 L174.1 183.4 L176.6 181.1 L179.2 178.8 L181.7 176.4 L184.3 174.2 L186.8 172.0 L189.3 170.0 L191.9 168.1 L194.4 166.3 L197.0 164.8 L199.5 163.5 L202.1 162.3 L204.6 161.4 L207.1 160.7 L209.7 160.2 L212.2 159.9 L214.8 159.7 L217.3 159.7 L219.9 159.8 L222.4 160.1 L224.9 160.4 L227.5 160.7 L230.0 161.1 L232.6 161.4 L235.1 161.7 L237.6 161.9 L240.2 162.1 L242.7 162.1 L245.3 162.0 L247.8 161.7 L250.4 161.2 L252.9 160.6 L255.4 159.8 L258.0 158.7 L260.5 157.5 L263.1 156.1 L265.6 154.5 L268.2 152.6 L270.7 150.7 L273.2 148.5 L275.8 146.3 L278.3 143.9 L280.9 141.4 L283.4 138.8 L285.9 136.2 L288.5 133.6 L291.0 131.0 L293.6 128.4 L296.1 125.9 L298.7 123.4 L301.2 121.1 L303.7 118.9 L306.3 116.8 L308.8 114.9 L311.4 113.2 L313.9 111.7 L316.5 110.4 L319.0 109.3 L321.5 108.5 L324.1 107.8 L326.6 107.4 L329.2 107.2 L331.7 107.1 L334.2 107.3 L336.8 107.7 L339.3 108.2 L341.9 108.8 L344.4 109.6 L347.0 110.5 L349.5 111.4 L352.0 112.4 L354.6 113.4 L357.1 114.4 L359.7 115.4 L362.2 116.3 L364.8 117.1 L367.3 117.9 L369.8 118.5 L372.4 119.0 L374.9 119.4 L377.5 119.5 L380.0 119.6 L382.5 119.4 L385.1 119.0 L387.6 118.5 L390.2 117.8 L392.7 116.9 L395.3 115.8 L397.8 114.6 L400.3 113.3 L402.9 111.9 L405.4 110.3 L408.0 108.7 L410.5 107.1 L413.1 105.5 L415.6 103.9 L418.1 102.3 L420.7 100.9 L423.2 99.5 L425.8 98.3 L428.3 97.2 L430.8 96.4 L433.4 95.7 L435.9 95.3 L438.5 95.2 L441.0 95.3 L443.6 95.7 L446.1 96.3 L448.6 97.2 L451.2 98.4 L453.7 99.9 L456.3 101.5 L458.8 103.4 L461.4 105.5 L463.9 107.8 L466.4 110.2 L469.0 112.6 L471.5 115.2 L474.1 117.7 L476.6 120.3 L479.1 122.7 L481.7 125.1 L484.2 127.2 L486.8 129.2 L489.3 131.0 L491.9 132.5 L494.4 133.8 L496.9 134.7 L499.5 135.3 L502.0 135.6 L504.6 135.6 L507.1 135.2 L509.7 134.6 L512.2 133.7 L514.7 132.5 L517.3 131.2 L519.8 129.6 L522.4 128.0 L524.9 126.3 L527.4 124.6 L530.0 122.9 L532.5 121.3 L535.1 119.8 L537.6 118.5 L540.2 117.4 L542.7 116.4 L545.2 115.6 L547.8 115.0 L550.3 114.4 L552.9 113.9 L555.4 113.3 L558.0 112.5 L560.5 111.4 L563.0 109.9 L565.6 107.8 L568.1 105.0 L570.7 101.4 L573.2 97.0 L575.7 91.7 L578.3 85.6 L580.8 79.1 L583.4 72.4 L585.9 66.5 L588.5 62.1 L591.0 60.7 L593.5 64.1 L596.1 74.8 L598.6 96.0\"/><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"3.4\" stroke-linejoin=\"round\" d=\"M92.8 232.4 L95.3 230.7 L97.8 229.0 L100.4 227.3 L102.9 225.6 L105.5 224.0 L108.0 222.3 L110.5 220.7 L113.1 219.1 L115.6 217.4 L118.2 215.8 L120.7 214.2 L123.3 212.7 L125.8 211.1 L128.3 209.5 L130.9 208.0 L133.4 206.5 L136.0 204.9 L138.5 203.4 L141.0 201.9 L143.6 200.4 L146.1 199.0 L148.7 197.5 L151.2 196.0 L153.8 194.6 L156.3 193.2 L158.8 191.8 L161.4 190.3 L163.9 189.0 L166.5 187.6 L169.0 186.2 L171.6 184.8 L174.1 183.5 L176.6 182.2 L179.2 180.8 L181.7 179.5 L184.3 178.2 L186.8 176.9 L189.3 175.7 L191.9 174.4 L194.4 173.1 L197.0 171.9 L199.5 170.7 L202.1 169.5 L204.6 168.2 L207.1 167.1 L209.7 165.9 L212.2 164.7 L214.8 163.5 L217.3 162.4 L219.9 161.3 L222.4 160.1 L224.9 159.0 L227.5 157.9 L230.0 156.8 L232.6 155.8 L235.1 154.7 L237.6 153.6 L240.2 152.6 L242.7 151.6 L245.3 150.5 L247.8 149.5 L250.4 148.5 L252.9 147.6 L255.4 146.6 L258.0 145.6 L260.5 144.7 L263.1 143.8 L265.6 142.8 L268.2 141.9 L270.7 141.0 L273.2 140.1 L275.8 139.2 L278.3 138.4 L280.9 137.5 L283.4 136.7 L285.9 135.9 L288.5 135.0 L291.0 134.2 L293.6 133.4 L296.1 132.7 L298.7 131.9 L301.2 131.1 L303.7 130.4 L306.3 129.6 L308.8 128.9 L311.4 128.2 L313.9 127.5 L316.5 126.8 L319.0 126.1 L321.5 125.5 L324.1 124.8 L326.6 124.2 L329.2 123.5 L331.7 122.9 L334.2 122.3 L336.8 121.7 L339.3 121.1 L341.9 120.6 L344.4 120.0 L347.0 119.5 L349.5 118.9 L352.0 118.4 L354.6 117.9 L357.1 117.4 L359.7 116.9 L362.2 116.4 L364.8 115.9 L367.3 115.5 L369.8 115.0 L372.4 114.6 L374.9 114.2 L377.5 113.8 L380.0 113.4 L382.5 113.0 L385.1 112.6 L387.6 112.3 L390.2 111.9 L392.7 111.6 L395.3 111.3 L397.8 110.9 L400.3 110.6 L402.9 110.4 L405.4 110.1 L408.0 109.8 L410.5 109.6 L413.1 109.3 L415.6 109.1 L418.1 108.9 L420.7 108.7 L423.2 108.5 L425.8 108.3 L428.3 108.1 L430.8 107.9 L433.4 107.8 L435.9 107.7 L438.5 107.5 L441.0 107.4 L443.6 107.3 L446.1 107.2 L448.6 107.1 L451.2 107.1 L453.7 107.0 L456.3 107.0 L458.8 106.9 L461.4 106.9 L463.9 106.9 L466.4 106.9 L469.0 106.9 L471.5 107.0 L474.1 107.0 L476.6 107.0 L479.1 107.1 L481.7 107.2 L484.2 107.3 L486.8 107.4 L489.3 107.5 L491.9 107.6 L494.4 107.7 L496.9 107.9 L499.5 108.0 L502.0 108.2 L504.6 108.4 L507.1 108.6 L509.7 108.8 L512.2 109.0 L514.7 109.2 L517.3 109.4 L519.8 109.7 L522.4 110.0 L524.9 110.2 L527.4 110.5 L530.0 110.8 L532.5 111.1 L535.1 111.4 L537.6 111.8 L540.2 112.1 L542.7 112.5 L545.2 112.8 L547.8 113.2 L550.3 113.6 L552.9 114.0 L555.4 114.4 L558.0 114.9 L560.5 115.3 L563.0 115.7 L565.6 116.2 L568.1 116.7 L570.7 117.2 L573.2 117.7 L575.7 118.2 L578.3 118.7 L580.8 119.2 L583.4 119.8 L585.9 120.3 L588.5 120.9 L591.0 121.5 L593.5 122.1 L596.1 122.7 L598.6 123.3\"/><text x=\"213.9\" y=\"220.5\" class=\"hand\" text-anchor=\"start\" style=\"fill:#2563EB\">pangkat 2</text><text x=\"449.0\" y=\"58.6\" class=\"hand\" text-anchor=\"#3A3A3A\" style=\"fill:#B45309\">pangkat 14</text><path d=\"M50 284.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"326\" class=\"hand sm\" text-anchor=\"middle\">jam belajar per hari</text><text x=\"20\" y=\"18\" class=\"hand sm\">nilai</text></svg>",
+     "ket": "Garis kuning mengejar setiap titik. Garis biru mengikuti arahnya saja."
+    },
+    {
+     "judul": "Sembunyikan delapan murid",
+     "label": "Bagaimana mengujinya?",
+     "isi": "<p>Dari 40 murid, pilih 8 secara acak dan simpan. Model belajar dari 32 sisanya, lalu diminta menebak nilai delapan murid itu. Untuk pangkat 2, melesetnya <b>6,6 angka</b>.</p>",
+     "metode": {
+      "nama": "hold-out",
+      "rumus": "\\[ 40 = \\underbrace{32}_{\\text{belajar}} + \\underbrace{8}_{\\text{menguji}} \\]",
+      "baca": "<p>Yang disimpan tidak boleh dipakai belajar sama sekali, termasuk untuk memilih pangkatnya.</p>"
+     }
+    }
+   ]
+  },
+  "masalah": {
+   "h2": "Beda delapan murid, beda pula nilainya",
+   "lead": "Cara tadi jujur, tetapi goyah. Penyebabnya bukan modelnya, melainkan siapa yang kebetulan tersisih.",
+   "langkah": [
+    {
+     "judul": "Ulangi pembagiannya",
+     "label": "Seberapa goyah?",
+     "isi": "<p>Modelnya sama, muridnya sama, hanya undiannya yang berbeda. Enam kali pembagian memberi 6,6, 7,9, 8,9, 3,8, 4,6, dan 8,0.</p>\n<p>Setelah 1.000 pembagian, angkanya berkisar dari <b>3,3 sampai 10,2</b>. Hari ini modelmu tampak hebat, besok tampak biasa saja.</p>",
+     "metode": {
+      "nama": "ragam taksiran",
+      "rumus": "\\[ \\text{hanya } 8 \\text{ murid yang menentukan nilainya} \\]",
+      "baca": "<p>Rata-rata dari 8 angka mudah bergoyang. Satu murid yang aneh sudah cukup mengubahnya.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 312\" class=\"sk\" role=\"img\"><text x=\"176\" y=\"36\" class=\"hand\" text-anchor=\"end\">undian 1</text><rect x=\"190\" y=\"14\" width=\"215.1\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".4\" stroke=\"#F59E0B\" stroke-width=\"1.8\"/><text x=\"415.1\" y=\"36\" class=\"hand\">6,6</text><text x=\"176\" y=\"84\" class=\"hand\" text-anchor=\"end\">undian 2</text><rect x=\"190\" y=\"62\" width=\"257.4\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".4\" stroke=\"#F59E0B\" stroke-width=\"1.8\"/><text x=\"457.4\" y=\"84\" class=\"hand\">7,9</text><text x=\"176\" y=\"132\" class=\"hand\" text-anchor=\"end\">undian 3</text><rect x=\"190\" y=\"110\" width=\"290.0\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".4\" stroke=\"#F59E0B\" stroke-width=\"1.8\"/><text x=\"490.0\" y=\"132\" class=\"hand\">8,9</text><text x=\"176\" y=\"180\" class=\"hand\" text-anchor=\"end\">undian 4</text><rect x=\"190\" y=\"158\" width=\"123.8\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".4\" stroke=\"#F59E0B\" stroke-width=\"1.8\"/><text x=\"323.8\" y=\"180\" class=\"hand\">3,8</text><text x=\"176\" y=\"228\" class=\"hand\" text-anchor=\"end\">undian 5</text><rect x=\"190\" y=\"206\" width=\"149.9\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".4\" stroke=\"#F59E0B\" stroke-width=\"1.8\"/><text x=\"349.9\" y=\"228\" class=\"hand\">4,6</text><text x=\"176\" y=\"276\" class=\"hand\" text-anchor=\"end\">undian 6</text><rect x=\"190\" y=\"254\" width=\"260.7\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".4\" stroke=\"#F59E0B\" stroke-width=\"1.8\"/><text x=\"460.7\" y=\"276\" class=\"hand\">8,0</text></svg>",
+     "ket": "Model yang sama, enam pembagian yang berbeda."
+    },
+    {
+     "judul": "Akibatnya: salah memilih model",
+     "label": "Apa ruginya?",
+     "isi": "<p>Pembagian itu biasanya dipakai untuk memilih pangkat. Kalau undiannya kebetulan menguntungkan pangkat 10, pangkat itulah yang terpilih. Dalam 500 pembagian, pilihan yang bagus (pangkat 2 atau 3) hanya terjadi <b>45%</b>.</p>",
+     "metode": {
+      "nama": "pemilihan model",
+      "rumus": "",
+      "baca": "<p>Memilih yang terbaik dari ukuran yang goyah sering berarti memilih yang paling beruntung.</p>"
+     }
+    }
+   ],
+   "perlu": "<p>Yang dibutuhkan adalah ujian yang:</p>\n<ul><li><b>Tetap memakai soal baru</b>, tidak kembali ke soal yang sudah dipelajari.</li><li><b>Memberi giliran kepada semua murid</b>, sehingga hasilnya tidak bergantung pada delapan orang.</li></ul>"
+  },
+  "pengembangan": {
+   "nama": "k-fold cross-validation",
+   "h2": "Setiap bagian bergiliran menjadi soal ujian",
+   "lead": "K-fold membagi data menjadi k bagian, lalu mengulang belajar dan menguji sebanyak k kali. Setiap kali, satu bagian yang berbeda menjadi soal ujiannya.",
+   "langkah": [
+    {
+     "judul": "Bagi lima, lalu bergiliran",
+     "label": "Bagaimana gilirannya?",
+     "isi": "<p>Empat puluh murid dibagi menjadi lima kelompok berisi delapan orang. Putaran pertama, kelompok 1 menjadi ujian dan empat kelompok lain untuk belajar. Putaran kedua, kelompok 2. Begitu seterusnya.</p>\n<p>Melesetnya 6,6, 5,7, 6,7, 4,3, dan 8,7. Rata-ratanya <b>6,4 angka</b>.</p>",
+     "metode": {
+      "nama": "k-fold",
+      "rumus": "\\[ CV = \\frac{1}{k} \\sum_{j=1}^{k} \\text{meleset}_j = \\frac{6{,}6 + 5{,}7 + 6{,}7 + 4{,}3 + 8{,}7}{5} = 6{,}4 \\]",
+      "baca": "<p>k = 5. Setiap murid menjadi soal ujian tepat satu kali.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 300\" class=\"sk\" role=\"img\"><text x=\"100\" y=\"46\" class=\"hand\" text-anchor=\"end\">ke-1</text><rect x=\"120\" y=\"20\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#2563EB\" fill-opacity=\"0.85\" stroke=\"#3A3A3A\"/><text x=\"157\" y=\"45\" text-anchor=\"middle\" class=\"hand\" style=\"fill:#fff\">uji</text><rect x=\"202\" y=\"20\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"284\" y=\"20\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"366\" y=\"20\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"448\" y=\"20\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><text x=\"545\" y=\"46\" class=\"hand acc-t\">6,6</text><text x=\"100\" y=\"96\" class=\"hand\" text-anchor=\"end\">ke-2</text><rect x=\"120\" y=\"70\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"202\" y=\"70\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#2563EB\" fill-opacity=\"0.85\" stroke=\"#3A3A3A\"/><text x=\"239\" y=\"95\" text-anchor=\"middle\" class=\"hand\" style=\"fill:#fff\">uji</text><rect x=\"284\" y=\"70\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"366\" y=\"70\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"448\" y=\"70\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><text x=\"545\" y=\"96\" class=\"hand acc-t\">5,7</text><text x=\"100\" y=\"146\" class=\"hand\" text-anchor=\"end\">ke-3</text><rect x=\"120\" y=\"120\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"202\" y=\"120\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"284\" y=\"120\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#2563EB\" fill-opacity=\"0.85\" stroke=\"#3A3A3A\"/><text x=\"321\" y=\"145\" text-anchor=\"middle\" class=\"hand\" style=\"fill:#fff\">uji</text><rect x=\"366\" y=\"120\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"448\" y=\"120\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><text x=\"545\" y=\"146\" class=\"hand acc-t\">6,7</text><text x=\"100\" y=\"196\" class=\"hand\" text-anchor=\"end\">ke-4</text><rect x=\"120\" y=\"170\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"202\" y=\"170\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"284\" y=\"170\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"366\" y=\"170\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#2563EB\" fill-opacity=\"0.85\" stroke=\"#3A3A3A\"/><text x=\"403\" y=\"195\" text-anchor=\"middle\" class=\"hand\" style=\"fill:#fff\">uji</text><rect x=\"448\" y=\"170\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><text x=\"545\" y=\"196\" class=\"hand acc-t\">4,3</text><text x=\"100\" y=\"246\" class=\"hand\" text-anchor=\"end\">ke-5</text><rect x=\"120\" y=\"220\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"202\" y=\"220\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"284\" y=\"220\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"366\" y=\"220\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#E5E7EB\" fill-opacity=\"0.8\" stroke=\"#3A3A3A\"/><rect x=\"448\" y=\"220\" width=\"74\" height=\"38\" rx=\"7\" fill=\"#2563EB\" fill-opacity=\"0.85\" stroke=\"#3A3A3A\"/><text x=\"485\" y=\"245\" text-anchor=\"middle\" class=\"hand\" style=\"fill:#fff\">uji</text><text x=\"545\" y=\"246\" class=\"hand acc-t\">8,7</text><text x=\"325\" y=\"290\" class=\"hand sm\" text-anchor=\"middle\">rata-rata melesetnya 6,4 angka</text></svg>",
+     "ket": "Kotak biru adalah bagian yang diuji, kotak abu bagian untuk belajar."
+    },
+    {
+     "judul": "Ulangi undiannya lagi",
+     "label": "Masih goyah?",
+     "isi": "<p>Sekarang 1.000 undian menghasilkan 6,2 sampai 7,4. Rentangnya 1,2 angka, sebelumnya 6,9. Penyebabnya sederhana: semua 40 murid ikut menilai, bukan delapan.</p>",
+     "metode": {
+      "nama": "ragam mengecil",
+      "rumus": "",
+      "baca": "<p>Yang dirata-ratakan lebih banyak, sehingga keberuntungan dan kesialan saling menghapus.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 210\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><text x=\"50.0\" y=\"184\" text-anchor=\"middle\">0</text><text x=\"145.0\" y=\"184\" text-anchor=\"middle\">2</text><text x=\"240.0\" y=\"184\" text-anchor=\"middle\">4</text><text x=\"335.0\" y=\"184\" text-anchor=\"middle\">6</text><text x=\"430.0\" y=\"184\" text-anchor=\"middle\">8</text><text x=\"525.0\" y=\"184\" text-anchor=\"middle\">10</text><text x=\"620.0\" y=\"184\" text-anchor=\"end\">12</text></g><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"10\" stroke-linejoin=\"round\" d=\"M206.7 74.7 L534.5 74.7\"/><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"10\" stroke-linejoin=\"round\" d=\"M344.5 119.3 L401.5 119.3\"/><path style=\"fill:none\" stroke=\"#0F766E\" stroke-width=\"3\" stroke-dasharray=\"7 5\" stroke-linejoin=\"round\" d=\"M401.5 164.0 L401.5 47.9\"/><text x=\"192.5\" y=\"77.8\" class=\"hand\" text-anchor=\"end\" style=\"fill:#B45309\">satu kali</text><text x=\"330.2\" y=\"122.5\" class=\"hand\" text-anchor=\"end\" style=\"fill:#2563EB\">5-fold</text><text x=\"411.0\" y=\"47.9\" class=\"hand\" text-anchor=\"start\" style=\"fill:#0F766E\">ujian asli 7,4</text><path d=\"M50 164.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"206\" class=\"hand sm\" text-anchor=\"middle\">meleset menurut 1.000 undian (angka)</text><text x=\"20\" y=\"18\" class=\"hand sm\"></text></svg>",
+     "ket": "Panjang batang menunjukkan seberapa goyah penilaiannya."
+    },
+    {
+     "judul": "Pakai untuk memilih pangkat",
+     "label": "Pilih model yang mana?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Pangkat</th><th>Menurut 5-fold</th><th>Di ujian sebenarnya</th></tr><tr><td>1</td><td>8,9</td><td>8,4</td></tr><tr class=\"pilih\"><td>2</td><td><b>6,7</b></td><td><b>7,4</b></td></tr><tr><td>3</td><td>6,8</td><td>7,9</td></tr><tr><td>6</td><td>8,1</td><td>13,0</td></tr><tr><td>10</td><td>10,1</td><td>35,3</td></tr><tr><td>14</td><td>71,2</td><td>130,6</td></tr></table></div>\n<p>Tanpa pernah melihat ujian sebenarnya, 5-fold menunjuk pangkat 2. Angkanya memang tidak persis sama, tetapi urutannya benar.</p>\n<p>Dalam 500 percobaan, pilihannya bagus <b>84%</b>. Dengan satu kali bagi hanya 45%.</p>",
+     "metode": {
+      "nama": "memilih dengan validasi silang",
+      "rumus": "\\[ \\hat{d} = \\arg\\min_{d} \\; CV(d) \\]",
+      "baca": "<p>d adalah pangkatnya. Setelah dipilih, model dilatih lagi memakai seluruh data.</p>"
+     }
+    }
+   ],
+   "banding": {
+    "judul": "Kapan memakai yang mana?",
+    "kepala": [
+     "",
+     "Satu kali bagi",
+     "K-fold"
+    ],
+    "baris": [
+     [
+      "Yang menilai",
+      "8 murid",
+      "Semua 40 murid, bergiliran"
+     ],
+     [
+      "Rentang hasilnya",
+      "3,3 sampai 10,2",
+      "6,2 sampai 7,4"
+     ],
+     [
+      "Memilih model yang bagus",
+      "45%",
+      "84%"
+     ],
+     [
+      "Dipakai kalau",
+      "Datanya jutaan dan melatih modelnya mahal",
+      "Datanya sedikit sampai sedang"
+     ]
+    ]
+   },
+   "asumsi": [
+    [
+     "Muridnya tidak saling terkait.",
+     "Kalau satu murid muncul dua kali, ia bisa ada di soal latihan dan soal ujian sekaligus."
+    ],
+    [
+     "Urutan waktu harus dijaga.",
+     "Untuk ramalan harga atau cuaca, jangan belajar dari masa depan."
+    ],
+    [
+     "Semua persiapan ikut diulang.",
+     "Menghitung rata-rata atau memilih faktor harus dilakukan di dalam setiap putaran."
+    ],
+    [
+     "Tetap simpan satu ujian terakhir.",
+     "Setelah mencoba puluhan model, yang terbaik pun sebagian karena beruntung."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Undi ulang, lihat siapa yang goyah",
+   "lead": "Atur kelenturan garisnya, pilih cara mengujinya, lalu undi berkali-kali.",
+   "coba": [
+    [
+     "Undi ulang 5-fold empat kali.",
+     "Seberapa jauh berubah?",
+     "<p>6,4, 6,7, 6,9, lalu 6,6.</p>\n<p><b>Artinya:</b> hampir sama setiap kali. Nilai seperti ini bisa dipercaya untuk memilih.</p>"
+    ],
+    [
+     "Pindah ke satu kali bagi, undi lima kali.",
+     "Lebih tenang atau lebih goyah?",
+     "<p>6,4, 7,6, 6,1, 8,1, 7,4.</p>\n<p><b>Artinya:</b> pada undian ketiga modelmu tampak lebih bagus, padahal tidak ada yang berubah.</p>"
+    ],
+    [
+     "Naikkan kelenturan dari 1 sampai 10.",
+     "Apa yang terjadi pada nilai latihan?",
+     "<p>Nilai latihannya terus membaik sampai 5,3. Hasil 5-fold membaik sampai sekitar 3, lalu memburuk ke 8,3.</p>\n<p><b>Artinya:</b> titik baliknya hanya terlihat dari soal yang belum pernah dilihat.</p>"
+    ],
+    [
+     "Pilih kelenturan 3.",
+     "Apakah 5-fold sama persis dengan ujiannya?",
+     "<p>Tidak: 6,5 menurut 5-fold dan 7,9 di ujian sebenarnya.</p>\n<p><b>Artinya:</b> validasi silang adalah perkiraan. Ia lebih andal untuk memilih daripada untuk berjanji.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kenapa try out 95 dan ujian 70? Karena try out-mu mengulang soal yang sudah dihafal. Untuk tahu kemampuanmu yang sebenarnya, sisihkan soal yang belum pernah dibuka, dan lakukan bergiliran untuk semua bab.</p>",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"395\" aria-label=\"Nilai 40 murid, kelompok penguji, dan riwayat perkiraan\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"jk\"><button type=\"button\" class=\"on\" data-v=\"k\">5-fold</button><button type=\"button\" data-v=\"s\">Satu kali bagi</button></div></div><div class=\"ctrl col\"><label>Kerumitan model (pangkat) <output id=\"dO\"></output><input type=\"range\" id=\"d\" min=\"1\" max=\"10\" value=\"2\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Kocok pembagian</button></div></div></div>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Nilai latihan mengukur hafalan",
+     "Bukan kemampuan pada soal baru."
+    ],
+    [
+     "Sisihkan sebelum belajar",
+     "Yang sudah dilihat tidak bisa jadi penguji."
+    ],
+    [
+     "Satu pembagian mudah kebetulan",
+     "Beri giliran kepada semua bagian."
+    ],
+    [
+     "Pilih yang bagus di soal baru",
+     "Bukan yang paling sempurna di soal lama."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🩺 Diagnosis",
+     "Model diuji pada pasien yang tidak dipakai belajar."
+    ],
+    [
+     "🏦 Kredit",
+     "Menilai risiko nasabah baru."
+    ],
+    [
+     "🛒 Rekomendasi",
+     "Memilih model sebelum dipasang ke pengguna."
+    ],
+    [
+     "🌾 Panen",
+     "Data lahannya sedikit, jadi harus dipakai bergiliran."
+    ],
+    [
+     "🧬 Genetika",
+     "Ribuan gen dengan puluhan pasien."
+    ],
+    [
+     "🏆 Lomba data",
+     "Peserta memakai k-fold supaya tidak tertipu papan peringkat."
+    ]
+   ],
+   "lakukan_judul": "Kalau kamu sedang belajar untuk ujian",
+   "lakukan": [
+    "Sisihkan satu paket soal yang tidak kamu buka sama sekali.",
+    "Uji dirimu dengan bab yang berganti-ganti.",
+    "Curigai nilai yang naik karena soalnya itu-itu saja.",
+    "Lihat nilai dari soal baru sebagai perkiraan yang lebih jujur."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Uji model dengan <span class=\"hl\">soal yang bergiliran</span>",
+  "sub": "Model yang sama dinilai dengan tiga cara: soal lama, satu kali bagi, dan 5-fold.",
+  "rencana": "Ujian sebenarnya berisi 20.000 murid simulasi, jadi kita bisa memeriksa cara mana yang paling jujur.",
+  "sederhana": "Scikit-learn menyediakannya sebagai satu fungsi, <code>cross_val_score</code>.",
+  "alat": [
+   [
+    "numpy",
+    "data simulasi dan semua hitungannya"
+   ],
+   [
+    "matplotlib",
+    "grafik hasilnya"
+   ]
+  ],
+  "data": "Catatan 40 murid, ditambah 20.000 murid sebagai ujian sebenarnya.",
+  "data_singkat": "40 murid simulasi dan 20.000 murid penguji",
+  "ringkas": "Nilai di soal lama, satu kali bagi, 5-fold, pilih model, lalu uji seberapa sering pilihannya bagus.",
+  "alur": [
+   "40 murid",
+   "satu kali bagi",
+   "5 giliran",
+   "pilih model"
+  ],
+  "asumsi": [
+   [
+    "Nilai naik lalu jenuh.",
+    "Tambahan belajar makin kecil manfaatnya."
+   ],
+   [
+    "Setiap murid menyimpang sekitar 7 angka.",
+    "Bakat, tidur, dan keberuntungan."
+   ],
+   [
+    "Muridnya tidak saling terkait.",
+    "Tidak ada yang tercatat dua kali."
+   ],
+   [
+    "Modelnya garis berpangkat.",
+    "Dipilih karena mudah dibuat terlalu rumit."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Empat puluh murid untuk belajar, 20.000 disimpan sebagai ujian sebenarnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Jam belajarnya 0,6 sampai 7,7 per hari.</p>",
+    "keluaran": "40 murid | jam belajar 0.6 sampai 7.7 | nilai 41 sampai 97"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Garis dengan enam macam pangkat dinilai di soal lama dan soal baru.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pangkat 14 terbaik di latihan (4,3) dan terburuk di ujian (130,6).</p>",
+    "keluaran": "pangkat | meleset di soal latihan | meleset di ujian sebenarnya\n      1 |                     8.7 | 8.4\n      2 |                     6.3 | 7.4\n      3 |                     6.1 | 7.9\n      6 |                     5.4 | 13.0\n     10 |                     4.7 | 35.3\n     14 |                     4.3 | 130.6"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Delapan murid disisihkan secara acak, diulang 1.000 kali.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Hasilnya 3,3 sampai 10,2, tergantung undiannya.</p>",
+    "keluaran": "sisihkan 8 murid untuk menguji pangkat 2\npembagian ke-1 sampai 6: 6.6 7.9 8.9 3.8 4.6 8.0\n1.000 pembagian: meleset 3.3 sampai 10.2"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p><code>array_split</code> membagi murid menjadi lima bagian yang bergiliran.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-ratanya 6,4, dan undian lain memberi 6,2 sampai 7,4.</p>",
+    "keluaran": "meleset di tiap bagian: 6.6 5.7 6.7 4.3 8.7 | rata-rata 6.4\n1.000 pembagian: rata-rata k-fold 6.2 sampai 7.4"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>5-fold dijalankan untuk setiap pangkat.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pangkat 2 terpilih, sama dengan yang terbaik di ujian sebenarnya.</p>",
+    "keluaran": "pangkat | 5-fold | ujian sebenarnya\n      1 |    8.9 | 8.4\n      2 |    6.7 | 7.4\n      3 |    6.8 | 7.9\n      6 |    8.1 | 13.0\n     10 |   10.1 | 35.3\n     14 |   71.2 | 130.6"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Memilih model diulang 500 kali dengan kedua cara.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pilihannya bagus 45% dengan satu kali bagi, 84% dengan 5-fold.</p>",
+    "keluaran": "500 pembagian    | memilih pangkat 2 atau 3 | rata-rata meleset di ujian\nsatu kali bagi   |                      45% | 15.5\n5-fold           |                      84% | 11.4"
+   }
+  ],
+  "hasil": "<p>Mendatar perkiraan melesetnya, tegak banyak undian.</p>\n<ul><li><b>Kuning</b> adalah satu kali bagi: melebar dari sekitar 2 sampai 13 angka.</li><li><b>Biru</b> adalah rata-rata 5-fold: menumpuk rapat di sekitar 7.</li><li><b>Garis hijau</b> adalah meleset di ujian sebenarnya. 5-fold sedikit terlalu optimistis, tetapi jauh lebih tenang.</li></ul>",
+  "file": "statville_111_tryout.py",
+  "keluaran_penuh": "40 murid | jam belajar 0.6 sampai 7.7 | nilai 41 sampai 97\n\npangkat | meleset di soal latihan | meleset di ujian sebenarnya\n      1 |                     8.7 | 8.4\n      2 |                     6.3 | 7.4\n      3 |                     6.1 | 7.9\n      6 |                     5.4 | 13.0\n     10 |                     4.7 | 35.3\n     14 |                     4.3 | 130.6\n\nsisihkan 8 murid untuk menguji pangkat 2\npembagian ke-1 sampai 6: 6.6 7.9 8.9 3.8 4.6 8.0\n1.000 pembagian: meleset 3.3 sampai 10.2\n\nmeleset di tiap bagian: 6.6 5.7 6.7 4.3 8.7 | rata-rata 6.4\n1.000 pembagian: rata-rata k-fold 6.2 sampai 7.4\n\npangkat | 5-fold | ujian sebenarnya\n      1 |    8.9 | 8.4\n      2 |    6.7 | 7.4\n      3 |    6.8 | 7.9\n      6 |    8.1 | 13.0\n     10 |   10.1 | 35.3\n     14 |   71.2 | 130.6\n\n500 pembagian    | memilih pangkat 2 atau 3 | rata-rata meleset di ujian\nsatu kali bagi   |                      45% | 15.5\n5-fold           |                      84% | 11.4",
+  "waktu": "2,2",
+  "grafik": "grafik/grafik_111.png"
+ }
+}

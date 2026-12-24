@@ -50,5 +50,9 @@
   const kv = (isi, el = "#dK") => { $(el).innerHTML = isi.map(([n, t, c]) => `<div><b class="${c || ""}">${n}</b><span>${t}</span></div>`).join(""); };
   /* tombol pilihan .seg; memanggil fn(nilai) */
   function seg(el, fn) { $$(el + " button").forEach(b => b.addEventListener("click", () => { $$(el + " button").forEach(x => x.classList.toggle("on", x === b)); fn(b.dataset.v); })); }
-  window.SV = { $, $$, fmt, pct, esc, gauss, clamp, axes, hand, fontsReady, rng, geser, kv, seg };
+  /* kanvas: titik, garis dari daftar koordinat, dan batang */
+  const titik = (x, px, py, r, col) => { x.fillStyle = col; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); };
+  const lin = (x, P, col, tebal = 2, putus = []) => { x.strokeStyle = col; x.lineWidth = tebal; x.setLineDash(putus); x.beginPath(); P.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); x.setLineDash([]); };
+  const kotak = (x, a, b, l, t, col) => { x.fillStyle = col; x.fillRect(a, b, l, t); };
+  window.SV = { $, $$, fmt, pct, esc, gauss, clamp, axes, hand, fontsReady, rng, geser, kv, seg, titik, lin, kotak };
 })();

@@ -1,0 +1,14 @@
+/* StatVille · Topik 109: selang bootstrap. Mahasiswanya simulasi. */
+(function () {
+  "use strict";
+  const { $, fmt, pct, geser, kv, axes, hand, rng, seg, clamp, titik, lin, kotak } = SV, c = $("#dC"), x = c.getContext("2d"), w = c.width, h = c.height;
+  const jum = a => a.reduce((s, v) => s + v, 0), rata = a => jum(a) / a.length, urut = a => a.slice().sort((p, q) => p - q), BIRU = "#2563EB", NAVY = "#13315C", KUN = "#F59E0B", ABU = "#9CA3AF", TEKS = "#6B7280", HIJ = "#0F766E";
+  let benih = 109, apa = "m", kena = 0, kali = 0; const uk = rng(9), K = Array.from({ length: 12000 }, () => clamp(Math.round(Math.exp(Math.log(35) + .6 * uk.n())), 5, 400)), med = a => { const s = urut(a), n = s.length; return n % 2 ? s[n >> 1] : (s[n / 2 - 1] + s[n / 2]) / 2; }, G = K.filter(q => q >= 40);
+  const survei = (v, b, B) => { const u = rng(b), P = v.p ? G : K, D = Array.from({ length: v.n }, () => P[u.i(P.length)]), f = apa === "m" ? med : rata, H = urut(Array.from({ length: B }, () => f(D.map(() => D[u.i(v.n)])))); return [D, f(D), H, H[Math.floor(.025 * B)], H[Math.ceil(.975 * B) - 1], f(K)]; }; let akhir;
+  const jalan = geser({ n: v => v + " orang", p: v => v ? "teman nongkrong di kafe" : "siapa saja, diacak" }, v => {
+    if (!akhir || akhir.n !== v.n || akhir.p !== v.p) { kena = 0; kali = 0; } akhir = v; const [D, t, H, lo, hi, asli] = survei(v, benih, 2000); x.clearRect(0, 0, w, h); const a = 10, b = Math.max(100, hi + 10), X = q => 30 + (q - a) / (b - a) * (w - 60), bin = {}; H.forEach(q => { const k = Math.round(q); bin[k] = (bin[k] || 0) + 1; }); const mx = Math.max(...Object.values(bin));
+    kotak(x, X(lo), 40, X(hi) - X(lo), 230, "rgba(37,99,235,.09)"); Object.entries(bin).forEach(([k, q]) => kotak(x, X(+k) - 2.5, 270 - q / mx * 210, 5, q / mx * 210, "#8DA9C4")); D.forEach((q, i) => titik(x, X(Math.min(q, b)), 296 + (i % 3) * 6, 3, NAVY)); lin(x, [[24, 270], [w - 20, 270]], "#3A3A3A", 1.5); lin(x, [[X(asli), 30], [X(asli), 270]], HIJ, 3); hand(x, "sekampus " + fmt(asli), X(asli), 24, HIJ, 20, "center"); [20, 40, 60, 80, 100].forEach(q => hand(x, q, X(q), 334, TEKS, 17, "center")); hand(x, "ribu rupiah. Titik = jawaban, batang = undian ulang", 30, 356, TEKS, 18);
+    const ya = lo <= asli && asli <= hi; kv([[fmt(lo) + " sampai " + fmt(hi), "selang 95%, ribu rupiah", "bl"], [ya ? "memuat" : "meleset", "nilai sekampus yang sebenarnya", ya ? "gr" : "or"], [kali ? kena + " dari " + kali : "–", "survei yang selangnya memuat nilai sebenarnya"]]);
+  }); seg("#jk", v => { apa = v; kena = kali = 0; jalan(); }); $("#ul").addEventListener("click", () => { benih++; jalan(); });
+  $("#sr").addEventListener("click", () => { kena = kali = 0; for (let i = 0; i < 100; i++) { const r = survei(akhir, 5000 + i + benih, 400); kali++; if (r[3] <= r[5] && r[5] <= r[4]) kena++; } jalan(); });
+})();

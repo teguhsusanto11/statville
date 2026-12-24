@@ -1,0 +1,417 @@
+{
+ "template": "metode",
+ "no": 106,
+ "judul": "Hujan deras, warung makan perlu menyiapkan berapa porsi?",
+ "bidang": "Usaha kuliner",
+ "konsep": "Regresi linear → Poisson → binomial negatif",
+ "title": "Hujan deras, warung makan perlu menyiapkan berapa porsi?",
+ "desc": "Garis lurus meramal minus delapan porsi saat hujan deras. Dijelaskan dari regresi linear, Poisson, sampai binomial negatif.",
+ "sumber": "Nelder & Wedderburn, Generalized Linear Models (JRSS A, 1972), untuk regresi Poisson. Greenwood & Yule (JRSS, 1920), untuk binomial negatif pada data kecelakaan pabrik. Penjualan warung di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Hujan deras. <span class=\"hl\">Masak berapa porsi?</span>",
+   "cerita": "<p>Jam lima pagi, pemilik warung nasi menatap langit gelap. Kalau masak terlalu banyak, sisanya dibuang. Kalau terlalu sedikit, pelanggan pulang.</p>\n<p>Ia punya catatan 400 hari: seberapa deras hujannya dan berapa porsi yang laku. Anaknya membuatkan garis ramalan di komputer. Untuk hujan sederas hari ini, jawabannya: minus delapan porsi.</p>\n<p>Bagaimana cara memasak minus delapan porsi?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M60 160 H320 L340 205 H40 Z M66 205 V320 H314 V205 M110 320 V240 H170 V320\"/><path d=\"M90 40 q-34 0 -34 28 q0 24 30 24 h120 q30 0 30 -26 q0 -24 -30 -24 q-10 -26 -44 -26 q-32 0 -40 26\"/><path d=\"M96 104 l-10 24 M136 104 l-10 24 M176 104 l-10 24 M216 104 l-10 24\"/></g><g class=\"acc\"><path d=\"M390 230 h120 a60 52 0 0 1 -120 0 M420 210 q10 -14 0 -30 M450 210 q10 -14 0 -30 M480 210 q10 -14 0 -30\"/></g><text x=\"450\" y=\"330\" class=\"hand acc-t\" text-anchor=\"middle\">−8 porsi?</text><text x=\"190\" y=\"190\" class=\"hand\" text-anchor=\"middle\">warung nasi</text>",
+   "hero_alt": "Sketsa: warung di bawah awan hujan dan semangkuk nasi dengan tulisan minus delapan porsi",
+   "stats": [
+    [
+     "−7,5",
+     "porsi, tebakan garis lurus saat hujan sangat deras.",
+     "Hitungan di halaman ini"
+    ],
+    [
+     "40%",
+     "hari kehabisan kalau warung memasak pas sebanyak tebakan rata-rata.",
+     "Simulasi 5.000 hari"
+    ],
+    [
+     "7%",
+     "hari kehabisan setelah ramai dan sepinya ikut dihitung.",
+     "Simulasi 5.000 hari"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Ada dua pertanyaan di dapur itu",
+   "lead": "Berapa yang biasanya laku? Dan seberapa jauh kenyataannya bisa meleset dari yang biasa?",
+   "isi": "<h3>Menunggu tamu arisan</h3>\n<p>Kalau diundang 40 orang, kamu tidak memasak tepat 40 porsi. Kadang ada yang membawa anak, kadang separuhnya berhalangan. Kamu menambah cadangan, dan besar cadangannya tergantung seberapa sering jumlah tamunya meleset.</p>\n<p>Warung juga begitu. Hujan membantu menebak yang biasa. Cadangannya harus dihitung dari kebiasaan melesetnya.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana hujan dipakai untuk menebak?",
+     "d2"
+    ],
+    [
+     "Kenapa bisa keluar angka minus?",
+     "m1"
+    ],
+    [
+     "Bagaimana menghitung sesuatu yang dicacah?",
+     "p1"
+    ],
+    [
+     "Berapa cadangan yang cukup?",
+     "p4"
+    ]
+   ],
+   "peta": {
+    "judul": "Peta pemecahan masalahnya",
+    "lead": "Setiap langkah untuk menyelesaikan masalahnya adalah satu tahap dari metodenya.",
+    "baris": [
+     [
+      "Dasar",
+      "Menarik garis dari hujan ke porsi",
+      "Regresi linear",
+      ""
+     ],
+     [
+      "Masalah",
+      "Ramalannya minus, dan hari ramai jauh lebih ramai dari dugaan",
+      "Data cacah tidak bisa negatif; sebarannya berlebih",
+      "mas"
+     ],
+     [
+      "Pengembangan",
+      "Menebak dengan perkalian, lalu menambah ukuran ramai sepinya",
+      "Regresi Poisson, lalu binomial negatif",
+      "kem"
+     ]
+    ]
+   }
+  },
+  "dasar": {
+   "nama": "regresi linear",
+   "h2": "Tarik garis dari hujan ke porsi",
+   "lead": "Regresi linear mencari garis lurus yang paling dekat dengan semua catatan. Untuk warung, garis itu menerjemahkan derasnya hujan menjadi tebakan porsi.",
+   "langkah": [
+    {
+     "judul": "Buka catatan 400 hari",
+     "label": "Seperti apa polanya?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Hari</th><th>Banyaknya</th><th>Rata-rata laku</th><th>Paling sedikit sampai paling banyak</th></tr><tr><td>Cerah</td><td>99</td><td>34,1 porsi</td><td>0 sampai 91</td></tr><tr><td>Gerimis</td><td>222</td><td>21,6 porsi</td><td>1 sampai 70</td></tr><tr><td>Hujan deras</td><td>79</td><td>7,9 porsi</td><td>0 sampai 36</td></tr></table></div>\n<p>Makin deras hujannya, makin sedikit yang laku. Tetapi di hari cerah pun bisa sangat ramai atau kosong.</p>",
+     "metode": {
+      "nama": "data cacah (count)",
+      "rumus": "\\[ y \\in \\{0, 1, 2, 3, \\dots\\} \\]",
+      "baca": "<p>Porsi adalah hasil menghitung satu-satu. Tidak pernah minus, tidak pernah setengah.</p>"
+     }
+    },
+    {
+     "judul": "Tarik garisnya",
+     "label": "Setiap naik satu tingkat hujan?",
+     "isi": "<p>Garis terbaiknya mengatakan: mulai dari 32,1 porsi, lalu setiap hujan naik satu tingkat, kurangi 4 porsi. Hujan tingkat 5 berarti 32,1 − 4,0 × 5, sekitar <b>12 porsi</b>.</p>",
+     "metode": {
+      "nama": "persamaan garis",
+      "rumus": "\\[ \\hat{y} = b_0 + b_1 x = 32{,}1 - 4{,}0 \\times \\text{hujan} \\]",
+      "baca": "<p>Tingkat hujan di sini dari 0 (cerah) sampai 12 (deras seharian).</p>"
+     }
+    }
+   ]
+  },
+  "masalah": {
+   "h2": "Garis lurus tidak tahu di mana harus berhenti",
+   "lead": "Ia terus turun 4 porsi per tingkat, walau yang tersisa sudah tidak sampai 4.",
+   "langkah": [
+    {
+     "judul": "Minus 7,5 porsi",
+     "label": "Di mana salahnya?",
+     "isi": "<p>Pada hujan tingkat 10, garisnya memberi 32,1 − 40 = <b>−7,5 porsi</b>. Kenyataannya pelanggan tidak berkurang sebanyak itu terus-menerus. Dari 40 orang bisa hilang 10. Dari 4 orang, yang hilang paling hanya satu.</p>",
+     "metode": {
+      "nama": "ramalan di luar batas",
+      "rumus": "\\[ 32{,}1 - 4{,}0 \\times 10 = -7{,}5 \\]",
+      "baca": "<p>Pengurangannya seharusnya sebanding dengan yang masih ada, bukan tetap.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 330\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 255.5 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"260.5\" text-anchor=\"end\">0</text><path d=\"M50 184.3 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"189.3\" text-anchor=\"end\">30</text><path d=\"M50 113.1 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"118.1\" text-anchor=\"end\">60</text><path d=\"M50 41.9 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"46.9\" text-anchor=\"end\">90</text><text x=\"50.0\" y=\"304\" text-anchor=\"middle\">0</text><text x=\"145.0\" y=\"304\" text-anchor=\"middle\">2</text><text x=\"240.0\" y=\"304\" text-anchor=\"middle\">4</text><text x=\"335.0\" y=\"304\" text-anchor=\"middle\">6</text><text x=\"430.0\" y=\"304\" text-anchor=\"middle\">8</text><text x=\"525.0\" y=\"304\" text-anchor=\"middle\">10</text><text x=\"620.0\" y=\"304\" text-anchor=\"end\">12</text></g><g style=\"filter:none;fill:#B4BCC8\"><circle cx=\"254.2\" cy=\"200.9\" r=\"3\"/><circle cx=\"197.3\" cy=\"234.1\" r=\"3\"/><circle cx=\"268.5\" cy=\"222.3\" r=\"3\"/><circle cx=\"301.8\" cy=\"241.3\" r=\"3\"/><circle cx=\"126.0\" cy=\"217.5\" r=\"3\"/><circle cx=\"54.8\" cy=\"127.3\" r=\"3\"/><circle cx=\"230.5\" cy=\"224.7\" r=\"3\"/><circle cx=\"249.5\" cy=\"222.3\" r=\"3\"/><circle cx=\"159.2\" cy=\"210.4\" r=\"3\"/><circle cx=\"69.0\" cy=\"238.9\" r=\"3\"/><circle cx=\"102.2\" cy=\"200.9\" r=\"3\"/><circle cx=\"121.2\" cy=\"198.5\" r=\"3\"/><circle cx=\"202.0\" cy=\"189.0\" r=\"3\"/><circle cx=\"130.8\" cy=\"238.9\" r=\"3\"/><circle cx=\"154.5\" cy=\"200.9\" r=\"3\"/><circle cx=\"78.5\" cy=\"198.5\" r=\"3\"/><circle cx=\"149.8\" cy=\"155.8\" r=\"3\"/><circle cx=\"102.2\" cy=\"120.2\" r=\"3\"/><circle cx=\"92.8\" cy=\"172.4\" r=\"3\"/><circle cx=\"121.2\" cy=\"219.9\" r=\"3\"/><circle cx=\"259.0\" cy=\"243.6\" r=\"3\"/><circle cx=\"64.2\" cy=\"184.3\" r=\"3\"/><circle cx=\"154.5\" cy=\"200.9\" r=\"3\"/><circle cx=\"59.5\" cy=\"186.7\" r=\"3\"/><circle cx=\"135.5\" cy=\"227.0\" r=\"3\"/><circle cx=\"268.5\" cy=\"234.1\" r=\"3\"/><circle cx=\"73.8\" cy=\"196.2\" r=\"3\"/><circle cx=\"221.0\" cy=\"203.3\" r=\"3\"/><circle cx=\"121.2\" cy=\"151.1\" r=\"3\"/><circle cx=\"102.2\" cy=\"208.0\" r=\"3\"/><circle cx=\"173.5\" cy=\"222.3\" r=\"3\"/><circle cx=\"149.8\" cy=\"210.4\" r=\"3\"/><circle cx=\"59.5\" cy=\"125.0\" r=\"3\"/><circle cx=\"50.0\" cy=\"108.3\" r=\"3\"/><circle cx=\"154.5\" cy=\"236.5\" r=\"3\"/><circle cx=\"64.2\" cy=\"158.2\" r=\"3\"/><circle cx=\"301.8\" cy=\"250.8\" r=\"3\"/><circle cx=\"111.8\" cy=\"196.2\" r=\"3\"/><circle cx=\"192.5\" cy=\"212.8\" r=\"3\"/><circle cx=\"202.0\" cy=\"205.7\" r=\"3\"/><circle cx=\"121.2\" cy=\"224.7\" r=\"3\"/><circle cx=\"263.8\" cy=\"238.9\" r=\"3\"/><circle cx=\"73.8\" cy=\"125.0\" r=\"3\"/><circle cx=\"183.0\" cy=\"162.9\" r=\"3\"/><circle cx=\"406.2\" cy=\"241.3\" r=\"3\"/><circle cx=\"69.0\" cy=\"203.3\" r=\"3\"/><circle cx=\"159.2\" cy=\"246.0\" r=\"3\"/><circle cx=\"97.5\" cy=\"241.3\" r=\"3\"/><circle cx=\"97.5\" cy=\"172.4\" r=\"3\"/><circle cx=\"221.0\" cy=\"217.5\" r=\"3\"/><circle cx=\"206.7\" cy=\"215.2\" r=\"3\"/><circle cx=\"54.8\" cy=\"153.4\" r=\"3\"/><circle cx=\"69.0\" cy=\"87.0\" r=\"3\"/><circle cx=\"116.5\" cy=\"229.4\" r=\"3\"/><circle cx=\"159.2\" cy=\"222.3\" r=\"3\"/><circle cx=\"78.5\" cy=\"186.7\" r=\"3\"/><circle cx=\"230.5\" cy=\"224.7\" r=\"3\"/><circle cx=\"439.5\" cy=\"243.6\" r=\"3\"/><circle cx=\"249.5\" cy=\"184.3\" r=\"3\"/><circle cx=\"268.5\" cy=\"205.7\" r=\"3\"/><circle cx=\"368.2\" cy=\"236.5\" r=\"3\"/><circle cx=\"240.0\" cy=\"224.7\" r=\"3\"/><circle cx=\"216.2\" cy=\"227.0\" r=\"3\"/><circle cx=\"97.5\" cy=\"215.2\" r=\"3\"/><circle cx=\"97.5\" cy=\"186.7\" r=\"3\"/><circle cx=\"363.5\" cy=\"236.5\" r=\"3\"/><circle cx=\"64.2\" cy=\"162.9\" r=\"3\"/><circle cx=\"187.8\" cy=\"200.9\" r=\"3\"/><circle cx=\"92.8\" cy=\"234.1\" r=\"3\"/><circle cx=\"168.8\" cy=\"189.0\" r=\"3\"/><circle cx=\"306.5\" cy=\"243.6\" r=\"3\"/><circle cx=\"135.5\" cy=\"210.4\" r=\"3\"/><circle cx=\"173.5\" cy=\"208.0\" r=\"3\"/><circle cx=\"97.5\" cy=\"219.9\" r=\"3\"/><circle cx=\"197.3\" cy=\"210.4\" r=\"3\"/><circle cx=\"88.0\" cy=\"193.8\" r=\"3\"/><circle cx=\"154.5\" cy=\"238.9\" r=\"3\"/><circle cx=\"197.3\" cy=\"253.1\" r=\"3\"/><circle cx=\"135.5\" cy=\"162.9\" r=\"3\"/><circle cx=\"548.8\" cy=\"250.8\" r=\"3\"/><circle cx=\"225.8\" cy=\"215.2\" r=\"3\"/><circle cx=\"130.8\" cy=\"238.9\" r=\"3\"/><circle cx=\"358.8\" cy=\"217.5\" r=\"3\"/><circle cx=\"244.7\" cy=\"246.0\" r=\"3\"/><circle cx=\"225.8\" cy=\"253.1\" r=\"3\"/><circle cx=\"130.8\" cy=\"181.9\" r=\"3\"/><circle cx=\"59.5\" cy=\"179.6\" r=\"3\"/><circle cx=\"268.5\" cy=\"246.0\" r=\"3\"/><circle cx=\"154.5\" cy=\"215.2\" r=\"3\"/><circle cx=\"292.2\" cy=\"229.4\" r=\"3\"/><circle cx=\"468.0\" cy=\"246.0\" r=\"3\"/><circle cx=\"187.8\" cy=\"167.7\" r=\"3\"/><circle cx=\"140.2\" cy=\"238.9\" r=\"3\"/><circle cx=\"102.2\" cy=\"170.1\" r=\"3\"/><circle cx=\"249.5\" cy=\"217.5\" r=\"3\"/><circle cx=\"140.2\" cy=\"170.1\" r=\"3\"/><circle cx=\"187.8\" cy=\"231.8\" r=\"3\"/><circle cx=\"97.5\" cy=\"146.3\" r=\"3\"/><circle cx=\"620.0\" cy=\"248.4\" r=\"3\"/><circle cx=\"140.2\" cy=\"205.7\" r=\"3\"/><circle cx=\"230.5\" cy=\"238.9\" r=\"3\"/><circle cx=\"154.5\" cy=\"210.4\" r=\"3\"/><circle cx=\"154.5\" cy=\"174.8\" r=\"3\"/><circle cx=\"183.0\" cy=\"210.4\" r=\"3\"/><circle cx=\"325.5\" cy=\"250.8\" r=\"3\"/><circle cx=\"197.3\" cy=\"174.8\" r=\"3\"/><circle cx=\"121.2\" cy=\"193.8\" r=\"3\"/><circle cx=\"88.0\" cy=\"141.6\" r=\"3\"/><circle cx=\"126.0\" cy=\"132.1\" r=\"3\"/><circle cx=\"377.8\" cy=\"250.8\" r=\"3\"/><circle cx=\"268.5\" cy=\"231.8\" r=\"3\"/><circle cx=\"111.8\" cy=\"212.8\" r=\"3\"/><circle cx=\"187.8\" cy=\"227.0\" r=\"3\"/><circle cx=\"382.5\" cy=\"234.1\" r=\"3\"/><circle cx=\"88.0\" cy=\"172.4\" r=\"3\"/><circle cx=\"610.5\" cy=\"253.1\" r=\"3\"/><circle cx=\"121.2\" cy=\"203.3\" r=\"3\"/><circle cx=\"97.5\" cy=\"212.8\" r=\"3\"/><circle cx=\"97.5\" cy=\"205.7\" r=\"3\"/><circle cx=\"164.0\" cy=\"212.8\" r=\"3\"/><circle cx=\"292.2\" cy=\"227.0\" r=\"3\"/><circle cx=\"69.0\" cy=\"222.3\" r=\"3\"/><circle cx=\"145.0\" cy=\"219.9\" r=\"3\"/><circle cx=\"116.5\" cy=\"217.5\" r=\"3\"/><circle cx=\"54.8\" cy=\"212.8\" r=\"3\"/><circle cx=\"173.5\" cy=\"210.4\" r=\"3\"/><circle cx=\"116.5\" cy=\"222.3\" r=\"3\"/><circle cx=\"97.5\" cy=\"222.3\" r=\"3\"/><circle cx=\"235.2\" cy=\"241.3\" r=\"3\"/><circle cx=\"116.5\" cy=\"191.4\" r=\"3\"/><circle cx=\"88.0\" cy=\"203.3\" r=\"3\"/><circle cx=\"116.5\" cy=\"208.0\" r=\"3\"/><circle cx=\"126.0\" cy=\"191.4\" r=\"3\"/><circle cx=\"244.7\" cy=\"238.9\" r=\"3\"/><circle cx=\"116.5\" cy=\"172.4\" r=\"3\"/><circle cx=\"278.0\" cy=\"217.5\" r=\"3\"/><circle cx=\"164.0\" cy=\"224.7\" r=\"3\"/><circle cx=\"92.8\" cy=\"167.7\" r=\"3\"/><circle cx=\"221.0\" cy=\"210.4\" r=\"3\"/><circle cx=\"206.7\" cy=\"189.0\" r=\"3\"/><circle cx=\"159.2\" cy=\"186.7\" r=\"3\"/><circle cx=\"78.5\" cy=\"186.7\" r=\"3\"/><circle cx=\"83.2\" cy=\"200.9\" r=\"3\"/><circle cx=\"173.5\" cy=\"181.9\" r=\"3\"/><circle cx=\"130.8\" cy=\"179.6\" r=\"3\"/><circle cx=\"102.2\" cy=\"179.6\" r=\"3\"/><circle cx=\"249.5\" cy=\"170.1\" r=\"3\"/><circle cx=\"354.0\" cy=\"238.9\" r=\"3\"/><circle cx=\"59.5\" cy=\"181.9\" r=\"3\"/><circle cx=\"154.5\" cy=\"196.2\" r=\"3\"/><circle cx=\"135.5\" cy=\"212.8\" r=\"3\"/><circle cx=\"221.0\" cy=\"210.4\" r=\"3\"/><circle cx=\"197.3\" cy=\"210.4\" r=\"3\"/><circle cx=\"130.8\" cy=\"210.4\" r=\"3\"/><circle cx=\"59.5\" cy=\"193.8\" r=\"3\"/><circle cx=\"54.8\" cy=\"203.3\" r=\"3\"/><circle cx=\"601.0\" cy=\"243.6\" r=\"3\"/><circle cx=\"135.5\" cy=\"210.4\" r=\"3\"/><circle cx=\"78.5\" cy=\"248.4\" r=\"3\"/><circle cx=\"183.0\" cy=\"243.6\" r=\"3\"/><circle cx=\"306.5\" cy=\"238.9\" r=\"3\"/><circle cx=\"620.0\" cy=\"250.8\" r=\"3\"/><circle cx=\"187.8\" cy=\"236.5\" r=\"3\"/><circle cx=\"73.8\" cy=\"210.4\" r=\"3\"/><circle cx=\"78.5\" cy=\"177.2\" r=\"3\"/><circle cx=\"173.5\" cy=\"227.0\" r=\"3\"/><circle cx=\"154.5\" cy=\"236.5\" r=\"3\"/><circle cx=\"78.5\" cy=\"174.8\" r=\"3\"/><circle cx=\"102.2\" cy=\"186.7\" r=\"3\"/><circle cx=\"83.2\" cy=\"136.8\" r=\"3\"/><circle cx=\"140.2\" cy=\"155.8\" r=\"3\"/><circle cx=\"130.8\" cy=\"219.9\" r=\"3\"/><circle cx=\"69.0\" cy=\"158.2\" r=\"3\"/><circle cx=\"216.2\" cy=\"241.3\" r=\"3\"/><circle cx=\"64.2\" cy=\"103.6\" r=\"3\"/><circle cx=\"183.0\" cy=\"217.5\" r=\"3\"/><circle cx=\"88.0\" cy=\"148.7\" r=\"3\"/><circle cx=\"164.0\" cy=\"208.0\" r=\"3\"/><circle cx=\"54.8\" cy=\"196.2\" r=\"3\"/><circle cx=\"97.5\" cy=\"236.5\" r=\"3\"/><circle cx=\"69.0\" cy=\"174.8\" r=\"3\"/><circle cx=\"202.0\" cy=\"224.7\" r=\"3\"/><circle cx=\"54.8\" cy=\"217.5\" r=\"3\"/><circle cx=\"135.5\" cy=\"198.5\" r=\"3\"/><circle cx=\"254.2\" cy=\"238.9\" r=\"3\"/><circle cx=\"325.5\" cy=\"243.6\" r=\"3\"/><circle cx=\"92.8\" cy=\"203.3\" r=\"3\"/><circle cx=\"130.8\" cy=\"241.3\" r=\"3\"/><circle cx=\"401.5\" cy=\"243.6\" r=\"3\"/><circle cx=\"363.5\" cy=\"255.5\" r=\"3\"/><circle cx=\"368.2\" cy=\"238.9\" r=\"3\"/><circle cx=\"145.0\" cy=\"177.2\" r=\"3\"/><circle cx=\"145.0\" cy=\"227.0\" r=\"3\"/><circle cx=\"121.2\" cy=\"132.1\" r=\"3\"/><circle cx=\"259.0\" cy=\"234.1\" r=\"3\"/><circle cx=\"69.0\" cy=\"68.0\" r=\"3\"/><circle cx=\"54.8\" cy=\"246.0\" r=\"3\"/><circle cx=\"73.8\" cy=\"222.3\" r=\"3\"/><circle cx=\"59.5\" cy=\"217.5\" r=\"3\"/><circle cx=\"339.8\" cy=\"250.8\" r=\"3\"/><circle cx=\"192.5\" cy=\"139.2\" r=\"3\"/><circle cx=\"154.5\" cy=\"205.7\" r=\"3\"/><circle cx=\"73.8\" cy=\"212.8\" r=\"3\"/><circle cx=\"97.5\" cy=\"134.4\" r=\"3\"/><circle cx=\"121.2\" cy=\"189.0\" r=\"3\"/><circle cx=\"88.0\" cy=\"172.4\" r=\"3\"/><circle cx=\"230.5\" cy=\"246.0\" r=\"3\"/><circle cx=\"145.0\" cy=\"243.6\" r=\"3\"/><circle cx=\"140.2\" cy=\"172.4\" r=\"3\"/><circle cx=\"263.8\" cy=\"246.0\" r=\"3\"/><circle cx=\"159.2\" cy=\"227.0\" r=\"3\"/><circle cx=\"64.2\" cy=\"167.7\" r=\"3\"/><circle cx=\"64.2\" cy=\"238.9\" r=\"3\"/><circle cx=\"121.2\" cy=\"222.3\" r=\"3\"/><circle cx=\"235.2\" cy=\"215.2\" r=\"3\"/><circle cx=\"116.5\" cy=\"191.4\" r=\"3\"/><circle cx=\"130.8\" cy=\"158.2\" r=\"3\"/><circle cx=\"88.0\" cy=\"212.8\" r=\"3\"/><circle cx=\"202.0\" cy=\"229.4\" r=\"3\"/><circle cx=\"192.5\" cy=\"203.3\" r=\"3\"/><circle cx=\"159.2\" cy=\"217.5\" r=\"3\"/><circle cx=\"316.0\" cy=\"243.6\" r=\"3\"/><circle cx=\"116.5\" cy=\"162.9\" r=\"3\"/><circle cx=\"78.5\" cy=\"210.4\" r=\"3\"/><circle cx=\"126.0\" cy=\"151.1\" r=\"3\"/><circle cx=\"135.5\" cy=\"205.7\" r=\"3\"/><circle cx=\"102.2\" cy=\"198.5\" r=\"3\"/><circle cx=\"159.2\" cy=\"219.9\" r=\"3\"/><circle cx=\"126.0\" cy=\"212.8\" r=\"3\"/><circle cx=\"306.5\" cy=\"217.5\" r=\"3\"/><circle cx=\"582.0\" cy=\"250.8\" r=\"3\"/><circle cx=\"183.0\" cy=\"210.4\" r=\"3\"/><circle cx=\"130.8\" cy=\"205.7\" r=\"3\"/><circle cx=\"316.0\" cy=\"227.0\" r=\"3\"/><circle cx=\"111.8\" cy=\"236.5\" r=\"3\"/><circle cx=\"54.8\" cy=\"110.7\" r=\"3\"/><circle cx=\"111.8\" cy=\"231.8\" r=\"3\"/><circle cx=\"183.0\" cy=\"217.5\" r=\"3\"/><circle cx=\"273.2\" cy=\"236.5\" r=\"3\"/><circle cx=\"83.2\" cy=\"162.9\" r=\"3\"/><circle cx=\"382.5\" cy=\"208.0\" r=\"3\"/><circle cx=\"121.2\" cy=\"243.6\" r=\"3\"/><circle cx=\"107.0\" cy=\"120.2\" r=\"3\"/><circle cx=\"173.5\" cy=\"231.8\" r=\"3\"/><circle cx=\"202.0\" cy=\"205.7\" r=\"3\"/><circle cx=\"149.8\" cy=\"229.4\" r=\"3\"/><circle cx=\"102.2\" cy=\"162.9\" r=\"3\"/><circle cx=\"140.2\" cy=\"193.8\" r=\"3\"/><circle cx=\"92.8\" cy=\"184.3\" r=\"3\"/><circle cx=\"135.5\" cy=\"170.1\" r=\"3\"/><circle cx=\"135.5\" cy=\"224.7\" r=\"3\"/><circle cx=\"159.2\" cy=\"181.9\" r=\"3\"/><circle cx=\"387.2\" cy=\"248.4\" r=\"3\"/><circle cx=\"92.8\" cy=\"184.3\" r=\"3\"/><circle cx=\"287.5\" cy=\"241.3\" r=\"3\"/><circle cx=\"116.5\" cy=\"234.1\" r=\"3\"/><circle cx=\"287.5\" cy=\"246.0\" r=\"3\"/><circle cx=\"54.8\" cy=\"186.7\" r=\"3\"/><circle cx=\"69.0\" cy=\"77.5\" r=\"3\"/><circle cx=\"107.0\" cy=\"162.9\" r=\"3\"/><circle cx=\"130.8\" cy=\"217.5\" r=\"3\"/><circle cx=\"92.8\" cy=\"189.0\" r=\"3\"/><circle cx=\"111.8\" cy=\"212.8\" r=\"3\"/><circle cx=\"140.2\" cy=\"200.9\" r=\"3\"/><circle cx=\"183.0\" cy=\"189.0\" r=\"3\"/><circle cx=\"368.2\" cy=\"241.3\" r=\"3\"/><circle cx=\"92.8\" cy=\"172.4\" r=\"3\"/><circle cx=\"64.2\" cy=\"122.6\" r=\"3\"/><circle cx=\"83.2\" cy=\"162.9\" r=\"3\"/><circle cx=\"515.5\" cy=\"255.5\" r=\"3\"/><circle cx=\"168.8\" cy=\"229.4\" r=\"3\"/><circle cx=\"235.2\" cy=\"243.6\" r=\"3\"/><circle cx=\"73.8\" cy=\"39.5\" r=\"3\"/><circle cx=\"102.2\" cy=\"160.6\" r=\"3\"/><circle cx=\"126.0\" cy=\"205.7\" r=\"3\"/><circle cx=\"183.0\" cy=\"236.5\" r=\"3\"/><circle cx=\"178.2\" cy=\"241.3\" r=\"3\"/><circle cx=\"192.5\" cy=\"241.3\" r=\"3\"/><circle cx=\"168.8\" cy=\"184.3\" r=\"3\"/><circle cx=\"59.5\" cy=\"217.5\" r=\"3\"/><circle cx=\"83.2\" cy=\"193.8\" r=\"3\"/><circle cx=\"78.5\" cy=\"151.1\" r=\"3\"/><circle cx=\"187.8\" cy=\"250.8\" r=\"3\"/><circle cx=\"358.8\" cy=\"236.5\" r=\"3\"/><circle cx=\"154.5\" cy=\"208.0\" r=\"3\"/><circle cx=\"111.8\" cy=\"222.3\" r=\"3\"/><circle cx=\"202.0\" cy=\"229.4\" r=\"3\"/><circle cx=\"187.8\" cy=\"200.9\" r=\"3\"/><circle cx=\"292.2\" cy=\"241.3\" r=\"3\"/><circle cx=\"54.8\" cy=\"215.2\" r=\"3\"/><circle cx=\"78.5\" cy=\"200.9\" r=\"3\"/><circle cx=\"88.0\" cy=\"179.6\" r=\"3\"/><circle cx=\"145.0\" cy=\"200.9\" r=\"3\"/><circle cx=\"78.5\" cy=\"172.4\" r=\"3\"/><circle cx=\"73.8\" cy=\"174.8\" r=\"3\"/><circle cx=\"135.5\" cy=\"167.7\" r=\"3\"/><circle cx=\"97.5\" cy=\"162.9\" r=\"3\"/><circle cx=\"202.0\" cy=\"229.4\" r=\"3\"/><circle cx=\"206.7\" cy=\"229.4\" r=\"3\"/><circle cx=\"73.8\" cy=\"70.4\" r=\"3\"/><circle cx=\"235.2\" cy=\"203.3\" r=\"3\"/><circle cx=\"102.2\" cy=\"243.6\" r=\"3\"/><circle cx=\"116.5\" cy=\"89.3\" r=\"3\"/><circle cx=\"83.2\" cy=\"186.7\" r=\"3\"/><circle cx=\"149.8\" cy=\"222.3\" r=\"3\"/><circle cx=\"83.2\" cy=\"210.4\" r=\"3\"/><circle cx=\"254.2\" cy=\"210.4\" r=\"3\"/><circle cx=\"88.0\" cy=\"210.4\" r=\"3\"/><circle cx=\"149.8\" cy=\"234.1\" r=\"3\"/><circle cx=\"73.8\" cy=\"174.8\" r=\"3\"/><circle cx=\"145.0\" cy=\"179.6\" r=\"3\"/><circle cx=\"206.7\" cy=\"234.1\" r=\"3\"/><circle cx=\"173.5\" cy=\"212.8\" r=\"3\"/><circle cx=\"140.2\" cy=\"196.2\" r=\"3\"/><circle cx=\"97.5\" cy=\"146.3\" r=\"3\"/><circle cx=\"202.0\" cy=\"236.5\" r=\"3\"/><circle cx=\"83.2\" cy=\"217.5\" r=\"3\"/><circle cx=\"121.2\" cy=\"172.4\" r=\"3\"/><circle cx=\"92.8\" cy=\"162.9\" r=\"3\"/><circle cx=\"192.5\" cy=\"184.3\" r=\"3\"/><circle cx=\"211.5\" cy=\"238.9\" r=\"3\"/><circle cx=\"244.7\" cy=\"222.3\" r=\"3\"/><circle cx=\"268.5\" cy=\"227.0\" r=\"3\"/><circle cx=\"126.0\" cy=\"172.4\" r=\"3\"/><circle cx=\"316.0\" cy=\"236.5\" r=\"3\"/><circle cx=\"59.5\" cy=\"193.8\" r=\"3\"/><circle cx=\"211.5\" cy=\"208.0\" r=\"3\"/><circle cx=\"406.2\" cy=\"253.1\" r=\"3\"/><circle cx=\"387.2\" cy=\"253.1\" r=\"3\"/><circle cx=\"159.2\" cy=\"215.2\" r=\"3\"/><circle cx=\"273.2\" cy=\"250.8\" r=\"3\"/><circle cx=\"225.8\" cy=\"208.0\" r=\"3\"/><circle cx=\"202.0\" cy=\"222.3\" r=\"3\"/><circle cx=\"59.5\" cy=\"58.5\" r=\"3\"/><circle cx=\"126.0\" cy=\"200.9\" r=\"3\"/><circle cx=\"168.8\" cy=\"238.9\" r=\"3\"/><circle cx=\"83.2\" cy=\"203.3\" r=\"3\"/><circle cx=\"78.5\" cy=\"236.5\" r=\"3\"/><circle cx=\"211.5\" cy=\"243.6\" r=\"3\"/><circle cx=\"301.8\" cy=\"238.9\" r=\"3\"/><circle cx=\"126.0\" cy=\"186.7\" r=\"3\"/><circle cx=\"192.5\" cy=\"167.7\" r=\"3\"/><circle cx=\"64.2\" cy=\"181.9\" r=\"3\"/><circle cx=\"544.0\" cy=\"248.4\" r=\"3\"/><circle cx=\"221.0\" cy=\"219.9\" r=\"3\"/><circle cx=\"73.8\" cy=\"153.4\" r=\"3\"/><circle cx=\"116.5\" cy=\"158.2\" r=\"3\"/><circle cx=\"221.0\" cy=\"222.3\" r=\"3\"/><circle cx=\"126.0\" cy=\"229.4\" r=\"3\"/><circle cx=\"377.8\" cy=\"253.1\" r=\"3\"/><circle cx=\"339.8\" cy=\"243.6\" r=\"3\"/><circle cx=\"121.2\" cy=\"196.2\" r=\"3\"/><circle cx=\"387.2\" cy=\"243.6\" r=\"3\"/><circle cx=\"59.5\" cy=\"241.3\" r=\"3\"/><circle cx=\"135.5\" cy=\"200.9\" r=\"3\"/><circle cx=\"92.8\" cy=\"134.4\" r=\"3\"/><circle cx=\"145.0\" cy=\"181.9\" r=\"3\"/><circle cx=\"111.8\" cy=\"160.6\" r=\"3\"/><circle cx=\"230.5\" cy=\"243.6\" r=\"3\"/><circle cx=\"620.0\" cy=\"250.8\" r=\"3\"/><circle cx=\"54.8\" cy=\"117.8\" r=\"3\"/><circle cx=\"111.8\" cy=\"177.2\" r=\"3\"/><circle cx=\"254.2\" cy=\"234.1\" r=\"3\"/><circle cx=\"178.2\" cy=\"222.3\" r=\"3\"/><circle cx=\"149.8\" cy=\"198.5\" r=\"3\"/><circle cx=\"78.5\" cy=\"117.8\" r=\"3\"/><circle cx=\"225.8\" cy=\"215.2\" r=\"3\"/><circle cx=\"121.2\" cy=\"155.8\" r=\"3\"/><circle cx=\"88.0\" cy=\"208.0\" r=\"3\"/><circle cx=\"102.2\" cy=\"196.2\" r=\"3\"/><circle cx=\"88.0\" cy=\"127.3\" r=\"3\"/><circle cx=\"130.8\" cy=\"184.3\" r=\"3\"/><circle cx=\"187.8\" cy=\"208.0\" r=\"3\"/><circle cx=\"135.5\" cy=\"234.1\" r=\"3\"/><circle cx=\"78.5\" cy=\"134.4\" r=\"3\"/><circle cx=\"73.8\" cy=\"146.3\" r=\"3\"/><circle cx=\"140.2\" cy=\"172.4\" r=\"3\"/><circle cx=\"358.8\" cy=\"253.1\" r=\"3\"/><circle cx=\"135.5\" cy=\"158.2\" r=\"3\"/><circle cx=\"240.0\" cy=\"246.0\" r=\"3\"/><circle cx=\"173.5\" cy=\"210.4\" r=\"3\"/><circle cx=\"259.0\" cy=\"238.9\" r=\"3\"/><circle cx=\"78.5\" cy=\"196.2\" r=\"3\"/><circle cx=\"83.2\" cy=\"255.5\" r=\"3\"/><circle cx=\"73.8\" cy=\"196.2\" r=\"3\"/><circle cx=\"187.8\" cy=\"198.5\" r=\"3\"/><circle cx=\"107.0\" cy=\"174.8\" r=\"3\"/><circle cx=\"244.7\" cy=\"212.8\" r=\"3\"/><circle cx=\"83.2\" cy=\"148.7\" r=\"3\"/><circle cx=\"240.0\" cy=\"222.3\" r=\"3\"/><circle cx=\"135.5\" cy=\"231.8\" r=\"3\"/><circle cx=\"111.8\" cy=\"170.1\" r=\"3\"/><circle cx=\"78.5\" cy=\"120.2\" r=\"3\"/><circle cx=\"130.8\" cy=\"132.1\" r=\"3\"/><circle cx=\"73.8\" cy=\"203.3\" r=\"3\"/><circle cx=\"197.3\" cy=\"224.7\" r=\"3\"/><circle cx=\"363.5\" cy=\"248.4\" r=\"3\"/><circle cx=\"135.5\" cy=\"210.4\" r=\"3\"/><circle cx=\"311.2\" cy=\"243.6\" r=\"3\"/><circle cx=\"69.0\" cy=\"146.3\" r=\"3\"/></g><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"3\" stroke-dasharray=\"8 6\" stroke-linejoin=\"round\" d=\"M50.0 179.3 L620.0 284.0\"/><text x=\"534.5\" y=\"236.5\" class=\"hand\" text-anchor=\"middle\" style=\"fill:#B45309\">menembus nol</text><path d=\"M50 255.5 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"326\" class=\"hand sm\" text-anchor=\"middle\">tingkat hujan</text><text x=\"20\" y=\"18\" class=\"hand sm\">porsi</text></svg>",
+     "ket": "Setiap titik satu hari. Garis kuning turun terus sampai di bawah nol."
+    },
+    {
+     "judul": "Naik turunnya juga tidak sama",
+     "label": "Seberapa besar cadangannya?",
+     "isi": "<p>Regresi linear menganggap melesetnya sama besar di semua cuaca. Padahal di hari cerah porsinya bisa meleset 50, sedangkan di hari hujan deras paling meleset belasan. Satu cadangan untuk semua cuaca pasti salah di salah satunya.</p>",
+     "metode": {
+      "nama": "ragam yang berubah",
+      "rumus": "\\[ \\operatorname{Var}(y) \\text{ membesar bersama rata-ratanya} \\]",
+      "baca": "<p>Semakin ramai biasanya, semakin lebar juga kemungkinannya.</p>"
+     }
+    }
+   ],
+   "perlu": "<p>Yang dibutuhkan adalah tebakan yang:</p>\n<ul><li><b>Turun dengan persentase</b>, sehingga tidak pernah menembus nol.</li><li><b>Tahu seberapa lebar melesetnya</b> pada setiap cuaca, karena dari situlah cadangannya dihitung.</li></ul>"
+  },
+  "pengembangan": {
+   "nama": "regresi Poisson, lalu binomial negatif",
+   "h2": "Tebak dengan perkalian, lalu ukur ramai sepinya",
+   "lead": "Regresi Poisson dibuat untuk hasil hitungan seperti jumlah porsi. Binomial negatif adalah kelanjutannya, untuk hari-hari yang ramai dan sepinya lebih liar dari dugaan Poisson.",
+   "langkah": [
+    {
+     "judul": "Kurangi dengan persen",
+     "label": "Bagaimana supaya tidak minus?",
+     "isi": "<p>Setiap hujan naik satu tingkat, porsinya dikalikan 0,75. Jadi yang hilang selalu seperempat dari yang masih ada.</p>\n<p>Mulai dari 39,2 porsi saat cerah. Pada tingkat 5 menjadi 9,5. Pada tingkat 10 menjadi <b>2,3 porsi</b>. Mengecil terus, tetapi tidak pernah minus.</p>",
+     "metode": {
+      "nama": "regresi Poisson",
+      "rumus": "\\[ \\hat{y} = e^{\\,b_0 + b_1 x} = e^{\\,3{,}67 - 0{,}28 \\times \\text{hujan}} \\]",
+      "baca": "<p>e pangkat berapa pun selalu di atas nol. e pangkat −0,28 kira-kira 0,75, itulah pengalinya.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 330\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 284.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"289.0\" text-anchor=\"end\">0</text><path d=\"M50 203.8 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"208.8\" text-anchor=\"end\">30</text><path d=\"M50 123.6 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"128.6\" text-anchor=\"end\">60</text><path d=\"M50 43.4 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"48.4\" text-anchor=\"end\">90</text><text x=\"50.0\" y=\"304\" text-anchor=\"middle\">0</text><text x=\"145.0\" y=\"304\" text-anchor=\"middle\">2</text><text x=\"240.0\" y=\"304\" text-anchor=\"middle\">4</text><text x=\"335.0\" y=\"304\" text-anchor=\"middle\">6</text><text x=\"430.0\" y=\"304\" text-anchor=\"middle\">8</text><text x=\"525.0\" y=\"304\" text-anchor=\"middle\">10</text><text x=\"620.0\" y=\"304\" text-anchor=\"end\">12</text></g><g style=\"filter:none;fill:#B4BCC8\"><circle cx=\"254.2\" cy=\"222.5\" r=\"3\"/><circle cx=\"197.3\" cy=\"259.9\" r=\"3\"/><circle cx=\"268.5\" cy=\"246.6\" r=\"3\"/><circle cx=\"301.8\" cy=\"268.0\" r=\"3\"/><circle cx=\"126.0\" cy=\"241.2\" r=\"3\"/><circle cx=\"54.8\" cy=\"139.6\" r=\"3\"/><circle cx=\"230.5\" cy=\"249.2\" r=\"3\"/><circle cx=\"249.5\" cy=\"246.6\" r=\"3\"/><circle cx=\"159.2\" cy=\"233.2\" r=\"3\"/><circle cx=\"69.0\" cy=\"265.3\" r=\"3\"/><circle cx=\"102.2\" cy=\"222.5\" r=\"3\"/><circle cx=\"121.2\" cy=\"219.8\" r=\"3\"/><circle cx=\"202.0\" cy=\"209.1\" r=\"3\"/><circle cx=\"130.8\" cy=\"265.3\" r=\"3\"/><circle cx=\"154.5\" cy=\"222.5\" r=\"3\"/><circle cx=\"78.5\" cy=\"219.8\" r=\"3\"/><circle cx=\"149.8\" cy=\"171.7\" r=\"3\"/><circle cx=\"102.2\" cy=\"131.6\" r=\"3\"/><circle cx=\"92.8\" cy=\"190.4\" r=\"3\"/><circle cx=\"121.2\" cy=\"243.9\" r=\"3\"/><circle cx=\"259.0\" cy=\"270.6\" r=\"3\"/><circle cx=\"64.2\" cy=\"203.8\" r=\"3\"/><circle cx=\"154.5\" cy=\"222.5\" r=\"3\"/><circle cx=\"59.5\" cy=\"206.5\" r=\"3\"/><circle cx=\"135.5\" cy=\"251.9\" r=\"3\"/><circle cx=\"268.5\" cy=\"259.9\" r=\"3\"/><circle cx=\"73.8\" cy=\"217.2\" r=\"3\"/><circle cx=\"221.0\" cy=\"225.2\" r=\"3\"/><circle cx=\"121.2\" cy=\"166.4\" r=\"3\"/><circle cx=\"102.2\" cy=\"230.5\" r=\"3\"/><circle cx=\"173.5\" cy=\"246.6\" r=\"3\"/><circle cx=\"149.8\" cy=\"233.2\" r=\"3\"/><circle cx=\"59.5\" cy=\"136.9\" r=\"3\"/><circle cx=\"50.0\" cy=\"118.2\" r=\"3\"/><circle cx=\"154.5\" cy=\"262.6\" r=\"3\"/><circle cx=\"64.2\" cy=\"174.4\" r=\"3\"/><circle cx=\"301.8\" cy=\"278.7\" r=\"3\"/><circle cx=\"111.8\" cy=\"217.2\" r=\"3\"/><circle cx=\"192.5\" cy=\"235.9\" r=\"3\"/><circle cx=\"202.0\" cy=\"227.9\" r=\"3\"/><circle cx=\"121.2\" cy=\"249.2\" r=\"3\"/><circle cx=\"263.8\" cy=\"265.3\" r=\"3\"/><circle cx=\"73.8\" cy=\"136.9\" r=\"3\"/><circle cx=\"183.0\" cy=\"179.7\" r=\"3\"/><circle cx=\"406.2\" cy=\"268.0\" r=\"3\"/><circle cx=\"69.0\" cy=\"225.2\" r=\"3\"/><circle cx=\"159.2\" cy=\"273.3\" r=\"3\"/><circle cx=\"97.5\" cy=\"268.0\" r=\"3\"/><circle cx=\"97.5\" cy=\"190.4\" r=\"3\"/><circle cx=\"221.0\" cy=\"241.2\" r=\"3\"/><circle cx=\"206.7\" cy=\"238.5\" r=\"3\"/><circle cx=\"54.8\" cy=\"169.0\" r=\"3\"/><circle cx=\"69.0\" cy=\"94.2\" r=\"3\"/><circle cx=\"116.5\" cy=\"254.6\" r=\"3\"/><circle cx=\"159.2\" cy=\"246.6\" r=\"3\"/><circle cx=\"78.5\" cy=\"206.5\" r=\"3\"/><circle cx=\"230.5\" cy=\"249.2\" r=\"3\"/><circle cx=\"439.5\" cy=\"270.6\" r=\"3\"/><circle cx=\"249.5\" cy=\"203.8\" r=\"3\"/><circle cx=\"268.5\" cy=\"227.9\" r=\"3\"/><circle cx=\"368.2\" cy=\"262.6\" r=\"3\"/><circle cx=\"240.0\" cy=\"249.2\" r=\"3\"/><circle cx=\"216.2\" cy=\"251.9\" r=\"3\"/><circle cx=\"97.5\" cy=\"238.5\" r=\"3\"/><circle cx=\"97.5\" cy=\"206.5\" r=\"3\"/><circle cx=\"363.5\" cy=\"262.6\" r=\"3\"/><circle cx=\"64.2\" cy=\"179.7\" r=\"3\"/><circle cx=\"187.8\" cy=\"222.5\" r=\"3\"/><circle cx=\"92.8\" cy=\"259.9\" r=\"3\"/><circle cx=\"168.8\" cy=\"209.1\" r=\"3\"/><circle cx=\"306.5\" cy=\"270.6\" r=\"3\"/><circle cx=\"135.5\" cy=\"233.2\" r=\"3\"/><circle cx=\"173.5\" cy=\"230.5\" r=\"3\"/><circle cx=\"97.5\" cy=\"243.9\" r=\"3\"/><circle cx=\"197.3\" cy=\"233.2\" r=\"3\"/><circle cx=\"88.0\" cy=\"214.5\" r=\"3\"/><circle cx=\"154.5\" cy=\"265.3\" r=\"3\"/><circle cx=\"197.3\" cy=\"281.3\" r=\"3\"/><circle cx=\"135.5\" cy=\"179.7\" r=\"3\"/><circle cx=\"548.8\" cy=\"278.7\" r=\"3\"/><circle cx=\"225.8\" cy=\"238.5\" r=\"3\"/><circle cx=\"130.8\" cy=\"265.3\" r=\"3\"/><circle cx=\"358.8\" cy=\"241.2\" r=\"3\"/><circle cx=\"244.7\" cy=\"273.3\" r=\"3\"/><circle cx=\"225.8\" cy=\"281.3\" r=\"3\"/><circle cx=\"130.8\" cy=\"201.1\" r=\"3\"/><circle cx=\"59.5\" cy=\"198.4\" r=\"3\"/><circle cx=\"268.5\" cy=\"273.3\" r=\"3\"/><circle cx=\"154.5\" cy=\"238.5\" r=\"3\"/><circle cx=\"292.2\" cy=\"254.6\" r=\"3\"/><circle cx=\"468.0\" cy=\"273.3\" r=\"3\"/><circle cx=\"187.8\" cy=\"185.1\" r=\"3\"/><circle cx=\"140.2\" cy=\"265.3\" r=\"3\"/><circle cx=\"102.2\" cy=\"187.7\" r=\"3\"/><circle cx=\"249.5\" cy=\"241.2\" r=\"3\"/><circle cx=\"140.2\" cy=\"187.7\" r=\"3\"/><circle cx=\"187.8\" cy=\"257.3\" r=\"3\"/><circle cx=\"97.5\" cy=\"161.0\" r=\"3\"/><circle cx=\"620.0\" cy=\"276.0\" r=\"3\"/><circle cx=\"140.2\" cy=\"227.9\" r=\"3\"/><circle cx=\"230.5\" cy=\"265.3\" r=\"3\"/><circle cx=\"154.5\" cy=\"233.2\" r=\"3\"/><circle cx=\"154.5\" cy=\"193.1\" r=\"3\"/><circle cx=\"183.0\" cy=\"233.2\" r=\"3\"/><circle cx=\"325.5\" cy=\"278.7\" r=\"3\"/><circle cx=\"197.3\" cy=\"193.1\" r=\"3\"/><circle cx=\"121.2\" cy=\"214.5\" r=\"3\"/><circle cx=\"88.0\" cy=\"155.7\" r=\"3\"/><circle cx=\"126.0\" cy=\"145.0\" r=\"3\"/><circle cx=\"377.8\" cy=\"278.7\" r=\"3\"/><circle cx=\"268.5\" cy=\"257.3\" r=\"3\"/><circle cx=\"111.8\" cy=\"235.9\" r=\"3\"/><circle cx=\"187.8\" cy=\"251.9\" r=\"3\"/><circle cx=\"382.5\" cy=\"259.9\" r=\"3\"/><circle cx=\"88.0\" cy=\"190.4\" r=\"3\"/><circle cx=\"610.5\" cy=\"281.3\" r=\"3\"/><circle cx=\"121.2\" cy=\"225.2\" r=\"3\"/><circle cx=\"97.5\" cy=\"235.9\" r=\"3\"/><circle cx=\"97.5\" cy=\"227.9\" r=\"3\"/><circle cx=\"164.0\" cy=\"235.9\" r=\"3\"/><circle cx=\"292.2\" cy=\"251.9\" r=\"3\"/><circle cx=\"69.0\" cy=\"246.6\" r=\"3\"/><circle cx=\"145.0\" cy=\"243.9\" r=\"3\"/><circle cx=\"116.5\" cy=\"241.2\" r=\"3\"/><circle cx=\"54.8\" cy=\"235.9\" r=\"3\"/><circle cx=\"173.5\" cy=\"233.2\" r=\"3\"/><circle cx=\"116.5\" cy=\"246.6\" r=\"3\"/><circle cx=\"97.5\" cy=\"246.6\" r=\"3\"/><circle cx=\"235.2\" cy=\"268.0\" r=\"3\"/><circle cx=\"116.5\" cy=\"211.8\" r=\"3\"/><circle cx=\"88.0\" cy=\"225.2\" r=\"3\"/><circle cx=\"116.5\" cy=\"230.5\" r=\"3\"/><circle cx=\"126.0\" cy=\"211.8\" r=\"3\"/><circle cx=\"244.7\" cy=\"265.3\" r=\"3\"/><circle cx=\"116.5\" cy=\"190.4\" r=\"3\"/><circle cx=\"278.0\" cy=\"241.2\" r=\"3\"/><circle cx=\"164.0\" cy=\"249.2\" r=\"3\"/><circle cx=\"92.8\" cy=\"185.1\" r=\"3\"/><circle cx=\"221.0\" cy=\"233.2\" r=\"3\"/><circle cx=\"206.7\" cy=\"209.1\" r=\"3\"/><circle cx=\"159.2\" cy=\"206.5\" r=\"3\"/><circle cx=\"78.5\" cy=\"206.5\" r=\"3\"/><circle cx=\"83.2\" cy=\"222.5\" r=\"3\"/><circle cx=\"173.5\" cy=\"201.1\" r=\"3\"/><circle cx=\"130.8\" cy=\"198.4\" r=\"3\"/><circle cx=\"102.2\" cy=\"198.4\" r=\"3\"/><circle cx=\"249.5\" cy=\"187.7\" r=\"3\"/><circle cx=\"354.0\" cy=\"265.3\" r=\"3\"/><circle cx=\"59.5\" cy=\"201.1\" r=\"3\"/><circle cx=\"154.5\" cy=\"217.2\" r=\"3\"/><circle cx=\"135.5\" cy=\"235.9\" r=\"3\"/><circle cx=\"221.0\" cy=\"233.2\" r=\"3\"/><circle cx=\"197.3\" cy=\"233.2\" r=\"3\"/><circle cx=\"130.8\" cy=\"233.2\" r=\"3\"/><circle cx=\"59.5\" cy=\"214.5\" r=\"3\"/><circle cx=\"54.8\" cy=\"225.2\" r=\"3\"/><circle cx=\"601.0\" cy=\"270.6\" r=\"3\"/><circle cx=\"135.5\" cy=\"233.2\" r=\"3\"/><circle cx=\"78.5\" cy=\"276.0\" r=\"3\"/><circle cx=\"183.0\" cy=\"270.6\" r=\"3\"/><circle cx=\"306.5\" cy=\"265.3\" r=\"3\"/><circle cx=\"620.0\" cy=\"278.7\" r=\"3\"/><circle cx=\"187.8\" cy=\"262.6\" r=\"3\"/><circle cx=\"73.8\" cy=\"233.2\" r=\"3\"/><circle cx=\"78.5\" cy=\"195.8\" r=\"3\"/><circle cx=\"173.5\" cy=\"251.9\" r=\"3\"/><circle cx=\"154.5\" cy=\"262.6\" r=\"3\"/><circle cx=\"78.5\" cy=\"193.1\" r=\"3\"/><circle cx=\"102.2\" cy=\"206.5\" r=\"3\"/><circle cx=\"83.2\" cy=\"150.3\" r=\"3\"/><circle cx=\"140.2\" cy=\"171.7\" r=\"3\"/><circle cx=\"130.8\" cy=\"243.9\" r=\"3\"/><circle cx=\"69.0\" cy=\"174.4\" r=\"3\"/><circle cx=\"216.2\" cy=\"268.0\" r=\"3\"/><circle cx=\"64.2\" cy=\"112.9\" r=\"3\"/><circle cx=\"183.0\" cy=\"241.2\" r=\"3\"/><circle cx=\"88.0\" cy=\"163.7\" r=\"3\"/><circle cx=\"164.0\" cy=\"230.5\" r=\"3\"/><circle cx=\"54.8\" cy=\"217.2\" r=\"3\"/><circle cx=\"97.5\" cy=\"262.6\" r=\"3\"/><circle cx=\"69.0\" cy=\"193.1\" r=\"3\"/><circle cx=\"202.0\" cy=\"249.2\" r=\"3\"/><circle cx=\"54.8\" cy=\"241.2\" r=\"3\"/><circle cx=\"135.5\" cy=\"219.8\" r=\"3\"/><circle cx=\"254.2\" cy=\"265.3\" r=\"3\"/><circle cx=\"325.5\" cy=\"270.6\" r=\"3\"/><circle cx=\"92.8\" cy=\"225.2\" r=\"3\"/><circle cx=\"130.8\" cy=\"268.0\" r=\"3\"/><circle cx=\"401.5\" cy=\"270.6\" r=\"3\"/><circle cx=\"363.5\" cy=\"284.0\" r=\"3\"/><circle cx=\"368.2\" cy=\"265.3\" r=\"3\"/><circle cx=\"145.0\" cy=\"195.8\" r=\"3\"/><circle cx=\"145.0\" cy=\"251.9\" r=\"3\"/><circle cx=\"121.2\" cy=\"145.0\" r=\"3\"/><circle cx=\"259.0\" cy=\"259.9\" r=\"3\"/><circle cx=\"69.0\" cy=\"72.8\" r=\"3\"/><circle cx=\"54.8\" cy=\"273.3\" r=\"3\"/><circle cx=\"73.8\" cy=\"246.6\" r=\"3\"/><circle cx=\"59.5\" cy=\"241.2\" r=\"3\"/><circle cx=\"339.8\" cy=\"278.7\" r=\"3\"/><circle cx=\"192.5\" cy=\"153.0\" r=\"3\"/><circle cx=\"154.5\" cy=\"227.9\" r=\"3\"/><circle cx=\"73.8\" cy=\"235.9\" r=\"3\"/><circle cx=\"97.5\" cy=\"147.6\" r=\"3\"/><circle cx=\"121.2\" cy=\"209.1\" r=\"3\"/><circle cx=\"88.0\" cy=\"190.4\" r=\"3\"/><circle cx=\"230.5\" cy=\"273.3\" r=\"3\"/><circle cx=\"145.0\" cy=\"270.6\" r=\"3\"/><circle cx=\"140.2\" cy=\"190.4\" r=\"3\"/><circle cx=\"263.8\" cy=\"273.3\" r=\"3\"/><circle cx=\"159.2\" cy=\"251.9\" r=\"3\"/><circle cx=\"64.2\" cy=\"185.1\" r=\"3\"/><circle cx=\"64.2\" cy=\"265.3\" r=\"3\"/><circle cx=\"121.2\" cy=\"246.6\" r=\"3\"/><circle cx=\"235.2\" cy=\"238.5\" r=\"3\"/><circle cx=\"116.5\" cy=\"211.8\" r=\"3\"/><circle cx=\"130.8\" cy=\"174.4\" r=\"3\"/><circle cx=\"88.0\" cy=\"235.9\" r=\"3\"/><circle cx=\"202.0\" cy=\"254.6\" r=\"3\"/><circle cx=\"192.5\" cy=\"225.2\" r=\"3\"/><circle cx=\"159.2\" cy=\"241.2\" r=\"3\"/><circle cx=\"316.0\" cy=\"270.6\" r=\"3\"/><circle cx=\"116.5\" cy=\"179.7\" r=\"3\"/><circle cx=\"78.5\" cy=\"233.2\" r=\"3\"/><circle cx=\"126.0\" cy=\"166.4\" r=\"3\"/><circle cx=\"135.5\" cy=\"227.9\" r=\"3\"/><circle cx=\"102.2\" cy=\"219.8\" r=\"3\"/><circle cx=\"159.2\" cy=\"243.9\" r=\"3\"/><circle cx=\"126.0\" cy=\"235.9\" r=\"3\"/><circle cx=\"306.5\" cy=\"241.2\" r=\"3\"/><circle cx=\"582.0\" cy=\"278.7\" r=\"3\"/><circle cx=\"183.0\" cy=\"233.2\" r=\"3\"/><circle cx=\"130.8\" cy=\"227.9\" r=\"3\"/><circle cx=\"316.0\" cy=\"251.9\" r=\"3\"/><circle cx=\"111.8\" cy=\"262.6\" r=\"3\"/><circle cx=\"54.8\" cy=\"120.9\" r=\"3\"/><circle cx=\"111.8\" cy=\"257.3\" r=\"3\"/><circle cx=\"183.0\" cy=\"241.2\" r=\"3\"/><circle cx=\"273.2\" cy=\"262.6\" r=\"3\"/><circle cx=\"83.2\" cy=\"179.7\" r=\"3\"/><circle cx=\"382.5\" cy=\"230.5\" r=\"3\"/><circle cx=\"121.2\" cy=\"270.6\" r=\"3\"/><circle cx=\"107.0\" cy=\"131.6\" r=\"3\"/><circle cx=\"173.5\" cy=\"257.3\" r=\"3\"/><circle cx=\"202.0\" cy=\"227.9\" r=\"3\"/><circle cx=\"149.8\" cy=\"254.6\" r=\"3\"/><circle cx=\"102.2\" cy=\"179.7\" r=\"3\"/><circle cx=\"140.2\" cy=\"214.5\" r=\"3\"/><circle cx=\"92.8\" cy=\"203.8\" r=\"3\"/><circle cx=\"135.5\" cy=\"187.7\" r=\"3\"/><circle cx=\"135.5\" cy=\"249.2\" r=\"3\"/><circle cx=\"159.2\" cy=\"201.1\" r=\"3\"/><circle cx=\"387.2\" cy=\"276.0\" r=\"3\"/><circle cx=\"92.8\" cy=\"203.8\" r=\"3\"/><circle cx=\"287.5\" cy=\"268.0\" r=\"3\"/><circle cx=\"116.5\" cy=\"259.9\" r=\"3\"/><circle cx=\"287.5\" cy=\"273.3\" r=\"3\"/><circle cx=\"54.8\" cy=\"206.5\" r=\"3\"/><circle cx=\"69.0\" cy=\"83.5\" r=\"3\"/><circle cx=\"107.0\" cy=\"179.7\" r=\"3\"/><circle cx=\"130.8\" cy=\"241.2\" r=\"3\"/><circle cx=\"92.8\" cy=\"209.1\" r=\"3\"/><circle cx=\"111.8\" cy=\"235.9\" r=\"3\"/><circle cx=\"140.2\" cy=\"222.5\" r=\"3\"/><circle cx=\"183.0\" cy=\"209.1\" r=\"3\"/><circle cx=\"368.2\" cy=\"268.0\" r=\"3\"/><circle cx=\"92.8\" cy=\"190.4\" r=\"3\"/><circle cx=\"64.2\" cy=\"134.3\" r=\"3\"/><circle cx=\"83.2\" cy=\"179.7\" r=\"3\"/><circle cx=\"515.5\" cy=\"284.0\" r=\"3\"/><circle cx=\"168.8\" cy=\"254.6\" r=\"3\"/><circle cx=\"235.2\" cy=\"270.6\" r=\"3\"/><circle cx=\"73.8\" cy=\"40.7\" r=\"3\"/><circle cx=\"102.2\" cy=\"177.1\" r=\"3\"/><circle cx=\"126.0\" cy=\"227.9\" r=\"3\"/><circle cx=\"183.0\" cy=\"262.6\" r=\"3\"/><circle cx=\"178.2\" cy=\"268.0\" r=\"3\"/><circle cx=\"192.5\" cy=\"268.0\" r=\"3\"/><circle cx=\"168.8\" cy=\"203.8\" r=\"3\"/><circle cx=\"59.5\" cy=\"241.2\" r=\"3\"/><circle cx=\"83.2\" cy=\"214.5\" r=\"3\"/><circle cx=\"78.5\" cy=\"166.4\" r=\"3\"/><circle cx=\"187.8\" cy=\"278.7\" r=\"3\"/><circle cx=\"358.8\" cy=\"262.6\" r=\"3\"/><circle cx=\"154.5\" cy=\"230.5\" r=\"3\"/><circle cx=\"111.8\" cy=\"246.6\" r=\"3\"/><circle cx=\"202.0\" cy=\"254.6\" r=\"3\"/><circle cx=\"187.8\" cy=\"222.5\" r=\"3\"/><circle cx=\"292.2\" cy=\"268.0\" r=\"3\"/><circle cx=\"54.8\" cy=\"238.5\" r=\"3\"/><circle cx=\"78.5\" cy=\"222.5\" r=\"3\"/><circle cx=\"88.0\" cy=\"198.4\" r=\"3\"/><circle cx=\"145.0\" cy=\"222.5\" r=\"3\"/><circle cx=\"78.5\" cy=\"190.4\" r=\"3\"/><circle cx=\"73.8\" cy=\"193.1\" r=\"3\"/><circle cx=\"135.5\" cy=\"185.1\" r=\"3\"/><circle cx=\"97.5\" cy=\"179.7\" r=\"3\"/><circle cx=\"202.0\" cy=\"254.6\" r=\"3\"/><circle cx=\"206.7\" cy=\"254.6\" r=\"3\"/><circle cx=\"73.8\" cy=\"75.5\" r=\"3\"/><circle cx=\"235.2\" cy=\"225.2\" r=\"3\"/><circle cx=\"102.2\" cy=\"270.6\" r=\"3\"/><circle cx=\"116.5\" cy=\"96.8\" r=\"3\"/><circle cx=\"83.2\" cy=\"206.5\" r=\"3\"/><circle cx=\"149.8\" cy=\"246.6\" r=\"3\"/><circle cx=\"83.2\" cy=\"233.2\" r=\"3\"/><circle cx=\"254.2\" cy=\"233.2\" r=\"3\"/><circle cx=\"88.0\" cy=\"233.2\" r=\"3\"/><circle cx=\"149.8\" cy=\"259.9\" r=\"3\"/><circle cx=\"73.8\" cy=\"193.1\" r=\"3\"/><circle cx=\"145.0\" cy=\"198.4\" r=\"3\"/><circle cx=\"206.7\" cy=\"259.9\" r=\"3\"/><circle cx=\"173.5\" cy=\"235.9\" r=\"3\"/><circle cx=\"140.2\" cy=\"217.2\" r=\"3\"/><circle cx=\"97.5\" cy=\"161.0\" r=\"3\"/><circle cx=\"202.0\" cy=\"262.6\" r=\"3\"/><circle cx=\"83.2\" cy=\"241.2\" r=\"3\"/><circle cx=\"121.2\" cy=\"190.4\" r=\"3\"/><circle cx=\"92.8\" cy=\"179.7\" r=\"3\"/><circle cx=\"192.5\" cy=\"203.8\" r=\"3\"/><circle cx=\"211.5\" cy=\"265.3\" r=\"3\"/><circle cx=\"244.7\" cy=\"246.6\" r=\"3\"/><circle cx=\"268.5\" cy=\"251.9\" r=\"3\"/><circle cx=\"126.0\" cy=\"190.4\" r=\"3\"/><circle cx=\"316.0\" cy=\"262.6\" r=\"3\"/><circle cx=\"59.5\" cy=\"214.5\" r=\"3\"/><circle cx=\"211.5\" cy=\"230.5\" r=\"3\"/><circle cx=\"406.2\" cy=\"281.3\" r=\"3\"/><circle cx=\"387.2\" cy=\"281.3\" r=\"3\"/><circle cx=\"159.2\" cy=\"238.5\" r=\"3\"/><circle cx=\"273.2\" cy=\"278.7\" r=\"3\"/><circle cx=\"225.8\" cy=\"230.5\" r=\"3\"/><circle cx=\"202.0\" cy=\"246.6\" r=\"3\"/><circle cx=\"59.5\" cy=\"62.1\" r=\"3\"/><circle cx=\"126.0\" cy=\"222.5\" r=\"3\"/><circle cx=\"168.8\" cy=\"265.3\" r=\"3\"/><circle cx=\"83.2\" cy=\"225.2\" r=\"3\"/><circle cx=\"78.5\" cy=\"262.6\" r=\"3\"/><circle cx=\"211.5\" cy=\"270.6\" r=\"3\"/><circle cx=\"301.8\" cy=\"265.3\" r=\"3\"/><circle cx=\"126.0\" cy=\"206.5\" r=\"3\"/><circle cx=\"192.5\" cy=\"185.1\" r=\"3\"/><circle cx=\"64.2\" cy=\"201.1\" r=\"3\"/><circle cx=\"544.0\" cy=\"276.0\" r=\"3\"/><circle cx=\"221.0\" cy=\"243.9\" r=\"3\"/><circle cx=\"73.8\" cy=\"169.0\" r=\"3\"/><circle cx=\"116.5\" cy=\"174.4\" r=\"3\"/><circle cx=\"221.0\" cy=\"246.6\" r=\"3\"/><circle cx=\"126.0\" cy=\"254.6\" r=\"3\"/><circle cx=\"377.8\" cy=\"281.3\" r=\"3\"/><circle cx=\"339.8\" cy=\"270.6\" r=\"3\"/><circle cx=\"121.2\" cy=\"217.2\" r=\"3\"/><circle cx=\"387.2\" cy=\"270.6\" r=\"3\"/><circle cx=\"59.5\" cy=\"268.0\" r=\"3\"/><circle cx=\"135.5\" cy=\"222.5\" r=\"3\"/><circle cx=\"92.8\" cy=\"147.6\" r=\"3\"/><circle cx=\"145.0\" cy=\"201.1\" r=\"3\"/><circle cx=\"111.8\" cy=\"177.1\" r=\"3\"/><circle cx=\"230.5\" cy=\"270.6\" r=\"3\"/><circle cx=\"620.0\" cy=\"278.7\" r=\"3\"/><circle cx=\"54.8\" cy=\"128.9\" r=\"3\"/><circle cx=\"111.8\" cy=\"195.8\" r=\"3\"/><circle cx=\"254.2\" cy=\"259.9\" r=\"3\"/><circle cx=\"178.2\" cy=\"246.6\" r=\"3\"/><circle cx=\"149.8\" cy=\"219.8\" r=\"3\"/><circle cx=\"78.5\" cy=\"128.9\" r=\"3\"/><circle cx=\"225.8\" cy=\"238.5\" r=\"3\"/><circle cx=\"121.2\" cy=\"171.7\" r=\"3\"/><circle cx=\"88.0\" cy=\"230.5\" r=\"3\"/><circle cx=\"102.2\" cy=\"217.2\" r=\"3\"/><circle cx=\"88.0\" cy=\"139.6\" r=\"3\"/><circle cx=\"130.8\" cy=\"203.8\" r=\"3\"/><circle cx=\"187.8\" cy=\"230.5\" r=\"3\"/><circle cx=\"135.5\" cy=\"259.9\" r=\"3\"/><circle cx=\"78.5\" cy=\"147.6\" r=\"3\"/><circle cx=\"73.8\" cy=\"161.0\" r=\"3\"/><circle cx=\"140.2\" cy=\"190.4\" r=\"3\"/><circle cx=\"358.8\" cy=\"281.3\" r=\"3\"/><circle cx=\"135.5\" cy=\"174.4\" r=\"3\"/><circle cx=\"240.0\" cy=\"273.3\" r=\"3\"/><circle cx=\"173.5\" cy=\"233.2\" r=\"3\"/><circle cx=\"259.0\" cy=\"265.3\" r=\"3\"/><circle cx=\"78.5\" cy=\"217.2\" r=\"3\"/><circle cx=\"83.2\" cy=\"284.0\" r=\"3\"/><circle cx=\"73.8\" cy=\"217.2\" r=\"3\"/><circle cx=\"187.8\" cy=\"219.8\" r=\"3\"/><circle cx=\"107.0\" cy=\"193.1\" r=\"3\"/><circle cx=\"244.7\" cy=\"235.9\" r=\"3\"/><circle cx=\"83.2\" cy=\"163.7\" r=\"3\"/><circle cx=\"240.0\" cy=\"246.6\" r=\"3\"/><circle cx=\"135.5\" cy=\"257.3\" r=\"3\"/><circle cx=\"111.8\" cy=\"187.7\" r=\"3\"/><circle cx=\"78.5\" cy=\"131.6\" r=\"3\"/><circle cx=\"130.8\" cy=\"145.0\" r=\"3\"/><circle cx=\"73.8\" cy=\"225.2\" r=\"3\"/><circle cx=\"197.3\" cy=\"249.2\" r=\"3\"/><circle cx=\"363.5\" cy=\"276.0\" r=\"3\"/><circle cx=\"135.5\" cy=\"233.2\" r=\"3\"/><circle cx=\"311.2\" cy=\"270.6\" r=\"3\"/><circle cx=\"69.0\" cy=\"161.0\" r=\"3\"/></g><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"3.4\" stroke-linejoin=\"round\" d=\"M50.0 179.2 L59.7 185.1 L69.3 190.6 L79.0 195.8 L88.6 200.8 L98.3 205.4 L108.0 209.8 L117.6 214.0 L127.3 217.9 L136.9 221.6 L146.6 225.1 L156.3 228.4 L165.9 231.5 L175.6 234.4 L185.3 237.2 L194.9 239.8 L204.6 242.3 L214.2 244.6 L223.9 246.8 L233.6 248.9 L243.2 250.9 L252.9 252.7 L262.5 254.5 L272.2 256.1 L281.9 257.7 L291.5 259.2 L301.2 260.6 L310.8 261.9 L320.5 263.1 L330.2 264.3 L339.8 265.4 L349.5 266.4 L359.2 267.4 L368.8 268.3 L378.5 269.2 L388.1 270.0 L397.8 270.8 L407.5 271.6 L417.1 272.3 L426.8 272.9 L436.4 273.5 L446.1 274.1 L455.8 274.7 L465.4 275.2 L475.1 275.7 L484.7 276.2 L494.4 276.6 L504.1 277.0 L513.7 277.4 L523.4 277.8 L533.1 278.1 L542.7 278.4 L552.4 278.8 L562.0 279.0 L571.7 279.3 L581.4 279.6 L591.0 279.8 L600.7 280.1 L610.3 280.3 L620.0 280.5\"/><text x=\"97.5\" y=\"150.3\" class=\"hand\" text-anchor=\"start\" style=\"fill:#2563EB\">39 porsi</text><path d=\"M50 284.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"326\" class=\"hand sm\" text-anchor=\"middle\">tingkat hujan</text><text x=\"20\" y=\"18\" class=\"hand sm\">porsi</text></svg>",
+     "ket": "Garis biru melandai mendekati nol, mengikuti catatannya."
+    },
+    {
+     "judul": "Hari ramai terlalu ramai",
+     "label": "Apakah lebarnya sudah benar?",
+     "isi": "<p>Poisson punya anggapan ketat: ragamnya <b>sama dengan</b> rata-ratanya. Kalau biasanya laku 34, ragamnya juga 34, atau meleset sekitar 6 porsi.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Tebakan porsi</th><th>Ragam menurut Poisson</th><th>Ragam sebenarnya</th></tr><tr><td>di bawah 15</td><td>9</td><td>35</td></tr><tr><td>15 sampai 30</td><td>23</td><td>139</td></tr><tr><td>di atas 30</td><td>34</td><td><b>339</b></td></tr></table></div>\n<p>Kenyataannya sampai sepuluh kali lebih besar. Ada tanggal gajian, ada hajatan tetangga, ada hari yang sepi tanpa sebab. Hujan tidak menjelaskan itu.</p>",
+     "metode": {
+      "nama": "sebaran berlebih (overdispersion)",
+      "rumus": "\\[ \\operatorname{Var}(y) = \\mu \\quad \\text{padahal} \\quad \\operatorname{Var}(y) \\gg \\mu \\]",
+      "baca": "<p>μ dibaca “mu”, rata-rata yang ditebak. Tanda ≫ berarti jauh lebih besar.</p>"
+     },
+     "tag": "Masalah berikutnya"
+    },
+    {
+     "judul": "Tambahkan ukuran ramai sepi",
+     "label": "Apa yang ditambah?",
+     "isi": "<p>Binomial negatif menganggap setiap hari punya “tingkat keramaian” sendiri yang tidak tercatat. Satu angka baru, alfa, mengukur seberapa liar keramaian itu. Dari catatan warung, alfa yang paling cocok adalah 0,26.</p>\n<p>Untuk hari cerah, ragamnya 39 + 0,26 × 39² = <b>443</b>. Meleset 20 porsi di hari cerah sekarang dianggap biasa, sesuai catatannya.</p>",
+     "metode": {
+      "nama": "binomial negatif",
+      "rumus": "\\[ \\operatorname{Var}(y) = \\mu + \\alpha \\mu^2 = 39 + 0{,}26 \\times 39^2 = 443 \\]",
+      "baca": "<p>Kalau α = 0, kembali menjadi Poisson. Semakin besar α, semakin liar ramai sepinya.</p>"
+     }
+    },
+    {
+     "judul": "Hitung yang harus dimasak",
+     "label": "Besok berapa porsi?",
+     "isi": "<p>Warung ingin cukup untuk 90% hari. Cari porsi terkecil yang menutup 90% kemungkinan.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Besok</th><th>Biasanya laku</th><th>Siapkan, kata Poisson</th><th>Siapkan, kata binomial negatif</th></tr><tr><td>Cerah</td><td>39</td><td>47</td><td><b>67</b></td></tr><tr><td>Gerimis</td><td>17</td><td>22</td><td><b>30</b></td></tr><tr><td>Hujan deras</td><td>4</td><td>7</td><td><b>8</b></td></tr></table></div>\n<p>Lalu diuji pada 5.000 hari baru. Memasak pas rata-rata membuat warung kehabisan di 40% hari. Poisson yang berjanji 10% ternyata 22%. Binomial negatif <b>7%</b>. Harganya: sisa sekitar 17 porsi per hari.</p>",
+     "metode": {
+      "nama": "kuantil ramalan",
+      "rumus": "\\[ \\text{siapkan } s: \\; P(y \\le s) \\ge 0{,}90 \\]",
+      "baca": "<p>s adalah porsi terkecil yang cukup untuk 90% kemungkinan.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 330\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 284.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"289.0\" text-anchor=\"end\">0</text><path d=\"M50 203.8 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"208.8\" text-anchor=\"end\">30</text><path d=\"M50 123.6 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"128.6\" text-anchor=\"end\">60</text><path d=\"M50 43.4 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"48.4\" text-anchor=\"end\">90</text><text x=\"50.0\" y=\"304\" text-anchor=\"middle\">0</text><text x=\"145.0\" y=\"304\" text-anchor=\"middle\">2</text><text x=\"240.0\" y=\"304\" text-anchor=\"middle\">4</text><text x=\"335.0\" y=\"304\" text-anchor=\"middle\">6</text><text x=\"430.0\" y=\"304\" text-anchor=\"middle\">8</text><text x=\"525.0\" y=\"304\" text-anchor=\"middle\">10</text><text x=\"620.0\" y=\"304\" text-anchor=\"end\">12</text></g><g style=\"filter:none;fill:#B4BCC8\"><circle cx=\"254.2\" cy=\"222.5\" r=\"3\"/><circle cx=\"197.3\" cy=\"259.9\" r=\"3\"/><circle cx=\"268.5\" cy=\"246.6\" r=\"3\"/><circle cx=\"301.8\" cy=\"268.0\" r=\"3\"/><circle cx=\"126.0\" cy=\"241.2\" r=\"3\"/><circle cx=\"54.8\" cy=\"139.6\" r=\"3\"/><circle cx=\"230.5\" cy=\"249.2\" r=\"3\"/><circle cx=\"249.5\" cy=\"246.6\" r=\"3\"/><circle cx=\"159.2\" cy=\"233.2\" r=\"3\"/><circle cx=\"69.0\" cy=\"265.3\" r=\"3\"/><circle cx=\"102.2\" cy=\"222.5\" r=\"3\"/><circle cx=\"121.2\" cy=\"219.8\" r=\"3\"/><circle cx=\"202.0\" cy=\"209.1\" r=\"3\"/><circle cx=\"130.8\" cy=\"265.3\" r=\"3\"/><circle cx=\"154.5\" cy=\"222.5\" r=\"3\"/><circle cx=\"78.5\" cy=\"219.8\" r=\"3\"/><circle cx=\"149.8\" cy=\"171.7\" r=\"3\"/><circle cx=\"102.2\" cy=\"131.6\" r=\"3\"/><circle cx=\"92.8\" cy=\"190.4\" r=\"3\"/><circle cx=\"121.2\" cy=\"243.9\" r=\"3\"/><circle cx=\"259.0\" cy=\"270.6\" r=\"3\"/><circle cx=\"64.2\" cy=\"203.8\" r=\"3\"/><circle cx=\"154.5\" cy=\"222.5\" r=\"3\"/><circle cx=\"59.5\" cy=\"206.5\" r=\"3\"/><circle cx=\"135.5\" cy=\"251.9\" r=\"3\"/><circle cx=\"268.5\" cy=\"259.9\" r=\"3\"/><circle cx=\"73.8\" cy=\"217.2\" r=\"3\"/><circle cx=\"221.0\" cy=\"225.2\" r=\"3\"/><circle cx=\"121.2\" cy=\"166.4\" r=\"3\"/><circle cx=\"102.2\" cy=\"230.5\" r=\"3\"/><circle cx=\"173.5\" cy=\"246.6\" r=\"3\"/><circle cx=\"149.8\" cy=\"233.2\" r=\"3\"/><circle cx=\"59.5\" cy=\"136.9\" r=\"3\"/><circle cx=\"50.0\" cy=\"118.2\" r=\"3\"/><circle cx=\"154.5\" cy=\"262.6\" r=\"3\"/><circle cx=\"64.2\" cy=\"174.4\" r=\"3\"/><circle cx=\"301.8\" cy=\"278.7\" r=\"3\"/><circle cx=\"111.8\" cy=\"217.2\" r=\"3\"/><circle cx=\"192.5\" cy=\"235.9\" r=\"3\"/><circle cx=\"202.0\" cy=\"227.9\" r=\"3\"/><circle cx=\"121.2\" cy=\"249.2\" r=\"3\"/><circle cx=\"263.8\" cy=\"265.3\" r=\"3\"/><circle cx=\"73.8\" cy=\"136.9\" r=\"3\"/><circle cx=\"183.0\" cy=\"179.7\" r=\"3\"/><circle cx=\"406.2\" cy=\"268.0\" r=\"3\"/><circle cx=\"69.0\" cy=\"225.2\" r=\"3\"/><circle cx=\"159.2\" cy=\"273.3\" r=\"3\"/><circle cx=\"97.5\" cy=\"268.0\" r=\"3\"/><circle cx=\"97.5\" cy=\"190.4\" r=\"3\"/><circle cx=\"221.0\" cy=\"241.2\" r=\"3\"/><circle cx=\"206.7\" cy=\"238.5\" r=\"3\"/><circle cx=\"54.8\" cy=\"169.0\" r=\"3\"/><circle cx=\"69.0\" cy=\"94.2\" r=\"3\"/><circle cx=\"116.5\" cy=\"254.6\" r=\"3\"/><circle cx=\"159.2\" cy=\"246.6\" r=\"3\"/><circle cx=\"78.5\" cy=\"206.5\" r=\"3\"/><circle cx=\"230.5\" cy=\"249.2\" r=\"3\"/><circle cx=\"439.5\" cy=\"270.6\" r=\"3\"/><circle cx=\"249.5\" cy=\"203.8\" r=\"3\"/><circle cx=\"268.5\" cy=\"227.9\" r=\"3\"/><circle cx=\"368.2\" cy=\"262.6\" r=\"3\"/><circle cx=\"240.0\" cy=\"249.2\" r=\"3\"/><circle cx=\"216.2\" cy=\"251.9\" r=\"3\"/><circle cx=\"97.5\" cy=\"238.5\" r=\"3\"/><circle cx=\"97.5\" cy=\"206.5\" r=\"3\"/><circle cx=\"363.5\" cy=\"262.6\" r=\"3\"/><circle cx=\"64.2\" cy=\"179.7\" r=\"3\"/><circle cx=\"187.8\" cy=\"222.5\" r=\"3\"/><circle cx=\"92.8\" cy=\"259.9\" r=\"3\"/><circle cx=\"168.8\" cy=\"209.1\" r=\"3\"/><circle cx=\"306.5\" cy=\"270.6\" r=\"3\"/><circle cx=\"135.5\" cy=\"233.2\" r=\"3\"/><circle cx=\"173.5\" cy=\"230.5\" r=\"3\"/><circle cx=\"97.5\" cy=\"243.9\" r=\"3\"/><circle cx=\"197.3\" cy=\"233.2\" r=\"3\"/><circle cx=\"88.0\" cy=\"214.5\" r=\"3\"/><circle cx=\"154.5\" cy=\"265.3\" r=\"3\"/><circle cx=\"197.3\" cy=\"281.3\" r=\"3\"/><circle cx=\"135.5\" cy=\"179.7\" r=\"3\"/><circle cx=\"548.8\" cy=\"278.7\" r=\"3\"/><circle cx=\"225.8\" cy=\"238.5\" r=\"3\"/><circle cx=\"130.8\" cy=\"265.3\" r=\"3\"/><circle cx=\"358.8\" cy=\"241.2\" r=\"3\"/><circle cx=\"244.7\" cy=\"273.3\" r=\"3\"/><circle cx=\"225.8\" cy=\"281.3\" r=\"3\"/><circle cx=\"130.8\" cy=\"201.1\" r=\"3\"/><circle cx=\"59.5\" cy=\"198.4\" r=\"3\"/><circle cx=\"268.5\" cy=\"273.3\" r=\"3\"/><circle cx=\"154.5\" cy=\"238.5\" r=\"3\"/><circle cx=\"292.2\" cy=\"254.6\" r=\"3\"/><circle cx=\"468.0\" cy=\"273.3\" r=\"3\"/><circle cx=\"187.8\" cy=\"185.1\" r=\"3\"/><circle cx=\"140.2\" cy=\"265.3\" r=\"3\"/><circle cx=\"102.2\" cy=\"187.7\" r=\"3\"/><circle cx=\"249.5\" cy=\"241.2\" r=\"3\"/><circle cx=\"140.2\" cy=\"187.7\" r=\"3\"/><circle cx=\"187.8\" cy=\"257.3\" r=\"3\"/><circle cx=\"97.5\" cy=\"161.0\" r=\"3\"/><circle cx=\"620.0\" cy=\"276.0\" r=\"3\"/><circle cx=\"140.2\" cy=\"227.9\" r=\"3\"/><circle cx=\"230.5\" cy=\"265.3\" r=\"3\"/><circle cx=\"154.5\" cy=\"233.2\" r=\"3\"/><circle cx=\"154.5\" cy=\"193.1\" r=\"3\"/><circle cx=\"183.0\" cy=\"233.2\" r=\"3\"/><circle cx=\"325.5\" cy=\"278.7\" r=\"3\"/><circle cx=\"197.3\" cy=\"193.1\" r=\"3\"/><circle cx=\"121.2\" cy=\"214.5\" r=\"3\"/><circle cx=\"88.0\" cy=\"155.7\" r=\"3\"/><circle cx=\"126.0\" cy=\"145.0\" r=\"3\"/><circle cx=\"377.8\" cy=\"278.7\" r=\"3\"/><circle cx=\"268.5\" cy=\"257.3\" r=\"3\"/><circle cx=\"111.8\" cy=\"235.9\" r=\"3\"/><circle cx=\"187.8\" cy=\"251.9\" r=\"3\"/><circle cx=\"382.5\" cy=\"259.9\" r=\"3\"/><circle cx=\"88.0\" cy=\"190.4\" r=\"3\"/><circle cx=\"610.5\" cy=\"281.3\" r=\"3\"/><circle cx=\"121.2\" cy=\"225.2\" r=\"3\"/><circle cx=\"97.5\" cy=\"235.9\" r=\"3\"/><circle cx=\"97.5\" cy=\"227.9\" r=\"3\"/><circle cx=\"164.0\" cy=\"235.9\" r=\"3\"/><circle cx=\"292.2\" cy=\"251.9\" r=\"3\"/><circle cx=\"69.0\" cy=\"246.6\" r=\"3\"/><circle cx=\"145.0\" cy=\"243.9\" r=\"3\"/><circle cx=\"116.5\" cy=\"241.2\" r=\"3\"/><circle cx=\"54.8\" cy=\"235.9\" r=\"3\"/><circle cx=\"173.5\" cy=\"233.2\" r=\"3\"/><circle cx=\"116.5\" cy=\"246.6\" r=\"3\"/><circle cx=\"97.5\" cy=\"246.6\" r=\"3\"/><circle cx=\"235.2\" cy=\"268.0\" r=\"3\"/><circle cx=\"116.5\" cy=\"211.8\" r=\"3\"/><circle cx=\"88.0\" cy=\"225.2\" r=\"3\"/><circle cx=\"116.5\" cy=\"230.5\" r=\"3\"/><circle cx=\"126.0\" cy=\"211.8\" r=\"3\"/><circle cx=\"244.7\" cy=\"265.3\" r=\"3\"/><circle cx=\"116.5\" cy=\"190.4\" r=\"3\"/><circle cx=\"278.0\" cy=\"241.2\" r=\"3\"/><circle cx=\"164.0\" cy=\"249.2\" r=\"3\"/><circle cx=\"92.8\" cy=\"185.1\" r=\"3\"/><circle cx=\"221.0\" cy=\"233.2\" r=\"3\"/><circle cx=\"206.7\" cy=\"209.1\" r=\"3\"/><circle cx=\"159.2\" cy=\"206.5\" r=\"3\"/><circle cx=\"78.5\" cy=\"206.5\" r=\"3\"/><circle cx=\"83.2\" cy=\"222.5\" r=\"3\"/><circle cx=\"173.5\" cy=\"201.1\" r=\"3\"/><circle cx=\"130.8\" cy=\"198.4\" r=\"3\"/><circle cx=\"102.2\" cy=\"198.4\" r=\"3\"/><circle cx=\"249.5\" cy=\"187.7\" r=\"3\"/><circle cx=\"354.0\" cy=\"265.3\" r=\"3\"/><circle cx=\"59.5\" cy=\"201.1\" r=\"3\"/><circle cx=\"154.5\" cy=\"217.2\" r=\"3\"/><circle cx=\"135.5\" cy=\"235.9\" r=\"3\"/><circle cx=\"221.0\" cy=\"233.2\" r=\"3\"/><circle cx=\"197.3\" cy=\"233.2\" r=\"3\"/><circle cx=\"130.8\" cy=\"233.2\" r=\"3\"/><circle cx=\"59.5\" cy=\"214.5\" r=\"3\"/><circle cx=\"54.8\" cy=\"225.2\" r=\"3\"/><circle cx=\"601.0\" cy=\"270.6\" r=\"3\"/><circle cx=\"135.5\" cy=\"233.2\" r=\"3\"/><circle cx=\"78.5\" cy=\"276.0\" r=\"3\"/><circle cx=\"183.0\" cy=\"270.6\" r=\"3\"/><circle cx=\"306.5\" cy=\"265.3\" r=\"3\"/><circle cx=\"620.0\" cy=\"278.7\" r=\"3\"/><circle cx=\"187.8\" cy=\"262.6\" r=\"3\"/><circle cx=\"73.8\" cy=\"233.2\" r=\"3\"/><circle cx=\"78.5\" cy=\"195.8\" r=\"3\"/><circle cx=\"173.5\" cy=\"251.9\" r=\"3\"/><circle cx=\"154.5\" cy=\"262.6\" r=\"3\"/><circle cx=\"78.5\" cy=\"193.1\" r=\"3\"/><circle cx=\"102.2\" cy=\"206.5\" r=\"3\"/><circle cx=\"83.2\" cy=\"150.3\" r=\"3\"/><circle cx=\"140.2\" cy=\"171.7\" r=\"3\"/><circle cx=\"130.8\" cy=\"243.9\" r=\"3\"/><circle cx=\"69.0\" cy=\"174.4\" r=\"3\"/><circle cx=\"216.2\" cy=\"268.0\" r=\"3\"/><circle cx=\"64.2\" cy=\"112.9\" r=\"3\"/><circle cx=\"183.0\" cy=\"241.2\" r=\"3\"/><circle cx=\"88.0\" cy=\"163.7\" r=\"3\"/><circle cx=\"164.0\" cy=\"230.5\" r=\"3\"/><circle cx=\"54.8\" cy=\"217.2\" r=\"3\"/><circle cx=\"97.5\" cy=\"262.6\" r=\"3\"/><circle cx=\"69.0\" cy=\"193.1\" r=\"3\"/><circle cx=\"202.0\" cy=\"249.2\" r=\"3\"/><circle cx=\"54.8\" cy=\"241.2\" r=\"3\"/><circle cx=\"135.5\" cy=\"219.8\" r=\"3\"/><circle cx=\"254.2\" cy=\"265.3\" r=\"3\"/><circle cx=\"325.5\" cy=\"270.6\" r=\"3\"/><circle cx=\"92.8\" cy=\"225.2\" r=\"3\"/><circle cx=\"130.8\" cy=\"268.0\" r=\"3\"/><circle cx=\"401.5\" cy=\"270.6\" r=\"3\"/><circle cx=\"363.5\" cy=\"284.0\" r=\"3\"/><circle cx=\"368.2\" cy=\"265.3\" r=\"3\"/><circle cx=\"145.0\" cy=\"195.8\" r=\"3\"/><circle cx=\"145.0\" cy=\"251.9\" r=\"3\"/><circle cx=\"121.2\" cy=\"145.0\" r=\"3\"/><circle cx=\"259.0\" cy=\"259.9\" r=\"3\"/><circle cx=\"69.0\" cy=\"72.8\" r=\"3\"/><circle cx=\"54.8\" cy=\"273.3\" r=\"3\"/><circle cx=\"73.8\" cy=\"246.6\" r=\"3\"/><circle cx=\"59.5\" cy=\"241.2\" r=\"3\"/><circle cx=\"339.8\" cy=\"278.7\" r=\"3\"/><circle cx=\"192.5\" cy=\"153.0\" r=\"3\"/><circle cx=\"154.5\" cy=\"227.9\" r=\"3\"/><circle cx=\"73.8\" cy=\"235.9\" r=\"3\"/><circle cx=\"97.5\" cy=\"147.6\" r=\"3\"/><circle cx=\"121.2\" cy=\"209.1\" r=\"3\"/><circle cx=\"88.0\" cy=\"190.4\" r=\"3\"/><circle cx=\"230.5\" cy=\"273.3\" r=\"3\"/><circle cx=\"145.0\" cy=\"270.6\" r=\"3\"/><circle cx=\"140.2\" cy=\"190.4\" r=\"3\"/><circle cx=\"263.8\" cy=\"273.3\" r=\"3\"/><circle cx=\"159.2\" cy=\"251.9\" r=\"3\"/><circle cx=\"64.2\" cy=\"185.1\" r=\"3\"/><circle cx=\"64.2\" cy=\"265.3\" r=\"3\"/><circle cx=\"121.2\" cy=\"246.6\" r=\"3\"/><circle cx=\"235.2\" cy=\"238.5\" r=\"3\"/><circle cx=\"116.5\" cy=\"211.8\" r=\"3\"/><circle cx=\"130.8\" cy=\"174.4\" r=\"3\"/><circle cx=\"88.0\" cy=\"235.9\" r=\"3\"/><circle cx=\"202.0\" cy=\"254.6\" r=\"3\"/><circle cx=\"192.5\" cy=\"225.2\" r=\"3\"/><circle cx=\"159.2\" cy=\"241.2\" r=\"3\"/><circle cx=\"316.0\" cy=\"270.6\" r=\"3\"/><circle cx=\"116.5\" cy=\"179.7\" r=\"3\"/><circle cx=\"78.5\" cy=\"233.2\" r=\"3\"/><circle cx=\"126.0\" cy=\"166.4\" r=\"3\"/><circle cx=\"135.5\" cy=\"227.9\" r=\"3\"/><circle cx=\"102.2\" cy=\"219.8\" r=\"3\"/><circle cx=\"159.2\" cy=\"243.9\" r=\"3\"/><circle cx=\"126.0\" cy=\"235.9\" r=\"3\"/><circle cx=\"306.5\" cy=\"241.2\" r=\"3\"/><circle cx=\"582.0\" cy=\"278.7\" r=\"3\"/><circle cx=\"183.0\" cy=\"233.2\" r=\"3\"/><circle cx=\"130.8\" cy=\"227.9\" r=\"3\"/><circle cx=\"316.0\" cy=\"251.9\" r=\"3\"/><circle cx=\"111.8\" cy=\"262.6\" r=\"3\"/><circle cx=\"54.8\" cy=\"120.9\" r=\"3\"/><circle cx=\"111.8\" cy=\"257.3\" r=\"3\"/><circle cx=\"183.0\" cy=\"241.2\" r=\"3\"/><circle cx=\"273.2\" cy=\"262.6\" r=\"3\"/><circle cx=\"83.2\" cy=\"179.7\" r=\"3\"/><circle cx=\"382.5\" cy=\"230.5\" r=\"3\"/><circle cx=\"121.2\" cy=\"270.6\" r=\"3\"/><circle cx=\"107.0\" cy=\"131.6\" r=\"3\"/><circle cx=\"173.5\" cy=\"257.3\" r=\"3\"/><circle cx=\"202.0\" cy=\"227.9\" r=\"3\"/><circle cx=\"149.8\" cy=\"254.6\" r=\"3\"/><circle cx=\"102.2\" cy=\"179.7\" r=\"3\"/><circle cx=\"140.2\" cy=\"214.5\" r=\"3\"/><circle cx=\"92.8\" cy=\"203.8\" r=\"3\"/><circle cx=\"135.5\" cy=\"187.7\" r=\"3\"/><circle cx=\"135.5\" cy=\"249.2\" r=\"3\"/><circle cx=\"159.2\" cy=\"201.1\" r=\"3\"/><circle cx=\"387.2\" cy=\"276.0\" r=\"3\"/><circle cx=\"92.8\" cy=\"203.8\" r=\"3\"/><circle cx=\"287.5\" cy=\"268.0\" r=\"3\"/><circle cx=\"116.5\" cy=\"259.9\" r=\"3\"/><circle cx=\"287.5\" cy=\"273.3\" r=\"3\"/><circle cx=\"54.8\" cy=\"206.5\" r=\"3\"/><circle cx=\"69.0\" cy=\"83.5\" r=\"3\"/><circle cx=\"107.0\" cy=\"179.7\" r=\"3\"/><circle cx=\"130.8\" cy=\"241.2\" r=\"3\"/><circle cx=\"92.8\" cy=\"209.1\" r=\"3\"/><circle cx=\"111.8\" cy=\"235.9\" r=\"3\"/><circle cx=\"140.2\" cy=\"222.5\" r=\"3\"/><circle cx=\"183.0\" cy=\"209.1\" r=\"3\"/><circle cx=\"368.2\" cy=\"268.0\" r=\"3\"/><circle cx=\"92.8\" cy=\"190.4\" r=\"3\"/><circle cx=\"64.2\" cy=\"134.3\" r=\"3\"/><circle cx=\"83.2\" cy=\"179.7\" r=\"3\"/><circle cx=\"515.5\" cy=\"284.0\" r=\"3\"/><circle cx=\"168.8\" cy=\"254.6\" r=\"3\"/><circle cx=\"235.2\" cy=\"270.6\" r=\"3\"/><circle cx=\"73.8\" cy=\"40.7\" r=\"3\"/><circle cx=\"102.2\" cy=\"177.1\" r=\"3\"/><circle cx=\"126.0\" cy=\"227.9\" r=\"3\"/><circle cx=\"183.0\" cy=\"262.6\" r=\"3\"/><circle cx=\"178.2\" cy=\"268.0\" r=\"3\"/><circle cx=\"192.5\" cy=\"268.0\" r=\"3\"/><circle cx=\"168.8\" cy=\"203.8\" r=\"3\"/><circle cx=\"59.5\" cy=\"241.2\" r=\"3\"/><circle cx=\"83.2\" cy=\"214.5\" r=\"3\"/><circle cx=\"78.5\" cy=\"166.4\" r=\"3\"/><circle cx=\"187.8\" cy=\"278.7\" r=\"3\"/><circle cx=\"358.8\" cy=\"262.6\" r=\"3\"/><circle cx=\"154.5\" cy=\"230.5\" r=\"3\"/><circle cx=\"111.8\" cy=\"246.6\" r=\"3\"/><circle cx=\"202.0\" cy=\"254.6\" r=\"3\"/><circle cx=\"187.8\" cy=\"222.5\" r=\"3\"/><circle cx=\"292.2\" cy=\"268.0\" r=\"3\"/><circle cx=\"54.8\" cy=\"238.5\" r=\"3\"/><circle cx=\"78.5\" cy=\"222.5\" r=\"3\"/><circle cx=\"88.0\" cy=\"198.4\" r=\"3\"/><circle cx=\"145.0\" cy=\"222.5\" r=\"3\"/><circle cx=\"78.5\" cy=\"190.4\" r=\"3\"/><circle cx=\"73.8\" cy=\"193.1\" r=\"3\"/><circle cx=\"135.5\" cy=\"185.1\" r=\"3\"/><circle cx=\"97.5\" cy=\"179.7\" r=\"3\"/><circle cx=\"202.0\" cy=\"254.6\" r=\"3\"/><circle cx=\"206.7\" cy=\"254.6\" r=\"3\"/><circle cx=\"73.8\" cy=\"75.5\" r=\"3\"/><circle cx=\"235.2\" cy=\"225.2\" r=\"3\"/><circle cx=\"102.2\" cy=\"270.6\" r=\"3\"/><circle cx=\"116.5\" cy=\"96.8\" r=\"3\"/><circle cx=\"83.2\" cy=\"206.5\" r=\"3\"/><circle cx=\"149.8\" cy=\"246.6\" r=\"3\"/><circle cx=\"83.2\" cy=\"233.2\" r=\"3\"/><circle cx=\"254.2\" cy=\"233.2\" r=\"3\"/><circle cx=\"88.0\" cy=\"233.2\" r=\"3\"/><circle cx=\"149.8\" cy=\"259.9\" r=\"3\"/><circle cx=\"73.8\" cy=\"193.1\" r=\"3\"/><circle cx=\"145.0\" cy=\"198.4\" r=\"3\"/><circle cx=\"206.7\" cy=\"259.9\" r=\"3\"/><circle cx=\"173.5\" cy=\"235.9\" r=\"3\"/><circle cx=\"140.2\" cy=\"217.2\" r=\"3\"/><circle cx=\"97.5\" cy=\"161.0\" r=\"3\"/><circle cx=\"202.0\" cy=\"262.6\" r=\"3\"/><circle cx=\"83.2\" cy=\"241.2\" r=\"3\"/><circle cx=\"121.2\" cy=\"190.4\" r=\"3\"/><circle cx=\"92.8\" cy=\"179.7\" r=\"3\"/><circle cx=\"192.5\" cy=\"203.8\" r=\"3\"/><circle cx=\"211.5\" cy=\"265.3\" r=\"3\"/><circle cx=\"244.7\" cy=\"246.6\" r=\"3\"/><circle cx=\"268.5\" cy=\"251.9\" r=\"3\"/><circle cx=\"126.0\" cy=\"190.4\" r=\"3\"/><circle cx=\"316.0\" cy=\"262.6\" r=\"3\"/><circle cx=\"59.5\" cy=\"214.5\" r=\"3\"/><circle cx=\"211.5\" cy=\"230.5\" r=\"3\"/><circle cx=\"406.2\" cy=\"281.3\" r=\"3\"/><circle cx=\"387.2\" cy=\"281.3\" r=\"3\"/><circle cx=\"159.2\" cy=\"238.5\" r=\"3\"/><circle cx=\"273.2\" cy=\"278.7\" r=\"3\"/><circle cx=\"225.8\" cy=\"230.5\" r=\"3\"/><circle cx=\"202.0\" cy=\"246.6\" r=\"3\"/><circle cx=\"59.5\" cy=\"62.1\" r=\"3\"/><circle cx=\"126.0\" cy=\"222.5\" r=\"3\"/><circle cx=\"168.8\" cy=\"265.3\" r=\"3\"/><circle cx=\"83.2\" cy=\"225.2\" r=\"3\"/><circle cx=\"78.5\" cy=\"262.6\" r=\"3\"/><circle cx=\"211.5\" cy=\"270.6\" r=\"3\"/><circle cx=\"301.8\" cy=\"265.3\" r=\"3\"/><circle cx=\"126.0\" cy=\"206.5\" r=\"3\"/><circle cx=\"192.5\" cy=\"185.1\" r=\"3\"/><circle cx=\"64.2\" cy=\"201.1\" r=\"3\"/><circle cx=\"544.0\" cy=\"276.0\" r=\"3\"/><circle cx=\"221.0\" cy=\"243.9\" r=\"3\"/><circle cx=\"73.8\" cy=\"169.0\" r=\"3\"/><circle cx=\"116.5\" cy=\"174.4\" r=\"3\"/><circle cx=\"221.0\" cy=\"246.6\" r=\"3\"/><circle cx=\"126.0\" cy=\"254.6\" r=\"3\"/><circle cx=\"377.8\" cy=\"281.3\" r=\"3\"/><circle cx=\"339.8\" cy=\"270.6\" r=\"3\"/><circle cx=\"121.2\" cy=\"217.2\" r=\"3\"/><circle cx=\"387.2\" cy=\"270.6\" r=\"3\"/><circle cx=\"59.5\" cy=\"268.0\" r=\"3\"/><circle cx=\"135.5\" cy=\"222.5\" r=\"3\"/><circle cx=\"92.8\" cy=\"147.6\" r=\"3\"/><circle cx=\"145.0\" cy=\"201.1\" r=\"3\"/><circle cx=\"111.8\" cy=\"177.1\" r=\"3\"/><circle cx=\"230.5\" cy=\"270.6\" r=\"3\"/><circle cx=\"620.0\" cy=\"278.7\" r=\"3\"/><circle cx=\"54.8\" cy=\"128.9\" r=\"3\"/><circle cx=\"111.8\" cy=\"195.8\" r=\"3\"/><circle cx=\"254.2\" cy=\"259.9\" r=\"3\"/><circle cx=\"178.2\" cy=\"246.6\" r=\"3\"/><circle cx=\"149.8\" cy=\"219.8\" r=\"3\"/><circle cx=\"78.5\" cy=\"128.9\" r=\"3\"/><circle cx=\"225.8\" cy=\"238.5\" r=\"3\"/><circle cx=\"121.2\" cy=\"171.7\" r=\"3\"/><circle cx=\"88.0\" cy=\"230.5\" r=\"3\"/><circle cx=\"102.2\" cy=\"217.2\" r=\"3\"/><circle cx=\"88.0\" cy=\"139.6\" r=\"3\"/><circle cx=\"130.8\" cy=\"203.8\" r=\"3\"/><circle cx=\"187.8\" cy=\"230.5\" r=\"3\"/><circle cx=\"135.5\" cy=\"259.9\" r=\"3\"/><circle cx=\"78.5\" cy=\"147.6\" r=\"3\"/><circle cx=\"73.8\" cy=\"161.0\" r=\"3\"/><circle cx=\"140.2\" cy=\"190.4\" r=\"3\"/><circle cx=\"358.8\" cy=\"281.3\" r=\"3\"/><circle cx=\"135.5\" cy=\"174.4\" r=\"3\"/><circle cx=\"240.0\" cy=\"273.3\" r=\"3\"/><circle cx=\"173.5\" cy=\"233.2\" r=\"3\"/><circle cx=\"259.0\" cy=\"265.3\" r=\"3\"/><circle cx=\"78.5\" cy=\"217.2\" r=\"3\"/><circle cx=\"83.2\" cy=\"284.0\" r=\"3\"/><circle cx=\"73.8\" cy=\"217.2\" r=\"3\"/><circle cx=\"187.8\" cy=\"219.8\" r=\"3\"/><circle cx=\"107.0\" cy=\"193.1\" r=\"3\"/><circle cx=\"244.7\" cy=\"235.9\" r=\"3\"/><circle cx=\"83.2\" cy=\"163.7\" r=\"3\"/><circle cx=\"240.0\" cy=\"246.6\" r=\"3\"/><circle cx=\"135.5\" cy=\"257.3\" r=\"3\"/><circle cx=\"111.8\" cy=\"187.7\" r=\"3\"/><circle cx=\"78.5\" cy=\"131.6\" r=\"3\"/><circle cx=\"130.8\" cy=\"145.0\" r=\"3\"/><circle cx=\"73.8\" cy=\"225.2\" r=\"3\"/><circle cx=\"197.3\" cy=\"249.2\" r=\"3\"/><circle cx=\"363.5\" cy=\"276.0\" r=\"3\"/><circle cx=\"135.5\" cy=\"233.2\" r=\"3\"/><circle cx=\"311.2\" cy=\"270.6\" r=\"3\"/><circle cx=\"69.0\" cy=\"161.0\" r=\"3\"/></g><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"3\" stroke-linejoin=\"round\" d=\"M50.0 179.2 L59.7 185.1 L69.3 190.6 L79.0 195.8 L88.6 200.8 L98.3 205.4 L108.0 209.8 L117.6 214.0 L127.3 217.9 L136.9 221.6 L146.6 225.1 L156.3 228.4 L165.9 231.5 L175.6 234.4 L185.3 237.2 L194.9 239.8 L204.6 242.3 L214.2 244.6 L223.9 246.8 L233.6 248.9 L243.2 250.9 L252.9 252.7 L262.5 254.5 L272.2 256.1 L281.9 257.7 L291.5 259.2 L301.2 260.6 L310.8 261.9 L320.5 263.1 L330.2 264.3 L339.8 265.4 L349.5 266.4 L359.2 267.4 L368.8 268.3 L378.5 269.2 L388.1 270.0 L397.8 270.8 L407.5 271.6 L417.1 272.3 L426.8 272.9 L436.4 273.5 L446.1 274.1 L455.8 274.7 L465.4 275.2 L475.1 275.7 L484.7 276.2 L494.4 276.6 L504.1 277.0 L513.7 277.4 L523.4 277.8 L533.1 278.1 L542.7 278.4 L552.4 278.8 L562.0 279.0 L571.7 279.3 L581.4 279.6 L591.0 279.8 L600.7 280.1 L610.3 280.3 L620.0 280.5\"/><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"2.6\" stroke-dasharray=\"7 5\" stroke-linejoin=\"round\" d=\"M50.0 158.3 L59.7 163.7 L69.3 169.0 L79.0 177.1 L88.6 182.4 L98.3 187.7 L108.0 190.4 L117.6 195.8 L127.3 201.1 L136.9 203.8 L146.6 209.1 L156.3 211.8 L165.9 217.2 L175.6 219.8 L185.3 222.5 L194.9 225.2 L204.6 227.9 L214.2 230.5 L223.9 233.2 L233.6 235.9 L243.2 238.5 L252.9 241.2 L262.5 243.9 L272.2 243.9 L281.9 246.6 L291.5 249.2 L301.2 249.2 L310.8 251.9 L320.5 254.6 L330.2 254.6 L339.8 257.3 L349.5 257.3 L359.2 259.9 L368.8 259.9 L378.5 259.9 L388.1 262.6 L397.8 262.6 L407.5 265.3 L417.1 265.3 L426.8 265.3 L436.4 265.3 L446.1 268.0 L455.8 268.0 L465.4 268.0 L475.1 270.6 L484.7 270.6 L494.4 270.6 L504.1 270.6 L513.7 270.6 L523.4 273.3 L533.1 273.3 L542.7 273.3 L552.4 273.3 L562.0 273.3 L571.7 273.3 L581.4 276.0 L591.0 276.0 L600.7 276.0 L610.3 276.0 L620.0 276.0\"/><path style=\"fill:none\" stroke=\"#0F766E\" stroke-width=\"3\" stroke-linejoin=\"round\" d=\"M50.0 104.9 L59.7 112.9 L69.3 123.6 L79.0 131.6 L88.6 139.6 L98.3 147.6 L108.0 155.7 L117.6 163.7 L127.3 169.0 L136.9 174.4 L146.6 182.4 L156.3 187.7 L165.9 193.1 L175.6 195.8 L185.3 201.1 L194.9 206.5 L204.6 209.1 L214.2 214.5 L223.9 217.2 L233.6 222.5 L243.2 225.2 L252.9 227.9 L262.5 230.5 L272.2 233.2 L281.9 235.9 L291.5 238.5 L301.2 241.2 L310.8 243.9 L320.5 246.6 L330.2 246.6 L339.8 249.2 L349.5 251.9 L359.2 251.9 L368.8 254.6 L378.5 257.3 L388.1 257.3 L397.8 259.9 L407.5 259.9 L417.1 259.9 L426.8 262.6 L436.4 262.6 L446.1 265.3 L455.8 265.3 L465.4 265.3 L475.1 268.0 L484.7 268.0 L494.4 268.0 L504.1 270.6 L513.7 270.6 L523.4 270.6 L533.1 270.6 L542.7 273.3 L552.4 273.3 L562.0 273.3 L571.7 273.3 L581.4 273.3 L591.0 273.3 L600.7 276.0 L610.3 276.0 L620.0 276.0\"/><text x=\"126.0\" y=\"118.2\" class=\"hand\" text-anchor=\"start\" style=\"fill:#0F766E\">siapkan 90%</text><path d=\"M50 284.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"326\" class=\"hand sm\" text-anchor=\"middle\">tingkat hujan</text><text x=\"20\" y=\"18\" class=\"hand sm\">porsi</text></svg>",
+     "ket": "Biru yang biasanya laku, kuning cadangan Poisson, hijau cadangan binomial negatif."
+    }
+   ],
+   "banding": {
+    "judul": "Kapan memakai yang mana?",
+    "kepala": [
+     "",
+     "Regresi linear",
+     "Poisson",
+     "Binomial negatif"
+    ],
+    "baris": [
+     [
+      "Bentuk tebakan",
+      "Lurus, bisa minus",
+      "Perkalian, selalu di atas nol",
+      "Sama dengan Poisson"
+     ],
+     [
+      "Lebar melesetnya",
+      "Sama di semua cuaca",
+      "Sama dengan rata-rata",
+      "Lebih lebar, diukur alfa"
+     ],
+     [
+      "Kehabisan, target 10%",
+      "tidak dirancang untuk ini",
+      "22%",
+      "7%"
+     ],
+     [
+      "Dipakai kalau",
+      "Hasilnya angka biasa, jauh dari nol",
+      "Hitungan yang ramai sepinya wajar",
+      "Hitungan yang ramai sepinya liar"
+     ]
+    ]
+   },
+   "asumsi": [
+    [
+     "Pola lama masih berlaku.",
+     "Kalau ada warung baru di seberang, catatan lama perlu diganti."
+    ],
+    [
+     "Hujan hanya satu penyebab.",
+     "Hari gajian dan libur bisa ditambahkan ke rumusnya."
+    ],
+    [
+     "Porsi yang laku dibatasi stok.",
+     "Kalau dulu sering kehabisan, permintaan yang sebenarnya lebih tinggi dari catatan."
+    ],
+    [
+     "Target 90% adalah pilihan.",
+     "Kalau bahannya mahal dan cepat basi, targetnya boleh lebih rendah."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur hujannya, pilih cara menebaknya",
+   "lead": "Geser derasnya hujan, target cukup, dan liarnya ramai sepi. Lalu bandingkan tiga cara.",
+   "coba": [
+    [
+     "Hari cerah, bandingkan Poisson dan binomial negatif.",
+     "Siapa yang lebih sering kehabisan?",
+     "<p>Poisson menyiapkan 47 porsi dan kehabisan di 30% hari. Binomial negatif menyiapkan 67 dan kehabisan di 10%.</p>\n<p><b>Artinya:</b> tebakan rata-ratanya sama. Yang berbeda hanya kejujuran soal lebarnya.</p>"
+    ],
+    [
+     "Pilih garis lurus, geser hujan ke 10.",
+     "Berapa yang disiapkan?",
+     "<p>Tebakannya −7,9, jadi nol porsi, dan warung kehabisan di 84% hari.</p>\n<p><b>Artinya:</b> masih ada beberapa pelanggan setia saat hujan deras, tetapi garis lurus tidak bisa membayangkannya.</p>"
+    ],
+    [
+     "Binomial negatif, naikkan target ke 98%.",
+     "Berapa harga aman itu?",
+     "<p>Naik dari 67 menjadi 93 porsi, dan kehabisan tinggal 2%.</p>\n<p><b>Artinya:</b> beberapa persen terakhir adalah yang paling mahal.</p>"
+    ],
+    [
+     "Jadikan ramai sepinya 0.",
+     "Apakah masih perlu binomial negatif?",
+     "<p>Tidak. Ia menyiapkan 47 porsi, sama dengan Poisson, dan kehabisan 10%.</p>\n<p><b>Artinya:</b> metode yang lebih rumit kembali menjadi yang sederhana saat masalahnya memang sederhana.</p>"
+    ]
+   ],
+   "refleksi": "<p>Jadi berapa porsi saat hujan deras? Biasanya laku 4, dan menyiapkan 8 sudah cukup untuk sekitar 90% hari. Bukan minus delapan, dan bukan juga 47.</p>",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"360\" aria-label=\"Sebaran banyak pembeli dan porsi yang disiapkan\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"cr\"><button type=\"button\" class=\"on\" data-v=\"p\">Poisson</button><button type=\"button\" data-v=\"n\">Binomial negatif</button><button type=\"button\" data-v=\"l\">Garis lurus</button></div></div><div class=\"ctrl col\"><label>Hujan besok <output id=\"uO\"></output><input type=\"range\" id=\"u\" min=\"0\" max=\"12\" value=\"0\" step=\"1\"></label><label>Ramai sepi yang tak terduga (alfa) <output id=\"aO\"></output><input type=\"range\" id=\"a\" min=\"0\" max=\"60\" value=\"26\" step=\"1\"></label><label>Target <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"50\" max=\"98\" value=\"90\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Hitungan punya aturan sendiri",
+     "Tidak bisa minus, dan melebar saat ramai."
+    ],
+    [
+     "Poisson menebak dengan perkalian",
+     "Setiap tingkat hujan memotong persentase yang sama."
+    ],
+    [
+     "Periksa lebarnya, bukan hanya rata-ratanya",
+     "Sebaran berlebih membuat cadangan terlalu tipis."
+    ],
+    [
+     "Alfa mengukur yang tidak tercatat",
+     "Gajian, hajatan, dan hari sepi tanpa sebab."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏥 Kunjungan UGD",
+     "Menentukan jumlah perawat setiap malam."
+    ],
+    [
+     "🚗 Kecelakaan",
+     "Banyak kejadian per ruas jalan."
+    ],
+    [
+     "📦 Stok toko",
+     "Permintaan barang yang datang tidak rata."
+    ],
+    [
+     "📞 Pusat panggilan",
+     "Jumlah telepon per jam."
+    ],
+    [
+     "🦟 Kasus DBD",
+     "Jumlah kasus per kecamatan."
+    ],
+    [
+     "⚽ Gol",
+     "Jumlah gol per pertandingan."
+    ]
+   ],
+   "lakukan_judul": "Kalau kamu menyiapkan stok",
+   "lakukan": [
+    "Catat juga hari saat kehabisan, bukan hanya yang laku.",
+    "Pisahkan “biasanya” dari “cukup untuk 9 dari 10 hari”.",
+    "Tentukan mana yang lebih mahal: sisa atau kehabisan.",
+    "Tambahkan tanggal gajian dan libur ke catatanmu."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Hitung <span class=\"hl\">porsi yang harus dimasak</span> dengan Python",
+  "sub": "Tiga metode, satu catatan warung. Setiap metode memperbaiki kekurangan sebelumnya.",
+  "rencana": "Regresi Poissonnya ditulis langsung supaya terlihat cara ia belajar.",
+  "sederhana": "Jaringan restoran juga memasukkan hari, promosi, lokasi, dan acara di sekitar.",
+  "alat": [
+   [
+    "numpy",
+    "data simulasi dan semua hitungannya"
+   ],
+   [
+    "matplotlib",
+    "grafik hasilnya"
+   ]
+  ],
+  "data": "400 hari penjualan simulasi: tingkat hujan dan porsi laku.",
+  "data_singkat": "400 hari simulasi, diuji pada 5.000 hari baru",
+  "ringkas": "Regresi linear, regresi Poisson, periksa ragamnya, binomial negatif, lalu hitung stok 90%.",
+  "alur": [
+   "catatan hujan",
+   "garis lurus",
+   "Poisson",
+   "binomial negatif"
+  ],
+  "asumsi": [
+   [
+    "Hujan diukur dari 0 sampai 12.",
+    "Skala buatan supaya mudah dibaca."
+   ],
+   [
+    "Rata-rata hari cerah 40 porsi.",
+    "Dikalikan 0,74 setiap naik satu tingkat."
+   ],
+   [
+    "Ada keramaian yang tidak tercatat.",
+    "Setiap hari dikalikan angka acak di sekitar 1."
+   ],
+   [
+    "Stok tidak pernah membatasi catatan.",
+    "Semua permintaan dianggap tercatat."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Catatan 400 hari dikelompokkan menurut cuaca.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Di hari cerah lakunya bisa 0 sampai 91.</p>",
+    "keluaran": "cerah        |  99 hari | rata-rata 34.1 porsi | paling sedikit 0, paling banyak 91\ngerimis      | 222 hari | rata-rata 21.6 porsi | paling sedikit 1, paling banyak 70\nhujan deras  |  79 hari | rata-rata  7.9 porsi | paling sedikit 0, paling banyak 36"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p><code>lstsq</code> mencari garis dengan kuadrat selisih terkecil.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Pada hujan 10, ramalannya −7,5 porsi.</p>",
+    "keluaran": "tebakan = 32.1 - 4.0 x hujan\nhujan  0:  32.1 porsi\nhujan  5:  12.3 porsi\nhujan 10:  -7.5 porsi"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Rumusnya diperbaiki berulang (metode Newton) sampai berhenti berubah.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Ramalannya 39,2 lalu 9,5 lalu 2,3. Tidak pernah minus.</p>",
+    "keluaran": "tebakan = exp(3.67 - 0.28 x hujan)\nhujan  0:  39.2 porsi\nhujan  5:   9.5 porsi\nhujan 10:   2.3 porsi"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Ragam ramalan dibanding ragam yang sebenarnya terjadi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Di hari ramai, 34 dibanding 339.</p>",
+    "keluaran": "tebakan porsi | ragam menurut Poisson | ragam sebenarnya\n  0 - 15      |                     9 | 35\n 15 - 30      |                    23 | 139\n 30 - 99      |                    34 | 339"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Alfa dicoba satu per satu, dipilih yang paling mungkin menghasilkan catatan ini.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Alfa 0,26, dan stok hari cerah naik dari 47 menjadi 67.</p>",
+    "keluaran": "alfa = 0.26 | hari cerah: ragam = 39 + 0.26 x 39^2 = 443\nbesok     | tebakan | siapkan (Poisson) | siapkan (binomial negatif)\ncerah     |      39 |                47 |         67\ngerimis   |      17 |                22 |         30\nderas     |       4 |                 7 |          8"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Tiga cara menyiapkan stok diuji di hari yang belum pernah dilihat.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Kehabisan 40%, 22%, dan 7%. Sisanya 4, 8, dan 17 porsi.</p>",
+    "keluaran": "cara menyiapkan   | hari yang kehabisan | sisa per hari\ntebakan rata-rata |                 40% | 4.3 porsi\nPoisson 90%       |                 22% | 8.2 porsi\nbinomial neg. 90% |                  7% | 16.9 porsi"
+   }
+  ],
+  "hasil": "<p>Mendatar hujan, tegak porsi.</p>\n<ul><li><b>Garis putus-putus</b> adalah regresi linear, menembus nol di kanan.</li><li><b>Garis biru</b> rata-rata Poisson, mendekati nol tetapi tidak pernah lewat.</li><li><b>Garis hijau</b> adalah stok yang cukup untuk 90% hari menurut binomial negatif. Titik di atasnya adalah hari kehabisan.</li></ul>",
+  "file": "statville_106_warung.py",
+  "keluaran_penuh": "cerah        |  99 hari | rata-rata 34.1 porsi | paling sedikit 0, paling banyak 91\ngerimis      | 222 hari | rata-rata 21.6 porsi | paling sedikit 1, paling banyak 70\nhujan deras  |  79 hari | rata-rata  7.9 porsi | paling sedikit 0, paling banyak 36\n\ntebakan = 32.1 - 4.0 x hujan\nhujan  0:  32.1 porsi\nhujan  5:  12.3 porsi\nhujan 10:  -7.5 porsi\n\ntebakan = exp(3.67 - 0.28 x hujan)\nhujan  0:  39.2 porsi\nhujan  5:   9.5 porsi\nhujan 10:   2.3 porsi\n\ntebakan porsi | ragam menurut Poisson | ragam sebenarnya\n  0 - 15      |                     9 | 35\n 15 - 30      |                    23 | 139\n 30 - 99      |                    34 | 339\n\nalfa = 0.26 | hari cerah: ragam = 39 + 0.26 x 39^2 = 443\nbesok     | tebakan | siapkan (Poisson) | siapkan (binomial negatif)\ncerah     |      39 |                47 |         67\ngerimis   |      17 |                22 |         30\nderas     |       4 |                 7 |          8\n\ncara menyiapkan   | hari yang kehabisan | sisa per hari\ntebakan rata-rata |                 40% | 4.3 porsi\nPoisson 90%       |                 22% | 8.2 porsi\nbinomial neg. 90% |                  7% | 16.9 porsi",
+  "waktu": "0,8",
+  "grafik": "grafik/grafik_106.png"
+ }
+}

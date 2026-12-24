@@ -22,6 +22,7 @@
 <nav class="top" aria-label="Navigasi">
   <a href="./" class="brand" aria-label="StatVille, beranda"><img src="assets/statville-logo.svg" alt="StatVille" height="34"></a>
   <button type="button" class="menu-topik" data-buka-tema aria-expanded="false" aria-controls="panelTema">Topik <span class="panah" aria-hidden="true">▾</span></button>
+  <a href="metode/" class="menu-metode">Metode</a>
   <a href="#cara" data-nav>Cara belajar</a>
   <a href="#tentang" data-nav>Tentang</a>
 </nav>
@@ -74,6 +75,7 @@
     <button data-f="live">Sudah terbit</button>
   </div>
 
+  <a class="ajak-metode" href="metode/"><span><b>Ingin mulai dari metodenya?</b> Menu Metode menunjukkan bagaimana satu metode dasar menemui masalah, lalu dikembangkan. Misalnya dari rata-rata ke median, atau dari regresi linear ke lasso.</span><span class="ke">Buka menu Metode →</span></a>
   <p class="hasil-saring" id="hasilSaring" aria-live="polite"></p>
   <div class="topics" id="topics"><p class="memuat">Memuat topik…</p></div>
   <p class="small mute">Daftar topik dibaca dari <code>data/topik.json</code>.</p>
@@ -88,6 +90,7 @@
     <div class="card"><span class="tag stat-t">Cara membuatnya</span><h3>Bagian 07</h3><p>Versi sederhananya dibangun dengan Python. Kodenya sudah dijalankan, keluarannya ditampilkan apa adanya.</p>
       <ol><li><b>Implementasi</b> dengan Python</li><li><b>Dataset</b> dan asumsi</li><li><b>Kode</b> langkah demi langkah, dengan keluarannya</li><li><b>Hasil</b> dan interpretasinya</li></ol></div>
   </div>
+  <p class="small mute">Topik di <a href="metode/">menu Metode</a> punya susunan sendiri: metode dasar, masalahnya, lalu metode pengembangannya.</p>
 </div></section>
 
 <footer id="tentang">
@@ -106,6 +109,7 @@
   var pad=function(n){return(n<10?"0":"")+n;};
   var box=document.getElementById('topics');
   fetch('data/topik.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(T){
+    T=T.filter(function(t){return t.menu!=='metode';}); /* topik menu Metode tampil di metode/ */
     box.innerHTML=T.map(function(t){
       var k=t.k.join(' ')+' live';
       var meta='<span class="badge-live">Terbit</span>'+(t.k.indexOf('s')>-1?'<span class="stat-t">Statistika</span>':'')+(t.k.indexOf('ml')>-1?'<span class="ml-t">Machine learning</span>':'')+'<span class="lvl">Tingkat '+t.tingkat+'</span>';

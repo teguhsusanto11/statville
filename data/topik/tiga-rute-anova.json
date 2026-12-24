@@ -1,0 +1,401 @@
+{
+ "template": "metode",
+ "no": 103,
+ "judul": "Tiga rute ke kantor: mana yang sungguh lebih cepat?",
+ "bidang": "Transportasi",
+ "konsep": "Uji t → ANOVA",
+ "title": "Tiga rute ke kantor: mana yang sungguh lebih cepat?",
+ "desc": "Membandingkan tiga rute dengan uji t berulang gampang menipu. Dijelaskan sampai ANOVA dan perbandingan lanjutannya.",
+ "sumber": "Fisher, Statistical Methods for Research Workers (1925), untuk ANOVA. Tukey, Comparing Individual Means in the Analysis of Variance (Biometrics, 1949), untuk perbandingan lanjutannya. Waktu tempuh di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Tiga rute ke kantor. <span class=\"hl\">Mana yang sungguh lebih cepat?</span>",
+   "cerita": "<p>Kamu punya tiga jalan ke kantor: tol, jalan utama, dan lewat gang. Selama tiga minggu kamu mencatat waktunya, lima hari untuk setiap rute.</p>\n<p>Tol 42 menit. Gang 44. Jalan utama 46.</p>\n<p>Tol tampak menang. Tetapi lampu merah dan hujan juga ikut bermain. Beda dua atau empat menit itu karena rutenya, atau karena harinya?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M50 230 L90 196 L130 230 V290 H50 Z\"/><rect x=\"430\" y=\"150\" width=\"86\" height=\"140\"/><path d=\"M448 172 h16 M482 172 h16 M448 200 h16 M482 200 h16 M448 228 h16 M482 228 h16\"/></g><g class=\"ink thin\"><path d=\"M134 240 C220 60 340 60 426 190 M134 256 H426\"/></g><g class=\"acc\"><path d=\"M134 276 C220 390 340 390 426 280\"/></g><text x=\"280\" y=\"86\" class=\"hand\" text-anchor=\"middle\">jalan utama 46</text><text x=\"280\" y=\"244\" class=\"hand\" text-anchor=\"middle\">gang 44</text><text x=\"280\" y=\"336\" class=\"hand acc-t\" text-anchor=\"middle\">tol 42 menit</text>",
+   "hero_alt": "Sketsa: rumah dan kantor yang dihubungkan tiga rute dengan waktu tempuh berbeda",
+   "stats": [
+    [
+     "12%",
+     "peluang tertipu saat tiga rute yang sebenarnya sama diuji berpasang-pasangan.",
+     "Simulasi StatVille"
+    ],
+    [
+     "51%",
+     "peluangnya kalau yang dibandingkan delapan rute.",
+     "Simulasi StatVille"
+    ],
+    [
+     "1925",
+     "tahun terbit buku Fisher yang menyebarkan ANOVA, awalnya untuk percobaan pertanian.",
+     "Statistical Methods for Research Workers"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Membandingkan tiga hal tidak sama dengan tiga kali membandingkan dua hal",
+   "lead": "Semakin sering kamu mencari perbedaan, semakin mungkin kamu menemukan satu yang palsu.",
+   "isi": "<h3>Undian berhadiah di minimarket</h3>\n<p>Satu kupon jarang menang. Kalau kamu menggosok 28 kupon, hampir wajar ada satu yang menang. Kemenangan itu tidak berarti kamu punya bakat.</p>\n<p>Setiap uji statistik juga seperti satu kupon: ada 5% peluang ia berkata “beda” padahal tidak. Membandingkan tiga rute berarti menggosok tiga kupon.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana membandingkan dua rute?",
+     "d2"
+    ],
+    [
+     "Kenapa menguji berkali-kali berbahaya?",
+     "m1"
+    ],
+    [
+     "Bagaimana menguji tiganya sekaligus?",
+     "p1"
+    ],
+    [
+     "Jadi rute mana yang lebih cepat?",
+     "p3"
+    ]
+   ],
+   "peta": {
+    "judul": "Peta pemecahan masalahnya",
+    "lead": "Setiap langkah untuk menyelesaikan masalahnya adalah satu tahap dari metodenya.",
+    "baris": [
+     [
+      "Dasar",
+      "Membandingkan rute dua-dua: tol dengan gang, dan seterusnya",
+      "Uji t untuk setiap pasangan",
+      ""
+     ],
+     [
+      "Masalah",
+      "Makin banyak pasangan, makin sering tertipu",
+      "Kesalahan jenis I menumpuk",
+      "mas"
+     ],
+     [
+      "Pengembangan",
+      "Satu pertanyaan dulu: apakah ada rute yang beda? Baru dicari yang mana",
+      "ANOVA (uji F), lalu perbandingan Tukey",
+      "kem"
+     ]
+    ]
+   }
+  },
+  "dasar": {
+   "nama": "uji t untuk setiap pasangan",
+   "h2": "Bandingkan dua-dua",
+   "lead": "Uji t menilai apakah beda dua rata-rata lebih besar dari goyangan harian yang wajar. Dengan tiga rute, ada tiga pasangan yang harus diuji.",
+   "langkah": [
+    {
+     "judul": "Catat lima hari untuk setiap rute",
+     "label": "Datanya apa?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Rute</th><th>Sen</th><th>Sel</th><th>Rab</th><th>Kam</th><th>Jum</th><th>Rata-rata</th></tr><tr><td>Tol</td><td>40</td><td>42</td><td>44</td><td>41</td><td>43</td><td><b>42</b></td></tr><tr><td>Jalan utama</td><td>45</td><td>47</td><td>44</td><td>46</td><td>48</td><td><b>46</b></td></tr><tr><td>Lewat gang</td><td>43</td><td>45</td><td>42</td><td>44</td><td>46</td><td><b>44</b></td></tr></table></div>\n<p>Satu rute pun tidak pernah persis sama. Tol bisa 40 atau 44 menit, tergantung harinya.</p>",
+     "metode": {
+      "nama": "data berkelompok",
+      "rumus": "\\[ x_{ij}: \\text{hari ke-} j \\text{ di rute ke-} i \\]",
+      "baca": "<p>Ada k = 3 rute, masing-masing n = 5 hari.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 300\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 254.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"259.0\" text-anchor=\"end\">38</text><path d=\"M50 179.3 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"184.3\" text-anchor=\"end\">42</text><path d=\"M50 104.7 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"109.7\" text-anchor=\"end\">46</text><path d=\"M50 30.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"35.0\" text-anchor=\"end\">50</text><text x=\"141.9\" y=\"274\" text-anchor=\"middle\">tol</text><text x=\"325.8\" y=\"274\" text-anchor=\"middle\">jalan utama</text><text x=\"509.7\" y=\"274\" text-anchor=\"middle\">lewat gang</text></g><g style=\"filter:none;fill:#8DA9C4\"><circle cx=\"141.9\" cy=\"216.7\" r=\"6\"/><circle cx=\"141.9\" cy=\"179.3\" r=\"6\"/><circle cx=\"141.9\" cy=\"142.0\" r=\"6\"/><circle cx=\"141.9\" cy=\"198.0\" r=\"6\"/><circle cx=\"141.9\" cy=\"160.7\" r=\"6\"/></g><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"4\" stroke-linejoin=\"round\" d=\"M105.2 179.3 L178.7 179.3\"/><text x=\"187.9\" y=\"184.9\" class=\"hand\" text-anchor=\"start\" style=\"fill:#2563EB\">42</text><g style=\"filter:none;fill:#8DA9C4\"><circle cx=\"325.8\" cy=\"123.3\" r=\"6\"/><circle cx=\"325.8\" cy=\"86.0\" r=\"6\"/><circle cx=\"325.8\" cy=\"142.0\" r=\"6\"/><circle cx=\"325.8\" cy=\"104.7\" r=\"6\"/><circle cx=\"325.8\" cy=\"67.3\" r=\"6\"/></g><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"4\" stroke-linejoin=\"round\" d=\"M289.0 104.7 L362.6 104.7\"/><text x=\"371.8\" y=\"110.3\" class=\"hand\" text-anchor=\"start\" style=\"fill:#2563EB\">46</text><g style=\"filter:none;fill:#8DA9C4\"><circle cx=\"509.7\" cy=\"160.7\" r=\"6\"/><circle cx=\"509.7\" cy=\"123.3\" r=\"6\"/><circle cx=\"509.7\" cy=\"179.3\" r=\"6\"/><circle cx=\"509.7\" cy=\"142.0\" r=\"6\"/><circle cx=\"509.7\" cy=\"104.7\" r=\"6\"/></g><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"4\" stroke-linejoin=\"round\" d=\"M472.9 142.0 L546.5 142.0\"/><text x=\"555.6\" y=\"147.6\" class=\"hand\" text-anchor=\"start\" style=\"fill:#2563EB\">44</text><path d=\"M50 254.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"296\" class=\"hand sm\" text-anchor=\"middle\"></text><text x=\"20\" y=\"18\" class=\"hand sm\">menit</text></svg>",
+     "ket": "Titik adalah hari, garis biru rata-rata rutenya. Ketiga rute saling menumpuk."
+    },
+    {
+     "judul": "Uji setiap pasangan",
+     "label": "Pasangan mana yang beda?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Pasangan</th><th>Selisih</th><th>Nilai t</th><th>Batas ±2,31</th></tr><tr class=\"pilih\"><td>Tol dan jalan utama</td><td>4 menit</td><td>4,0</td><td><b>beda</b></td></tr><tr><td>Tol dan gang</td><td>2 menit</td><td>2,0</td><td>belum tentu</td></tr><tr><td>Jalan utama dan gang</td><td>2 menit</td><td>2,0</td><td>belum tentu</td></tr></table></div>\n<p>Sepertinya selesai: tol lebih cepat dari jalan utama. Tetapi ada yang perlu dicurigai dari caranya.</p>",
+     "metode": {
+      "nama": "uji t dua kelompok",
+      "rumus": "\\[ t = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{s^2 \\left( \\frac{1}{n} + \\frac{1}{n} \\right)}} = \\frac{46 - 42}{\\sqrt{2{,}5 \\left( \\frac15 + \\frac15 \\right)}} = 4{,}0 \\]",
+      "baca": "<p>s² = 2,5 adalah ragam harian setiap rute. Kalau |t| di atas 2,31, peluang kebetulannya di bawah 5%.</p>"
+     }
+    }
+   ]
+  },
+  "masalah": {
+   "h2": "Setiap pasangan menambah peluang tertipu",
+   "lead": "Aturan 5% berlaku untuk satu kali uji. Kamu melakukannya tiga kali.",
+   "langkah": [
+    {
+     "judul": "Kupon yang terus digosok",
+     "label": "Berapa besar peluangnya?",
+     "isi": "<p>Bayangkan semua rute <b>sebenarnya sama cepat</b>. Lalu setiap pasangan tetap diuji. Seberapa sering ada satu pasangan yang tampak beda?</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Banyak rute</th><th>Banyak pasangan</th><th>Tertipu paling tidak sekali</th></tr><tr><td>2</td><td>1</td><td>5%</td></tr><tr><td>3</td><td>3</td><td>12%</td></tr><tr><td>5</td><td>10</td><td>29%</td></tr><tr><td>8</td><td>28</td><td><b>51%</b></td></tr></table></div>\n<p>Dengan delapan rute, kamu lebih sering menemukan “rute tercepat” palsu daripada tidak.</p>",
+     "metode": {
+      "nama": "kesalahan jenis I yang menumpuk",
+      "rumus": "\\[ \\text{banyak pasangan} = \\frac{k(k-1)}{2}, \\quad P(\\text{tertipu}) \\le 1 - (1 - 0{,}05)^{m} \\]",
+      "baca": "<p>m adalah banyak pasangan. Untuk 3 pasangan batas atasnya 14%, dan hasil simulasinya 12% karena pasangan-pasangan itu memakai data yang sama.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 216\" class=\"sk\" role=\"img\"><text x=\"176\" y=\"36\" class=\"hand\" text-anchor=\"end\">2 rute</text><rect x=\"190\" y=\"14\" width=\"28.4\" height=\"30\" rx=\"5\" fill=\"#2563EB\" fill-opacity=\".4\" stroke=\"#2563EB\" stroke-width=\"1.8\"/><text x=\"228.4\" y=\"36\" class=\"hand\">5%</text><text x=\"176\" y=\"84\" class=\"hand\" text-anchor=\"end\">3 rute</text><rect x=\"190\" y=\"62\" width=\"68.2\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".4\" stroke=\"#F59E0B\" stroke-width=\"1.8\"/><text x=\"268.2\" y=\"84\" class=\"hand\">12%</text><text x=\"176\" y=\"132\" class=\"hand\" text-anchor=\"end\">5 rute</text><rect x=\"190\" y=\"110\" width=\"164.9\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".4\" stroke=\"#F59E0B\" stroke-width=\"1.8\"/><text x=\"364.9\" y=\"132\" class=\"hand\">29%</text><text x=\"176\" y=\"180\" class=\"hand\" text-anchor=\"end\">8 rute</text><rect x=\"190\" y=\"158\" width=\"290.0\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".4\" stroke=\"#F59E0B\" stroke-width=\"1.8\"/><text x=\"490.0\" y=\"180\" class=\"hand\">51%</text></svg>",
+     "ket": "Peluang menemukan perbedaan yang sebenarnya tidak ada."
+    }
+   ],
+   "perlu": "<p>Yang dibutuhkan adalah cara yang:</p>\n<ul><li><b>Bertanya sekali saja</b>, untuk semua rute sekaligus.</li><li><b>Menahan peluang tertipu tetap 5%</b>, berapa pun banyak rutenya.</li></ul>"
+  },
+  "pengembangan": {
+   "nama": "ANOVA (analisis ragam)",
+   "h2": "Satu pertanyaan untuk tiga rute sekaligus",
+   "lead": "ANOVA membandingkan dua macam perbedaan: beda antarkelompok dan beda di dalam kelompok. Untuk rutemu, itu beda antarrute dan beda antarhari di rute yang sama.",
+   "langkah": [
+    {
+     "judul": "Ukur beda antarrute",
+     "label": "Seberapa jauh rute-rute terpisah?",
+     "isi": "<p>Rata-rata semua perjalanan 44 menit. Tol 2 menit di bawahnya, jalan utama 2 menit di atasnya, gang tepat di 44. Kuadratkan, kalikan lima hari: 5 × (4 + 4 + 0) = <b>40</b>.</p>",
+     "metode": {
+      "nama": "jumlah kuadrat antarkelompok",
+      "rumus": "\\[ JK_{\\text{antar}} = \\sum_{i} n (\\bar{x}_i - \\bar{x})^2 = 5 \\left[ (-2)^2 + 2^2 + 0^2 \\right] = 40 \\]",
+      "baca": "<p>x̄ᵢ rata-rata satu rute, x̄ rata-rata semuanya. JK singkatan dari jumlah kuadrat.</p>"
+     }
+    },
+    {
+     "judul": "Ukur beda antarhari",
+     "label": "Seberapa besar goyangan harian?",
+     "isi": "<p>Di tol, waktunya 40, 42, 44, 41, 43 dengan rata-rata 42. Selisihnya −2, 0, 2, −1, 1, dan kuadratnya berjumlah 10. Dua rute lain juga 10. Totalnya <b>30</b>. Goyangan ini tidak ada hubungannya dengan memilih rute.</p>\n<p>Lalu bagi keduanya supaya adil, dan bandingkan.</p>",
+     "metode": {
+      "nama": "statistik F",
+      "rumus": "\\[ F = \\frac{JK_{\\text{antar}} / (k - 1)}{JK_{\\text{dalam}} / (N - k)} = \\frac{40 / 2}{30 / 12} = \\frac{20}{2{,}5} = 8 \\]",
+      "baca": "<p>k = 3 rute, N = 15 hari. Kalau semua rute sama, F biasanya di sekitar 1.</p>"
+     }
+    },
+    {
+     "judul": "Apakah F = 8 itu wajar?",
+     "label": "Bisakah kebetulan?",
+     "isi": "<p>Kocok label rutenya. Tempelkan “tol”, “gang”, dan “jalan utama” secara acak pada 15 catatan itu, lalu hitung F lagi. Ulangi 20.000 kali.</p>\n<p>F sebesar 8 hanya muncul 0,7%. Jadi ada rute yang memang berbeda.</p>\n<p>Rute yang mana? Baru sekarang ditanyakan, dengan batas yang sudah disesuaikan untuk tiga pasangan, yaitu <b>2,7 menit</b>. Tol dan jalan utama berbeda 4 menit, jadi lolos. Dua pasangan lain berbeda 2 menit, belum cukup bukti.</p>",
+     "metode": {
+      "nama": "nilai p dan perbandingan Tukey",
+      "rumus": "\\[ HSD = q \\sqrt{\\frac{JK_{\\text{dalam}} / (N-k)}{n}} = 3{,}77 \\sqrt{\\frac{2{,}5}{5}} = 2{,}7 \\text{ menit} \\]",
+      "baca": "<p>q = 3,77 diambil dari sebaran jarak terbesar antara tiga rata-rata. Pasangan yang bedanya di atas HSD dinyatakan berbeda.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 270\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><text x=\"50.0\" y=\"244\" text-anchor=\"middle\">0</text><text x=\"164.0\" y=\"244\" text-anchor=\"middle\">2</text><text x=\"278.0\" y=\"244\" text-anchor=\"middle\">4</text><text x=\"392.0\" y=\"244\" text-anchor=\"middle\">6</text><text x=\"506.0\" y=\"244\" text-anchor=\"middle\">8</text><text x=\"620.0\" y=\"244\" text-anchor=\"end\">10</text></g><g style=\"filter:none;fill:#C3CEDB\"><rect x=\"50.9\" y=\"108.0\" width=\"12.5\" height=\"116.0\"/><rect x=\"65.1\" y=\"50.8\" width=\"12.5\" height=\"173.2\"/><rect x=\"79.4\" y=\"159.3\" width=\"12.5\" height=\"64.7\"/><rect x=\"93.6\" y=\"183.9\" width=\"12.5\" height=\"40.1\"/><rect x=\"107.9\" y=\"158.9\" width=\"12.5\" height=\"65.1\"/><rect x=\"122.1\" y=\"194.7\" width=\"12.5\" height=\"29.3\"/><rect x=\"136.4\" y=\"167.5\" width=\"12.5\" height=\"56.5\"/><rect x=\"150.6\" y=\"206.7\" width=\"12.5\" height=\"17.3\"/><rect x=\"164.9\" y=\"224.0\" width=\"12.5\" height=\"0.0\"/><rect x=\"179.1\" y=\"194.1\" width=\"12.5\" height=\"29.9\"/><rect x=\"193.4\" y=\"210.8\" width=\"12.5\" height=\"13.2\"/><rect x=\"207.6\" y=\"212.7\" width=\"12.5\" height=\"11.3\"/><rect x=\"221.9\" y=\"215.7\" width=\"12.5\" height=\"8.3\"/><rect x=\"236.1\" y=\"213.1\" width=\"12.5\" height=\"10.9\"/><rect x=\"250.4\" y=\"217.5\" width=\"12.5\" height=\"6.5\"/><rect x=\"264.6\" y=\"224.0\" width=\"12.5\" height=\"0.0\"/><rect x=\"278.9\" y=\"224.0\" width=\"12.5\" height=\"0.0\"/><rect x=\"293.1\" y=\"218.6\" width=\"12.5\" height=\"5.4\"/><rect x=\"307.4\" y=\"215.6\" width=\"12.5\" height=\"8.4\"/><rect x=\"321.6\" y=\"219.4\" width=\"12.5\" height=\"4.6\"/><rect x=\"335.9\" y=\"222.5\" width=\"12.5\" height=\"1.5\"/><rect x=\"350.1\" y=\"224.0\" width=\"12.5\" height=\"0.0\"/><rect x=\"364.4\" y=\"220.3\" width=\"12.5\" height=\"3.7\"/><rect x=\"378.6\" y=\"224.0\" width=\"12.5\" height=\"0.0\"/><rect x=\"392.9\" y=\"224.0\" width=\"12.5\" height=\"0.0\"/><rect x=\"407.1\" y=\"221.5\" width=\"12.5\" height=\"2.5\"/><rect x=\"421.4\" y=\"221.7\" width=\"12.5\" height=\"2.3\"/><rect x=\"435.6\" y=\"222.1\" width=\"12.5\" height=\"1.9\"/><rect x=\"449.9\" y=\"224.0\" width=\"12.5\" height=\"0.0\"/><rect x=\"464.1\" y=\"223.0\" width=\"12.5\" height=\"1.0\"/><rect x=\"478.4\" y=\"224.0\" width=\"12.5\" height=\"0.0\"/><rect x=\"492.6\" y=\"224.0\" width=\"12.5\" height=\"0.0\"/><rect x=\"506.9\" y=\"223.3\" width=\"12.5\" height=\"0.7\"/><rect x=\"521.1\" y=\"224.0\" width=\"12.5\" height=\"0.0\"/><rect x=\"535.4\" y=\"223.1\" width=\"12.5\" height=\"0.9\"/><rect x=\"549.6\" y=\"224.0\" width=\"12.5\" height=\"0.0\"/><rect x=\"563.9\" y=\"224.0\" width=\"12.5\" height=\"0.0\"/><rect x=\"578.1\" y=\"224.0\" width=\"12.5\" height=\"0.0\"/><rect x=\"592.4\" y=\"223.7\" width=\"12.5\" height=\"0.3\"/><rect x=\"606.6\" y=\"223.4\" width=\"12.5\" height=\"0.6\"/></g><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"3.4\" stroke-linejoin=\"round\" d=\"M506.0 224.0 L506.0 85.4\"/><text x=\"494.6\" y=\"78.5\" class=\"hand\" text-anchor=\"middle\" style=\"fill:#2563EB\">F dari catatanmu = 8</text><path d=\"M50 224.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"266\" class=\"hand sm\" text-anchor=\"middle\">nilai F saat label rute dikocok</text><text x=\"20\" y=\"18\" class=\"hand sm\"></text></svg>",
+     "ket": "Hampir semua kocokan menghasilkan F kecil. Catatanmu ada di ujung kanan."
+    },
+    {
+     "judul": "Uji kejujurannya",
+     "label": "Masih sering tertipu?",
+     "isi": "<p>Buat lagi rute-rute yang sebenarnya sama cepat.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Banyak rute</th><th>Uji t berulang</th><th>ANOVA</th></tr><tr><td>3</td><td>12%</td><td><b>5%</b></td></tr><tr><td>5</td><td>29%</td><td><b>5%</b></td></tr><tr><td>8</td><td>52%</td><td><b>5%</b></td></tr></table></div>\n<p>ANOVA tetap 5% karena hanya bertanya sekali.</p>",
+     "metode": {
+      "nama": "tingkat kesalahan keseluruhan",
+      "rumus": "",
+      "baca": "<p>Yang dijaga adalah peluang salah untuk seluruh kumpulan perbandingan, bukan per pasangan.</p>"
+     }
+    }
+   ],
+   "banding": {
+    "judul": "Kapan memakai yang mana?",
+    "kepala": [
+     "",
+     "Uji t berulang",
+     "ANOVA lalu Tukey"
+    ],
+    "baris": [
+     [
+      "Pertanyaannya",
+      "Apakah A beda dari B? Diulang untuk semua pasangan",
+      "Apakah ada yang beda? Kalau ada, yang mana?"
+     ],
+     [
+      "Peluang tertipu, 8 rute",
+      "52%",
+      "5%"
+     ],
+     [
+      "Kesimpulan di sini",
+      "Tol beda dari jalan utama, kebetulan sama",
+      "Tol beda dari jalan utama, dengan batas yang adil"
+     ],
+     [
+      "Dipakai kalau",
+      "Memang hanya ada dua kelompok",
+      "Tiga kelompok atau lebih"
+     ]
+    ]
+   },
+   "asumsi": [
+    [
+     "Goyangan tiap kelompok mirip.",
+     "Kalau gang jauh lebih tidak menentu dari tol, pakai versi Welch."
+    ],
+    [
+     "Harinya tidak saling memengaruhi.",
+     "Banjir yang berlangsung seminggu membuat hari-harinya tidak lagi terpisah."
+    ],
+    [
+     "Rutenya dicoba bergantian.",
+     "Kalau tol hanya dicoba saat libur sekolah, yang diuji bukan rutenya."
+    ],
+    [
+     "Belum cukup bukti tidak berarti sama.",
+     "Beda 2 menit mungkin nyata, hanya butuh lebih banyak hari."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Atur rutenya, baca F-nya",
+   "lead": "Geser rata-rata tiap rute, goyangan hariannya, dan banyak hari yang dicatat.",
+   "coba": [
+    [
+     "Pakai pengaturan awal.",
+     "Cukup kuat buktinya?",
+     "<p>F sekitar 5,4 dan p sekitar 2%. Ada rute yang berbeda.</p>\n<p><b>Artinya:</b> kalau semua rute sama, catatan seperti ini hanya muncul sekitar 2 dari 100 kali.</p>"
+    ],
+    [
+     "Tekan “ulangi” beberapa kali.",
+     "Apakah F-nya tetap?",
+     "<p>Naik turun, misalnya 5,3 lalu 12,1.</p>\n<p><b>Artinya:</b> satu kali percobaan memang bisa beruntung atau sial. Rutenya tidak berubah, harinya yang berubah.</p>"
+    ],
+    [
+     "Naikkan goyangan harian menjadi 12 menit.",
+     "Masih terlihat bedanya?",
+     "<p>Biasanya tidak. Pada salah satu percobaan F-nya 3,2 dan p 7,8%.</p>\n<p><b>Artinya:</b> beda 4 menit tenggelam kalau perjalananmu tidak menentu.</p>"
+    ],
+    [
+     "Samakan semua rute di 44 menit dan goyangan 5, lalu lihat 1.000 ulangan.",
+     "Seberapa sering uji t tertipu?",
+     "<p>Sekitar 11,5% untuk uji t berulang.</p>\n<p><b>Artinya:</b> inilah harga dari tiga kali bertanya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Jadi mana yang sungguh lebih cepat? Dari catatan ini, tol lebih cepat dari jalan utama. Untuk gang, belum ada cukup bukti ia lebih lambat dari tol. Kalau tolnya berbayar, dua menit itu mungkin tidak sepadan.</p>",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"385\" aria-label=\"Waktu tempuh tiga rute dan rata-ratanya\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Rata-rata tol <output id=\"aO\"></output><input type=\"range\" id=\"a\" min=\"35\" max=\"55\" value=\"42\" step=\"1\"></label><label>Rata-rata jalan utama <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"35\" max=\"55\" value=\"46\" step=\"1\"></label><label>Rata-rata gang <output id=\"gO\"></output><input type=\"range\" id=\"g\" min=\"35\" max=\"55\" value=\"44\" step=\"1\"></label><label>Naik turun harian <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"1\" max=\"12\" value=\"2\" step=\"1\"></label><label>Dicoba tiap rute <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"3\" max=\"30\" value=\"5\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Ulangi percobaannya</button></div></div></div>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Bertanya berkali-kali itu ada harganya",
+     "Peluang tertipu bertambah di setiap pasangan."
+    ],
+    [
+     "ANOVA bertanya sekali",
+     "Apakah ada yang berbeda di antara semuanya?"
+    ],
+    [
+     "F membandingkan dua jarak",
+     "Jarak antarkelompok dan jarak di dalam kelompok."
+    ],
+    [
+     "Setelah ada, baru cari yang mana",
+     "Dengan batas yang disesuaikan, misalnya Tukey."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🌾 Pupuk",
+     "Membandingkan panen dari empat jenis pupuk."
+    ],
+    [
+     "🍜 Resep",
+     "Tiga takaran bumbu yang dinilai pelanggan."
+    ],
+    [
+     "🏫 Cara mengajar",
+     "Nilai murid pada beberapa metode belajar."
+    ],
+    [
+     "📱 Tampilan aplikasi",
+     "Lima warna tombol yang diuji sekaligus."
+    ],
+    [
+     "🏭 Mesin pabrik",
+     "Apakah ada mesin yang hasilnya menyimpang?"
+    ],
+    [
+     "💊 Dosis obat",
+     "Efek beberapa dosis dibanding plasebo."
+    ]
+   ],
+   "lakukan_judul": "Saat membandingkan banyak pilihan",
+   "lakukan": [
+    "Putuskan pertanyaannya sebelum melihat data.",
+    "Coba setiap pilihan secara bergantian, jangan berurutan.",
+    "Curigai temuan “paling” dari puluhan perbandingan.",
+    "Tanyakan berapa kali perbandingannya dilakukan."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Bandingkan <span class=\"hl\">tiga rute sekaligus</span> dengan Python",
+  "sub": "Uji t berulang dulu, hitung seberapa sering ia tertipu, lalu ganti dengan ANOVA.",
+  "rencana": "Lima belas catatan perjalanan cukup untuk dihitung dengan tangan.",
+  "sederhana": "Aplikasi peta memakai jutaan perjalanan dan memperhitungkan jam, hari, dan cuaca.",
+  "alat": [
+   [
+    "numpy",
+    "data simulasi dan semua hitungannya"
+   ],
+   [
+    "matplotlib",
+    "grafik hasilnya"
+   ]
+  ],
+  "data": "Lima hari untuk tiga rute, lalu puluhan ribu catatan tiruan.",
+  "data_singkat": "15 perjalanan contoh dan 20.000 simulasi",
+  "ringkas": "Uji t per pasangan, hitung salahnya, ANOVA dengan kocokan, perbandingan Tukey, lalu uji kejujurannya.",
+  "alur": [
+   "catatan rute",
+   "uji t berulang",
+   "ANOVA",
+   "Tukey"
+  ],
+  "asumsi": [
+   [
+    "Goyangan harian sama di semua rute.",
+    "Supaya satu ukuran cukup untuk semuanya."
+   ],
+   [
+    "Setiap rute dicatat lima hari.",
+    "Sengaja sedikit, supaya realistis."
+   ],
+   [
+    "Hari-harinya tidak saling memengaruhi.",
+    "Tidak ada macet yang berlanjut."
+   ],
+   [
+    "Batas buktinya 5%.",
+    "Untuk semua uji."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Tiga daftar waktu tempuh.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tol tercepat, tetapi hanya berselisih beberapa menit.</p>",
+    "keluaran": "tol          [40 42 44 41 43] rata-rata 42 menit\njalan utama  [45 47 44 46 48] rata-rata 46 menit\nlewat gang   [43 45 42 44 46] rata-rata 44 menit"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Uji t dijalankan untuk ketiga pasangan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Satu pasangan melewati batas 2,31.</p>",
+    "keluaran": "pasangan                  |  selisih |    t  | batas 2,31\ntol - jalan utama         |   -4 mnt | -4.00 | beda\ntol - lewat gang          |   -2 mnt | -2.00 | belum tentu\njalan utama - lewat gang  |   +2 mnt |  2.00 | belum tentu"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Rute yang sebenarnya sama diuji 20.000 kali.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dengan 8 rute, 51% percobaan menghasilkan perbedaan palsu.</p>",
+    "keluaran": "rute | pasangan | ada yang tampak beda padahal semua sama\n   2 |        1 | 5%\n   3 |        3 | 12%\n   5 |       10 | 29%\n   8 |       28 | 51%"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>F dihitung, lalu label rute dikocok untuk melihat apa yang terjadi kalau rute tidak berpengaruh.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Hasil kocokan 0,7% hampir sama dengan rumusnya, 0,6%.</p>",
+    "keluaran": "rata-rata semua 44 | antar rute 40 | di dalam rute 30\nF = (40 / 2) / (30 / 12) = 8.0\nlabel rute dikocok 20.000 kali: F sebesar itu muncul 0.7% | rumus F: 0.6%"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Batas Tukey dicari dari jarak terbesar antara tiga rata-rata acak.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Hanya tol dan jalan utama yang bedanya melewati 2,7 menit.</p>",
+    "keluaran": "batas beda yang adil untuk tiga pasangan (Tukey): 2.7 menit\ntol - jalan utama         | 4 menit | beda\ntol - lewat gang          | 2 menit | belum cukup bukti\njalan utama - lewat gang  | 2 menit | belum cukup bukti"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Keduanya diuji lagi pada rute yang sama cepat.</p>",
+    "baca": "<p><b>Cara membacanya.</b> ANOVA tetap 5%, uji t berulang mencapai 52%.</p>",
+    "keluaran": "rute | uji t berulang | ANOVA\n   3 |            12% | 5%\n   5 |            29% | 5%\n   8 |            52% | 5%"
+   }
+  ],
+  "hasil": "<p>Mendatar nilai F, tegak banyak kocokan.</p>\n<ul><li><b>Batang abu</b> adalah F kalau label rutenya asal tempel.</li><li><b>Garis biru</b> adalah F dari catatan yang sebenarnya.</li><li><b>Semakin ke kanan garisnya</b>, semakin sulit disebut kebetulan.</li></ul>",
+  "file": "statville_103_rute.py",
+  "keluaran_penuh": "tol          [40 42 44 41 43] rata-rata 42 menit\njalan utama  [45 47 44 46 48] rata-rata 46 menit\nlewat gang   [43 45 42 44 46] rata-rata 44 menit\n\npasangan                  |  selisih |    t  | batas 2,31\ntol - jalan utama         |   -4 mnt | -4.00 | beda\ntol - lewat gang          |   -2 mnt | -2.00 | belum tentu\njalan utama - lewat gang  |   +2 mnt |  2.00 | belum tentu\n\nrute | pasangan | ada yang tampak beda padahal semua sama\n   2 |        1 | 5%\n   3 |        3 | 12%\n   5 |       10 | 29%\n   8 |       28 | 51%\n\nrata-rata semua 44 | antar rute 40 | di dalam rute 30\nF = (40 / 2) / (30 / 12) = 8.0\nlabel rute dikocok 20.000 kali: F sebesar itu muncul 0.7% | rumus F: 0.6%\n\nbatas beda yang adil untuk tiga pasangan (Tukey): 2.7 menit\ntol - jalan utama         | 4 menit | beda\ntol - lewat gang          | 2 menit | belum cukup bukti\njalan utama - lewat gang  | 2 menit | belum cukup bukti\n\nrute | uji t berulang | ANOVA\n   3 |            12% | 5%\n   5 |            29% | 5%\n   8 |            52% | 5%",
+  "waktu": "1,3",
+  "grafik": "grafik/grafik_103.png"
+ }
+}

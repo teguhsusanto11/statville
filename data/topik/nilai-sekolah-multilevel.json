@@ -1,0 +1,416 @@
+{
+ "template": "metode",
+ "no": 107,
+ "judul": "Nilainya tinggi karena muridnya atau sekolahnya?",
+ "bidang": "Pendidikan",
+ "konsep": "Regresi → model multilevel",
+ "title": "Nilainya tinggi karena muridnya atau sekolahnya?",
+ "desc": "Sekolah kecil mudah jadi juara dan mudah jadi juru kunci. Dijelaskan dari regresi biasa sampai model multilevel.",
+ "sumber": "Howard Wainer, The Most Dangerous Equation (American Scientist, 2007), data sekolah di Pennsylvania. Efron & Morris, Stein's Paradox in Statistics (Scientific American, 1977). Murid dan sekolah di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Sekolah terbaik se-kota. <span class=\"hl\">Muridnya cuma tiga.</span>",
+   "cerita": "<p>Dinas pendidikan mengumumkan peringkat sekolah. Nomor satu ternyata sekolah kecil di pinggir kota. Orang tua mulai bertanya soal pendaftaran.</p>\n<p>Tetapi lihat ujung satunya. Peringkat terbawah juga sekolah kecil, dan urutan kedua dari bawah juga.</p>\n<p>Apa sekolah kecil itu bagus sekali dan buruk sekali sekaligus? Atau nilainya tinggi karena kebetulan muridnya yang pintar?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M40 300 V200 L120 150 L200 200 V300 Z M106 300 V250 H134 V300\"/></g><g class=\"acc\"><path d=\"M120 150 V100 L160 114 L120 128\"/></g><g class=\"ink thin\"><path d=\"M280 300 V130 L400 70 L520 130 V300 Z M380 300 V240 H420 V300\"/></g><g class=\"ink thin\"><circle cx=\"310\" cy=\"160\" r=\"9\"/><circle cx=\"310\" cy=\"195\" r=\"9\"/><circle cx=\"340\" cy=\"160\" r=\"9\"/><circle cx=\"340\" cy=\"195\" r=\"9\"/><circle cx=\"370\" cy=\"160\" r=\"9\"/><circle cx=\"370\" cy=\"195\" r=\"9\"/><circle cx=\"430\" cy=\"160\" r=\"9\"/><circle cx=\"430\" cy=\"195\" r=\"9\"/><circle cx=\"460\" cy=\"160\" r=\"9\"/><circle cx=\"460\" cy=\"195\" r=\"9\"/><circle cx=\"490\" cy=\"160\" r=\"9\"/><circle cx=\"490\" cy=\"195\" r=\"9\"/><circle cx=\"70\" cy=\"225\" r=\"9\"/><circle cx=\"120\" cy=\"215\" r=\"9\"/><circle cx=\"170\" cy=\"225\" r=\"9\"/></g><text x=\"120\" y=\"340\" class=\"hand acc-t\" text-anchor=\"middle\">3 murid, +10,9</text><text x=\"400\" y=\"340\" class=\"hand\" text-anchor=\"middle\">30 murid, +8,5</text>",
+   "hero_alt": "Sketsa: sekolah kecil berisi tiga murid memegang bendera juara di samping sekolah besar",
+   "stats": [
+    [
+     "6 dari 50",
+     "sekolah terbaik di Pennsylvania ternyata termasuk 3% sekolah terkecil. Wajarnya hanya satu atau dua.",
+     "Wainer, 2007"
+    ],
+    [
+     "9 dari 50",
+     "sekolah terbawahnya juga termasuk 50 yang terkecil.",
+     "Wainer, 2007"
+    ],
+    [
+     "27%",
+     "beda nilai di simulasi ini berasal dari sekolahnya, sisanya dari muridnya.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Dua sumber perbedaan tercampur dalam satu angka",
+   "lead": "Nilai rata-rata sekolah berisi mutu sekolahnya dan keberuntungan siapa yang kebetulan bersekolah di sana.",
+   "isi": "<h3>Bintang di aplikasi makanan</h3>\n<p>Warung A berbintang 5,0 dari tiga ulasan. Warung B berbintang 4,7 dari seribu ulasan. Kebanyakan orang lebih percaya B, tanpa menghitung apa pun.</p>\n<p>Kamu sudah melakukan statistika di kepala: tiga ulasan mudah kebetulan bagus. Sekolah kecil adalah warung dengan tiga ulasan.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana menebak nilai dari jam belajar?",
+     "d2"
+    ],
+    [
+     "Kenapa sekolah kecil ada di dua ujung?",
+     "m1"
+    ],
+    [
+     "Berapa bagian sekolahnya?",
+     "p1"
+    ],
+    [
+     "Seberapa besar tiap sekolah dipercaya?",
+     "p2"
+    ]
+   ],
+   "peta": {
+    "judul": "Peta pemecahan masalahnya",
+    "lead": "Setiap langkah untuk menyelesaikan masalahnya adalah satu tahap dari metodenya.",
+    "baris": [
+     [
+      "Dasar",
+      "Menebak nilai murid dari jam belajarnya",
+      "Regresi linear untuk semua murid",
+      ""
+     ],
+     [
+      "Masalah",
+      "Murid satu sekolah mirip, dan sekolah kecil mudah kebetulan",
+      "Data bertingkat: amatan tidak saling bebas",
+      "mas"
+     ],
+     [
+      "Pengembangan",
+      "Memisahkan ragam murid dan sekolah, lalu menarik sekolah kecil ke tengah",
+      "Model multilevel: intersep acak dan penyusutan",
+      "kem"
+     ]
+    ]
+   }
+  },
+  "dasar": {
+   "nama": "satu regresi linear",
+   "h2": "Perlakukan semua murid sama",
+   "lead": "Regresi linear menebak nilai dari jam belajar dengan satu garis untuk semua murid, tanpa melihat mereka bersekolah di mana.",
+   "langkah": [
+    {
+     "judul": "Kumpulkan nilai murid",
+     "label": "Datanya apa?",
+     "isi": "<p>Ada 525 murid dari 30 sekolah. Sekolah terkecil hanya mengirim 3 murid, yang terbesar 60. Dari setiap murid dicatat jam belajar, nilai, dan sekolahnya.</p>",
+     "metode": {
+      "nama": "data bertingkat",
+      "rumus": "\\[ y_{ij}: \\text{nilai murid } i \\text{ di sekolah } j \\]",
+      "baca": "<p>Murid ada di dalam sekolah. Dua tingkat inilah yang nanti dipisahkan.</p>"
+     }
+    },
+    {
+     "judul": "Tarik satu garis",
+     "label": "Belajar sejam menambah berapa?",
+     "isi": "<p>Garisnya mengatakan: mulai dari 54,5, dan setiap jam belajar menambah 2,12 angka. Murid yang belajar 5 jam ditebak mendapat 54,5 + 10,6 = <b>65,1</b>.</p>\n<p>Selisih antara nilai sebenarnya dan tebakan itu disebut sisa. Kalau garisnya sudah menjelaskan semuanya, sisa itu mestinya acak.</p>",
+     "metode": {
+      "nama": "regresi linear",
+      "rumus": "\\[ \\hat{y} = 54{,}5 + 2{,}12 \\times \\text{jam}, \\qquad e = y - \\hat{y} \\]",
+      "baca": "<p>e adalah sisa: bagian yang tidak dijelaskan jam belajar.</p>"
+     }
+    }
+   ]
+  },
+  "masalah": {
+   "h2": "Sisanya tidak acak: murid satu sekolah bergerak bersama",
+   "lead": "Kalau sisanya dirata-ratakan per sekolah, muncul pola, dan pola itu mudah disalahartikan.",
+   "langkah": [
+    {
+     "judul": "Buat peringkat dari sisanya",
+     "label": "Siapa di atas, siapa di bawah?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Sekolah</th><th>Banyak murid</th><th>Rata-rata sisa</th></tr><tr><td>11</td><td><b>3</b></td><td>+10,9</td></tr><tr><td>8</td><td>30</td><td>+8,5</td></tr><tr><td>4</td><td><b>5</b></td><td>+7,5</td></tr><tr><td>30</td><td>60</td><td>−9,0</td></tr><tr><td>2</td><td><b>4</b></td><td>−11,7</td></tr><tr><td>1</td><td><b>3</b></td><td>−13,9</td></tr></table></div>\n<p>Sekolah berisi 3 sampai 5 murid memenuhi kedua ujung. Sekolah 8 dan 30 juga jauh dari nol, tetapi angkanya berasal dari puluhan murid.</p>",
+     "metode": {
+      "nama": "rata-rata kelompok kecil",
+      "rumus": "\\[ \\text{goyangan rata-rata} = \\frac{\\sigma}{\\sqrt{n}}: \\quad \\frac{9{,}2}{\\sqrt{3}} = 5{,}3 \\quad \\text{dan} \\quad \\frac{9{,}2}{\\sqrt{60}} = 1{,}2 \\]",
+      "baca": "<p>σ = 9,2 adalah sebaran nilai antarmurid. Dengan 3 murid, rata-ratanya bergoyang empat kali lebih lebar daripada dengan 60.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 330\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 275.5 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"280.5\" text-anchor=\"end\">-15</text><path d=\"M50 233.2 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"238.2\" text-anchor=\"end\">-10</text><path d=\"M50 190.9 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"195.9\" text-anchor=\"end\">-5</text><path d=\"M50 148.5 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"153.5\" text-anchor=\"end\">0</text><path d=\"M50 106.2 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"111.2\" text-anchor=\"end\">5</text><path d=\"M50 63.9 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"68.9\" text-anchor=\"end\">10</text><text x=\"50.0\" y=\"304\" text-anchor=\"middle\">0</text><text x=\"141.9\" y=\"304\" text-anchor=\"middle\">10</text><text x=\"233.9\" y=\"304\" text-anchor=\"middle\">20</text><text x=\"325.8\" y=\"304\" text-anchor=\"middle\">30</text><text x=\"417.7\" y=\"304\" text-anchor=\"middle\">40</text><text x=\"509.7\" y=\"304\" text-anchor=\"middle\">50</text><text x=\"601.6\" y=\"304\" text-anchor=\"middle\">60</text></g><g style=\"filter:none;fill:#F59E0B\"><circle cx=\"77.6\" cy=\"266.5\" r=\"6\"/><circle cx=\"86.8\" cy=\"247.4\" r=\"6\"/><circle cx=\"86.8\" cy=\"106.8\" r=\"6\"/><circle cx=\"96.0\" cy=\"85.1\" r=\"6\"/><circle cx=\"105.2\" cy=\"188.9\" r=\"6\"/><circle cx=\"123.5\" cy=\"93.3\" r=\"6\"/><circle cx=\"187.9\" cy=\"183.8\" r=\"6\"/><circle cx=\"325.8\" cy=\"76.3\" r=\"6\"/><circle cx=\"417.7\" cy=\"162.3\" r=\"6\"/><circle cx=\"601.6\" cy=\"190.5\" r=\"6\"/><circle cx=\"77.6\" cy=\"56.2\" r=\"6\"/><circle cx=\"86.8\" cy=\"100.3\" r=\"6\"/><circle cx=\"86.8\" cy=\"201.4\" r=\"6\"/><circle cx=\"96.0\" cy=\"186.6\" r=\"6\"/><circle cx=\"105.2\" cy=\"217.1\" r=\"6\"/><circle cx=\"123.5\" cy=\"102.6\" r=\"6\"/><circle cx=\"187.9\" cy=\"107.4\" r=\"6\"/><circle cx=\"325.8\" cy=\"199.5\" r=\"6\"/><circle cx=\"417.7\" cy=\"103.4\" r=\"6\"/><circle cx=\"601.6\" cy=\"118.0\" r=\"6\"/><circle cx=\"77.6\" cy=\"193.3\" r=\"6\"/><circle cx=\"86.8\" cy=\"101.7\" r=\"6\"/><circle cx=\"86.8\" cy=\"172.1\" r=\"6\"/><circle cx=\"96.0\" cy=\"112.9\" r=\"6\"/><circle cx=\"105.2\" cy=\"133.1\" r=\"6\"/><circle cx=\"123.5\" cy=\"150.4\" r=\"6\"/><circle cx=\"187.9\" cy=\"127.2\" r=\"6\"/><circle cx=\"325.8\" cy=\"91.7\" r=\"6\"/><circle cx=\"417.7\" cy=\"121.1\" r=\"6\"/><circle cx=\"601.6\" cy=\"225.0\" r=\"6\"/></g><path d=\"M50 148.5 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"326\" class=\"hand sm\" text-anchor=\"middle\">banyak murid</text><text x=\"20\" y=\"18\" class=\"hand sm\">sisa</text></svg>",
+     "ket": "Setiap titik satu sekolah. Di kiri titiknya menyebar, di kanan lebih rapat."
+    },
+    {
+     "judul": "Dua jalan yang sama-sama buntu",
+     "label": "Lalu dipakai atau dibuang?",
+     "isi": "<p>Kalau sekolahnya <b>diabaikan</b>, kita membuang petunjuk yang nyata. Sekolah 8 memang bagus.</p>\n<p>Kalau rata-rata sekolah <b>dipercaya penuh</b>, kita memberi piala kepada tiga murid yang kebetulan hebat.</p>",
+     "metode": {
+      "nama": "bebas satu sama lain",
+      "rumus": "",
+      "baca": "<p>Regresi biasa menganggap setiap murid berdiri sendiri. Murid satu sekolah berbagi guru dan lingkungan, jadi anggapan itu tidak terpenuhi.</p>"
+     }
+    }
+   ],
+   "perlu": "<p>Yang dibutuhkan adalah cara yang:</p>\n<ul><li><b>Mengukur dua sumber perbedaan</b> secara terpisah: murid dan sekolah.</li><li><b>Percaya sesuai banyaknya bukti</b>: sekolah besar hampir penuh, sekolah kecil setengah saja.</li></ul>"
+  },
+  "pengembangan": {
+   "nama": "model multilevel",
+   "h2": "Beri kepercayaan sesuai banyaknya murid",
+   "lead": "Model multilevel membagi perbedaan nilai ke tingkat murid dan tingkat sekolah. Setiap sekolah punya pengaruhnya sendiri, tetapi pengaruh itu ditarik ke rata-rata kalau buktinya sedikit.",
+   "langkah": [
+    {
+     "judul": "Pisahkan dua sumber perbedaan",
+     "label": "Berapa bagian sekolahnya?",
+     "isi": "<p>Lihat dulu beda murid <b>di dalam</b> sekolah yang sama: ragamnya 85,2. Lalu lihat beda <b>antarsekolah</b>, setelah dikurangi goyangan karena muridnya sedikit: 31,5.</p>\n<p>Jadi dari seluruh perbedaan nilai, bagian sekolah adalah 31,5 dari 116,7, atau <b>27%</b>. Sisanya, hampir tiga perempat, ada pada muridnya.</p>",
+     "metode": {
+      "nama": "korelasi intrakelas",
+      "rumus": "\\[ y_{ij} = b_0 + b_1 x_{ij} + u_j + e_{ij}, \\qquad \\rho = \\frac{\\tau^2}{\\tau^2 + \\sigma^2} = \\frac{31{,}5}{31{,}5 + 85{,}2} = 0{,}27 \\]",
+      "baca": "<p>uⱼ pengaruh sekolah dengan ragam τ² (“tau kuadrat”), eᵢⱼ bagian muridnya dengan ragam σ².</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 120\" class=\"sk\" role=\"img\"><text x=\"221\" y=\"36\" class=\"hand\" text-anchor=\"end\">dari muridnya</text><rect x=\"235\" y=\"14\" width=\"245.0\" height=\"30\" rx=\"5\" fill=\"#8DA9C4\" fill-opacity=\".4\" stroke=\"#8DA9C4\" stroke-width=\"1.8\"/><text x=\"490.0\" y=\"36\" class=\"hand\">73%</text><text x=\"221\" y=\"84\" class=\"hand\" text-anchor=\"end\">dari sekolahnya</text><rect x=\"235\" y=\"62\" width=\"90.6\" height=\"30\" rx=\"5\" fill=\"#2563EB\" fill-opacity=\".4\" stroke=\"#2563EB\" stroke-width=\"1.8\"/><text x=\"335.6\" y=\"84\" class=\"hand\">27%</text></svg>",
+     "ket": "Pembagian perbedaan nilai setelah jam belajarnya diperhitungkan."
+    },
+    {
+     "judul": "Tentukan seberapa dipercaya",
+     "label": "Berapa bobot tiap sekolah?",
+     "isi": "<p>Pakai angka mudah dulu. Rata-rata semua sekolah 70, ragam murid 100, ragam sekolah 25.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th></th><th>Sekolah A</th><th>Sekolah B</th></tr><tr><td>Banyak murid</td><td>4</td><td>36</td></tr><tr><td>Rata-rata nilainya</td><td>85</td><td>80</td></tr><tr><td>Bobot</td><td>4 / (4 + 4) = 0,50</td><td>36 / (36 + 4) = 0,90</td></tr><tr class=\"pilih\"><td>Taksiran</td><td>70 + 0,50 × 15 = <b>77,5</b></td><td>70 + 0,90 × 10 = <b>79,0</b></td></tr></table></div>\n<p>A lebih tinggi di atas kertas, tetapi B lebih mungkin sekolah yang benar-benar lebih baik. Angka 4 di penyebut berasal dari 100 dibagi 25.</p>",
+     "metode": {
+      "nama": "penyusutan (shrinkage)",
+      "rumus": "\\[ \\hat{u}_j = \\underbrace{\\frac{n_j}{n_j + \\sigma^2 / \\tau^2}}_{\\text{bobot}} (\\bar{y}_j - \\bar{y}) \\]",
+      "baca": "<p>Semakin banyak murid, bobotnya semakin dekat ke 1. Tanpa murid sama sekali, bobotnya 0 dan sekolah itu ditebak setara rata-rata.</p>"
+     }
+    },
+    {
+     "judul": "Terapkan pada 30 sekolah",
+     "label": "Bagaimana peringkatnya sekarang?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Sekolah</th><th>Murid</th><th>Mentah</th><th>Setelah ditarik</th><th>Pengaruh sebenarnya</th></tr><tr><td>11</td><td>3</td><td>+10,9</td><td>+5,7</td><td>+8,5</td></tr><tr class=\"pilih\"><td>8</td><td>30</td><td>+8,5</td><td><b>+7,8</b></td><td>+7,9</td></tr><tr><td>30</td><td>60</td><td>−9,0</td><td>−8,6</td><td>−7,5</td></tr><tr><td>2</td><td>4</td><td>−11,7</td><td>−7,0</td><td>−9,4</td></tr><tr><td>1</td><td>3</td><td>−13,9</td><td>−7,3</td><td><b>+1,9</b></td></tr></table></div>\n<p>Juaranya sekarang sekolah 8. Lihat juga sekolah 1: yang dicap terburuk ternyata sedikit di atas rata-rata. Tiga muridnya hanya sedang kurang beruntung. Penarikan memperkecil kesalahan itu, tetapi tidak menghapusnya.</p>\n<p>Tidak semua sekolah kecil menjadi lebih tepat. Sekolah 11 dan 2 justru sedikit lebih meleset. Untungnya baru terlihat kalau semua sekolah dihitung bersama.</p>",
+     "metode": {
+      "nama": "intersep acak",
+      "rumus": "",
+      "baca": "<p>Setiap sekolah punya titik awal garis sendiri, tetapi semua titik awal itu dianggap berasal dari satu sebaran yang sama.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 330\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 275.5 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"280.5\" text-anchor=\"end\">-15</text><path d=\"M50 233.2 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"238.2\" text-anchor=\"end\">-10</text><path d=\"M50 190.9 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"195.9\" text-anchor=\"end\">-5</text><path d=\"M50 148.5 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"153.5\" text-anchor=\"end\">0</text><path d=\"M50 106.2 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"111.2\" text-anchor=\"end\">5</text><path d=\"M50 63.9 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"68.9\" text-anchor=\"end\">10</text><text x=\"50.0\" y=\"304\" text-anchor=\"middle\">0</text><text x=\"141.9\" y=\"304\" text-anchor=\"middle\">10</text><text x=\"233.9\" y=\"304\" text-anchor=\"middle\">20</text><text x=\"325.8\" y=\"304\" text-anchor=\"middle\">30</text><text x=\"417.7\" y=\"304\" text-anchor=\"middle\">40</text><text x=\"509.7\" y=\"304\" text-anchor=\"middle\">50</text><text x=\"601.6\" y=\"304\" text-anchor=\"middle\">60</text></g><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M77.6 266.5 L77.6 210.6\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M86.8 247.4 L86.8 207.5\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M86.8 106.8 L86.8 123.6\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M96.0 85.1 L96.0 107.4\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M105.2 188.9 L105.2 176.4\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M123.5 93.3 L123.5 107.2\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M187.9 183.8 L187.9 178.4\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M325.8 76.3 L325.8 82.3\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M417.7 162.3 L417.7 161.4\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M601.6 190.5 L601.6 188.7\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M77.6 56.2 L77.6 100.0\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M86.8 100.3 L86.8 119.8\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M86.8 201.4 L86.8 180.1\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M96.0 186.6 L96.0 173.2\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M105.2 217.1 L105.2 195.8\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M123.5 102.6 L123.5 114.2\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M187.9 107.4 L187.9 113.7\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M325.8 199.5 L325.8 195.3\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M417.7 103.4 L417.7 106.3\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M601.6 118.0 L601.6 119.4\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M77.6 193.3 L77.6 172.1\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M86.8 101.7 L86.8 120.6\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M86.8 172.1 L86.8 162.6\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M96.0 112.9 L96.0 125.4\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M105.2 133.1 L105.2 137.9\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M123.5 150.4 L123.5 149.9\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M187.9 127.2 L187.9 130.5\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M325.8 91.7 L325.8 96.4\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M417.7 121.1 L417.7 122.8\"/><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M601.6 225.0 L601.6 221.7\"/><g style=\"filter:none;fill:#F59E0B\"><circle cx=\"77.6\" cy=\"266.5\" r=\"5\"/><circle cx=\"86.8\" cy=\"247.4\" r=\"5\"/><circle cx=\"86.8\" cy=\"106.8\" r=\"5\"/><circle cx=\"96.0\" cy=\"85.1\" r=\"5\"/><circle cx=\"105.2\" cy=\"188.9\" r=\"5\"/><circle cx=\"123.5\" cy=\"93.3\" r=\"5\"/><circle cx=\"187.9\" cy=\"183.8\" r=\"5\"/><circle cx=\"325.8\" cy=\"76.3\" r=\"5\"/><circle cx=\"417.7\" cy=\"162.3\" r=\"5\"/><circle cx=\"601.6\" cy=\"190.5\" r=\"5\"/><circle cx=\"77.6\" cy=\"56.2\" r=\"5\"/><circle cx=\"86.8\" cy=\"100.3\" r=\"5\"/><circle cx=\"86.8\" cy=\"201.4\" r=\"5\"/><circle cx=\"96.0\" cy=\"186.6\" r=\"5\"/><circle cx=\"105.2\" cy=\"217.1\" r=\"5\"/><circle cx=\"123.5\" cy=\"102.6\" r=\"5\"/><circle cx=\"187.9\" cy=\"107.4\" r=\"5\"/><circle cx=\"325.8\" cy=\"199.5\" r=\"5\"/><circle cx=\"417.7\" cy=\"103.4\" r=\"5\"/><circle cx=\"601.6\" cy=\"118.0\" r=\"5\"/><circle cx=\"77.6\" cy=\"193.3\" r=\"5\"/><circle cx=\"86.8\" cy=\"101.7\" r=\"5\"/><circle cx=\"86.8\" cy=\"172.1\" r=\"5\"/><circle cx=\"96.0\" cy=\"112.9\" r=\"5\"/><circle cx=\"105.2\" cy=\"133.1\" r=\"5\"/><circle cx=\"123.5\" cy=\"150.4\" r=\"5\"/><circle cx=\"187.9\" cy=\"127.2\" r=\"5\"/><circle cx=\"325.8\" cy=\"91.7\" r=\"5\"/><circle cx=\"417.7\" cy=\"121.1\" r=\"5\"/><circle cx=\"601.6\" cy=\"225.0\" r=\"5\"/></g><g style=\"filter:none;fill:#2563EB\"><circle cx=\"77.6\" cy=\"210.6\" r=\"6\"/><circle cx=\"86.8\" cy=\"207.5\" r=\"6\"/><circle cx=\"86.8\" cy=\"123.6\" r=\"6\"/><circle cx=\"96.0\" cy=\"107.4\" r=\"6\"/><circle cx=\"105.2\" cy=\"176.4\" r=\"6\"/><circle cx=\"123.5\" cy=\"107.2\" r=\"6\"/><circle cx=\"187.9\" cy=\"178.4\" r=\"6\"/><circle cx=\"325.8\" cy=\"82.3\" r=\"6\"/><circle cx=\"417.7\" cy=\"161.4\" r=\"6\"/><circle cx=\"601.6\" cy=\"188.7\" r=\"6\"/><circle cx=\"77.6\" cy=\"100.0\" r=\"6\"/><circle cx=\"86.8\" cy=\"119.8\" r=\"6\"/><circle cx=\"86.8\" cy=\"180.1\" r=\"6\"/><circle cx=\"96.0\" cy=\"173.2\" r=\"6\"/><circle cx=\"105.2\" cy=\"195.8\" r=\"6\"/><circle cx=\"123.5\" cy=\"114.2\" r=\"6\"/><circle cx=\"187.9\" cy=\"113.7\" r=\"6\"/><circle cx=\"325.8\" cy=\"195.3\" r=\"6\"/><circle cx=\"417.7\" cy=\"106.3\" r=\"6\"/><circle cx=\"601.6\" cy=\"119.4\" r=\"6\"/><circle cx=\"77.6\" cy=\"172.1\" r=\"6\"/><circle cx=\"86.8\" cy=\"120.6\" r=\"6\"/><circle cx=\"86.8\" cy=\"162.6\" r=\"6\"/><circle cx=\"96.0\" cy=\"125.4\" r=\"6\"/><circle cx=\"105.2\" cy=\"137.9\" r=\"6\"/><circle cx=\"123.5\" cy=\"149.9\" r=\"6\"/><circle cx=\"187.9\" cy=\"130.5\" r=\"6\"/><circle cx=\"325.8\" cy=\"96.4\" r=\"6\"/><circle cx=\"417.7\" cy=\"122.8\" r=\"6\"/><circle cx=\"601.6\" cy=\"221.7\" r=\"6\"/></g><path d=\"M50 148.5 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"326\" class=\"hand sm\" text-anchor=\"middle\">banyak murid</text><text x=\"20\" y=\"18\" class=\"hand sm\">pengaruh sekolah</text></svg>",
+     "ket": "Kuning rata-rata mentah, biru setelah ditarik. Yang paling jauh bergerak adalah sekolah kecil di kiri."
+    },
+    {
+     "judul": "Tebak murid baru",
+     "label": "Apakah sungguh lebih baik?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Cara menebak nilai</th><th>Rata-rata meleset</th><th>Di sekolah kecil</th></tr><tr><td>Abaikan sekolahnya</td><td>11,21</td><td>11,39</td></tr><tr><td>Percaya penuh rata-ratanya</td><td>10,80</td><td>11,25</td></tr><tr class=\"pilih\"><td>Multilevel</td><td><b>10,44</b></td><td><b>10,71</b></td></tr></table></div>\n<p>Bedanya terlihat kecil karena sebagian besar nilai memang ditentukan muridnya. Kalau yang ditanya pengaruh sekolahnya saja, dan percobaannya diulang 2.000 kali, taksiran sekolah kecil meleset 3,4 angka, bukan 4,7.</p>",
+     "metode": {
+      "nama": "meminjam kekuatan",
+      "rumus": "",
+      "baca": "<p>Sekolah kecil dibantu keterangan dari 29 sekolah lain. Istilah aslinya borrowing strength.</p>"
+     }
+    }
+   ],
+   "banding": {
+    "judul": "Kapan memakai yang mana?",
+    "kepala": [
+     "",
+     "Satu regresi",
+     "Rata-rata tiap sekolah",
+     "Multilevel"
+    ],
+    "baris": [
+     [
+      "Menganggap sekolah",
+      "Semua sama",
+      "Semua berdiri sendiri",
+      "Berbeda, tetapi sekeluarga"
+     ],
+     [
+      "Sekolah berisi 3 murid",
+      "Diabaikan",
+      "Dipercaya penuh",
+      "Dipercaya sebagian"
+     ],
+     [
+      "Meleset di murid baru",
+      "11,21",
+      "10,80",
+      "10,44"
+     ],
+     [
+      "Dipakai kalau",
+      "Kelompoknya tidak berpengaruh",
+      "Semua kelompok besar",
+      "Kelompoknya banyak dan ukurannya tidak rata"
+     ]
+    ]
+   },
+   "asumsi": [
+    [
+     "Pengaruh sekolah belum tentu mutu sekolah.",
+     "Bisa jadi sekolah itu memang memilih murid pintar sejak awal."
+    ],
+    [
+     "Perlu cukup banyak kelompok.",
+     "Dengan 3 atau 4 sekolah, beda antarsekolah sulit diukur."
+    ],
+    [
+     "Sekolah kecil yang memang hebat ikut ditarik.",
+     "Itu harga kehati-hatiannya. Tambah murid, tarikannya melemah."
+    ],
+    [
+     "Pengaruhnya dianggap menyebar wajar.",
+     "Satu sekolah yang sangat istimewa bisa terlalu ditarik."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Seberapa kamu percaya sekolah ini?",
+   "lead": "Atur banyak murid, rata-rata nilainya, dan dua sumber perbedaannya. Rata-rata semua sekolah tetap 70.",
+   "coba": [
+    [
+     "Isi 4 murid dengan rata-rata 85.",
+     "Berapa taksirannya?",
+     "<p>77,5 dengan kepercayaan 50%.</p>\n<p><b>Artinya:</b> empat murid cukup untuk curiga sekolah ini bagus, belum cukup untuk memastikan.</p>"
+    ],
+    [
+     "Isi 36 murid dengan rata-rata 80.",
+     "Lebih tinggi atau lebih rendah dari tadi?",
+     "<p>79,0, jadi lebih tinggi.</p>\n<p><b>Artinya:</b> 80 dari 36 murid lebih meyakinkan daripada 85 dari 4 murid.</p>"
+    ],
+    [
+     "Satu murid saja, nilainya 95.",
+     "Apakah sekolahnya hebat?",
+     "<p>Taksirannya hanya 75,0.</p>\n<p><b>Artinya:</b> satu murid hebat lebih banyak bercerita tentang dirinya sendiri.</p>"
+    ],
+    [
+     "Kembali ke 4 murid dan 85, kecilkan beda antarsekolah menjadi 1.",
+     "Ke mana taksirannya?",
+     "<p>Menjadi 70,6, hampir rata-rata.</p>\n<p><b>Artinya:</b> kalau sekolah-sekolah memang mirip, nilai tinggi itu pasti dari muridnya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Jadi nilainya tinggi karena murid atau sekolahnya? Di contoh ini tiga perempat dari muridnya, seperempat dari sekolahnya. Dan untuk sekolah berisi tiga murid, piala juara sebaiknya ditunda sampai muridnya bertambah.</p>",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"360\" aria-label=\"Taksiran sekolah menurut banyak muridnya\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Murid yang datanya ada <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"1\" max=\"100\" value=\"4\" step=\"1\"></label><label>Rata-rata nilai mereka <output id=\"rO\"></output><input type=\"range\" id=\"r\" min=\"50\" max=\"95\" value=\"85\" step=\"1\"></label><label>Beda antar murid <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"2\" max=\"20\" value=\"10\" step=\"1\"></label><label>Beda antar sekolah <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"1\" max=\"15\" value=\"5\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Kelompok kecil suka ada di dua ujung",
+     "Juara dan juru kunci sering hanya kebetulan."
+    ],
+    [
+     "Pisahkan sumber perbedaannya",
+     "Berapa dari orangnya, berapa dari tempatnya."
+    ],
+    [
+     "Percaya sesuai bukti",
+     "Bobot = n / (n + sesuatu), makin besar makin dipercaya."
+    ],
+    [
+     "Ditarik bukan berarti dihukum",
+     "Itu tebakan terbaik saat datanya sedikit."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "⭐ Ulasan toko",
+     "Bintang 5 dari tiga orang ditarik ke rata-rata."
+    ],
+    [
+     "🏥 Angka kematian RS",
+     "Rumah sakit kecil tidak langsung dicap buruk."
+    ],
+    [
+     "⚾ Pemain baru",
+     "Lima pertandingan pertama belum cukup."
+    ],
+    [
+     "🗳️ Survei daerah",
+     "Kabupaten dengan sedikit responden meminjam dari tetangganya."
+    ],
+    [
+     "🦠 Penyakit langka",
+     "Peta risiko per kecamatan."
+    ],
+    [
+     "🧪 Uji di banyak kota",
+     "Menggabungkan hasil yang ukurannya berbeda."
+    ]
+   ],
+   "lakukan_judul": "Saat membaca peringkat apa pun",
+   "lakukan": [
+    "Lihat berapa banyak data di balik setiap urutan.",
+    "Periksa apakah yang terbawah juga kecil-kecil.",
+    "Bandingkan peringkat tahun ini dan tahun lalu.",
+    "Tanyakan apakah muridnya memang dipilih sejak awal."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Pisahkan <span class=\"hl\">pengaruh murid dan sekolah</span> dengan Python",
+  "sub": "Regresi biasa dulu, lalu sisanya dibelah menjadi dua tingkat.",
+  "rencana": "Rumus penyusutannya satu baris, jadi mudah dicek dengan tangan.",
+  "sederhana": "Paket seperti lme4 atau statsmodels menaksir semuanya sekaligus dan bisa menambah tingkat kelas atau kota.",
+  "alat": [
+   [
+    "numpy",
+    "data simulasi dan semua hitungannya"
+   ],
+   [
+    "matplotlib",
+    "grafik hasilnya"
+   ]
+  ],
+  "data": "525 murid simulasi dari 30 sekolah dengan ukuran sangat berbeda.",
+  "data_singkat": "525 murid di 30 sekolah simulasi",
+  "ringkas": "Satu garis untuk semua, lihat sisa per sekolah, pisahkan ragamnya, tarik ke rata-rata, lalu uji.",
+  "alur": [
+   "nilai murid",
+   "regresi",
+   "ragam 2 tingkat",
+   "penyusutan"
+  ],
+  "asumsi": [
+   [
+    "Setiap sekolah punya pengaruh tetap.",
+    "Dibuat acak dengan sebaran 5 angka."
+   ],
+   [
+    "Jam belajar berpengaruh sama di semua sekolah.",
+    "Setiap jam menambah 2 angka."
+   ],
+   [
+    "Nilai murid tersebar 10 angka.",
+    "Bakat, kesehatan, dan lain-lain."
+   ],
+   [
+    "Ukuran sekolah tidak terkait mutunya.",
+    "Kecil atau besar sama peluangnya untuk bagus."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Murid dibuat per sekolah dengan <code>np.repeat</code>.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Ukuran sekolahnya dari 3 sampai 60 murid.</p>",
+    "keluaran": "525 murid di 30 sekolah, 3 sampai 60 murid per sekolah"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Satu garis dicari untuk semua murid.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Setiap jam menambah 2,12 angka, dekat dengan 2 yang ditanam.</p>",
+    "keluaran": "nilai = 54.5 + 2.12 x jam belajar"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Sisanya dirata-ratakan per sekolah lalu diurutkan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Sekolah berisi 3 sampai 5 murid memenuhi kedua ujung.</p>",
+    "keluaran": "sekolah dengan rata-rata sisa tertinggi dan terendah\nsekolah 11 |  3 murid | +10.9\nsekolah  8 | 30 murid |  +8.5\nsekolah  4 |  5 murid |  +7.5\nsekolah 30 | 60 murid |  -9.0\nsekolah  2 |  4 murid | -11.7\nsekolah  1 |  3 murid | -13.9"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Ragam di dalam dan antarsekolah dihitung dengan cara ANOVA.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Bagian sekolah 27%.</p>",
+    "keluaran": "ragam antar murid   85.2\nragam antar sekolah 31.5\nbagian sekolah = 31.5 / (31.5 + 85.2) = 27%"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Bobot dihitung dari banyak murid, lalu dikalikan dengan rata-rata mentahnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Sekolah 1 yang tadinya −13,9 ditarik menjadi −7,3. Pengaruh sebenarnya +1,9.</p>",
+    "keluaran": "contoh hitungan tangan: rata-rata semua sekolah 70\nsekolah A:  4 murid, rata-rata 85 | bobot 0.50 | taksiran 77.5\nsekolah B: 36 murid, rata-rata 80 | bobot 0.90 | taksiran 79.0\n\nsekolah | murid | mentah | ditarik | sebenarnya\n     11 |     3 |  +10.9 |    +5.7 |   +8.5\n      8 |    30 |   +8.5 |    +7.8 |   +7.9\n      4 |     5 |   +7.5 |    +4.9 |   +8.9\n     30 |    60 |   -9.0 |    -8.6 |   -7.5\n      2 |     4 |  -11.7 |    -7.0 |   -9.4\n      1 |     3 |  -13.9 |    -7.3 |   +1.9"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Tiga cara diuji pada murid baru, lalu percobaannya diulang 2.000 kali.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Untuk sekolah kecil, melesetnya turun dari 4,7 menjadi 3,4.</p>",
+    "keluaran": "cara menebak            | meleset, semua | meleset, sekolah kecil\nabaikan sekolah          |         11.21 | 11.39\nrata-rata sekolah mentah |         10.80 | 11.25\nmultilevel               |         10.44 | 10.71\n2.000 kali, meleset menaksir pengaruh sekolah | mentah     | kecil 4.7 | besar 1.9\n2.000 kali, meleset menaksir pengaruh sekolah | multilevel | kecil 3.4 | besar 1.7"
+   }
+  ],
+  "hasil": "<p>Mendatar banyak murid, tegak pengaruh sekolah.</p>\n<ul><li><b>Titik kuning</b> adalah rata-rata mentah.</li><li><b>Titik biru</b> adalah hasil multilevel.</li><li><b>Garis penghubungnya</b> panjang di kiri dan pendek di kanan: sekolah besar hampir tidak ditarik.</li></ul>",
+  "file": "statville_107_sekolah.py",
+  "keluaran_penuh": "525 murid di 30 sekolah, 3 sampai 60 murid per sekolah\n\nnilai = 54.5 + 2.12 x jam belajar\n\nsekolah dengan rata-rata sisa tertinggi dan terendah\nsekolah 11 |  3 murid | +10.9\nsekolah  8 | 30 murid |  +8.5\nsekolah  4 |  5 murid |  +7.5\nsekolah 30 | 60 murid |  -9.0\nsekolah  2 |  4 murid | -11.7\nsekolah  1 |  3 murid | -13.9\n\nragam antar murid   85.2\nragam antar sekolah 31.5\nbagian sekolah = 31.5 / (31.5 + 85.2) = 27%\n\ncontoh hitungan tangan: rata-rata semua sekolah 70\nsekolah A:  4 murid, rata-rata 85 | bobot 0.50 | taksiran 77.5\nsekolah B: 36 murid, rata-rata 80 | bobot 0.90 | taksiran 79.0\n\nsekolah | murid | mentah | ditarik | sebenarnya\n     11 |     3 |  +10.9 |    +5.7 |   +8.5\n      8 |    30 |   +8.5 |    +7.8 |   +7.9\n      4 |     5 |   +7.5 |    +4.9 |   +8.9\n     30 |    60 |   -9.0 |    -8.6 |   -7.5\n      2 |     4 |  -11.7 |    -7.0 |   -9.4\n      1 |     3 |  -13.9 |    -7.3 |   +1.9\n\ncara menebak            | meleset, semua | meleset, sekolah kecil\nabaikan sekolah          |         11.21 | 11.39\nrata-rata sekolah mentah |         10.80 | 11.25\nmultilevel               |         10.44 | 10.71\n2.000 kali, meleset menaksir pengaruh sekolah | mentah     | kecil 4.7 | besar 1.9\n2.000 kali, meleset menaksir pengaruh sekolah | multilevel | kecil 3.4 | besar 1.7",
+  "waktu": "0,9",
+  "grafik": "grafik/grafik_107.png"
+ }
+}

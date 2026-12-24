@@ -1,0 +1,404 @@
+{
+ "template": "metode",
+ "no": 102,
+ "judul": "Program dietnya cuma menurunkan 2 kg. Itu hasil atau kebetulan?",
+ "bidang": "Gizi",
+ "konsep": "Uji t → uji t berpasangan",
+ "title": "Program dietnya cuma menurunkan 2 kg. Itu hasil atau kebetulan?",
+ "desc": "Turun 2 kg tampak kecil kalau antarorang selisihnya 38 kg. Dijelaskan dari uji t dua kelompok sampai uji t berpasangan.",
+ "sumber": "Student (W. S. Gosset), The Probable Error of a Mean, Biometrika 1908, memakai data tidur 10 pasien yang masing-masing diukur dengan dua obat. Berat badan di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Turun 2 kg. <span class=\"hl\">Beneran atau kebetulan?</span>",
+   "cerita": "<p>Delapan orang ikut program diet kantor selama sebulan. Saat ditimbang lagi, rata-ratanya turun 2 kg.</p>\n<p>Panitianya senang. Temanmu yang mengerti statistika menghitung sebentar, lalu menggeleng: “Belum terbukti, bisa saja kebetulan.”</p>\n<p>Padahal kamu lihat sendiri, kedelapan orang itu semuanya turun. Siapa yang keliru?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M60 300 H250 L236 240 H74 Z\"/><circle cx=\"155\" cy=\"270\" r=\"18\"/><path d=\"M155 270 l8 -12\"/><circle cx=\"155\" cy=\"90\" r=\"26\"/><path d=\"M155 116 V190 M155 134 L112 160 M155 134 L198 160 M155 190 L134 238 M155 190 L176 238\"/></g><g class=\"ink thin\"><path d=\"M340 100 V300 M500 100 V300\"/></g><g class=\"acc\"><path d=\"M344 130 L496 146 M344 190 L496 206 M344 250 L496 266\"/></g><text x=\"340\" y=\"330\" class=\"hand\" text-anchor=\"middle\">sebelum</text><text x=\"500\" y=\"330\" class=\"hand\" text-anchor=\"middle\">sesudah</text><text x=\"420\" y=\"110\" class=\"hand acc-t\" text-anchor=\"middle\">semuanya turun</text>",
+   "hero_alt": "Sketsa: seseorang di atas timbangan dan garis berat tiap orang yang semuanya menurun",
+   "stats": [
+    [
+     "8 dari 8",
+     "peserta di contoh ini beratnya turun, 1 sampai 3 kg.",
+     "Data contoh halaman ini"
+    ],
+    [
+     "38 kg",
+     "jarak antara peserta teringan dan terberat, jauh lebih besar dari 2 kg.",
+     "Data contoh halaman ini"
+    ],
+    [
+     "1908",
+     "uji ini diterbitkan dengan contoh 10 pasien yang tidurnya diukur dengan dua obat.",
+     "Student, Biometrika"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Dibandingkan dengan siapa?",
+   "lead": "Angka 2 kg baru punya arti kalau tahu seberapa besar naik turun yang wajar. Wajar menurut perbandingan yang mana, itu inti ceritanya.",
+   "isi": "<h3>Mencari bisikan di pasar</h3>\n<p>Kamu ingin tahu apakah suara temanmu berubah setelah sakit tenggorokan. Kalau direkam di pasar yang ramai, perubahan kecil itu tenggelam. Kalau direkam di kamar yang sama, sebelum dan sesudah, perubahannya langsung terdengar.</p>\n<p>Berat badan delapan orang yang berbeda adalah pasarnya. Ada yang 58 kg, ada yang 96 kg. Perubahan 2 kg adalah bisikannya.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana menguji beda dua rata-rata?",
+     "d2"
+    ],
+    [
+     "Kenapa hasilnya “belum terbukti”?",
+     "m1"
+    ],
+    [
+     "Apa yang seharusnya dibandingkan?",
+     "p1"
+    ],
+    [
+     "Apa arti nilai p?",
+     "p2"
+    ]
+   ],
+   "peta": {
+    "judul": "Peta pemecahan masalahnya",
+    "lead": "Setiap langkah untuk menyelesaikan masalahnya adalah satu tahap dari metodenya.",
+    "baris": [
+     [
+      "Dasar",
+      "Membandingkan rata-rata berat sebelum dan sesudah",
+      "Uji t dua kelompok: beda dibagi galat baku",
+      ""
+     ],
+     [
+      "Masalah",
+      "Beda badan antarorang menutupi perubahan 2 kg",
+      "Ragam antarsubjek membesarkan galat baku",
+      "mas"
+     ],
+     [
+      "Pengembangan",
+      "Menghitung perubahan setiap orang, lalu menguji perubahannya",
+      "Uji t berpasangan: rata-rata selisih dibagi galat bakunya",
+      "kem"
+     ]
+    ]
+   }
+  },
+  "dasar": {
+   "nama": "uji t dua kelompok",
+   "h2": "Beda rata-rata, dibanding naik turun yang wajar",
+   "lead": "Uji t mengukur apakah beda dua rata-rata cukup besar dibanding goyangan yang memang wajar terjadi karena kebetulan.",
+   "langkah": [
+    {
+     "judul": "Hitung beda rata-ratanya",
+     "label": "Turun berapa?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>Rata-rata</th></tr><tr><td>Sebelum</td><td>62</td><td>75</td><td>58</td><td>90</td><td>70</td><td>83</td><td>66</td><td>96</td><td><b>75</b></td></tr><tr><td>Sesudah</td><td>60</td><td>74</td><td>57</td><td>87</td><td>68</td><td>82</td><td>63</td><td>93</td><td><b>73</b></td></tr></table></div>\n<p>Rata-ratanya turun dari 75 menjadi 73 kg, jadi bedanya <b>2 kg</b>.</p>",
+     "metode": {
+      "nama": "beda dua rata-rata",
+      "rumus": "\\[ \\bar{x}_1 - \\bar{x}_2 = 75 - 73 = 2 \\text{ kg} \\]",
+      "baca": "<p>Ini sinyalnya, yaitu hal yang ingin dibuktikan.</p>"
+     }
+    },
+    {
+     "judul": "Bandingkan dengan goyangan yang wajar",
+     "label": "2 kg itu besar atau kecil?",
+     "isi": "<p>Uji t dua kelompok menganggap angka sebelum dan sesudah datang dari <b>dua rombongan yang berbeda</b>. Kalau rombongannya berganti, rata-ratanya pasti bergoyang walau tidak ada yang diet.</p>\n<p>Berat peserta tersebar kira-kira 13 kg dari rata-ratanya. Dengan delapan orang per rombongan, goyangan wajar beda rata-ratanya 6,7 kg. Beda 2 kg hanya sepertiganya.</p>",
+     "metode": {
+      "nama": "galat baku dan nilai t",
+      "rumus": "\\[ t = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{\\frac{s_1^2}{n} + \\frac{s_2^2}{n}}} = \\frac{2}{\\sqrt{\\frac{13{,}6^2}{8} + \\frac{13{,}2^2}{8}}} = \\frac{2}{6{,}71} = 0{,}30 \\]",
+      "baca": "<p>s adalah simpangan baku, n banyak orang. Biasanya t perlu melewati 2,1 supaya disebut berbeda. Nilai p-nya 0,77: beda sebesar ini sangat mudah muncul karena kebetulan.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 320\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 274.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"279.0\" text-anchor=\"end\">50</text><path d=\"M50 225.2 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"230.2\" text-anchor=\"end\">60</text><path d=\"M50 176.4 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"181.4\" text-anchor=\"end\">70</text><path d=\"M50 127.6 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"132.6\" text-anchor=\"end\">80</text><path d=\"M50 78.8 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"83.8\" text-anchor=\"end\">90</text><path d=\"M50 30.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"35.0\" text-anchor=\"end\">100</text><text x=\"156.9\" y=\"294\" text-anchor=\"middle\">sebelum</text><text x=\"513.1\" y=\"294\" text-anchor=\"middle\">sesudah</text></g><g style=\"filter:none;fill:#8DA9C4\"><circle cx=\"156.9\" cy=\"215.4\" r=\"6\"/><circle cx=\"156.9\" cy=\"152.0\" r=\"6\"/><circle cx=\"156.9\" cy=\"235.0\" r=\"6\"/><circle cx=\"156.9\" cy=\"78.8\" r=\"6\"/><circle cx=\"156.9\" cy=\"176.4\" r=\"6\"/><circle cx=\"156.9\" cy=\"113.0\" r=\"6\"/><circle cx=\"156.9\" cy=\"195.9\" r=\"6\"/><circle cx=\"156.9\" cy=\"49.5\" r=\"6\"/></g><g style=\"filter:none;fill:#8DA9C4\"><circle cx=\"513.1\" cy=\"225.2\" r=\"6\"/><circle cx=\"513.1\" cy=\"156.9\" r=\"6\"/><circle cx=\"513.1\" cy=\"239.8\" r=\"6\"/><circle cx=\"513.1\" cy=\"93.4\" r=\"6\"/><circle cx=\"513.1\" cy=\"186.2\" r=\"6\"/><circle cx=\"513.1\" cy=\"117.8\" r=\"6\"/><circle cx=\"513.1\" cy=\"210.6\" r=\"6\"/><circle cx=\"513.1\" cy=\"64.2\" r=\"6\"/></g><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"4\" stroke-linejoin=\"round\" d=\"M114.1 152.0 L199.6 152.0\"/><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"4\" stroke-linejoin=\"round\" d=\"M470.4 161.8 L555.9 161.8\"/><text x=\"213.9\" y=\"156.9\" class=\"hand\" text-anchor=\"start\" style=\"fill:#B45309\">rata-rata 75</text><text x=\"570.1\" y=\"166.6\" class=\"hand\" text-anchor=\"start\" style=\"fill:#B45309\">73</text><path d=\"M50 274.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"316\" class=\"hand sm\" text-anchor=\"middle\"></text><text x=\"20\" y=\"18\" class=\"hand sm\">kg</text></svg>",
+     "ket": "Setiap titik satu orang. Dua rombongan ini hampir tidak bisa dibedakan."
+    }
+   ]
+  },
+  "masalah": {
+   "h2": "Bisikan 2 kg tenggelam di antara badan yang berbeda-beda",
+   "lead": "Hitungan temanmu tidak salah. Ia hanya menjawab pertanyaan yang lain.",
+   "langkah": [
+    {
+     "judul": "Yang membuat ramai bukan dietnya",
+     "label": "Dari mana goyangan 6,7 kg?",
+     "isi": "<p>Peserta teringan 58 kg, terberat 96 kg. Jaraknya 38 kg, dan jarak itu sudah ada sebelum program dimulai. Rumus tadi memasukkannya sebagai ketidakpastian, padahal tidak ada hubungannya dengan diet.</p>",
+     "metode": {
+      "nama": "ragam antarsubjek",
+      "rumus": "\\[ s_1^2 = 13{,}6^2 \\approx 186 \\]",
+      "baca": "<p>Ragam ini mengukur beda orang dengan orang, bukan beda sebelum dengan sesudah.</p>"
+     }
+    },
+    {
+     "judul": "Satu keterangan terbuang",
+     "label": "Apa yang dilupakan?",
+     "isi": "<p>Angka 62 dan 60 milik orang yang sama. Begitu juga 96 dan 93. Dengan menganggap ada dua rombongan, keterangan “ini orang yang sama” hilang, dan hilang juga kenyataan bahwa kedelapan orang itu turun semua.</p>",
+     "metode": {
+      "nama": "data berpasangan",
+      "rumus": "\\[ (62, 60),\\ (75, 74),\\ \\dots,\\ (96, 93) \\]",
+      "baca": "<p>Data berpasangan artinya setiap angka di kelompok pertama punya pasangan tetap di kelompok kedua.</p>"
+     }
+    }
+   ],
+   "perlu": "<p>Yang dibutuhkan adalah perbandingan yang:</p>\n<ul><li><b>Membandingkan setiap orang dengan dirinya sendiri</b>, bukan dengan orang lain.</li><li><b>Mengukur goyangan dari perubahannya</b>, bukan dari berat badannya.</li></ul>"
+  },
+  "pengembangan": {
+   "nama": "uji t berpasangan",
+   "h2": "Bandingkan setiap orang dengan dirinya sendiri",
+   "lead": "Uji t berpasangan memeriksa selisih pada setiap pasangan data, lalu menguji apakah rata-rata selisihnya bukan nol. Untuk program diet, pasangannya adalah berat orang yang sama.",
+   "langkah": [
+    {
+     "judul": "Hitung turunnya setiap orang",
+     "label": "Berapa perubahan masing-masing?",
+     "isi": "<p>Kurangkan sebelum dengan sesudah, orang per orang: 2, 1, 1, 3, 2, 1, 3, 3 kg. Sekarang tidak ada lagi 58 dan 96. Yang tersisa hanya perubahannya, dan itu memang yang ingin kita tahu.</p>",
+     "metode": {
+      "nama": "selisih berpasangan",
+      "rumus": "\\[ d_i = x_{i,\\text{sebelum}} - x_{i,\\text{sesudah}}, \\qquad \\bar{d} = \\frac{2+1+1+3+2+1+3+3}{8} = 2 \\]",
+      "baca": "<p>d̄ adalah rata-rata selisih. Nilainya sama-sama 2 kg seperti tadi.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 320\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 274.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"279.0\" text-anchor=\"end\">50</text><path d=\"M50 225.2 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"230.2\" text-anchor=\"end\">60</text><path d=\"M50 176.4 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"181.4\" text-anchor=\"end\">70</text><path d=\"M50 127.6 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"132.6\" text-anchor=\"end\">80</text><path d=\"M50 78.8 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"83.8\" text-anchor=\"end\">90</text><path d=\"M50 30.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"35.0\" text-anchor=\"end\">100</text><text x=\"115.8\" y=\"294\" text-anchor=\"middle\">sebelum</text><text x=\"554.2\" y=\"294\" text-anchor=\"middle\">sesudah</text></g><path style=\"fill:none\" stroke=\"#8DA9C4\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M115.8 215.4 L554.2 225.2\"/><g style=\"filter:none;fill:#13315C\"><circle cx=\"115.8\" cy=\"215.4\" r=\"4\"/><circle cx=\"554.2\" cy=\"225.2\" r=\"4\"/></g><path style=\"fill:none\" stroke=\"#8DA9C4\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M115.8 152.0 L554.2 156.9\"/><g style=\"filter:none;fill:#13315C\"><circle cx=\"115.8\" cy=\"152.0\" r=\"4\"/><circle cx=\"554.2\" cy=\"156.9\" r=\"4\"/></g><path style=\"fill:none\" stroke=\"#8DA9C4\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M115.8 235.0 L554.2 239.8\"/><g style=\"filter:none;fill:#13315C\"><circle cx=\"115.8\" cy=\"235.0\" r=\"4\"/><circle cx=\"554.2\" cy=\"239.8\" r=\"4\"/></g><path style=\"fill:none\" stroke=\"#8DA9C4\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M115.8 78.8 L554.2 93.4\"/><g style=\"filter:none;fill:#13315C\"><circle cx=\"115.8\" cy=\"78.8\" r=\"4\"/><circle cx=\"554.2\" cy=\"93.4\" r=\"4\"/></g><path style=\"fill:none\" stroke=\"#8DA9C4\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M115.8 176.4 L554.2 186.2\"/><g style=\"filter:none;fill:#13315C\"><circle cx=\"115.8\" cy=\"176.4\" r=\"4\"/><circle cx=\"554.2\" cy=\"186.2\" r=\"4\"/></g><path style=\"fill:none\" stroke=\"#8DA9C4\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M115.8 113.0 L554.2 117.8\"/><g style=\"filter:none;fill:#13315C\"><circle cx=\"115.8\" cy=\"113.0\" r=\"4\"/><circle cx=\"554.2\" cy=\"117.8\" r=\"4\"/></g><path style=\"fill:none\" stroke=\"#8DA9C4\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M115.8 195.9 L554.2 210.6\"/><g style=\"filter:none;fill:#13315C\"><circle cx=\"115.8\" cy=\"195.9\" r=\"4\"/><circle cx=\"554.2\" cy=\"210.6\" r=\"4\"/></g><path style=\"fill:none\" stroke=\"#8DA9C4\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M115.8 49.5 L554.2 64.2\"/><g style=\"filter:none;fill:#13315C\"><circle cx=\"115.8\" cy=\"49.5\" r=\"4\"/><circle cx=\"554.2\" cy=\"64.2\" r=\"4\"/></g><path d=\"M50 274.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"316\" class=\"hand sm\" text-anchor=\"middle\"></text><text x=\"20\" y=\"18\" class=\"hand sm\">kg</text></svg>",
+     "ket": "Titik yang sama seperti tadi, tetapi sekarang disambung per orang. Semua garisnya menurun."
+    },
+    {
+     "judul": "Bandingkan dengan goyangan perubahannya",
+     "label": "Seberapa kuat buktinya?",
+     "isi": "<p>Perubahan tiap orang hanya tersebar 0,93 kg. Untuk delapan orang, goyangan wajar rata-ratanya 0,33 kg. Beda 2 kg sekarang <b>enam kali</b> lebih besar dari goyangannya.</p>\n<p>Nilai p-nya 0,0005. Artinya, kalau sebenarnya tidak ada perubahan apa pun, hasil sekuat ini hanya muncul sekitar 5 kali dari 10.000 percobaan.</p>",
+     "metode": {
+      "nama": "nilai t berpasangan",
+      "rumus": "\\[ t = \\frac{\\bar{d}}{s_d / \\sqrt{n}} = \\frac{2}{0{,}93 / \\sqrt{8}} = \\frac{2}{0{,}33} = 6{,}1 \\]",
+      "baca": "<p>Pembilangnya tetap 2 kg. Yang berubah penyebutnya, dari 6,71 menjadi 0,33.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 146\" class=\"sk\" role=\"img\"><text x=\"176\" y=\"36\" class=\"hand\" text-anchor=\"end\">dua kelompok</text><rect x=\"190\" y=\"14\" width=\"290.0\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".4\" stroke=\"#F59E0B\" stroke-width=\"1.8\"/><text x=\"490.0\" y=\"36\" class=\"hand\">6,71 kg</text><text x=\"176\" y=\"84\" class=\"hand\" text-anchor=\"end\">berpasangan</text><rect x=\"190\" y=\"62\" width=\"14.3\" height=\"30\" rx=\"5\" fill=\"#2563EB\" fill-opacity=\".4\" stroke=\"#2563EB\" stroke-width=\"1.8\"/><text x=\"214.3\" y=\"84\" class=\"hand\">0,33</text><path d=\"M276.4 6 V116\" stroke=\"#2563EB\" stroke-width=\"2.4\" stroke-dasharray=\"6 6\"/><text x=\"276.4\" y=\"136\" class=\"hand sm acc-t\" text-anchor=\"middle\">turun 2 kg</text></svg>",
+     "ket": "Panjang batang adalah goyangan yang wajar. Hasil yang meyakinkan harus jauh melewati batangnya."
+    },
+    {
+     "judul": "Katakan dalam kilogram",
+     "label": "Turunnya kira-kira berapa?",
+     "isi": "<p>Nilai p hanya menjawab “kebetulan atau bukan”. Yang lebih berguna bagi peserta adalah perkiraannya: turun antara <b>1,2 sampai 2,8 kg</b>. Angka nol tidak ada di dalamnya.</p>",
+     "metode": {
+      "nama": "selang kepercayaan 95%",
+      "rumus": "\\[ \\bar{d} \\pm t^{*} \\frac{s_d}{\\sqrt{n}} = 2 \\pm 2{,}365 \\times 0{,}33 \\;\\Rightarrow\\; 1{,}2 \\text{ sampai } 2{,}8 \\]",
+      "baca": "<p>t* = 2,365 adalah batas untuk 8 orang, diambil dari tabel sebaran t.</p>"
+     }
+    },
+    {
+     "judul": "Coba 4.000 program tiruan",
+     "label": "Seberapa sering ketahuan?",
+     "isi": "<p>Buat program yang benar-benar menurunkan sekian kilogram, delapan orang per program, lalu hitung berapa persen yang terdeteksi.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Turun sebenarnya</th><th>Dua kelompok</th><th>Berpasangan</th></tr><tr><td>0 kg</td><td>0%</td><td>5%</td></tr><tr><td>1 kg</td><td>0%</td><td>37%</td></tr><tr class=\"pilih\"><td>2 kg</td><td>0%</td><td><b>90%</b></td></tr><tr><td>3 kg</td><td>0%</td><td>99,7%</td></tr></table></div>\n<p>Baris pertama penting juga. Saat programnya tidak berefek, uji berpasangan tetap salah menuduh sekitar 5%. Itu memang batas yang kita pilih di awal.</p>",
+     "metode": {
+      "nama": "kuasa uji (power)",
+      "rumus": "",
+      "baca": "<p>Kuasa uji adalah peluang menemukan efek yang memang ada.</p>"
+     }
+    }
+   ],
+   "banding": {
+    "judul": "Kapan memakai yang mana?",
+    "kepala": [
+     "",
+     "Uji t dua kelompok",
+     "Uji t berpasangan"
+    ],
+    "baris": [
+     [
+      "Yang dibandingkan",
+      "Rata-rata dua rombongan",
+      "Perubahan setiap orang"
+     ],
+     [
+      "Sumber goyangan",
+      "Beda antarorang",
+      "Beda perubahannya saja"
+     ],
+     [
+      "Hasil di sini",
+      "t = 0,30, belum terbukti",
+      "t = 6,1, bukan kebetulan"
+     ],
+     [
+      "Dipakai kalau",
+      "Orangnya memang berbeda, misalnya kelas A dan kelas B",
+      "Orang atau bendanya sama, diukur dua kali"
+     ]
+    ]
+   },
+   "asumsi": [
+    [
+     "Bukan kebetulan belum tentu karena dietnya.",
+     "Tidak ada kelompok pembanding. Bisa jadi mereka juga lebih banyak bergerak, atau turun karena musim puasa."
+    ],
+    [
+     "Pasangannya harus sungguhan.",
+     "Orang yang sama, saudara kembar, atau kiri dan kanan satu orang. Jangan memasangkan asal urut."
+    ],
+    [
+     "Selisihnya jangan terlalu aneh sebarannya.",
+     "Untuk data sedikit, satu perubahan ekstrem bisa mengacaukan hasil."
+    ],
+    [
+     "Terbukti tidak sama dengan penting.",
+     "Dengan peserta sangat banyak, turun 0,1 kg pun bisa terbukti."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Turunkan beratnya, lihat uji mana yang sadar",
+   "lead": "Atur besar penurunan, sebaran berat peserta, dan banyak orangnya. Kedua uji membaca data yang sama.",
+   "coba": [
+    [
+     "Pakai pengaturan awal.",
+     "Uji mana yang melihat perubahannya?",
+     "<p>Uji berpasangan mengatakan beda, uji dua kelompok belum.</p>\n<p><b>Artinya:</b> keduanya membaca angka yang sama. Bedanya hanya apakah identitas orangnya dipakai.</p>"
+    ],
+    [
+     "Jadikan sebaran berat antarorang 0.",
+     "Apakah uji dua kelompok masih buta?",
+     "<p>Tidak, sekarang keduanya melihat perubahan.</p>\n<p><b>Artinya:</b> yang menghalangi tadi memang beda badan antarorang, bukan dietnya yang lemah.</p>"
+    ],
+    [
+     "Jadikan penurunannya 0 kg.",
+     "Apakah uji berpasangan asal bilang berhasil?",
+     "<p>Tidak. Keduanya mengatakan belum terbukti.</p>\n<p><b>Artinya:</b> uji berpasangan lebih peka, bukan lebih gampangan.</p>"
+    ],
+    [
+     "Turun 0,5 kg, bandingkan 8 orang dengan 40 orang.",
+     "Berapa orang yang diperlukan?",
+     "<p>Dengan 8 orang belum terlihat, dengan 40 orang uji berpasangan bisa melihatnya.</p>\n<p><b>Artinya:</b> perubahan kecil butuh peserta lebih banyak.</p>"
+    ]
+   ],
+   "refleksi": "<p>Jadi, 2 kg itu hasil atau kebetulan? Bukan kebetulan: kedelapan orang turun, dan goyangannya kecil. Temanmu keliru karena membandingkan orang yang berbeda. Tetapi untuk mengatakan dietnya yang bekerja, panitia masih perlu kelompok yang tidak ikut program.</p>",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"295\" aria-label=\"Berat peserta sebelum dan sesudah, dengan nilai t dua cara\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Turun yang sebenarnya <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"0\" max=\"50\" value=\"20\" step=\"1\"></label><label>Beda berat antar orang <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"0\" max=\"25\" value=\"13\" step=\"1\"></label><label>Naik turun berat harian <output id=\"eO\"></output><input type=\"range\" id=\"e\" min=\"5\" max=\"50\" value=\"12\" step=\"1\"></label><label>Banyak peserta <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"4\" max=\"40\" value=\"8\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Peserta lain</button></div></div></div>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Beda harus dibanding goyangannya",
+     "2 kg bisa kecil atau besar, tergantung pembandingnya."
+    ],
+    [
+     "Orang yang sama adalah pembanding terbaik",
+     "Beda badan, umur, dan kebiasaannya ikut terhapus."
+    ],
+    [
+     "Kalau berpasangan, pakai pasangannya",
+     "Membuang pasangan sama dengan membuang bukti."
+    ],
+    [
+     "Tidak kebetulan belum tentu sebabnya itu",
+     "Untuk sebab, perlu kelompok pembanding."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "💊 Uji obat",
+     "Tekanan darah pasien yang sama, sebelum dan sesudah."
+    ],
+    [
+     "📚 Les tambahan",
+     "Nilai murid yang sama di awal dan akhir."
+    ],
+    [
+     "👟 Sol sepatu",
+     "Bahan A di kaki kiri, bahan B di kaki kanan."
+    ],
+    [
+     "🖥️ Desain aplikasi",
+     "Orang yang sama mencoba dua tampilan."
+    ],
+    [
+     "⛽ Bahan bakar",
+     "Motor yang sama memakai dua jenis bensin."
+    ],
+    [
+     "🌱 Pupuk",
+     "Dua petak bersebelahan di sawah yang sama."
+    ]
+   ],
+   "lakukan_judul": "Saat melihat hasil “sebelum dan sesudah”",
+   "lakukan": [
+    "Lihat perubahan setiap orang, bukan hanya rata-ratanya.",
+    "Tanyakan berapa orang yang naik dan berapa yang turun.",
+    "Cari kelompok pembanding sebelum menyebut sebabnya.",
+    "Timbang dengan cara yang sama: jam, baju, dan alat yang sama."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Uji <span class=\"hl\">berat sebelum dan sesudah</span> dengan Python",
+  "sub": "Data yang sama diuji dua kali, sekali sebagai dua rombongan dan sekali sebagai pasangan.",
+  "rencana": "Delapan pasang angka cukup untuk mengikuti setiap hitungan dengan kalkulator.",
+  "sederhana": "Uji klinis sungguhan memakai kelompok pembanding dan mengacak siapa yang ikut program.",
+  "alat": [
+   [
+    "numpy",
+    "data simulasi dan semua hitungannya"
+   ],
+   [
+    "matplotlib",
+    "grafik hasilnya"
+   ]
+  ],
+  "data": "Berat delapan peserta, lalu 4.000 program tiruan.",
+  "data_singkat": "8 peserta contoh dan 4.000 program simulasi",
+  "ringkas": "Hitung t dua kelompok, temukan penyebab gagalnya, hitung t berpasangan, lalu uji kuasanya.",
+  "alur": [
+   "berat badan",
+   "uji t",
+   "selisih tiap orang",
+   "uji berpasangan"
+  ],
+  "asumsi": [
+   [
+    "Berat ditimbang tepat.",
+    "Kenyataannya berat berubah 1 sampai 2 kg dalam sehari."
+   ],
+   [
+    "Berat antarorang tersebar 13 kg.",
+    "Mirip sebaran orang dewasa."
+   ],
+   [
+    "Perubahan tiap orang berbeda sedikit, tersebar 1,5 kg.",
+    "Ada yang turun banyak, ada yang sedikit."
+   ],
+   [
+    "Batas buktinya 5%.",
+    "Dipakai untuk kedua uji."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Dua daftar dengan urutan orang yang sama.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-ratanya turun 2 kg.</p>",
+    "keluaran": "rata-rata sebelum 75.0 kg, sesudah 73.0 kg, turun 2.0 kg"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Beda rata-rata dibagi galat baku, lalu luas ekor sebaran t dihitung langsung.</p>",
+    "baca": "<p><b>Cara membacanya.</b> t hanya 0,30. Menurut uji ini, 2 kg mudah terjadi karena kebetulan.</p>",
+    "keluaran": "simpangan baku sebelum 13.6, sesudah 13.2\ngalat baku 6.71 | t = 2,0 / 6.71 = 0.30 | nilai p 0.77"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p><code>np.ptp</code> menghitung jarak terbesar dan terkecil.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Jarak antarorang 38 kg, sedangkan yang dicari hanya 2 kg. Padahal semua orang turun.</p>",
+    "keluaran": "jarak peserta teringan dan terberat: 38 kg\nturun tiap orang: 2 1 1 3 2 1 3 3 kg"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Rumus t yang sama, tetapi masukannya selisih tiap orang.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Galat bakunya mengecil dari 6,71 menjadi 0,33, sehingga t menjadi 6,1.</p>",
+    "keluaran": "simpangan baku selisih 0.93 | galat baku 0.93 / akar 8 = 0.33\nt = 2,0 / 0.33 = 6.1 | nilai p 0.0005\nselang 95%: turun 1.2 sampai 2.8 kg"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Program tiruan dibuat dengan penurunan yang sudah kita ketahui.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Penurunan 2 kg ditemukan pada 90% program oleh uji berpasangan, dan 0% oleh uji dua kelompok.</p>",
+    "keluaran": "turun sebenarnya | terdeteksi uji t biasa | terdeteksi uji t berpasangan\n            0 kg |                   0.0% |                         4.7%\n            1 kg |                   0.0% |                        37.0%\n            2 kg |                   0.0% |                        89.8%\n            3 kg |                   0.0% |                        99.7%"
+   }
+  ],
+  "hasil": "<p>Setiap garis biru adalah satu orang.</p>\n<ul><li><b>Semua garis menurun</b>, walau titik awalnya sangat berbeda.</li><li><b>Garis kuning</b> adalah rata-ratanya, turun 2 kg.</li><li><b>Yang dinilai uji berpasangan</b> adalah kemiringan garis, bukan tinggi titiknya.</li></ul>",
+  "file": "statville_102_diet.py",
+  "keluaran_penuh": "rata-rata sebelum 75.0 kg, sesudah 73.0 kg, turun 2.0 kg\n\nsimpangan baku sebelum 13.6, sesudah 13.2\ngalat baku 6.71 | t = 2,0 / 6.71 = 0.30 | nilai p 0.77\n\njarak peserta teringan dan terberat: 38 kg\nturun tiap orang: 2 1 1 3 2 1 3 3 kg\n\nsimpangan baku selisih 0.93 | galat baku 0.93 / akar 8 = 0.33\nt = 2,0 / 0.33 = 6.1 | nilai p 0.0005\nselang 95%: turun 1.2 sampai 2.8 kg\n\nturun sebenarnya | terdeteksi uji t biasa | terdeteksi uji t berpasangan\n            0 kg |                   0.0% |                         4.7%\n            1 kg |                   0.0% |                        37.0%\n            2 kg |                   0.0% |                        89.8%\n            3 kg |                   0.0% |                        99.7%",
+  "waktu": "0,9",
+  "grafik": "grafik/grafik_102.png"
+ }
+}

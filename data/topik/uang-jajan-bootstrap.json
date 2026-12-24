@@ -1,0 +1,411 @@
+{
+ "template": "metode",
+ "no": 109,
+ "judul": "Cuma bertanya ke 30 teman, bisa menebak uang jajan sekampus?",
+ "bidang": "Survei",
+ "konsep": "Rumus selang kepercayaan → bootstrap",
+ "title": "Cuma bertanya ke 30 teman, bisa menebak uang jajan sekampus?",
+ "desc": "Tidak semua angka punya rumus ketidakpastian yang mudah. Dijelaskan dari s/√n sampai bootstrap.",
+ "sumber": "Efron, Bootstrap Methods: Another Look at the Jackknife (Annals of Statistics, 1979). Uang jajan di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Tanya 30 teman, <span class=\"hl\">menebak 12.000 orang</span>",
+   "cerita": "<p>Untuk tugas kuliah, kamu ingin tahu uang jajan mahasiswa sekampusmu. Ada 12.000 orang. Kamu sempat bertanya ke 30 orang saja.</p>\n<p>Yang di tengah menjawab 40 ribu sehari. Kamu menulis “mahasiswa kampus ini umumnya jajan 40 ribu sehari”.</p>\n<p>Dosenmu bertanya: “Kalau kamu bertanya ke 30 orang lain, jawabannya masih 40 ribu?” Kamu tidak mungkin mengulang surveinya ratusan kali. Lalu bagaimana menjawabnya?</p>",
+   "hero_svg": "<g class=\"ink thin\"><circle cx=\"40\" cy=\"80\" r=\"8\"/><circle cx=\"53\" cy=\"106\" r=\"8\"/><circle cx=\"40\" cy=\"132\" r=\"8\"/><circle cx=\"53\" cy=\"158\" r=\"8\"/><circle cx=\"40\" cy=\"184\" r=\"8\"/><circle cx=\"53\" cy=\"210\" r=\"8\"/><circle cx=\"40\" cy=\"236\" r=\"8\"/><circle cx=\"53\" cy=\"262\" r=\"8\"/><circle cx=\"66\" cy=\"80\" r=\"8\"/><circle cx=\"79\" cy=\"106\" r=\"8\"/><circle cx=\"66\" cy=\"132\" r=\"8\"/><circle cx=\"79\" cy=\"158\" r=\"8\"/><circle cx=\"66\" cy=\"184\" r=\"8\"/><circle cx=\"79\" cy=\"210\" r=\"8\"/><circle cx=\"66\" cy=\"236\" r=\"8\"/><circle cx=\"79\" cy=\"262\" r=\"8\"/><circle cx=\"92\" cy=\"80\" r=\"8\"/><circle cx=\"105\" cy=\"106\" r=\"8\"/><circle cx=\"92\" cy=\"132\" r=\"8\"/><circle cx=\"105\" cy=\"158\" r=\"8\"/><circle cx=\"92\" cy=\"184\" r=\"8\"/><circle cx=\"105\" cy=\"210\" r=\"8\"/><circle cx=\"92\" cy=\"236\" r=\"8\"/><circle cx=\"105\" cy=\"262\" r=\"8\"/><circle cx=\"118\" cy=\"80\" r=\"8\"/><circle cx=\"131\" cy=\"106\" r=\"8\"/><circle cx=\"118\" cy=\"132\" r=\"8\"/><circle cx=\"131\" cy=\"158\" r=\"8\"/><circle cx=\"118\" cy=\"184\" r=\"8\"/><circle cx=\"131\" cy=\"210\" r=\"8\"/><circle cx=\"118\" cy=\"236\" r=\"8\"/><circle cx=\"131\" cy=\"262\" r=\"8\"/><circle cx=\"144\" cy=\"80\" r=\"8\"/><circle cx=\"157\" cy=\"106\" r=\"8\"/><circle cx=\"144\" cy=\"132\" r=\"8\"/><circle cx=\"157\" cy=\"158\" r=\"8\"/><circle cx=\"144\" cy=\"184\" r=\"8\"/><circle cx=\"157\" cy=\"210\" r=\"8\"/><circle cx=\"144\" cy=\"236\" r=\"8\"/><circle cx=\"157\" cy=\"262\" r=\"8\"/><circle cx=\"170\" cy=\"80\" r=\"8\"/><circle cx=\"183\" cy=\"106\" r=\"8\"/><circle cx=\"170\" cy=\"132\" r=\"8\"/><circle cx=\"183\" cy=\"158\" r=\"8\"/><circle cx=\"170\" cy=\"184\" r=\"8\"/><circle cx=\"183\" cy=\"210\" r=\"8\"/><circle cx=\"170\" cy=\"236\" r=\"8\"/><circle cx=\"183\" cy=\"262\" r=\"8\"/><circle cx=\"196\" cy=\"80\" r=\"8\"/><circle cx=\"209\" cy=\"106\" r=\"8\"/><circle cx=\"196\" cy=\"132\" r=\"8\"/><circle cx=\"209\" cy=\"158\" r=\"8\"/><circle cx=\"196\" cy=\"184\" r=\"8\"/><circle cx=\"209\" cy=\"210\" r=\"8\"/><circle cx=\"196\" cy=\"236\" r=\"8\"/><circle cx=\"209\" cy=\"262\" r=\"8\"/><circle cx=\"222\" cy=\"80\" r=\"8\"/><circle cx=\"235\" cy=\"106\" r=\"8\"/><circle cx=\"222\" cy=\"132\" r=\"8\"/><circle cx=\"235\" cy=\"158\" r=\"8\"/><circle cx=\"222\" cy=\"184\" r=\"8\"/><circle cx=\"235\" cy=\"210\" r=\"8\"/><circle cx=\"222\" cy=\"236\" r=\"8\"/><circle cx=\"235\" cy=\"262\" r=\"8\"/></g><g class=\"ink\"><rect x=\"330\" y=\"90\" width=\"180\" height=\"210\" rx=\"12\"/><path d=\"M356 134 H484 M356 166 H484 M356 198 H440\"/></g><g class=\"acc\"><path d=\"M356 236 H484 V272 H356 Z\"/><circle cx=\"118\" cy=\"158\" r=\"9\"/><circle cx=\"170\" cy=\"210\" r=\"9\"/><circle cx=\"92\" cy=\"236\" r=\"9\"/></g><text x=\"420\" y=\"261\" class=\"hand acc-t\" text-anchor=\"middle\">40 ribu?</text><text x=\"140\" y=\"330\" class=\"hand\" text-anchor=\"middle\">12.000 mahasiswa</text><text x=\"420\" y=\"330\" class=\"hand\" text-anchor=\"middle\">30 jawaban</text>",
+   "hero_alt": "Sketsa: kerumunan mahasiswa, tiga di antaranya terpilih, dan lembar jawaban survei",
+   "stats": [
+    [
+     "30",
+     "orang yang ditanya, dari 12.000 mahasiswa.",
+     "Simulasi StatVille"
+    ],
+    [
+     "34 sampai 50",
+     "ribu rupiah, rentang yang didapat tanpa bertanya ke satu orang pun lagi.",
+     "Hasil bootstrap di halaman ini"
+    ],
+    [
+     "1979",
+     "tahun Bradley Efron memperkenalkan bootstrap, saat komputer mulai cukup murah untuk mengulang hitungan.",
+     "Annals of Statistics"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Satu survei hanya memberi satu jawaban",
+   "lead": "Yang dicari dosenmu adalah seberapa jauh jawaban itu bisa bergeser kalau orangnya berganti.",
+   "isi": "<h3>Mencicipi sop</h3>\n<p>Kamu mencicipi satu sendok untuk menilai sepanci sop. Untuk tahu apakah sendokmu mewakili, cara terbaik adalah mencicipi berkali-kali dari panci yang sama.</p>\n<p>Masalahnya, pancinya sudah tidak ada. Yang tersisa hanya semangkuk kecil. Tetapi kalau mangkuk itu diambil dari panci yang diaduk rata, isinya mirip panci. Mencicipi berkali-kali dari mangkuk bisa menggantikannya.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana rumus biasa menjawabnya?",
+     "d2"
+    ],
+    [
+     "Kenapa rumusnya tidak cukup?",
+     "m1"
+    ],
+    [
+     "Bagaimana mengulang survei tanpa bertanya lagi?",
+     "p1"
+    ],
+    [
+     "Kapan cara ini menipu?",
+     "p4"
+    ]
+   ],
+   "peta": {
+    "judul": "Peta pemecahan masalahnya",
+    "lead": "Setiap langkah untuk menyelesaikan masalahnya adalah satu tahap dari metodenya.",
+    "baris": [
+     [
+      "Dasar",
+      "Menghitung rata-rata dan ayunannya dengan rumus",
+      "Selang kepercayaan: x̄ ± t·s/√n",
+      ""
+     ],
+     [
+      "Masalah",
+      "Yang dicari median, dan rumusnya hanya untuk rata-rata",
+      "Statistik tanpa rumus galat baku yang mudah",
+      "mas"
+     ],
+     [
+      "Pengembangan",
+      "Mengundi ulang 30 jawaban itu ribuan kali",
+      "Bootstrap: sampel ulang dengan pengembalian",
+      "kem"
+     ]
+    ]
+   }
+  },
+  "dasar": {
+   "nama": "selang kepercayaan dengan rumus",
+   "h2": "Tebakan plus minus ayunannya",
+   "lead": "Selang kepercayaan adalah rentang yang dibuat dengan cara yang 95% kali memuat nilai sebenarnya. Untuk rata-rata uang jajan, ada rumusnya.",
+   "langkah": [
+    {
+     "judul": "Kumpulkan 30 jawaban",
+     "label": "Datanya apa?",
+     "isi": "<p>Jawabannya dari 13 sampai 126 ribu sehari. Kebanyakan di antara 20 dan 50, beberapa orang jauh di atasnya. Rata-ratanya 50,2 ribu dan yang di tengah 40 ribu.</p>",
+     "metode": {
+      "nama": "sampel",
+      "rumus": "\\[ x_1, \\dots, x_{30} \\quad \\text{dari populasi } 12.000 \\text{ orang} \\]",
+      "baca": "<p>Sampel adalah yang ditanya. Populasi adalah semua yang ingin diketahui.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 240\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><text x=\"50.0\" y=\"214\" text-anchor=\"middle\">0</text><text x=\"134.4\" y=\"214\" text-anchor=\"middle\">20</text><text x=\"218.9\" y=\"214\" text-anchor=\"middle\">40</text><text x=\"303.3\" y=\"214\" text-anchor=\"middle\">60</text><text x=\"387.8\" y=\"214\" text-anchor=\"middle\">80</text><text x=\"472.2\" y=\"214\" text-anchor=\"middle\">100</text><text x=\"556.7\" y=\"214\" text-anchor=\"middle\">120</text></g><circle cx=\"103\" cy=\"184\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"124\" cy=\"184\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"124\" cy=\"171\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"145\" cy=\"184\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"145\" cy=\"171\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"145\" cy=\"158\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"145\" cy=\"145\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"166\" cy=\"184\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"187\" cy=\"184\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"187\" cy=\"171\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"208\" cy=\"184\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"208\" cy=\"171\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"208\" cy=\"158\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"208\" cy=\"145\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"229\" cy=\"184\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"229\" cy=\"171\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"229\" cy=\"158\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"251\" cy=\"184\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"251\" cy=\"171\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"272\" cy=\"184\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"272\" cy=\"171\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"272\" cy=\"158\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"314\" cy=\"184\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"314\" cy=\"171\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"377\" cy=\"184\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"398\" cy=\"184\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"525\" cy=\"184\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"525\" cy=\"171\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"567\" cy=\"184\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"588\" cy=\"184\" r=\"6\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"3\" stroke-linejoin=\"round\" d=\"M218.9 194.0 L218.9 53.0\"/><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"3\" stroke-dasharray=\"8 6\" stroke-linejoin=\"round\" d=\"M262.0 194.0 L262.0 79.2\"/><text x=\"210.4\" y=\"43.1\" class=\"hand\" text-anchor=\"end\" style=\"fill:#2563EB\">median 40</text><text x=\"273.8\" y=\"79.2\" class=\"hand\" text-anchor=\"start\" style=\"fill:#B45309\">rata-rata 50</text><path d=\"M50 194.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"236\" class=\"hand sm\" text-anchor=\"middle\">uang jajan (ribu rupiah)</text><text x=\"20\" y=\"18\" class=\"hand sm\"></text></svg>",
+     "ket": "Setiap bulatan satu orang, dikelompokkan per lima ribu."
+    },
+    {
+     "judul": "Hitung ayunan rata-ratanya",
+     "label": "Plus minus berapa?",
+     "isi": "<p>Jawabannya tersebar 32,2 ribu. Karena yang dirata-ratakan 30 orang, ayunan rata-ratanya mengecil: 32,2 dibagi akar 30, yaitu 5,9 ribu. Jadi rata-ratanya diperkirakan <b>38 sampai 62 ribu</b>.</p>",
+     "metode": {
+      "nama": "selang kepercayaan rata-rata",
+      "rumus": "\\[ \\bar{x} \\pm t^{*} \\frac{s}{\\sqrt{n}} = 50{,}2 \\pm 2{,}05 \\times \\frac{32{,}2}{\\sqrt{30}} = 38 \\text{ sampai } 62 \\]",
+      "baca": "<p>s simpangan baku, n banyak orang, t* = 2,05 dari tabel untuk 30 orang.</p>"
+     }
+    }
+   ]
+  },
+  "masalah": {
+   "h2": "Rumusnya menjawab pertanyaan yang lain",
+   "lead": "Kamu bertanya tentang mahasiswa yang di tengah. Rumus itu bicara tentang rata-rata.",
+   "langkah": [
+    {
+     "judul": "Datanya berat sebelah",
+     "label": "Kenapa tidak pakai rata-rata saja?",
+     "isi": "<p>Dua puluh dari 30 orang jajannya di bawah rata-rata. Beberapa orang yang jajan di atas 100 ribu menarik angkanya. Untuk menggambarkan mahasiswa pada umumnya, median lebih cocok.</p>",
+     "metode": {
+      "nama": "sebaran miring",
+      "rumus": "\\[ \\bar{x} = 50{,}2 > \\tilde{x} = 40 \\]",
+      "baca": "<p>Rata-rata jauh di atas median adalah tanda ada ekor di kanan.</p>"
+     }
+    },
+    {
+     "judul": "Median tidak punya rumus semudah itu",
+     "label": "Tinggal ganti rumusnya?",
+     "isi": "<p>Rumus s/√n lahir dari sifat penjumlahan. Median tidak dijumlahkan, melainkan dipilih dari urutan. Rumusnya ada, tetapi meminta kamu tahu dulu bentuk sebaran seluruh kampus, yaitu hal yang justru sedang dicari.</p>\n<p>Hal yang sama terjadi untuk banyak angka lain: rasio, selisih dua median, atau korelasi.</p>",
+     "metode": {
+      "nama": "galat baku median",
+      "rumus": "\\[ SE(\\tilde{x}) \\approx \\frac{1}{2 f(\\tilde{x}) \\sqrt{n}} \\]",
+      "baca": "<p>f adalah kepadatan populasi di sekitar mediannya, dan itu tidak diketahui.</p>"
+     }
+    }
+   ],
+   "perlu": "<p>Yang dibutuhkan adalah cara yang:</p>\n<ul><li><b>Berlaku untuk angka apa saja</b>, median, rasio, atau yang lain.</li><li><b>Tidak meminta bentuk populasi</b>, cukup 30 jawaban yang sudah ada.</li></ul>"
+  },
+  "pengembangan": {
+   "nama": "bootstrap",
+   "h2": "Undi ulang jawaban yang sudah ada",
+   "lead": "Bootstrap meniru pengulangan survei dengan mengambil ulang data dari sampel yang ada. Tiga puluh jawabanmu diperlakukan sebagai kampus mini, lalu ditanyai lagi berkali-kali.",
+   "langkah": [
+    {
+     "judul": "Masukkan jawaban ke mangkuk, lalu undi",
+     "label": "Bagaimana mengulang survei?",
+     "isi": "<p>Coba dengan lima orang dulu: 20, 25, 30, 40, 85. Tulis di kertas, masukkan ke mangkuk. Ambil satu, catat, <b>kembalikan</b>, ambil lagi, sampai lima kali.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Undian</th><th>Yang terambil</th><th>Median</th></tr><tr class=\"pilih\"><td>Asli</td><td>20 25 30 40 85</td><td><b>30</b></td></tr><tr><td>1</td><td>25 25 30 40 40</td><td>30</td></tr><tr><td>2</td><td>20 25 25 40 85</td><td>25</td></tr><tr><td>3</td><td>25 25 40 40 85</td><td>40</td></tr><tr><td>4</td><td>40 40 40 85 85</td><td>40</td></tr></table></div>\n<p>Kertasnya harus dikembalikan. Kalau tidak, setiap undian berisi lima orang yang sama dan mediannya tidak pernah berubah.</p>",
+     "metode": {
+      "nama": "sampel ulang dengan pengembalian",
+      "rumus": "\\[ x_1^{*}, \\dots, x_n^{*} \\sim \\{x_1, \\dots, x_n\\} \\]",
+      "baca": "<p>Tanda bintang berarti hasil undian ulang. Banyaknya sama dengan sampel asli, dan satu orang boleh terambil beberapa kali.</p>"
+     }
+    },
+    {
+     "judul": "Ulangi 10.000 kali",
+     "label": "Seberapa jauh bergeser?",
+     "isi": "<p>Lakukan pada 30 jawaban yang sebenarnya. Setiap undian menghasilkan satu median. Urutkan 10.000 median itu, buang 2,5% terkecil dan 2,5% terbesar. Yang tersisa: <b>34 sampai 50 ribu</b>.</p>\n<p>Itulah jawaban untuk dosenmu. Kalau orangnya berganti, mediannya wajar bergeser di rentang itu.</p>\n<p>Karena ini simulasi, jawabannya bisa dibuka: median sekampus 35 ribu, ada di dalam rentangnya.</p>",
+     "metode": {
+      "nama": "selang persentil bootstrap",
+      "rumus": "\\[ \\left[ \\tilde{x}^{*}_{2{,}5\\%},\\ \\tilde{x}^{*}_{97{,}5\\%} \\right] = [34,\\ 50] \\]",
+      "baca": "<p>Tidak ada rumus khusus median di sini. Kalau yang dicari rasio, cukup ganti yang dihitung di setiap undian.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 270\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><text x=\"88.9\" y=\"244\" text-anchor=\"middle\">25</text><text x=\"153.6\" y=\"244\" text-anchor=\"middle\">30</text><text x=\"218.4\" y=\"244\" text-anchor=\"middle\">35</text><text x=\"283.2\" y=\"244\" text-anchor=\"middle\">40</text><text x=\"348.0\" y=\"244\" text-anchor=\"middle\">45</text><text x=\"412.7\" y=\"244\" text-anchor=\"middle\">50</text><text x=\"477.5\" y=\"244\" text-anchor=\"middle\">55</text><text x=\"542.3\" y=\"244\" text-anchor=\"middle\">60</text><text x=\"607.0\" y=\"244\" text-anchor=\"middle\">65</text></g><g style=\"filter:none;fill:#8DA9C4\"><rect x=\"73.0\" y=\"222.9\" width=\"5.8\" height=\"1.1\"/><rect x=\"79.5\" y=\"223.5\" width=\"5.8\" height=\"0.5\"/><rect x=\"85.9\" y=\"222.0\" width=\"5.8\" height=\"2.0\"/><rect x=\"124.8\" y=\"223.3\" width=\"5.8\" height=\"0.7\"/><rect x=\"131.3\" y=\"221.3\" width=\"5.8\" height=\"2.7\"/><rect x=\"144.2\" y=\"221.5\" width=\"5.8\" height=\"2.5\"/><rect x=\"150.7\" y=\"223.6\" width=\"5.8\" height=\"0.4\"/><rect x=\"157.2\" y=\"223.6\" width=\"5.8\" height=\"0.4\"/><rect x=\"176.6\" y=\"219.1\" width=\"5.8\" height=\"4.9\"/><rect x=\"189.6\" y=\"215.4\" width=\"5.8\" height=\"8.6\"/><rect x=\"196.1\" y=\"219.5\" width=\"5.8\" height=\"4.5\"/><rect x=\"202.5\" y=\"209.4\" width=\"5.8\" height=\"14.6\"/><rect x=\"209.0\" y=\"203.1\" width=\"5.8\" height=\"20.9\"/><rect x=\"215.5\" y=\"189.6\" width=\"5.8\" height=\"34.4\"/><rect x=\"222.0\" y=\"183.1\" width=\"5.8\" height=\"40.9\"/><rect x=\"228.4\" y=\"163.6\" width=\"5.8\" height=\"60.4\"/><rect x=\"234.9\" y=\"155.4\" width=\"5.8\" height=\"68.6\"/><rect x=\"241.4\" y=\"127.2\" width=\"5.8\" height=\"96.8\"/><rect x=\"247.9\" y=\"129.2\" width=\"5.8\" height=\"94.8\"/><rect x=\"254.4\" y=\"128.8\" width=\"5.8\" height=\"95.2\"/><rect x=\"260.8\" y=\"187.8\" width=\"5.8\" height=\"36.2\"/><rect x=\"267.3\" y=\"99.7\" width=\"5.8\" height=\"124.3\"/><rect x=\"273.8\" y=\"178.5\" width=\"5.8\" height=\"45.5\"/><rect x=\"280.3\" y=\"112.1\" width=\"5.8\" height=\"111.9\"/><rect x=\"286.7\" y=\"116.3\" width=\"5.8\" height=\"107.7\"/><rect x=\"293.2\" y=\"93.5\" width=\"5.8\" height=\"130.5\"/><rect x=\"299.7\" y=\"123.5\" width=\"5.8\" height=\"100.5\"/><rect x=\"306.2\" y=\"134.6\" width=\"5.8\" height=\"89.4\"/><rect x=\"312.7\" y=\"218.4\" width=\"5.8\" height=\"5.6\"/><rect x=\"325.6\" y=\"208.0\" width=\"5.8\" height=\"16.0\"/><rect x=\"332.1\" y=\"182.3\" width=\"5.8\" height=\"41.7\"/><rect x=\"338.6\" y=\"112.1\" width=\"5.8\" height=\"111.9\"/><rect x=\"345.0\" y=\"223.3\" width=\"5.8\" height=\"0.7\"/><rect x=\"351.5\" y=\"220.5\" width=\"5.8\" height=\"3.5\"/><rect x=\"358.0\" y=\"217.4\" width=\"5.8\" height=\"6.6\"/><rect x=\"364.5\" y=\"222.2\" width=\"5.8\" height=\"1.8\"/><rect x=\"370.9\" y=\"55.3\" width=\"5.8\" height=\"168.7\"/><rect x=\"377.4\" y=\"223.6\" width=\"5.8\" height=\"0.4\"/><rect x=\"383.9\" y=\"223.3\" width=\"5.8\" height=\"0.7\"/><rect x=\"390.4\" y=\"168.9\" width=\"5.8\" height=\"55.1\"/><rect x=\"396.9\" y=\"210.4\" width=\"5.8\" height=\"13.6\"/><rect x=\"409.8\" y=\"194.7\" width=\"5.8\" height=\"29.3\"/><rect x=\"416.3\" y=\"203.3\" width=\"5.8\" height=\"20.7\"/><rect x=\"422.8\" y=\"213.3\" width=\"5.8\" height=\"10.7\"/><rect x=\"435.7\" y=\"218.9\" width=\"5.8\" height=\"5.1\"/><rect x=\"442.2\" y=\"214.7\" width=\"5.8\" height=\"9.3\"/><rect x=\"461.6\" y=\"218.2\" width=\"5.8\" height=\"5.8\"/><rect x=\"468.1\" y=\"223.8\" width=\"5.8\" height=\"0.2\"/><rect x=\"487.5\" y=\"222.5\" width=\"5.8\" height=\"1.5\"/><rect x=\"494.0\" y=\"222.2\" width=\"5.8\" height=\"1.8\"/><rect x=\"500.5\" y=\"223.6\" width=\"5.8\" height=\"0.4\"/><rect x=\"513.4\" y=\"220.4\" width=\"5.8\" height=\"3.6\"/><rect x=\"519.9\" y=\"223.6\" width=\"5.8\" height=\"0.4\"/><rect x=\"565.3\" y=\"222.2\" width=\"5.8\" height=\"1.8\"/><rect x=\"571.7\" y=\"223.3\" width=\"5.8\" height=\"0.7\"/><rect x=\"578.2\" y=\"223.3\" width=\"5.8\" height=\"0.7\"/><rect x=\"707.8\" y=\"223.8\" width=\"5.8\" height=\"0.2\"/><rect x=\"772.5\" y=\"223.8\" width=\"5.8\" height=\"0.2\"/></g><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"3\" stroke-dasharray=\"7 5\" stroke-linejoin=\"round\" d=\"M205.5 224.0 L205.5 55.3\"/><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"3\" stroke-dasharray=\"7 5\" stroke-linejoin=\"round\" d=\"M412.7 224.0 L412.7 55.3\"/><text x=\"205.5\" y=\"46.9\" class=\"hand\" text-anchor=\"#3A3A3A\" style=\"fill:#2563EB\">34</text><text x=\"412.7\" y=\"46.9\" class=\"hand\" text-anchor=\"#3A3A3A\" style=\"fill:#2563EB\">50</text><path d=\"M50 224.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"266\" class=\"hand sm\" text-anchor=\"middle\">median tiap undian (ribu rupiah)</text><text x=\"20\" y=\"18\" class=\"hand sm\"></text></svg>",
+     "ket": "Sepuluh ribu median dari 30 jawaban yang sama."
+    },
+    {
+     "judul": "Uji janjinya",
+     "label": "Benarkah 95%?",
+     "isi": "<p>Ulangi surveinya 1.000 kali di kampus simulasi. Setiap survei membuat rentangnya sendiri. Berapa persen yang memuat median sekampus?</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Orang yang ditanya</th><th>Rentangnya benar</th></tr><tr><td>5</td><td>93%</td></tr><tr><td>10</td><td>94%</td></tr><tr><td>30</td><td>96%</td></tr><tr><td>100</td><td>95%</td></tr></table></div>\n<p>Mendekati 95%, seperti yang dijanjikan. Saat orangnya sedikit, rentangnya hanya menjadi sangat lebar.</p>",
+     "metode": {
+      "nama": "cakupan (coverage)",
+      "rumus": "",
+      "baca": "<p>95% adalah sifat caranya, bukan peluang untuk satu rentang tertentu.</p>"
+     }
+    },
+    {
+     "judul": "Coba kelabui dengan teman nongkrong",
+     "label": "Kapan ia salah?",
+     "isi": "<p>Sekarang yang ditanya hanya 30 teman di kafe, yang jajannya memang di atas 40 ribu. Hasilnya 49 sampai 63 ribu. Rentangnya sempit, meyakinkan, dan <b>salah</b>, karena median sekampus 35.</p>\n<p>Mengundi ulang mangkuk yang isinya pilih-pilih hanya mengulang pilihan yang sama.</p>",
+     "metode": {
+      "nama": "bias pemilihan",
+      "rumus": "",
+      "baca": "<p>Bootstrap mengukur goyangan karena kebetulan. Ia tidak tahu siapa yang tidak pernah ditanya.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 220\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><text x=\"50.0\" y=\"194\" text-anchor=\"middle\">20</text><text x=\"164.0\" y=\"194\" text-anchor=\"middle\">30</text><text x=\"278.0\" y=\"194\" text-anchor=\"middle\">40</text><text x=\"392.0\" y=\"194\" text-anchor=\"middle\">50</text><text x=\"506.0\" y=\"194\" text-anchor=\"middle\">60</text><text x=\"620.0\" y=\"194\" text-anchor=\"end\">70</text></g><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"9\" stroke-linejoin=\"round\" d=\"M209.6 78.0 L392.0 78.0\"/><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"9\" stroke-linejoin=\"round\" d=\"M380.6 126.0 L540.2 126.0\"/><path style=\"fill:none\" stroke=\"#0F766E\" stroke-width=\"3\" stroke-dasharray=\"7 5\" stroke-linejoin=\"round\" d=\"M221.0 174.0 L221.0 34.8\"/><text x=\"409.1\" y=\"81.4\" class=\"hand\" text-anchor=\"start\" style=\"fill:#2563EB\">dipilih acak</text><text x=\"363.5\" y=\"129.4\" class=\"hand\" text-anchor=\"end\" style=\"fill:#B45309\">teman kafe</text><text x=\"209.6\" y=\"43.4\" class=\"hand\" text-anchor=\"end\" style=\"fill:#0F766E\">sebenarnya 35</text><path d=\"M50 174.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"216\" class=\"hand sm\" text-anchor=\"middle\">median sekampus menurut survei (ribu rupiah)</text><text x=\"20\" y=\"18\" class=\"hand sm\"></text></svg>",
+     "ket": "Dua rentang yang sama-sama tampak rapi. Hanya satu yang memuat jawabannya."
+    }
+   ],
+   "banding": {
+    "judul": "Kapan memakai yang mana?",
+    "kepala": [
+     "",
+     "Rumus",
+     "Bootstrap"
+    ],
+    "baris": [
+     [
+      "Yang diperlukan",
+      "Rumus galat baku untuk angka yang dicari",
+      "Komputer dan sampelnya"
+     ],
+     [
+      "Bisa untuk",
+      "Rata-rata, proporsi, dan beberapa lainnya",
+      "Hampir semua angka"
+     ],
+     [
+      "Di contoh ini",
+      "Rata-rata 38 sampai 62",
+      "Median 34 sampai 50"
+     ],
+     [
+      "Dipakai kalau",
+      "Rumusnya jelas dan anggapannya masuk akal",
+      "Tidak ada rumus mudah, atau datanya miring"
+     ]
+    ]
+   },
+   "asumsi": [
+    [
+     "Orangnya dipilih acak.",
+     "Ini syarat terpenting. Tanpa ini, rentangnya tidak berarti."
+    ],
+    [
+     "Jawabannya tidak saling memengaruhi.",
+     "Sekelompok sahabat yang jajan bersama dihitung hampir seperti satu orang."
+    ],
+    [
+     "Kurang cocok untuk nilai paling ujung.",
+     "Nilai terbesar di populasi tidak bisa didapat dengan mengundi sampel."
+    ],
+    [
+     "Tidak menambah data.",
+     "Sepuluh ribu undian tetap berasal dari 30 orang."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Undi ulang tiga puluh jawabanmu",
+   "lead": "Pilih berapa orang yang ditanya, siapa yang ditanya, dan angka yang dicari.",
+   "coba": [
+    [
+     "Pakai pengaturan awal, lihat 100 survei.",
+     "Berapa yang memuat median sebenarnya?",
+     "<p>98 dari 100.</p>\n<p><b>Artinya:</b> dari 100 mahasiswa yang melakukan survei sepertimu, hanya beberapa yang rentangnya meleset.</p>"
+    ],
+    [
+     "Bandingkan bertanya ke 5 orang dan 200 orang.",
+     "Selebar apa rentangnya?",
+     "<p>Lima orang: 7 sampai 63 ribu. Dua ratus orang: 34 sampai 43 ribu.</p>\n<p><b>Artinya:</b> bootstrap jujur soal ketidaktahuan. Data sedikit menghasilkan rentang yang lebar.</p>"
+    ],
+    [
+     "Ganti menjadi teman kafe.",
+     "Apakah rentangnya masih memuat jawabannya?",
+     "<p>Tidak pernah. Rentangnya 52 sampai 67, dan 0 dari 100 survei yang benar.</p>\n<p><b>Artinya:</b> cara menghitung tidak bisa memperbaiki cara memilih orang.</p>"
+    ],
+    [
+     "Kembalikan, lalu ganti median menjadi rata-rata.",
+     "Perlu rumus baru?",
+     "<p>Tidak. Rentangnya langsung keluar: 34 sampai 55 ribu.</p>\n<p><b>Artinya:</b> prosesnya sama, yang diganti hanya angka yang dihitung di setiap undian.</p>"
+    ]
+   ],
+   "refleksi": "<p>Jadi bisakah 30 teman mewakili 12.000 orang? Bisa, kalau dipilih acak dan jawabannya ditulis sebagai rentang: sekitar 34 sampai 50 ribu, bukan tepat 40 ribu. Kalau ketiga puluhnya teman nongkrongmu, tidak bisa.</p>",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"370\" aria-label=\"Undian ulang dari jawaban survei\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"jk\"><button type=\"button\" class=\"on\" data-v=\"m\">Median</button><button type=\"button\" data-v=\"r\">Rata-rata</button></div></div><div class=\"ctrl col\"><label>Yang ditanya <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"5\" max=\"200\" value=\"30\" step=\"1\"></label><label>Yang kamu tanya <output id=\"pO\"></output><input type=\"range\" id=\"p\" min=\"0\" max=\"1\" value=\"0\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Survei lagi</button><button type=\"button\" class=\"btn\" id=\"sr\">Ulangi 100 survei</button></div></div></div>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Tebakan perlu rentangnya",
+     "Satu angka tidak menunjukkan seberapa jauh ia bisa bergeser."
+    ],
+    [
+     "Rumus tidak selalu ada",
+     "s/√n hanya untuk rata-rata."
+    ],
+    [
+     "Undi ulang, dengan pengembalian",
+     "Sampelnya menjadi kampus mini."
+    ],
+    [
+     "Yang tidak ditanya tetap tidak terwakili",
+     "Pilih orangnya dulu dengan benar."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏠 Harga rumah",
+     "Rentang median harga di satu kota."
+    ],
+    [
+     "💊 Uji klinis kecil",
+     "Selisih median lama sembuh dua kelompok."
+    ],
+    [
+     "🌳 Garis keturunan",
+     "Seberapa yakin sebuah cabang di pohon evolusi."
+    ],
+    [
+     "🤖 Machine learning",
+     "Random forest melatih tiap pohon pada undian ulang."
+    ],
+    [
+     "📈 Risiko investasi",
+     "Mengundi ulang hari-hari naik turunnya harga."
+    ],
+    [
+     "⚽ Statistik pemain",
+     "Rentang kemampuan dari sedikit pertandingan."
+    ]
+   ],
+   "lakukan_judul": "Kalau kamu membuat survei kecil",
+   "lakukan": [
+    "Pilih orangnya acak, misalnya dari daftar nomor mahasiswa.",
+    "Tulis rentangnya, bukan hanya satu angka.",
+    "Pakai median untuk urusan uang.",
+    "Sebutkan siapa yang tidak terjangkau surveimu."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Buat <span class=\"hl\">rentang tebakan</span> dengan Python",
+  "sub": "Rumus dulu untuk rata-rata, lalu undian ulang untuk median.",
+  "rencana": "Undiannya hanya satu baris: <code>rng.choice</code> pada data yang sama.",
+  "sederhana": "Lembaga survei juga menghitung cara pemilihan orangnya, dan mengundi ulang per wilayah.",
+  "alat": [
+   [
+    "numpy",
+    "data simulasi dan semua hitungannya"
+   ],
+   [
+    "matplotlib",
+    "grafik hasilnya"
+   ]
+  ],
+  "data": "Kampus simulasi 12.000 mahasiswa, 30 di antaranya ditanya.",
+  "data_singkat": "30 jawaban dari 12.000 mahasiswa simulasi",
+  "ringkas": "Selang dengan rumus, lihat kemiringannya, undi ulang untuk median, uji cakupannya, lalu cari batasnya.",
+  "alur": [
+   "30 jawaban",
+   "rumus s/√n",
+   "undi ulang",
+   "selang 95%"
+  ],
+  "asumsi": [
+   [
+    "Uang jajan tersebar miring ke kanan.",
+    "Mediannya 35 ribu per hari."
+   ],
+   [
+    "Jawabannya jujur.",
+    "Kenyataannya orang sering hanya mengira-ngira."
+   ],
+   [
+    "30 orang dipilih acak.",
+    "Semua mahasiswa punya peluang sama."
+   ],
+   [
+    "Setiap undian berisi 30 orang.",
+    "Sama banyak dengan sampel aslinya."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Tiga puluh orang diambil acak dari kampus simulasi.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Median 40, rata-rata 50,2 ribu.</p>",
+    "keluaran": "jawaban (ribu rupiah): 13 16 19 20 21 22 24 25 32 34 35 36 37 38 40 41 42 47 47 50 51 54 62 63 78 83 113 113 123 126\nrata-rata 50.2 | median 40"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Rumus galat baku untuk rata-rata.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-ratanya diperkirakan 38 sampai 62 ribu.</p>",
+    "keluaran": "simpangan baku 32.2 | galat baku 32.2 / akar 30 = 5.9\nselang 95% untuk rata-rata: 50.2 +- 2,05 x 5.9 = 38 sampai 62"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Hitung berapa orang yang ada di bawah rata-rata.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dua puluh dari 30. Data ini miring.</p>",
+    "keluaran": "di bawah rata-rata: 20 dari 30 orang | paling besar 126, paling kecil 13\nrumus s / akar n berlaku untuk rata-rata, bukan untuk median"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Contoh lima orang dulu, lalu 10.000 undian untuk 30 orang.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rentang mediannya 34 sampai 50 ribu, dan yang benar 35.</p>",
+    "keluaran": "contoh lima orang: 20 25 30 40 85 | median 30\nundian 1: 25 25 30 40 40  | median 30\nundian 2: 20 25 25 40 85  | median 25\nundian 3: 25 25 40 40 85  | median 40\nundian 4: 40 40 40 85 85  | median 40\n\n10.000 undian dari 30 jawaban: 95% median ada di 34 sampai 50 ribu\nmedian sekampus yang sebenarnya: 35 ribu"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Surveinya diulang 1.000 kali untuk empat ukuran sampel.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rentangnya benar pada 93 sampai 96% survei.</p>",
+    "keluaran": "yang ditanya | selangnya memuat median sekampus\n           5 | 93%\n          10 | 94%\n          30 | 96%\n         100 | 95%"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Sekarang yang ditanya hanya yang jajannya besar.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rentangnya 49 sampai 63 ribu: rapi, sempit, dan salah.</p>",
+    "keluaran": "kalau yang ditanya cuma teman nongkrong di kafe: 49 sampai 63 ribu, padahal yang benar 35"
+   }
+  ],
+  "hasil": "<p>Mendatar median tiap undian, tegak banyaknya.</p>\n<ul><li><b>Batangnya tidak rata</b> karena median hanya bisa jatuh di sekitar angka yang ada di sampel.</li><li><b>Daerah biru muda</b> adalah selang 95%.</li><li><b>Garis hijau</b> adalah median sekampus, di dalam daerah itu tetapi dekat pinggir.</li></ul>",
+  "file": "statville_109_jajan.py",
+  "keluaran_penuh": "jawaban (ribu rupiah): 13 16 19 20 21 22 24 25 32 34 35 36 37 38 40 41 42 47 47 50 51 54 62 63 78 83 113 113 123 126\nrata-rata 50.2 | median 40\n\nsimpangan baku 32.2 | galat baku 32.2 / akar 30 = 5.9\nselang 95% untuk rata-rata: 50.2 +- 2,05 x 5.9 = 38 sampai 62\n\ndi bawah rata-rata: 20 dari 30 orang | paling besar 126, paling kecil 13\nrumus s / akar n berlaku untuk rata-rata, bukan untuk median\n\ncontoh lima orang: 20 25 30 40 85 | median 30\nundian 1: 25 25 30 40 40  | median 30\nundian 2: 20 25 25 40 85  | median 25\nundian 3: 25 25 40 40 85  | median 40\nundian 4: 40 40 40 85 85  | median 40\n\n10.000 undian dari 30 jawaban: 95% median ada di 34 sampai 50 ribu\nmedian sekampus yang sebenarnya: 35 ribu\n\nyang ditanya | selangnya memuat median sekampus\n           5 | 93%\n          10 | 94%\n          30 | 96%\n         100 | 95%\n\nkalau yang ditanya cuma teman nongkrong di kafe: 49 sampai 63 ribu, padahal yang benar 35",
+  "waktu": "4,2",
+  "grafik": "grafik/grafik_109.png"
+ }
+}
