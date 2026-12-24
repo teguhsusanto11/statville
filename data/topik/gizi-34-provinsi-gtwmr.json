@@ -1,0 +1,503 @@
+{
+ "template": "metode",
+ "no": 121,
+ "judul": "Kenapa satu resep gizi tidak cocok untuk semua provinsi?",
+ "bidang": "Kesehatan masyarakat",
+ "konsep": "Regresi linear → GWR → GTWR → GTWMR",
+ "title": "Kenapa satu resep gizi tidak cocok untuk semua provinsi?",
+ "desc": "Sanitasi yang sama berkaitan dengan stunting secara berbeda di tiap daerah. Dijelaskan dari regresi biasa sampai GTWMR, model yang membaca ruang, waktu, dan tiga angka gizi sekaligus.",
+ "sumber": "Teguh Susanto, Pemodelan GTWMR untuk Kasus Malnutrisi Balita di Indonesia (tesis magister, Universitas Airlangga, 2026), data Dashboard Percepatan Penurunan Stunting. Brunsdon, Fotheringham & Charlton (1996) untuk GWR. Huang, Wu & Barry (2010) untuk GTWR. Harini dkk. (2012) untuk GWMR. Angka model di halaman ini dihitung ulang untuk StatVille dan bisa berbeda dari naskah tesisnya.",
+ "kerja": {
+  "hook": {
+   "h1": "Resepnya sama. <span class=\"hl\">Hasilnya beda di tiap provinsi.</span>",
+   "cerita": "<p>Bayangkan kamu punya satu anggaran untuk menurunkan stunting di seluruh Indonesia. Data nasional bilang: daerah yang sanitasinya lebih baik, stuntingnya lebih rendah. Jadi bangun jamban di mana-mana?</p>\n<p>Lalu kamu lihat per daerah. Di Bali kaitannya kuat sekali. Di Sumatera Utara hampir tidak terlihat.</p>\n<p>Aturan nasionalnya tidak salah hitung. Ia hanya rata-rata dari 34 cerita yang berbeda.</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M190 60 H370 V170 H190 Z\"/></g><g class=\"ink thin\"><path d=\"M212 92 H348 M212 116 H348 M212 140 H300\"/></g><text x=\"280\" y=\"44\" class=\"hand\" text-anchor=\"middle\">satu resep nasional</text><g class=\"ink thin\"><path d=\"M230 180 L110 262 M280 180 V262 M330 180 L450 262\" stroke-dasharray=\"7 6\"/></g><g class=\"acc\"><circle cx=\"100\" cy=\"310\" r=\"40\"/></g><g class=\"ink\"><circle cx=\"280\" cy=\"310\" r=\"40\"/><circle cx=\"460\" cy=\"310\" r=\"40\"/></g><text x=\"100\" y=\"318\" class=\"hand acc-t\" text-anchor=\"middle\">−0,88</text><text x=\"280\" y=\"318\" class=\"hand\" text-anchor=\"middle\">−0,38</text><text x=\"460\" y=\"318\" class=\"hand\" text-anchor=\"middle\">+0,03</text><text x=\"100\" y=\"380\" class=\"hand sm\" text-anchor=\"middle\">Bali</text><text x=\"280\" y=\"380\" class=\"hand sm\" text-anchor=\"middle\">DI Yogyakarta</text><text x=\"460\" y=\"380\" class=\"hand sm\" text-anchor=\"middle\">Sumatera Utara</text>",
+   "hero_alt": "Sketsa: satu lembar resep nasional terhubung ke tiga provinsi dengan angka yang berbeda",
+   "stats": [
+    [
+     "21,5%",
+     "balita Indonesia mengalami stunting pada 2023, atau sekitar satu dari lima.",
+     "Kemenkes, SKI 2023"
+    ],
+    [
+     "34 × 5",
+     "provinsi dan tahun yang diikuti: 2019, lalu 2021 sampai 2024. Tahun 2020 kosong karena pandemi.",
+     "Data tesis GTWMR"
+    ],
+    [
+     "3 angka",
+     "stunting, wasting, dan underweight, dibaca bersama dalam satu model.",
+     "Data tesis GTWMR"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Satu garis untuk 34 cerita",
+   "lead": "Regresi linear mencari satu aturan yang berlaku di mana saja dan kapan saja. Masalahnya, gizi balita berbeda menurut tempat, berubah menurut tahun, dan diukur dengan tiga angka yang saling terkait.",
+   "isi": "<h3>Bertanya soal harga kos</h3>\n<p>Kamu mau tahu harga kos yang wajar di Jogja. Kamu tidak akan merata-ratakan harga se-Indonesia. Kamu bertanya ke orang Jogja dulu, lalu Solo dan Semarang, dan hampir tidak menghiraukan harga di Jayapura.</p>\n<p>Kamu juga lebih percaya harga tahun ini daripada harga lima tahun lalu.</p>\n<p>Itulah seluruh ide halaman ini: <b>yang dekat lebih didengar</b>, dekat tempatnya dan dekat waktunya.</p>\n<p class=\"note\">Stunting: tubuh pendek untuk usianya, tanda kekurangan gizi yang lama. Wasting: terlalu kurus untuk tingginya, tanda yang mendadak. Underweight: berat badan kurang untuk usianya.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana satu aturan nasional dibuat?",
+     "d2"
+    ],
+    [
+     "Apa buktinya aturan itu tidak seragam?",
+     "m1"
+    ],
+    [
+     "Bagaimana memberi tiap provinsi aturannya sendiri?",
+     "p1"
+    ],
+    [
+     "Datanya lima tahun. Bagaimana memperlakukannya?",
+     "p3"
+    ],
+    [
+     "Kenapa tiga angka gizi dihitung bersama?",
+     "p5"
+    ],
+    [
+     "Apakah model yang lebih rumit memang lebih baik?",
+     "p8"
+    ]
+   ],
+   "peta": {
+    "judul": "Peta pemecahan masalahnya",
+    "lead": "Setiap langkah untuk menyelesaikan masalahnya adalah satu tahap dari metodenya.",
+    "baris": [
+     [
+      "Dasar",
+      "Mencari satu aturan dari sembilan faktor ke angka gizi",
+      "Regresi linear",
+      ""
+     ],
+     [
+      "Masalah 1",
+      "Aturannya ternyata berbeda di tiap daerah",
+      "Heterogenitas spasial",
+      "mas"
+     ],
+     [
+      "Pengembangan 1",
+      "Setiap provinsi mendengarkan tetangganya",
+      "GWR: bobot ruang",
+      "kem"
+     ],
+     [
+      "Masalah 2",
+      "Datanya lima tahun, dan keadaannya berubah",
+      "Data panel",
+      "mas"
+     ],
+     [
+      "Pengembangan 2",
+      "Tahun yang dekat juga lebih didengar",
+      "GTWR: bobot ruang × waktu",
+      "kem"
+     ],
+     [
+      "Masalah 3",
+      "Tiga angka gizi saling terkait",
+      "Respon multivariat",
+      "mas"
+     ],
+     [
+      "Pengembangan 3",
+      "Ketiganya dijelaskan dalam satu model",
+      "GTWMR: matriks Y dan Σ",
+      "kem"
+     ]
+    ]
+   }
+  },
+  "dasar": {
+   "nama": "satu regresi linear",
+   "h2": "Satu aturan untuk seluruh Indonesia",
+   "lead": "Mulai dari yang paling sederhana: anggap hubungan antara sanitasi dan stunting sama di semua provinsi, setiap tahun.",
+   "langkah": [
+    {
+     "judul": "Kumpulkan data yang berulang",
+     "label": "Datanya seperti apa?",
+     "isi": "<p>Setiap provinsi dicatat lima kali. Jadi ada 34 × 5 = <b>170 baris</b>.</p>\n<p>Setiap baris berisi tiga angka gizi yang ingin dijelaskan, dan sembilan penjelas: imunisasi, ketahanan pangan, KB modern, sanitasi, air minum, jaminan kesehatan, bantuan sosial, keragaman pangan, dan ASI eksklusif.</p>",
+     "metode": {
+      "nama": "data panel",
+      "rumus": "\\[ y_{it}: \\text{angka gizi provinsi } i \\text{ pada tahun } t \\]",
+      "baca": "<p>Panel berarti tempat yang sama diamati berulang kali. Ingat dua huruf kecilnya, i dan t. Nanti keduanya dipakai.</p>"
+     }
+    },
+    {
+     "judul": "Tarik satu aturan",
+     "label": "Kalau sanitasi naik, stunting bagaimana?",
+     "isi": "<p>Regresi menimbang sembilan penjelas sekaligus. Hasilnya untuk sanitasi: setiap naik 1 poin, stunting cenderung lebih rendah <b>0,30 poin</b>, di provinsi mana pun.</p>\n<p>Kalau cakupan sanitasi berbeda 10 poin, stuntingnya diperkirakan berbeda 3 poin. Satu angka, mudah diingat, mudah dijadikan kebijakan.</p>",
+     "metode": {
+      "nama": "kuadrat terkecil",
+      "rumus": "\\[ \\hat{\\boldsymbol\\beta} = (\\mathbf X^{\\top}\\mathbf X)^{-1}\\mathbf X^{\\top}\\mathbf y \\]",
+      "baca": "<p>X berisi penjelasnya, y berisi angka stuntingnya. Rumus ini mencari koefisien yang membuat total kuadrat melesetnya sekecil mungkin. Setiap baris bersuara sama keras.</p>"
+     }
+    }
+   ]
+  },
+  "masalah": {
+   "h2": "Aturannya berbeda di tiap daerah",
+   "lead": "Aturan nasional itu hanya menjelaskan 48% perbedaan stunting. Sebagian sisanya bukan kebetulan. Ada polanya.",
+   "langkah": [
+    {
+     "judul": "Belah datanya per wilayah",
+     "label": "Apakah aturannya memang sama?",
+     "isi": "<p>Coba cara paling polos. Bagi Indonesia menjadi empat wilayah, lalu tarik satu garis di masing-masing, hanya dari sanitasi ke stunting.</p>\n<p>Di Jawa, Bali, dan NTB, kaitannya tiga kali lebih kuat daripada di Sulawesi ke timur. Satu angka nasional terlalu lemah untuk yang pertama dan terlalu kuat untuk yang kedua.</p>",
+     "metode": {
+      "nama": "heterogenitas spasial",
+      "rumus": "\\[ \\beta_{\\text{Jawa}} \\neq \\beta_{\\text{Sulawesi}} \\neq \\dots \\]",
+      "baca": "<p>Heterogen berarti tidak seragam. Yang tidak seragam di sini adalah hubungannya, bukan hanya angkanya.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 216\" class=\"sk\" role=\"img\"><text x=\"221\" y=\"36\" class=\"hand\" text-anchor=\"end\">Jawa, Bali, NTB</text><rect x=\"235\" y=\"14\" width=\"245.0\" height=\"30\" rx=\"5\" fill=\"#2563EB\" fill-opacity=\".4\" stroke=\"#2563EB\" stroke-width=\"1.8\"/><text x=\"490.0\" y=\"36\" class=\"hand\">−0,61</text><text x=\"221\" y=\"84\" class=\"hand\" text-anchor=\"end\">Kalimantan</text><rect x=\"235\" y=\"62\" width=\"200.8\" height=\"30\" rx=\"5\" fill=\"#8DA9C4\" fill-opacity=\".4\" stroke=\"#8DA9C4\" stroke-width=\"1.8\"/><text x=\"445.8\" y=\"84\" class=\"hand\">−0,50</text><text x=\"221\" y=\"132\" class=\"hand\" text-anchor=\"end\">Sumatera</text><rect x=\"235\" y=\"110\" width=\"192.8\" height=\"30\" rx=\"5\" fill=\"#8DA9C4\" fill-opacity=\".4\" stroke=\"#8DA9C4\" stroke-width=\"1.8\"/><text x=\"437.8\" y=\"132\" class=\"hand\">−0,48</text><text x=\"221\" y=\"180\" class=\"hand\" text-anchor=\"end\">Sulawesi ke timur</text><rect x=\"235\" y=\"158\" width=\"76.3\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".4\" stroke=\"#F59E0B\" stroke-width=\"1.8\"/><text x=\"321.3\" y=\"180\" class=\"hand\">−0,19</text></svg>",
+     "ket": "Perubahan stunting (poin) untuk setiap 1 poin sanitasi, dihitung terpisah di tiap wilayah."
+    },
+    {
+     "judul": "Periksa dengan uji resmi",
+     "label": "Bukan cuma perasaan?",
+     "isi": "<p>Regresi biasa juga menganggap melesetnya sama lebar di mana-mana. Anggapan ini bisa diuji. Kalau angkanya melewati <b>16,92</b>, melesetnya tidak seragam.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Angka gizi</th><th>Hasil uji</th><th>Artinya</th></tr><tr><td>Stunting</td><td>21,98</td><td>tidak seragam</td></tr><tr><td>Wasting</td><td>30,76</td><td>tidak seragam</td></tr><tr><td>Underweight</td><td>20,12</td><td>tidak seragam</td></tr></table></div>\n<p>Ketiganya melewati batas. Ada daerah yang ditebak cukup tepat, ada yang meleset jauh.</p>",
+     "metode": {
+      "nama": "uji Breusch-Pagan",
+      "rumus": "\\[ BP = N \\times R^2_{e^2}, \\qquad \\chi^2_{0{,}05;\\,9} = 16{,}92 \\]",
+      "baca": "<p>Kuadrat sisanya diregresikan lagi pada penjelas yang sama. Kalau sisa itu bisa ditebak, berarti lebarnya mengikuti keadaan daerahnya. Uji ini memeriksa lebar sisa, sedangkan langkah sebelumnya memeriksa hubungannya. Keduanya memberi petunjuk yang searah.</p>"
+     }
+    }
+   ],
+   "perlu": "<p>Aturan yang lebih cocok harus bisa menjawab tiga hal:</p>\n<ul><li><b>Tempat berbeda, aturan berbeda.</b> Ini masalah heterogenitas.</li><li><b>Tahun berbeda, keadaan berubah.</b> Ini masalah data panel.</li><li><b>Tiga angka gizi saling terkait.</b> Ini masalah multivariat.</li></ul>\n<p>Ketiganya diselesaikan satu per satu di bagian berikutnya.</p>"
+  },
+  "pengembangan": {
+   "nama": "GWR, GTWR, lalu GTWMR",
+   "h2": "Tambahkan ruang, lalu waktu, lalu respon",
+   "lead": "Setiap metode di sini memperbaiki satu kekurangan metode sebelumnya. Rumus intinya hampir tidak berubah. Yang berubah adalah siapa yang didengar, dan apa yang dijelaskan.",
+   "langkah": [
+    {
+     "judul": "Dengarkan yang dekat",
+     "label": "Bagaimana memberi tiap provinsi aturannya sendiri?",
+     "isi": "<p>Memisahkan data per provinsi tidak bisa: setiap provinsi hanya punya 5 baris, padahal ada 9 penjelas.</p>\n<p>Jadi setiap provinsi <b>meminjam dari tetangganya</b>. Yang dekat dipinjam banyak, yang jauh sedikit. Misalnya jendelanya 2 derajat, sekitar 220 km:</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Jarak dari provinsimu</th><th>Bobot suaranya</th></tr><tr><td>0 (dirimu sendiri)</td><td>1,00</td></tr><tr><td>2 derajat</td><td>0,61</td></tr><tr><td>4 derajat</td><td>0,14</td></tr><tr><td>8 derajat</td><td>0,0003</td></tr></table></div>\n<p>Tidak ada batas pulau yang tiba-tiba. Suaranya mengecil perlahan.</p>",
+     "metode": {
+      "nama": "fungsi kernel Gaussian",
+      "rumus": "\\[ w_{ij} = \\exp\\!\\left[-\\frac12\\left(\\frac{d_{ij}}{h_S}\\right)^2\\right] \\;\\Rightarrow\\; e^{-\\frac12 (2/2)^2} = 0{,}61 \\]",
+      "baca": "<p>d adalah jarak dua provinsi, h<sub>S</sub> lebar jendelanya (bandwidth). Jendela lebar berarti lebih banyak tetangga ikut didengar.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 330\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 284.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"289.0\" text-anchor=\"end\">0</text><path d=\"M50 223.5 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"228.5\" text-anchor=\"end\">0,25</text><path d=\"M50 163.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"168.0\" text-anchor=\"end\">0,5</text><path d=\"M50 102.6 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"107.6\" text-anchor=\"end\">0,75</text><path d=\"M50 42.1 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"47.1\" text-anchor=\"end\">1</text><text x=\"50.0\" y=\"304\" text-anchor=\"middle\">0</text><text x=\"164.0\" y=\"304\" text-anchor=\"middle\">2</text><text x=\"278.0\" y=\"304\" text-anchor=\"middle\">4</text><text x=\"392.0\" y=\"304\" text-anchor=\"middle\">6</text><text x=\"506.0\" y=\"304\" text-anchor=\"middle\">8</text><text x=\"620.0\" y=\"304\" text-anchor=\"end\">10</text></g><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"2.8\" stroke-linejoin=\"round\" d=\"M50.0 42.1 L55.7 42.4 L61.4 43.3 L67.1 44.8 L72.8 46.9 L78.5 49.5 L84.2 52.7 L89.9 56.5 L95.6 60.7 L101.3 65.4 L107.0 70.5 L112.7 76.1 L118.4 81.9 L124.1 88.2 L129.8 94.7 L135.5 101.4 L141.2 108.3 L146.9 115.4 L152.6 122.7 L158.3 129.9 L164.0 137.3 L169.7 144.6 L175.4 151.9 L181.1 159.1 L186.8 166.3 L192.5 173.2 L198.2 180.1 L203.9 186.7 L209.6 193.2 L215.3 199.5 L221.0 205.5 L226.7 211.2 L232.4 216.7 L238.1 222.0 L243.8 227.0 L249.5 231.7 L255.2 236.1 L260.9 240.3 L266.6 244.2 L272.3 247.9 L278.0 251.3 L283.7 254.4 L289.4 257.3 L295.1 260.0 L300.8 262.5 L306.5 264.8 L312.2 266.8 L317.9 268.7 L323.6 270.4 L329.3 272.0 L335.0 273.4 L340.7 274.6 L346.4 275.8 L352.1 276.8 L357.8 277.7 L363.5 278.5 L369.2 279.2 L374.9 279.8 L380.6 280.4 L386.3 280.9 L392.0 281.3 L397.7 281.7 L403.4 282.0 L409.1 282.3 L414.8 282.6 L420.5 282.8 L426.2 283.0 L431.9 283.1 L437.6 283.3 L443.3 283.4 L449.0 283.5 L454.7 283.6 L460.4 283.6 L466.1 283.7 L471.8 283.7 L477.5 283.8 L483.2 283.8 L488.9 283.9 L494.6 283.9 L500.3 283.9 L506.0 283.9 L511.7 283.9 L517.4 283.9 L523.1 284.0 L528.8 284.0 L534.5 284.0 L540.2 284.0 L545.9 284.0 L551.6 284.0 L557.3 284.0 L563.0 284.0 L568.7 284.0 L574.4 284.0 L580.1 284.0 L585.8 284.0 L591.5 284.0 L597.2 284.0 L602.9 284.0 L608.6 284.0 L614.3 284.0 L620.0 284.0\"/><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"2.8\" stroke-linejoin=\"round\" d=\"M50.0 42.1 L55.7 42.1 L61.4 42.3 L67.1 42.5 L72.8 42.9 L78.5 43.3 L84.2 43.8 L89.9 44.5 L95.6 45.2 L101.3 46.0 L107.0 46.9 L112.7 47.9 L118.4 49.0 L124.1 50.1 L129.8 51.4 L135.5 52.7 L141.2 54.2 L146.9 55.7 L152.6 57.3 L158.3 58.9 L164.0 60.7 L169.7 62.5 L175.4 64.4 L181.1 66.4 L186.8 68.4 L192.5 70.5 L198.2 72.7 L203.9 74.9 L209.6 77.2 L215.3 79.5 L221.0 81.9 L226.7 84.4 L232.4 86.9 L238.1 89.4 L243.8 92.0 L249.5 94.7 L255.2 97.3 L260.9 100.0 L266.6 102.8 L272.3 105.5 L278.0 108.3 L283.7 111.2 L289.4 114.0 L295.1 116.9 L300.8 119.8 L306.5 122.7 L312.2 125.6 L317.9 128.5 L323.6 131.4 L329.3 134.3 L335.0 137.3 L340.7 140.2 L346.4 143.1 L352.1 146.1 L357.8 149.0 L363.5 151.9 L369.2 154.8 L374.9 157.7 L380.6 160.6 L386.3 163.4 L392.0 166.3 L397.7 169.1 L403.4 171.9 L409.1 174.6 L414.8 177.4 L420.5 180.1 L426.2 182.8 L431.9 185.4 L437.6 188.1 L443.3 190.7 L449.0 193.2 L454.7 195.7 L460.4 198.2 L466.1 200.7 L471.8 203.1 L477.5 205.5 L483.2 207.8 L488.9 210.1 L494.6 212.4 L500.3 214.6 L506.0 216.7 L511.7 218.9 L517.4 221.0 L523.1 223.0 L528.8 225.0 L534.5 227.0 L540.2 228.9 L545.9 230.8 L551.6 232.6 L557.3 234.4 L563.0 236.1 L568.7 237.8 L574.4 239.5 L580.1 241.1 L585.8 242.7 L591.5 244.2 L597.2 245.7 L602.9 247.2 L608.6 248.6 L614.3 249.9 L620.0 251.3\"/><text x=\"70.0\" y=\"255.0\" class=\"hand\" text-anchor=\"start\" style=\"fill:#2563EB\">jendela 2 derajat</text><text x=\"397.7\" y=\"148.5\" class=\"hand\" text-anchor=\"start\" style=\"fill:#B45309\">jendela 5 derajat</text><path d=\"M50 284.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"326\" class=\"hand sm\" text-anchor=\"middle\">jarak (derajat)</text><text x=\"20\" y=\"18\" class=\"hand sm\">bobot</text></svg>",
+     "ket": "Bobot suara menurut jarak, untuk dua lebar jendela."
+    },
+    {
+     "judul": "Hitung ulang di setiap provinsi",
+     "label": "Apa yang berubah dari regresi biasa?",
+     "isi": "<p>Hanya satu hal: bobotnya disisipkan ke rumus lama. Lalu perhitungannya diulang dengan pusat yang berpindah-pindah, dari provinsi ke provinsi.</p>\n<p>Lebar jendelanya tidak dikira-kira. Banyak ukuran dicoba, dan dipilih yang tebakannya bagus tanpa terlalu rumit. Untuk stunting, terpilih 5 derajat, dan nilai AICc-nya turun dari 689 menjadi <b>597</b>. Makin kecil makin baik.</p>",
+     "metode": {
+      "nama": "GWR (geographically weighted regression)",
+      "rumus": "\\[ \\hat{\\boldsymbol\\beta}(u_i,v_i) = \\big(\\mathbf X^{\\top}\\mathbf W(u_i,v_i)\\,\\mathbf X\\big)^{-1}\\mathbf X^{\\top}\\mathbf W(u_i,v_i)\\,\\mathbf y \\]",
+      "baca": "<p>(uᵢ, vᵢ) adalah koordinat provinsi i, dan W berisi bobot tadi. Kalau semua bobotnya 1, rumus ini kembali menjadi regresi biasa. AICc memberi nilai pada ketepatan dan memberi hukuman pada kerumitan.</p>"
+     }
+    },
+    {
+     "judul": "Datanya lima tahun, bukan sekali foto",
+     "label": "Bolehkah semua tahun dicampur?",
+     "isi": "<p>GWR tadi mencampur semua tahun seolah terjadi bersamaan. Lihat rata-rata melesetnya setiap tahun:</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Tahun</th><th>Satu regresi</th><th>GWR</th></tr><tr><td>2019</td><td>+2,6</td><td>+1,4</td></tr><tr><td>2021</td><td>+2,1</td><td>+1,5</td></tr><tr><td>2022</td><td>−0,2</td><td>−0,7</td></tr><tr><td>2023</td><td>−2,7</td><td>−1,8</td></tr><tr><td>2024</td><td>−1,8</td><td>−0,4</td></tr></table></div>\n<p>Tahun-tahun awal ditebak terlalu rendah, tahun-tahun akhir terlalu tinggi. Stunting memang menurun, dari rata-rata 29,8 ke 22,0. GWR tahu <b>di mana</b>, tetapi tidak tahu <b>kapan</b>.</p>",
+     "metode": {
+      "nama": "ketergantungan waktu dalam data panel",
+      "rumus": "",
+      "baca": "<p>Baris dari provinsi yang sama di tahun berdekatan saling mirip. Menganggapnya sebagai 170 kejadian lepas membuang petunjuk itu.</p>"
+     },
+     "tag": "Masalah berikutnya"
+    },
+    {
+     "judul": "Dengarkan juga yang dekat waktunya",
+     "label": "Bagaimana ruang dan waktu digabung?",
+     "isi": "<p>Beri bobot kedua untuk selisih tahun, lalu <b>kalikan</b>. Contoh dengan jendela 2 derajat dan 2 tahun: provinsi berjarak 2 derajat, datanya dari 2 tahun lalu.</p>\n<p class=\"mono\">bobot ruang 0,61 × bobot waktu 0,61 = 0,37</p>\n<p>Harus dekat dua-duanya supaya suaranya keras. Inilah yang didengar DI Yogyakarta 2022, dengan jendela 2,5 derajat dan 2 tahun yang nanti terpilih:</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Yang didengar</th><th>2019</th><th>2021</th><th>2022</th><th>2024</th></tr><tr class=\"pilih\"><td>DI Yogyakarta sendiri</td><td>0,32</td><td>0,88</td><td><b>1,00</b></td><td>0,61</td></tr><tr><td>Jawa Tengah</td><td>0,31</td><td>0,84</td><td>0,95</td><td>0,58</td></tr><tr><td>Jawa Timur</td><td>0,20</td><td>0,55</td><td>0,62</td><td>0,38</td></tr><tr><td>Bali</td><td>0,05</td><td>0,13</td><td>0,14</td><td>0,09</td></tr><tr><td>Aceh</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td></tr></table></div>\n<p>Jadi data panel tidak dipecah per tahun dan tidak dicampur rata. Untuk stunting dan wasting, AICc-nya turun lagi. Untuk underweight hampir tidak berubah.</p>",
+     "metode": {
+      "nama": "GTWR (geographically and temporally weighted regression)",
+      "rumus": "\\[ w = \\exp\\!\\left[-\\frac12\\left(\\frac{d^S}{h_S}\\right)^2\\right] \\times \\exp\\!\\left[-\\frac12\\left(\\frac{d^T}{h_T}\\right)^2\\right] \\]",
+      "baca": "<p>Sekarang ada dua jendela: h<sub>S</sub> untuk jarak dan h<sub>T</sub> untuk selisih tahun. Rumus koefisiennya tetap sama, hanya W yang diganti.</p>"
+     }
+    },
+    {
+     "judul": "Tiga angka gizi, tiga model terpisah?",
+     "label": "Apa yang hilang kalau dihitung sendiri-sendiri?",
+     "isi": "<p>Anak yang kekurangan gizi bisa mengalami lebih dari satu masalah sekaligus. Di data provinsi, ketiganya bergerak bersama:</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Pasangan</th><th>Korelasi</th></tr><tr><td>Stunting dan wasting</td><td>0,82</td></tr><tr><td>Stunting dan underweight</td><td>0,82</td></tr><tr><td>Wasting dan underweight</td><td>0,72</td></tr></table></div>\n<p>Tiga GTWR terpisah tidak tahu soal ini. Masing-masing juga memilih jendelanya sendiri: 3 tahun untuk stunting, 2 untuk wasting, 4 untuk underweight. Tiga peta dengan aturan berbeda sulit dibandingkan.</p>",
+     "metode": {
+      "nama": "respon yang saling berkorelasi",
+      "rumus": "",
+      "baca": "<p>Kalau ketiga angka diuji satu per satu, risiko salah menyimpulkan juga menumpuk. Satu uji bersama menjaganya tetap terkendali.</p>"
+     },
+     "tag": "Masalah berikutnya"
+    },
+    {
+     "judul": "Jadikan tiga angka satu matriks",
+     "label": "Apa yang baru di GTWMR?",
+     "isi": "<p>Kolom y yang tadinya satu sekarang menjadi tiga: stunting, wasting, underweight. Ketiganya memakai bobot yang sama dan jendela yang sama, yaitu <b>2,5 derajat dan 2 tahun</b>.</p>\n<p>Model juga mencatat apakah sisanya bergerak bersama. Ternyata iya, dengan korelasi 0,38 sampai 0,55. Artinya masih ada penyebab bersama yang belum tercakup sembilan penjelas tadi.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Tiga angka gizi sekaligus</th><th>Mengenal tempat</th><th>Mengenal waktu</th><th>AICc</th></tr><tr><td>Regresi multivariat</td><td>tidak</td><td>tidak</td><td>1.023</td></tr><tr><td>GWMR</td><td>ya</td><td>tidak</td><td>535</td></tr><tr class=\"pilih\"><td>GTWMR</td><td>ya</td><td>ya</td><td><b>481</b></td></tr></table></div>",
+     "metode": {
+      "nama": "GTWMR (geographically and temporally weighted multivariate regression)",
+      "rumus": "\\[ \\underbrace{\\hat{\\mathbf B}(u_i,v_i,t_l)}_{10\\times 3} = \\big(\\mathbf X^{\\top}\\mathbf W\\mathbf X\\big)^{-1}\\mathbf X^{\\top}\\mathbf W\\,\\underbrace{\\mathbf Y}_{170\\times 3}, \\qquad \\boldsymbol\\varepsilon \\sim N_3(\\mathbf 0, \\boldsymbol\\Sigma) \\]",
+      "baca": "<p>Bandingkan dengan regresi biasa di awal: y menjadi Y dan ada W di tengahnya. Σ (“sigma”) menyimpan keterkaitan sisa ketiga angka gizi, dan dipakai saat memilih jendela serta menguji ketiganya bersama. Ada 170 titik × 10 × 3 = 5.100 koefisien.</p>"
+     }
+    },
+    {
+     "judul": "Baca petanya",
+     "label": "Di mana sanitasi paling terkait?",
+     "isi": "<p>Sekarang setiap provinsi punya jawabannya sendiri. Pada 2024, kaitan sanitasi dengan stunting paling kuat di Bali: <b>0,88 poin</b> lebih rendah untuk setiap 1 poin sanitasi. Di DI Yogyakarta 0,38. Di Sumatera Utara praktis nol.</p>\n<p>Dari 170 titik, kaitannya cukup meyakinkan di 74%, dan semuanya searah: sanitasi lebih baik, stunting lebih rendah.</p>",
+     "metode": {
+      "nama": "uji t di setiap titik",
+      "rumus": "\\[ t = \\frac{\\hat\\beta_{kh}(u_i,v_i,t_l)}{SE}, \\qquad |t| > 2 \\]",
+      "baca": "<p>Sekitar 2 adalah batas untuk disebut berarti. Bali mendapat −8,0, sedangkan Sumatera Utara hanya 0,1.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 344\" class=\"sk\" role=\"img\"><g transform=\"translate(4 6) scale(1.35)\" style=\"filter:none\" stroke=\"#4B5563\" stroke-width=\".5\"><path d=\"M37,20L36,20L35,21L34,23L33,24L33,25L32,26L34,29L34,30L33,30L34,32L33,32L34,34L35,35L35,36L35,37L35,38L36,40L36,42L34,40L32,41L31,39L30,36L30,34L28,33L27,31L26,30L23,26L22,26L19,26L17,23L10,16L8,15L6,10L6,9L6,8L8,6L13,8L15,10L18,11L24,10L26,12L29,10L33,14L34,17L34,18L36,18L37,19L37,20ZM14,37L13,37L12,37L11,35L12,34L13,34L13,34L15,36L15,36L16,37L19,38L19,39L18,40L17,39L17,39L14,37ZM27,42L25,41L26,41L26,41L27,41L27,41L27,42Z\" fill=\"#93B4F5\"/><path d=\"M37,20L36,21L36,21L36,22L37,22L39,23L40,24L41,24L42,26L46,28L49,30L50,31L51,31L54,34L54,36L55,36L55,36L56,36L57,38L57,39L58,41L57,45L58,45L59,47L58,48L57,49L55,49L56,52L55,52L56,53L55,54L56,55L53,54L52,54L52,56L53,56L54,58L53,58L52,58L51,58L50,58L49,58L46,61L45,56L42,49L42,48L42,47L42,46L41,45L41,46L39,43L37,42L36,42L36,40L35,38L35,37L35,36L35,35L34,34L33,32L34,32L33,30L34,30L34,29L32,26L33,25L33,24L34,23L35,21L36,20L37,20ZM29,54L28,54L26,51L25,49L27,49L27,48L29,48L31,51L32,52L33,53L33,54L33,57L32,57L31,57L30,56L29,54ZM38,69L37,68L38,65L39,67L39,69L38,69ZM38,63L40,66L40,66L39,66L37,63L38,63ZM40,62L39,62L40,61L42,61L42,62L40,62Z\" fill=\"#F1F3F6\"/><path d=\"M46,61L49,58L50,58L51,58L53,58L54,58L53,56L52,56L52,54L53,54L56,55L57,56L56,57L57,60L58,60L59,61L62,61L62,64L62,66L63,67L63,66L64,66L65,68L68,70L70,72L72,73L72,74L73,74L72,75L71,75L71,76L71,78L69,80L66,80L65,80L65,82L66,83L67,85L66,86L64,88L62,85L63,83L63,82L60,79L59,76L58,76L58,73L57,72L52,66L51,63L48,62L48,61L46,61ZM47,80L46,81L45,81L43,80L40,75L41,73L43,72L43,74L44,74L46,79L47,79L47,80ZM58,93L59,94L58,94L58,95L59,96L57,96L57,94L56,93L56,91L56,91L58,93ZM54,90L54,88L56,89L56,90L55,91L54,91L54,90ZM52,86L52,87L52,87L50,86L49,84L50,84L50,84L50,83L52,86Z\" fill=\"#2563EB\"/><path d=\"M73,72L72,73L70,72L70,72L68,70L68,70L65,68L64,66L63,66L63,67L62,66L61,63L62,63L62,63L62,60L60,61L58,61L58,60L57,60L56,57L57,56L55,55L55,54L55,54L56,53L55,52L56,52L54,49L57,49L57,48L58,48L58,48L58,45L57,45L58,41L57,39L57,38L58,40L60,42L62,42L62,40L64,40L65,41L67,43L68,46L70,47L72,46L76,49L76,51L75,52L76,52L76,51L76,51L76,53L78,55L80,56L83,56L85,58L83,60L80,61L80,61L79,60L78,60L78,61L79,61L80,62L81,60L83,60L85,59L87,58L88,58L90,59L90,60L90,60L91,60L92,63L90,63L89,64L89,63L89,64L88,65L89,65L88,66L90,65L91,66L92,66L90,67L90,67L90,68L88,68L88,69L88,70L88,70L88,70L89,71L88,71L84,71L82,73L80,74L78,73L77,72L76,72L76,72L74,72L73,72ZM86,56L87,56L87,58L86,58L86,56L86,56ZM68,45L68,43L70,42L71,42L71,42L72,43L72,44L71,44L72,44L71,45L70,46L68,46L68,45ZM74,47L79,48L79,50L77,49L75,48L74,47L74,47ZM78,52L79,54L78,54L77,53L76,50L76,50L76,49L77,49L79,51L79,51L78,51L79,51L78,52ZM81,53L81,52L84,52L86,54L86,54L85,55L82,53L83,53L82,52L82,53L80,53L81,53ZM79,52L80,53L79,54L79,52L79,52L79,52ZM83,55L80,55L78,55L78,54L78,54L81,53L80,54L81,53L82,54L81,54L82,53L84,55L84,56L84,56L83,55Z\" fill=\"#2563EB\"/><path d=\"M67,86L67,84L65,82L65,80L66,80L69,80L71,78L71,75L73,75L72,73L74,72L76,72L76,72L77,72L78,73L80,74L82,73L84,71L89,71L92,73L93,73L96,74L98,73L98,75L99,76L98,78L99,80L98,79L98,79L98,80L97,81L97,80L94,81L93,80L93,81L90,81L90,82L89,82L88,82L90,83L89,85L88,85L88,86L87,85L87,84L86,85L86,86L85,87L83,86L82,87L83,87L82,88L80,90L78,90L77,89L76,90L75,91L73,90L71,88L70,89L70,88L67,86Z\" fill=\"#2563EB\"/><path d=\"M112,104L111,104L110,104L110,102L108,101L108,101L107,100L106,102L106,102L104,105L102,106L100,105L98,106L97,107L97,109L97,110L98,112L97,112L93,112L93,112L92,111L90,108L90,108L89,109L88,108L89,106L86,106L85,103L82,102L80,101L81,100L82,98L83,99L84,98L84,97L83,97L82,96L80,96L79,95L78,94L76,93L76,92L75,91L75,91L76,90L77,89L78,90L80,90L82,88L83,87L82,87L83,86L85,87L86,86L86,85L86,85L87,84L87,85L88,86L88,85L89,85L90,83L88,82L89,82L90,82L90,81L93,81L93,80L94,81L97,80L97,81L98,80L98,79L98,79L99,80L99,82L99,82L100,82L101,83L102,83L103,84L102,86L105,87L106,86L110,87L110,87L110,90L112,90L112,92L114,93L115,96L113,97L112,100L114,102L112,105L112,104Z\" fill=\"#2563EB\"/><path d=\"M92,111L90,112L88,112L86,110L83,108L82,106L77,102L77,101L76,100L70,95L67,90L66,89L64,88L67,86L70,88L70,89L71,88L73,90L74,90L75,91L76,92L76,93L78,94L79,95L80,96L82,96L83,97L84,97L84,98L83,99L82,98L81,100L80,101L82,102L85,103L86,106L89,106L88,108L89,109L90,108L90,108L92,111ZM76,116L78,117L78,118L77,118L77,118L75,116L76,116Z\" fill=\"#2563EB\"/><path d=\"M92,111L93,112L93,112L97,112L98,112L97,110L97,109L97,107L98,106L100,105L102,106L104,105L106,102L106,102L107,100L108,101L108,101L110,102L110,104L111,104L112,104L112,105L112,106L113,108L113,110L113,112L113,112L113,113L112,121L110,121L110,120L108,119L107,118L106,118L106,119L106,119L106,120L106,121L106,121L102,119L101,118L100,118L99,118L100,120L101,122L100,122L98,120L97,119L97,119L94,116L94,116L93,115L93,114L90,112L92,111Z\" fill=\"#2563EB\"/><path d=\"M105,83L106,82L108,81L108,81L107,80L109,79L110,78L110,79L111,80L110,80L111,81L112,81L111,79L112,78L114,79L114,80L116,82L116,83L116,86L118,88L122,89L121,89L120,92L121,93L121,94L121,94L119,94L118,93L114,91L113,89L113,88L112,87L112,85L110,84L107,84L106,84L105,84L105,83ZM130,90L131,89L132,88L136,90L137,92L136,94L135,95L135,95L134,95L134,94L132,94L132,94L130,95L130,95L130,94L130,93L130,92L130,92L130,90ZM123,93L122,93L121,93L121,92L122,92L123,92L123,93Z\" fill=\"#2563EB\"/><path d=\"M94,52L94,51L95,52L95,52L95,51L95,51L95,53L93,53L93,52L94,52ZM96,55L95,54L95,53L95,54L96,54L97,54L96,55ZM89,56L89,57L88,56L87,55L88,54L89,56ZM96,52L96,52L97,52L97,51L99,51L100,51L101,54L100,55L99,54L98,54L99,54L98,53L99,53L98,53L99,53L98,52L98,53L97,53L97,53L96,53L96,52ZM99,61L101,62L100,62L99,61ZM101,64L101,64L102,65L102,64L104,66L103,66L103,66L102,66L101,65L99,66L98,65L98,65L99,64L99,63L100,63L100,63L100,64L100,64L101,64ZM97,67L98,68L98,67L98,67L99,66L100,68L99,69L99,70L98,69L98,70L97,68L97,68L96,68L97,67ZM135,26L136,25L137,26L136,25L135,25L134,23L136,21L136,22L138,23L138,24L138,24L137,26L136,27L135,26L135,26ZM112,33L112,34L111,34L112,35L111,35L111,32L111,32L111,33L112,33Z\" fill=\"#2563EB\"/><path d=\"M121,124L124,124L124,125L123,126L123,127L122,126L121,125L121,124Z\" fill=\"#93B4F5\"/><path d=\"M118,133L118,131L119,131L118,130L118,127L119,126L119,127L122,127L122,126L123,127L123,126L124,125L124,124L124,124L124,122L125,123L127,123L129,124L130,125L130,125L132,125L135,126L136,126L136,126L138,126L138,127L139,128L140,130L142,131L142,130L142,132L142,134L140,135L140,136L140,136L141,136L142,138L141,139L142,140L139,140L139,141L138,141L132,140L130,139L128,138L119,137L118,136L118,135L119,135L119,133L118,133Z\" fill=\"#93B4F5\"/><path d=\"M142,130L144,131L144,131L145,132L147,132L149,131L150,131L152,132L154,132L156,132L158,133L159,132L160,130L161,128L162,127L164,127L165,129L166,130L168,130L169,129L170,129L171,130L170,132L170,133L170,134L170,135L168,136L168,136L166,136L166,136L166,136L165,137L166,139L166,140L167,140L167,142L167,142L166,142L165,144L164,144L163,145L162,144L162,141L159,141L158,138L156,140L157,140L155,140L154,142L147,140L145,140L144,140L143,140L142,139L142,140L141,139L142,138L141,136L140,136L140,135L142,134L142,132L142,130Z\" fill=\"#93B4F5\"/><path d=\"M154,142L155,140L155,140L157,140L156,140L158,138L159,141L162,141L162,141L162,143L162,145L158,144L154,142Z\" fill=\"#93B4F5\"/><path d=\"M171,130L172,131L174,131L175,132L178,132L179,132L179,132L180,132L181,135L182,135L182,136L182,139L186,140L187,141L189,140L192,140L192,140L193,140L194,139L195,140L196,140L198,141L197,147L198,149L200,150L200,150L199,151L198,150L198,150L197,149L194,149L193,149L192,148L192,148L191,148L190,147L188,147L186,146L185,146L183,147L182,147L181,148L177,146L174,146L172,146L171,147L168,146L163,145L164,144L165,144L165,142L167,142L167,142L167,140L166,140L166,139L165,137L166,136L166,136L166,136L168,136L168,136L170,135L170,134L170,133L170,132L171,130ZM190,132L193,132L195,132L195,133L193,134L193,134L190,134L190,135L185,135L181,134L181,133L181,133L182,132L190,132ZM209,132L208,132L208,133L207,133L206,132L206,132L206,131L208,131L210,132L209,133L209,132ZM181,122L180,121L180,121L181,120L181,121L181,122Z\" fill=\"#13315C\"/><path d=\"M121,124L121,125L122,127L119,127L119,126L118,127L118,130L119,131L118,131L118,133L114,131L110,132L106,131L106,130L107,131L108,130L109,131L110,130L110,128L111,128L112,128L113,124L114,123L114,122L115,122L115,123L116,123L117,122L119,124L121,123L121,124Z\" fill=\"#93B4F5\"/><path d=\"M206,150L206,151L206,152L205,151L206,150L205,149L202,147L200,147L199,146L198,145L198,144L200,144L202,145L204,145L206,144L208,145L211,146L211,147L210,148L208,149L206,150ZM210,151L210,151L209,151L208,150L209,150L210,150L210,151Z\" fill=\"#13315C\"/><path d=\"M230,148L230,149L231,149L232,150L233,150L234,150L234,150L237,150L237,149L235,148L234,148L231,145L231,145L233,144L235,144L236,146L237,147L239,145L240,146L241,146L241,148L241,148L241,147L242,146L244,146L244,147L245,148L244,149L244,149L246,149L246,150L245,150L244,150L243,150L243,150L242,150L241,151L243,151L244,151L243,151L242,151L238,152L238,151L238,150L235,152L235,151L233,152L231,152L228,154L226,153L224,154L221,153L221,152L222,151L222,150L222,148L224,148L225,147L228,148L228,147L230,147L230,147L230,148ZM218,153L218,152L216,152L216,152L214,152L212,151L212,150L212,150L213,151L215,150L215,148L215,148L217,146L218,145L221,146L221,149L219,151L220,152L219,152L219,151L218,151L218,153ZM230,144L231,145L229,147L229,147L229,146L229,145L230,144Z\" fill=\"#13315C\"/><path d=\"M280,147L282,147L283,146L283,145L283,145L282,145L281,145L282,144L283,144L284,144L284,146L283,146L283,148L282,147L282,149L278,151L275,150L272,152L268,151L267,152L265,152L264,153L262,151L261,152L260,151L259,151L257,151L256,151L253,151L252,150L252,149L253,148L254,148L254,147L256,147L256,146L258,145L259,146L261,146L261,146L264,146L264,147L267,148L267,149L269,149L269,149L270,148L272,148L274,148L274,148L275,148L276,149L279,149L279,148L279,148L280,147ZM294,156L295,157L296,157L296,157L297,158L298,156L299,155L300,155L301,154L304,153L303,154L304,154L305,153L306,153L306,155L304,155L305,158L304,158L304,160L302,160L302,162L299,163L298,165L296,164L292,166L289,167L289,165L291,164L292,163L290,163L290,162L290,162L291,161L291,160L292,158L294,156ZM251,161L251,161L249,160L248,161L244,160L243,159L244,158L247,157L249,157L250,156L252,157L253,156L255,158L256,158L257,159L258,159L260,162L262,163L262,164L261,165L260,165L259,166L258,166L256,166L254,164L253,163L251,161ZM298,147L299,146L299,145L298,146L298,145L299,144L300,144L300,145L305,144L305,145L305,146L298,148L297,147L298,147ZM289,147L290,146L290,146L291,146L292,145L293,146L292,146L291,147L290,147L290,148L290,148L290,149L289,148L288,149L286,148L289,146L288,146L290,146L289,146L289,147ZM286,169L288,168L288,168L288,170L287,170L286,171L284,172L283,172L282,172L282,171L282,171L284,170L286,169ZM293,147L295,146L295,147L297,145L297,145L297,146L297,146L295,148L295,148L294,147L293,147ZM286,147L284,147L284,146L286,145L286,145L287,147L286,147ZM273,169L271,169L273,167L274,167L274,168L273,169ZM248,150L248,150L248,150L248,149L248,148L248,148L249,148L250,148L250,149L249,149L248,150ZM287,166L287,166L288,164L288,164L289,165L288,166L287,166ZM284,148L284,149L283,149L283,149L284,147L286,148L284,148ZM250,149L251,150L251,149L252,149L252,150L251,150L251,151L250,150L250,149ZM309,146L309,146L310,144L310,145L310,146L309,146Z\" fill=\"#F1F3F6\"/><path d=\"M143,78L142,79L142,79L143,80L144,79L144,79L143,78ZM149,73L148,76L148,76L149,76L151,75L152,74L152,73L149,73ZM146,70L146,71L147,72L148,72L148,72L150,72L150,73L151,73L151,72L151,71L146,70ZM196,49L195,48L194,48L190,51L189,50L188,50L187,49L186,49L185,49L184,49L185,48L184,47L183,47L182,48L179,47L176,48L176,49L175,52L173,52L172,53L171,53L169,54L169,53L168,53L166,52L163,53L162,54L162,54L161,54L160,54L160,54L158,54L158,53L157,53L156,51L155,51L155,50L154,50L154,49L152,49L152,48L151,47L151,45L150,45L149,44L150,43L150,43L150,42L150,43L147,44L147,45L146,46L144,48L144,51L143,51L144,54L142,55L143,57L143,60L145,60L145,62L146,63L146,63L146,65L145,66L146,67L145,67L145,68L151,70L151,70L150,71L152,72L151,73L152,74L153,74L153,75L155,77L154,80L153,81L155,82L155,83L155,85L156,88L156,89L156,90L157,91L156,92L157,93L160,91L160,92L160,93L161,93L162,92L164,92L166,90L165,90L165,87L164,85L165,83L164,82L164,80L164,80L163,80L163,79L164,78L165,78L166,77L168,76L168,75L170,75L170,73L172,72L173,71L174,71L175,70L176,70L176,69L177,70L178,70L180,70L181,69L182,69L182,69L184,68L185,68L186,68L186,68L187,67L186,66L188,65L188,64L188,62L187,61L189,60L192,57L193,55L193,54L193,53L193,52L194,52L195,52L196,51L196,50L196,49L196,49Z\" fill=\"#2563EB\"/><path d=\"M212,76L212,75L211,74L210,73L209,72L208,71L208,69L206,68L206,66L207,64L206,64L204,65L203,65L203,63L202,62L203,60L204,60L205,59L204,56L203,55L201,56L198,58L196,58L195,56L194,56L192,56L189,60L187,61L188,62L188,64L188,65L186,66L187,67L186,68L186,68L185,68L184,68L182,69L182,69L181,69L180,70L178,70L177,70L176,69L176,70L175,70L174,71L173,71L172,72L170,73L170,74L170,75L168,76L168,76L165,78L165,78L164,78L163,79L163,80L164,80L164,80L164,82L165,83L164,85L165,87L165,90L166,90L166,90L162,92L161,93L162,93L164,94L168,92L170,93L171,92L171,92L171,92L172,94L172,97L172,98L173,98L177,96L178,96L180,98L184,95L183,94L184,93L187,96L187,95L188,96L188,95L190,95L190,96L190,97L190,98L192,98L194,96L195,97L196,97L198,98L198,96L198,95L198,95L200,94L199,93L200,92L200,92L200,91L202,90L202,89L203,88L206,85L207,85L207,84L208,84L208,82L208,82L208,79L210,77L212,76Z\" fill=\"#13315C\"/><path d=\"M218,97L217,98L218,100L218,97ZM217,95L215,96L214,99L215,101L214,103L215,104L216,103L217,102L217,101L217,100L217,98L217,98L216,97L217,95ZM220,87L216,86L213,86L213,87L212,85L212,84L212,84L211,83L211,81L211,81L211,80L211,80L210,78L212,76L211,76L209,77L208,80L208,82L208,82L208,84L207,84L207,85L206,85L203,88L202,89L202,90L200,91L200,92L200,92L199,93L200,94L198,95L198,95L198,96L198,98L199,98L200,99L200,105L201,105L211,100L212,99L214,99L214,97L216,95L216,95L215,94L217,94L215,93L215,91L216,93L217,93L218,92L218,89L218,88L216,89L218,88L219,88L219,89L220,87Z\" fill=\"#2563EB\"/><path d=\"M227,70L227,71L228,71L227,72L227,72L228,72L227,70ZM227,69L227,70L228,72L228,71L228,71L227,69ZM230,67L228,68L228,69L230,68L230,67ZM234,39L233,39L232,40L231,40L230,38L229,38L227,37L225,37L221,39L220,39L218,38L217,40L217,42L216,42L215,46L212,49L212,50L209,50L208,51L208,52L206,52L206,52L204,52L204,51L203,51L202,51L201,50L200,49L198,48L196,49L196,50L196,51L195,52L194,52L193,52L193,53L193,54L193,55L192,56L194,56L195,56L196,58L198,58L201,56L203,55L204,56L205,59L204,60L203,60L202,62L203,63L203,65L204,65L206,64L207,64L206,66L206,68L208,69L208,71L209,72L212,74L212,75L212,75L211,78L210,78L210,79L211,80L211,81L211,81L211,83L212,84L212,84L212,85L213,87L213,86L216,86L220,87L220,85L219,85L219,85L218,85L219,84L218,84L219,84L218,82L218,81L216,81L217,80L220,79L219,78L222,77L222,75L222,75L222,76L223,76L226,72L227,70L227,69L228,69L228,68L228,65L229,63L229,62L229,62L229,61L230,59L230,59L232,55L233,55L234,55L234,55L233,52L234,52L235,54L237,54L238,55L238,55L240,55L241,54L242,55L244,53L244,52L242,52L242,51L240,50L238,49L238,49L238,48L235,47L234,45L233,45L232,44L232,43L231,43L231,42L231,41L234,41L235,40L234,39Z\" fill=\"#93B4F5\"/><path d=\"M229,32L228,33L228,33L228,33L229,32L230,33L229,32ZM230,29L230,29L229,29L230,31L231,29L230,29ZM226,27L226,28L226,28L229,28L229,28L226,27ZM230,25L229,25L229,26L231,27L231,27L231,26L230,25ZM229,23L229,22L228,23L229,24L230,24L231,24L230,24L229,23ZM231,22L230,22L230,23L231,23L231,23L232,22L231,22ZM233,21L231,21L233,23L233,22L233,21ZM234,39L232,37L232,36L230,35L231,34L228,33L228,33L228,33L228,32L229,32L228,31L226,31L227,31L226,30L228,31L228,30L228,30L228,29L226,28L226,27L224,27L226,27L228,27L229,26L228,26L229,25L231,25L231,24L229,24L228,23L229,22L228,22L229,22L230,21L229,21L226,19L224,20L223,19L222,20L222,19L220,20L220,19L219,20L218,20L218,19L217,19L216,19L215,20L213,19L213,20L211,21L210,23L210,24L210,24L210,26L210,27L211,29L210,29L210,28L209,29L209,31L210,32L209,32L207,33L207,32L205,35L206,35L205,37L206,37L206,38L204,39L203,40L202,40L201,41L201,42L202,42L202,43L203,43L203,44L201,45L201,47L200,47L200,48L202,51L203,51L204,51L204,52L206,52L206,52L207,52L208,52L208,51L209,50L212,50L212,49L215,46L216,42L217,42L217,40L218,38L220,39L221,39L225,37L227,37L229,38L230,38L231,40L232,40L233,39L234,39Z\" fill=\"#2563EB\"/><path d=\"M289,60L289,58L289,57L288,56L285,54L290,54L292,55L295,54L297,53L298,51L300,51L300,51L299,50L299,49L302,48L302,47L304,46L304,46L304,46L305,46L306,48L306,48L305,49L304,52L303,53L302,54L300,55L300,57L299,58L299,58L292,60L289,60ZM321,19L322,17L323,18L322,19L323,20L322,21L322,23L321,22L322,20L321,20L321,19ZM310,28L311,29L310,29L309,29L309,28L309,27L308,27L308,26L308,26L309,26L310,28Z\" fill=\"#93B4F5\"/><path d=\"M250,72L251,71L251,70L251,70L252,72L253,72L252,68L252,65L252,64L251,64L250,63L251,63L252,64L252,64L253,63L253,62L252,61L252,61L253,61L252,60L253,58L254,58L254,56L255,56L256,55L256,53L258,53L257,54L260,55L260,54L262,53L262,50L264,50L266,51L268,50L268,50L268,51L270,52L273,52L274,53L275,52L276,52L274,54L273,53L267,55L266,56L266,57L268,57L268,58L266,58L266,59L264,59L263,59L260,58L257,59L255,61L255,63L254,65L255,67L254,69L255,70L257,73L258,72L259,73L260,75L260,76L261,77L262,77L263,77L265,77L267,74L269,72L270,71L270,72L272,73L275,73L276,71L280,71L281,71L283,71L282,70L282,69L284,70L285,69L288,70L288,70L288,71L288,73L287,74L285,71L285,72L282,72L281,74L280,75L278,78L276,79L273,80L271,82L270,82L268,81L267,81L267,82L268,82L269,84L270,85L271,85L272,86L274,90L274,90L276,91L276,92L277,92L276,93L279,95L278,95L278,96L277,96L276,93L273,92L273,91L272,91L271,88L264,85L261,85L258,82L257,84L254,83L252,84L252,83L253,81L252,81L252,80L251,78L251,78L250,77L249,77L248,76L250,76L250,75L250,72ZM286,79L285,79L286,78L286,76L283,79L283,79L282,78L283,75L285,75L286,75L286,75L286,75L286,76L286,77L288,75L290,76L289,78L288,78L287,77L286,79L286,79ZM289,80L289,78L290,78L290,79L290,79L290,80L289,80L289,80ZM273,68L273,68L272,68L271,69L272,67L273,68Z\" fill=\"#F1F3F6\"/><path d=\"M250,108L250,103L250,103L250,103L248,100L249,99L248,95L250,94L249,90L250,91L252,90L251,88L251,87L250,86L250,85L254,83L257,84L258,82L261,85L264,85L271,89L272,90L271,92L267,94L266,93L265,91L264,91L265,90L264,90L265,89L264,90L264,89L264,90L264,90L262,89L260,90L258,91L256,93L256,94L257,95L258,95L258,96L258,98L258,100L258,102L257,104L258,105L258,106L258,107L258,108L258,109L259,110L258,110L258,111L257,112L257,114L258,116L258,116L259,119L257,118L255,119L253,118L252,120L250,120L250,119L250,120L250,119L249,118L249,119L249,119L248,119L248,116L248,114L249,114L248,114L249,112L250,112L249,112L249,110L250,108ZM259,127L259,126L258,125L259,121L260,124L259,127L259,128L259,127ZM260,133L261,134L262,134L262,134L260,134L260,133Z\" fill=\"#F1F3F6\"/><path d=\"M264,91L265,91L266,93L267,94L270,92L272,90L273,91L273,92L275,93L277,94L277,97L278,97L278,98L277,97L276,97L277,98L276,99L278,100L278,100L279,102L281,102L280,103L281,103L280,104L282,105L282,104L282,104L282,104L283,105L283,107L282,108L281,106L281,106L282,108L282,108L280,107L279,108L278,107L275,108L274,110L275,111L274,112L272,111L271,112L270,111L270,111L269,110L269,109L269,106L270,104L270,104L267,103L267,102L263,98L263,97L264,95L265,92L264,91ZM284,114L284,115L284,114L286,116L285,117L284,117L284,117L283,117L282,118L283,119L282,120L281,119L280,120L280,118L280,117L280,117L280,116L281,115L282,115L281,115L283,111L282,109L283,108L284,107L286,109L286,110L286,111L285,110L284,111L284,114ZM277,115L277,114L278,114L277,111L278,110L279,110L281,109L281,109L282,112L280,114L280,115L280,116L280,117L279,116L279,116L279,117L277,117L277,115ZM272,116L273,114L273,114L274,114L275,115L274,118L273,118L272,116ZM284,103L286,103L286,104L286,105L284,105L284,104L284,103Z\" fill=\"#F1F3F6\"/><path d=\"M276,52L276,53L279,53L282,55L283,54L284,53L285,54L288,56L289,57L289,58L288,60L287,60L285,58L280,58L275,58L272,59L271,58L269,58L269,58L268,58L268,57L266,57L266,56L268,54L269,54L273,53L274,54L276,52Z\" fill=\"#F1F3F6\"/><path d=\"M246,98L244,98L244,99L243,98L242,95L242,94L242,94L243,92L242,92L242,92L242,91L242,89L243,90L243,90L244,89L244,88L245,88L245,86L246,83L247,83L248,82L247,80L247,79L247,78L247,75L249,74L250,72L250,73L250,74L250,76L249,76L249,76L248,77L249,77L250,77L251,78L251,78L252,80L252,81L253,81L253,81L252,83L250,85L250,86L251,87L251,88L252,90L250,91L249,90L249,92L250,94L248,95L249,98L247,97L246,98Z\" fill=\"#F1F3F6\"/><path d=\"M362,98L362,98L363,99L362,100L362,102L360,101L358,99L354,98L353,96L349,96L350,97L349,98L345,96L344,96L343,96L344,95L343,95L341,97L341,97L338,98L337,95L336,95L336,94L335,94L334,96L334,97L334,98L333,98L333,98L333,97L333,95L334,94L335,94L336,92L339,91L342,92L344,91L345,93L347,92L348,91L349,91L352,92L354,93L357,93L360,94L361,97L362,97L362,98ZM314,96L314,95L315,94L316,95L317,94L322,94L325,95L324,96L325,97L326,97L326,97L326,100L325,100L321,102L316,99L314,98L314,96ZM366,140L365,140L366,140L366,138L367,137L367,137L369,135L369,135L369,135L370,134L370,135L371,135L371,135L370,136L371,137L370,140L369,140L367,143L367,143L366,143L365,143L365,141L366,141L365,141L366,140ZM312,143L312,142L314,140L316,140L320,139L321,140L322,140L322,140L320,141L319,143L318,142L315,142L312,143ZM398,130L397,132L396,132L395,131L395,128L395,128L395,125L396,125L398,127L399,127L399,129L399,129L398,130ZM397,124L398,123L399,122L401,122L402,124L402,124L401,126L400,126L397,125L397,124ZM402,122L401,123L399,122L398,123L397,122L398,122L398,121L397,121L396,120L396,120L398,120L398,119L399,119L400,120L402,122ZM337,99L337,100L336,100L335,100L336,100L334,101L333,101L333,100L334,99L336,99L337,98L337,98L337,99L338,99L337,99L337,99ZM352,144L351,144L350,142L350,141L352,141L353,142L352,144ZM383,121L385,116L386,116L385,119L384,120L384,122L383,122L383,121ZM364,107L366,108L368,107L369,107L369,108L367,108L365,108L364,108L364,108L364,107ZM381,120L380,119L381,119L382,121L382,122L381,122L381,122L381,120ZM397,125L398,126L398,126L396,125L396,125L395,124L395,123L396,123L397,125ZM398,126L399,126L400,127L400,127L399,128L399,128L398,127L398,126ZM332,144L332,144L335,144L335,145L335,145L334,146L334,146L332,145L332,144ZM365,145L363,145L363,146L362,146L362,146L363,145L363,144L364,144L366,144L365,145ZM400,119L402,119L401,120L400,120L399,119L400,119ZM400,117L401,118L401,119L400,119L399,118L399,117L400,117ZM373,135L371,135L371,134L373,134L374,135L374,136L373,135ZM341,134L340,135L339,135L340,134L341,134ZM328,138L329,138L329,139L328,140L327,139L328,138ZM338,98L339,98L340,99L338,99L338,98ZM401,130L401,131L400,131L401,129L402,129L401,130ZM340,99L340,98L340,98L341,98L341,98L341,99L341,99L340,99L340,99Z\" fill=\"#F1F3F6\"/><path d=\"M331,55L332,55L333,54L334,52L336,52L336,51L335,50L336,49L339,48L341,47L341,48L341,50L341,52L337,54L337,54L337,55L336,55L337,56L341,58L341,60L342,60L340,60L339,59L337,59L334,58L333,58L333,60L333,60L333,63L334,66L336,70L338,72L338,72L336,72L337,71L336,71L334,70L333,67L332,66L331,65L331,60L330,59L329,58L329,56L330,55L329,54L329,52L328,53L328,52L328,51L329,49L330,45L332,42L333,41L334,41L335,41L333,43L332,44L332,45L333,45L334,46L334,47L334,47L334,48L333,52L332,52L330,53L331,55ZM303,82L303,82L300,83L298,83L297,82L298,80L298,80L300,79L305,81L305,80L307,80L307,82L306,82L303,82ZM329,80L328,79L329,77L331,76L333,77L335,79L335,79L336,80L335,80L333,80L329,80ZM337,43L337,42L337,42L336,40L338,38L339,37L339,37L340,36L341,38L340,41L339,42L337,43ZM328,69L327,68L328,66L328,67L329,66L331,68L330,69L331,70L331,70L333,70L333,71L333,71L331,71L330,70L329,71L328,70L329,70L328,69ZM314,82L308,82L307,81L308,81L310,81L317,81L317,81L317,82L314,82ZM314,88L313,84L313,83L314,83L314,85L315,87L314,88L314,88ZM327,67L326,68L325,68L325,66L326,66L327,67ZM326,70L326,70L327,70L327,71L326,71L326,70ZM329,76L329,75L329,75L331,75L331,76L329,76ZM349,64L350,65L349,65L349,64L348,64L348,63L349,64Z\" fill=\"#2563EB\"/><path d=\"M396,80L396,82L395,82L396,80ZM401,91L398,93L398,94L397,95L396,97L407,101L403,106L401,105L401,104L400,104L400,104L400,104L401,104L401,103L402,102L402,103L402,102L403,103L404,102L401,102L399,103L398,102L397,102L398,103L397,102L397,103L397,104L396,102L395,102L396,101L395,100L395,101L395,101L394,101L394,101L394,101L394,101L394,102L392,99L392,99L392,100L392,100L391,100L391,99L390,98L391,97L391,95L391,95L392,95L392,94L392,94L392,93L393,94L392,93L393,92L393,92L392,92L392,93L391,93L390,94L390,97L389,97L389,96L389,97L389,97L388,97L388,97L388,97L388,96L388,97L390,98L390,99L388,100L389,98L388,98L389,98L388,98L388,99L387,98L386,99L387,98L388,99L388,100L389,102L388,102L386,100L387,101L386,102L388,102L387,103L387,102L387,103L386,104L385,104L384,104L383,104L382,102L382,103L381,99L383,99L383,98L383,98L382,97L382,97L382,96L382,96L381,96L381,96L380,95L380,95L378,92L376,92L375,93L375,92L374,92L374,91L374,91L375,91L374,91L376,90L375,90L376,90L378,90L378,90L379,90L379,90L380,90L381,91L382,91L384,88L386,87L387,87L387,88L386,88L387,88L387,88L387,88L388,88L387,88L388,88L387,89L388,89L388,90L387,89L386,90L388,90L388,91L388,90L388,90L388,89L388,88L389,89L388,90L389,90L388,89L389,90L389,89L389,90L389,90L390,90L389,89L390,89L390,89L390,89L390,89L390,89L390,89L390,88L390,89L390,89L390,88L390,89L391,88L390,90L391,90L390,90L390,90L390,91L390,92L390,90L391,91L391,90L391,90L391,90L391,89L392,89L391,90L392,90L392,90L392,90L392,90L392,90L392,90L392,90L393,90L392,90L393,90L392,90L393,90L393,89L392,90L392,89L392,88L393,88L392,88L392,88L394,88L394,89L394,88L394,88L394,87L394,86L394,87L394,86L394,85L393,85L394,84L394,85L393,85L394,84L393,84L394,84L393,84L393,84L393,84L392,84L392,84L392,84L391,84L392,85L391,85L391,84L391,85L391,84L390,85L390,85L391,84L390,85L388,84L390,85L390,85L389,85L389,85L389,85L389,85L389,84L389,85L388,85L388,85L388,85L387,85L387,85L387,85L386,85L384,86L382,85L380,86L380,85L377,86L376,84L375,84L375,84L375,84L374,84L377,82L375,83L375,82L376,82L377,81L376,82L375,82L374,83L374,83L374,83L374,83L374,82L374,82L374,82L374,82L375,82L374,82L374,81L374,81L373,81L374,80L374,81L374,80L375,81L374,80L375,80L374,80L375,80L375,79L376,79L374,79L375,79L375,78L375,79L374,80L374,79L373,80L373,80L374,80L373,80L373,79L374,78L374,78L374,78L374,78L374,77L374,78L373,79L373,78L373,78L373,78L372,79L372,79L372,77L372,78L371,79L371,79L371,78L370,77L371,77L371,76L371,77L370,77L371,78L370,77L370,77L370,78L370,77L370,78L369,78L369,76L370,76L370,75L370,76L369,77L369,78L369,78L368,77L369,78L368,78L368,78L368,77L368,77L368,76L368,77L367,77L368,76L367,76L367,76L367,77L367,77L367,77L367,78L366,78L366,78L363,77L364,77L364,76L366,75L366,74L367,72L367,72L366,71L369,70L369,70L369,71L372,70L376,67L378,66L381,67L382,67L382,68L382,67L384,68L386,68L388,70L394,70L395,72L394,72L394,73L397,76L396,77L396,78L395,80L396,83L395,84L396,86L397,88L397,88L397,88L397,89L399,92L399,91L399,88L400,88L399,88L399,88L400,88L401,91ZM389,105L390,106L390,105L389,106L387,105L387,104L389,105ZM358,65L358,65L358,64L358,65L357,64L358,65L357,65L357,64L358,64L358,64L358,64L358,64L359,64L360,64L360,63L362,64L361,63L362,63L364,64L364,63L364,64L367,65L367,66L367,66L366,67L365,66L364,66L363,65L362,65L361,64L360,64L361,64L360,64L361,66L363,66L363,66L363,67L361,67L361,66L360,66L360,67L359,66L358,66L356,65L358,65ZM359,68L360,67L361,68L360,68L360,68L360,68L359,68L359,68L359,68L359,68L359,67L359,68ZM363,71L363,71L362,72L360,72L358,72L358,72L359,71L359,71L360,71L362,71L362,70L363,71L362,71L363,71ZM360,73L363,72L363,72L364,72L365,73L364,76L364,76L363,76L362,76L360,73ZM352,75L354,75L352,76L353,75L351,75L352,75ZM356,84L353,83L351,82L355,80L357,80L358,80L358,80L359,81L357,82L359,83L358,83L358,83L357,83L357,83L357,84L356,84Z\" fill=\"#93B4F5\"/><path d=\"M461,88L462,88L461,88L461,89L461,89L461,89L462,89L462,89L464,89L464,126L464,126L463,128L462,130L463,132L464,132L464,154L463,154L460,151L458,148L454,145L454,144L455,144L455,142L455,144L453,144L451,144L447,145L446,144L445,144L444,145L444,145L444,146L443,146L444,146L443,146L442,144L443,144L443,142L444,142L444,140L445,139L445,139L445,139L445,139L444,138L443,136L441,135L446,135L446,134L447,135L448,135L448,135L448,134L449,135L449,136L449,136L450,135L450,135L451,136L452,134L452,134L451,136L450,135L450,135L450,136L449,136L449,134L447,133L446,133L446,133L445,133L443,131L442,131L442,130L438,127L438,124L436,122L436,122L438,121L439,122L438,122L438,120L438,121L438,121L436,121L436,120L436,120L438,120L437,120L438,119L437,119L438,118L437,119L436,119L436,118L437,118L437,118L437,118L436,118L437,117L436,118L436,117L435,118L435,118L435,118L435,118L434,118L435,117L436,117L437,116L435,117L435,116L436,115L435,116L435,117L434,117L434,117L434,117L434,117L435,116L436,116L435,115L436,115L435,115L436,116L435,116L434,117L434,117L434,118L433,117L435,115L434,115L435,115L435,114L435,114L434,116L434,115L434,116L433,116L433,116L433,116L432,116L433,115L434,114L434,114L431,117L431,116L432,115L432,115L434,114L433,113L434,114L432,114L432,115L432,116L432,115L431,116L431,115L433,114L432,114L431,114L432,114L431,114L432,114L431,114L432,113L431,114L431,113L430,114L430,113L430,114L430,113L430,113L431,113L430,113L431,112L430,112L430,112L430,112L430,112L430,112L430,113L430,114L429,114L429,114L429,114L428,114L430,112L429,113L429,112L429,113L428,114L428,112L429,112L429,112L429,112L427,113L427,113L427,113L427,113L427,113L428,113L428,112L428,112L428,112L428,111L428,112L427,112L428,112L428,113L427,112L427,113L426,113L427,112L427,112L427,112L427,112L426,113L426,112L426,111L426,113L425,113L425,112L426,111L426,112L426,111L425,113L425,112L425,111L425,111L425,111L425,112L424,111L424,112L425,112L424,112L424,112L424,112L423,112L424,111L423,112L423,111L422,111L422,110L422,111L422,111L422,111L422,111L421,110L422,111L421,111L422,111L421,112L421,111L420,111L420,111L420,111L420,111L420,110L419,111L419,110L418,110L417,110L418,109L416,110L416,109L416,110L415,109L416,109L415,109L416,108L415,109L415,109L414,109L415,108L414,108L413,108L411,108L408,107L406,108L403,106L404,106L403,106L407,101L396,97L397,95L398,94L398,93L401,91L401,93L401,93L402,92L402,94L403,95L403,96L403,96L404,95L404,96L405,97L407,97L409,97L410,95L412,94L411,94L414,92L413,92L414,90L416,89L417,89L417,87L418,87L417,86L418,85L419,85L420,85L420,86L421,85L422,86L422,85L422,85L423,85L423,84L424,84L424,85L425,85L424,84L425,84L426,84L425,84L426,84L426,84L426,84L427,84L426,84L427,84L427,83L426,83L427,83L426,83L427,83L426,82L427,82L426,81L426,80L427,81L429,81L428,81L427,80L428,80L428,80L428,79L429,80L429,79L429,80L429,79L430,79L430,79L430,79L430,79L430,78L431,78L432,78L431,78L432,78L433,78L434,78L433,79L434,78L433,79L434,78L434,79L433,79L434,80L434,79L435,80L434,79L434,78L437,80L440,81L443,83L444,83L452,87L455,86L456,87L457,88L458,88L458,87L461,88ZM430,114L431,114L431,114L431,115L430,115L431,114L431,114L431,114L430,114L430,114ZM436,118L436,117L436,118L436,118L436,118L437,119L436,119L436,120L436,120L435,120L434,119L436,118ZM412,74L411,71L410,72L409,70L409,72L408,70L408,69L410,70L410,70L410,70L411,70L412,70L414,72L414,72L416,73L417,73L418,74L415,75L414,74L413,75L412,74L412,74ZM403,74L402,73L402,72L404,73L403,74L404,73L404,74L403,74ZM441,130L442,130L442,131L443,131L443,131L442,131L441,130L441,129L441,130ZM441,130L442,131L441,132L441,132L441,131L440,131L441,130ZM448,135L448,135L447,135L446,134L446,135L443,135L440,133L440,132L443,131L446,133L447,134L448,134L448,135ZM416,82L414,81L413,80L413,81L413,80L412,80L412,80L411,80L409,80L408,79L412,79L416,80L418,80L422,80L423,81L420,82L419,82L419,82L417,82L417,82L416,82ZM436,138L442,137L443,137L443,138L445,139L444,140L444,142L443,142L443,144L441,144L440,146L439,146L437,147L437,146L437,147L433,147L431,148L430,147L431,145L432,143L433,141L434,139L436,138ZM443,147L440,147L440,146L441,145L442,145L442,144L442,146L443,146L443,147ZM439,147L438,147L437,147L437,147L439,146L439,147ZM428,113L429,112L428,113L428,114L427,114L428,113ZM428,81L428,81L428,81L427,81L426,80L427,80L428,81Z\" fill=\"#93B4F5\"/></g><rect x=\"14\" y=\"250\" width=\"22\" height=\"16\" rx=\"3\" fill=\"#13315C\" stroke=\"#6B7280\"/><text x=\"44\" y=\"265\" class=\"hand sm\">turun ≥ 0,60</text><rect x=\"314\" y=\"250\" width=\"22\" height=\"16\" rx=\"3\" fill=\"#2563EB\" stroke=\"#6B7280\"/><text x=\"344\" y=\"265\" class=\"hand sm\">0,40 – 0,59</text><rect x=\"14\" y=\"284\" width=\"22\" height=\"16\" rx=\"3\" fill=\"#93B4F5\" stroke=\"#6B7280\"/><text x=\"44\" y=\"299\" class=\"hand sm\">0,20 – 0,39</text><rect x=\"314\" y=\"284\" width=\"22\" height=\"16\" rx=\"3\" fill=\"#F1F3F6\" stroke=\"#6B7280\"/><text x=\"344\" y=\"299\" class=\"hand sm\">di bawah 0,20</text><text x=\"14\" y=\"334\" class=\"hand sm\">poin stunting per 1 poin sanitasi, 2024</text></svg>",
+     "ket": "Koefisien lokal GTWMR dari data tesis. Warna paling muda berarti kaitannya lemah, atau arahnya belum meyakinkan."
+    },
+    {
+     "judul": "Uji pada data yang disembunyikan",
+     "label": "Apakah sungguh lebih baik, atau cuma hafal?",
+     "isi": "<p>Model dengan 5.100 koefisien mudah terlihat hebat. Ia menjelaskan 96% perbedaan stunting pada data yang sudah dilihatnya. Jadi sembunyikan satu baris, tebak, lalu ulangi 170 kali:</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Rata-rata meleset (poin)</th><th>Stunting</th><th>Wasting</th><th>Underweight</th></tr><tr><td>Satu regresi</td><td>4,60</td><td>1,98</td><td>3,10</td></tr><tr><td>GWR, tiga terpisah</td><td>3,32</td><td>1,71</td><td><b>2,51</b></td></tr><tr><td>GTWR, tiga terpisah</td><td>3,23</td><td><b>1,55</b></td><td><b>2,51</b></td></tr><tr class=\"pilih\"><td>GTWMR, satu model</td><td><b>3,06</b></td><td>1,91</td><td>2,68</td></tr></table></div>\n<p>Mengenal tempat jelas menolong. Mengenal waktu menambah sedikit lagi. Tetapi menggabungkan tiga angka <b>tidak selalu</b> membuat tebakan lebih tepat: untuk wasting dan underweight, model terpisah lebih jitu.</p>\n<p>Kelebihan GTWMR ada di tempat lain: satu peta yang konsisten, satu uji bersama, dan keterkaitan ketiganya ikut terbaca.</p>",
+     "metode": {
+      "nama": "validasi silang (leave-one-out)",
+      "rumus": "\\[ \\text{meleset} = \\sqrt{\\frac{1}{170}\\sum_{z}\\big(y_z - \\hat y_{(-z)}\\big)^2} \\]",
+      "baca": "<p>Tanda (−z) berarti baris z tidak ikut dihitung saat menebak dirinya sendiri. Pengujian ini tambahan StatVille.</p>"
+     }
+    }
+   ],
+   "banding": {
+    "judul": "Kapan memakai yang mana?",
+    "kepala": [
+     "",
+     "Regresi linear",
+     "GWR",
+     "GTWR",
+     "GTWMR"
+    ],
+    "baris": [
+     [
+      "Aturannya",
+      "Satu untuk semua",
+      "Per tempat",
+      "Per tempat dan tahun",
+      "Per tempat dan tahun"
+     ],
+     [
+      "Yang dijelaskan",
+      "Satu angka",
+      "Satu angka",
+      "Satu angka",
+      "Beberapa angka sekaligus"
+     ],
+     [
+      "Menyelesaikan",
+      "Titik awal",
+      "Heterogenitas",
+      "Data panel",
+      "Multivariat"
+     ],
+     [
+      "Dipakai kalau",
+      "Hubungannya seragam",
+      "Datanya sekali foto",
+      "Tempatnya diamati berulang",
+      "Hasilnya beberapa dan saling terkait"
+     ]
+    ]
+   },
+   "asumsi": [
+    [
+     "Kaitan, bukan sebab.",
+     "Daerah bersanitasi baik biasanya juga lebih mampu. Pendapatan dan pendidikan ibu tidak ada di data ini."
+    ],
+    [
+     "Satu lebar jendela untuk semua.",
+     "Jawa yang rapat dan Papua yang renggang dipaksa memakai jendela yang sama."
+    ],
+    [
+     "Tidak untuk provinsi yang belum pernah diamati.",
+     "Kekuatannya datang dari tetangga dan dari tahun lain di tempat yang sama."
+    ],
+    [
+     "Rata-rata provinsi bukan nasib setiap anak.",
+     "Perbedaan antarkabupaten tidak terlihat di sini."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Seberapa lebar kamu mau mendengar?",
+   "lead": "Pilih satu provinsi, lalu atur jendela ruang dan waktunya. Semua angka dihitung langsung dari 170 baris datanya, untuk stunting saja.",
+   "coba": [
+    [
+     "Geser jendela ruang sampai “seluruh Indonesia” dan jendela waktu sampai “semua tahun sama”.",
+     "Apa yang terjadi kalau kamu ganti provinsinya?",
+     "<p>Koefisiennya −0,30 di mana pun, dan semua 170 baris didengar.</p>\n<p><b>Artinya:</b> regresi biasa adalah GWR dengan jendela selebar-lebarnya.</p>"
+    ],
+    [
+     "Kembalikan ke 3 derajat dan 2 tahun, lalu pindah dari Yogyakarta ke Aceh.",
+     "Siapa yang lebih banyak punya tetangga?",
+     "<p>Yogyakarta mendengar sekitar 19 baris, Aceh hanya sekitar 6.</p>\n<p><b>Artinya:</b> untuk daerah di ujung peta, buktinya lebih tipis, jadi hasilnya perlu dibaca lebih hati-hati.</p>"
+    ],
+    [
+     "Mulai dari jendela ruang 2 derajat, lalu lebarkan sedikit demi sedikit.",
+     "Apakah melesetnya terus membesar?",
+     "<p>Tidak. Ia mengecil sedikit sampai sekitar 4 derajat, lalu membesar sampai 4,60 poin.</p>\n<p><b>Artinya:</b> terlalu sempit berarti sedikit bukti, terlalu lebar berarti kembali ke rata-rata nasional. Jendela terbaik ada di antaranya.</p>"
+    ],
+    [
+     "Pilih Bali, lalu ubah tahunnya dari 2019 ke 2024.",
+     "Apakah kaitannya tetap?",
+     "<p>Tidak persis. Kaitannya lebih lemah di 2019 (−0,53) dan paling kuat di 2022 (−0,69).</p>\n<p><b>Artinya:</b> aturan di tempat yang sama pun bisa berubah, dan itulah yang ditangkap bobot waktu.</p>"
+    ]
+   ],
+   "refleksi": "<p>Jadi kenapa satu resep gizi tidak cocok untuk semua provinsi? Karena kaitan antara penyebab dan hasilnya memang tidak sama di setiap tempat dan setiap tahun. Aturan nasional tetap berguna sebagai gambaran besar. Tetapi untuk memutuskan mulai dari mana, setiap daerah perlu membaca barisnya sendiri, dengan bantuan tetangganya.</p>",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"300\" aria-label=\"Peta Indonesia dengan bobot tiap provinsi terhadap provinsi yang dipilih\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"pr\"><button type=\"button\" class=\"on\" data-v=\"DI Yogyakarta\">Yogyakarta</button><button type=\"button\" data-v=\"Bali\">Bali</button><button type=\"button\" data-v=\"Lampung\">Lampung</button><button type=\"button\" data-v=\"Aceh\">Aceh</button></div></div><div class=\"ctrl col\"><label>Jendela ruang <output id=\"sO\"></output><input type=\"range\" id=\"s\" min=\"2\" max=\"31\" value=\"3\" step=\"1\"></label><label>Jendela waktu <output id=\"wO\"></output><input type=\"range\" id=\"w\" min=\"1\" max=\"11\" value=\"2\" step=\"1\"></label><label>Tahun yang dilihat <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"0\" max=\"4\" value=\"2\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Rata-rata nasional bisa menyembunyikan daerah",
+     "−0,30 adalah campuran dari −0,88 sampai hampir nol."
+    ],
+    [
+     "Heterogenitas dijawab dengan bobot ruang",
+     "Yang dekat lebih didengar: GWR."
+    ],
+    [
+     "Data panel dijawab dengan bobot waktu",
+     "Kalikan bobot ruang dan bobot tahun: GTWR."
+    ],
+    [
+     "Multivariat dijawab dengan matriks Y dan Σ",
+     "Tiga hasil, satu model, satu jendela: GTWMR."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏠 Harga rumah",
+     "Pengaruh luas tanah berbeda di tiap kawasan dan berubah tiap tahun."
+    ],
+    [
+     "🦟 Demam berdarah",
+     "Hujan memicu kasus dengan kekuatan berbeda antarkota."
+    ],
+    [
+     "🌾 Hasil panen",
+     "Pupuk yang sama, hasil berbeda di tiap lahan."
+    ],
+    [
+     "🌫️ Polusi udara",
+     "Beberapa zat pencemar dibaca bersama per wilayah."
+    ],
+    [
+     "🚓 Kriminalitas",
+     "Beberapa jenis kejahatan yang saling terkait."
+    ],
+    [
+     "📚 Mutu sekolah",
+     "Nilai beberapa pelajaran sekaligus, per daerah dan tahun."
+    ]
+   ],
+   "lakukan_judul": "Saat membaca klaim “faktor A menurunkan B”",
+   "lakukan": [
+    "Tanyakan: di mana, dan tahun berapa?",
+    "Cari peta atau rincian daerahnya, bukan hanya angka nasional.",
+    "Periksa apakah modelnya diuji pada data yang disembunyikan.",
+    "Ingat bahwa terkait belum tentu menyebabkan."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Bangun <span class=\"hl\">GTWMR dari nol</span> dengan Python",
+  "sub": "Mulai dari satu regresi, lalu tambahkan bobot ruang, bobot waktu, dan tiga respon sekaligus.",
+  "rencana": "Inti programnya satu fungsi: regresi berbobot yang diulang untuk setiap baris. GWR, GTWR, dan GTWMR hanya berbeda pada bobot dan kolom yang dimasukkan.",
+  "sederhana": "Bandwidth dicari pada kisi yang jarang, dan ujinya hanya uji t. Naskah tesisnya juga menurunkan uji kesesuaian model dan uji simultan. Paket seperti mgwr di Python atau GWmodel di R menyediakan GWR siap pakai.",
+  "alat": [
+   [
+    "numpy",
+    "data simulasi dan semua hitungannya"
+   ],
+   [
+    "matplotlib",
+    "grafik hasilnya"
+   ]
+  ],
+  "data": "Data panel 34 provinsi untuk 2019 dan 2021–2024 dari tesis GTWMR, bersumber dari Dashboard Percepatan Penurunan Stunting. <a href=\"../data/gizi_34_provinsi.csv\" download>Unduh gizi_34_provinsi.csv</a>, lalu simpan di folder yang sama dengan kodenya.",
+  "data_singkat": "170 baris data gizi dari 34 provinsi",
+  "ringkas": "Satu regresi, periksa heterogenitasnya, tambah bobot ruang, tambah bobot waktu, gabungkan tiga angka gizi, lalu uji.",
+  "alur": [
+   "regresi linear",
+   "GWR",
+   "GTWR",
+   "GTWMR",
+   "uji"
+  ],
+  "asumsi": [
+   [
+    "Yang dekat lebih mirip.",
+    "Bobot turun mengikuti kurva lonceng."
+   ],
+   [
+    "Jarak dihitung lurus antar ibu kota provinsi.",
+    "Satuannya derajat, 1 derajat sekitar 111 km."
+   ],
+   [
+    "Tahun 2020 dilewati.",
+    "Selisih 2019 ke 2021 tetap dihitung 2 tahun."
+   ],
+   [
+    "Satu jendela berlaku di semua tempat.",
+    "Dipilih dengan AICc."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Setiap baris adalah satu provinsi pada satu tahun.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-rata stunting antarprovinsi turun dari 29,8 menjadi 22,0. Ini rata-rata polos 34 provinsi, jadi berbeda dari angka nasional.</p>",
+    "keluaran": "34 provinsi x 5 tahun = 170 baris, 3 angka gizi, 9 penjelas\n2019 | rata-rata provinsi | stunting 29.8 | wasting 10.1 | underweight 16.8\n2021 | rata-rata provinsi | stunting 27.4 | wasting  8.8 | underweight 15.7\n2022 | rata-rata provinsi | stunting 25.7 | wasting  8.1 | underweight 15.2\n2023 | rata-rata provinsi | stunting 23.2 | wasting  7.9 | underweight 14.1\n2024 | rata-rata provinsi | stunting 22.0 | wasting  7.3 | underweight 14.0"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p><code>B0</code> berisi koefisien untuk tiga angka gizi sekaligus.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Sanitasi naik 1 poin, stunting lebih rendah 0,30 poin. Aturan ini baru menjelaskan 41% sampai 53% perbedaannya.</p>",
+    "keluaran": "sanitasi naik 1 poin, stunting berubah -0.30 poin, dianggap sama di semua provinsi\nstunting    | perbedaan yang dijelaskan 48%\nwasting     | perbedaan yang dijelaskan 41%\nunderweight | perbedaan yang dijelaskan 53%"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Garis per wilayah menunjukkan hubungannya berbeda, lalu uji Breusch-Pagan memeriksa lebar sisanya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Ketiga nilai uji melewati 16,92, jadi sisanya tidak seragam.</p>",
+    "keluaran": "satu garis per wilayah, stunting dari sanitasi saja\nSumatera           |  50 baris | -0.48 poin\nJawa, Bali, NTB    |  40 baris | -0.61 poin\nKalimantan         |  25 baris | -0.50 poin\nSulawesi ke timur  |  55 baris | -0.19 poin\nuji Breusch-Pagan, batasnya 16,92 | stunting 21.98 | wasting 30.76 | underweight 20.12"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p><code>bobot</code> membuat matriks W, <code>lokal</code> mengulang regresinya di 170 titik. Matriks S memetakan data asli ke tebakannya, dan jumlah diagonalnya mengukur kerumitan model.</p>",
+    "baca": "<p><b>Cara membacanya.</b> AICc stunting turun dari 689 menjadi 597 dengan jendela 5 derajat.</p>",
+    "keluaran": "stunting saja, AICc: satu regresi 689 | GWR 597 dengan jendela 5.0 derajat"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Sisa GWR dirata-ratakan per tahun, lalu jendela waktu ikut dicari.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Positif di awal dan negatif di akhir: ada pola waktu yang belum ditangkap. Setelah bobot waktu masuk, AICc turun untuk stunting dan wasting, tetapi tidak untuk underweight.</p>",
+    "keluaran": "rata-rata sisa stunting tiap tahun\n2019 | satu regresi +2.6 | GWR +1.4\n2021 | satu regresi +2.1 | GWR +1.5\n2022 | satu regresi -0.2 | GWR -0.7\n2023 | satu regresi -2.7 | GWR -1.8\n2024 | satu regresi -1.8 | GWR -0.4\nstunting    | jendela 5.5 derajat, 3 tahun | AICc GWR 597 | GTWR 592\nwasting     | jendela 6.0 derajat, 2 tahun | AICc GWR 349 | GTWR 341\nunderweight | jendela 6.0 derajat, 4 tahun | AICc GWR 501 | GTWR 503"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Sekarang AICc memakai determinan matriks sisa tiga kolom, jadi satu jendela dipilih untuk ketiganya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 5.100 koefisien itu setara 95 angka bebas, karena tetangga saling berbagi data. Untuk 170 baris, itu tetap model yang lentur.</p>",
+    "keluaran": "korelasi: stunting-wasting 0.82 | stunting-underweight 0.82 | wasting-underweight 0.72\njendela bersama: 2.5 derajat dan 2 tahun | AICc: regresi multivariat 1023, GWMR 535, GTWMR 481\n5100 koefisien, setara 95 angka bebas | dijelaskan: stunting 96%, wasting 94%, underweight 92%\nkorelasi sisanya: 0.55, 0.53, 0.38"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Setiap baris disembunyikan bergantian dengan memberi bobot nol pada dirinya sendiri.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Semua model lokal mengalahkan satu regresi. GTWMR paling tepat untuk stunting, tetapi tidak untuk wasting dan underweight.</p>",
+    "keluaran": "sanitasi ke stunting: berarti di 74% titik, negatif 125, positif 0\nBali           2024 | -0.88 | t = -8.0\nJawa Timur     2024 | -0.63 | t = -7.8\nDI Yogyakarta  2024 | -0.38 | t = -5.6\nLampung        2024 | -0.41 | t = -5.7\nSumatera Utara 2024 | +0.03 | t = +0.1\n\nmeleset pada baris yang disembunyikan (poin)\nmodel                 | stunting | wasting | underweight\nsatu regresi          |     4.60 |    1.98 |        3.10\nGWR, tiga terpisah    |     3.32 |    1.71 |        2.51\nGTWR, tiga terpisah   |     3.23 |    1.55 |        2.51\nGTWMR, satu model     |     3.06 |    1.91 |        2.68"
+   }
+  ],
+  "hasil": "<p>Setiap lingkaran satu ibu kota provinsi pada 2024.</p>\n<ul><li><b>Biru tua</b> berarti kaitan sanitasi dan stunting kuat.</li><li><b>Biru muda atau putih</b> berarti lemah.</li><li><b>Lingkaran kecil</b> berarti belum cukup meyakinkan.</li></ul>",
+  "file": "statville_121_gizi.py",
+  "keluaran_penuh": "34 provinsi x 5 tahun = 170 baris, 3 angka gizi, 9 penjelas\n2019 | rata-rata provinsi | stunting 29.8 | wasting 10.1 | underweight 16.8\n2021 | rata-rata provinsi | stunting 27.4 | wasting  8.8 | underweight 15.7\n2022 | rata-rata provinsi | stunting 25.7 | wasting  8.1 | underweight 15.2\n2023 | rata-rata provinsi | stunting 23.2 | wasting  7.9 | underweight 14.1\n2024 | rata-rata provinsi | stunting 22.0 | wasting  7.3 | underweight 14.0\n\nsanitasi naik 1 poin, stunting berubah -0.30 poin, dianggap sama di semua provinsi\nstunting    | perbedaan yang dijelaskan 48%\nwasting     | perbedaan yang dijelaskan 41%\nunderweight | perbedaan yang dijelaskan 53%\n\nsatu garis per wilayah, stunting dari sanitasi saja\nSumatera           |  50 baris | -0.48 poin\nJawa, Bali, NTB    |  40 baris | -0.61 poin\nKalimantan         |  25 baris | -0.50 poin\nSulawesi ke timur  |  55 baris | -0.19 poin\nuji Breusch-Pagan, batasnya 16,92 | stunting 21.98 | wasting 30.76 | underweight 20.12\n\nstunting saja, AICc: satu regresi 689 | GWR 597 dengan jendela 5.0 derajat\n\nrata-rata sisa stunting tiap tahun\n2019 | satu regresi +2.6 | GWR +1.4\n2021 | satu regresi +2.1 | GWR +1.5\n2022 | satu regresi -0.2 | GWR -0.7\n2023 | satu regresi -2.7 | GWR -1.8\n2024 | satu regresi -1.8 | GWR -0.4\nstunting    | jendela 5.5 derajat, 3 tahun | AICc GWR 597 | GTWR 592\nwasting     | jendela 6.0 derajat, 2 tahun | AICc GWR 349 | GTWR 341\nunderweight | jendela 6.0 derajat, 4 tahun | AICc GWR 501 | GTWR 503\n\nkorelasi: stunting-wasting 0.82 | stunting-underweight 0.82 | wasting-underweight 0.72\njendela bersama: 2.5 derajat dan 2 tahun | AICc: regresi multivariat 1023, GWMR 535, GTWMR 481\n5100 koefisien, setara 95 angka bebas | dijelaskan: stunting 96%, wasting 94%, underweight 92%\nkorelasi sisanya: 0.55, 0.53, 0.38\n\nsanitasi ke stunting: berarti di 74% titik, negatif 125, positif 0\nBali           2024 | -0.88 | t = -8.0\nJawa Timur     2024 | -0.63 | t = -7.8\nDI Yogyakarta  2024 | -0.38 | t = -5.6\nLampung        2024 | -0.41 | t = -5.7\nSumatera Utara 2024 | +0.03 | t = +0.1\n\nmeleset pada baris yang disembunyikan (poin)\nmodel                 | stunting | wasting | underweight\nsatu regresi          |     4.60 |    1.98 |        3.10\nGWR, tiga terpisah    |     3.32 |    1.71 |        2.51\nGTWR, tiga terpisah   |     3.23 |    1.55 |        2.51\nGTWMR, satu model     |     3.06 |    1.91 |        2.68",
+  "waktu": "1,0",
+  "grafik": "grafik/grafik_121.png"
+ }
+}

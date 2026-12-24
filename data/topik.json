@@ -1944,5 +1944,23 @@
   ],
   "menu": "metode",
   "masalah": "Yang cepat di depan ternyata macet di belakang"
+ },
+ {
+  "no": 121,
+  "slug": "gizi-34-provinsi-gtwmr",
+  "judul": "Kenapa satu resep gizi tidak cocok untuk semua provinsi?",
+  "konsep": "Regresi linear → GWR → GTWR → GTWMR",
+  "bidang": "Kesehatan masyarakat",
+  "k": [
+   "s"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"40\" cy=\"36\" r=\"13\"/><circle cx=\"34\" cy=\"86\" r=\"13\"/><circle cx=\"164\" cy=\"30\" r=\"13\"/><circle cx=\"168\" cy=\"90\" r=\"13\"/><path d=\"M52 42 L88 56 M46 80 L88 66 M152 36 L112 56 M156 84 L112 68\" stroke-dasharray=\"5 5\"/></g><g class=\"acc\"><circle cx=\"100\" cy=\"61\" r=\"17\"/></g></svg>",
+  "tema": [
+   "Kesehatan",
+   "Sosial"
+  ],
+  "menu": "metode",
+  "masalah": "Aturannya ternyata berbeda di tiap daerah"
  }
 ]

@@ -160,3 +160,4 @@ Topik menu Metode (`metode/`, susunan: metode dasar, masalahnya, metode pengemba
 118. `lupa-awal-cerita-lstm` · RNN → LSTM (bahasa dan ingatan)
 119. `siapa-dia-attention` · Satu ingatan → attention (linguistik)
 120. `jalan-tikus-q-learning` · Multi-armed bandit → Q-learning (logistik)
+121. `gizi-34-provinsi-gtwmr` · Regresi linear → GWR → GTWR → GTWMR (kesehatan masyarakat)
