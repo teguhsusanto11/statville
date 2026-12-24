@@ -443,3 +443,18 @@ tr.pilih td{background:rgba(37,99,235,.09);font-weight:600;color:var(--navy)}
 .sk .sumbu{filter:none;font:13px Inter,sans-serif;fill:var(--gray)}
 @media(max-width:620px){.sk .sumbu{font-size:19px}.step .ilus .hand{font-size:27px}.step figure.ilus{padding:10px}}
 nav.top a[data-nav],nav.top a.home-link,nav.top .brand{flex:none}
+
+/* menu Metode: tautan di navigasi, ajakan di beranda, dan alur dasar → masalah → pengembangan pada kartu */
+nav.top .menu-metode{display:inline-flex;align-items:center;flex:none;font:600 14.5px Inter;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:99px;min-height:40px;padding:8px 14px;margin-left:6px;text-decoration:none;white-space:nowrap}
+nav.top .menu-metode:hover{border-color:var(--blue)}
+nav.top .menu-metode.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.ajak-metode{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;margin:0 0 22px;padding:16px 20px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:16px;background:#fff;color:#374151;text-decoration:none;font-size:15px;line-height:1.55}
+.ajak-metode span:first-child{flex:1 1 320px;max-width:70ch}.ajak-metode b{color:var(--navy)}.ajak-metode .ke{font-weight:600;color:var(--blue);white-space:nowrap}
+.ajak-metode:hover{border-color:var(--blue)}
+.alur-m{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:12px;font-size:14.5px;line-height:1.45;color:var(--navy)}
+.alur-m li{position:relative;padding-left:20px;font-weight:600}
+.alur-m li::before{content:"";position:absolute;left:0;top:4px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--sky)}
+.alur-m li:not(:last-child)::after{content:"";position:absolute;left:5.5px;top:20px;bottom:-14px;width:2px;background:var(--line)}
+.alur-m small{display:block;font:500 12px Inter;color:var(--gray)}
+.alur-m .mas{font-weight:400;color:#4B5563}.alur-m .mas::before{border-color:#F59E0B}
+.alur-m .kem::before{background:var(--blue);border-color:var(--blue)}

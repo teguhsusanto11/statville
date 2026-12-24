@@ -1,0 +1,403 @@
+{
+ "template": "metode",
+ "no": 116,
+ "judul": "Lampu tangga dua sakelar: teka-teki yang dulu membuat AI buntu",
+ "bidang": "Kelistrikan rumah",
+ "konsep": "Perceptron → jaringan saraf berlapis",
+ "title": "Lampu tangga dua sakelar: teka-teki yang dulu membuat AI buntu",
+ "desc": "Satu neuron tidak bisa meniru lampu tangga. Dijelaskan dari perceptron, XOR, sampai jaringan berlapis dan backpropagation.",
+ "sumber": "Rosenblatt, The Perceptron (Psychological Review, 1958). Minsky & Papert, Perceptrons (1969). Rumelhart, Hinton & Williams, Learning Representations by Back-Propagating Errors (Nature, 1986).",
+ "kerja": {
+  "hook": {
+   "h1": "Lampu tangga ini <span class=\"hl\">pernah membuat AI buntu</span>",
+   "cerita": "<p>Di rumahmu ada lampu tangga dengan dua sakelar, satu di bawah dan satu di atas. Tekan salah satu, lampu menyala. Tekan yang lain, lampu mati.</p>\n<p>Anak kecil paham dalam satu menit. Tetapi mesin belajar generasi pertama, sebanyak apa pun contoh yang diberikan, tidak pernah bisa menirunya.</p>\n<p>Apa yang sulit dari dua sakelar?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M40 320 V270 H130 V220 H220 V170 H310 V120 H400 V320 Z\"/><rect x=\"60\" y=\"180\" width=\"34\" height=\"50\" rx=\"6\"/><rect x=\"340\" y=\"40\" width=\"34\" height=\"50\" rx=\"6\"/><path d=\"M77 196 v14 M357 56 v14\"/></g><g class=\"acc\"><circle cx=\"480\" cy=\"130\" r=\"36\"/><path d=\"M466 164 h28 M470 176 h20 M480 76 v-20 M432 100 l-16 -10 M528 100 l16 -10 M424 140 h-18 M536 140 h18\"/></g><text x=\"77\" y=\"168\" class=\"hand\" text-anchor=\"middle\">bawah</text><text x=\"357\" y=\"30\" class=\"hand\" text-anchor=\"middle\">atas</text><text x=\"480\" y=\"222\" class=\"hand acc-t\" text-anchor=\"middle\">nyala?</text>",
+   "hero_alt": "Sketsa: tangga dengan sakelar di bawah dan di atas serta sebuah lampu",
+   "stats": [
+    [
+     "4",
+     "contoh saja yang perlu dipelajari: semua kemungkinan dua sakelar.",
+     "Hitungan di halaman ini"
+    ],
+    [
+     "3 dari 4",
+     "hasil terbaik satu neuron, dari 68.921 garis yang dicoba.",
+     "Percobaan StatVille"
+    ],
+    [
+     "1969",
+     "tahun buku Perceptrons menunjukkan batas ini. Cara melatih lapisan tengah menjadi terkenal pada 1986.",
+     "Minsky & Papert, lalu Rumelhart dkk."
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Jawabannya bukan “makin banyak makin menyala”",
+   "lead": "Satu sakelar ditekan, menyala. Dua sakelar ditekan, malah mati. Tambahan yang sama memberi hasil yang berlawanan.",
+   "isi": "<h3>Gula dan garam di kopi</h3>\n<p>Kopi dengan gula enak. Untuk sebagian orang, kopi dengan sejumput garam juga enak. Kalau keduanya dimasukkan sekaligus, rasanya aneh.</p>\n<p>Kalau kamu menilai setiap bahan sendiri-sendiri, kamu akan menyimpulkan dua-duanya lebih enak lagi. Penilaian itu gagal karena yang menentukan adalah <b>kombinasinya</b>. Lampu tangga juga begitu.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana mesin belajar dari contoh?",
+     "d2"
+    ],
+    [
+     "Kenapa ia tidak pernah selesai?",
+     "m1"
+    ],
+    [
+     "Apa gunanya lapisan tengah?",
+     "p1"
+    ],
+    [
+     "Bagaimana lapisan itu belajar sendiri?",
+     "p2"
+    ]
+   ],
+   "peta": {
+    "judul": "Peta pemecahan masalahnya",
+    "lead": "Setiap langkah untuk menyelesaikan masalahnya adalah satu tahap dari metodenya.",
+    "baris": [
+     [
+      "Dasar",
+      "Memberi bobot pada setiap sakelar, lalu menjumlahkan",
+      "Perceptron: satu neuron",
+      ""
+     ],
+     [
+      "Masalah",
+      "Tidak ada bobot yang cocok untuk keempat keadaan",
+      "XOR tidak terpisah secara linear",
+      "mas"
+     ],
+     [
+      "Pengembangan",
+      "Membuat dua pertanyaan di tengah, lalu menggabungkan jawabannya",
+      "Jaringan saraf berlapis dan backpropagation",
+      "kem"
+     ]
+    ]
+   }
+  },
+  "dasar": {
+   "nama": "perceptron",
+   "h2": "Satu neuron yang menimbang",
+   "lead": "Perceptron adalah neuron buatan paling sederhana. Ia mengalikan setiap masukan dengan bobot, menjumlahkannya, lalu memutuskan menyala kalau hasilnya di atas nol.",
+   "langkah": [
+    {
+     "judul": "Catat semua keadaan",
+     "label": "Datanya apa?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Sakelar bawah</th><th>Sakelar atas</th><th>Lampu</th></tr><tr><td>0 (tidak ditekan)</td><td>0</td><td>mati</td></tr><tr><td>0</td><td>1</td><td><b>menyala</b></td></tr><tr><td>1</td><td>0</td><td><b>menyala</b></td></tr><tr><td>1</td><td>1</td><td>mati</td></tr></table></div>\n<p>Hanya empat baris. Tidak ada gangguan, tidak ada pengecualian. Data ini jauh lebih bersih dari data mana pun di dunia nyata.</p>",
+     "metode": {
+      "nama": "fungsi XOR",
+      "rumus": "\\[ y = x_1 \\oplus x_2 \\]",
+      "baca": "<p>XOR berarti “salah satu, tetapi tidak dua-duanya”. Lampu tangga adalah XOR di rumahmu.</p>"
+     }
+    },
+    {
+     "judul": "Belajar dari kesalahan",
+     "label": "Bagaimana bobotnya didapat?",
+     "isi": "<p>Coba dulu lampu yang lebih mudah: menyala kalau <b>salah satu atau keduanya</b> ditekan. Neuron mulai dari bobot nol. Setiap kali salah, bobotnya digeser sedikit ke arah yang benar.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Putaran</th><th>Bobot bawah, atas</th><th>Geser</th><th>Salah</th></tr><tr><td>1</td><td>0, 1</td><td>+1</td><td>1 kali</td></tr><tr><td>2</td><td>1, 1</td><td>+1</td><td>2 kali</td></tr><tr><td>3</td><td>1, 1</td><td>0</td><td>1 kali</td></tr><tr class=\"pilih\"><td>4</td><td>1, 1</td><td>0</td><td><b>0 kali</b></td></tr></table></div>\n<p>Setelah empat putaran ia bisa. Aturannya: jumlahkan kedua sakelar, menyala kalau di atas nol.</p>",
+     "metode": {
+      "nama": "aturan belajar perceptron",
+      "rumus": "\\[ \\hat{y} = 1 \\text{ kalau } w_1 x_1 + w_2 x_2 + b > 0, \\qquad w \\leftarrow w + (y - \\hat{y})\\, x \\]",
+      "baca": "<p>w bobot, b geseran. Kalau tebakannya benar, y − ŷ = 0 dan bobotnya tidak berubah.</p>"
+     }
+    }
+   ]
+  },
+  "masalah": {
+   "h2": "Untuk lampu tangga, ia berputar-putar selamanya",
+   "lead": "Neuron yang sama diberi empat contoh lampu tangga. Ia terus memperbaiki satu kesalahan dan membuat kesalahan lain.",
+   "langkah": [
+    {
+     "judul": "Seribu putaran, tetap salah",
+     "label": "Kurang latihan?",
+     "isi": "<p>Mulai putaran keempat, bobotnya kembali ke angka yang sama setiap kali dan keempat contoh selalu membuatnya terkoreksi. Setelah 1.000 putaran, yang benar hanya 2 dari 4.</p>\n<p>Mungkin caranya belajar yang buruk? Coba 68.921 macam bobot satu per satu. Yang terbaik pun hanya benar <b>3 dari 4</b>.</p>",
+     "metode": {
+      "nama": "batas kemampuan model",
+      "rumus": "",
+      "baca": "<p>Kalau tidak ada jawaban yang benar di antara semua pilihannya, latihan sebanyak apa pun tidak menolong.</p>"
+     }
+    },
+    {
+     "judul": "Lihat di gambar",
+     "label": "Kenapa tidak mungkin?",
+     "isi": "<p>Letakkan empat keadaan di empat sudut kotak. Yang menyala ada di dua sudut yang bersilangan, begitu juga yang mati.</p>\n<p>Satu neuron membagi kotak itu dengan <b>satu garis lurus</b>. Coba tarik garis di mana saja. Dua sudut yang bersilangan tidak pernah bisa dipisahkan dari dua sudut lainnya.</p>",
+     "metode": {
+      "nama": "tidak terpisah secara linear",
+      "rumus": "\\[ b \\le 0, \\quad w_1 + b > 0, \\quad w_2 + b > 0 \\;\\Rightarrow\\; w_1 + w_2 + b > 0 \\]",
+      "baca": "<p>Baris 1 sampai 3 memaksa baris 4 ikut menyala. Padahal seharusnya mati.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 460 360\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M64 255.5 H440\" stroke=\"#E5E7EB\"/><text x=\"56\" y=\"260.5\" text-anchor=\"end\">0</text><path d=\"M64 109.2 H440\" stroke=\"#E5E7EB\"/><text x=\"56\" y=\"114.2\" text-anchor=\"end\">1</text><text x=\"143.2\" y=\"334\" text-anchor=\"middle\">0</text><text x=\"341.1\" y=\"334\" text-anchor=\"middle\">1</text></g><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"3\" stroke-dasharray=\"8 6\" stroke-linejoin=\"round\" d=\"M73.9 131.1 L360.8 306.7\"/><circle cx=\"143\" cy=\"109\" r=\"15\" fill=\"#F59E0B\" stroke=\"#3A3A3A\" stroke-width=\"2.4\"/><path d=\"M143 89 v-9 M125 97 l-7 -6 M161 97 l7 -6\" stroke=\"#F59E0B\" stroke-width=\"2.4\"/><circle cx=\"341\" cy=\"255\" r=\"15\" fill=\"#F59E0B\" stroke=\"#3A3A3A\" stroke-width=\"2.4\"/><path d=\"M341 235 v-9 M323 243 l-7 -6 M359 243 l7 -6\" stroke=\"#F59E0B\" stroke-width=\"2.4\"/><circle cx=\"143\" cy=\"255\" r=\"15\" fill=\"#fff\" stroke=\"#3A3A3A\" stroke-width=\"2.4\"/><circle cx=\"341\" cy=\"109\" r=\"15\" fill=\"#fff\" stroke=\"#3A3A3A\" stroke-width=\"2.4\"/><text x=\"345.0\" y=\"77.0\" class=\"hand\" text-anchor=\"middle\" style=\"fill:#3A3A3A\">masih salah</text><path d=\"M64 255.5 H440\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"262.0\" y=\"356\" class=\"hand sm\" text-anchor=\"middle\">sakelar bawah</text><text x=\"34\" y=\"26\" class=\"hand sm\">sakelar atas</text></svg>",
+     "ket": "Kuning menyala, putih mati. Garis ini benar untuk tiga sudut, tetapi salah untuk sudut kanan atas."
+    }
+   ],
+   "perlu": "<p>Yang dibutuhkan adalah mesin yang:</p>\n<ul><li><b>Bisa menarik lebih dari satu garis</b>, lalu menggabungkannya.</li><li><b>Menemukan sendiri garis-garis itu</b>, tanpa kita beri tahu.</li></ul>"
+  },
+  "pengembangan": {
+   "nama": "jaringan saraf berlapis",
+   "h2": "Beri tempat untuk pertanyaan antara",
+   "lead": "Jaringan berlapis menaruh beberapa neuron di tengah. Neuron tengah tidak menjawab soal lampunya, melainkan menjawab pertanyaan yang lebih mudah, lalu neuron terakhir menggabungkannya.",
+   "langkah": [
+    {
+     "judul": "Pecah menjadi dua pertanyaan mudah",
+     "label": "Apa isi lapisan tengah?",
+     "isi": "<p>Kamu sendiri mungkin menjelaskannya begini: “menyala kalau ada yang ditekan, asal jangan dua-duanya”. Itu dua pertanyaan, dan masing-masing cukup dijawab satu garis.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Bawah</th><th>Atas</th><th>Ada yang ditekan?</th><th>Dua-duanya?</th><th>Yang pertama dikurangi yang kedua</th><th>Lampu</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>mati</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td><b>1</b></td><td><b>menyala</b></td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td><b>1</b></td><td><b>menyala</b></td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>mati</td></tr></table></div>\n<p>Buntunya selesai hanya dengan dua neuron tambahan.</p>",
+     "metode": {
+      "nama": "lapisan tersembunyi",
+      "rumus": "\\[ h_1 = [x_1 + x_2 > 0{,}5], \\quad h_2 = [x_1 + x_2 > 1{,}5], \\quad \\hat{y} = [h_1 - h_2 > 0{,}5] \\]",
+      "baca": "<p>Kurung siku bernilai 1 kalau isinya benar, 0 kalau salah.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 290\" class=\"sk\" role=\"img\"><path style=\"fill:none\" d=\"M108 80 L262 80 M108 80 L262 210 M108 210 L262 80 M108 210 L262 210 M318 80 L472 140 M318 210 L472 150\" stroke=\"#8DA9C4\" stroke-width=\"2.4\"/><circle cx=\"80\" cy=\"80\" r=\"28\" fill=\"#fff\" stroke=\"#3A3A3A\" stroke-width=\"2\"/><text x=\"80\" y=\"88\" class=\"hand\" text-anchor=\"middle\">B</text><circle cx=\"80\" cy=\"210\" r=\"28\" fill=\"#fff\" stroke=\"#3A3A3A\" stroke-width=\"2\"/><text x=\"80\" y=\"218\" class=\"hand\" text-anchor=\"middle\">A</text><circle cx=\"290\" cy=\"80\" r=\"28\" fill=\"#DBEAFE\" stroke=\"#3A3A3A\" stroke-width=\"2\"/><text x=\"290\" y=\"88\" class=\"hand\" text-anchor=\"middle\">h1</text><circle cx=\"290\" cy=\"210\" r=\"28\" fill=\"#DBEAFE\" stroke=\"#3A3A3A\" stroke-width=\"2\"/><text x=\"290\" y=\"218\" class=\"hand\" text-anchor=\"middle\">h2</text><circle cx=\"500\" cy=\"145\" r=\"28\" fill=\"#FDE9C4\" stroke=\"#3A3A3A\" stroke-width=\"2\"/><text x=\"500\" y=\"153\" class=\"hand\" text-anchor=\"middle\">L</text><text x=\"290\" y=\"36\" class=\"hand sm acc-t\" text-anchor=\"middle\">ada yang ditekan?</text><text x=\"290\" y=\"268\" class=\"hand sm acc-t\" text-anchor=\"middle\">dua-duanya ditekan?</text><text x=\"410\" y=\"84\" class=\"hand\" text-anchor=\"middle\">+1</text><text x=\"410\" y=\"216\" class=\"hand\" text-anchor=\"middle\">−1</text><text x=\"80\" y=\"268\" class=\"hand sm\" text-anchor=\"middle\">sakelar</text><text x=\"500\" y=\"202\" class=\"hand sm\" text-anchor=\"middle\">lampu</text></svg>",
+     "ket": "B dan A adalah sakelar bawah dan atas, h1 dan h2 neuron tengah, L lampunya."
+    },
+    {
+     "judul": "Biarkan ia mencari bobotnya sendiri",
+     "label": "Siapa yang menentukan pertanyaannya?",
+     "isi": "<p>Untuk lampu tangga kita bisa merancang pertanyaannya. Untuk mengenali wajah tidak. Jadi bobotnya dicari dari kesalahan.</p>\n<p>Masalahnya, kalau lampunya salah tebak, neuron tengah mana yang harus disalahkan? Kesalahannya dikirim mundur: neuron yang bobotnya besar menerima bagian kesalahan yang lebih besar, lalu memperbaiki diri.</p>\n<p>Ukuran kesalahannya turun dari 0,74 menjadi 0,05 setelah 500 putaran, dan 0,002 setelah 4.000.</p>",
+     "metode": {
+      "nama": "backpropagation",
+      "rumus": "\\[ \\frac{\\partial L}{\\partial w_{ij}} = \\underbrace{(\\hat{y} - y)\\, v_j}_{\\text{bagian kesalahan}} \\; h_j (1 - h_j) \\; x_i \\]",
+      "baca": "<p>L rugi, vⱼ bobot dari neuron tengah ke lampu, hⱼ keluaran neuron tengah. Ini aturan rantai dari pelajaran turunan.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 330\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 284.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"289.0\" text-anchor=\"end\">0</text><path d=\"M50 220.5 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"225.5\" text-anchor=\"end\">0,2</text><path d=\"M50 157.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"162.0\" text-anchor=\"end\">0,4</text><path d=\"M50 93.5 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"98.5\" text-anchor=\"end\">0,6</text><path d=\"M50 30.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"35.0\" text-anchor=\"end\">0,8</text><text x=\"50.0\" y=\"304\" text-anchor=\"middle\">0</text><text x=\"192.5\" y=\"304\" text-anchor=\"middle\">500</text><text x=\"335.0\" y=\"304\" text-anchor=\"middle\">1.000</text><text x=\"477.5\" y=\"304\" text-anchor=\"middle\">1.500</text><text x=\"620.0\" y=\"304\" text-anchor=\"end\">2.000</text></g><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"2.2\" stroke-dasharray=\"7 5\" stroke-linejoin=\"round\" d=\"M50.0 64.0 L620.0 64.0\"/><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"3.4\" stroke-linejoin=\"round\" d=\"M50.0 49.8 L52.9 62.7 L55.7 63.2 L58.5 63.6 L61.4 63.9 L64.2 64.2 L67.1 64.5 L70.0 64.7 L72.8 65.0 L75.7 65.4 L78.5 65.8 L81.3 66.3 L84.2 66.9 L87.1 67.8 L89.9 68.8 L92.8 70.2 L95.6 72.1 L98.5 74.5 L101.3 77.7 L104.2 81.8 L107.0 87.2 L109.8 94.2 L112.7 102.9 L115.5 113.5 L118.4 125.9 L121.2 139.6 L124.1 154.2 L127.0 168.8 L129.8 182.6 L132.6 195.3 L135.5 206.4 L138.3 216.0 L141.2 224.2 L144.1 231.0 L146.9 236.8 L149.8 241.7 L152.6 245.8 L155.4 249.3 L158.3 252.3 L161.2 254.9 L164.0 257.1 L166.8 259.1 L169.7 260.8 L172.6 262.3 L175.4 263.7 L178.2 264.9 L181.1 266.0 L183.9 266.9 L186.8 267.8 L189.7 268.6 L192.5 269.4 L195.3 270.0 L198.2 270.6 L201.1 271.2 L203.9 271.7 L206.8 272.2 L209.6 272.7 L212.4 273.1 L215.3 273.5 L218.1 273.8 L221.0 274.2 L223.8 274.5 L226.7 274.8 L229.6 275.1 L232.4 275.4 L235.2 275.6 L238.1 275.9 L241.0 276.1 L243.8 276.3 L246.6 276.5 L249.5 276.7 L252.3 276.9 L255.2 277.0 L258.0 277.2 L260.9 277.4 L263.8 277.5 L266.6 277.7 L269.5 277.8 L272.3 277.9 L275.1 278.1 L278.0 278.2 L280.9 278.3 L283.7 278.4 L286.5 278.5 L289.4 278.6 L292.2 278.7 L295.1 278.8 L297.9 278.9 L300.8 279.0 L303.6 279.1 L306.5 279.2 L309.4 279.3 L312.2 279.4 L315.1 279.4 L317.9 279.5 L320.8 279.6 L323.6 279.7 L326.4 279.7 L329.3 279.8 L332.1 279.9 L335.0 279.9 L346.4 280.2 L357.8 280.4 L369.2 280.5 L380.6 280.7 L392.0 280.9 L403.4 281.0 L414.8 281.1 L426.2 281.3 L437.6 281.4 L449.0 281.5 L460.4 281.6 L471.8 281.6 L483.2 281.7 L494.6 281.8 L506.0 281.9 L517.4 281.9 L528.8 282.0 L540.2 282.1 L551.6 282.1 L563.0 282.2 L574.4 282.2 L585.8 282.3 L597.2 282.3 L608.6 282.4 L619.7 282.4\"/><text x=\"363.5\" y=\"52.2\" class=\"hand\" text-anchor=\"start\" style=\"fill:#B45309\">menebak 50 : 50</text><path d=\"M50 284.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"326\" class=\"hand sm\" text-anchor=\"middle\">putaran belajar</text><text x=\"20\" y=\"18\" class=\"hand sm\">rugi</text></svg>",
+     "ket": "Lama tidak bergerak, lalu tiba-tiba menemukan caranya."
+    },
+    {
+     "judul": "Berapa neuron tengah yang cukup?",
+     "label": "Selalu berhasil?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Neuron tengah</th><th>Berhasil dari 100 titik awal</th></tr><tr><td>1</td><td>0</td></tr><tr><td>2</td><td>63</td></tr><tr><td>3</td><td>97</td></tr><tr class=\"pilih\"><td>4</td><td><b>100</b></td></tr><tr><td>8</td><td><b>100</b></td></tr></table></div>\n<p>Secara teori dua neuron cukup. Kenyataannya, 37 dari 100 kali ia tersesat karena bobot awalnya kurang beruntung. Sedikit kelebihan neuron memberi lebih banyak jalan menuju jawaban.</p>",
+     "metode": {
+      "nama": "titik awal acak",
+      "rumus": "",
+      "baca": "<p>Bobot awal yang berbeda bisa berakhir di jawaban yang berbeda.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 216\" class=\"sk\" role=\"img\"><text x=\"176\" y=\"36\" class=\"hand\" text-anchor=\"end\">1 neuron</text><rect x=\"190\" y=\"14\" width=\"1.5\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".4\" stroke=\"#F59E0B\" stroke-width=\"1.8\"/><text x=\"200.0\" y=\"36\" class=\"hand\">0</text><text x=\"176\" y=\"84\" class=\"hand\" text-anchor=\"end\">2 neuron</text><rect x=\"190\" y=\"62\" width=\"182.7\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".4\" stroke=\"#F59E0B\" stroke-width=\"1.8\"/><text x=\"382.7\" y=\"84\" class=\"hand\">63</text><text x=\"176\" y=\"132\" class=\"hand\" text-anchor=\"end\">3 neuron</text><rect x=\"190\" y=\"110\" width=\"281.3\" height=\"30\" rx=\"5\" fill=\"#2563EB\" fill-opacity=\".4\" stroke=\"#2563EB\" stroke-width=\"1.8\"/><text x=\"481.3\" y=\"132\" class=\"hand\">97</text><text x=\"176\" y=\"180\" class=\"hand\" text-anchor=\"end\">4 neuron</text><rect x=\"190\" y=\"158\" width=\"290.0\" height=\"30\" rx=\"5\" fill=\"#2563EB\" fill-opacity=\".4\" stroke=\"#2563EB\" stroke-width=\"1.8\"/><text x=\"490.0\" y=\"180\" class=\"hand\">100</text></svg>",
+     "ket": "Banyak keberhasilan dari 100 percobaan."
+    }
+   ],
+   "banding": {
+    "judul": "Kapan memakai yang mana?",
+    "kepala": [
+     "",
+     "Perceptron",
+     "Jaringan berlapis"
+    ],
+    "baris": [
+     [
+      "Batas yang bisa dibuat",
+      "Satu garis lurus",
+      "Gabungan banyak garis"
+     ],
+     [
+      "Lampu tangga",
+      "Paling baik 3 dari 4",
+      "4 dari 4"
+     ],
+     [
+      "Cara belajar",
+      "Geser bobot saat salah",
+      "Kesalahan dikirim mundur ke setiap lapis"
+     ],
+     [
+      "Dipakai kalau",
+      "Hubungannya sederhana dan harus cepat",
+      "Kombinasi masukannya yang menentukan"
+     ]
+    ]
+   },
+   "asumsi": [
+    [
+     "Berlapis harus disertai fungsi yang melengkung.",
+     "Kalau setiap neuron hanya menjumlahkan, lapisan sebanyak apa pun tetap setara satu garis."
+    ],
+    [
+     "Semua kemungkinan ada di sini.",
+     "Empat contoh sudah lengkap. Di dunia nyata mesin harus menebak yang belum pernah dilihat."
+    ],
+    [
+     "Tidak selalu berhasil.",
+     "Hasilnya tergantung titik awal dan banyak neuronnya."
+    ],
+    [
+     "Pertanyaan yang ditemukannya belum tentu bisa dibaca.",
+     "Neuron tengah sering tidak punya arti yang jelas bagi manusia."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Tambahkan neuron, nyalakan lampunya",
+   "lead": "Pilih jenis lampu, jenis mesin, dan banyak neuron tengahnya. Lalu lihat daerah yang dianggap menyala.",
+   "coba": [
+    [
+     "Lampu tangga dengan satu perceptron.",
+     "Berapa yang benar?",
+     "<p>2 dari 4, dan peluangnya 50% untuk semua keadaan.</p>\n<p><b>Artinya:</b> ia tidak bisa memilih, jadi ia tidak mengatakan apa-apa.</p>"
+    ],
+    [
+     "Ganti lampunya menjadi jenis ATAU.",
+     "Apakah perceptronnya rusak?",
+     "<p>Tidak, langsung benar 4 dari 4.</p>\n<p><b>Artinya:</b> mesinnya baik-baik saja. Soal yang tadi memang di luar jangkauannya.</p>"
+    ],
+    [
+     "Kembali ke lampu tangga, pakai jaringan dengan 1 lalu 2 neuron tengah.",
+     "Berapa yang cukup?",
+     "<p>Satu neuron 3 dari 4, dua neuron 4 dari 4.</p>\n<p><b>Artinya:</b> pertanyaan antaranya memang ada dua.</p>"
+    ],
+    [
+     "Pakai 4 neuron, tetapi hentikan di 100 putaran.",
+     "Sudah bisa?",
+     "<p>Belum, baru 2 dari 4.</p>\n<p><b>Artinya:</b> punya kemampuan saja belum cukup. Ia perlu waktu untuk menemukannya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Apa yang sulit dari dua sakelar? Jawabannya bergantung pada kombinasi, dan satu neuron hanya bisa menimbang satu per satu. Begitu diberi tempat untuk pertanyaan antara, teka-tekinya selesai. Jaringan yang mengenali wajahmu memakai ide yang sama, dengan jutaan neuron.</p>",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"362\" aria-label=\"Daerah lampu menyala dan rugi selama belajar\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"jk\"><button type=\"button\" class=\"on\" data-v=\"x\">Lampu tangga</button><button type=\"button\" data-v=\"a\">Salah satu (ATAU)</button><button type=\"button\" data-v=\"d\">Dua-duanya (DAN)</button></div></div><div class=\"ctrl col\"><label>Neuron di lapis tengah <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"0\" max=\"8\" value=\"0\" step=\"1\"></label><label>Lama belajar <output id=\"pO\"></output><input type=\"range\" id=\"p\" min=\"0\" max=\"4000\" value=\"2000\" step=\"100\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Titik awal lain</button></div></div></div>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Satu neuron, satu garis",
+     "Cukup untuk soal yang searah."
+    ],
+    [
+     "Kombinasi butuh lapisan tengah",
+     "Pecah menjadi pertanyaan yang lebih mudah."
+    ],
+    [
+     "Kesalahan dikirim mundur",
+     "Setiap neuron tahu bagian yang harus diperbaiki."
+    ],
+    [
+     "Latihan tidak menolong model yang salah",
+     "Periksa dulu apakah jawabannya bisa dicapai."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📷 Pengenalan wajah",
+     "Kombinasi tepi menjadi mata, mata menjadi wajah."
+    ],
+    [
+     "🗣️ Asisten suara",
+     "Kombinasi nada menjadi kata."
+    ],
+    [
+     "💊 Interaksi obat",
+     "Dua obat aman bisa berbahaya bersama."
+    ],
+    [
+     "🌾 Lahan",
+     "Air dan pupuk baik, tetapi dua-duanya berlebihan merusak."
+    ],
+    [
+     "🏦 Penipuan",
+     "Jam biasa, tempat biasa, tetapi kombinasinya janggal."
+    ],
+    [
+     "🎮 Permainan",
+     "Nilai satu bidak tergantung bidak di sekitarnya."
+    ]
+   ],
+   "lakukan_judul": "Kalau sebuah aturan terasa sulit dijelaskan",
+   "lakukan": [
+    "Tulis semua kombinasinya dulu di tabel.",
+    "Pecah menjadi beberapa pertanyaan ya atau tidak.",
+    "Cari kombinasi yang hasilnya berlawanan dari dugaan.",
+    "Kalau mesin tidak kunjung bisa, tanyakan apakah modelnya mampu."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Ajari mesin <span class=\"hl\">lampu tangga</span> dengan Python",
+  "sub": "Perceptron, lalu jaringan berlapis dengan backpropagation yang ditulis sendiri.",
+  "rencana": "Datanya hanya empat baris, jadi setiap bobot bisa diperiksa.",
+  "sederhana": "Jaringan sungguhan memakai pustaka seperti PyTorch, dengan jutaan bobot.",
+  "alat": [
+   [
+    "numpy",
+    "data simulasi dan semua hitungannya"
+   ],
+   [
+    "matplotlib",
+    "grafik hasilnya"
+   ]
+  ],
+  "data": "Empat keadaan dua sakelar.",
+  "data_singkat": "4 keadaan, tanpa data acak",
+  "ringkas": "Perceptron pada lampu mudah, lalu lampu tangga, lapisan tengah buatan tangan, backpropagation, dan 100 titik awal.",
+  "alur": [
+   "4 keadaan",
+   "perceptron",
+   "lapisan tengah",
+   "backpropagation"
+  ],
+  "asumsi": [
+   [
+    "Sakelar hanya 0 atau 1.",
+    "Tidak ada setengah tekan."
+   ],
+   [
+    "Lampu mati saat kedua sakelar di posisi awal.",
+    "Kalau pemasangannya terbalik, jawabannya tinggal dibalik."
+   ],
+   [
+    "Laju belajarnya 1.",
+    "Cocok untuk soal kecil ini."
+   ],
+   [
+    "Berhasil berarti benar keempatnya.",
+    "Peluang menyala dibulatkan di 50%."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Tabel keadaan ditulis langsung.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Menyala hanya kalau tepat satu sakelar ditekan.</p>",
+    "keluaran": "bawah atas | lampu\n    0    0 | mati\n    0    1 | menyala\n    1    0 | menyala\n    1    1 | mati"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Bobot digeser setiap kali salah, sampai satu putaran tanpa salah.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Lampu ATAU selesai dipelajari di putaran keempat.</p>",
+    "keluaran": "lampu yang menyala kalau SALAH SATU sakelar ditekan (ATAU)\nputaran 1: bobot [0. 1.] geser +1 | 1 kali salah\nputaran 2: bobot [1. 1.] geser +1 | 2 kali salah\nputaran 3: bobot [1. 1.] geser +0 | 1 kali salah\nputaran 4: bobot [1. 1.] geser +0 | 0 kali salah"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Neuron yang sama diberi lampu tangga, lalu 68.921 garis dicoba.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tidak pernah selesai. Garis terbaik benar 3 dari 4.</p>",
+    "keluaran": "lampu tangga\nputaran 1: bobot [-1.  0.] geser +0 | 2 kali salah\nputaran 2: bobot [-1.  0.] geser +1 | 3 kali salah\nputaran 3: bobot [-1.  0.] geser +1 | 4 kali salah\nputaran 4: bobot [-1.  0.] geser +1 | 4 kali salah\nputaran 5: bobot [-1.  0.] geser +1 | 4 kali salah\nsetelah 1000 putaran: benar 2 dari 4\ndari 68921 garis yang dicoba, yang terbaik benar 3 dari 4"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Dua neuron tengah dibuat dengan tangan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Selisih keduanya tepat sama dengan lampunya.</p>",
+    "keluaran": "bawah atas | h1 (ada yang ditekan) | h2 (dua-duanya ditekan) | h1 - h2 | lampu\n    0    0 |                     0 |                       0 |       0 | 0\n    0    1 |                     1 |                       0 |       1 | 1\n    1    0 |                     1 |                       0 |       1 | 1\n    1    1 |                     1 |                       1 |       0 | 0"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Turunan rugi dihitung dari belakang ke depan dengan aturan rantai.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Peluang menyala akhirnya 0,00, 1,00, 1,00, dan 0,00.</p>",
+    "keluaran": "putaran | rugi\n      1 | 0.738\n    100 | 0.687\n    500 | 0.046\n   1000 | 0.013\n   4000 | 0.002\npeluang menyala: 0.00 1.00 1.00 0.00"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Seratus jaringan dengan titik awal berbeda dilatih bersamaan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Dua neuron berhasil 63 kali, empat neuron selalu berhasil.</p>",
+    "keluaran": "neuron tengah | berhasil dari 100 percobaan\n            1 | 0\n            2 | 63\n            3 | 97\n            4 | 100\n            8 | 100"
+   }
+  ],
+  "hasil": "<p>Mendatar putaran belajar, tegak ukuran kesalahannya.</p>\n<ul><li><b>Garis putus-putus</b> adalah kesalahan orang yang menebak 50 banding 50.</li><li><b>Garis biru</b> lama berada di dekatnya, lalu turun tajam.</li><li><b>Saat turun itulah</b> neuron tengahnya mulai membagi tugas.</li></ul>",
+  "file": "statville_116_lampu.py",
+  "keluaran_penuh": "bawah atas | lampu\n    0    0 | mati\n    0    1 | menyala\n    1    0 | menyala\n    1    1 | mati\n\nlampu yang menyala kalau SALAH SATU sakelar ditekan (ATAU)\nputaran 1: bobot [0. 1.] geser +1 | 1 kali salah\nputaran 2: bobot [1. 1.] geser +1 | 2 kali salah\nputaran 3: bobot [1. 1.] geser +0 | 1 kali salah\nputaran 4: bobot [1. 1.] geser +0 | 0 kali salah\n\nlampu tangga\nputaran 1: bobot [-1.  0.] geser +0 | 2 kali salah\nputaran 2: bobot [-1.  0.] geser +1 | 3 kali salah\nputaran 3: bobot [-1.  0.] geser +1 | 4 kali salah\nputaran 4: bobot [-1.  0.] geser +1 | 4 kali salah\nputaran 5: bobot [-1.  0.] geser +1 | 4 kali salah\nsetelah 1000 putaran: benar 2 dari 4\ndari 68921 garis yang dicoba, yang terbaik benar 3 dari 4\n\nbawah atas | h1 (ada yang ditekan) | h2 (dua-duanya ditekan) | h1 - h2 | lampu\n    0    0 |                     0 |                       0 |       0 | 0\n    0    1 |                     1 |                       0 |       1 | 1\n    1    0 |                     1 |                       0 |       1 | 1\n    1    1 |                     1 |                       1 |       0 | 0\n\nputaran | rugi\n      1 | 0.738\n    100 | 0.687\n    500 | 0.046\n   1000 | 0.013\n   4000 | 0.002\npeluang menyala: 0.00 1.00 1.00 0.00\n\nneuron tengah | berhasil dari 100 percobaan\n            1 | 0\n            2 | 63\n            3 | 97\n            4 | 100\n            8 | 100",
+  "waktu": "1,6",
+  "grafik": "grafik/grafik_116.png"
+ }
+}

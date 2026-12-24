@@ -25,7 +25,7 @@
     const k = `?t=${encodeURIComponent(d.slug)}`;
     return `<nav class="top" aria-label="Navigasi bagian">
   <a href="${ROOT}" class="brand" aria-label="StatVille, ke beranda"><img src="${ROOT}assets/statville-logo.svg" alt="StatVille" height="34"></a>
-  <a href="${ROOT}#topik" class="home-link">← Semua topik</a>
+  <a href="${ROOT}${d.template === "metode" ? "metode/" : "#topik"}" class="home-link">← Semua ${d.template === "metode" ? "metode" : "topik"}</a>
   <div class="part-sw" role="group" aria-label="Bagian topik"><a href="${ROOT}topik/${k}"${mode === "kerja" ? ' class="on" aria-current="page"' : ""}>Cara kerjanya</a><a href="${ROOT}buat/${k}"${mode === "buat" ? ' class="on" aria-current="page"' : ""}>Cara membuatnya</a></div>
   ${map(links, ([h, t]) => `<a href="#${h}" data-nav>${t}</a>`)}
 </nav>`;
@@ -38,11 +38,13 @@
   function footer(d) {
     return `<footer><div class="wrap foot">
   <img src="${ROOT}assets/statville-logo-dark.svg" alt="StatVille" height="40">
-  <div><p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="${ROOT}">← Kembali ke semua topik</a></p>
+  <div><p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="${ROOT}${d.template === "metode" ? "metode/" : ""}">← Kembali ke semua ${d.template === "metode" ? "metode" : "topik"}</a></p>
   <p class="small">${d.sumber || ""}</p></div>
 </div></footer>`;
   }
   function tetangga(daftar, d) {
+    const saya = daftar.find(x => x.slug === d.slug) || {};
+    daftar = daftar.filter(x => x.menu === saya.menu);                     // topik biasa dan menu Metode punya urutan sendiri
     const i = daftar.findIndex(x => x.slug === d.slug);
     if (i < 0) return "";
     const nx = daftar[(i + 1) % daftar.length], pv = daftar[(i - 1 + daftar.length) % daftar.length];
@@ -198,7 +200,7 @@ ${bagianAkhir(d, daftar, ["05", "06", "07"])}`;
   /* Susunan untuk menu "Metode": metode dasar -> masalahnya -> metode pengembangan.
      Setiap langkah berisi cerita (isi), lalu kotak "Dalam metodenya" (metode: nama, rumus, baca). */
   const langkahMetode = (a, awal, tag, cls) => map(a, (s, i) => `  <article class="step" id="${awal}${i + 1}">
-    <aside><div class="nm">${pad(i + 1)}</div><div class="tg ${cls}">${tag}</div><div class="ds">${s.label || ""}</div></aside>
+    <aside><div class="nm">${pad(i + 1)}</div><div class="tg ${s.tag ? "mas-t" : cls}">${s.tag || tag}</div><div class="ds">${s.label || ""}</div></aside>
     <div><h3>${s.judul}</h3>${s.isi}${s.gambar ? `<figure class="card paper ilus">${s.gambar}${s.ket ? `<figcaption class="small mute">${s.ket}</figcaption>` : ""}</figure>` : ""}${s.metode ? `<div class="dlm"><p class="eyebrow">Dalam metodenya: ${s.metode.nama}</p>${s.metode.rumus ? `<div class="eq">${s.metode.rumus}</div>` : ""}${s.metode.baca}</div>` : ""}</div>
   </article>\n`);
   TEMPLATES.kerja.metode = function (d, daftar) {

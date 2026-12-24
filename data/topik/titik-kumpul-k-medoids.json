@@ -1,0 +1,413 @@
+{
+ "template": "metode",
+ "no": 115,
+ "judul": "Titik kumpul yang adil kok jatuh di tengah sawah?",
+ "bidang": "Logistik",
+ "konsep": "K-means → k-medoids",
+ "title": "Titik kumpul yang adil kok jatuh di tengah sawah?",
+ "desc": "Rata-rata lokasi bisa jatuh di tempat yang tidak ada apa-apanya. Dijelaskan dari k-means sampai k-medoids.",
+ "sumber": "MacQueen, Some Methods for Classification and Analysis of Multivariate Observations (1967), untuk k-means. Kaufman & Rousseeuw, Clustering by Means of Medoids (1987) dan Finding Groups in Data (1990), untuk k-medoids. Letak rumah di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Titik kumpulnya adil. <span class=\"hl\">Tapi di tengah sawah.</span>",
+   "cerita": "<p>Lima sahabat mau berangkat piknik bersama. Supaya adil, salah satu menghitung titik tengah dari semua rumah lalu membagikannya di grup.</p>\n<p>Kalian membuka petanya. Titik itu ada di tengah sawah. Tidak ada jalan, tidak ada tempat parkir.</p>\n<p>Yang lebih aneh, empat dari kalian tinggal berdekatan, tetapi titik itu jauh dari semuanya. Apa yang salah dengan “tengah”?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M50 110 l26 -22 l26 22 v32 h-52 z\"/><path d=\"M110 190 l26 -22 l26 22 v32 h-52 z\"/><path d=\"M50 260 l26 -22 l26 22 v32 h-52 z\"/><path d=\"M150 100 l26 -22 l26 22 v32 h-52 z\"/><path d=\"M470 260 l26 -22 l26 22 v32 h-52 z\"/></g><g class=\"ink thin\"><path d=\"M250 250 q10 -22 0 -40 M270 256 q10 -22 0 -40 M330 250 q10 -22 0 -40 M350 256 q10 -22 0 -40 M240 270 H370\"/></g><g class=\"acc\"><path d=\"M270 150 q0 -42 30 -42 q30 0 30 42 q0 26 -30 58 q-30 -32 -30 -58 Z\"/><circle cx=\"300\" cy=\"148\" r=\"9\"/></g><text x=\"300\" y=\"312\" class=\"hand\" text-anchor=\"middle\">sawah</text><text x=\"300\" y=\"90\" class=\"hand acc-t\" text-anchor=\"middle\">kumpul di sini?</text>",
+   "hero_alt": "Sketsa: empat rumah berdekatan, satu rumah jauh, dan titik kumpul di tengah sawah",
+   "stats": [
+    [
+     "0 rumah",
+     "yang berada di titik kumpul menurut k-means. Rumah terdekatnya 0,3 sampai 0,6 km.",
+     "Simulasi StatVille"
+    ],
+    [
+     "3,5 km",
+     "bergesernya titik k-means saat satu rumah jauh digeser 40 km. Titik k-medoids bergeser 0,1 km.",
+     "Simulasi StatVille"
+    ],
+    [
+     "7.140",
+     "kemungkinan memilih tiga rumah dari 36, dicoba semuanya untuk memeriksa hasilnya.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Tengah menurut hitungan belum tentu tempat yang bisa didatangi",
+   "lead": "Yang dicari bukan titik di peta, melainkan rumah siapa yang paling enak dijadikan tempat berkumpul.",
+   "isi": "<h3>Rata-rata anggota keluarga</h3>\n<p>Rata-rata sebuah keluarga di kotamu berisi 3,7 orang. Tidak ada keluarga yang berisi 3,7 orang. Angka itu berguna untuk menghitung kebutuhan beras sekota, tetapi kamu tidak bisa bertamu ke keluarga itu.</p>\n<p>Titik tengah dari letak rumah juga begitu. Ia hasil hitungan, bukan tempat.</p>",
+   "pertanyaan": [
+    [
+     "Kenapa tengahnya tidak di dekat siapa pun?",
+     "d1"
+    ],
+    [
+     "Bagaimana k-means membagi kelompok?",
+     "d2"
+    ],
+    [
+     "Siapa yang menarik titiknya?",
+     "m1"
+    ],
+    [
+     "Bagaimana memilih rumah yang tepat?",
+     "p1"
+    ]
+   ],
+   "peta": {
+    "judul": "Peta pemecahan masalahnya",
+    "lead": "Setiap langkah untuk menyelesaikan masalahnya adalah satu tahap dari metodenya.",
+    "baris": [
+     [
+      "Dasar",
+      "Mengelompokkan rumah, lalu mengambil titik tengahnya",
+      "K-means: centroid",
+      ""
+     ],
+     [
+      "Masalah",
+      "Titiknya bukan rumah siapa pun, dan tertarik rumah yang jauh",
+      "Rata-rata bisa tidak nyata dan peka pencilan",
+      "mas"
+     ],
+     [
+      "Pengembangan",
+      "Hanya rumah yang ada yang boleh dipilih, dengan total jarak terkecil",
+      "K-medoids: medoid",
+      "kem"
+     ]
+    ]
+   }
+  },
+  "dasar": {
+   "nama": "k-means",
+   "h2": "Cari titik tengah setiap kelompok",
+   "lead": "K-means membagi data menjadi k kelompok, dan setiap kelompok diwakili titik rata-ratanya. Untuk piknik, setiap kelompok rumah mendapat satu titik kumpul.",
+   "langkah": [
+    {
+     "judul": "Mulai dari lima rumah di satu jalan",
+     "label": "Di mana tengahnya?",
+     "isi": "<p>Rumah kalian ada di kilometer 1, 2, 3, 4, dan 20. Rata-ratanya 30 dibagi 5, yaitu <b>kilometer 6</b>.</p>\n<p>Di kilometer 6 tidak ada siapa-siapa. Kalau semua berjalan ke sana, total jaraknya 5 + 4 + 3 + 2 + 14 = 28 km.</p>",
+     "metode": {
+      "nama": "titik rata-rata (centroid)",
+      "rumus": "\\[ c = \\frac{1}{n} \\sum_{i=1}^{n} x_i = \\frac{1 + 2 + 3 + 4 + 20}{5} = 6 \\]",
+      "baca": "<p>Untuk peta, rata-ratanya dihitung dua kali: arah timur dan arah utara.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 190\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><text x=\"50.0\" y=\"164\" text-anchor=\"middle\">0</text><text x=\"131.4\" y=\"164\" text-anchor=\"middle\">3</text><text x=\"212.9\" y=\"164\" text-anchor=\"middle\">6</text><text x=\"294.3\" y=\"164\" text-anchor=\"middle\">9</text><text x=\"375.7\" y=\"164\" text-anchor=\"middle\">12</text><text x=\"457.1\" y=\"164\" text-anchor=\"middle\">15</text><text x=\"538.6\" y=\"164\" text-anchor=\"middle\">18</text><text x=\"620.0\" y=\"164\" text-anchor=\"end\">21</text></g><g style=\"filter:none;fill:#6B7280\"><circle cx=\"77.1\" cy=\"121.2\" r=\"10\"/><circle cx=\"104.3\" cy=\"121.2\" r=\"10\"/><circle cx=\"131.4\" cy=\"121.2\" r=\"10\"/><circle cx=\"158.6\" cy=\"121.2\" r=\"10\"/><circle cx=\"592.9\" cy=\"121.2\" r=\"10\"/></g><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"3\" stroke-dasharray=\"7 5\" stroke-linejoin=\"round\" d=\"M212.9 144.0 L212.9 68.0\"/><text x=\"221.0\" y=\"64.2\" class=\"hand\" text-anchor=\"start\" style=\"fill:#B45309\">rata-rata km 6</text><path d=\"M50 144.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"186\" class=\"hand sm\" text-anchor=\"middle\">kilometer</text><text x=\"20\" y=\"18\" class=\"hand sm\"></text></svg>",
+     "ket": "Empat rumah di kiri, satu jauh di kanan, dan titik tengah di tempat kosong."
+    },
+    {
+     "judul": "Kelompokkan 36 rumah",
+     "label": "Bagaimana kalau butuh tiga titik?",
+     "isi": "<p>Sekarang satu kampung, 36 rumah, dan tiga titik jemput. K-means mengulang dua langkah:</p>\n<p>1. Setiap rumah ikut titik yang terdekat. 2. Setiap titik pindah ke rata-rata rumah yang mengikutinya.</p>\n<p>Diulang sampai tidak ada yang pindah. Setiap titik akhirnya punya 12 rumah.</p>",
+     "metode": {
+      "nama": "k-means",
+      "rumus": "\\[ \\min_{c_1, \\dots, c_k} \\; \\sum_{i=1}^{n} \\min_{j} \\, \\lVert x_i - c_j \\rVert^2 \\]",
+      "baca": "<p>cⱼ titik kumpul ke-j. Jaraknya dikuadratkan, seperti pada rata-rata.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 600 410\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 364.0 H580\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"369.0\" text-anchor=\"end\">0</text><path d=\"M50 264.3 H580\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"269.3\" text-anchor=\"end\">4</text><path d=\"M50 164.6 H580\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"169.6\" text-anchor=\"end\">8</text><path d=\"M50 64.9 H580\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"69.9\" text-anchor=\"end\">12</text><text x=\"74.1\" y=\"384\" text-anchor=\"middle\">-4</text><text x=\"170.5\" y=\"384\" text-anchor=\"middle\">0</text><text x=\"266.8\" y=\"384\" text-anchor=\"middle\">4</text><text x=\"363.2\" y=\"384\" text-anchor=\"middle\">8</text><text x=\"459.5\" y=\"384\" text-anchor=\"middle\">12</text><text x=\"555.9\" y=\"384\" text-anchor=\"middle\">16</text></g><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M240.3 359.0 L199.4 308.8\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M201.8 294.2 L199.4 308.8\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M218.6 334.1 L199.4 308.8\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M218.6 319.1 L199.4 308.8\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M204.2 334.1 L199.4 308.8\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M225.9 324.1 L199.4 308.8\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M163.2 316.6 L199.4 308.8\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M206.6 326.6 L199.4 308.8\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M218.6 329.1 L199.4 308.8\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M221.0 304.2 L199.4 308.8\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M199.4 324.1 L199.4 308.8\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M370.4 291.7 L379.2 300.7\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M363.2 299.2 L379.2 300.7\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M363.2 326.6 L379.2 300.7\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M368.0 291.7 L379.2 300.7\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M363.2 296.7 L379.2 300.7\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M370.4 269.3 L379.2 300.7\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M339.1 291.7 L379.2 300.7\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M353.5 256.8 L379.2 300.7\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M370.4 311.7 L379.2 300.7\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M382.5 316.6 L379.2 300.7\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M363.2 316.6 L379.2 300.7\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M319.8 154.6 L313.0 158.2\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M293.3 169.6 L313.0 158.2\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M262.0 164.6 L313.0 158.2\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M283.7 207.0 L313.0 158.2\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M317.4 182.1 L313.0 158.2\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M269.2 139.7 L313.0 158.2\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M298.1 177.1 L313.0 158.2\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M310.2 147.2 L313.0 158.2\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M278.9 159.6 L313.0 158.2\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M286.1 154.6 L313.0 158.2\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M329.5 177.1 L313.0 158.2\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M543.9 339.1 L379.2 300.7\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M507.7 64.9 L313.0 158.2\"/><path style=\"fill:none\" stroke=\"#F5C77A\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M74.1 139.7 L199.4 308.8\"/><g style=\"filter:none;fill:#6B7280\"><circle cx=\"240.3\" cy=\"359.0\" r=\"4\"/><circle cx=\"201.8\" cy=\"294.2\" r=\"4\"/><circle cx=\"218.6\" cy=\"334.1\" r=\"4\"/><circle cx=\"218.6\" cy=\"319.1\" r=\"4\"/><circle cx=\"204.2\" cy=\"334.1\" r=\"4\"/><circle cx=\"225.9\" cy=\"324.1\" r=\"4\"/><circle cx=\"163.2\" cy=\"316.6\" r=\"4\"/><circle cx=\"206.6\" cy=\"326.6\" r=\"4\"/><circle cx=\"218.6\" cy=\"329.1\" r=\"4\"/><circle cx=\"221.0\" cy=\"304.2\" r=\"4\"/><circle cx=\"199.4\" cy=\"324.1\" r=\"4\"/><circle cx=\"370.4\" cy=\"291.7\" r=\"4\"/><circle cx=\"363.2\" cy=\"299.2\" r=\"4\"/><circle cx=\"363.2\" cy=\"326.6\" r=\"4\"/><circle cx=\"368.0\" cy=\"291.7\" r=\"4\"/><circle cx=\"363.2\" cy=\"296.7\" r=\"4\"/><circle cx=\"370.4\" cy=\"269.3\" r=\"4\"/><circle cx=\"339.1\" cy=\"291.7\" r=\"4\"/><circle cx=\"353.5\" cy=\"256.8\" r=\"4\"/><circle cx=\"370.4\" cy=\"311.7\" r=\"4\"/><circle cx=\"382.5\" cy=\"316.6\" r=\"4\"/><circle cx=\"363.2\" cy=\"316.6\" r=\"4\"/><circle cx=\"319.8\" cy=\"154.6\" r=\"4\"/><circle cx=\"293.3\" cy=\"169.6\" r=\"4\"/><circle cx=\"262.0\" cy=\"164.6\" r=\"4\"/><circle cx=\"283.7\" cy=\"207.0\" r=\"4\"/><circle cx=\"317.4\" cy=\"182.1\" r=\"4\"/><circle cx=\"269.2\" cy=\"139.7\" r=\"4\"/><circle cx=\"298.1\" cy=\"177.1\" r=\"4\"/><circle cx=\"310.2\" cy=\"147.2\" r=\"4\"/><circle cx=\"278.9\" cy=\"159.6\" r=\"4\"/><circle cx=\"286.1\" cy=\"154.6\" r=\"4\"/><circle cx=\"329.5\" cy=\"177.1\" r=\"4\"/><circle cx=\"543.9\" cy=\"339.1\" r=\"4\"/><circle cx=\"507.7\" cy=\"64.9\" r=\"4\"/><circle cx=\"74.1\" cy=\"139.7\" r=\"4\"/></g><path d=\"M199 298 l11 11 l-11 11 l-11 -11 z\" fill=\"#F59E0B\" stroke=\"#3A3A3A\"/><path d=\"M313 147 l11 11 l-11 11 l-11 -11 z\" fill=\"#F59E0B\" stroke=\"#3A3A3A\"/><path d=\"M379 290 l11 11 l-11 11 l-11 -11 z\" fill=\"#F59E0B\" stroke=\"#3A3A3A\"/><path d=\"M50 364.0 H580\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"325.0\" y=\"406\" class=\"hand sm\" text-anchor=\"middle\">km ke timur</text><text x=\"20\" y=\"26\" class=\"hand sm\">km ke utara</text></svg>",
+     "ket": "Wajik kuning adalah titik kumpul k-means. Garisnya menuju titik yang diikuti tiap rumah."
+    }
+   ]
+  },
+  "masalah": {
+   "h2": "Titiknya bukan rumah, dan condong ke yang jauh",
+   "lead": "Dua masalah ini berasal dari sumber yang sama: rata-rata.",
+   "langkah": [
+    {
+     "judul": "Tidak ada yang tinggal di sana",
+     "label": "Seberapa meleset?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Titik kumpul</th><th>Rumah yang ikut</th><th>Rumah terdekat</th></tr><tr><td>(1,2, 2,2)</td><td>12</td><td>0,6 km</td></tr><tr><td>(5,9, 8,3)</td><td>12</td><td>0,3 km</td></tr><tr><td>(8,7, 2,5)</td><td>12</td><td>0,5 km</td></tr></table></div>\n<p>Titik yang bukan rumah bisa jatuh di sawah, sungai, atau halaman orang yang tidak dikenal.</p>",
+     "metode": {
+      "nama": "centroid di luar data",
+      "rumus": "",
+      "baca": "<p>Untuk data seperti jenis pekerjaan atau urutan DNA, rata-rata bahkan tidak punya arti.</p>"
+     }
+    },
+    {
+     "judul": "Rumah jauh menarik titiknya",
+     "label": "Siapa penyebabnya?",
+     "isi": "<p>Tiga rumah berada jauh dari yang lain. Karena jaraknya dikuadratkan, rumah yang 10 km jauhnya bersuara 100 kali lebih keras daripada rumah yang 1 km. Kalau rumah itu pindah 15 km lebih jauh lagi, titik kumpulnya ikut bergeser 3,5 km, padahal 35 rumah lain tidak ke mana-mana.</p>",
+     "metode": {
+      "nama": "peka terhadap pencilan",
+      "rumus": "\\[ 10^2 = 100 \\quad \\text{dan} \\quad 1^2 = 1 \\]",
+      "baca": "<p>Ini masalah yang sama dengan rata-rata gaji di [topik 101](?t=gaji-rata-rata-median).</p>"
+     }
+    }
+   ],
+   "perlu": "<p>Yang dibutuhkan adalah titik kumpul yang:</p>\n<ul><li><b>Pasti sebuah rumah</b>, supaya bisa didatangi.</li><li><b>Menghitung jarak apa adanya</b>, tidak dikuadratkan, supaya satu rumah jauh tidak menguasai semuanya.</li></ul>"
+  },
+  "pengembangan": {
+   "nama": "k-medoids",
+   "h2": "Pilih rumah yang paling dekat dengan semuanya",
+   "lead": "Medoid adalah anggota kelompok yang total jaraknya ke anggota lain paling kecil. K-medoids mengelompokkan seperti k-means, tetapi wakilnya harus salah satu anggotanya.",
+   "langkah": [
+    {
+     "judul": "Coba setiap rumah di jalan itu",
+     "label": "Kumpul di rumah siapa?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Kumpul di rumah</th><th>Total jarak semua orang</th></tr><tr><td>km 1</td><td>25 km</td></tr><tr><td>km 2</td><td>22 km</td></tr><tr class=\"pilih\"><td><b>km 3</b></td><td><b>21 km</b></td></tr><tr><td>km 4</td><td>22 km</td></tr><tr><td>km 20</td><td>70 km</td></tr></table></div>\n<p>Rumah di kilometer 3 menang, dan lebih hemat 7 km daripada titik rata-rata. Kalau teman yang jauh pindah dari kilometer 20 ke 200, jawabannya tetap rumah kilometer 3.</p>",
+     "metode": {
+      "nama": "medoid",
+      "rumus": "\\[ m = \\arg\\min_{x_j \\,\\in\\, \\text{data}} \\; \\sum_{i=1}^{n} d(x_i, x_j) \\]",
+      "baca": "<p>d adalah jarak biasa. Calonnya hanya rumah yang ada.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 190\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><text x=\"50.0\" y=\"164\" text-anchor=\"middle\">0</text><text x=\"131.4\" y=\"164\" text-anchor=\"middle\">3</text><text x=\"212.9\" y=\"164\" text-anchor=\"middle\">6</text><text x=\"294.3\" y=\"164\" text-anchor=\"middle\">9</text><text x=\"375.7\" y=\"164\" text-anchor=\"middle\">12</text><text x=\"457.1\" y=\"164\" text-anchor=\"middle\">15</text><text x=\"538.6\" y=\"164\" text-anchor=\"middle\">18</text><text x=\"620.0\" y=\"164\" text-anchor=\"end\">21</text></g><g style=\"filter:none;fill:#6B7280\"><circle cx=\"77.1\" cy=\"121.2\" r=\"10\"/><circle cx=\"104.3\" cy=\"121.2\" r=\"10\"/><circle cx=\"158.6\" cy=\"121.2\" r=\"10\"/><circle cx=\"592.9\" cy=\"121.2\" r=\"10\"/></g><g style=\"filter:none;fill:#2563EB\"><circle cx=\"131.4\" cy=\"121.2\" r=\"14\"/></g><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"2.4\" stroke-dasharray=\"7 5\" stroke-linejoin=\"round\" d=\"M212.9 144.0 L212.9 87.0\"/><text x=\"131.4\" y=\"87.0\" class=\"hand\" text-anchor=\"#3A3A3A\" style=\"fill:#2563EB\">rumah km 3</text><path d=\"M50 144.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"186\" class=\"hand sm\" text-anchor=\"middle\">kilometer</text><text x=\"20\" y=\"18\" class=\"hand sm\"></text></svg>",
+     "ket": "Medoid selalu salah satu rumahnya."
+    },
+    {
+     "judul": "Tukar sampai tidak ada yang lebih baik",
+     "label": "Bagaimana dengan 36 rumah?",
+     "isi": "<p>Mulai dari tiga rumah acak. Coba tukar salah satunya dengan rumah lain. Kalau total jaraknya turun, pakai. Ulangi sampai tidak ada penukaran yang menolong.</p>\n<p>Hasilnya tiga rumah dengan total jarak <b>55,5 km</b>. Titik k-means 61,7 km. Semua 7.140 kemungkinan juga dicoba satu per satu, dan memang tidak ada yang lebih baik.</p>",
+     "metode": {
+      "nama": "PAM (partitioning around medoids)",
+      "rumus": "\\[ \\min_{\\{m_1, \\dots, m_k\\} \\,\\subset\\, \\text{data}} \\; \\sum_{i=1}^{n} \\min_j \\; d(x_i, m_j) \\]",
+      "baca": "<p>Untuk data besar tidak mungkin mencoba semua kemungkinan, jadi penukaran inilah yang dipakai.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 600 410\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 364.0 H580\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"369.0\" text-anchor=\"end\">0</text><path d=\"M50 264.3 H580\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"269.3\" text-anchor=\"end\">4</text><path d=\"M50 164.6 H580\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"169.6\" text-anchor=\"end\">8</text><path d=\"M50 64.9 H580\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"69.9\" text-anchor=\"end\">12</text><text x=\"74.1\" y=\"384\" text-anchor=\"middle\">-4</text><text x=\"170.5\" y=\"384\" text-anchor=\"middle\">0</text><text x=\"266.8\" y=\"384\" text-anchor=\"middle\">4</text><text x=\"363.2\" y=\"384\" text-anchor=\"middle\">8</text><text x=\"459.5\" y=\"384\" text-anchor=\"middle\">12</text><text x=\"555.9\" y=\"384\" text-anchor=\"middle\">16</text></g><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M240.3 359.0 L206.6 326.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M201.8 294.2 L206.6 326.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M218.6 334.1 L206.6 326.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M218.6 319.1 L206.6 326.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M204.2 334.1 L206.6 326.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M225.9 324.1 L206.6 326.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M163.2 316.6 L206.6 326.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M206.6 326.6 L206.6 326.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M218.6 329.1 L206.6 326.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M221.0 304.2 L206.6 326.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M199.4 324.1 L206.6 326.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M370.4 291.7 L363.2 299.2\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M363.2 299.2 L363.2 299.2\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M363.2 326.6 L363.2 299.2\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M368.0 291.7 L363.2 299.2\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M363.2 296.7 L363.2 299.2\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M370.4 269.3 L363.2 299.2\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M339.1 291.7 L363.2 299.2\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M353.5 256.8 L363.2 299.2\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M370.4 311.7 L363.2 299.2\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M382.5 316.6 L363.2 299.2\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M363.2 316.6 L363.2 299.2\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M319.8 154.6 L293.3 169.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M293.3 169.6 L293.3 169.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M262.0 164.6 L293.3 169.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M283.7 207.0 L293.3 169.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M317.4 182.1 L293.3 169.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M269.2 139.7 L293.3 169.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M298.1 177.1 L293.3 169.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M310.2 147.2 L293.3 169.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M278.9 159.6 L293.3 169.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M286.1 154.6 L293.3 169.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M329.5 177.1 L293.3 169.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M543.9 339.1 L363.2 299.2\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M507.7 64.9 L293.3 169.6\"/><path style=\"fill:none\" stroke=\"#9DBBF5\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M74.1 139.7 L293.3 169.6\"/><g style=\"filter:none;fill:#6B7280\"><circle cx=\"240.3\" cy=\"359.0\" r=\"4\"/><circle cx=\"201.8\" cy=\"294.2\" r=\"4\"/><circle cx=\"218.6\" cy=\"334.1\" r=\"4\"/><circle cx=\"218.6\" cy=\"319.1\" r=\"4\"/><circle cx=\"204.2\" cy=\"334.1\" r=\"4\"/><circle cx=\"225.9\" cy=\"324.1\" r=\"4\"/><circle cx=\"163.2\" cy=\"316.6\" r=\"4\"/><circle cx=\"206.6\" cy=\"326.6\" r=\"4\"/><circle cx=\"218.6\" cy=\"329.1\" r=\"4\"/><circle cx=\"221.0\" cy=\"304.2\" r=\"4\"/><circle cx=\"199.4\" cy=\"324.1\" r=\"4\"/><circle cx=\"370.4\" cy=\"291.7\" r=\"4\"/><circle cx=\"363.2\" cy=\"299.2\" r=\"4\"/><circle cx=\"363.2\" cy=\"326.6\" r=\"4\"/><circle cx=\"368.0\" cy=\"291.7\" r=\"4\"/><circle cx=\"363.2\" cy=\"296.7\" r=\"4\"/><circle cx=\"370.4\" cy=\"269.3\" r=\"4\"/><circle cx=\"339.1\" cy=\"291.7\" r=\"4\"/><circle cx=\"353.5\" cy=\"256.8\" r=\"4\"/><circle cx=\"370.4\" cy=\"311.7\" r=\"4\"/><circle cx=\"382.5\" cy=\"316.6\" r=\"4\"/><circle cx=\"363.2\" cy=\"316.6\" r=\"4\"/><circle cx=\"319.8\" cy=\"154.6\" r=\"4\"/><circle cx=\"293.3\" cy=\"169.6\" r=\"4\"/><circle cx=\"262.0\" cy=\"164.6\" r=\"4\"/><circle cx=\"283.7\" cy=\"207.0\" r=\"4\"/><circle cx=\"317.4\" cy=\"182.1\" r=\"4\"/><circle cx=\"269.2\" cy=\"139.7\" r=\"4\"/><circle cx=\"298.1\" cy=\"177.1\" r=\"4\"/><circle cx=\"310.2\" cy=\"147.2\" r=\"4\"/><circle cx=\"278.9\" cy=\"159.6\" r=\"4\"/><circle cx=\"286.1\" cy=\"154.6\" r=\"4\"/><circle cx=\"329.5\" cy=\"177.1\" r=\"4\"/><circle cx=\"543.9\" cy=\"339.1\" r=\"4\"/><circle cx=\"507.7\" cy=\"64.9\" r=\"4\"/><circle cx=\"74.1\" cy=\"139.7\" r=\"4\"/></g><path d=\"M207 316 l11 11 l-11 11 l-11 -11 z\" fill=\"#2563EB\" stroke=\"#3A3A3A\"/><path d=\"M363 288 l11 11 l-11 11 l-11 -11 z\" fill=\"#2563EB\" stroke=\"#3A3A3A\"/><path d=\"M293 159 l11 11 l-11 11 l-11 -11 z\" fill=\"#2563EB\" stroke=\"#3A3A3A\"/><path d=\"M50 364.0 H580\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"325.0\" y=\"406\" class=\"hand sm\" text-anchor=\"middle\">km ke timur</text><text x=\"20\" y=\"26\" class=\"hand sm\">km ke utara</text></svg>",
+     "ket": "Wajik biru adalah rumah yang terpilih sebagai titik kumpul."
+    },
+    {
+     "judul": "Pakai jarak yang sebenarnya",
+     "label": "Bagaimana kalau ada sungai?",
+     "isi": "<p>Di tengah kampung mengalir sungai, dan menyeberang berarti memutar 6 km lewat jembatan. Jarak lurus di peta jadi tidak berlaku.</p>\n<p>K-medoids tidak peduli dari mana jaraknya berasal. Berikan jarak baru, dan ia memilih ulang. Dengan titik lama total jaraknya 83,5 km, dengan titik baru 81,9 km.</p>",
+     "metode": {
+      "nama": "jarak apa pun",
+      "rumus": "\\[ d(x_i, x_j) = \\text{jarak lurus} + 6 \\text{ km kalau menyeberang} \\]",
+      "baca": "<p>Bisa diganti waktu tempuh atau ongkos. K-means tidak bisa, karena ia butuh menghitung rata-rata letak.</p>"
+     }
+    },
+    {
+     "judul": "Geser satu rumah yang jauh",
+     "label": "Seberapa teguh?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Rumah jauh digeser</th><th>Titik k-means bergeser</th><th>Titik k-medoids bergeser</th></tr><tr><td>5 km</td><td>0,4 km</td><td><b>0,0 km</b></td></tr><tr><td>15 km</td><td>3,5 km</td><td><b>0,0 km</b></td></tr><tr><td>40 km</td><td>3,5 km</td><td><b>0,1 km</b></td></tr></table></div>\n<p>Titik kumpul kampung sekarang ditentukan oleh kebanyakan rumah, bukan oleh satu rumah yang pindah.</p>",
+     "metode": {
+      "nama": "ketahanan",
+      "rumus": "",
+      "baca": "<p>Medoid adalah saudara dari median: keduanya memakai jarak biasa.</p>"
+     }
+    }
+   ],
+   "banding": {
+    "judul": "Kapan memakai yang mana?",
+    "kepala": [
+     "",
+     "K-means",
+     "K-medoids"
+    ],
+    "baris": [
+     [
+      "Wakil kelompok",
+      "Titik rata-rata",
+      "Salah satu anggotanya"
+     ],
+     [
+      "Total jarak 36 rumah",
+      "61,7 km",
+      "55,5 km"
+     ],
+     [
+      "Rumah jauh digeser 40 km",
+      "Bergeser 3,5 km",
+      "Bergeser 0,1 km"
+     ],
+     [
+      "Dipakai kalau",
+      "Datanya angka, sangat banyak, dan tanpa pencilan",
+      "Wakilnya harus nyata, atau jaraknya bukan jarak lurus"
+     ]
+    ]
+   },
+   "asumsi": [
+    [
+     "Banyak titiknya dipilih sendiri.",
+     "Tiga titik adalah keputusanmu, bukan temuan metodenya."
+    ],
+    [
+     "Hitungannya lebih berat.",
+     "Perlu jarak antara semua pasangan. Untuk sejuta data harus diakali."
+    ],
+    [
+     "Total terkecil belum tentu adil.",
+     "Satu orang bisa tetap berjalan sangat jauh demi kepentingan banyak orang."
+    ],
+    [
+     "Rumahnya dianggap bersedia.",
+     "Pemilik rumah kilometer 3 juga perlu ditanya."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Pindahkan rumah yang jauh",
+   "lead": "Atur banyak titik kumpul dan jarak rumah yang jauh. Lihat di mana kedua cara meletakkan titiknya.",
+   "coba": [
+    [
+     "Pakai pengaturan awal.",
+     "Berapa beda total jaraknya?",
+     "<p>K-means 37,0 km, k-medoids 34,0 km. Titik k-means ada yang berjarak 0,6 km dari rumah mana pun.</p>\n<p><b>Artinya:</b> titik yang bisa didatangi ternyata juga yang lebih hemat.</p>"
+    ],
+    [
+     "Dua titik kumpul, rumah jauh digeser ke 30 km.",
+     "Siapa yang terganggu?",
+     "<p>K-means menjadi 108,4 km dengan titik 3,1 km dari rumah terdekat. K-medoids 84,3 km.</p>\n<p><b>Artinya:</b> satu rumah jauh cukup untuk menyeret titik milik semua orang.</p>"
+    ],
+    [
+     "Tiga titik kumpul, rumah jauh tetap di 30 km.",
+     "Masih sama jauhnya?",
+     "<p>Total keduanya sama, 52,4 km, tetapi salah satu titik k-means masih 1,5 km dari rumah mana pun.</p>\n<p><b>Artinya:</b> total yang sama belum berarti sama-sama bisa dipakai.</p>"
+    ],
+    [
+     "Satu titik kumpul, rumah jauh di 10 km.",
+     "Apakah k-medoids selalu lebih hemat?",
+     "<p>Tidak. Di sini k-means 99,7 km dan k-medoids 102,5 km. Tetapi titik k-means berada 1,9 km dari rumah mana pun.</p>\n<p><b>Artinya:</b> memilih dari rumah yang ada adalah batasan, dan batasan kadang ada harganya.</p>"
+    ]
+   ],
+   "refleksi": "<p>Apa yang salah dengan “tengah”? Tidak ada, hanya salah pakai. Rata-rata letak rumah adalah hasil hitungan, dan satu teman yang jauh menariknya ke sawah. Untuk berkumpul, pilih rumah yang total jaraknya paling kecil. Di jalan tadi, itu rumah di kilometer 3.</p>",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"398\" aria-label=\"Peta rumah dengan titik kumpul dua cara\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Banyak titik kumpul <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"1\" max=\"4\" value=\"3\" step=\"1\"></label><label>Rumah teman yang jauh digeser <output id=\"dO\"></output><input type=\"range\" id=\"d\" min=\"0\" max=\"30\" value=\"10\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Rumah lain</button></div></div></div>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Titik tengah belum tentu sebuah tempat",
+     "Rata-rata bisa jatuh di mana saja."
+    ],
+    [
+     "Medoid adalah anggota yang sebenarnya",
+     "Bisa didatangi, bisa ditunjuk."
+    ],
+    [
+     "Jarak biasa lebih tahan terhadap yang jauh",
+     "Kuadrat membuatnya berkuasa."
+    ],
+    [
+     "Jaraknya boleh diganti",
+     "Waktu, ongkos, atau jalan memutar."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "📦 Titik ambil paket",
+     "Memilih toko yang sudah ada sebagai agen."
+    ],
+    [
+     "🏥 Puskesmas keliling",
+     "Menentukan desa tempat singgah."
+    ],
+    [
+     "👗 Contoh pelanggan",
+     "Mewakili tiap kelompok dengan orang yang nyata."
+    ],
+    [
+     "🧬 Protein",
+     "Memilih satu struktur sebagai wakil."
+    ],
+    [
+     "🚌 Halte jemputan",
+     "Dengan waktu jalan kaki yang sebenarnya."
+    ],
+    [
+     "📰 Berita serupa",
+     "Memilih satu artikel untuk mewakili topik."
+    ]
+   ],
+   "lakukan_judul": "Kalau kamu menentukan tempat kumpul",
+   "lakukan": [
+    "Daftar dulu tempat yang memang bisa didatangi.",
+    "Hitung waktu tempuh, bukan jarak lurus di peta.",
+    "Lihat total jarak dan juga jarak orang yang paling jauh.",
+    "Kalau satu orang selalu paling jauh, gantian tempatnya."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Pilih <span class=\"hl\">rumah untuk berkumpul</span> dengan Python",
+  "sub": "K-means dulu, lalu k-medoids pada rumah yang sama.",
+  "rencana": "Lima rumah di satu jalan bisa dihitung di kertas.",
+  "sederhana": "Perusahaan pengiriman memakai waktu tempuh jalan dan batas daya tampung tiap titik.",
+  "alat": [
+   [
+    "numpy",
+    "data simulasi dan semua hitungannya"
+   ],
+   [
+    "matplotlib",
+    "grafik hasilnya"
+   ]
+  ],
+  "data": "Letak 36 rumah simulasi, tiga di antaranya jauh.",
+  "data_singkat": "36 rumah simulasi",
+  "ringkas": "Hitungan lima rumah, k-means, k-medoids, tambahkan sungai, lalu geser satu rumah.",
+  "alur": [
+   "36 rumah",
+   "k-means",
+   "k-medoids",
+   "sungai"
+  ],
+  "asumsi": [
+   [
+    "Jarak antar rumah dihitung lurus.",
+    "Kecuali di bagian yang memakai sungai."
+   ],
+   [
+    "Setiap rumah satu orang.",
+    "Bisa diberi bobot kalau isinya berbeda."
+   ],
+   [
+    "Semua rumah bersedia menjadi titik kumpul.",
+    "Kalau tidak, hapus dari daftar calon."
+   ],
+   [
+    "Banyak titiknya tiga.",
+    "Ditentukan dari awal."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Tiga kelompok rumah ditambah tiga rumah yang jauh.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Ketiganya 7 sampai 10 km dari kelompok terdekatnya.</p>",
+    "keluaran": "36 rumah, tiga di antaranya jauh: (15.5, 1.0) (14.0, 12.0) (-4.0, 9.0)"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Rata-rata dan total jarak untuk lima rumah.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rumah km 3 total 21 km, titik rata-rata 28 km.</p>",
+    "keluaran": "letak rumah (km): 1 2 3 4 20\ntitik tengah rata-rata: 30 / 5 = 6 | total jarak 28 km\nkumpul di rumah km  1 | total jarak 25 km\nkumpul di rumah km  2 | total jarak 22 km\nkumpul di rumah km  3 | total jarak 21 km\nkumpul di rumah km  4 | total jarak 22 km\nkumpul di rumah km 20 | total jarak 70 km"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Ikut titik terdekat, geser titiknya, ulangi. Dimulai dari 30 titik awal berbeda.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Total 61,7 km, dan tidak satu pun titiknya sebuah rumah.</p>",
+    "keluaran": "titik kumpul k-means | anggota | rumah terdekat dari titik itu\n( 1.2,  2.2)         |      12 | 0.6 km\n( 5.9,  8.3)         |      12 | 0.3 km\n( 8.7,  2.5)         |      12 | 0.5 km\ntotal jarak semua orang: 61.7 km"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Tukar satu titik dengan rumah lain selama totalnya turun.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Total 55,5 km, sama dengan yang terbaik dari 7.140 kemungkinan.</p>",
+    "keluaran": "rumah terpilih | anggota | total jarak anggotanya\n( 1.5,  1.5)   |      11 | 9.3 km\n( 8.0,  2.6)   |      12 | 16.0 km\n( 5.1,  7.8)   |      13 | 30.2 km\ntotal jarak semua orang: 55.5 km\nsemua 7140 kemungkinan tiga rumah dicoba, yang terbaik 55.5 km"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Tabel jaraknya ditambah 6 km untuk yang menyeberang sungai.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Titiknya berpindah dan totalnya turun dari 83,5 ke 81,9 km.</p>",
+    "keluaran": "dengan sungai, titik lama: 83.5 km | titik baru: 81.9 km\nrumah terpilih: (1.5, 1.5) (8.2, 2.9) (4.5, 8.2)"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Satu rumah digeser makin jauh.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Titik k-means bergeser 3,5 km, k-medoids paling jauh 0,1 km.</p>",
+    "keluaran": "rumah jauh digeser | titik k-means bergeser | titik k-medoids bergeser\n              5 km |                 0.4 km | 0.0 km\n             15 km |                 3.5 km | 0.0 km\n             40 km |                 3.5 km | 0.1 km"
+   }
+  ],
+  "hasil": "<p>Peta 36 rumah dengan dua jenis titik kumpul.</p>\n<ul><li><b>Silang kuning</b> (k-means) berada di antara rumah, sedikit condong ke rumah yang jauh.</li><li><b>Lingkaran biru</b> (k-medoids) selalu menempel pada sebuah rumah.</li><li><b>Tiga rumah jauh</b> ada di pinggir gambar, dan pengaruhnya paling terlihat pada titik k-means.</li></ul>",
+  "file": "statville_115_kumpul.py",
+  "keluaran_penuh": "36 rumah, tiga di antaranya jauh: (15.5, 1.0) (14.0, 12.0) (-4.0, 9.0)\n\nletak rumah (km): 1 2 3 4 20\ntitik tengah rata-rata: 30 / 5 = 6 | total jarak 28 km\nkumpul di rumah km  1 | total jarak 25 km\nkumpul di rumah km  2 | total jarak 22 km\nkumpul di rumah km  3 | total jarak 21 km\nkumpul di rumah km  4 | total jarak 22 km\nkumpul di rumah km 20 | total jarak 70 km\n\ntitik kumpul k-means | anggota | rumah terdekat dari titik itu\n( 1.2,  2.2)         |      12 | 0.6 km\n( 5.9,  8.3)         |      12 | 0.3 km\n( 8.7,  2.5)         |      12 | 0.5 km\ntotal jarak semua orang: 61.7 km\n\nrumah terpilih | anggota | total jarak anggotanya\n( 1.5,  1.5)   |      11 | 9.3 km\n( 8.0,  2.6)   |      12 | 16.0 km\n( 5.1,  7.8)   |      13 | 30.2 km\ntotal jarak semua orang: 55.5 km\nsemua 7140 kemungkinan tiga rumah dicoba, yang terbaik 55.5 km\n\ndengan sungai, titik lama: 83.5 km | titik baru: 81.9 km\nrumah terpilih: (1.5, 1.5) (8.2, 2.9) (4.5, 8.2)\n\nrumah jauh digeser | titik k-means bergeser | titik k-medoids bergeser\n              5 km |                 0.4 km | 0.0 km\n             15 km |                 3.5 km | 0.0 km\n             40 km |                 3.5 km | 0.1 km",
+  "waktu": "0,7",
+  "grafik": "grafik/grafik_115.png"
+ }
+}

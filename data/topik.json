@@ -1589,5 +1589,360 @@
   "tema": [
    "Olahraga dan hiburan"
   ]
+ },
+ {
+  "no": 101,
+  "slug": "gaji-rata-rata-median",
+  "judul": "Rata-rata gaji di kantor 12 juta, kok gajimu jauh di bawahnya?",
+  "konsep": "Rata-rata → median",
+  "bidang": "Ekonomi tenaga kerja",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M12 100 H190\"/><circle cx=\"30\" cy=\"90\" r=\"6\"/><circle cx=\"46\" cy=\"90\" r=\"6\"/><circle cx=\"46\" cy=\"74\" r=\"6\"/><circle cx=\"62\" cy=\"90\" r=\"6\"/><circle cx=\"62\" cy=\"74\" r=\"6\"/><circle cx=\"78\" cy=\"90\" r=\"6\"/><circle cx=\"178\" cy=\"90\" r=\"9\"/><path d=\"M96 24 V100\" stroke-dasharray=\"6 5\"/></g><path d=\"M54 34 V100\" stroke=\"#2563EB\" stroke-width=\"3.4\"/><text x=\"52\" y=\"26\" class=\"hand sm acc-t\" text-anchor=\"middle\">median</text><text x=\"104\" y=\"22\" class=\"hand sm\">rata-rata</text></svg>",
+  "tema": [
+   "Ekonomi dan belanja",
+   "Sosial"
+  ],
+  "menu": "metode",
+  "masalah": "Satu gaji besar membuat angkanya tidak mewakili siapa pun"
+ },
+ {
+  "no": 102,
+  "slug": "program-diet-uji-t-berpasangan",
+  "judul": "Program dietnya cuma menurunkan 2 kg. Itu hasil atau kebetulan?",
+  "konsep": "Uji t → uji t berpasangan",
+  "bidang": "Gizi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M56 14 V104 M144 14 V104\"/><circle cx=\"56\" cy=\"30\" r=\"4\"/><circle cx=\"56\" cy=\"54\" r=\"4\"/><circle cx=\"56\" cy=\"80\" r=\"4\"/></g><g class=\"acc\"><path d=\"M60 32 L140 42 M60 56 L140 66 M60 82 L140 92\"/></g><text x=\"100\" y=\"22\" class=\"hand sm acc-t\" text-anchor=\"middle\">−2 kg</text></svg>",
+  "tema": [
+   "Kesehatan"
+  ],
+  "menu": "metode",
+  "masalah": "Beda badan antarorang menutupi perubahan 2 kg"
+ },
+ {
+  "no": 103,
+  "slug": "tiga-rute-anova",
+  "judul": "Tiga rute ke kantor: mana yang sungguh lebih cepat?",
+  "konsep": "Uji t → ANOVA",
+  "bidang": "Transportasi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 60 C60 10 140 10 180 60 M20 60 H180\"/><circle cx=\"20\" cy=\"60\" r=\"7\"/><path d=\"M170 46 H192 V76 H170 Z\"/></g><g class=\"acc\"><path d=\"M27 64 C60 116 140 116 170 68\"/></g><text x=\"100\" y=\"20\" class=\"hand sm\" text-anchor=\"middle\">46 menit</text><text x=\"100\" y=\"116\" class=\"hand sm acc-t\" text-anchor=\"middle\">42 menit</text></svg>",
+  "tema": [
+   "Transportasi"
+  ],
+  "menu": "metode",
+  "masalah": "Makin banyak pasangan, makin sering tertipu"
+ },
+ {
+  "no": 104,
+  "slug": "jam-belajar-spearman",
+  "judul": "Belajar lebih lama, nilainya kok cuma naik sedikit?",
+  "konsep": "Korelasi Pearson → Spearman",
+  "bidang": "Pendidikan",
+  "k": [
+   "s"
+  ],
+  "tingkat": 1,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M24 10 V104 H188\"/><path d=\"M24 92 L184 24\" stroke-dasharray=\"6 5\"/></g><g class=\"acc\"><path d=\"M28 98 C46 40 90 30 184 26\"/></g><text x=\"150\" y=\"60\" class=\"hand sm\">jam</text><text x=\"110\" y=\"18\" class=\"hand sm acc-t\">nilai</text></svg>",
+  "tema": [
+   "Pendidikan dan sains"
+  ],
+  "menu": "metode",
+  "masalah": "Nilainya melandai, dan ada murid yang belajar 30 jam"
+ },
+ {
+  "no": 105,
+  "slug": "paket-telat-regresi-kuantil",
+  "judul": "Katanya paket sampai Rabu, kok baru datang Jumat?",
+  "konsep": "Regresi linear → regresi kuantil",
+  "bidang": "Logistik",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "tema": [
+   "Transportasi",
+   "Ekonomi dan belanja"
+  ],
+  "menu": "metode",
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 12 V104 H188\"/><circle cx=\"50\" cy=\"92\" r=\"3\"/><circle cx=\"72\" cy=\"80\" r=\"3\"/><circle cx=\"92\" cy=\"84\" r=\"3\"/><circle cx=\"112\" cy=\"58\" r=\"3\"/><circle cx=\"126\" cy=\"80\" r=\"3\"/><circle cx=\"148\" cy=\"44\" r=\"3\"/><circle cx=\"164\" cy=\"74\" r=\"3\"/><path d=\"M26 98 L184 62\" stroke-dasharray=\"6 5\"/></g><g class=\"acc\"><path d=\"M26 94 L184 26\"/></g><text x=\"140\" y=\"24\" class=\"hand sm acc-t\" text-anchor=\"middle\">90%</text></svg>",
+  "masalah": "40% paket telat, dan cadangan yang sama tidak adil untuk paket jauh"
+ },
+ {
+  "no": 106,
+  "slug": "warung-porsi-binomial-negatif",
+  "judul": "Hujan deras, warung makan perlu menyiapkan berapa porsi?",
+  "konsep": "Regresi linear → Poisson → binomial negatif",
+  "bidang": "Usaha kuliner",
+  "k": [
+   "s"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M24 44 H150 L160 66 H14 Z M28 66 V106 H146 V66 M60 106 V80 H88 V106\"/><path d=\"M170 14 l-8 18 M186 20 l-8 18 M176 46 l-8 18\"/></g><g class=\"acc\"><path d=\"M100 88 h32 a16 14 0 0 1 -32 0 M108 80 q4 -6 0 -12 M122 80 q4 -6 0 -12\"/></g></svg>",
+  "tema": [
+   "Ekonomi dan belanja",
+   "Kesehatan"
+  ],
+  "menu": "metode",
+  "masalah": "Ramalannya minus, dan hari ramai jauh lebih ramai dari dugaan"
+ },
+ {
+  "no": 107,
+  "slug": "nilai-sekolah-multilevel",
+  "judul": "Nilainya tinggi karena muridnya atau sekolahnya?",
+  "konsep": "Regresi → model multilevel",
+  "bidang": "Pendidikan",
+  "k": [
+   "s"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M14 104 V56 L52 34 L90 56 V104 Z M44 104 V80 H60 V104\"/><circle cx=\"30\" cy=\"70\" r=\"4\"/><circle cx=\"74\" cy=\"70\" r=\"4\"/></g><g class=\"acc\"><path d=\"M112 104 V44 L150 20 L188 44 V104 Z\"/></g><g class=\"ink thin\"><circle cx=\"130\" cy=\"60\" r=\"4\"/><circle cx=\"150\" cy=\"60\" r=\"4\"/><circle cx=\"170\" cy=\"60\" r=\"4\"/><circle cx=\"130\" cy=\"82\" r=\"4\"/><circle cx=\"150\" cy=\"82\" r=\"4\"/><circle cx=\"170\" cy=\"82\" r=\"4\"/></g></svg>",
+  "tema": [
+   "Pendidikan dan sains",
+   "Sosial"
+  ],
+  "menu": "metode",
+  "masalah": "Murid satu sekolah mirip, dan sekolah kecil mudah kebetulan"
+ },
+ {
+  "no": 108,
+  "slug": "tiket-mudik-sarima",
+  "judul": "Tiket mudik habis dalam hitungan menit. Bisakah ditebak dari tahun lalu?",
+  "konsep": "ARIMA → SARIMA",
+  "bidang": "Transportasi",
+  "k": [
+   "s"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M14 104 H188 M14 92 L34 88 L50 90 L62 30 L74 86 L98 82 L112 84 L124 22 L136 78\"/></g><g class=\"acc\"><path d=\"M136 78 L160 74 L174 76 L184 14\"/></g><text x=\"62\" y=\"22\" class=\"hand sm\" text-anchor=\"middle\">Lebaran</text></svg>",
+  "tema": [
+   "Transportasi",
+   "Ekonomi dan belanja"
+  ],
+  "menu": "metode",
+  "masalah": "Ramalannya datar, lonjakan Ramadan terlewat"
+ },
+ {
+  "no": 109,
+  "slug": "uang-jajan-bootstrap",
+  "judul": "Cuma bertanya ke 30 teman, bisa menebak uang jajan sekampus?",
+  "konsep": "Rumus selang kepercayaan → bootstrap",
+  "bidang": "Survei",
+  "k": [
+   "s"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"50\" cy=\"60\" r=\"40\"/><circle cx=\"36\" cy=\"48\" r=\"6\"/><circle cx=\"60\" cy=\"44\" r=\"6\"/><circle cx=\"46\" cy=\"72\" r=\"6\"/><circle cx=\"68\" cy=\"68\" r=\"6\"/><path d=\"M96 60 h22 m-7 -6 l7 6 l-7 6\"/></g><g class=\"acc\"><path d=\"M130 30 h20 v16 h-20 z M160 30 h20 v16 h-20 z M130 54 h20 v16 h-20 z M160 54 h20 v16 h-20 z M130 78 h20 v16 h-20 z M160 78 h20 v16 h-20 z\"/></g></svg>",
+  "tema": [
+   "Sosial",
+   "Pendidikan dan sains"
+  ],
+  "menu": "metode",
+  "masalah": "Yang dicari median, dan rumusnya hanya untuk rata-rata"
+ },
+ {
+  "no": 110,
+  "slug": "kursus-gaji-propensity",
+  "judul": "Ikut kursus gajinya naik. Karena kursusnya, atau memang sudah rajin?",
+  "konsep": "Banding rata-rata → propensity score matching",
+  "bidang": "Ketenagakerjaan",
+  "k": [
+   "s"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"50\" cy=\"36\" r=\"16\"/><path d=\"M24 104 V84 q0 -26 26 -26 q26 0 26 26 V104\"/></g><g class=\"acc\"><circle cx=\"150\" cy=\"36\" r=\"16\"/><path d=\"M124 104 V84 q0 -26 26 -26 q26 0 26 26 V104\"/></g><path style=\"fill:none\" d=\"M88 66 H112 M88 78 H112\" stroke=\"#2563EB\" stroke-width=\"3\"/></svg>",
+  "tema": [
+   "Pendidikan dan sains",
+   "Ekonomi dan belanja"
+  ],
+  "menu": "metode",
+  "masalah": "Yang ikut memang sudah lebih rajin"
+ },
+ {
+  "no": 111,
+  "slug": "nilai-tryout-cross-validation",
+  "judul": "Nilai try out 95, kenapa ujiannya cuma 70?",
+  "konsep": "Satu kali bagi data → k-fold",
+  "bidang": "Pendidikan",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 16 H86 V104 H20 Z M32 40 H74 M32 54 H74 M32 68 H60\"/></g><g class=\"acc\"><path d=\"M114 16 H180 V104 H114 Z\"/></g><text x=\"53\" y=\"92\" class=\"hand\" text-anchor=\"middle\">95</text><text x=\"147\" y=\"68\" class=\"hand acc-t\" text-anchor=\"middle\">70</text></svg>",
+  "tema": [
+   "Pendidikan dan sains",
+   "AI dan bahasa"
+  ],
+  "menu": "metode",
+  "masalah": "Hasilnya tergantung soal mana yang kebetulan tersisih"
+ },
+ {
+  "no": 112,
+  "slug": "harga-kos-ridge-lasso",
+  "judul": "Harga kos ditentukan 30 faktor. Mana yang sungguh penting?",
+  "konsep": "Regresi linear → ridge → lasso",
+  "bidang": "Properti",
+  "k": [
+   "ml",
+   "s"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M12 104 H190\"/><path d=\"M20 104 V50 h12 V104 M44 104 V30 h12 V104\"/><path d=\"M70 104 V92 h8 V104 M88 104 V86 h8 V104 M106 104 V95 h8 V104 M124 104 V88 h8 V104 M142 104 V93 h8 V104 M160 104 V90 h8 V104\" stroke-dasharray=\"4 3\"/></g><g class=\"acc\"><path d=\"M64 78 C90 60 150 60 180 74 M180 74 l-10 -8 M180 74 l-11 4\"/></g></svg>",
+  "tema": [
+   "Ekonomi dan belanja",
+   "AI dan bahasa"
+  ],
+  "menu": "metode",
+  "masalah": "Pengaruh palsu muncul di faktor sepele"
+ },
+ {
+  "no": 113,
+  "slug": "motor-bekas-gradient-boosting",
+  "judul": "Harga motor bekas: kenapa satu pohon keputusan kurang tepat?",
+  "konsep": "Pohon keputusan → gradient boosting",
+  "bidang": "Otomotif",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><circle cx=\"46\" cy=\"84\" r=\"20\"/><circle cx=\"142\" cy=\"84\" r=\"20\"/><path d=\"M46 84 L70 54 H116 L142 84 M70 54 L60 38 H48 M116 54 L128 40 H98 M70 54 L92 84 H110\"/></g><g class=\"acc\"><path d=\"M150 12 H190 V34 H150 L142 23 Z\"/></g><text x=\"171\" y=\"29\" class=\"hand sm acc-t\" text-anchor=\"middle\">Rp?</text></svg>",
+  "tema": [
+   "Ekonomi dan belanja",
+   "Transportasi",
+   "AI dan bahasa"
+  ],
+  "menu": "metode",
+  "masalah": "Harganya bertingkat kasar, dan pohon yang dalam mulai menghafal"
+ },
+ {
+  "no": 114,
+  "slug": "mangga-matang-svm-kernel",
+  "judul": "Mangga mentah dan kematangan sama-sama tidak enak. Bagaimana memilih yang pas?",
+  "konsep": "SVM linear → SVM kernel",
+  "bidang": "Pertanian",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M30 40 q26 -14 36 14 q6 30 -20 34 q-30 0 -30 -26 q0 -16 14 -22 M34 40 q0 -10 8 -14\"/><path d=\"M150 40 q26 -14 36 14 q6 30 -20 34 q-30 0 -30 -26 q0 -16 14 -22 M154 40 q0 -10 8 -14\"/></g><g class=\"acc\"><path d=\"M90 40 q26 -14 36 14 q6 30 -20 34 q-30 0 -30 -26 q0 -16 14 -22 M94 40 q0 -10 8 -14\"/></g><text x=\"101\" y=\"112\" class=\"hand sm acc-t\" text-anchor=\"middle\">pas</text></svg>",
+  "tema": [
+   "Kesehatan",
+   "AI dan bahasa"
+  ],
+  "menu": "metode",
+  "masalah": "Yang pas ada di tengah, dikelilingi yang tidak pas"
+ },
+ {
+  "no": 115,
+  "slug": "titik-kumpul-k-medoids",
+  "judul": "Titik kumpul yang adil kok jatuh di tengah sawah?",
+  "konsep": "K-means → k-medoids",
+  "bidang": "Logistik",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 50 l12 -10 l12 10 v14 h-24 z M40 90 l12 -10 l12 10 v14 h-24 z M66 40 l12 -10 l12 10 v14 h-24 z M166 80 l12 -10 l12 10 v14 h-24 z\"/></g><g class=\"acc\"><path d=\"M112 72 q0 -20 14 -20 q14 0 14 20 q0 12 -14 26 q-14 -14 -14 -26 Z\"/></g></svg>",
+  "tema": [
+   "Transportasi",
+   "Sosial"
+  ],
+  "menu": "metode",
+  "masalah": "Titiknya bukan rumah siapa pun, dan tertarik rumah yang jauh"
+ },
+ {
+  "no": 116,
+  "slug": "lampu-tangga-jaringan-saraf",
+  "judul": "Lampu tangga dua sakelar: teka-teki yang dulu membuat AI buntu",
+  "konsep": "Perceptron → jaringan saraf berlapis",
+  "bidang": "Kelistrikan rumah",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 2,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 104 V84 H52 V64 H84 V44 H116 V24 H148\"/><rect x=\"26\" y=\"50\" width=\"14\" height=\"20\" rx=\"3\"/><rect x=\"128\" y=\"2\" width=\"14\" height=\"16\" rx=\"3\"/></g><g class=\"acc\"><circle cx=\"168\" cy=\"62\" r=\"13\"/><path d=\"M162 75 h12 M164 80 h8 M168 42 v-8 M150 52 l-7 -5 M186 52 l7 -5\"/></g></svg>",
+  "tema": [
+   "AI dan bahasa"
+  ],
+  "menu": "metode",
+  "masalah": "Tidak ada bobot yang cocok untuk keempat keadaan"
+ },
+ {
+  "no": 117,
+  "slug": "turun-gunung-adam",
+  "judul": "Turun gunung saat kabut tebal, arah mana yang benar?",
+  "konsep": "Gradient descent → momentum → Adam",
+  "bidang": "Pendakian",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M10 104 L66 22 L104 70 L130 46 L190 104 Z\"/><path d=\"M30 60 h54 M96 58 h58 M20 80 h42\"/></g><g class=\"acc\"><path d=\"M66 22 L80 50 L74 66 L98 84 L112 100 M112 100 l-3 -11 M112 100 l-11 -4\"/></g></svg>",
+  "tema": [
+   "AI dan bahasa"
+  ],
+  "menu": "metode",
+  "masalah": "Lembahnya sempit: satu arah terlalu cepat, arah lain terlalu lambat"
+ },
+ {
+  "no": 118,
+  "slug": "lupa-awal-cerita-lstm",
+  "judul": "Kenapa mesin bisa lupa awal cerita?",
+  "konsep": "RNN → LSTM",
+  "bidang": "Bahasa dan ingatan",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M14 26 H94 V96 H14 Z M106 26 H186 V96 H106 Z M94 26 q6 -8 12 0 M24 42 h58 M24 54 h50 M24 66 h58\"/><path d=\"M118 66 h54 M118 78 h40\" stroke-dasharray=\"4 4\"/></g><g class=\"acc\"><path d=\"M118 40 h54 v14 h-54 z\"/></g><text x=\"54\" y=\"88\" class=\"hand sm\" text-anchor=\"middle\">si A…</text></svg>",
+  "tema": [
+   "AI dan bahasa"
+  ],
+  "menu": "metode",
+  "masalah": "Ingatan lama menyusut di setiap kata"
+ },
+ {
+  "no": 119,
+  "slug": "siapa-dia-attention",
+  "judul": "“Dia” itu siapa? Cara mesin menebak maksud kalimat",
+  "konsep": "Satu ingatan → attention",
+  "bidang": "Linguistik",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M10 74 H54 V96 H10 Z M66 74 H110 V96 H66 Z M122 74 H146 V96 H122 Z\"/></g><g class=\"acc\"><path d=\"M158 74 H192 V96 H158 Z\"/><path d=\"M175 70 Q132 10 90 68 M90 68 l-1 -11 M90 68 l10 -5\"/></g><text x=\"175\" y=\"91\" class=\"hand sm acc-t\" text-anchor=\"middle\">dia</text></svg>",
+  "tema": [
+   "AI dan bahasa"
+  ],
+  "menu": "metode",
+  "masalah": "Kalimat panjang tidak muat, kata pertama kabur"
+ },
+ {
+  "no": 120,
+  "slug": "jalan-tikus-q-learning",
+  "judul": "Bagaimana kurir menemukan jalan tikus tercepat?",
+  "konsep": "Multi-armed bandit → Q-learning",
+  "bidang": "Logistik",
+  "k": [
+   "ml"
+  ],
+  "tingkat": 3,
+  "art": "<svg viewBox=\"0 0 200 120\" class=\"sk\"><g class=\"ink thin\"><path d=\"M20 20 H180 M20 60 H180 M20 100 H180 M20 20 V100 M60 20 V100 M100 20 V100 M140 20 V100 M180 20 V100\"/></g><g class=\"acc\"><path d=\"M20 20 V60 H60 V100 H140 V60 H180\" style=\"fill:none\"/><circle cx=\"20\" cy=\"20\" r=\"6\"/><circle cx=\"180\" cy=\"60\" r=\"6\"/></g></svg>",
+  "tema": [
+   "Transportasi",
+   "AI dan bahasa"
+  ],
+  "menu": "metode",
+  "masalah": "Yang cepat di depan ternyata macet di belakang"
  }
 ]

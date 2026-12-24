@@ -1,0 +1,15 @@
+/* StatVille · Topik 115: k-means dan k-medoids. Rumahnya simulasi. */
+(function () {
+  "use strict";
+  const { $, fmt, pct, geser, kv, axes, hand, rng, seg, clamp, titik, lin, kotak } = SV, c = $("#dC"), x = c.getContext("2d"), w = c.width, h = c.height;
+  const jum = a => a.reduce((s, v) => s + v, 0), rata = a => jum(a) / a.length, BIRU = "#2563EB", NAVY = "#13315C", KUN = "#F59E0B", ABU = "#9CA3AF", TEKS = "#6B7280", HIJ = "#0F766E";
+  let benih = 115; const jr = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const jalan = geser({ k: v => v + " titik", d: v => v + " km" }, v => {
+    const u = rng(benih), P = [[3, 3], [9, 3.5], [6, 8]], R = Array.from({ length: 24 }, (_, i) => [P[i % 3][0] + .9 * u.n(), P[i % 3][1] + .9 * u.n()]); R.push([9.5 + v.d, 5]); const n = R.length; let M = [1e9], T = [1e9];
+    for (let t = 0; t < 12; t++) { const g = rng(t + 1); let C = Array.from({ length: v.k }, () => R[g.i(n)].slice()), A; for (let q = 0; q < 40; q++) { A = R.map(r => { let b = 0; C.forEach((c, i) => { if (jr(r, c) < jr(r, C[b])) b = i; }); return b; }); C = C.map((c, i) => { const S = R.filter((_, j) => A[j] === i); return S.length ? [rata(S.map(s => s[0])), rata(S.map(s => s[1]))] : c; }); } const e = jum(R.map((r, j) => jr(r, C[A[j]]) ** 2)); if (e < M[0]) M = [e, C, A]; }
+    const biaya = m => jum(R.map(r => Math.min(...m.map(i => jr(r, R[i]))))); for (let t = 0; t < 4; t++) { const g = rng(t + 9); let m = []; while (m.length < v.k) { const q = g.i(n); if (!m.includes(q)) m.push(q); } let b = biaya(m); for (;;) { let B = [b]; m.forEach((_, i) => R.forEach((_, q) => { if (m.includes(q)) return; const z = m.slice(); z[i] = q; const e = biaya(z); if (e < B[0] - 1e-9) B = [e, z]; })); if (!B[1]) break;[b, m] = B; } if (b < T[0]) T = [b, m]; }
+    x.clearRect(0, 0, w, h); const mx = Math.max(16, 11 + v.d), X = q => 24 + q / mx * (w - 48), Y = q => 330 - q / 11 * 300, G = T[1].map(i => R[i]); R.forEach(r => { const b = G.reduce((p, q) => jr(r, q) < jr(r, p) ? q : p); lin(x, [[X(r[0]), Y(r[1])], [X(b[0]), Y(b[1])]], "rgba(37,99,235,.22)", 1.3); }); R.forEach((r, i) => { const a = X(r[0]), b = Y(r[1]); x.fillStyle = i === n - 1 ? NAVY : "#8DA9C4"; x.beginPath(); x.moveTo(a - 7, b); x.lineTo(a, b - 8); x.lineTo(a + 7, b); x.lineTo(a + 5, b + 8); x.lineTo(a - 5, b + 8); x.fill(); });
+    G.forEach(q => { x.strokeStyle = BIRU; x.lineWidth = 3; x.beginPath(); x.arc(X(q[0]), Y(q[1]), 14, 0, 7); x.stroke(); }); M[1].forEach(q => { const a = X(q[0]), b = Y(q[1]); lin(x, [[a - 8, b - 8], [a + 8, b + 8]], KUN, 4); lin(x, [[a + 8, b - 8], [a - 8, b + 8]], KUN, 4); }); hand(x, "silang kuning: k-means, lingkaran biru: k-medoids", 24, 366, TEKS, 19); hand(x, "rumah biru tua: teman yang rumahnya jauh", 24, 388, NAVY, 19);
+    const de = Math.max(...M[1].map(q => Math.min(...R.map(r => jr(r, q))))); kv([[fmt(jum(R.map((r, j) => jr(r, M[1][M[2][j]]))), 1) + " km", "total jarak ke titik k-means", "or"], [fmt(T[0], 1) + " km", "total jarak ke titik k-medoids", "bl"], [fmt(de, 1) + " km", "jarak terjauh dari titik k-means ke rumah terdekatnya"]]);
+  }); $("#ul").addEventListener("click", () => { benih++; jalan(); });
+})();

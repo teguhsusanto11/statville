@@ -1,0 +1,403 @@
+{
+ "template": "metode",
+ "no": 119,
+ "judul": "“Dia” itu siapa? Cara mesin menebak maksud kalimat",
+ "bidang": "Linguistik",
+ "konsep": "Satu ingatan → attention",
+ "title": "“Dia” itu siapa? Cara mesin menebak maksud kalimat",
+ "desc": "Satu ingatan tidak cukup untuk kalimat panjang. Dijelaskan sampai attention, bahan utama Transformer dan ChatGPT.",
+ "sumber": "Bahdanau, Cho & Bengio, Neural Machine Translation by Jointly Learning to Align and Translate (arXiv 1409.0473, 2014). Vaswani dkk., Attention Is All You Need (NeurIPS 2017). Angka kata di halaman ini contoh buatan, bukan dari model sungguhan.",
+ "kerja": {
+  "hook": {
+   "h1": "“Andi menelepon Budi karena <span class=\"hl\">dia sakit</span>”",
+   "cerita": "<p>Siapa yang sakit?</p>\n<p>Kebanyakan orang menjawab Budi. Andi menelepon untuk menanyakan kabarnya. Tetapi sekarang ganti satu kata: “Andi menelepon Budi karena dia rindu.” Tiba-tiba “dia” terasa seperti Andi.</p>\n<p>Tidak ada tanda apa pun di kata “dia”. Kamu menebaknya dari kata-kata lain di sekitarnya. Bagaimana mesin bisa melakukan itu?</p>",
+   "hero_svg": "<g class=\"ink\"><circle cx=\"100\" cy=\"130\" r=\"32\"/><path d=\"M50 250 q50 -110 100 0 M128 124 h18 v28 h-18\"/><circle cx=\"460\" cy=\"130\" r=\"32\"/><path d=\"M410 250 q50 -110 100 0 M414 118 h18 v28 h-18\"/></g><g class=\"ink thin\"><path d=\"M160 130 q120 -70 240 0\" stroke-dasharray=\"8 7\"/></g><g class=\"acc\"><path d=\"M222 196 H338 V250 H222 Z\"/></g><text x=\"100\" y=\"292\" class=\"hand\" text-anchor=\"middle\">Andi</text><text x=\"460\" y=\"292\" class=\"hand\" text-anchor=\"middle\">Budi</text><text x=\"280\" y=\"231\" class=\"hand acc-t\" text-anchor=\"middle\">“dia”?</text>",
+   "hero_alt": "Sketsa: Andi menelepon Budi dan kata dia bertanda tanya di tengah",
+   "stats": [
+    [
+     "59%",
+     "perhatian dari kata “dia” jatuh ke Budi di kalimat pertama.",
+     "Hitungan di halaman ini"
+    ],
+    [
+     "36%",
+     "jatuh ke Andi setelah “sakit” diganti “rindu”. Budi tinggal 18%.",
+     "Hitungan di halaman ini"
+    ],
+    [
+     "2017",
+     "tahun attention dijadikan bahan utama Transformer, dasar dari ChatGPT.",
+     "Vaswani dkk."
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Arti sebuah kata ada di kata-kata lain",
+   "lead": "Kamus tidak menolong untuk kata “dia”. Yang diperlukan adalah menengok ke kata yang tepat.",
+   "isi": "<h3>Ujian buka buku</h3>\n<p>Ada dua macam ujian. Yang pertama tutup buku: kamu hanya membawa ringkasan di kepala. Kalau bukunya sepuluh halaman, masih bisa. Kalau tiga ratus halaman, ringkasannya kabur.</p>\n<p>Yang kedua buka buku: untuk setiap pertanyaan, kamu mencari halaman yang cocok, membacanya, lalu menjawab. Kamu tidak perlu mengingat semuanya. Kamu perlu tahu <b>cara mencari</b>.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana mesin lama meringkas kalimat?",
+     "d2"
+    ],
+    [
+     "Kenapa ringkasannya kabur?",
+     "m1"
+    ],
+    [
+     "Bagaimana mesin tahu harus melihat ke mana?",
+     "p1"
+    ],
+    [
+     "Apa harganya?",
+     "p4"
+    ]
+   ],
+   "peta": {
+    "judul": "Peta pemecahan masalahnya",
+    "lead": "Setiap langkah untuk menyelesaikan masalahnya adalah satu tahap dari metodenya.",
+    "baris": [
+     [
+      "Dasar",
+      "Membaca seluruh kalimat ke dalam satu ingatan",
+      "RNN atau LSTM: satu vektor untuk semuanya",
+      ""
+     ],
+     [
+      "Masalah",
+      "Kalimat panjang tidak muat, kata pertama kabur",
+      "Leher botol informasi",
+      "mas"
+     ],
+     [
+      "Pengembangan",
+      "Setiap kata boleh menengok semua kata lain, dengan bobot",
+      "Attention: query, key, value",
+      "kem"
+     ]
+    ]
+   }
+  },
+  "dasar": {
+   "nama": "satu ingatan untuk seluruh kalimat",
+   "h2": "Ringkas dulu, jawab kemudian",
+   "lead": "Sebelum ada attention, mesin penerjemah membaca kalimat dengan RNN atau LSTM, lalu meringkas semuanya menjadi satu deret angka. Dari ringkasan itulah jawabannya dibuat.",
+   "langkah": [
+    {
+     "judul": "Ubah kata menjadi angka",
+     "label": "Bagaimana mesin melihat kata?",
+     "isi": "<p>Setiap kata diwakili beberapa angka. Di sini kita pakai dua saja, supaya bisa dihitung dengan tangan: seberapa kuat kata itu menunjuk <b>orang</b>, dan seberapa kuat ia menjadi <b>pihak yang sedang dibicarakan</b>.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Kata</th><th>Orang</th><th>Dibicarakan</th></tr><tr><td>Andi</td><td>2</td><td>1</td></tr><tr><td>menelepon</td><td>0</td><td>0</td></tr><tr><td>Budi</td><td>2</td><td>2</td></tr><tr><td>karena</td><td>0</td><td>0</td></tr><tr><td>dia</td><td>1</td><td>0</td></tr><tr><td>sakit</td><td>0</td><td>1</td></tr></table></div>\n<p>Angka ini kita karang sebagai contoh. Mesin sungguhan memakai ratusan sampai ribuan angka per kata, dan semuanya dipelajari dari teks.</p>",
+     "metode": {
+      "nama": "vektor kata (embedding)",
+      "rumus": "\\[ \\text{Budi} \\to (2, 2), \\qquad \\text{Andi} \\to (2, 1) \\]",
+      "baca": "<p>Kata yang sifatnya mirip mendapat angka yang mirip.</p>"
+     }
+    },
+    {
+     "judul": "Masukkan semuanya ke satu ingatan",
+     "label": "Bagaimana diringkas?",
+     "isi": "<p>Kata dibaca satu per satu. Setiap kata mengubah ingatan yang ukurannya tetap. Kalimat enam kata atau enam puluh kata, ukurannya sama saja.</p>",
+     "metode": {
+      "nama": "ringkasan berukuran tetap",
+      "rumus": "\\[ h_t = \\tanh(W h_{t-1} + U x_t), \\qquad \\text{ringkasan} = h_N \\]",
+      "baca": "<p>N banyak kata. Bentuknya sama dengan RNN di [topik 118](?t=lupa-awal-cerita-lstm).</p>"
+     }
+    }
+   ]
+  },
+  "masalah": {
+   "h2": "Semakin panjang kalimatnya, semakin kabur ringkasannya",
+   "lead": "Ukurannya tetap, isinya terus bertambah.",
+   "langkah": [
+    {
+     "judul": "Coba tanyakan kata pertamanya",
+     "label": "Seberapa kabur?",
+     "isi": "<p>Kalimat berisi N kata dimasukkan ke satu ingatan berisi 32 angka. Lalu ditanya: apa kata pertamanya? Ada 8 pilihan, jadi menebak asal benar sekitar 12%.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Panjang kalimat</th><th>Kata pertama terbaca</th></tr><tr><td>2 kata</td><td>100%</td></tr><tr><td>5 kata</td><td>88%</td></tr><tr class=\"pilih\"><td>10 kata</td><td><b>18%</b></td></tr><tr><td>20 kata</td><td>14%</td></tr><tr><td>80 kata</td><td>12%</td></tr></table></div>\n<p>Di sepuluh kata hampir semuanya hilang. Percobaan ini memakai ingatan sederhana yang tidak dilatih. LSTM yang dilatih bertahan lebih lama, tetapi batasnya sama: satu ingatan berukuran tetap.</p>",
+     "metode": {
+      "nama": "leher botol (bottleneck)",
+      "rumus": "",
+      "baca": "<p>Semua keterangan harus lewat satu tempat yang sempit.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 270\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M68 224.0 H620\" stroke=\"#E5E7EB\"/><text x=\"60\" y=\"229.0\" text-anchor=\"end\">0%</text><path d=\"M68 134.2 H620\" stroke=\"#E5E7EB\"/><text x=\"60\" y=\"139.2\" text-anchor=\"end\">50%</text><path d=\"M68 44.4 H620\" stroke=\"#E5E7EB\"/><text x=\"60\" y=\"49.4\" text-anchor=\"end\">100%</text><text x=\"100.9\" y=\"244\" text-anchor=\"middle\">5</text><text x=\"133.7\" y=\"244\" text-anchor=\"middle\">10</text><text x=\"199.4\" y=\"244\" text-anchor=\"middle\">20</text><text x=\"330.9\" y=\"244\" text-anchor=\"middle\">40</text><text x=\"593.7\" y=\"244\" text-anchor=\"middle\">80</text></g><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"3.2\" stroke-linejoin=\"round\" d=\"M81.1 44.4 L100.9 66.8 L133.7 191.6 L199.4 199.8 L330.9 202.7 L593.7 202.4\"/><g style=\"filter:none;fill:#F59E0B\"><circle cx=\"81.1\" cy=\"44.4\" r=\"6\"/><circle cx=\"100.9\" cy=\"66.8\" r=\"6\"/><circle cx=\"133.7\" cy=\"191.6\" r=\"6\"/><circle cx=\"199.4\" cy=\"199.8\" r=\"6\"/><circle cx=\"330.9\" cy=\"202.7\" r=\"6\"/><circle cx=\"593.7\" cy=\"202.4\" r=\"6\"/></g><path style=\"fill:none\" stroke=\"#B4BCC8\" stroke-width=\"2\" stroke-dasharray=\"5 5\" stroke-linejoin=\"round\" d=\"M68.0 201.5 L620.0 201.5\"/><text x=\"396.6\" y=\"188.1\" class=\"hand\" text-anchor=\"#3A3A3A\" style=\"fill:#6B7280\">menebak asal</text><path d=\"M68 224.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"354.0\" y=\"266\" class=\"hand sm\" text-anchor=\"middle\">panjang kalimat (kata)</text><text x=\"38\" y=\"18\" class=\"hand sm\">benar</text></svg>",
+     "ket": "Ingatan yang sama untuk kalimat yang makin panjang."
+    }
+   ],
+   "perlu": "<p>Yang dibutuhkan adalah cara membaca yang:</p>\n<ul><li><b>Menyimpan setiap kata apa adanya</b>, tidak diperas menjadi satu.</li><li><b>Memilih kata yang relevan</b> saat diperlukan, dan pilihannya berbeda untuk setiap pertanyaan.</li></ul>"
+  },
+  "pengembangan": {
+   "nama": "attention",
+   "h2": "Setiap kata boleh menengok semua kata lain",
+   "lead": "Attention menghitung, untuk satu kata, seberapa besar perhatian yang harus diberikan kepada setiap kata lain. Untuk kata “dia”, pertanyaannya: kata mana yang paling mungkin kumaksud?",
+   "langkah": [
+    {
+     "judul": "Ajukan pertanyaan, cocokkan",
+     "label": "Siapa yang cocok?",
+     "isi": "<p>Kata “dia” membawa pertanyaan: aku mencari <b>orang</b> (1,5) yang <b>sedang dibicarakan</b> (1,0). Pertanyaan itu dicocokkan dengan setiap kata: kalikan angka yang sejenis, lalu jumlahkan.</p>\n<ul><li>Andi: 1,5 × 2 + 1 × 1 = <b>4,0</b></li><li>Budi: 1,5 × 2 + 1 × 2 = <b>5,0</b></li><li>sakit: 1,5 × 0 + 1 × 1 = 1,0</li></ul>\n<p>Budi paling cocok, Andi menyusul.</p>",
+     "metode": {
+      "nama": "query dan key",
+      "rumus": "\\[ \\text{skor}_j = q \\cdot k_j = \\sum_{m} q_m k_{jm} \\]",
+      "baca": "<p>q (query) pertanyaan dari “dia”. k (key) tanda pengenal kata ke-j. Tanda titik berarti kalikan yang sejenis lalu jumlahkan.</p>"
+     }
+    },
+    {
+     "judul": "Ubah skor menjadi pembagian perhatian",
+     "label": "Berapa persen untuk siapa?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Kata</th><th>Skor</th><th>Dibagi √2</th><th>e pangkat itu</th><th>Bobot</th></tr><tr><td>Andi</td><td>4,0</td><td>2,83</td><td>16,9</td><td>29%</td></tr><tr><td>menelepon</td><td>0,0</td><td>0,00</td><td>1,0</td><td>2%</td></tr><tr class=\"pilih\"><td><b>Budi</b></td><td>5,0</td><td>3,54</td><td>34,3</td><td><b>59%</b></td></tr><tr><td>karena</td><td>0,0</td><td>0,00</td><td>1,0</td><td>2%</td></tr><tr><td>dia</td><td>1,5</td><td>1,06</td><td>2,9</td><td>5%</td></tr><tr><td>sakit</td><td>1,0</td><td>0,71</td><td>2,0</td><td>3%</td></tr></table></div>\n<p>Kolom terakhir adalah kolom sebelumnya dibagi jumlahnya, 58. Totalnya selalu 100%.</p>\n<p>Perhatikan bahwa Andi tetap mendapat 29%. Mesin tidak memutuskan “pasti Budi”. Kalimatnya memang bisa dibaca dua cara, dan bobotnya menunjukkan itu.</p>",
+     "metode": {
+      "nama": "scaled dot-product attention",
+      "rumus": "\\[ w_j = \\frac{e^{\\,q \\cdot k_j / \\sqrt{d}}}{\\sum_i e^{\\,q \\cdot k_i / \\sqrt{d}}}, \\qquad \\text{hasil} = \\sum_j w_j v_j \\]",
+      "baca": "<p>d = 2, banyak angka per kata. v (value) adalah isi kata yang diambil. Bagian pecahannya disebut softmax.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 230\" class=\"sk\" role=\"img\"><path style=\"fill:none\" d=\"M470 160 Q263.0 41 56 160\" stroke=\"#2563EB\" stroke-opacity=\"0.54\" stroke-width=\"6.1\"/><text x=\"263\" y=\"72\" class=\"hand acc-t\" text-anchor=\"middle\">29%</text><path style=\"fill:none\" d=\"M470 160 Q376.0 80 282 160\" stroke=\"#2563EB\" stroke-opacity=\"0.84\" stroke-width=\"10.9\"/><text x=\"376\" y=\"100\" class=\"hand acc-t\" text-anchor=\"middle\">59%</text><text x=\"56\" y=\"190\" class=\"hand\" text-anchor=\"middle\">Andi</text><text x=\"172\" y=\"190\" class=\"hand\" text-anchor=\"middle\">menelepon</text><text x=\"282\" y=\"190\" class=\"hand\" text-anchor=\"middle\">Budi</text><text x=\"384\" y=\"190\" class=\"hand\" text-anchor=\"middle\">karena</text><text x=\"470\" y=\"190\" class=\"hand acc-t\" text-anchor=\"middle\">dia</text><text x=\"564\" y=\"190\" class=\"hand\" text-anchor=\"middle\">sakit</text></svg>",
+     "ket": "Tebal garis menunjukkan bobot perhatian dari “dia”."
+    },
+    {
+     "judul": "Ganti satu kata",
+     "label": "Apakah perhatiannya pindah?",
+     "isi": "<p>“Andi menelepon Budi karena dia <b>rindu</b>.” Orang yang rindu biasanya yang menelepon, bukan yang ditelepon. Pada contoh ini pertanyaan dari “dia” berubah menjadi: cari orang yang <b>bukan</b> pihak yang dibicarakan.</p>\n<p>Hasilnya Andi 36%, Budi 18%. Perhatiannya pindah tanpa mengubah kata “dia” sedikit pun.</p>",
+     "metode": {
+      "nama": "pertanyaan yang bergantung konteks",
+      "rumus": "\\[ q = (1{,}5,\\; 1{,}0) \\;\\to\\; (1{,}5,\\; -1{,}0) \\]",
+      "baca": "<p>Di mesin sungguhan, perubahan q ini datang dari lapisan sebelumnya yang sudah membaca kata “rindu”.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 216\" class=\"sk\" role=\"img\"><text x=\"176\" y=\"36\" class=\"hand\" text-anchor=\"end\">Andi, “sakit”</text><rect x=\"190\" y=\"14\" width=\"142.5\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".4\" stroke=\"#F59E0B\" stroke-width=\"1.8\"/><text x=\"342.5\" y=\"36\" class=\"hand\">29%</text><text x=\"176\" y=\"84\" class=\"hand\" text-anchor=\"end\">Budi, “sakit”</text><rect x=\"190\" y=\"62\" width=\"290.0\" height=\"30\" rx=\"5\" fill=\"#2563EB\" fill-opacity=\".4\" stroke=\"#2563EB\" stroke-width=\"1.8\"/><text x=\"490.0\" y=\"84\" class=\"hand\">59%</text><text x=\"176\" y=\"132\" class=\"hand\" text-anchor=\"end\">Andi, “rindu”</text><rect x=\"190\" y=\"110\" width=\"176.9\" height=\"30\" rx=\"5\" fill=\"#2563EB\" fill-opacity=\".4\" stroke=\"#2563EB\" stroke-width=\"1.8\"/><text x=\"376.9\" y=\"132\" class=\"hand\">36%</text><text x=\"176\" y=\"180\" class=\"hand\" text-anchor=\"end\">Budi, “rindu”</text><rect x=\"190\" y=\"158\" width=\"88.5\" height=\"30\" rx=\"5\" fill=\"#F59E0B\" fill-opacity=\".4\" stroke=\"#F59E0B\" stroke-width=\"1.8\"/><text x=\"288.5\" y=\"180\" class=\"hand\">18%</text></svg>",
+     "ket": "Bobot perhatian kata “dia” di dua kalimat."
+    },
+    {
+     "judul": "Uji di kalimat panjang, lalu hitung harganya",
+     "label": "Gratiskah?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Panjang kalimat</th><th>Satu ingatan</th><th>Attention</th></tr><tr><td>5 kata</td><td>88%</td><td>100%</td></tr><tr><td>10 kata</td><td>18%</td><td>100%</td></tr><tr><td>40 kata</td><td>12%</td><td><b>100%</b></td></tr><tr><td>80 kata</td><td>12%</td><td><b>99%</b></td></tr></table></div>\n<p>Kata pertama tidak lagi jauh, karena bisa langsung ditengok.</p>\n<p>Harganya: setiap kata melihat semua kata. Enam kata berarti 36 pasangan. Seribu kata, sejuta pasangan. Sepuluh ribu kata, seratus juta. Itu salah satu sebab chatbot punya batas panjang teks.</p>",
+     "metode": {
+      "nama": "biaya kuadrat",
+      "rumus": "\\[ \\text{pasangan} = n^2 \\]",
+      "baca": "<p>Teksnya dua kali lebih panjang, hitungannya empat kali lebih banyak.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 270\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M68 224.0 H620\" stroke=\"#E5E7EB\"/><text x=\"60\" y=\"229.0\" text-anchor=\"end\">0%</text><path d=\"M68 134.2 H620\" stroke=\"#E5E7EB\"/><text x=\"60\" y=\"139.2\" text-anchor=\"end\">50%</text><path d=\"M68 44.4 H620\" stroke=\"#E5E7EB\"/><text x=\"60\" y=\"49.4\" text-anchor=\"end\">100%</text><text x=\"100.9\" y=\"244\" text-anchor=\"middle\">5</text><text x=\"133.7\" y=\"244\" text-anchor=\"middle\">10</text><text x=\"199.4\" y=\"244\" text-anchor=\"middle\">20</text><text x=\"330.9\" y=\"244\" text-anchor=\"middle\">40</text><text x=\"593.7\" y=\"244\" text-anchor=\"middle\">80</text></g><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"2.8\" stroke-dasharray=\"7 5\" stroke-linejoin=\"round\" d=\"M81.1 44.4 L100.9 66.8 L133.7 191.6 L199.4 199.8 L330.9 202.7 L593.7 202.4\"/><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"3.4\" stroke-linejoin=\"round\" d=\"M81.1 44.4 L100.9 44.4 L133.7 44.5 L199.4 44.7 L330.9 45.0 L593.7 45.5\"/><g style=\"filter:none;fill:#2563EB\"><circle cx=\"81.1\" cy=\"44.4\" r=\"6\"/><circle cx=\"100.9\" cy=\"44.4\" r=\"6\"/><circle cx=\"133.7\" cy=\"44.5\" r=\"6\"/><circle cx=\"199.4\" cy=\"44.7\" r=\"6\"/><circle cx=\"330.9\" cy=\"45.0\" r=\"6\"/><circle cx=\"593.7\" cy=\"45.5\" r=\"6\"/></g><text x=\"396.6\" y=\"69.5\" class=\"hand\" text-anchor=\"#3A3A3A\" style=\"fill:#2563EB\">attention</text><text x=\"396.6\" y=\"184.5\" class=\"hand\" text-anchor=\"#3A3A3A\" style=\"fill:#B45309\">satu ingatan</text><path d=\"M68 224.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"354.0\" y=\"266\" class=\"hand sm\" text-anchor=\"middle\">panjang kalimat (kata)</text><text x=\"38\" y=\"18\" class=\"hand sm\">benar</text></svg>",
+     "ket": "Attention hampir tidak terpengaruh panjang kalimat."
+    }
+   ],
+   "banding": {
+    "judul": "Kapan memakai yang mana?",
+    "kepala": [
+     "",
+     "Satu ingatan",
+     "Attention"
+    ],
+    "baris": [
+     [
+      "Cara membaca",
+      "Berurutan, lalu diringkas",
+      "Semua kata bisa ditengok langsung"
+     ],
+     [
+      "Kata pertama di kalimat 40 kata",
+      "12%, menebak",
+      "100%"
+     ],
+     [
+      "Banyak hitungan",
+      "Sebanding panjang teks",
+      "Sebanding kuadrat panjang teks"
+     ],
+     [
+      "Dipakai kalau",
+      "Alatnya kecil dan datanya mengalir terus",
+      "Hubungan antarkata yang jauh menentukan arti"
+     ]
+    ]
+   },
+   "asumsi": [
+    [
+     "Bobot bukan kepastian.",
+     "59% untuk Budi berarti lebih mungkin, bukan pasti."
+    ],
+    [
+     "Bobot bukan selalu alasan.",
+     "Mesin besar punya banyak lapisan. Satu gambar perhatian tidak menjelaskan seluruh jawabannya."
+    ],
+    [
+     "Urutan kata harus ditambahkan.",
+     "Tanpa tanda posisi, “Andi menelepon Budi” dan “Budi menelepon Andi” terlihat sama."
+    ],
+    [
+     "Angka di sini dikarang.",
+     "Tujuannya supaya bisa dihitung. Mesin sungguhan belajar dari teks yang sangat banyak."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Putar pertanyaannya, lihat perhatiannya pindah",
+   "lead": "Ganti kata terakhir, ubah isi pertanyaan dari “dia”, dan atur ketajamannya.",
+   "coba": [
+    [
+     "Pakai pengaturan awal.",
+     "Ke mana “dia” melihat?",
+     "<p>Budi 59%, Andi 29%.</p>\n<p><b>Artinya:</b> mesin condong ke Budi, tetapi masih menyisakan ruang untuk Andi.</p>"
+    ],
+    [
+     "Ubah ciri “dibicarakan” pada pertanyaannya menjadi −1.",
+     "Siapa yang naik?",
+     "<p>Andi 36%, Budi 18%.</p>\n<p><b>Artinya:</b> yang berubah bukan nama-namanya, melainkan apa yang dicari.</p>"
+    ],
+    [
+     "Jadikan ciri itu 0.",
+     "Bagaimana kalau hanya mencari orang?",
+     "<p>Andi dan Budi sama, 37%.</p>\n<p><b>Artinya:</b> tanpa petunjuk tambahan, kalimatnya memang mendua. Kamu pun akan bertanya balik.</p>"
+    ],
+    [
+     "Atur ketajaman menjadi 4 kali, lalu 0.",
+     "Apa bedanya?",
+     "<p>Ketajaman 4 kali membuat Budi 94%. Ketajaman 0 membuat semua kata sama, 17%.</p>\n<p><b>Artinya:</b> ketajaman mengatur seberapa tegas pilihannya, bukan siapa yang dipilih.</p>"
+    ]
+   ],
+   "refleksi": "<p>“Dia” itu siapa? Mesin tidak tahu dengan pasti, dan kamu juga tidak. Yang dilakukannya adalah menengok kata-kata lain dan membagi perhatian. Kalau kalimatmu untuk mesin atau untuk orang lain, sebut saja namanya.</p>",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"390\" aria-label=\"Bobot perhatian kata dia ke kata lain\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Mencari orang <output id=\"aO\"></output><input type=\"range\" id=\"a\" min=\"0\" max=\"30\" value=\"15\" step=\"1\"></label><label>Mencari yang sedang dibicarakan <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"-20\" max=\"20\" value=\"10\" step=\"1\"></label><label>Ketajaman skor <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"0\" max=\"400\" value=\"100\" step=\"10\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Arti datang dari kata lain",
+     "“Dia” kosong tanpa tetangganya."
+    ],
+    [
+     "Satu ingatan punya batas",
+     "Kalimat panjang mengaburkan yang awal."
+    ],
+    [
+     "Tanya, cocokkan, bagi perhatian",
+     "Query, key, lalu softmax."
+    ],
+    [
+     "Menengok semuanya ada harganya",
+     "Dua kali panjang, empat kali hitungan."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🌐 Penerjemah",
+     "Mencari kata asal yang cocok untuk setiap kata baru."
+    ],
+    [
+     "💬 Chatbot",
+     "Menengok bagian percakapan yang relevan."
+    ],
+    [
+     "🧬 Protein",
+     "Bagian yang jauh di urutan tetapi dekat bentuknya."
+    ],
+    [
+     "🖼️ Gambar",
+     "Menghubungkan potongan gambar yang berjauhan."
+    ],
+    [
+     "🎧 Transkrip rapat",
+     "Siapa yang dimaksud dengan “beliau” tadi?"
+    ],
+    [
+     "👨‍💻 Bantuan kode",
+     "Mencari di mana sebuah nama dibuat."
+    ]
+   ],
+   "lakukan_judul": "Kalau kamu menulis untuk AI atau untuk orang",
+   "lakukan": [
+    "Pakai nama, bukan “dia”, kalau ada lebih dari satu orang.",
+    "Letakkan keterangan penting dekat dengan pertanyaannya.",
+    "Jangan menempel seratus halaman kalau tiga halaman cukup.",
+    "Periksa siapa yang dimaksud AI saat ia menulis “ia”."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Hitung <span class=\"hl\">perhatian kata “dia”</span> dengan Python",
+  "sub": "Satu ingatan dulu, lalu attention yang dihitung angka demi angka.",
+  "rencana": "Contoh enam kata bisa diikuti dengan kalkulator.",
+  "sederhana": "Transformer sungguhan memakai banyak attention sekaligus, bertumpuk puluhan lapis.",
+  "alat": [
+   [
+    "numpy",
+    "data simulasi dan semua hitungannya"
+   ],
+   [
+    "matplotlib",
+    "grafik hasilnya"
+   ]
+  ],
+  "data": "Enam kata dengan dua angka buatan, ditambah kalimat acak sampai 80 kata.",
+  "data_singkat": "1 kalimat contoh dan 3.000 kalimat acak per panjang",
+  "ringkas": "Ubah kata menjadi angka, uji satu ingatan, hitung attention, ganti satu kata, uji kalimat panjang, lalu hitung biayanya.",
+  "alur": [
+   "enam kata",
+   "satu ingatan",
+   "skor cocok",
+   "attention"
+  ],
+  "asumsi": [
+   [
+    "Dua ciri per kata.",
+    "Dikarang supaya bisa dihitung dengan tangan."
+   ],
+   [
+    "Satu ingatan di sini tidak dilatih.",
+    "Hanya cara membacanya yang dilatih."
+   ],
+   [
+    "Pertanyaan pada uji panjang sedikit kabur.",
+    "Meniru tanda pengenal yang tidak sempurna."
+   ],
+   [
+    "Posisi kata tidak dipakai.",
+    "Mesin sungguhan menambahkannya."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Setiap kata diberi dua angka.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Andi dan Budi sama-sama orang, tetapi Budi lebih “dibicarakan”.</p>",
+    "keluaran": "kata      | orang | dibicarakan\nAndi      |     2 | 1\nmenelepon |     0 | 0\nBudi      |     2 | 2\nkarena    |     0 | 0\ndia       |     1 | 0\nsakit     |     0 | 1"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Kalimat dimasukkan ke ingatan berisi 32 angka, lalu kata pertamanya ditebak.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Terbaca 88% di 5 kata, tinggal 18% di 10 kata.</p>",
+    "keluaran": "panjang kalimat | isi kata pertama masih terbaca dari satu ingatan\n              2 | 100%\n              5 | 88%\n             10 | 18%\n             20 | 14%\n             40 | 12%\n             80 | 12%\nmenebak asal: 12%"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Skor, bagi akar dua, eksponen, lalu dibagi jumlahnya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Budi 59%, Andi 29%.</p>",
+    "keluaran": "pertanyaan dari kata 'dia': [1.5 1. ]\nkata      | skor | skor / akar 2 | exp  | bobot\nAndi      |  4.0 |          2.83 | 16.9 | 29%\nmenelepon |  0.0 |          0.00 |  1.0 | 2%\nBudi      |  5.0 |          3.54 | 34.3 | 59%\nkarena    |  0.0 |          0.00 |  1.0 | 2%\ndia       |  1.5 |          1.06 |  2.9 | 5%\nsakit     |  1.0 |          0.71 |  2.0 | 3%"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Pertanyaannya diganti untuk kalimat “rindu”.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Andi naik menjadi 36%, Budi turun ke 18%.</p>",
+    "keluaran": "kalimat diganti: Andi menelepon Budi karena dia rindu\nAndi 36%  menelepon 9%  Budi 18%  karena 9%  dia 25%  rindu 4%"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Attention diuji pada tugas yang sama dengan satu ingatan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Tetap 99 sampai 100% sampai 80 kata.</p>",
+    "keluaran": "panjang kalimat | satu ingatan | attention\n              2 |         100% | 100%\n              5 |          88% | 100%\n             10 |          18% | 100%\n             20 |          14% | 100%\n             40 |          12% | 100%\n             80 |          12% | 99%"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Banyak pasangan adalah panjang teks dikuadratkan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Sepuluh ribu kata berarti seratus juta pasangan.</p>",
+    "keluaran": "panjang teks | pasangan kata yang dihitung\n           6 | 36\n         100 | 10.000\n       1.000 | 1.000.000\n      10.000 | 100.000.000"
+   }
+  ],
+  "hasil": "<p>Dua gambar berdampingan.</p>\n<ul><li><b>Kiri</b> adalah pembagian perhatian dari kata “dia”. Budi terpanjang, Andi kedua.</li><li><b>Kanan</b> membandingkan dua cara saat kalimatnya memanjang.</li><li><b>Garis kuning</b> jatuh ke tebakan asal, garis biru tetap di atas.</li></ul>",
+  "file": "statville_119_dia.py",
+  "keluaran_penuh": "kata      | orang | dibicarakan\nAndi      |     2 | 1\nmenelepon |     0 | 0\nBudi      |     2 | 2\nkarena    |     0 | 0\ndia       |     1 | 0\nsakit     |     0 | 1\n\npanjang kalimat | isi kata pertama masih terbaca dari satu ingatan\n              2 | 100%\n              5 | 88%\n             10 | 18%\n             20 | 14%\n             40 | 12%\n             80 | 12%\nmenebak asal: 12%\n\npertanyaan dari kata 'dia': [1.5 1. ]\nkata      | skor | skor / akar 2 | exp  | bobot\nAndi      |  4.0 |          2.83 | 16.9 | 29%\nmenelepon |  0.0 |          0.00 |  1.0 | 2%\nBudi      |  5.0 |          3.54 | 34.3 | 59%\nkarena    |  0.0 |          0.00 |  1.0 | 2%\ndia       |  1.5 |          1.06 |  2.9 | 5%\nsakit     |  1.0 |          0.71 |  2.0 | 3%\n\nkalimat diganti: Andi menelepon Budi karena dia rindu\nAndi 36%  menelepon 9%  Budi 18%  karena 9%  dia 25%  rindu 4%\n\npanjang kalimat | satu ingatan | attention\n              2 |         100% | 100%\n              5 |          88% | 100%\n             10 |          18% | 100%\n             20 |          14% | 100%\n             40 |          12% | 100%\n             80 |          12% | 99%\n\npanjang teks | pasangan kata yang dihitung\n           6 | 36\n         100 | 10.000\n       1.000 | 1.000.000\n      10.000 | 100.000.000",
+  "waktu": "1,1",
+  "grafik": "grafik/grafik_119.png"
+ }
+}

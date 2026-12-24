@@ -1,0 +1,409 @@
+{
+ "template": "metode",
+ "no": 117,
+ "judul": "Turun gunung saat kabut tebal, arah mana yang benar?",
+ "bidang": "Pendakian",
+ "konsep": "Gradient descent → momentum → Adam",
+ "title": "Turun gunung saat kabut tebal, arah mana yang benar?",
+ "desc": "Cara mesin mencari kesalahan terkecil, seperti turun gunung dalam kabut. Dijelaskan dari gradient descent, momentum, sampai Adam.",
+ "sumber": "Cauchy, Méthode générale pour la résolution des systèmes d'équations simultanées (1847). Polyak, Some Methods of Speeding Up the Convergence of Iteration Methods (1964), untuk momentum. Kingma & Ba, Adam (ICLR 2015).",
+ "kerja": {
+  "hook": {
+   "h1": "Kabut tebal. <span class=\"hl\">Ke mana kakimu melangkah?</span>",
+   "cerita": "<p>Kamu turun gunung dan kabut datang. Jarak pandangmu hanya sampai ujung sepatu. Tidak ada sinyal, tidak ada jejak.</p>\n<p>Yang bisa kamu lakukan cuma satu: merasakan tanah di bawah kaki, lalu melangkah ke arah yang paling menurun.</p>\n<p>Anehnya, mesin seperti ChatGPT belajar dengan cara yang sama. Tetapi melangkah ke arah paling curam ternyata bisa membuatmu bolak-balik di tempat yang sama. Kenapa?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M30 320 L200 70 L300 210 L370 140 L530 320 Z\"/></g><g class=\"ink thin\"><path d=\"M60 180 h110 M210 190 h130 M90 230 h150 M290 240 h170 M50 280 h90 M250 290 h220\"/><circle cx=\"196\" cy=\"112\" r=\"9\"/><path d=\"M196 121 V146 M196 128 l-12 10 M196 128 l12 10 M196 146 l-8 16 M196 146 l8 16\"/></g><g class=\"acc\"><path d=\"M206 164 L246 196 L230 226 L280 252 L268 278 L330 306\"/></g><text x=\"420\" y=\"110\" class=\"hand\" text-anchor=\"middle\">kabut</text><text x=\"360\" y=\"344\" class=\"hand acc-t\" text-anchor=\"middle\">dasar lembah?</text>",
+   "hero_alt": "Sketsa: pendaki kecil di gunung berkabut dengan jalur berkelok menuju lembah",
+   "stats": [
+    [
+     "211 langkah",
+     "sampai dasar lembah dengan cara paling dasar.",
+     "Hitungan di halaman ini"
+    ],
+    [
+     "43 langkah",
+     "dengan momentum yang disetel pas.",
+     "Hitungan di halaman ini"
+    ],
+    [
+     "1847",
+     "tahun Cauchy menulis cara turun mengikuti kemiringan, jauh sebelum ada komputer.",
+     "Cauchy, Comptes Rendus"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Belajar berarti mencari tempat paling rendah",
+   "lead": "Bagi mesin, ketinggian adalah kesalahan. Setiap posisi adalah satu setelan bobot. Dasar lembah adalah setelan yang kesalahannya paling kecil.",
+   "isi": "<h3>Mangkuk dan talang air</h3>\n<p>Kelereng di mangkuk bulat langsung meluncur ke tengah. Sekarang letakkan kelereng di pinggir talang air yang panjang. Ia meluncur ke sisi seberang, balik lagi, bolak-balik, dan hanya sedikit bergerak menyusuri talangnya.</p>\n<p>Lembah yang dihadapi mesin lebih sering seperti talang: sangat curam ke satu arah, hampir datar ke arah yang justru menuju ujungnya.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana melangkah tanpa melihat?",
+     "d2"
+    ],
+    [
+     "Kenapa jadi bolak-balik?",
+     "m1"
+    ],
+    [
+     "Apa gunanya mengingat arah sebelumnya?",
+     "p1"
+    ],
+    [
+     "Kenapa setiap arah perlu langkah sendiri?",
+     "p3"
+    ]
+   ],
+   "peta": {
+    "judul": "Peta pemecahan masalahnya",
+    "lead": "Setiap langkah untuk menyelesaikan masalahnya adalah satu tahap dari metodenya.",
+    "baris": [
+     [
+      "Dasar",
+      "Merasakan kemiringan, lalu melangkah ke bawah",
+      "Gradient descent",
+      ""
+     ],
+     [
+      "Masalah",
+      "Lembahnya sempit: satu arah terlalu cepat, arah lain terlalu lambat",
+      "Satu laju belajar untuk semua arah",
+      "mas"
+     ],
+     [
+      "Pengembangan",
+      "Menyimpan dorongan, lalu menyesuaikan langkah tiap arah",
+      "Momentum, lalu Adam",
+      "kem"
+     ]
+    ]
+   }
+  },
+  "dasar": {
+   "nama": "gradient descent",
+   "h2": "Melangkah ke arah yang paling menurun",
+   "lead": "Gradient descent mencari titik terendah dengan berulang kali melangkah melawan kemiringan. Kemiringan itu disebut gradien, dan hanya itu yang bisa dirasakan dari tempatmu berdiri.",
+   "langkah": [
+    {
+     "judul": "Kenali lembahnya",
+     "label": "Kamu ada di mana?",
+     "isi": "<p>Kamu berdiri 10 langkah di timur dan 1 langkah di utara dari dasar lembah. Ketinggiannya 75. Lembah ini panjang ke arah timur dan barat, tetapi sangat curam ke utara dan selatan.</p>\n<p>Kemiringan yang terasa di kaki: 10 ke arah timur, dan 50 ke arah utara. Kakimu akan berteriak “turun ke selatan!”, padahal dasar lembah jauh di barat.</p>",
+     "metode": {
+      "nama": "fungsi kesalahan dan gradien",
+      "rumus": "\\[ f(x, y) = \\tfrac12 (x^2 + 50 y^2), \\qquad \\nabla f = (x,\\; 50 y) = (10,\\; 50) \\]",
+      "baca": "<p>∇ dibaca “nabla”. Isinya kemiringan ke setiap arah.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 300\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 225.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"230.0\" text-anchor=\"end\">-1</text><path d=\"M50 142.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"147.0\" text-anchor=\"end\">0</text><path d=\"M50 59.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"64.0\" text-anchor=\"end\">1</text><text x=\"285.1\" y=\"274\" text-anchor=\"middle\">0</text><text x=\"432.0\" y=\"274\" text-anchor=\"middle\">5</text><text x=\"578.9\" y=\"274\" text-anchor=\"middle\">10</text></g><ellipse cx=\"285\" cy=\"142\" rx=\"42\" ry=\"17\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><ellipse cx=\"285\" cy=\"142\" rx=\"93\" ry=\"37\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><ellipse cx=\"285\" cy=\"142\" rx=\"150\" ry=\"60\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><ellipse cx=\"285\" cy=\"142\" rx=\"212\" ry=\"85\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><g style=\"filter:none;fill:#F59E0B\"><circle cx=\"578.9\" cy=\"59.0\" r=\"8\"/></g><text x=\"567.1\" y=\"49.1\" class=\"hand\" text-anchor=\"end\" style=\"fill:#B45309\">kamu</text><g style=\"filter:none;fill:#2563EB\"><circle cx=\"285.1\" cy=\"142.0\" r=\"7\"/></g><text x=\"299.7\" y=\"135.4\" class=\"hand\" text-anchor=\"start\" style=\"fill:#2563EB\">dasar</text><path d=\"M50 142.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"296\" class=\"hand sm\" text-anchor=\"middle\">timur</text><text x=\"20\" y=\"18\" class=\"hand sm\">utara</text></svg>",
+     "ket": "Lembah dilihat dari atas. Setiap lingkaran menghubungkan tempat yang sama tinggi."
+    },
+    {
+     "judul": "Melangkah, rasakan lagi, melangkah lagi",
+     "label": "Seberapa panjang langkahnya?",
+     "isi": "<p>Panjang langkah = kemiringan dikali laju. Dengan laju 0,02:</p>\n<ul><li>Ke arah timur: 10 − 0,02 × 10 = <b>9,8</b></li><li>Ke arah utara: 1 − 0,02 × 50 = <b>0</b></li></ul>\n<p>Sekali langkah kamu sudah di garis tengah lembah. Setelah itu setiap langkah hanya maju 2% dari sisa jaraknya. Perlu <b>211 langkah</b> untuk sampai.</p>",
+     "metode": {
+      "nama": "aturan gradient descent",
+      "rumus": "\\[ p_{t+1} = p_t - \\eta \\, \\nabla f(p_t) \\]",
+      "baca": "<p>p posisi, η (“eta”) laju belajar. Tanda minus karena kita melawan arah naik.</p>"
+     }
+    }
+   ]
+  },
+  "masalah": {
+   "h2": "Satu laju untuk dua arah yang sangat berbeda",
+   "lead": "Laju yang pas untuk arah curam terlalu pelan untuk arah landai. Dinaikkan sedikit, kamu terlempar.",
+   "langkah": [
+    {
+     "judul": "Percepat langkahnya",
+     "label": "Kenapa tidak dibesarkan saja?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Laju</th><th>Langkah sampai dasar</th></tr><tr><td>0,002</td><td>2.128</td></tr><tr><td>0,010</td><td>424</td></tr><tr><td>0,020</td><td>211</td></tr><tr><td>0,039</td><td>108</td></tr><tr class=\"pilih\"><td>0,041</td><td><b>terlempar keluar lembah</b></td></tr></table></div>\n<p>Dari 0,039 ke 0,041 perbedaannya antara tercepat dan celaka. Di arah curam, langkahmu melewati dasar, mendarat di sisi seberang yang lebih tinggi, lalu semakin tinggi lagi.</p>",
+     "metode": {
+      "nama": "syarat laju belajar",
+      "rumus": "\\[ \\lvert 1 - \\eta \\times 50 \\rvert < 1 \\;\\Rightarrow\\; \\eta < 0{,}04 \\]",
+      "baca": "<p>Arah paling curam menentukan batas lajunya, untuk semua arah.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 300\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 225.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"230.0\" text-anchor=\"end\">-1</text><path d=\"M50 142.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"147.0\" text-anchor=\"end\">0</text><path d=\"M50 59.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"64.0\" text-anchor=\"end\">1</text><text x=\"285.1\" y=\"274\" text-anchor=\"middle\">0</text><text x=\"432.0\" y=\"274\" text-anchor=\"middle\">5</text><text x=\"578.9\" y=\"274\" text-anchor=\"middle\">10</text></g><ellipse cx=\"285\" cy=\"142\" rx=\"42\" ry=\"17\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><ellipse cx=\"285\" cy=\"142\" rx=\"93\" ry=\"37\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><ellipse cx=\"285\" cy=\"142\" rx=\"150\" ry=\"60\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><ellipse cx=\"285\" cy=\"142\" rx=\"212\" ry=\"85\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"2.2\" stroke-linejoin=\"round\" d=\"M578.9 59.0 L568.3 208.4 L558.1 88.9 L548.3 184.5 L538.8 108.0 L529.7 169.2 L520.8 120.3 L512.4 159.4 L504.2 128.1 L496.3 153.1 L488.7 133.1 L481.4 149.1 L474.3 136.3 L467.5 146.6 L460.9 138.4 L454.6 144.9 L448.5 139.7 L442.6 143.9 L436.9 140.5 L431.5 143.2 L426.2 141.0 L421.1 142.8 L416.2 141.4\"/><g style=\"filter:none;fill:#F59E0B\"><circle cx=\"578.9\" cy=\"59.0\" r=\"3.4\"/><circle cx=\"568.3\" cy=\"208.4\" r=\"3.4\"/><circle cx=\"558.1\" cy=\"88.9\" r=\"3.4\"/><circle cx=\"548.3\" cy=\"184.5\" r=\"3.4\"/><circle cx=\"538.8\" cy=\"108.0\" r=\"3.4\"/><circle cx=\"529.7\" cy=\"169.2\" r=\"3.4\"/><circle cx=\"520.8\" cy=\"120.3\" r=\"3.4\"/><circle cx=\"512.4\" cy=\"159.4\" r=\"3.4\"/><circle cx=\"504.2\" cy=\"128.1\" r=\"3.4\"/><circle cx=\"496.3\" cy=\"153.1\" r=\"3.4\"/><circle cx=\"488.7\" cy=\"133.1\" r=\"3.4\"/><circle cx=\"481.4\" cy=\"149.1\" r=\"3.4\"/><circle cx=\"474.3\" cy=\"136.3\" r=\"3.4\"/><circle cx=\"467.5\" cy=\"146.6\" r=\"3.4\"/><circle cx=\"460.9\" cy=\"138.4\" r=\"3.4\"/><circle cx=\"454.6\" cy=\"144.9\" r=\"3.4\"/><circle cx=\"448.5\" cy=\"139.7\" r=\"3.4\"/><circle cx=\"442.6\" cy=\"143.9\" r=\"3.4\"/><circle cx=\"436.9\" cy=\"140.5\" r=\"3.4\"/><circle cx=\"431.5\" cy=\"143.2\" r=\"3.4\"/><circle cx=\"426.2\" cy=\"141.0\" r=\"3.4\"/><circle cx=\"421.1\" cy=\"142.8\" r=\"3.4\"/><circle cx=\"416.2\" cy=\"141.4\" r=\"3.4\"/></g><g style=\"filter:none;fill:#2563EB\"><circle cx=\"285.1\" cy=\"142.0\" r=\"7\"/></g><path d=\"M50 142.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"296\" class=\"hand sm\" text-anchor=\"middle\">timur</text><text x=\"20\" y=\"18\" class=\"hand sm\">utara</text></svg>",
+     "ket": "Laju 0,036: bolak-balik antara dua sisi lembah sambil merayap ke barat."
+    }
+   ],
+   "perlu": "<p>Yang dibutuhkan adalah cara melangkah yang:</p>\n<ul><li><b>Meredam gerakan bolak-balik</b> dan memperkuat gerakan yang searah.</li><li><b>Menyesuaikan panjang langkah</b> untuk setiap arah.</li></ul>"
+  },
+  "pengembangan": {
+   "nama": "momentum, lalu Adam",
+   "h2": "Simpan dorongannya, lalu sesuaikan langkahnya",
+   "lead": "Momentum menambahkan ingatan tentang arah sebelumnya. Adam melanjutkannya dengan memberi setiap arah panjang langkahnya sendiri.",
+   "langkah": [
+    {
+     "judul": "Menggelinding seperti bola",
+     "label": "Apa gunanya mengingat?",
+     "isi": "<p>Bola yang menggelinding tidak langsung berbelok. Ia membawa sisa dorongan. Di arah utara dan selatan, dorongannya bolak-balik lalu saling menghapus. Di arah barat, dorongannya selalu sama dan terus bertambah.</p>\n<p>Dihitung untuk arah timur-barat, dengan ingatan 0,9:</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Langkah</th><th>Dorongan</th><th>Posisi</th></tr><tr><td>1</td><td>10,00</td><td>9,80</td></tr><tr><td>2</td><td>0,9 × 10,00 + 9,80 = 18,80</td><td>9,42</td></tr><tr><td>3</td><td>0,9 × 18,80 + 9,42 = 26,34</td><td>8,90</td></tr></table></div>\n<p>Tanpa ingatan, langkah ketiga baru sampai 9,41.</p>",
+     "metode": {
+      "nama": "momentum",
+      "rumus": "\\[ v_t = \\beta v_{t-1} + \\nabla f(p_t), \\qquad p_{t+1} = p_t - \\eta \\, v_t \\]",
+      "baca": "<p>v dorongan, β (“beta”) bagian dorongan lama yang disimpan.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 300\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 225.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"230.0\" text-anchor=\"end\">-1</text><path d=\"M50 142.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"147.0\" text-anchor=\"end\">0</text><path d=\"M50 59.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"64.0\" text-anchor=\"end\">1</text><text x=\"285.1\" y=\"274\" text-anchor=\"middle\">0</text><text x=\"432.0\" y=\"274\" text-anchor=\"middle\">5</text><text x=\"578.9\" y=\"274\" text-anchor=\"middle\">10</text></g><ellipse cx=\"285\" cy=\"142\" rx=\"42\" ry=\"17\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><ellipse cx=\"285\" cy=\"142\" rx=\"93\" ry=\"37\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><ellipse cx=\"285\" cy=\"142\" rx=\"150\" ry=\"60\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><ellipse cx=\"285\" cy=\"142\" rx=\"212\" ry=\"85\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><path style=\"fill:none\" stroke=\"#0F766E\" stroke-width=\"2.2\" stroke-linejoin=\"round\" d=\"M578.9 59.0 L573.0 142.0 L562.5 208.4 L548.6 195.1 L532.2 131.4 L514.1 91.0 L495.1 109.7 L475.7 157.0 L456.3 179.8 L437.4 160.3 L419.2 126.4 L402.0 114.9 L385.9 132.8 L371.0 156.3 L357.3 160.8 L345.0 145.6 L333.9 129.8 L324.0 129.4 L315.4 141.7 L307.8 151.8 L301.4 150.1 L295.8 140.7 L291.2 134.4 L287.4 137.0 L284.3 144.1 L281.8 147.7 L279.9 144.9 L278.5 139.8 L277.5 137.9 L276.8 140.5 L276.5 144.1 L276.3 144.8 L276.4 142.6 L276.7 140.2 L277.0 140.1 L277.5 141.9 L278.0 143.5 L278.5 143.2 L279.1 141.8 L279.7 140.9 L280.2 141.2\"/><g style=\"filter:none;fill:#0F766E\"><circle cx=\"578.9\" cy=\"59.0\" r=\"3.4\"/><circle cx=\"573.0\" cy=\"142.0\" r=\"3.4\"/><circle cx=\"562.5\" cy=\"208.4\" r=\"3.4\"/><circle cx=\"548.6\" cy=\"195.1\" r=\"3.4\"/><circle cx=\"532.2\" cy=\"131.4\" r=\"3.4\"/><circle cx=\"514.1\" cy=\"91.0\" r=\"3.4\"/><circle cx=\"495.1\" cy=\"109.7\" r=\"3.4\"/><circle cx=\"475.7\" cy=\"157.0\" r=\"3.4\"/><circle cx=\"456.3\" cy=\"179.8\" r=\"3.4\"/><circle cx=\"437.4\" cy=\"160.3\" r=\"3.4\"/><circle cx=\"419.2\" cy=\"126.4\" r=\"3.4\"/><circle cx=\"402.0\" cy=\"114.9\" r=\"3.4\"/><circle cx=\"385.9\" cy=\"132.8\" r=\"3.4\"/><circle cx=\"371.0\" cy=\"156.3\" r=\"3.4\"/><circle cx=\"357.3\" cy=\"160.8\" r=\"3.4\"/><circle cx=\"345.0\" cy=\"145.6\" r=\"3.4\"/><circle cx=\"333.9\" cy=\"129.8\" r=\"3.4\"/><circle cx=\"324.0\" cy=\"129.4\" r=\"3.4\"/><circle cx=\"315.4\" cy=\"141.7\" r=\"3.4\"/><circle cx=\"307.8\" cy=\"151.8\" r=\"3.4\"/><circle cx=\"301.4\" cy=\"150.1\" r=\"3.4\"/><circle cx=\"295.8\" cy=\"140.7\" r=\"3.4\"/><circle cx=\"291.2\" cy=\"134.4\" r=\"3.4\"/><circle cx=\"287.4\" cy=\"137.0\" r=\"3.4\"/><circle cx=\"284.3\" cy=\"144.1\" r=\"3.4\"/><circle cx=\"281.8\" cy=\"147.7\" r=\"3.4\"/><circle cx=\"279.9\" cy=\"144.9\" r=\"3.4\"/><circle cx=\"278.5\" cy=\"139.8\" r=\"3.4\"/><circle cx=\"277.5\" cy=\"137.9\" r=\"3.4\"/><circle cx=\"276.8\" cy=\"140.5\" r=\"3.4\"/><circle cx=\"276.5\" cy=\"144.1\" r=\"3.4\"/><circle cx=\"276.3\" cy=\"144.8\" r=\"3.4\"/><circle cx=\"276.4\" cy=\"142.6\" r=\"3.4\"/><circle cx=\"276.7\" cy=\"140.2\" r=\"3.4\"/><circle cx=\"277.0\" cy=\"140.1\" r=\"3.4\"/><circle cx=\"277.5\" cy=\"141.9\" r=\"3.4\"/><circle cx=\"278.0\" cy=\"143.5\" r=\"3.4\"/><circle cx=\"278.5\" cy=\"143.2\" r=\"3.4\"/><circle cx=\"279.1\" cy=\"141.8\" r=\"3.4\"/><circle cx=\"279.7\" cy=\"140.9\" r=\"3.4\"/><circle cx=\"280.2\" cy=\"141.2\" r=\"3.4\"/></g><g style=\"filter:none;fill:#2563EB\"><circle cx=\"285.1\" cy=\"142.0\" r=\"7\"/></g><path d=\"M50 142.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"296\" class=\"hand sm\" text-anchor=\"middle\">timur</text><text x=\"20\" y=\"18\" class=\"hand sm\">utara</text></svg>",
+     "ket": "Momentum dengan ingatan 0,8: langkahnya makin panjang ke arah yang benar."
+    },
+    {
+     "judul": "Ingatannya harus pas, dan lajunya tetap satu",
+     "label": "Selesai sampai di sini?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Ingatan</th><th>Langkah sampai dasar</th></tr><tr><td>0 (tanpa momentum)</td><td>211</td></tr><tr><td>0,5</td><td>101</td></tr><tr class=\"pilih\"><td>0,8</td><td><b>43</b></td></tr><tr><td>0,9</td><td>79</td></tr></table></div>\n<p>Terlalu banyak ingatan membuat bolanya kebablasan. Dan ada masalah yang belum hilang: kalau lembah berikutnya sepuluh kali lebih curam, laju 0,02 yang tadi aman akan melemparmu keluar.</p>",
+     "metode": {
+      "nama": "laju masih dipakai bersama",
+      "rumus": "",
+      "baca": "<p>Setiap lembah baru meminta penyetelan ulang. Mesin besar punya jutaan arah, masing-masing dengan kecuramannya sendiri.</p>"
+     },
+     "tag": "Masalah berikutnya"
+    },
+    {
+     "judul": "Setiap arah mendapat langkahnya sendiri",
+     "label": "Bagaimana menyesuaikannya?",
+     "isi": "<p>Adam mencatat dua hal untuk setiap arah: dorongannya, seperti momentum, dan <b>seberapa besar biasanya kemiringan di arah itu</b>. Lalu dorongan dibagi kebiasaan itu.</p>\n<p>Arah yang selalu curam dibagi angka besar, arah yang landai dibagi angka kecil. Akibatnya terlihat di langkah pertama:</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th></th><th>Ke barat</th><th>Ke selatan</th></tr><tr><td>Gradient descent, laju 0,02</td><td>0,2</td><td>1,0</td></tr><tr class=\"pilih\"><td>Adam, laju 0,5</td><td><b>0,5</b></td><td><b>0,5</b></td></tr></table></div>\n<p>Kemiringannya berbeda lima kali lipat, tetapi langkah Adam sama panjang.</p>",
+     "metode": {
+      "nama": "Adam",
+      "rumus": "\\[ m_t = \\beta_1 m_{t-1} + (1 - \\beta_1) g_t, \\quad s_t = \\beta_2 s_{t-1} + (1 - \\beta_2) g_t^2, \\quad p_{t+1} = p_t - \\eta \\frac{\\hat{m}_t}{\\sqrt{\\hat{s}_t} + \\epsilon} \\]",
+      "baca": "<p>g gradien, m rata-rata arah, s rata-rata kuadratnya. Topi pada m̂ dan ŝ adalah koreksi untuk langkah-langkah awal.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 300\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 225.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"230.0\" text-anchor=\"end\">-1</text><path d=\"M50 142.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"147.0\" text-anchor=\"end\">0</text><path d=\"M50 59.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"64.0\" text-anchor=\"end\">1</text><text x=\"285.1\" y=\"274\" text-anchor=\"middle\">0</text><text x=\"432.0\" y=\"274\" text-anchor=\"middle\">5</text><text x=\"578.9\" y=\"274\" text-anchor=\"middle\">10</text></g><ellipse cx=\"285\" cy=\"142\" rx=\"42\" ry=\"17\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><ellipse cx=\"285\" cy=\"142\" rx=\"93\" ry=\"37\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><ellipse cx=\"285\" cy=\"142\" rx=\"150\" ry=\"60\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><ellipse cx=\"285\" cy=\"142\" rx=\"212\" ry=\"85\" fill=\"none\" stroke=\"#C3CEDB\" stroke-width=\"1.6\"/><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"2.2\" stroke-linejoin=\"round\" d=\"M578.9 59.0 L564.2 100.5 L549.5 139.2 L534.9 169.9 L520.3 187.0 L505.8 190.6 L491.5 184.4 L477.2 172.2 L463.2 156.9 L449.3 141.0 L435.6 127.0 L422.1 116.9 L409.0 111.7 L396.1 111.7 L383.6 116.0 L371.5 123.6 L359.8 133.0 L348.5 142.9 L337.7 151.7 L327.5 158.2 L317.7 161.8 L308.6 162.1 L300.0 159.4 L292.1 154.4 L284.8 148.0 L278.2 141.3 L272.2 135.3 L266.9 130.8 L262.2 128.6 L258.2 128.6 L254.9 130.7 L252.1 134.5 L250.0 139.1 L248.4 143.8 L247.4 147.8 L246.9 150.4 L246.9 151.4 L247.3 150.7 L248.1 148.6 L249.2 145.5 L250.7 142.0 L252.5 138.9 L254.4 136.6 L256.6 135.5 L258.9 135.7 L261.3 137.0 L263.8 139.2 L266.4 141.7 L268.9 144.0 L271.5 145.7 L273.9 146.5 L276.3 146.4 L278.6 145.4 L280.8 143.8 L282.8 142.0 L284.6 140.4 L286.3 139.2 L287.9 138.7 L289.2 139.0 L290.4 139.8 L291.4 141.1 L292.2 142.4 L292.8 143.5 L293.2 144.2 L293.5 144.3 L293.7 143.9 L293.7 143.2 L293.5 142.2 L293.3 141.3 L292.9 140.6\"/><g style=\"filter:none;fill:#2563EB\"><circle cx=\"578.9\" cy=\"59.0\" r=\"3.4\"/><circle cx=\"564.2\" cy=\"100.5\" r=\"3.4\"/><circle cx=\"549.5\" cy=\"139.2\" r=\"3.4\"/><circle cx=\"534.9\" cy=\"169.9\" r=\"3.4\"/><circle cx=\"520.3\" cy=\"187.0\" r=\"3.4\"/><circle cx=\"505.8\" cy=\"190.6\" r=\"3.4\"/><circle cx=\"491.5\" cy=\"184.4\" r=\"3.4\"/><circle cx=\"477.2\" cy=\"172.2\" r=\"3.4\"/><circle cx=\"463.2\" cy=\"156.9\" r=\"3.4\"/><circle cx=\"449.3\" cy=\"141.0\" r=\"3.4\"/><circle cx=\"435.6\" cy=\"127.0\" r=\"3.4\"/><circle cx=\"422.1\" cy=\"116.9\" r=\"3.4\"/><circle cx=\"409.0\" cy=\"111.7\" r=\"3.4\"/><circle cx=\"396.1\" cy=\"111.7\" r=\"3.4\"/><circle cx=\"383.6\" cy=\"116.0\" r=\"3.4\"/><circle cx=\"371.5\" cy=\"123.6\" r=\"3.4\"/><circle cx=\"359.8\" cy=\"133.0\" r=\"3.4\"/><circle cx=\"348.5\" cy=\"142.9\" r=\"3.4\"/><circle cx=\"337.7\" cy=\"151.7\" r=\"3.4\"/><circle cx=\"327.5\" cy=\"158.2\" r=\"3.4\"/><circle cx=\"317.7\" cy=\"161.8\" r=\"3.4\"/><circle cx=\"308.6\" cy=\"162.1\" r=\"3.4\"/><circle cx=\"300.0\" cy=\"159.4\" r=\"3.4\"/><circle cx=\"292.1\" cy=\"154.4\" r=\"3.4\"/><circle cx=\"284.8\" cy=\"148.0\" r=\"3.4\"/><circle cx=\"278.2\" cy=\"141.3\" r=\"3.4\"/><circle cx=\"272.2\" cy=\"135.3\" r=\"3.4\"/><circle cx=\"266.9\" cy=\"130.8\" r=\"3.4\"/><circle cx=\"262.2\" cy=\"128.6\" r=\"3.4\"/><circle cx=\"258.2\" cy=\"128.6\" r=\"3.4\"/><circle cx=\"254.9\" cy=\"130.7\" r=\"3.4\"/><circle cx=\"252.1\" cy=\"134.5\" r=\"3.4\"/><circle cx=\"250.0\" cy=\"139.1\" r=\"3.4\"/><circle cx=\"248.4\" cy=\"143.8\" r=\"3.4\"/><circle cx=\"247.4\" cy=\"147.8\" r=\"3.4\"/><circle cx=\"246.9\" cy=\"150.4\" r=\"3.4\"/><circle cx=\"246.9\" cy=\"151.4\" r=\"3.4\"/><circle cx=\"247.3\" cy=\"150.7\" r=\"3.4\"/><circle cx=\"248.1\" cy=\"148.6\" r=\"3.4\"/><circle cx=\"249.2\" cy=\"145.5\" r=\"3.4\"/><circle cx=\"250.7\" cy=\"142.0\" r=\"3.4\"/><circle cx=\"252.5\" cy=\"138.9\" r=\"3.4\"/><circle cx=\"254.4\" cy=\"136.6\" r=\"3.4\"/><circle cx=\"256.6\" cy=\"135.5\" r=\"3.4\"/><circle cx=\"258.9\" cy=\"135.7\" r=\"3.4\"/><circle cx=\"261.3\" cy=\"137.0\" r=\"3.4\"/><circle cx=\"263.8\" cy=\"139.2\" r=\"3.4\"/><circle cx=\"266.4\" cy=\"141.7\" r=\"3.4\"/><circle cx=\"268.9\" cy=\"144.0\" r=\"3.4\"/><circle cx=\"271.5\" cy=\"145.7\" r=\"3.4\"/><circle cx=\"273.9\" cy=\"146.5\" r=\"3.4\"/><circle cx=\"276.3\" cy=\"146.4\" r=\"3.4\"/><circle cx=\"278.6\" cy=\"145.4\" r=\"3.4\"/><circle cx=\"280.8\" cy=\"143.8\" r=\"3.4\"/><circle cx=\"282.8\" cy=\"142.0\" r=\"3.4\"/><circle cx=\"284.6\" cy=\"140.4\" r=\"3.4\"/><circle cx=\"286.3\" cy=\"139.2\" r=\"3.4\"/><circle cx=\"287.9\" cy=\"138.7\" r=\"3.4\"/><circle cx=\"289.2\" cy=\"139.0\" r=\"3.4\"/><circle cx=\"290.4\" cy=\"139.8\" r=\"3.4\"/><circle cx=\"291.4\" cy=\"141.1\" r=\"3.4\"/><circle cx=\"292.2\" cy=\"142.4\" r=\"3.4\"/><circle cx=\"292.8\" cy=\"143.5\" r=\"3.4\"/><circle cx=\"293.2\" cy=\"144.2\" r=\"3.4\"/><circle cx=\"293.5\" cy=\"144.3\" r=\"3.4\"/><circle cx=\"293.7\" cy=\"143.9\" r=\"3.4\"/><circle cx=\"293.7\" cy=\"143.2\" r=\"3.4\"/><circle cx=\"293.5\" cy=\"142.2\" r=\"3.4\"/><circle cx=\"293.3\" cy=\"141.3\" r=\"3.4\"/><circle cx=\"292.9\" cy=\"140.6\" r=\"3.4\"/></g><g style=\"filter:none;fill:#13315C\"><circle cx=\"285.1\" cy=\"142.0\" r=\"7\"/></g><path d=\"M50 142.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"296\" class=\"hand sm\" text-anchor=\"middle\">timur</text><text x=\"20\" y=\"18\" class=\"hand sm\">utara</text></svg>",
+     "ket": "Adam memotong miring ke arah dasar, beberapa kali melewati garis tengah, lalu berhenti."
+    },
+    {
+     "judul": "Uji di lembah yang makin sempit",
+     "label": "Siapa yang masih selamat?",
+     "isi": "<p>Lajunya tidak diubah sama sekali.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Kecuraman</th><th>Gradient descent</th><th>Momentum 0,9</th><th>Adam</th></tr><tr><td>5</td><td>211</td><td>78</td><td>76</td></tr><tr><td>50</td><td>211</td><td>79</td><td>78</td></tr><tr><td>500</td><td>terlempar</td><td>terlempar</td><td><b>96</b></td></tr><tr><td>5.000</td><td>terlempar</td><td>terlempar</td><td><b>113</b></td></tr></table></div>\n<p>Perhatikan baris kedua. Adam 78 langkah, sedangkan momentum yang disetel pas tadi hanya 43. Jadi Adam bukan yang tercepat. Ia yang paling jarang celaka kalau kamu belum mengenal lembahnya.</p>",
+     "metode": {
+      "nama": "ketahanan terhadap skala",
+      "rumus": "",
+      "baca": "<p>Kalau semua kemiringan di satu arah dikali 100, langkah Adam di arah itu hampir tidak berubah.</p>"
+     }
+    }
+   ],
+   "banding": {
+    "judul": "Kapan memakai yang mana?",
+    "kepala": [
+     "",
+     "Gradient descent",
+     "Momentum",
+     "Adam"
+    ],
+    "baris": [
+     [
+      "Yang diingat",
+      "Tidak ada",
+      "Arah sebelumnya",
+      "Arah dan besar kemiringannya"
+     ],
+     [
+      "Langkah di lembah ini",
+      "211",
+      "43 kalau disetel pas",
+      "78"
+     ],
+     [
+      "Lembah 100 kali lebih curam",
+      "Terlempar",
+      "Terlempar",
+      "113 langkah"
+     ],
+     [
+      "Dipakai kalau",
+      "Lembahnya mudah, atau ingin paling sederhana",
+      "Ada waktu untuk menyetel",
+      "Setiap arah berbeda skalanya, dan ingin cepat mulai"
+     ]
+    ]
+   },
+   "asumsi": [
+    [
+     "Lembah sungguhan punya banyak cekungan.",
+     "Ketiganya bisa berhenti di cekungan yang bukan terendah."
+    ],
+    [
+     "Laju tetap harus dipilih.",
+     "Adam lebih sabar terhadap laju yang kurang pas, tetapi tidak kebal."
+    ],
+    [
+     "Kemiringannya sering hanya perkiraan.",
+     "Mesin besar merasakan tanah dari sebagian data, jadi arahnya bergoyang."
+    ],
+    [
+     "Turun paling rendah belum tentu paling pandai.",
+     "Kesalahan terkecil di data lama bisa berarti menghafal. Lihat [topik 111](?t=nilai-tryout-cross-validation)."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Turunkan pendakimu",
+   "lead": "Pilih cara melangkah, atur laju, ingatan, dan kecuraman lembahnya.",
+   "coba": [
+    [
+     "Gradient descent, naikkan lajunya sampai 0,042.",
+     "Di mana batasnya?",
+     "<p>Laju 0,02 butuh 211 langkah, 0,038 butuh 110, dan 0,042 terlempar keluar.</p>\n<p><b>Artinya:</b> laju tercepat berdiri tepat di tepi jurang.</p>"
+    ],
+    [
+     "Pilih momentum, bandingkan ingatan 0,9 dan 0,8.",
+     "Lebih banyak ingatan lebih baik?",
+     "<p>Tidak: 79 langkah dan 43 langkah.</p>\n<p><b>Artinya:</b> terlalu banyak dorongan membuatmu melewati dasar lalu harus kembali.</p>"
+    ],
+    [
+     "Naikkan kecuramannya menjadi 100, coba gradient descent lalu Adam.",
+     "Siapa yang bertahan?",
+     "<p>Gradient descent tidak pernah sampai. Adam tetap 78 langkah.</p>\n<p><b>Artinya:</b> Adam menyesuaikan diri dengan arah yang curam tanpa disetel ulang.</p>"
+    ],
+    [
+     "Pilih Adam, naikkan lajunya menjadi 5.",
+     "Apakah Adam kebal?",
+     "<p>Tidak. Perlu 2.917 langkah karena terus melompati dasar.</p>\n<p><b>Artinya:</b> lebih sabar tidak berarti bebas aturan.</p>"
+    ]
+   ],
+   "refleksi": "<p>Arah mana yang benar saat berkabut? Bukan selalu yang paling curam. Ikuti kemiringan, tetapi ingat arah yang selama ini konsisten, dan perpendek langkah di sisi yang terjal. Itulah tiga hal yang dilakukan mesin setiap kali ia belajar.</p>",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"392\" aria-label=\"Jejak langkah menuruni lembah\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"jk\"><button type=\"button\" class=\"on\" data-v=\"g\">Gradient descent</button><button type=\"button\" data-v=\"m\">Momentum</button><button type=\"button\" data-v=\"a\">Adam</button></div></div><div class=\"ctrl col\"><label>Laju <output id=\"lO\"></output><input type=\"range\" id=\"l\" min=\"0\" max=\"7\" value=\"3\" step=\"1\"></label><label>Curamnya sisi lembah <output id=\"kO\"></output><input type=\"range\" id=\"k\" min=\"1\" max=\"100\" value=\"50\" step=\"1\"></label><label>Ingatan (momentum dan Adam) <output id=\"mO\"></output><input type=\"range\" id=\"m\" min=\"0\" max=\"98\" value=\"90\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Kemiringan hanya petunjuk setempat",
+     "Yang paling curam belum tentu menuju dasar."
+    ],
+    [
+     "Laju terlalu besar melempar",
+     "Batasnya ditentukan arah paling curam."
+    ],
+    [
+     "Momentum meredam bolak-balik",
+     "Yang searah menguat, yang berlawanan saling menghapus."
+    ],
+    [
+     "Adam menyesuaikan setiap arah",
+     "Jarang tercepat, jarang celaka."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "💬 Model bahasa",
+     "Miliaran bobot disetel dengan turunan Adam."
+    ],
+    [
+     "🖼️ Pembuat gambar",
+     "Setiap langkah belajar memakai cara ini."
+    ],
+    [
+     "🚿 Menyetel keran",
+     "Air bereaksi terlambat, jadi jangan memutar terlalu jauh."
+    ],
+    [
+     "🤖 Robot",
+     "Menyetel gerakan sedikit demi sedikit."
+    ],
+    [
+     "🛰️ Penjadwalan",
+     "Mencari susunan dengan biaya terkecil."
+    ],
+    [
+     "📐 Mencocokkan kurva",
+     "Mencari parameter yang paling pas dengan data."
+    ]
+   ],
+   "lakukan_judul": "Kalau kamu memperbaiki sesuatu sedikit demi sedikit",
+   "lakukan": [
+    "Ubah sedikit, lihat hasilnya, baru ubah lagi.",
+    "Kalau hasilnya bolak-balik, langkahmu terlalu besar.",
+    "Pertahankan arah yang berkali-kali terbukti benar.",
+    "Di dunia nyata, saat kabut tebal, berhentilah dan tunggu. Ini hanya perumpamaan."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Turuni <span class=\"hl\">lembah berkabut</span> dengan Python",
+  "sub": "Tiga cara melangkah pada lembah yang sama, dihitung langkah demi langkah.",
+  "rencana": "Lembahnya hanya dua arah, jadi jalurnya bisa digambar.",
+  "sederhana": "Pustaka seperti PyTorch menyediakannya sebagai <code>SGD</code> dan <code>Adam</code>.",
+  "alat": [
+   [
+    "numpy",
+    "data simulasi dan semua hitungannya"
+   ],
+   [
+    "matplotlib",
+    "grafik hasilnya"
+   ]
+  ],
+  "data": "Satu lembah: landai ke barat, 50 kali lebih curam ke selatan.",
+  "data_singkat": "1 lembah buatan dengan dasar yang diketahui",
+  "ringkas": "Gradient descent, cari batas lajunya, momentum, Adam, lalu uji di lembah yang lebih sempit.",
+  "alur": [
+   "lembah",
+   "gradient descent",
+   "momentum",
+   "Adam"
+  ],
+  "asumsi": [
+   [
+    "Lembahnya hanya punya satu dasar.",
+    "Supaya ketiganya bisa dibandingkan dengan adil."
+   ],
+   [
+    "Kemiringannya dirasakan tepat.",
+    "Pada data besar kemiringannya hanya perkiraan."
+   ],
+   [
+    "Sampai berarti ketinggiannya 0,01 atau kurang, dan tidak naik lagi.",
+    "Berlaku sama untuk ketiga cara."
+   ],
+   [
+    "Dimulai dari titik yang sama.",
+    "10 ke timur dan 1 ke utara."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Lembah ditulis sebagai rumus ketinggian dan kemiringannya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Kemiringan ke utara lima kali lebih terasa daripada ke timur.</p>",
+    "keluaran": "mulai di [10.  1.], ketinggian 75\nkemiringan: ke timur 10, ke utara 50"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Posisi dikurangi laju dikali kemiringan, berulang.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Langkah pertama sudah di garis tengah, sisanya merayap.</p>",
+    "keluaran": "langkah pertama dengan laju 0,02\nlangkah 1: posisi ( 9.800,  0.000) | ketinggian 48.02\nlangkah 2: posisi ( 9.604,  0.000) | ketinggian 46.12\nlangkah 3: posisi ( 9.412,  0.000) | ketinggian 44.29\nlangkah 10: posisi ( 8.171,  0.000) | ketinggian 33.38"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Lima laju dicoba.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 0,039 tercepat, 0,041 terlempar.</p>",
+    "keluaran": "laju  | langkah sampai dasar (ketinggian 0,01)\n0.002 | 2128\n0.010 | 424\n0.020 | 211\n0.039 | 108\n0.041 | terlempar keluar lembah"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Dorongan disimpan dari langkah ke langkah.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Ingatan 0,8 memangkas 211 langkah menjadi 43.</p>",
+    "keluaran": "hitungan tangan ke arah timur, laju 0,02, ingatan 0,9\nlangkah 1: dorongan 10.00 | posisi 9.80\nlangkah 2: dorongan 18.80 | posisi 9.42\nlangkah 3: dorongan 26.34 | posisi 8.90\n\ningatan | langkah sampai dasar\n    0.0 | 211\n    0.5 | 101\n    0.8 | 43\n    0.9 | 79"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Dua catatan disimpan untuk setiap arah.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Langkah pertamanya sama panjang ke kedua arah.</p>",
+    "keluaran": "langkah pertama Adam, laju 0,5: geser [-0.5 -0.5] | gradient descent laju 0,02: geser [-0.2 -1. ]\nAdam sampai dasar pada langkah 78"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Kecuramannya dinaikkan sampai 5.000 tanpa mengubah laju.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Hanya Adam yang tidak terlempar.</p>",
+    "keluaran": "curam | gradient descent | momentum | Adam      (langkah sampai dasar, laju tidak diubah)\n    5 |              211 |       78 | 76\n   50 |              211 |       79 | 78\n  500 |        terlempar | terlempar | 96\n 5000 |        terlempar | terlempar | 113"
+   }
+  ],
+  "hasil": "<p>Lembah dilihat dari atas, dengan tiga jalur dari titik yang sama.</p>\n<ul><li><b>Kuning</b>, gradient descent, bolak-balik di antara dua sisi.</li><li><b>Hijau</b>, momentum, makin cepat ke arah dasar.</li><li><b>Biru</b>, Adam, memotong miring karena kedua arah mendapat langkah yang sama.</li></ul>",
+  "file": "statville_117_gunung.py",
+  "keluaran_penuh": "mulai di [10.  1.], ketinggian 75\nkemiringan: ke timur 10, ke utara 50\n\nlangkah pertama dengan laju 0,02\nlangkah 1: posisi ( 9.800,  0.000) | ketinggian 48.02\nlangkah 2: posisi ( 9.604,  0.000) | ketinggian 46.12\nlangkah 3: posisi ( 9.412,  0.000) | ketinggian 44.29\nlangkah 10: posisi ( 8.171,  0.000) | ketinggian 33.38\n\nlaju  | langkah sampai dasar (ketinggian 0,01)\n0.002 | 2128\n0.010 | 424\n0.020 | 211\n0.039 | 108\n0.041 | terlempar keluar lembah\n\nhitungan tangan ke arah timur, laju 0,02, ingatan 0,9\nlangkah 1: dorongan 10.00 | posisi 9.80\nlangkah 2: dorongan 18.80 | posisi 9.42\nlangkah 3: dorongan 26.34 | posisi 8.90\n\ningatan | langkah sampai dasar\n    0.0 | 211\n    0.5 | 101\n    0.8 | 43\n    0.9 | 79\n\nlangkah pertama Adam, laju 0,5: geser [-0.5 -0.5] | gradient descent laju 0,02: geser [-0.2 -1. ]\nAdam sampai dasar pada langkah 78\n\ncuram | gradient descent | momentum | Adam      (langkah sampai dasar, laju tidak diubah)\n    5 |              211 |       78 | 76\n   50 |              211 |       79 | 78\n  500 |        terlempar | terlempar | 96\n 5000 |        terlempar | terlempar | 113",
+  "waktu": "0,8",
+  "grafik": "grafik/grafik_117.png"
+ }
+}

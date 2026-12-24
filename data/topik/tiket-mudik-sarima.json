@@ -1,0 +1,396 @@
+{
+ "template": "metode",
+ "no": 108,
+ "judul": "Tiket mudik habis dalam hitungan menit. Bisakah ditebak dari tahun lalu?",
+ "bidang": "Transportasi",
+ "konsep": "ARIMA → SARIMA",
+ "title": "Tiket mudik habis dalam hitungan menit. Bisakah ditebak dari tahun lalu?",
+ "desc": "ARIMA melanjutkan bulan lalu, tetapi lonjakan Lebaran datang tiap 12 bulan. Dijelaskan sampai SARIMA.",
+ "sumber": "Box & Jenkins, Time Series Analysis: Forecasting and Control (1970). Survei Kementerian Perhubungan: potensi pergerakan masyarakat pada masa Lebaran 2024 sebanyak 193,6 juta orang. Penjualan tiket di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Tiket mudik <span class=\"hl\">habis lagi</span>",
+   "cerita": "<p>Jam 00.05 kamu membuka aplikasi. Tiket kereta untuk pulang kampung sudah habis.</p>\n<p>Tahun lalu juga begitu. Tahun sebelumnya juga.</p>\n<p>Kalau kejadiannya selalu berulang, bukankah lonjakannya bisa ditebak dari jauh hari? Lalu kenapa ada ramalan yang tetap meleset?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"60\" y=\"60\" width=\"150\" height=\"270\" rx=\"18\"/><path d=\"M84 100 H186 M84 130 H170\"/></g><g class=\"acc\"><rect x=\"84\" y=\"200\" width=\"102\" height=\"44\" rx=\"10\"/></g><g class=\"ink thin\"><path d=\"M270 280 H530 M290 280 V130 H480 q36 0 40 60 V250 H290 M310 160 h40 v36 h-40 z M370 160 h40 v36 h-40 z M430 160 h40 v36 h-40 z\"/><circle cx=\"330\" cy=\"262\" r=\"16\"/><circle cx=\"400\" cy=\"262\" r=\"16\"/><circle cx=\"470\" cy=\"262\" r=\"16\"/></g><text x=\"135\" y=\"229\" class=\"hand acc-t\" text-anchor=\"middle\">Habis</text><text x=\"400\" y=\"330\" class=\"hand\" text-anchor=\"middle\">kereta mudik</text>",
+   "hero_alt": "Sketsa: ponsel bertuliskan habis di samping kereta mudik",
+   "stats": [
+    [
+     "193,6 juta",
+     "orang, perkiraan pergerakan masyarakat pada masa Lebaran 2024.",
+     "Survei Kementerian Perhubungan"
+    ],
+    [
+     "66 ribu",
+     "tiket, selisih tebakan ARIMA dan kenyataan di bulan Ramadan.",
+     "Simulasi StatVille"
+    ],
+    [
+     "12 bulan",
+     "jarak antarlonjakan, kalau dihitung dengan kalender Hijriah.",
+     "Pola data halaman ini"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Ramalan perlu tahu harus menengok ke mana",
+   "lead": "Menengok ke bulan lalu berguna untuk sebagian besar bulan. Untuk mudik, yang perlu ditengok adalah Ramadan tahun lalu.",
+   "isi": "<h3>Menebak ramainya warung takjil</h3>\n<p>Kalau tetanggamu bertanya seberapa ramai penjual takjil di hari pertama puasa, kamu tidak akan menjawab dari keadaan kemarin. Kemarin belum puasa, jalanannya sepi. Kamu mengingat hari pertama puasa tahun lalu.</p>\n<p>Tanpa sadar kamu memakai dua ingatan: yang baru saja terjadi, dan yang terjadi di musim yang sama.</p>\n<p>Satu hal kecil: Lebaran maju sekitar 11 hari setiap tahun di kalender biasa. Karena itu penjualannya di sini dikelompokkan menurut <b>bulan Hijriah</b>, supaya Ramadan selalu jatuh di urutan yang sama.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana menebak dari bulan lalu?",
+     "d2"
+    ],
+    [
+     "Kenapa lonjakannya terlewat?",
+     "m1"
+    ],
+    [
+     "Bagaimana memakai tahun lalu?",
+     "p1"
+    ],
+    [
+     "Seberapa tepat hasilnya?",
+     "p3"
+    ]
+   ],
+   "peta": {
+    "judul": "Peta pemecahan masalahnya",
+    "lead": "Setiap langkah untuk menyelesaikan masalahnya adalah satu tahap dari metodenya.",
+    "baris": [
+     [
+      "Dasar",
+      "Melihat perubahan dari bulan ke bulan",
+      "ARIMA: selisih dan autoregresi",
+      ""
+     ],
+     [
+      "Masalah",
+      "Ramalannya datar, lonjakan Ramadan terlewat",
+      "Autokorelasi tinggi pada jarak 12",
+      "mas"
+     ],
+     [
+      "Pengembangan",
+      "Membandingkan dengan bulan yang sama tahun lalu",
+      "SARIMA: selisih musiman",
+      "kem"
+     ]
+    ]
+   }
+  },
+  "dasar": {
+   "nama": "ARIMA",
+   "h2": "Lanjutkan dari bulan lalu",
+   "lead": "ARIMA meramal deret waktu dari nilai dan perubahan yang baru saja terjadi. Untuk tiket, ia bertanya: penjualan bulan ini naik atau turun berapa dibanding bulan kemarin?",
+   "langkah": [
+    {
+     "judul": "Susun penjualan per bulan",
+     "label": "Datanya apa?",
+     "isi": "<p>Catatan 120 bulan, atau sepuluh tahun Hijriah, dalam ribu tiket. Ini tahun kesepuluh:</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Rajab</th><th>Syaban</th><th>Ramadan</th><th>Syawal</th><th>Zulkaidah</th><th>Zulhijah</th></tr><tr><td>107</td><td>134</td><td><b>179</b></td><td>135</td><td>115</td><td>119</td></tr></table></div>",
+     "metode": {
+      "nama": "deret waktu",
+      "rumus": "\\[ y_1, y_2, \\dots, y_{120} \\]",
+      "baca": "<p>Urutannya penting. Kalau diacak, artinya hilang.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 280\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 234.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"239.0\" text-anchor=\"end\">80</text><path d=\"M50 166.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"171.0\" text-anchor=\"end\">120</text><path d=\"M50 98.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"103.0\" text-anchor=\"end\">160</text><path d=\"M50 30.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"35.0\" text-anchor=\"end\">200</text><text x=\"240.0\" y=\"254\" text-anchor=\"middle\">Ramadan</text><text x=\"525.0\" y=\"254\" text-anchor=\"middle\">Ramadan</text></g><path style=\"fill:none\" stroke=\"#6B7280\" stroke-width=\"2.4\" stroke-linejoin=\"round\" d=\"M50.0 208.4 L73.8 211.1 L97.5 196.0 L121.2 197.1 L145.0 195.8 L168.8 202.5 L192.5 186.6 L216.2 146.3 L240.0 71.6 L263.8 161.6 L287.5 194.0 L311.2 180.6 L335.0 192.1 L358.8 200.9 L382.5 202.8 L406.2 194.2 L430.0 187.2 L453.8 189.6 L477.5 188.1 L501.2 142.5 L525.0 65.9 L548.8 140.4 L572.5 173.7 L596.2 168.4\"/><path d=\"M50 234.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"276\" class=\"hand sm\" text-anchor=\"middle\">dua tahun terakhir</text><text x=\"20\" y=\"18\" class=\"hand sm\">ribu tiket</text></svg>",
+     "ket": "Dua lonjakan, berjarak tepat 12 bulan."
+    },
+    {
+     "judul": "Ubah menjadi perubahan, lalu ramal",
+     "label": "Bulan depan berapa?",
+     "isi": "<p>Yang diramal bukan jumlahnya, melainkan <b>perubahannya</b> dari bulan ke bulan. Lalu dicari seberapa besar perubahan bulan lalu berlanjut ke bulan ini.</p>\n<p>Hasilnya hampir tidak berlanjut: pengalinya hanya −0,03. Jadi ramalannya naik sekitar 0,5 ribu tiket setiap bulan, dari 119 sampai 124.</p>",
+     "metode": {
+      "nama": "ARIMA(1,1,0)",
+      "rumus": "\\[ \\Delta y_t = y_t - y_{t-1}, \\qquad \\Delta \\hat{y}_t = 0{,}47 - 0{,}03 \\, \\Delta y_{t-1} \\]",
+      "baca": "<p>Δ dibaca “delta”, artinya perubahan. Huruf I pada ARIMA (integrated) adalah langkah mengubah jumlah menjadi perubahan ini.</p>"
+     }
+    }
+   ]
+  },
+  "masalah": {
+   "h2": "Ramalannya datar, padahal Ramadan pasti datang",
+   "lead": "Metode ini hanya diberi ingatan pendek, jadi ia tidak tahu apa pun tentang Lebaran.",
+   "langkah": [
+    {
+     "judul": "Meleset 66 ribu tiket",
+     "label": "Seberapa parah?",
+     "isi": "<p>Untuk Ramadan tahun berikutnya, ramalannya 123 ribu tiket. Kenyataannya <b>189 ribu</b>. Kalau jumlah kereta disiapkan menurut ramalan itu, sepertiga penumpang tidak kebagian.</p>",
+     "metode": {
+      "nama": "ramalan ARIMA",
+      "rumus": "",
+      "baca": "<p>Karena lonjakan naik dan turun saling menghapus, rata-rata perubahannya mendekati nol dan ramalannya menjadi garis hampir datar.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 290\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 244.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"249.0\" text-anchor=\"end\">80</text><path d=\"M50 172.7 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"177.7\" text-anchor=\"end\">120</text><path d=\"M50 101.3 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"106.3\" text-anchor=\"end\">160</text><path d=\"M50 30.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"35.0\" text-anchor=\"end\">200</text><text x=\"180.3\" y=\"264\" text-anchor=\"middle\">Ramadan</text><text x=\"375.7\" y=\"264\" text-anchor=\"middle\">Ramadan</text><text x=\"571.1\" y=\"264\" text-anchor=\"middle\">Ramadan</text></g><path style=\"fill:none\" stroke=\"#6B7280\" stroke-width=\"2.4\" stroke-linejoin=\"round\" d=\"M50.0 217.2 L66.3 219.9 L82.6 204.1 L98.9 205.3 L115.1 203.9 L131.4 211.0 L147.7 194.3 L164.0 152.0 L180.3 73.6 L196.6 168.0 L212.9 202.0 L229.1 188.0 L245.4 200.0 L261.7 209.2 L278.0 211.3 L294.3 202.3 L310.6 194.9 L326.9 197.4 L343.1 195.8 L359.4 148.1 L375.7 67.6 L392.0 145.8 L408.3 180.7 L424.6 175.2\"/><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"3\" stroke-dasharray=\"8 6\" stroke-linejoin=\"round\" d=\"M440.9 174.5 L457.1 173.7 L473.4 172.9 L489.7 172.1 L506.0 171.3 L522.3 170.5 L538.6 169.7 L554.9 168.9 L571.1 168.1 L587.4 167.3 L603.7 166.5 L620.0 165.7\"/><g style=\"filter:none;fill:#13315C\"><circle cx=\"440.9\" cy=\"195.5\" r=\"5\"/><circle cx=\"457.1\" cy=\"195.7\" r=\"5\"/><circle cx=\"473.4\" cy=\"191.5\" r=\"5\"/><circle cx=\"489.7\" cy=\"189.0\" r=\"5\"/><circle cx=\"506.0\" cy=\"186.5\" r=\"5\"/><circle cx=\"522.3\" cy=\"179.8\" r=\"5\"/><circle cx=\"538.6\" cy=\"176.6\" r=\"5\"/><circle cx=\"554.9\" cy=\"131.7\" r=\"5\"/><circle cx=\"571.1\" cy=\"49.0\" r=\"5\"/><circle cx=\"587.4\" cy=\"154.3\" r=\"5\"/><circle cx=\"603.7\" cy=\"191.4\" r=\"5\"/><circle cx=\"620.0\" cy=\"173.1\" r=\"5\"/></g><text x=\"499.5\" y=\"147.7\" class=\"hand\" text-anchor=\"#3A3A3A\" style=\"fill:#B45309\">ARIMA</text><path d=\"M50 244.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"286\" class=\"hand sm\" text-anchor=\"middle\"></text><text x=\"20\" y=\"18\" class=\"hand sm\">ribu tiket</text></svg>",
+     "ket": "Garis abu catatan, titik biru tua kenyataan, garis kuning ramalan ARIMA."
+    },
+    {
+     "judul": "Cari jarak yang paling mirip",
+     "label": "Harus menengok berapa bulan?",
+     "isi": "<p>Geser catatannya ke belakang, lalu ukur kemiripannya dengan dirinya sendiri. Digeser satu bulan: 0,46. Enam bulan: −0,36. Dua belas bulan: <b>0,88</b>.</p>\n<p>Bulan yang paling mirip dengan bulan ini bukan bulan lalu, melainkan bulan yang sama tahun lalu.</p>",
+     "metode": {
+      "nama": "autokorelasi",
+      "rumus": "\\[ r_k = \\frac{\\sum_t (y_t - \\bar{y})(y_{t-k} - \\bar{y})}{\\sum_t (y_t - \\bar{y})^2}, \\qquad r_{12} = 0{,}88 \\]",
+      "baca": "<p>k adalah jarak bulannya. Arah tren yang naik perlahan sudah dibuang dulu.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 270\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 224.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"229.0\" text-anchor=\"end\">-0,5</text><path d=\"M50 159.3 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"164.3\" text-anchor=\"end\">0</text><path d=\"M50 94.7 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"99.7\" text-anchor=\"end\">0,5</text><path d=\"M50 30.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"35.0\" text-anchor=\"end\">1</text><text x=\"50.0\" y=\"244\" text-anchor=\"middle\">0</text><text x=\"186.8\" y=\"244\" text-anchor=\"middle\">6</text><text x=\"323.6\" y=\"244\" text-anchor=\"middle\">12</text><text x=\"460.4\" y=\"244\" text-anchor=\"middle\">18</text><text x=\"597.2\" y=\"244\" text-anchor=\"middle\">24</text></g><g style=\"filter:none;fill:#C3CEDB\"><rect x=\"67.1\" y=\"99.5\" width=\"11.4\" height=\"59.8\"/><rect x=\"89.9\" y=\"159.3\" width=\"11.4\" height=\"5.0\"/><rect x=\"112.7\" y=\"159.3\" width=\"11.4\" height=\"16.4\"/><rect x=\"135.5\" y=\"159.3\" width=\"11.4\" height=\"29.9\"/><rect x=\"158.3\" y=\"159.3\" width=\"11.4\" height=\"41.8\"/><rect x=\"181.1\" y=\"159.3\" width=\"11.4\" height=\"46.1\"/><rect x=\"203.9\" y=\"159.3\" width=\"11.4\" height=\"42.8\"/><rect x=\"226.7\" y=\"159.3\" width=\"11.4\" height=\"30.3\"/><rect x=\"249.5\" y=\"159.3\" width=\"11.4\" height=\"15.6\"/><rect x=\"272.3\" y=\"159.3\" width=\"11.4\" height=\"6.1\"/><rect x=\"295.1\" y=\"106.8\" width=\"11.4\" height=\"52.5\"/><rect x=\"317.9\" y=\"45.3\" width=\"11.4\" height=\"114.0\"/><rect x=\"340.7\" y=\"105.9\" width=\"11.4\" height=\"53.5\"/><rect x=\"363.5\" y=\"159.3\" width=\"11.4\" height=\"4.3\"/><rect x=\"386.3\" y=\"159.3\" width=\"11.4\" height=\"14.5\"/><rect x=\"409.1\" y=\"159.3\" width=\"11.4\" height=\"27.2\"/><rect x=\"431.9\" y=\"159.3\" width=\"11.4\" height=\"36.4\"/><rect x=\"454.7\" y=\"159.3\" width=\"11.4\" height=\"40.4\"/><rect x=\"477.5\" y=\"159.3\" width=\"11.4\" height=\"39.3\"/><rect x=\"500.3\" y=\"159.3\" width=\"11.4\" height=\"28.8\"/><rect x=\"523.1\" y=\"159.3\" width=\"11.4\" height=\"14.1\"/><rect x=\"545.9\" y=\"159.3\" width=\"11.4\" height=\"4.1\"/><rect x=\"568.7\" y=\"110.8\" width=\"11.4\" height=\"48.5\"/><rect x=\"591.5\" y=\"57.2\" width=\"11.4\" height=\"102.1\"/></g><g style=\"filter:none;fill:#2563EB\"><rect x=\"316.8\" y=\"45.3\" width=\"13.7\" height=\"114.0\"/><rect x=\"590.4\" y=\"57.2\" width=\"13.7\" height=\"102.1\"/></g><path d=\"M50 159.3 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"266\" class=\"hand sm\" text-anchor=\"middle\">jarak (bulan)</text><text x=\"20\" y=\"18\" class=\"hand sm\">kemiripan</text></svg>",
+     "ket": "Puncaknya di 12 dan 24 bulan."
+    }
+   ],
+   "perlu": "<p>Yang dibutuhkan adalah ramalan yang:</p>\n<ul><li><b>Punya dua ingatan</b>: yang baru saja terjadi dan yang terjadi setahun lalu.</li><li><b>Tetap mengikuti pertumbuhan</b>, karena jumlah penumpang tiap tahun bertambah.</li></ul>"
+  },
+  "pengembangan": {
+   "nama": "SARIMA",
+   "h2": "Bandingkan dengan musim yang sama",
+   "lead": "SARIMA adalah ARIMA yang diberi ingatan musiman. Huruf S-nya berarti seasonal. Untuk tiket mudik, musimnya berulang setiap 12 bulan Hijriah.",
+   "langkah": [
+    {
+     "judul": "Kurangi dengan bulan yang sama tahun lalu",
+     "label": "Apa yang tersisa?",
+     "isi": "<p>Ramadan tahun ini dikurangi Ramadan tahun lalu. Syawal dikurangi Syawal. Lonjakannya hilang karena ada di kedua sisi, dan yang tersisa hanya pertumbuhannya: rata-rata 4,5 ribu tiket setahun.</p>",
+     "metode": {
+      "nama": "selisih musiman",
+      "rumus": "\\[ w_t = y_t - y_{t-12} \\]",
+      "baca": "<p>Angka 12 adalah panjang satu musim. Untuk data harian yang berulang tiap minggu, angkanya 7.</p>"
+     }
+    },
+    {
+     "judul": "Ramal selisihnya, lalu kembalikan",
+     "label": "Berapa Ramadan nanti?",
+     "isi": "<p>Selisihnya diramal dari selisih bulan sebelumnya, seperti pada ARIMA. Hasilnya sekitar +4,4 ribu. Tinggal ditambahkan ke angka tahun lalu:</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Bulan</th><th>Tahun lalu</th><th>Tambahan</th><th>Ramalan</th><th>Kenyataan</th></tr><tr><td>Syaban</td><td>134</td><td>+4,4</td><td>138</td><td>143</td></tr><tr class=\"pilih\"><td>Ramadan</td><td>179</td><td>+4,4</td><td><b>183</b></td><td>189</td></tr><tr><td>Syawal</td><td>135</td><td>+4,4</td><td>140</td><td>130</td></tr><tr><td>Zulkaidah</td><td>115</td><td>+4,4</td><td>120</td><td>109</td></tr></table></div>",
+     "metode": {
+      "nama": "SARIMA(1,0,0)(0,1,0)₁₂",
+      "rumus": "\\[ \\hat{w}_t = 2{,}89 + 0{,}35\\, w_{t-1}, \\qquad \\hat{y}_t = y_{t-12} + \\hat{w}_t = 179 + 4{,}4 \\approx 183 \\]",
+      "baca": "<p>Tanda kurung pertama untuk ingatan pendek, kurung kedua untuk ingatan musiman, dan 12 panjang musimnya.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 290\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 244.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"249.0\" text-anchor=\"end\">80</text><path d=\"M50 172.7 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"177.7\" text-anchor=\"end\">120</text><path d=\"M50 101.3 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"106.3\" text-anchor=\"end\">160</text><path d=\"M50 30.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"35.0\" text-anchor=\"end\">200</text><text x=\"180.3\" y=\"264\" text-anchor=\"middle\">Ramadan</text><text x=\"375.7\" y=\"264\" text-anchor=\"middle\">Ramadan</text><text x=\"571.1\" y=\"264\" text-anchor=\"middle\">Ramadan</text></g><path style=\"fill:none\" stroke=\"#6B7280\" stroke-width=\"2.4\" stroke-linejoin=\"round\" d=\"M50.0 217.2 L66.3 219.9 L82.6 204.1 L98.9 205.3 L115.1 203.9 L131.4 211.0 L147.7 194.3 L164.0 152.0 L180.3 73.6 L196.6 168.0 L212.9 202.0 L229.1 188.0 L245.4 200.0 L261.7 209.2 L278.0 211.3 L294.3 202.3 L310.6 194.9 L326.9 197.4 L343.1 195.8 L359.4 148.1 L375.7 67.6 L392.0 145.8 L408.3 180.7 L424.6 175.2\"/><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"2.2\" stroke-dasharray=\"8 6\" stroke-linejoin=\"round\" d=\"M440.9 174.5 L457.1 173.7 L473.4 172.9 L489.7 172.1 L506.0 171.3 L522.3 170.5 L538.6 169.7 L554.9 168.9 L571.1 168.1 L587.4 167.3 L603.7 166.5 L620.0 165.7\"/><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"3.4\" stroke-linejoin=\"round\" d=\"M440.9 190.4 L457.1 200.7 L473.4 203.1 L489.7 194.3 L506.0 186.9 L522.3 189.5 L538.6 187.9 L554.9 140.1 L571.1 59.7 L587.4 137.9 L603.7 172.8 L620.0 167.3\"/><g style=\"filter:none;fill:#13315C\"><circle cx=\"440.9\" cy=\"195.5\" r=\"5\"/><circle cx=\"457.1\" cy=\"195.7\" r=\"5\"/><circle cx=\"473.4\" cy=\"191.5\" r=\"5\"/><circle cx=\"489.7\" cy=\"189.0\" r=\"5\"/><circle cx=\"506.0\" cy=\"186.5\" r=\"5\"/><circle cx=\"522.3\" cy=\"179.8\" r=\"5\"/><circle cx=\"538.6\" cy=\"176.6\" r=\"5\"/><circle cx=\"554.9\" cy=\"131.7\" r=\"5\"/><circle cx=\"571.1\" cy=\"49.0\" r=\"5\"/><circle cx=\"587.4\" cy=\"154.3\" r=\"5\"/><circle cx=\"603.7\" cy=\"191.4\" r=\"5\"/><circle cx=\"620.0\" cy=\"173.1\" r=\"5\"/></g><text x=\"463.7\" y=\"79.9\" class=\"hand\" text-anchor=\"#3A3A3A\" style=\"fill:#2563EB\">SARIMA</text><path d=\"M50 244.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"286\" class=\"hand sm\" text-anchor=\"middle\"></text><text x=\"20\" y=\"18\" class=\"hand sm\">ribu tiket</text></svg>",
+     "ket": "Ramalan biru sekarang ikut naik di Ramadan."
+    },
+    {
+     "judul": "Uji setahun penuh",
+     "label": "Seberapa tepat?",
+     "isi": "<p>Selama setahun, ARIMA rata-rata meleset 14,6 ribu tiket per bulan. SARIMA 5,1 ribu.</p>\n<p>Kalau dunianya diulang 500 kali dengan kebetulan yang berbeda, ARIMA tetap 14,6 dan SARIMA 3,9. Puncaknya selalu ditebak di bulan yang benar.</p>",
+     "metode": {
+      "nama": "rata-rata selisih mutlak (MAE)",
+      "rumus": "\\[ MAE = \\frac{1}{12} \\sum_{t=1}^{12} \\lvert y_t - \\hat{y}_t \\rvert \\]",
+      "baca": "<p>Ujinya memakai tahun yang tidak pernah dilihat saat rumusnya dibuat.</p>"
+     }
+    }
+   ],
+   "banding": {
+    "judul": "Kapan memakai yang mana?",
+    "kepala": [
+     "",
+     "ARIMA",
+     "SARIMA"
+    ],
+    "baris": [
+     [
+      "Ingatannya",
+      "Bulan-bulan terakhir",
+      "Ditambah bulan yang sama tahun lalu"
+     ],
+     [
+      "Ramalan Ramadan",
+      "123 ribu",
+      "183 ribu, kenyataan 189"
+     ],
+     [
+      "Rata-rata meleset",
+      "14,6 ribu",
+      "5,1 ribu"
+     ],
+     [
+      "Dipakai kalau",
+      "Polanya tidak berulang menurut musim",
+      "Ada pola berulang dengan jarak tetap"
+     ]
+    ]
+   },
+   "asumsi": [
+    [
+     "Musimnya harus berjarak tetap.",
+     "Dengan kalender Masehi, Lebaran bergeser dan jarak 12 bulan jadi meleset."
+    ],
+    [
+     "Perlu beberapa musim.",
+     "Dengan data setahun saja, belum ada yang bisa disebut berulang."
+    ],
+    [
+     "Kejadian baru tidak diketahui.",
+     "Pandemi, jalan tol baru, atau larangan mudik tidak ada di masa lalu."
+    ],
+    [
+     "Yang tercatat adalah tiket terjual.",
+     "Kalau tiketnya selalu habis, permintaan yang sebenarnya lebih besar."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Besarkan lonjakannya, adu dua ramalan",
+   "lead": "Atur besar lonjakan Lebaran, gangguan acak, dan pertumbuhannya.",
+   "coba": [
+    [
+     "Pakai pengaturan awal.",
+     "Siapa lebih dekat ke kenyataan?",
+     "<p>ARIMA meleset 15,3 ribu dan SARIMA 3,4 ribu per bulan.</p>\n<p><b>Artinya:</b> satu tambahan ingatan memotong kesalahan sampai kira-kira seperlimanya.</p>"
+    ],
+    [
+     "Jadikan lonjakannya 0.",
+     "Apakah SARIMA masih unggul?",
+     "<p>Tidak. ARIMA 4,3 dan SARIMA 4,8, hampir sama.</p>\n<p><b>Artinya:</b> tanpa musim, ingatan musiman tidak menolong. Malah sedikit merepotkan.</p>"
+    ],
+    [
+     "Naikkan lonjakannya menjadi 200%.",
+     "Siapa yang kewalahan?",
+     "<p>ARIMA melompat ke 29,7, SARIMA tetap 4,8.</p>\n<p><b>Artinya:</b> besar lonjakan bukan masalah, selama ia datang di waktu yang sama.</p>"
+    ],
+    [
+     "Naikkan gangguan acaknya menjadi 15.",
+     "Bisakah SARIMA menebaknya?",
+     "<p>Tidak. Keduanya meleset sekitar 24.</p>\n<p><b>Artinya:</b> yang berulang bisa diramal, yang acak tidak.</p>"
+    ]
+   ],
+   "refleksi": "<p>Jadi bisakah diserbunya tiket ditebak dari tahun lalu? Bisa, dan cukup tepat. Tiketmu tetap habis karena yang kurang bukan ramalannya, melainkan kursinya. Yang bisa kamu lakukan: memakai pola yang sama, dan mencari tiket sebelum bulan puncaknya.</p>",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"355\" aria-label=\"Penjualan tiket enam tahun, tebakan ARIMA dan SARIMA\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Lonjakan musim mudik <output id=\"mO\"></output><input type=\"range\" id=\"m\" min=\"0\" max=\"200\" value=\"100\" step=\"10\"></label><label>Naik tiap bulan <output id=\"tO\"></output><input type=\"range\" id=\"t\" min=\"0\" max=\"20\" value=\"4\" step=\"1\"></label><label>Naik turun yang acak <output id=\"eO\"></output><input type=\"range\" id=\"e\" min=\"0\" max=\"15\" value=\"3\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div><div class=\"ctrl\"><button type=\"button\" class=\"btn pri\" id=\"ul\">Dunia lain</button></div></div></div>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Tanyakan jarak pengulangannya",
+     "Tujuh hari, 12 bulan, atau satu semester."
+    ],
+    [
+     "Autokorelasi menunjukkan jaraknya",
+     "Cari puncak kemiripan dengan masa lalu."
+    ],
+    [
+     "Kurangi dengan musim lalu",
+     "Lonjakannya hilang, pertumbuhannya kelihatan."
+    ],
+    [
+     "Pilih kalender yang benar",
+     "Untuk mudik, Hijriah lebih cocok daripada Masehi."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "⚡ Beban listrik",
+     "Berulang setiap hari dan setiap minggu."
+    ],
+    [
+     "🍬 Harga sembako",
+     "Naik menjelang hari raya."
+    ],
+    [
+     "🏨 Hotel",
+     "Penuh saat libur sekolah."
+    ],
+    [
+     "🦟 Kasus DBD",
+     "Naik di musim hujan."
+    ],
+    [
+     "🛒 Belanja daring",
+     "Ramai di tanggal kembar dan gajian."
+    ],
+    [
+     "🌧️ Curah hujan",
+     "Pola tahunan yang berulang."
+    ]
+   ],
+   "lakukan_judul": "Kalau kamu ingin menebak keramaian",
+   "lakukan": [
+    "Bandingkan dengan musim yang sama, bukan minggu lalu.",
+    "Pakai kalender yang mengatur kejadiannya.",
+    "Pisahkan pertumbuhan dari pengulangan.",
+    "Beli tiket sebelum puncaknya, bukan di puncaknya."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Ramal <span class=\"hl\">lonjakan tiket mudik</span> dengan Python",
+  "sub": "ARIMA dan SARIMA ditulis dari selisih dan regresi sederhana, tanpa paket khusus.",
+  "rencana": "Dengan begitu terlihat bahwa bedanya hanya satu: dikurangi bulan lalu atau tahun lalu.",
+  "sederhana": "Paket statsmodels menaksir lebih banyak komponen dan memberi selang ramalannya.",
+  "alat": [
+   [
+    "numpy",
+    "data simulasi dan semua hitungannya"
+   ],
+   [
+    "matplotlib",
+    "grafik hasilnya"
+   ]
+  ],
+  "data": "Penjualan simulasi selama 11 tahun Hijriah, tahun terakhir dipakai menguji.",
+  "data_singkat": "132 bulan penjualan simulasi",
+  "ringkas": "Ramal dengan ARIMA, cari jarak musimnya, ramal dengan SARIMA, lalu uji di 500 dunia.",
+  "alur": [
+   "penjualan bulanan",
+   "ARIMA",
+   "jarak 12 bulan",
+   "SARIMA"
+  ],
+  "asumsi": [
+   [
+    "Puncaknya selalu di Ramadan.",
+    "Tiket dibeli sebelum perjalanan."
+   ],
+   [
+    "Pertumbuhannya tetap.",
+    "Sekitar 5 ribu tiket setahun."
+   ],
+   [
+    "Gangguannya berlanjut sedikit.",
+    "Bulan ramai cenderung diikuti bulan yang agak ramai."
+   ],
+   [
+    "Kursinya selalu cukup.",
+    "Kenyataannya penjualan dibatasi kursi."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Penjualan dibuat dari pertumbuhan, musim, dan gangguan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Lonjakan terbesar di Ramadan: 179 ribu tiket.</p>",
+    "keluaran": "tahun ke-10 (ribu tiket)\nMuhara 105  Safar 99  RabAwa 98  RabAkh 103  JumAwa 108  JumAkh 106  Rajab 107  Syaban 134  Ramada 179  Syawal 135  Zulkai 115  Zulhij 119"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p><code>np.diff</code> mengubah jumlah menjadi perubahan, lalu dicari pengalinya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Ramalan setahun hampir datar, 119 sampai 124.</p>",
+    "keluaran": "perubahan bulan ini = 0.47 + -0.03 x perubahan bulan lalu\ntebakan setahun ke depan: 119 119 120 120 121 121 122 122 123 123 123 124"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Catatan digeser k bulan dan dibandingkan dengan dirinya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Paling mirip pada jarak 12 bulan, 0,88.</p>",
+    "keluaran": "kemiripan dengan k bulan sebelumnya\nk=1: +0.46  k=3: -0.13  k=6: -0.36  k=9: -0.12  k=12: +0.88  k=24: +0.79\nRamadan: tebakan ARIMA 123, kenyataan 189 ribu tiket"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Rumus yang sama dipakai pada selisih dengan tahun lalu.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Ramadan diramal 183 ribu, kenyataannya 189 ribu.</p>",
+    "keluaran": "selisih dari bulan yang sama tahun lalu, rata-rata 4.5 ribu\nselisih bulan ini = 2.89 + 0.35 x selisih bulan lalu\n\nbulan     | tahun lalu | tambahan | tebakan | kenyataan\nSyaban    |        134 |     +4.4 |     138 |       143\nRamadan   |        179 |     +4.4 |     183 |       189\nSyawal    |        135 |     +4.4 |     140 |       130\nZulkaidah |        115 |     +4.4 |     120 |       109"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Diuji pada tahun ke-11, lalu pada 500 dunia lain.</p>",
+    "baca": "<p><b>Cara membacanya.</b> ARIMA meleset 14,6 dan SARIMA 3,9 ribu tiket.</p>",
+    "keluaran": "rata-rata meleset tahun ke-11: ARIMA 14.6, SARIMA 5.1 ribu tiket\n500 dunia: ARIMA 14.6, SARIMA 3.9 | puncak ditebak di Ramadan: 100%"
+   }
+  ],
+  "hasil": "<p>Mendatar bulan, tegak ribu tiket.</p>\n<ul><li><b>Garis abu</b> adalah catatan, titik hitam kenyataan tahun berikutnya.</li><li><b>Garis kuning</b> ARIMA, lurus melewati Ramadan.</li><li><b>Garis biru</b> SARIMA, naik dan turun di waktu yang tepat.</li></ul>",
+  "file": "statville_108_mudik.py",
+  "keluaran_penuh": "tahun ke-10 (ribu tiket)\nMuhara 105  Safar 99  RabAwa 98  RabAkh 103  JumAwa 108  JumAkh 106  Rajab 107  Syaban 134  Ramada 179  Syawal 135  Zulkai 115  Zulhij 119\n\nperubahan bulan ini = 0.47 + -0.03 x perubahan bulan lalu\ntebakan setahun ke depan: 119 119 120 120 121 121 122 122 123 123 123 124\n\nkemiripan dengan k bulan sebelumnya\nk=1: +0.46  k=3: -0.13  k=6: -0.36  k=9: -0.12  k=12: +0.88  k=24: +0.79\nRamadan: tebakan ARIMA 123, kenyataan 189 ribu tiket\n\nselisih dari bulan yang sama tahun lalu, rata-rata 4.5 ribu\nselisih bulan ini = 2.89 + 0.35 x selisih bulan lalu\n\nbulan     | tahun lalu | tambahan | tebakan | kenyataan\nSyaban    |        134 |     +4.4 |     138 |       143\nRamadan   |        179 |     +4.4 |     183 |       189\nSyawal    |        135 |     +4.4 |     140 |       130\nZulkaidah |        115 |     +4.4 |     120 |       109\n\nrata-rata meleset tahun ke-11: ARIMA 14.6, SARIMA 5.1 ribu tiket\n500 dunia: ARIMA 14.6, SARIMA 3.9 | puncak ditebak di Ramadan: 100%",
+  "waktu": "0,9",
+  "grafik": "grafik/grafik_108.png"
+ }
+}

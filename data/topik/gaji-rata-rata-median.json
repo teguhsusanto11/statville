@@ -1,0 +1,399 @@
+{
+ "template": "metode",
+ "no": 101,
+ "judul": "Rata-rata gaji di kantor 12 juta, kok gajimu jauh di bawahnya?",
+ "bidang": "Ekonomi tenaga kerja",
+ "konsep": "Rata-rata → median",
+ "title": "Rata-rata gaji di kantor 12 juta, kok gajimu jauh di bawahnya?",
+ "desc": "Kenapa hampir semua orang bisa bergaji di bawah rata-rata. Dijelaskan dari rata-rata, masalahnya, lalu median.",
+ "sumber": "Social Security Administration (AS), Measures of Central Tendency for Wage Data, tahun 2023: rata-rata 63.932,64 dolar dan median 43.222,81 dolar setahun. Daftar gaji di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Rata-rata 12 juta. <span class=\"hl\">Gajimu 6 juta?</span>",
+   "cerita": "<p>Di grup kantor beredar info: rata-rata gaji di sini 12 juta. Kamu melihat slip gajimu. Enam juta.</p>\n<p>Kamu diam-diam bertanya ke teman sebelah. Tujuh juta. Yang di pojok, delapan. Yang paling senior, sembilan. Tidak ada satu pun yang sampai 12.</p>\n<p>Lalu siapa yang bergaji 12 juta itu?</p>",
+   "hero_svg": "<g class=\"ink\"><rect x=\"40\" y=\"70\" width=\"200\" height=\"250\" rx=\"12\"/><path d=\"M66 112 H176 M66 150 H214 M66 180 H214 M66 210 H190\"/></g><g class=\"acc\"><path d=\"M66 262 H214 V292 H66 Z\"/></g><g class=\"ink thin\"><circle cx=\"330\" cy=\"250\" r=\"18\"/><path d=\"M302 312 q28 -48 56 0\"/><circle cx=\"400\" cy=\"250\" r=\"18\"/><path d=\"M372 312 q28 -48 56 0\"/><circle cx=\"490\" cy=\"190\" r=\"32\"/><path d=\"M438 312 q52 -106 104 0 M466 158 l8 -24 l16 14 l16 -14 l8 24 z\"/></g><text x=\"140\" y=\"284\" class=\"hand acc-t\" text-anchor=\"middle\">Rp6 juta</text><text x=\"140\" y=\"60\" class=\"hand\" text-anchor=\"middle\">slip gaji</text><text x=\"365\" y=\"346\" class=\"hand\" text-anchor=\"middle\">7 dan 8 juta</text><text x=\"490\" y=\"346\" class=\"hand\" text-anchor=\"middle\">55 juta</text>",
+   "hero_alt": "Sketsa: slip gaji enam juta, dua karyawan, dan bos bermahkota yang bergaji 55 juta",
+   "stats": [
+    [
+     "8 dari 9",
+     "orang di kantor contoh ini bergaji di bawah rata-rata kantornya.",
+     "Hitungan di halaman ini"
+    ],
+    [
+     "43 lawan 64",
+     "ribu dolar setahun, kira-kira median dan rata-rata upah pekerja di Amerika Serikat.",
+     "Social Security Administration, 2023"
+    ],
+    [
+     "81%",
+     "pekerja di kota simulasi bergaji di bawah rata-rata kotanya.",
+     "Simulasi StatVille"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "“Biasanya berapa?” perlu nilai yang di tengah",
+   "lead": "Rata-rata menjawab pertanyaan tentang uang yang dibagi rata. Padahal yang ingin kamu tahu adalah gaji orang biasa.",
+   "isi": "<h3>Patungan makan siang</h3>\n<p>Sembilan orang makan bersama. Delapan memesan nasi goreng, satu memesan lobster. Kalau tagihannya dibagi rata, semua membayar mahal, padahal hampir tidak ada yang makan semahal itu.</p>\n<p>Rata-rata gaji bekerja seperti itu. Semua gaji dikumpulkan di satu meja, lalu dibagi sama banyak. Hasilnya benar sebagai hitungan uang, tetapi belum tentu menggambarkan siapa pun di meja itu.</p>",
+   "pertanyaan": [
+    [
+     "Dari mana angka 12 juta?",
+     "d2"
+    ],
+    [
+     "Siapa yang menariknya ke atas?",
+     "m1"
+    ],
+    [
+     "Bagaimana mencari gaji yang di tengah?",
+     "p1"
+    ],
+    [
+     "Kapan rata-rata tetap dipakai?",
+     "banding"
+    ]
+   ],
+   "peta": {
+    "judul": "Peta pemecahan masalahnya",
+    "lead": "Setiap langkah untuk menyelesaikan masalahnya adalah satu tahap dari metodenya.",
+    "baris": [
+     [
+      "Dasar",
+      "Mengumpulkan gaji satu kantor, menjumlahkan, membaginya",
+      "Rata-rata: jumlah dibagi banyak data",
+      ""
+     ],
+     [
+      "Masalah",
+      "Satu gaji besar membuat angkanya tidak mewakili siapa pun",
+      "Rata-rata peka terhadap pencilan",
+      "mas"
+     ],
+     [
+      "Pengembangan",
+      "Mengurutkan gaji dan mengambil yang tepat di tengah",
+      "Median: urutan ke-(n+1)/2, selisih mutlak terkecil",
+      "kem"
+     ]
+    ]
+   }
+  },
+  "dasar": {
+   "nama": "rata-rata",
+   "h2": "Semua dikumpulkan, lalu dibagi",
+   "lead": "Rata-rata (mean) adalah jumlah semua nilai dibagi banyaknya. Di kantormu, itu berarti seluruh uang gaji dibagi sama besar kepada sembilan orang.",
+   "langkah": [
+    {
+     "judul": "Kumpulkan gaji satu kantor",
+     "label": "Datanya apa?",
+     "isi": "<p>Sembilan orang bekerja di kantor ini. Delapan karyawan bergaji 5, 5, 6, 6, 7, 7, 8, dan 9 juta. Bosnya 55 juta.</p>",
+     "metode": {
+      "nama": "data",
+      "rumus": "\\[ x_1, x_2, \\dots, x_9 = 5,\\, 5,\\, 6,\\, 6,\\, 7,\\, 7,\\, 8,\\, 9,\\, 55 \\]",
+      "baca": "<p>n adalah banyak datanya, di sini 9.</p>"
+     }
+    },
+    {
+     "judul": "Jumlahkan, lalu bagi sembilan",
+     "label": "Dari mana angka 12?",
+     "isi": "<p>Jumlah gaji delapan karyawan 53 juta. Ditambah gaji bos menjadi 108 juta. Dibagi sembilan orang, hasilnya <b>12 juta</b>. Hitungannya tidak salah.</p>",
+     "metode": {
+      "nama": "rata-rata (mean)",
+      "rumus": "\\[ \\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_i = \\frac{108}{9} = 12 \\text{ juta} \\]",
+      "baca": "<p>x̄ dibaca “x bar”. Tanda Σ berarti dijumlahkan semuanya.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 210\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><text x=\"50.0\" y=\"184\" text-anchor=\"middle\">0</text><text x=\"164.0\" y=\"184\" text-anchor=\"middle\">12</text><text x=\"278.0\" y=\"184\" text-anchor=\"middle\">24</text><text x=\"392.0\" y=\"184\" text-anchor=\"middle\">36</text><text x=\"506.0\" y=\"184\" text-anchor=\"middle\">48</text><text x=\"620.0\" y=\"184\" text-anchor=\"end\">60</text></g><circle cx=\"98\" cy=\"152\" r=\"6.5\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"98\" cy=\"138\" r=\"6.5\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"107\" cy=\"152\" r=\"6.5\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"107\" cy=\"138\" r=\"6.5\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"116\" cy=\"152\" r=\"6.5\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"116\" cy=\"138\" r=\"6.5\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"126\" cy=\"152\" r=\"6.5\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"136\" cy=\"152\" r=\"6.5\" fill=\"#8DA9C4\" stroke=\"#3A3A3A\"/><circle cx=\"572\" cy=\"152\" r=\"6.5\" fill=\"#F59E0B\" stroke=\"#3A3A3A\"/><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"3\" stroke-dasharray=\"8 6\" stroke-linejoin=\"round\" d=\"M164.0 164.0 L164.0 63.5\"/><text x=\"173.5\" y=\"56.8\" class=\"hand\" text-anchor=\"start\" style=\"fill:#B45309\">rata-rata 12</text><text x=\"572.5\" y=\"139.9\" class=\"hand\" text-anchor=\"middle\" style=\"fill:#3A3A3A\">bos</text><path d=\"M50 164.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"206\" class=\"hand sm\" text-anchor=\"middle\">gaji (juta)</text><text x=\"20\" y=\"18\" class=\"hand sm\"></text></svg>",
+     "ket": "Setiap bulatan satu orang. Tidak ada seorang pun di sekitar 12 juta."
+    }
+   ]
+  },
+  "masalah": {
+   "h2": "Tidak ada yang bergaji 12 juta",
+   "lead": "Angka 12 benar sebagai pembagian uang. Ia keliru saat dipakai untuk menggambarkan karyawan pada umumnya.",
+   "langkah": [
+    {
+     "judul": "Satu orang menarik semuanya",
+     "label": "Siapa penyebabnya?",
+     "isi": "<p>Coba ganti gaji bosnya saja, dan biarkan delapan karyawan tetap.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Gaji bos</th><th>Rata-rata sekantor</th><th>Gaji delapan karyawan</th></tr><tr><td>9 juta</td><td>6,9 juta</td><td>tetap</td></tr><tr class=\"pilih\"><td>55 juta</td><td><b>12,0 juta</b></td><td>tetap</td></tr><tr><td>100 juta</td><td>17,0 juta</td><td>tetap</td></tr><tr><td>200 juta</td><td>28,1 juta</td><td>tetap</td></tr></table></div>\n<p>Bosnya naik gaji, dan “rata-rata karyawan” ikut naik sampai dua kali lipat. Padahal tidak satu pun karyawan menerima tambahan.</p>",
+     "metode": {
+      "nama": "pencilan (outlier)",
+      "rumus": "\\[ \\Delta \\bar{x} = \\frac{100 - 55}{9} = 5 \\text{ juta} \\]",
+      "baca": "<p>Setiap tambahan pada satu nilai menggeser rata-rata sebesar tambahan itu dibagi n. Tidak ada batasnya.</p>"
+     }
+    },
+    {
+     "judul": "Kenapa rata-rata mau ditarik?",
+     "label": "Akar masalahnya",
+     "isi": "<p>Bayangkan mencari satu angka yang paling “dekat” dengan semua gaji. Rata-rata adalah jawabannya kalau jaraknya <b>dikuadratkan</b> dulu.</p>\n<p>Dari tebakan 7 juta, jarak ke gaji bos adalah 48, dan kuadratnya 2.304. Jarak ke karyawan bergaji 6 juta hanya 1, kuadratnya 1. Satu orang di ujung bersuara 2.304 kali lebih keras. Supaya hukumannya turun, angkanya harus mendekat ke bos.</p>",
+     "metode": {
+      "nama": "rata-rata meminimalkan jumlah kuadrat",
+      "rumus": "\\[ \\bar{x} = \\arg\\min_{t} \\sum (x_i - t)^2 \\]",
+      "baca": "<p>Pada t = 7 jumlah kuadratnya 2.319, pada t = 12 menjadi 2.094, dan itu yang terkecil.</p>"
+     }
+    }
+   ],
+   "perlu": "<p>Yang dibutuhkan adalah angka yang:</p>\n<ul><li><b>Tidak peduli seberapa jauh</b> nilai yang di ujung, cukup tahu bahwa ia ada di ujung.</li><li><b>Berdiri di tengah orangnya</b>, sehingga separuh ada di bawah dan separuh di atas.</li></ul>"
+  },
+  "pengembangan": {
+   "nama": "median",
+   "h2": "Urutkan, lalu ambil yang di tengah",
+   "lead": "Median adalah nilai yang membagi data menjadi dua bagian sama banyak. Untuk gaji sekantor, separuh orang bergaji di bawahnya dan separuh lagi di atasnya.",
+   "langkah": [
+    {
+     "judul": "Baris menurut gaji",
+     "label": "Siapa yang di tengah?",
+     "isi": "<p>Minta sembilan orang itu berbaris dari gaji terkecil. Orang kelima punya empat orang di kirinya dan empat di kanannya. Gajinya <b>7 juta</b>. Itulah gaji orang yang benar-benar di tengah, dan gajimu hanya sejuta di bawahnya.</p>",
+     "metode": {
+      "nama": "median",
+      "rumus": "\\[ \\text{posisi} = \\frac{n + 1}{2} = \\frac{10}{2} = 5 \\;\\Rightarrow\\; \\tilde{x} = x_{(5)} = 7 \\text{ juta} \\]",
+      "baca": "<p>x₍₅₎ berarti data ke-5 setelah diurutkan. Kalau banyak datanya genap, ambil rata-rata dua yang di tengah.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 120\" class=\"sk\" role=\"img\"><g class=\"ink thin\"><rect x=\"10.0\" y=\"16\" width=\"129.5\" height=\"88\" rx=\"12\"/></g><text x=\"74.8\" y=\"67.0\" class=\"hand\" text-anchor=\"middle\">5 · 5 · 6 · 6</text><path style=\"fill:none\" d=\"M145.5 60.0 h20 m-7 -6 l7 6 l-7 6\" stroke=\"#3A3A3A\" stroke-width=\"2\"/><g class=\"ink thin\"><rect x=\"173.5\" y=\"16\" width=\"129.5\" height=\"88\" rx=\"12\"/></g><text x=\"238.2\" y=\"67.0\" class=\"hand\" text-anchor=\"middle\">7</text><path style=\"fill:none\" d=\"M309.0 60.0 h20 m-7 -6 l7 6 l-7 6\" stroke=\"#3A3A3A\" stroke-width=\"2\"/><g class=\"ink thin\"><rect x=\"337.0\" y=\"16\" width=\"129.5\" height=\"88\" rx=\"12\"/></g><text x=\"401.8\" y=\"67.0\" class=\"hand\" text-anchor=\"middle\">7 · 8 · 9 · 55</text><path style=\"fill:none\" d=\"M472.5 60.0 h20 m-7 -6 l7 6 l-7 6\" stroke=\"#3A3A3A\" stroke-width=\"2\"/><g class=\"acc\"><rect x=\"500.5\" y=\"16\" width=\"129.5\" height=\"88\" rx=\"12\"/></g><text x=\"565.2\" y=\"54.5\" class=\"hand acc-t\" text-anchor=\"middle\">median</text><text x=\"565.2\" y=\"79.5\" class=\"hand acc-t\" text-anchor=\"middle\">7 juta</text></svg>",
+     "ket": "Empat orang di kiri, empat orang di kanan."
+    },
+    {
+     "judul": "Naikkan gaji bosnya lagi",
+     "label": "Apakah masih tertarik?",
+     "isi": "<p>Gaji bos 55, 100, atau 200 juta, ia tetap orang terakhir di barisan. Orang kelima tidak berpindah, jadi mediannya tetap 7 juta.</p>\n<p>Median juga jawaban untuk “angka yang paling dekat dengan semua”, asalkan jaraknya tidak dikuadratkan.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Tebakan</th><th>Jumlah selisih kuadrat</th><th>Jumlah selisih biasa</th></tr><tr><td>6 juta</td><td>2.418</td><td>58</td></tr><tr class=\"pilih\"><td><b>7 juta</b></td><td>2.319</td><td><b>57</b></td></tr><tr><td>8 juta</td><td>2.238</td><td>60</td></tr><tr><td>12 juta</td><td><b>2.094</b></td><td>86</td></tr></table></div>",
+     "metode": {
+      "nama": "median meminimalkan jumlah selisih mutlak",
+      "rumus": "\\[ \\tilde{x} = \\arg\\min_{t} \\sum \\lvert x_i - t \\rvert \\]",
+      "baca": "<p>Tanda |…| berarti jaraknya saja, tanpa plus minus. Hanya cara menghitung jaraknya yang diganti, dan jawabannya pindah dari 12 ke 7.</p>"
+     }
+    },
+    {
+     "judul": "Coba pada satu kota",
+     "label": "Masih berlaku di data besar?",
+     "isi": "<p>Di kota simulasi berisi 20.000 pekerja, 2% bergaji sangat tinggi. Rata-ratanya 8,3 juta, mediannya 5,0 juta, dan 81% pekerja ada di bawah rata-rata.</p>\n<p>Surveinya juga lebih tenang. Kalau 100 orang ditanya dan surveinya diulang 2.000 kali, rata-ratanya berayun dari 5,5 sampai 14,2 juta. Mediannya hanya dari 4,4 sampai 5,8.</p>",
+     "metode": {
+      "nama": "ketahanan (robustness)",
+      "rumus": "",
+      "baca": "<p>Median baru rusak kalau separuh datanya salah. Rata-rata bisa rusak oleh satu data saja, misalnya 6 juta yang salah ketik menjadi 600 juta.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 280\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><text x=\"50.0\" y=\"254\" text-anchor=\"middle\">0</text><text x=\"145.0\" y=\"254\" text-anchor=\"middle\">5</text><text x=\"240.0\" y=\"254\" text-anchor=\"middle\">10</text><text x=\"335.0\" y=\"254\" text-anchor=\"middle\">15</text><text x=\"430.0\" y=\"254\" text-anchor=\"middle\">20</text><text x=\"525.0\" y=\"254\" text-anchor=\"middle\">25</text><text x=\"620.0\" y=\"254\" text-anchor=\"end\">30</text></g><g style=\"filter:none;fill:#C3CEDB\"><rect x=\"50.8\" y=\"234.0\" width=\"8.0\" height=\"0.0\"/><rect x=\"60.3\" y=\"230.1\" width=\"8.0\" height=\"3.9\"/><rect x=\"69.8\" y=\"204.3\" width=\"8.0\" height=\"29.7\"/><rect x=\"79.3\" y=\"157.5\" width=\"8.0\" height=\"76.5\"/><rect x=\"88.8\" y=\"112.4\" width=\"8.0\" height=\"121.6\"/><rect x=\"98.3\" y=\"73.9\" width=\"8.0\" height=\"160.1\"/><rect x=\"107.8\" y=\"56.6\" width=\"8.0\" height=\"177.4\"/><rect x=\"117.3\" y=\"59.8\" width=\"8.0\" height=\"174.2\"/><rect x=\"126.8\" y=\"62.2\" width=\"8.0\" height=\"171.8\"/><rect x=\"136.3\" y=\"72.6\" width=\"8.0\" height=\"161.4\"/><rect x=\"145.8\" y=\"87.5\" width=\"8.0\" height=\"146.5\"/><rect x=\"155.3\" y=\"103.0\" width=\"8.0\" height=\"131.0\"/><rect x=\"164.8\" y=\"116.0\" width=\"8.0\" height=\"118.0\"/><rect x=\"174.3\" y=\"139.3\" width=\"8.0\" height=\"94.7\"/><rect x=\"183.8\" y=\"151.0\" width=\"8.0\" height=\"83.0\"/><rect x=\"193.3\" y=\"164.2\" width=\"8.0\" height=\"69.8\"/><rect x=\"202.8\" y=\"170.0\" width=\"8.0\" height=\"64.0\"/><rect x=\"212.3\" y=\"176.2\" width=\"8.0\" height=\"57.8\"/><rect x=\"221.8\" y=\"193.6\" width=\"8.0\" height=\"40.4\"/><rect x=\"231.3\" y=\"194.7\" width=\"8.0\" height=\"39.3\"/><rect x=\"240.8\" y=\"201.8\" width=\"8.0\" height=\"32.2\"/><rect x=\"250.3\" y=\"206.0\" width=\"8.0\" height=\"28.0\"/><rect x=\"259.8\" y=\"211.0\" width=\"8.0\" height=\"23.0\"/><rect x=\"269.3\" y=\"212.5\" width=\"8.0\" height=\"21.5\"/><rect x=\"278.8\" y=\"217.0\" width=\"8.0\" height=\"17.0\"/><rect x=\"288.3\" y=\"219.1\" width=\"8.0\" height=\"14.9\"/><rect x=\"297.8\" y=\"222.9\" width=\"8.0\" height=\"11.1\"/><rect x=\"307.3\" y=\"223.3\" width=\"8.0\" height=\"10.7\"/><rect x=\"316.8\" y=\"224.5\" width=\"8.0\" height=\"9.5\"/><rect x=\"326.3\" y=\"225.5\" width=\"8.0\" height=\"8.5\"/><rect x=\"335.8\" y=\"227.3\" width=\"8.0\" height=\"6.7\"/><rect x=\"345.3\" y=\"228.3\" width=\"8.0\" height=\"5.7\"/><rect x=\"354.8\" y=\"229.2\" width=\"8.0\" height=\"4.8\"/><rect x=\"364.3\" y=\"228.9\" width=\"8.0\" height=\"5.1\"/><rect x=\"373.8\" y=\"230.9\" width=\"8.0\" height=\"3.1\"/><rect x=\"383.3\" y=\"231.1\" width=\"8.0\" height=\"2.9\"/><rect x=\"392.8\" y=\"231.5\" width=\"8.0\" height=\"2.5\"/><rect x=\"402.3\" y=\"231.7\" width=\"8.0\" height=\"2.3\"/><rect x=\"411.8\" y=\"232.4\" width=\"8.0\" height=\"1.6\"/><rect x=\"421.3\" y=\"232.0\" width=\"8.0\" height=\"2.0\"/><rect x=\"430.8\" y=\"233.3\" width=\"8.0\" height=\"0.7\"/><rect x=\"440.3\" y=\"233.5\" width=\"8.0\" height=\"0.5\"/><rect x=\"449.8\" y=\"232.9\" width=\"8.0\" height=\"1.1\"/><rect x=\"459.3\" y=\"233.3\" width=\"8.0\" height=\"0.7\"/><rect x=\"468.8\" y=\"233.6\" width=\"8.0\" height=\"0.4\"/><rect x=\"478.3\" y=\"232.9\" width=\"8.0\" height=\"1.1\"/><rect x=\"487.8\" y=\"233.3\" width=\"8.0\" height=\"0.7\"/><rect x=\"497.3\" y=\"233.2\" width=\"8.0\" height=\"0.8\"/><rect x=\"506.8\" y=\"233.8\" width=\"8.0\" height=\"0.2\"/><rect x=\"516.3\" y=\"233.5\" width=\"8.0\" height=\"0.5\"/><rect x=\"525.8\" y=\"233.8\" width=\"8.0\" height=\"0.2\"/><rect x=\"535.3\" y=\"233.5\" width=\"8.0\" height=\"0.5\"/><rect x=\"544.8\" y=\"233.7\" width=\"8.0\" height=\"0.3\"/><rect x=\"554.3\" y=\"233.9\" width=\"8.0\" height=\"0.1\"/><rect x=\"563.8\" y=\"233.8\" width=\"8.0\" height=\"0.2\"/><rect x=\"573.3\" y=\"233.8\" width=\"8.0\" height=\"0.2\"/><rect x=\"582.8\" y=\"233.7\" width=\"8.0\" height=\"0.3\"/><rect x=\"592.3\" y=\"233.7\" width=\"8.0\" height=\"0.3\"/><rect x=\"601.8\" y=\"233.6\" width=\"8.0\" height=\"0.4\"/><rect x=\"611.3\" y=\"233.8\" width=\"8.0\" height=\"0.2\"/></g><path style=\"fill:none\" stroke=\"#2563EB\" stroke-width=\"3\" stroke-linejoin=\"round\" d=\"M145.9 234.0 L145.9 53.1\"/><path style=\"fill:none\" stroke=\"#F59E0B\" stroke-width=\"3\" stroke-dasharray=\"8 6\" stroke-linejoin=\"round\" d=\"M208.4 234.0 L208.4 92.1\"/><text x=\"152.6\" y=\"49.5\" class=\"hand\" text-anchor=\"start\" style=\"fill:#2563EB\">median 5,0</text><text x=\"217.2\" y=\"99.2\" class=\"hand\" text-anchor=\"start\" style=\"fill:#B45309\">rata-rata 8,3</text><path d=\"M50 234.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"276\" class=\"hand sm\" text-anchor=\"middle\">gaji (juta, dipotong di 30)</text><text x=\"20\" y=\"18\" class=\"hand sm\"></text></svg>",
+     "ket": "Ekor panjang di kanan menarik rata-rata, tetapi tidak median."
+    }
+   ],
+   "banding": {
+    "judul": "Kapan memakai yang mana?",
+    "kepala": [
+     "",
+     "Rata-rata",
+     "Median"
+    ],
+    "baris": [
+     [
+      "Pertanyaan yang dijawab",
+      "Kalau dibagi rata, dapat berapa?",
+      "Orang yang di tengah dapat berapa?"
+     ],
+     [
+      "Cara mengukur jarak",
+      "Dikuadratkan",
+      "Jarak biasa"
+     ],
+     [
+      "Di kantormu",
+      "12 juta",
+      "7 juta"
+     ],
+     [
+      "Cocok untuk",
+      "Menghitung total: anggaran gaji, kebutuhan beras",
+      "Menggambarkan yang umum: gaji, harga rumah, lama menunggu"
+     ],
+     [
+      "Kelemahannya",
+      "Ditarik nilai ekstrem",
+      "Tidak bisa dipakai menghitung total"
+     ]
+    ]
+   },
+   "asumsi": [
+    [
+     "Median tidak menceritakan semuanya.",
+     "Dua kantor bisa bermedian sama walau yang satu jauh lebih timpang. Lihat juga sebarannya."
+    ],
+    [
+     "Kalau datanya seimbang, keduanya mirip.",
+     "Untuk tinggi badan, rata-rata dan median hampir sama."
+    ],
+    [
+     "Nilai ekstrem belum tentu salah.",
+     "Gaji bos itu nyata. Median mengabaikan besarnya, jadi jangan dipakai untuk menyembunyikan ketimpangan."
+    ],
+    [
+     "Siapa yang dihitung tetap penting.",
+     "Kalau magang tidak dimasukkan, mediannya ikut naik."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Naikkan gaji bosnya",
+   "lead": "Setiap titik adalah satu orang. Geser gaji bos, gajimu, dan banyak karyawan barunya, lalu perhatikan kedua garis.",
+   "coba": [
+    [
+     "Naikkan gaji bos dari 55 menjadi 300 juta.",
+     "Garis mana yang bergerak?",
+     "<p>Rata-rata melompat dari 12,0 ke 39,2 juta. Median tetap 7,0 juta.</p>\n<p><b>Artinya:</b> kabar “rata-rata gaji naik” bisa benar walau gajimu tidak bergerak.</p>"
+    ],
+    [
+     "Turunkan gaji bos menjadi 9 juta.",
+     "Seberapa jauh jarak kedua garisnya?",
+     "<p>Hampir menempel: rata-rata 6,9 dan median 7,0.</p>\n<p><b>Artinya:</b> kalau tidak ada yang ekstrem, keduanya memberi cerita yang sama.</p>"
+    ],
+    [
+     "Kembalikan bos ke 55, lalu tambah 12 karyawan bergaji 5 juta.",
+     "Apa yang terjadi pada median?",
+     "<p>Median turun ke 5,0 karena sekarang orang yang di tengah memang bergaji 5 juta. Rata-ratanya 8,0.</p>\n<p><b>Artinya:</b> median mengikuti kebanyakan orang.</p>"
+    ],
+    [
+     "Kembalikan, lalu naikkan gajimu menjadi 20 juta.",
+     "Apakah mediannya ikut naik?",
+     "<p>Tidak, tetap 7,0. Kamu hanya pindah ke sisi kanan.</p>\n<p><b>Artinya:</b> median tidak melihat seberapa jauh kamu di atas, hanya di sisi mana kamu berdiri.</p>"
+    ]
+   ],
+   "refleksi": "<p>Kembali ke info di grup kantor. Kalau tertulis “median gaji 7 juta”, kamu tahu posisimu: sedikit di bawah tengah. Jadi saat ada yang menyebut rata-rata gaji, pertanyaan yang berguna adalah: mediannya berapa?</p>",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"330\" aria-label=\"Gaji satu kantor dengan rata-rata dan mediannya\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl col\"><label>Gaji bos <output id=\"bO\"></output><input type=\"range\" id=\"b\" min=\"9\" max=\"300\" value=\"55\" step=\"1\"></label><label>Gajimu <output id=\"gO\"></output><input type=\"range\" id=\"g\" min=\"3\" max=\"20\" value=\"6\" step=\"1\"></label><label>Karyawan baru bergaji 5 juta <output id=\"nO\"></output><input type=\"range\" id=\"n\" min=\"0\" max=\"12\" value=\"0\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Rata-rata membagi uangnya",
+     "Jawabannya benar untuk total, belum tentu untuk orang biasa."
+    ],
+    [
+     "Median membagi orangnya",
+     "Separuh di bawah, separuh di atas."
+    ],
+    [
+     "Kuadrat membuat yang ekstrem bersuara keras",
+     "Itulah sebabnya rata-rata tertarik."
+    ],
+    [
+     "Jarak keduanya adalah petunjuk",
+     "Rata-rata jauh di atas median berarti ada ekor panjang di kanan."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🏠 Harga rumah",
+     "Satu rumah mewah tidak mengubah harga yang umum."
+    ],
+    [
+     "⏱️ Lama menunggu",
+     "Beberapa antrean macet tidak menutupi pengalaman kebanyakan orang."
+    ],
+    [
+     "📱 Kecepatan aplikasi",
+     "Tim teknis memantau median, bukan hanya rata-rata."
+    ],
+    [
+     "🏥 Biaya rumah sakit",
+     "Sedikit pasien berat membuat rata-ratanya mahal."
+    ],
+    [
+     "🎬 Penonton video",
+     "Satu video viral menaikkan rata-rata satu akun."
+    ],
+    [
+     "🧒 Umur penduduk",
+     "Median umur dipakai membandingkan negara."
+    ]
+   ],
+   "lakukan_judul": "Saat membaca “rata-rata”",
+   "lakukan": [
+    "Tanyakan mediannya, terutama untuk uang.",
+    "Tanyakan berapa orang yang ada di bawah angka itu.",
+    "Pakai rata-rata kalau kamu perlu menghitung total.",
+    "Kalau median dan rata-rata berjauhan, cari siapa yang ada di ujung."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Hitung <span class=\"hl\">gaji yang di tengah</span> dengan Python",
+  "sub": "Kita hitung rata-rata, menariknya dengan gaji bos, lalu menggantinya dengan median.",
+  "rencana": "Data kecilnya bisa diperiksa dengan kalkulator, data kotanya untuk melihat perilakunya di skala besar.",
+  "sederhana": "Survei upah sungguhan juga memperhitungkan jam kerja, jenis pekerjaan, dan cara memilih orangnya.",
+  "alat": [
+   [
+    "numpy",
+    "data simulasi dan semua hitungannya"
+   ],
+   [
+    "matplotlib",
+    "grafik hasilnya"
+   ]
+  ],
+  "data": "Sembilan gaji contoh, lalu 20.000 pekerja simulasi dengan 2% bergaji sangat tinggi.",
+  "data_singkat": "9 gaji contoh dan 20.000 pekerja simulasi",
+  "ringkas": "Hitung rata-rata, lihat ia ditarik, ganti dengan median, lalu bandingkan di satu kota.",
+  "alur": [
+   "daftar gaji",
+   "rata-rata",
+   "tertarik bos",
+   "median"
+  ],
+  "asumsi": [
+   [
+    "Gaji dalam juta rupiah per bulan.",
+    "Belum termasuk tunjangan."
+   ],
+   [
+    "Gaji kota tersebar miring ke kanan.",
+    "Banyak yang kecil, sedikit yang sangat besar."
+   ],
+   [
+    "2% pekerja bergaji 8 sampai 40 kali lipat.",
+    "Dibuat supaya ekornya jelas."
+   ],
+   [
+    "Jawaban surveinya jujur.",
+    "Kenyataannya orang sering enggan menyebut gaji."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Sembilan gaji ditulis langsung, yang terakhir gaji bos.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Delapan angka berdekatan, satu jauh sendiri.</p>",
+    "keluaran": "gaji (juta): 5 5 6 6 7 7 8 9 55"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Dijumlahkan lalu dibagi banyaknya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 108 dibagi 9 adalah 12. Delapan dari sembilan orang ada di bawahnya.</p>",
+    "keluaran": "rata-rata = 108 / 9 = 12.0 juta\nkaryawan bergaji di bawah rata-rata: 8 dari 9"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Gaji bos diganti-ganti, yang lain tetap.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-rata naik dari 6,9 sampai 28,1 juta. Nilai tengahnya diam di 7.</p>",
+    "keluaran": "gaji bos | rata-rata | nilai tengah\n    9 jt |    6.9 jt |    7.0 jt\n   20 jt |    8.1 jt |    7.0 jt\n   55 jt |   12.0 jt |    7.0 jt\n  100 jt |   17.0 jt |    7.0 jt\n  200 jt |   28.1 jt |    7.0 jt"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Fungsi <code>median</code> mengurutkan lalu mengambil yang di tengah. Setelah itu dua cara mengukur jarak dibandingkan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Selisih kuadrat paling kecil di 12, selisih biasa paling kecil di 7.</p>",
+    "keluaran": "median = urutan ke-5 dari 9 = 7 juta\ntebakan | jumlah selisih kuadrat | jumlah selisih biasa\n   6 jt |                   2418 |                   58\n   7 jt |                   2319 |                   57\n   8 jt |                   2238 |                   60\n  12 jt |                   2094 |                   86\n  15 jt |                   2175 |                  107"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Survei 100 orang diulang 2.000 kali untuk melihat ayunannya.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Rata-rata berayun 5,5 sampai 14,2 juta. Median hanya 4,4 sampai 5,8.</p>",
+    "keluaran": "sekota: rata-rata 8.3 juta, median 5.0 juta, di bawah rata-rata 81%\nsurvei 100 orang, diulang 2.000 kali: rata-rata berayun 5.5 sampai 14.2, median 4.4 sampai 5.8"
+   }
+  ],
+  "hasil": "<p>Mendatar gaji, tegak banyak pekerja.</p>\n<ul><li><b>Garis biru</b> adalah median, tepat membagi orangnya menjadi dua.</li><li><b>Garis kuning</b> adalah rata-rata, tertarik ke kanan oleh ekor yang tidak terlihat di gambar.</li><li><b>Gajinya dipotong di 30 juta</b> supaya bentuknya terbaca. Yang terbesar jauh di luar gambar.</li></ul>",
+  "file": "statville_101_gaji.py",
+  "keluaran_penuh": "gaji (juta): 5 5 6 6 7 7 8 9 55\n\nrata-rata = 108 / 9 = 12.0 juta\nkaryawan bergaji di bawah rata-rata: 8 dari 9\n\ngaji bos | rata-rata | nilai tengah\n    9 jt |    6.9 jt |    7.0 jt\n   20 jt |    8.1 jt |    7.0 jt\n   55 jt |   12.0 jt |    7.0 jt\n  100 jt |   17.0 jt |    7.0 jt\n  200 jt |   28.1 jt |    7.0 jt\n\nmedian = urutan ke-5 dari 9 = 7 juta\ntebakan | jumlah selisih kuadrat | jumlah selisih biasa\n   6 jt |                   2418 |                   58\n   7 jt |                   2319 |                   57\n   8 jt |                   2238 |                   60\n  12 jt |                   2094 |                   86\n  15 jt |                   2175 |                  107\n\nsekota: rata-rata 8.3 juta, median 5.0 juta, di bawah rata-rata 81%\nsurvei 100 orang, diulang 2.000 kali: rata-rata berayun 5.5 sampai 14.2, median 4.4 sampai 5.8",
+  "waktu": "1,1",
+  "grafik": "grafik/grafik_101.png"
+ }
+}

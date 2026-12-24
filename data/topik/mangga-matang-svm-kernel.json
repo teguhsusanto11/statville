@@ -1,0 +1,406 @@
+{
+ "template": "metode",
+ "no": 114,
+ "judul": "Mangga mentah dan kematangan sama-sama tidak enak. Bagaimana memilih yang pas?",
+ "bidang": "Pertanian",
+ "konsep": "SVM linear → SVM kernel",
+ "title": "Mangga mentah dan kematangan sama-sama tidak enak. Bagaimana memilih yang pas?",
+ "desc": "Mangga yang pas ada di tengah, dan satu garis lurus tidak bisa memagarinya. Dijelaskan dari SVM linear sampai kernel.",
+ "sumber": "Boser, Guyon & Vapnik, A Training Algorithm for Optimal Margin Classifiers (COLT 1992). Cortes & Vapnik, Support-Vector Networks (Machine Learning, 1995). Mangga di halaman ini simulasi.",
+ "kerja": {
+  "hook": {
+   "h1": "Terlalu keras asam. Terlalu lembek <span class=\"hl\">busuk</span>.",
+   "cerita": "<p>Di kios buah kamu memencet mangga satu per satu. Yang keras masih asam. Yang lembek sudah lewat. Yang kamu cari ada di antaranya.</p>\n<p>Untukmu mudah. Sekarang bayangkan mesin sortir di gudang yang harus memilih ribuan mangga. Ia diajari satu aturan: “lebih lembek berarti lebih matang”. Hasilnya, mangga yang pas tidak pernah lolos satu pun.</p>\n<p>Bagaimana mengajari mesin tentang “di tengah-tengah”?</p>",
+   "hero_svg": "<g class=\"ink\"><path d=\"M80 150 q70 -38 96 36 q14 78 -52 90 q-80 0 -80 -68 q0 -42 36 -58 M90 146 q0 -28 22 -38\"/></g><text x=\"102\" y=\"326\" class=\"hand\" text-anchor=\"middle\">asam</text><g class=\"acc\"><path d=\"M260 150 q70 -38 96 36 q14 78 -52 90 q-80 0 -80 -68 q0 -42 36 -58 M270 146 q0 -28 22 -38\"/></g><text x=\"282\" y=\"326\" class=\"hand acc-t\" text-anchor=\"middle\">pas</text><g class=\"ink\"><path d=\"M440 150 q70 -38 96 36 q14 78 -52 90 q-80 0 -80 -68 q0 -42 36 -58 M450 146 q0 -28 22 -38\"/></g><text x=\"462\" y=\"326\" class=\"hand\" text-anchor=\"middle\">busuk</text><path style=\"fill:none\" d=\"M60 80 H510 m-12 -8 l12 8 l-12 8\" stroke=\"#3A3A3A\" stroke-width=\"2.4\"/><text x=\"60\" y=\"62\" class=\"hand\">keras</text><text x=\"510\" y=\"62\" class=\"hand\" text-anchor=\"end\">lembek</text>",
+   "hero_alt": "Sketsa: tiga mangga dari keras sampai lembek, hanya yang di tengah yang pas",
+   "stats": [
+    [
+     "0%",
+     "mangga pas yang dikenali mesin dengan satu garis lurus.",
+     "Simulasi StatVille"
+    ],
+    [
+     "87%",
+     "mangga pas yang dikenali setelah memakai kernel.",
+     "Simulasi StatVille"
+    ],
+    [
+     "1992",
+     "tahun trik kernel dipakai untuk SVM pertama kali.",
+     "Boser, Guyon & Vapnik"
+    ]
+   ]
+  },
+  "konteks": {
+   "h2": "Yang pas dikepung yang tidak pas",
+   "lead": "Garis lurus hanya mengenal dua sisi. Mangga yang pas punya tetangga yang salah di semua arah.",
+   "isi": "<h3>Memagari kambing di tengah lapangan</h3>\n<p>Kambingmu berdiri di tengah lapangan, dikelilingi domba tetangga. Kamu punya satu papan lurus yang sangat panjang. Diletakkan di mana pun, selalu ada domba yang satu sisi dengan kambingmu.</p>\n<p>Yang diperlukan adalah pagar melingkar. Atau cara yang lebih cerdik: angkat tanah tempat kambing berdiri menjadi bukit, lalu potong bukit itu dengan satu papan mendatar.</p>",
+   "pertanyaan": [
+    [
+     "Bagaimana mesin menarik batas?",
+     "d2"
+    ],
+    [
+     "Kenapa satu garis pasti gagal?",
+     "m1"
+    ],
+    [
+     "Bagaimana mengangkat yang di tengah?",
+     "p1"
+    ],
+    [
+     "Seberapa ketat pagarnya?",
+     "p4"
+    ]
+   ],
+   "peta": {
+    "judul": "Peta pemecahan masalahnya",
+    "lead": "Setiap langkah untuk menyelesaikan masalahnya adalah satu tahap dari metodenya.",
+    "baris": [
+     [
+      "Dasar",
+      "Menarik garis selebar mungkin di antara dua kelompok",
+      "SVM linear: margin terbesar",
+      ""
+     ],
+     [
+      "Masalah",
+      "Yang pas ada di tengah, dikelilingi yang tidak pas",
+      "Data tidak terpisah secara linear",
+      "mas"
+     ],
+     [
+      "Pengembangan",
+      "Mengukur kemiripan dengan mangga contoh, bukan sekadar keras atau lembek",
+      "SVM dengan kernel RBF",
+      "kem"
+     ]
+    ]
+   }
+  },
+  "dasar": {
+   "nama": "SVM linear",
+   "h2": "Garis dengan jalan selebar mungkin",
+   "lead": "Support vector machine (SVM) memisahkan dua kelompok dengan sebuah garis. Dari semua garis yang mungkin, ia memilih yang jaraknya paling jauh dari titik terdekat di kedua sisi.",
+   "langkah": [
+    {
+     "judul": "Ukur 300 mangga",
+     "label": "Apa yang diukur?",
+     "isi": "<p>Setiap mangga punya dua angka, masing-masing dari 0 sampai 10: kekerasan daging dan warna kulit. Setelah dibelah, 89 ternyata pas dan 211 tidak.</p>\n<p>Yang pas punya kekerasan 2,5 sampai 7,7. Jadi bukan yang paling besar dan bukan yang paling kecil.</p>",
+     "metode": {
+      "nama": "dua kelas",
+      "rumus": "\\[ y_i = +1 \\text{ (pas)}, \\quad y_i = -1 \\text{ (tidak pas)} \\]",
+      "baca": "<p>x adalah pasangan (kekerasan, warna).</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 520 412\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 366.0 H500\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"371.0\" text-anchor=\"end\">0</text><path d=\"M50 301.2 H500\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"306.2\" text-anchor=\"end\">2</text><path d=\"M50 236.4 H500\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"241.4\" text-anchor=\"end\">4</text><path d=\"M50 171.6 H500\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"176.6\" text-anchor=\"end\">6</text><path d=\"M50 106.8 H500\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"111.8\" text-anchor=\"end\">8</text><path d=\"M50 42.0 H500\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"47.0\" text-anchor=\"end\">10</text><text x=\"50.0\" y=\"386\" text-anchor=\"middle\">0</text><text x=\"140.0\" y=\"386\" text-anchor=\"middle\">2</text><text x=\"230.0\" y=\"386\" text-anchor=\"middle\">4</text><text x=\"320.0\" y=\"386\" text-anchor=\"middle\">6</text><text x=\"410.0\" y=\"386\" text-anchor=\"middle\">8</text><text x=\"500.0\" y=\"386\" text-anchor=\"end\">10</text></g><g style=\"filter:none;fill:#F59E0B\"><circle cx=\"377.5\" cy=\"52.7\" r=\"4\"/><circle cx=\"114.0\" cy=\"202.7\" r=\"4\"/><circle cx=\"366.9\" cy=\"315.2\" r=\"4\"/><circle cx=\"323.7\" cy=\"312.4\" r=\"4\"/><circle cx=\"451.7\" cy=\"297.0\" r=\"4\"/><circle cx=\"99.2\" cy=\"219.6\" r=\"4\"/><circle cx=\"122.0\" cy=\"295.9\" r=\"4\"/><circle cx=\"54.5\" cy=\"90.4\" r=\"4\"/><circle cx=\"125.0\" cy=\"80.4\" r=\"4\"/><circle cx=\"498.5\" cy=\"253.8\" r=\"4\"/><circle cx=\"422.3\" cy=\"138.7\" r=\"4\"/><circle cx=\"86.8\" cy=\"43.0\" r=\"4\"/><circle cx=\"475.4\" cy=\"153.2\" r=\"4\"/><circle cx=\"429.6\" cy=\"148.3\" r=\"4\"/><circle cx=\"111.9\" cy=\"130.7\" r=\"4\"/><circle cx=\"149.1\" cy=\"58.8\" r=\"4\"/><circle cx=\"175.4\" cy=\"274.3\" r=\"4\"/><circle cx=\"54.6\" cy=\"240.6\" r=\"4\"/><circle cx=\"87.7\" cy=\"146.8\" r=\"4\"/><circle cx=\"408.7\" cy=\"76.3\" r=\"4\"/><circle cx=\"497.3\" cy=\"305.4\" r=\"4\"/><circle cx=\"100.3\" cy=\"291.4\" r=\"4\"/><circle cx=\"375.3\" cy=\"294.5\" r=\"4\"/><circle cx=\"95.9\" cy=\"194.6\" r=\"4\"/><circle cx=\"265.7\" cy=\"55.9\" r=\"4\"/><circle cx=\"61.0\" cy=\"271.6\" r=\"4\"/><circle cx=\"399.2\" cy=\"113.5\" r=\"4\"/><circle cx=\"490.0\" cy=\"347.9\" r=\"4\"/><circle cx=\"60.2\" cy=\"62.9\" r=\"4\"/><circle cx=\"51.7\" cy=\"43.1\" r=\"4\"/><circle cx=\"417.7\" cy=\"67.8\" r=\"4\"/><circle cx=\"65.1\" cy=\"115.8\" r=\"4\"/><circle cx=\"99.1\" cy=\"147.6\" r=\"4\"/><circle cx=\"225.0\" cy=\"311.6\" r=\"4\"/><circle cx=\"369.1\" cy=\"243.4\" r=\"4\"/><circle cx=\"150.3\" cy=\"365.4\" r=\"4\"/><circle cx=\"72.3\" cy=\"295.1\" r=\"4\"/><circle cx=\"470.2\" cy=\"331.9\" r=\"4\"/><circle cx=\"115.7\" cy=\"61.8\" r=\"4\"/><circle cx=\"267.8\" cy=\"300.8\" r=\"4\"/><circle cx=\"424.4\" cy=\"116.5\" r=\"4\"/><circle cx=\"64.4\" cy=\"101.8\" r=\"4\"/><circle cx=\"109.9\" cy=\"226.2\" r=\"4\"/><circle cx=\"423.0\" cy=\"139.0\" r=\"4\"/><circle cx=\"90.9\" cy=\"169.4\" r=\"4\"/><circle cx=\"273.0\" cy=\"65.8\" r=\"4\"/><circle cx=\"111.3\" cy=\"298.1\" r=\"4\"/><circle cx=\"350.8\" cy=\"353.9\" r=\"4\"/><circle cx=\"381.9\" cy=\"132.7\" r=\"4\"/><circle cx=\"444.4\" cy=\"178.4\" r=\"4\"/><circle cx=\"115.1\" cy=\"106.6\" r=\"4\"/><circle cx=\"290.0\" cy=\"49.9\" r=\"4\"/><circle cx=\"458.3\" cy=\"287.1\" r=\"4\"/><circle cx=\"372.0\" cy=\"271.8\" r=\"4\"/><circle cx=\"261.2\" cy=\"298.0\" r=\"4\"/><circle cx=\"109.7\" cy=\"148.6\" r=\"4\"/><circle cx=\"462.8\" cy=\"211.5\" r=\"4\"/><circle cx=\"475.2\" cy=\"365.9\" r=\"4\"/><circle cx=\"461.0\" cy=\"234.6\" r=\"4\"/><circle cx=\"292.3\" cy=\"304.3\" r=\"4\"/><circle cx=\"485.9\" cy=\"131.3\" r=\"4\"/><circle cx=\"141.3\" cy=\"272.9\" r=\"4\"/><circle cx=\"133.5\" cy=\"258.5\" r=\"4\"/><circle cx=\"90.0\" cy=\"265.7\" r=\"4\"/><circle cx=\"114.1\" cy=\"55.2\" r=\"4\"/><circle cx=\"418.8\" cy=\"139.3\" r=\"4\"/><circle cx=\"130.6\" cy=\"264.3\" r=\"4\"/><circle cx=\"371.7\" cy=\"77.4\" r=\"4\"/><circle cx=\"484.0\" cy=\"140.5\" r=\"4\"/><circle cx=\"473.3\" cy=\"328.5\" r=\"4\"/><circle cx=\"84.5\" cy=\"290.5\" r=\"4\"/><circle cx=\"55.9\" cy=\"54.1\" r=\"4\"/><circle cx=\"448.6\" cy=\"347.9\" r=\"4\"/><circle cx=\"120.9\" cy=\"222.9\" r=\"4\"/><circle cx=\"495.3\" cy=\"93.2\" r=\"4\"/><circle cx=\"120.4\" cy=\"66.3\" r=\"4\"/><circle cx=\"99.9\" cy=\"59.2\" r=\"4\"/><circle cx=\"436.5\" cy=\"337.3\" r=\"4\"/><circle cx=\"272.4\" cy=\"65.9\" r=\"4\"/><circle cx=\"166.5\" cy=\"303.9\" r=\"4\"/><circle cx=\"107.9\" cy=\"178.1\" r=\"4\"/><circle cx=\"125.9\" cy=\"216.9\" r=\"4\"/><circle cx=\"479.2\" cy=\"50.8\" r=\"4\"/><circle cx=\"419.7\" cy=\"225.7\" r=\"4\"/><circle cx=\"84.4\" cy=\"71.0\" r=\"4\"/><circle cx=\"65.4\" cy=\"250.8\" r=\"4\"/><circle cx=\"475.5\" cy=\"298.6\" r=\"4\"/><circle cx=\"118.2\" cy=\"96.1\" r=\"4\"/><circle cx=\"91.2\" cy=\"100.8\" r=\"4\"/><circle cx=\"478.1\" cy=\"127.9\" r=\"4\"/><circle cx=\"198.2\" cy=\"326.1\" r=\"4\"/><circle cx=\"498.8\" cy=\"260.8\" r=\"4\"/><circle cx=\"447.3\" cy=\"356.1\" r=\"4\"/><circle cx=\"146.9\" cy=\"344.9\" r=\"4\"/><circle cx=\"213.6\" cy=\"340.3\" r=\"4\"/><circle cx=\"273.2\" cy=\"351.7\" r=\"4\"/><circle cx=\"299.7\" cy=\"354.8\" r=\"4\"/><circle cx=\"324.6\" cy=\"66.4\" r=\"4\"/><circle cx=\"407.3\" cy=\"219.1\" r=\"4\"/><circle cx=\"412.1\" cy=\"350.4\" r=\"4\"/><circle cx=\"409.0\" cy=\"288.5\" r=\"4\"/><circle cx=\"432.5\" cy=\"211.5\" r=\"4\"/><circle cx=\"51.8\" cy=\"54.3\" r=\"4\"/><circle cx=\"148.4\" cy=\"297.2\" r=\"4\"/><circle cx=\"165.7\" cy=\"320.5\" r=\"4\"/><circle cx=\"407.6\" cy=\"69.9\" r=\"4\"/><circle cx=\"455.0\" cy=\"167.9\" r=\"4\"/><circle cx=\"134.2\" cy=\"340.9\" r=\"4\"/><circle cx=\"266.6\" cy=\"64.9\" r=\"4\"/><circle cx=\"267.1\" cy=\"295.4\" r=\"4\"/><circle cx=\"352.9\" cy=\"63.3\" r=\"4\"/><circle cx=\"417.0\" cy=\"91.0\" r=\"4\"/><circle cx=\"146.7\" cy=\"67.8\" r=\"4\"/><circle cx=\"412.1\" cy=\"250.8\" r=\"4\"/><circle cx=\"66.4\" cy=\"177.5\" r=\"4\"/><circle cx=\"89.1\" cy=\"157.9\" r=\"4\"/><circle cx=\"485.1\" cy=\"74.2\" r=\"4\"/><circle cx=\"146.3\" cy=\"166.3\" r=\"4\"/><circle cx=\"409.2\" cy=\"186.3\" r=\"4\"/><circle cx=\"374.6\" cy=\"307.6\" r=\"4\"/><circle cx=\"181.5\" cy=\"263.8\" r=\"4\"/><circle cx=\"76.4\" cy=\"292.7\" r=\"4\"/><circle cx=\"137.9\" cy=\"228.2\" r=\"4\"/><circle cx=\"440.7\" cy=\"273.7\" r=\"4\"/><circle cx=\"362.1\" cy=\"320.8\" r=\"4\"/><circle cx=\"484.1\" cy=\"354.4\" r=\"4\"/><circle cx=\"138.3\" cy=\"224.2\" r=\"4\"/><circle cx=\"406.1\" cy=\"146.5\" r=\"4\"/><circle cx=\"114.0\" cy=\"122.6\" r=\"4\"/><circle cx=\"137.4\" cy=\"250.8\" r=\"4\"/><circle cx=\"471.9\" cy=\"277.2\" r=\"4\"/><circle cx=\"307.5\" cy=\"45.4\" r=\"4\"/><circle cx=\"318.8\" cy=\"349.0\" r=\"4\"/><circle cx=\"51.5\" cy=\"49.2\" r=\"4\"/><circle cx=\"400.0\" cy=\"79.0\" r=\"4\"/><circle cx=\"175.2\" cy=\"264.1\" r=\"4\"/><circle cx=\"79.1\" cy=\"323.2\" r=\"4\"/><circle cx=\"156.4\" cy=\"181.1\" r=\"4\"/><circle cx=\"486.7\" cy=\"278.5\" r=\"4\"/><circle cx=\"336.9\" cy=\"86.4\" r=\"4\"/><circle cx=\"431.5\" cy=\"203.5\" r=\"4\"/><circle cx=\"431.3\" cy=\"171.5\" r=\"4\"/><circle cx=\"424.7\" cy=\"204.1\" r=\"4\"/><circle cx=\"452.3\" cy=\"236.4\" r=\"4\"/><circle cx=\"73.8\" cy=\"94.5\" r=\"4\"/><circle cx=\"194.3\" cy=\"294.0\" r=\"4\"/><circle cx=\"124.4\" cy=\"277.2\" r=\"4\"/><circle cx=\"270.9\" cy=\"92.6\" r=\"4\"/><circle cx=\"105.3\" cy=\"328.7\" r=\"4\"/><circle cx=\"84.6\" cy=\"332.5\" r=\"4\"/><circle cx=\"469.8\" cy=\"200.1\" r=\"4\"/><circle cx=\"330.2\" cy=\"344.4\" r=\"4\"/><circle cx=\"431.8\" cy=\"180.5\" r=\"4\"/><circle cx=\"258.7\" cy=\"319.8\" r=\"4\"/><circle cx=\"141.6\" cy=\"197.7\" r=\"4\"/><circle cx=\"85.5\" cy=\"97.9\" r=\"4\"/><circle cx=\"211.9\" cy=\"281.5\" r=\"4\"/><circle cx=\"457.6\" cy=\"361.9\" r=\"4\"/><circle cx=\"396.8\" cy=\"286.0\" r=\"4\"/><circle cx=\"434.3\" cy=\"287.3\" r=\"4\"/><circle cx=\"182.1\" cy=\"97.9\" r=\"4\"/><circle cx=\"120.0\" cy=\"365.0\" r=\"4\"/><circle cx=\"496.7\" cy=\"318.5\" r=\"4\"/><circle cx=\"286.1\" cy=\"352.5\" r=\"4\"/><circle cx=\"453.7\" cy=\"330.3\" r=\"4\"/><circle cx=\"322.5\" cy=\"348.5\" r=\"4\"/><circle cx=\"292.3\" cy=\"65.4\" r=\"4\"/><circle cx=\"87.5\" cy=\"240.0\" r=\"4\"/><circle cx=\"102.1\" cy=\"64.9\" r=\"4\"/><circle cx=\"339.3\" cy=\"292.6\" r=\"4\"/><circle cx=\"98.7\" cy=\"70.5\" r=\"4\"/><circle cx=\"449.5\" cy=\"77.0\" r=\"4\"/><circle cx=\"107.2\" cy=\"72.3\" r=\"4\"/><circle cx=\"475.6\" cy=\"89.2\" r=\"4\"/><circle cx=\"85.5\" cy=\"132.0\" r=\"4\"/><circle cx=\"422.8\" cy=\"187.0\" r=\"4\"/><circle cx=\"216.3\" cy=\"299.8\" r=\"4\"/><circle cx=\"121.8\" cy=\"238.3\" r=\"4\"/><circle cx=\"396.6\" cy=\"282.4\" r=\"4\"/><circle cx=\"298.6\" cy=\"85.5\" r=\"4\"/><circle cx=\"410.7\" cy=\"262.9\" r=\"4\"/><circle cx=\"278.1\" cy=\"98.3\" r=\"4\"/><circle cx=\"132.6\" cy=\"90.8\" r=\"4\"/><circle cx=\"455.2\" cy=\"163.1\" r=\"4\"/><circle cx=\"443.7\" cy=\"100.9\" r=\"4\"/><circle cx=\"136.4\" cy=\"254.9\" r=\"4\"/><circle cx=\"481.0\" cy=\"360.7\" r=\"4\"/><circle cx=\"388.3\" cy=\"140.7\" r=\"4\"/><circle cx=\"423.6\" cy=\"364.7\" r=\"4\"/><circle cx=\"191.2\" cy=\"102.1\" r=\"4\"/><circle cx=\"280.5\" cy=\"276.9\" r=\"4\"/><circle cx=\"477.5\" cy=\"233.8\" r=\"4\"/><circle cx=\"353.8\" cy=\"83.5\" r=\"4\"/><circle cx=\"410.0\" cy=\"168.2\" r=\"4\"/><circle cx=\"260.4\" cy=\"340.6\" r=\"4\"/><circle cx=\"85.2\" cy=\"76.3\" r=\"4\"/><circle cx=\"204.8\" cy=\"300.0\" r=\"4\"/><circle cx=\"289.6\" cy=\"328.7\" r=\"4\"/><circle cx=\"405.4\" cy=\"214.4\" r=\"4\"/><circle cx=\"419.2\" cy=\"356.0\" r=\"4\"/><circle cx=\"131.7\" cy=\"322.2\" r=\"4\"/><circle cx=\"413.6\" cy=\"144.5\" r=\"4\"/><circle cx=\"497.6\" cy=\"217.1\" r=\"4\"/><circle cx=\"463.3\" cy=\"265.7\" r=\"4\"/><circle cx=\"420.6\" cy=\"126.6\" r=\"4\"/><circle cx=\"464.6\" cy=\"240.0\" r=\"4\"/><circle cx=\"420.7\" cy=\"90.8\" r=\"4\"/><circle cx=\"187.4\" cy=\"45.1\" r=\"4\"/><circle cx=\"187.8\" cy=\"336.4\" r=\"4\"/><circle cx=\"118.6\" cy=\"189.9\" r=\"4\"/><circle cx=\"446.2\" cy=\"336.4\" r=\"4\"/></g><g style=\"filter:none;fill:#2563EB\"><circle cx=\"245.0\" cy=\"183.2\" r=\"4\"/><circle cx=\"340.4\" cy=\"248.3\" r=\"4\"/><circle cx=\"245.7\" cy=\"131.8\" r=\"4\"/><circle cx=\"281.0\" cy=\"194.2\" r=\"4\"/><circle cx=\"300.9\" cy=\"160.5\" r=\"4\"/><circle cx=\"192.7\" cy=\"133.6\" r=\"4\"/><circle cx=\"229.0\" cy=\"243.2\" r=\"4\"/><circle cx=\"274.5\" cy=\"139.2\" r=\"4\"/><circle cx=\"245.0\" cy=\"225.5\" r=\"4\"/><circle cx=\"281.9\" cy=\"126.0\" r=\"4\"/><circle cx=\"206.2\" cy=\"204.6\" r=\"4\"/><circle cx=\"340.8\" cy=\"168.1\" r=\"4\"/><circle cx=\"231.0\" cy=\"218.2\" r=\"4\"/><circle cx=\"278.2\" cy=\"177.2\" r=\"4\"/><circle cx=\"241.5\" cy=\"226.1\" r=\"4\"/><circle cx=\"253.7\" cy=\"283.1\" r=\"4\"/><circle cx=\"204.4\" cy=\"160.5\" r=\"4\"/><circle cx=\"185.6\" cy=\"188.1\" r=\"4\"/><circle cx=\"268.0\" cy=\"155.2\" r=\"4\"/><circle cx=\"395.2\" cy=\"184.3\" r=\"4\"/><circle cx=\"229.6\" cy=\"98.6\" r=\"4\"/><circle cx=\"306.6\" cy=\"251.5\" r=\"4\"/><circle cx=\"317.5\" cy=\"156.6\" r=\"4\"/><circle cx=\"165.5\" cy=\"174.3\" r=\"4\"/><circle cx=\"187.4\" cy=\"153.1\" r=\"4\"/><circle cx=\"182.6\" cy=\"155.6\" r=\"4\"/><circle cx=\"268.2\" cy=\"85.0\" r=\"4\"/><circle cx=\"368.6\" cy=\"209.0\" r=\"4\"/><circle cx=\"197.9\" cy=\"198.1\" r=\"4\"/><circle cx=\"319.4\" cy=\"209.5\" r=\"4\"/><circle cx=\"245.0\" cy=\"129.1\" r=\"4\"/><circle cx=\"288.4\" cy=\"212.0\" r=\"4\"/><circle cx=\"198.1\" cy=\"194.3\" r=\"4\"/><circle cx=\"338.7\" cy=\"105.7\" r=\"4\"/><circle cx=\"162.2\" cy=\"159.2\" r=\"4\"/><circle cx=\"330.7\" cy=\"136.1\" r=\"4\"/><circle cx=\"199.6\" cy=\"181.2\" r=\"4\"/><circle cx=\"351.1\" cy=\"195.9\" r=\"4\"/><circle cx=\"343.3\" cy=\"258.7\" r=\"4\"/><circle cx=\"230.2\" cy=\"141.7\" r=\"4\"/><circle cx=\"173.8\" cy=\"149.9\" r=\"4\"/><circle cx=\"242.4\" cy=\"182.5\" r=\"4\"/><circle cx=\"340.9\" cy=\"261.6\" r=\"4\"/><circle cx=\"273.5\" cy=\"137.1\" r=\"4\"/><circle cx=\"300.0\" cy=\"277.6\" r=\"4\"/><circle cx=\"210.2\" cy=\"162.9\" r=\"4\"/><circle cx=\"182.2\" cy=\"204.2\" r=\"4\"/><circle cx=\"224.9\" cy=\"91.3\" r=\"4\"/><circle cx=\"275.6\" cy=\"197.3\" r=\"4\"/><circle cx=\"258.6\" cy=\"162.3\" r=\"4\"/><circle cx=\"332.4\" cy=\"161.5\" r=\"4\"/><circle cx=\"163.4\" cy=\"203.4\" r=\"4\"/><circle cx=\"365.4\" cy=\"148.7\" r=\"4\"/><circle cx=\"257.3\" cy=\"262.6\" r=\"4\"/><circle cx=\"163.8\" cy=\"210.9\" r=\"4\"/><circle cx=\"259.5\" cy=\"97.4\" r=\"4\"/><circle cx=\"388.1\" cy=\"161.7\" r=\"4\"/><circle cx=\"194.6\" cy=\"152.5\" r=\"4\"/><circle cx=\"223.2\" cy=\"250.9\" r=\"4\"/><circle cx=\"246.4\" cy=\"130.1\" r=\"4\"/><circle cx=\"208.5\" cy=\"153.2\" r=\"4\"/><circle cx=\"232.5\" cy=\"236.6\" r=\"4\"/><circle cx=\"188.3\" cy=\"201.4\" r=\"4\"/><circle cx=\"379.1\" cy=\"215.7\" r=\"4\"/><circle cx=\"292.7\" cy=\"190.6\" r=\"4\"/><circle cx=\"371.4\" cy=\"162.8\" r=\"4\"/><circle cx=\"306.2\" cy=\"140.3\" r=\"4\"/><circle cx=\"230.5\" cy=\"101.5\" r=\"4\"/><circle cx=\"242.3\" cy=\"181.0\" r=\"4\"/><circle cx=\"330.4\" cy=\"162.6\" r=\"4\"/><circle cx=\"196.1\" cy=\"225.8\" r=\"4\"/><circle cx=\"294.9\" cy=\"194.8\" r=\"4\"/><circle cx=\"178.8\" cy=\"135.0\" r=\"4\"/><circle cx=\"223.7\" cy=\"209.4\" r=\"4\"/><circle cx=\"273.2\" cy=\"104.6\" r=\"4\"/><circle cx=\"202.9\" cy=\"218.4\" r=\"4\"/><circle cx=\"292.1\" cy=\"236.5\" r=\"4\"/><circle cx=\"165.8\" cy=\"227.5\" r=\"4\"/><circle cx=\"288.4\" cy=\"145.2\" r=\"4\"/><circle cx=\"273.6\" cy=\"95.6\" r=\"4\"/><circle cx=\"334.6\" cy=\"215.2\" r=\"4\"/><circle cx=\"222.2\" cy=\"211.6\" r=\"4\"/><circle cx=\"310.9\" cy=\"103.0\" r=\"4\"/><circle cx=\"338.6\" cy=\"161.5\" r=\"4\"/><circle cx=\"330.6\" cy=\"235.9\" r=\"4\"/><circle cx=\"272.3\" cy=\"113.0\" r=\"4\"/><circle cx=\"193.7\" cy=\"111.6\" r=\"4\"/><circle cx=\"236.0\" cy=\"125.2\" r=\"4\"/><circle cx=\"356.9\" cy=\"107.5\" r=\"4\"/></g><path d=\"M50 366.0 H500\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"285.0\" y=\"408\" class=\"hand sm\" text-anchor=\"middle\">kekerasan</text><text x=\"20\" y=\"26\" class=\"hand sm\">warna</text></svg>",
+     "ket": "Biru mangga yang pas, kuning yang tidak. Yang biru terkepung."
+    },
+    {
+     "judul": "Tarik garis dengan jarak terlebar",
+     "label": "Garis yang mana?",
+     "isi": "<p>Bayangkan membuat jalan lurus di antara dua kelompok. SVM mencari jalan yang paling lebar. Garis batasnya di tengah jalan itu, dan mangga yang menempel di tepinya disebut penentu batas.</p>\n<p>Kalau ada mangga yang terpaksa salah sisi, ia dikenai denda.</p>",
+     "metode": {
+      "nama": "margin terbesar",
+      "rumus": "\\[ \\min_{w,\\,b} \\; \\tfrac12 \\lVert w \\rVert^2 + C \\sum_i \\max\\big(0,\\; 1 - y_i (w \\cdot x_i + b)\\big) \\]",
+      "baca": "<p>Lebar jalannya 2/‖w‖, jadi mengecilkan w melebarkan jalan. C adalah besar denda untuk yang salah sisi.</p>"
+     }
+    }
+   ]
+  },
+  "masalah": {
+   "h2": "Garis terbaiknya: tolak semua mangga",
+   "lead": "Mesin mencari garis yang paling sedikit salah, dan menemukan jawaban yang tidak berguna.",
+   "langkah": [
+    {
+     "judul": "Benar 72%, tetapi tidak menemukan apa pun",
+     "label": "Bukankah 72% lumayan?",
+     "isi": "<p>Sebagian besar mangga memang tidak pas. Jadi mesin yang selalu menjawab “tidak pas” sudah benar 72%. Dari mangga yang sungguh pas, yang dikenalinya <b>0%</b>.</p>\n<p>Itu bukan salah menyetel. Tidak ada garis lurus yang bisa melakukannya lebih baik.</p>",
+     "metode": {
+      "nama": "akurasi yang menipu",
+      "rumus": "",
+      "baca": "<p>Kalau satu kelompok jauh lebih banyak, lihat juga berapa yang ditemukan dari kelompok kecilnya.</p>"
+     }
+    },
+    {
+     "judul": "Lihat pada satu garis ukur",
+     "label": "Di mana persisnya buntunya?",
+     "isi": "<p>Pakai kekerasannya saja, tujuh mangga:</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Kekerasan</th><th>1</th><th>2</th><th>4</th><th>5</th><th>6</th><th>8</th><th>9</th></tr><tr><td>Rasanya</td><td>asam</td><td>asam</td><td><b>pas</b></td><td><b>pas</b></td><td><b>pas</b></td><td>lembek</td><td>lembek</td></tr></table></div>\n<p>Coba letakkan satu batas. Di angka 3? Yang 8 dan 9 ikut dianggap pas. Di angka 7? Yang 1 dan 2 ikut. Perlu dua batas, sedangkan garis lurus hanya satu.</p>",
+     "metode": {
+      "nama": "tidak terpisah linear",
+      "rumus": "\\[ \\nexists\\; w, b: \\; y_i (w x_i + b) > 0 \\;\\; \\text{untuk semua } i \\]",
+      "baca": "<p>Dibaca: tidak ada w dan b yang membuat semua mangga berada di sisi yang benar.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 200\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><text x=\"50.0\" y=\"174\" text-anchor=\"middle\">0</text><text x=\"107.0\" y=\"174\" text-anchor=\"middle\">1</text><text x=\"164.0\" y=\"174\" text-anchor=\"middle\">2</text><text x=\"221.0\" y=\"174\" text-anchor=\"middle\">3</text><text x=\"278.0\" y=\"174\" text-anchor=\"middle\">4</text><text x=\"335.0\" y=\"174\" text-anchor=\"middle\">5</text><text x=\"392.0\" y=\"174\" text-anchor=\"middle\">6</text><text x=\"449.0\" y=\"174\" text-anchor=\"middle\">7</text><text x=\"506.0\" y=\"174\" text-anchor=\"middle\">8</text><text x=\"563.0\" y=\"174\" text-anchor=\"middle\">9</text><text x=\"620.0\" y=\"174\" text-anchor=\"end\">10</text></g><g style=\"filter:none;fill:#F59E0B\"><circle cx=\"107.0\" cy=\"125.1\" r=\"10\"/><circle cx=\"164.0\" cy=\"125.1\" r=\"10\"/><circle cx=\"506.0\" cy=\"125.1\" r=\"10\"/><circle cx=\"563.0\" cy=\"125.1\" r=\"10\"/></g><g style=\"filter:none;fill:#2563EB\"><circle cx=\"278.0\" cy=\"125.1\" r=\"10\"/><circle cx=\"335.0\" cy=\"125.1\" r=\"10\"/><circle cx=\"392.0\" cy=\"125.1\" r=\"10\"/></g><path style=\"fill:none\" stroke=\"#3A3A3A\" stroke-width=\"2\" stroke-dasharray=\"6 5\" stroke-linejoin=\"round\" d=\"M221.0 154.0 L221.0 71.3\"/><path style=\"fill:none\" stroke=\"#3A3A3A\" stroke-width=\"2\" stroke-dasharray=\"6 5\" stroke-linejoin=\"round\" d=\"M449.0 154.0 L449.0 71.3\"/><text x=\"221.0\" y=\"63.1\" class=\"hand\" text-anchor=\"middle\" style=\"fill:#3A3A3A\">batas?</text><text x=\"449.0\" y=\"63.1\" class=\"hand\" text-anchor=\"middle\" style=\"fill:#3A3A3A\">batas?</text><path d=\"M50 154.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"196\" class=\"hand sm\" text-anchor=\"middle\">kekerasan</text><text x=\"20\" y=\"18\" class=\"hand sm\"></text></svg>",
+     "ket": "Satu batas selalu menyisakan yang salah di sisi lain."
+    }
+   ],
+   "perlu": "<p>Yang dibutuhkan adalah cara melihat yang:</p>\n<ul><li><b>Mengenal “jauh dari yang pas”</b>, ke arah mana pun jauhnya.</li><li><b>Masih bisa memakai garis lurus</b>, karena cara mencari garisnya sudah kita punya.</li></ul>"
+  },
+  "pengembangan": {
+   "nama": "SVM dengan kernel",
+   "h2": "Ubah cara memandangnya, garisnya tetap lurus",
+   "lead": "Kernel mengganti ukuran asli dengan ukuran kemiripan. Pada ukuran yang baru, mangga yang pas terpisah sendiri dan garis lurus kembali bisa bekerja.",
+   "langkah": [
+    {
+     "judul": "Buat ukuran baru: jarak dari tengah",
+     "label": "Bagaimana mengangkat bukitnya?",
+     "isi": "<p>Ambil tujuh mangga tadi. Kurangi kekerasannya dengan 5, lalu kuadratkan.</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Kekerasan</th><th>1</th><th>2</th><th>4</th><th>5</th><th>6</th><th>8</th><th>9</th></tr><tr class=\"pilih\"><td>(kekerasan − 5)²</td><td>16</td><td>9</td><td><b>1</b></td><td><b>0</b></td><td><b>1</b></td><td>9</td><td>16</td></tr></table></div>\n<p>Sekarang yang pas bernilai 0 atau 1, yang tidak pas 9 atau 16. Satu batas di angka 5 sudah memisahkan semuanya. Mangganya tidak berubah, hanya cara mengukurnya.</p>",
+     "metode": {
+      "nama": "pemetaan ke ruang baru",
+      "rumus": "\\[ \\phi(x) = \\big( x,\\; (x - 5)^2 \\big) \\]",
+      "baca": "<p>φ dibaca “phi”. Satu ukuran menjadi dua, dan garis lurus di ruang baru menjadi lengkungan di ruang lama.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 640 280\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 234.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"239.0\" text-anchor=\"end\">0</text><path d=\"M50 177.3 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"182.3\" text-anchor=\"end\">5</text><path d=\"M50 120.7 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"125.7\" text-anchor=\"end\">10</text><path d=\"M50 64.0 H620\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"69.0\" text-anchor=\"end\">15</text><text x=\"50.0\" y=\"254\" text-anchor=\"middle\">0</text><text x=\"107.0\" y=\"254\" text-anchor=\"middle\">1</text><text x=\"164.0\" y=\"254\" text-anchor=\"middle\">2</text><text x=\"221.0\" y=\"254\" text-anchor=\"middle\">3</text><text x=\"278.0\" y=\"254\" text-anchor=\"middle\">4</text><text x=\"335.0\" y=\"254\" text-anchor=\"middle\">5</text><text x=\"392.0\" y=\"254\" text-anchor=\"middle\">6</text><text x=\"449.0\" y=\"254\" text-anchor=\"middle\">7</text><text x=\"506.0\" y=\"254\" text-anchor=\"middle\">8</text><text x=\"563.0\" y=\"254\" text-anchor=\"middle\">9</text><text x=\"620.0\" y=\"254\" text-anchor=\"end\">10</text></g><path style=\"fill:none\" stroke=\"#3A3A3A\" stroke-width=\"2.4\" stroke-dasharray=\"7 5\" stroke-linejoin=\"round\" d=\"M50.0 177.3 L620.0 177.3\"/><g style=\"filter:none;fill:#F59E0B\"><circle cx=\"107.0\" cy=\"52.7\" r=\"9\"/><circle cx=\"164.0\" cy=\"132.0\" r=\"9\"/><circle cx=\"506.0\" cy=\"132.0\" r=\"9\"/><circle cx=\"563.0\" cy=\"52.7\" r=\"9\"/></g><g style=\"filter:none;fill:#2563EB\"><circle cx=\"278.0\" cy=\"222.7\" r=\"9\"/><circle cx=\"335.0\" cy=\"234.0\" r=\"9\"/><circle cx=\"392.0\" cy=\"222.7\" r=\"9\"/></g><text x=\"335.0\" y=\"166.0\" class=\"hand\" text-anchor=\"middle\" style=\"fill:#3A3A3A\">satu garis cukup</text><path d=\"M50 234.0 H620\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"345.0\" y=\"276\" class=\"hand sm\" text-anchor=\"middle\">kekerasan</text><text x=\"20\" y=\"18\" class=\"hand sm\">jarak²</text></svg>",
+     "ket": "Mangga yang sama setelah diberi ukuran kedua."
+    },
+    {
+     "judul": "Ukur kemiripan dengan mangga contoh",
+     "label": "Bagaimana kalau tengahnya tidak diketahui?",
+     "isi": "<p>Di contoh tadi kita tahu tengahnya 5. Biasanya tidak. Jadi mesin memakai semua mangga contoh sebagai titik acuan, dan bertanya: seberapa mirip mangga baru ini dengan masing-masing contoh?</p>\n<div class=\"scroll\"><table class=\"libs\"><tr><th>Dibanding mangga (5, 5)</th><th>Kemiripannya</th></tr><tr><td>(5, 6), hampir sama</td><td>0,89</td></tr><tr><td>(8, 5), agak jauh</td><td>0,37</td></tr><tr><td>(10, 10), jauh sekali</td><td>0,00</td></tr></table></div>",
+     "metode": {
+      "nama": "kernel RBF",
+      "rumus": "\\[ K(x, z) = e^{-\\gamma \\lVert x - z \\rVert^2}, \\qquad e^{-0{,}11} = 0{,}89 \\]",
+      "baca": "<p>Kemiripannya 1 kalau sama persis dan turun ke 0 kalau makin jauh. Ukurannya disetarakan dulu, sehingga selisih 1 angka dihitung 0,33.</p>"
+     }
+    },
+    {
+     "judul": "Kumpulkan suara mangga contoh",
+     "label": "Bagaimana memutuskannya?",
+     "isi": "<p>Mangga baru dinilai dari contoh-contoh yang mirip. Contoh yang pas menyumbang suara plus, contoh yang tidak pas menyumbang suara minus. Kalau jumlahnya di atas nol, mangga itu diterima.</p>\n<p>Tidak semua contoh ikut bersuara, hanya 68 dari 300 yang berada di dekat batas. Hasilnya benar <b>95%</b>, dan 87% mangga yang pas dikenali.</p>",
+     "metode": {
+      "nama": "fungsi keputusan",
+      "rumus": "\\[ f(x) = \\sum_{i} \\alpha_i \\, y_i \\, K(x_i, x) + b \\]",
+      "baca": "<p>αᵢ adalah bobot suara contoh ke-i. Yang α-nya bukan nol disebut support vector, dari situlah nama SVM.</p>"
+     },
+     "gambar": "<svg viewBox=\"0 0 520 412\" class=\"sk\" role=\"img\"><g class=\"sumbu\"><path d=\"M50 366.0 H500\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"371.0\" text-anchor=\"end\">0</text><path d=\"M50 301.2 H500\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"306.2\" text-anchor=\"end\">2</text><path d=\"M50 236.4 H500\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"241.4\" text-anchor=\"end\">4</text><path d=\"M50 171.6 H500\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"176.6\" text-anchor=\"end\">6</text><path d=\"M50 106.8 H500\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"111.8\" text-anchor=\"end\">8</text><path d=\"M50 42.0 H500\" stroke=\"#E5E7EB\"/><text x=\"42\" y=\"47.0\" text-anchor=\"end\">10</text><text x=\"50.0\" y=\"386\" text-anchor=\"middle\">0</text><text x=\"140.0\" y=\"386\" text-anchor=\"middle\">2</text><text x=\"230.0\" y=\"386\" text-anchor=\"middle\">4</text><text x=\"320.0\" y=\"386\" text-anchor=\"middle\">6</text><text x=\"410.0\" y=\"386\" text-anchor=\"middle\">8</text><text x=\"500.0\" y=\"386\" text-anchor=\"end\">10</text></g><g style=\"filter:none;fill:#DBEAFE\"><rect x=\"250.5\" y=\"268.8\" width=\"73.6\" height=\"6.4\"/><rect x=\"234.1\" y=\"262.9\" width=\"106.4\" height=\"6.4\"/><rect x=\"217.7\" y=\"257.0\" width=\"130.9\" height=\"6.4\"/><rect x=\"201.4\" y=\"251.1\" width=\"155.5\" height=\"6.4\"/><rect x=\"193.2\" y=\"245.2\" width=\"171.8\" height=\"6.4\"/><rect x=\"185.0\" y=\"239.3\" width=\"188.2\" height=\"6.4\"/><rect x=\"176.8\" y=\"233.5\" width=\"196.4\" height=\"6.4\"/><rect x=\"176.8\" y=\"227.6\" width=\"204.5\" height=\"6.4\"/><rect x=\"168.6\" y=\"221.7\" width=\"212.7\" height=\"6.4\"/><rect x=\"160.5\" y=\"215.8\" width=\"220.9\" height=\"6.4\"/><rect x=\"160.5\" y=\"209.9\" width=\"229.1\" height=\"6.4\"/><rect x=\"152.3\" y=\"204.0\" width=\"237.3\" height=\"6.4\"/><rect x=\"152.3\" y=\"198.1\" width=\"237.3\" height=\"6.4\"/><rect x=\"152.3\" y=\"192.2\" width=\"237.3\" height=\"6.4\"/><rect x=\"144.1\" y=\"186.3\" width=\"245.5\" height=\"6.4\"/><rect x=\"144.1\" y=\"180.4\" width=\"245.5\" height=\"6.4\"/><rect x=\"144.1\" y=\"174.5\" width=\"245.5\" height=\"6.4\"/><rect x=\"144.1\" y=\"168.7\" width=\"245.5\" height=\"6.4\"/><rect x=\"144.1\" y=\"162.8\" width=\"245.5\" height=\"6.4\"/><rect x=\"144.1\" y=\"156.9\" width=\"237.3\" height=\"6.4\"/><rect x=\"144.1\" y=\"151.0\" width=\"237.3\" height=\"6.4\"/><rect x=\"144.1\" y=\"145.1\" width=\"237.3\" height=\"6.4\"/><rect x=\"144.1\" y=\"139.2\" width=\"229.1\" height=\"6.4\"/><rect x=\"144.1\" y=\"133.3\" width=\"229.1\" height=\"6.4\"/><rect x=\"152.3\" y=\"127.4\" width=\"220.9\" height=\"6.4\"/><rect x=\"152.3\" y=\"121.5\" width=\"212.7\" height=\"6.4\"/><rect x=\"152.3\" y=\"115.6\" width=\"204.5\" height=\"6.4\"/><rect x=\"160.5\" y=\"109.7\" width=\"188.2\" height=\"6.4\"/><rect x=\"168.6\" y=\"103.9\" width=\"171.8\" height=\"6.4\"/><rect x=\"176.8\" y=\"98.0\" width=\"155.5\" height=\"6.4\"/><rect x=\"185.0\" y=\"92.1\" width=\"130.9\" height=\"6.4\"/><rect x=\"193.2\" y=\"86.2\" width=\"106.4\" height=\"6.4\"/><rect x=\"217.7\" y=\"80.3\" width=\"49.1\" height=\"6.4\"/></g><g style=\"filter:none;fill:#F59E0B\"><circle cx=\"377.5\" cy=\"52.7\" r=\"4\"/><circle cx=\"114.0\" cy=\"202.7\" r=\"4\"/><circle cx=\"366.9\" cy=\"315.2\" r=\"4\"/><circle cx=\"323.7\" cy=\"312.4\" r=\"4\"/><circle cx=\"451.7\" cy=\"297.0\" r=\"4\"/><circle cx=\"99.2\" cy=\"219.6\" r=\"4\"/><circle cx=\"122.0\" cy=\"295.9\" r=\"4\"/><circle cx=\"54.5\" cy=\"90.4\" r=\"4\"/><circle cx=\"125.0\" cy=\"80.4\" r=\"4\"/><circle cx=\"498.5\" cy=\"253.8\" r=\"4\"/><circle cx=\"422.3\" cy=\"138.7\" r=\"4\"/><circle cx=\"86.8\" cy=\"43.0\" r=\"4\"/><circle cx=\"475.4\" cy=\"153.2\" r=\"4\"/><circle cx=\"429.6\" cy=\"148.3\" r=\"4\"/><circle cx=\"111.9\" cy=\"130.7\" r=\"4\"/><circle cx=\"149.1\" cy=\"58.8\" r=\"4\"/><circle cx=\"175.4\" cy=\"274.3\" r=\"4\"/><circle cx=\"54.6\" cy=\"240.6\" r=\"4\"/><circle cx=\"87.7\" cy=\"146.8\" r=\"4\"/><circle cx=\"408.7\" cy=\"76.3\" r=\"4\"/><circle cx=\"497.3\" cy=\"305.4\" r=\"4\"/><circle cx=\"100.3\" cy=\"291.4\" r=\"4\"/><circle cx=\"375.3\" cy=\"294.5\" r=\"4\"/><circle cx=\"95.9\" cy=\"194.6\" r=\"4\"/><circle cx=\"265.7\" cy=\"55.9\" r=\"4\"/><circle cx=\"61.0\" cy=\"271.6\" r=\"4\"/><circle cx=\"399.2\" cy=\"113.5\" r=\"4\"/><circle cx=\"490.0\" cy=\"347.9\" r=\"4\"/><circle cx=\"60.2\" cy=\"62.9\" r=\"4\"/><circle cx=\"51.7\" cy=\"43.1\" r=\"4\"/><circle cx=\"417.7\" cy=\"67.8\" r=\"4\"/><circle cx=\"65.1\" cy=\"115.8\" r=\"4\"/><circle cx=\"99.1\" cy=\"147.6\" r=\"4\"/><circle cx=\"225.0\" cy=\"311.6\" r=\"4\"/><circle cx=\"369.1\" cy=\"243.4\" r=\"4\"/><circle cx=\"150.3\" cy=\"365.4\" r=\"4\"/><circle cx=\"72.3\" cy=\"295.1\" r=\"4\"/><circle cx=\"470.2\" cy=\"331.9\" r=\"4\"/><circle cx=\"115.7\" cy=\"61.8\" r=\"4\"/><circle cx=\"267.8\" cy=\"300.8\" r=\"4\"/><circle cx=\"424.4\" cy=\"116.5\" r=\"4\"/><circle cx=\"64.4\" cy=\"101.8\" r=\"4\"/><circle cx=\"109.9\" cy=\"226.2\" r=\"4\"/><circle cx=\"423.0\" cy=\"139.0\" r=\"4\"/><circle cx=\"90.9\" cy=\"169.4\" r=\"4\"/><circle cx=\"273.0\" cy=\"65.8\" r=\"4\"/><circle cx=\"111.3\" cy=\"298.1\" r=\"4\"/><circle cx=\"350.8\" cy=\"353.9\" r=\"4\"/><circle cx=\"381.9\" cy=\"132.7\" r=\"4\"/><circle cx=\"444.4\" cy=\"178.4\" r=\"4\"/><circle cx=\"115.1\" cy=\"106.6\" r=\"4\"/><circle cx=\"290.0\" cy=\"49.9\" r=\"4\"/><circle cx=\"458.3\" cy=\"287.1\" r=\"4\"/><circle cx=\"372.0\" cy=\"271.8\" r=\"4\"/><circle cx=\"261.2\" cy=\"298.0\" r=\"4\"/><circle cx=\"109.7\" cy=\"148.6\" r=\"4\"/><circle cx=\"462.8\" cy=\"211.5\" r=\"4\"/><circle cx=\"475.2\" cy=\"365.9\" r=\"4\"/><circle cx=\"461.0\" cy=\"234.6\" r=\"4\"/><circle cx=\"292.3\" cy=\"304.3\" r=\"4\"/><circle cx=\"485.9\" cy=\"131.3\" r=\"4\"/><circle cx=\"141.3\" cy=\"272.9\" r=\"4\"/><circle cx=\"133.5\" cy=\"258.5\" r=\"4\"/><circle cx=\"90.0\" cy=\"265.7\" r=\"4\"/><circle cx=\"114.1\" cy=\"55.2\" r=\"4\"/><circle cx=\"418.8\" cy=\"139.3\" r=\"4\"/><circle cx=\"130.6\" cy=\"264.3\" r=\"4\"/><circle cx=\"371.7\" cy=\"77.4\" r=\"4\"/><circle cx=\"484.0\" cy=\"140.5\" r=\"4\"/><circle cx=\"473.3\" cy=\"328.5\" r=\"4\"/><circle cx=\"84.5\" cy=\"290.5\" r=\"4\"/><circle cx=\"55.9\" cy=\"54.1\" r=\"4\"/><circle cx=\"448.6\" cy=\"347.9\" r=\"4\"/><circle cx=\"120.9\" cy=\"222.9\" r=\"4\"/><circle cx=\"495.3\" cy=\"93.2\" r=\"4\"/><circle cx=\"120.4\" cy=\"66.3\" r=\"4\"/><circle cx=\"99.9\" cy=\"59.2\" r=\"4\"/><circle cx=\"436.5\" cy=\"337.3\" r=\"4\"/><circle cx=\"272.4\" cy=\"65.9\" r=\"4\"/><circle cx=\"166.5\" cy=\"303.9\" r=\"4\"/><circle cx=\"107.9\" cy=\"178.1\" r=\"4\"/><circle cx=\"125.9\" cy=\"216.9\" r=\"4\"/><circle cx=\"479.2\" cy=\"50.8\" r=\"4\"/><circle cx=\"419.7\" cy=\"225.7\" r=\"4\"/><circle cx=\"84.4\" cy=\"71.0\" r=\"4\"/><circle cx=\"65.4\" cy=\"250.8\" r=\"4\"/><circle cx=\"475.5\" cy=\"298.6\" r=\"4\"/><circle cx=\"118.2\" cy=\"96.1\" r=\"4\"/><circle cx=\"91.2\" cy=\"100.8\" r=\"4\"/><circle cx=\"478.1\" cy=\"127.9\" r=\"4\"/><circle cx=\"198.2\" cy=\"326.1\" r=\"4\"/><circle cx=\"498.8\" cy=\"260.8\" r=\"4\"/><circle cx=\"447.3\" cy=\"356.1\" r=\"4\"/><circle cx=\"146.9\" cy=\"344.9\" r=\"4\"/><circle cx=\"213.6\" cy=\"340.3\" r=\"4\"/><circle cx=\"273.2\" cy=\"351.7\" r=\"4\"/><circle cx=\"299.7\" cy=\"354.8\" r=\"4\"/><circle cx=\"324.6\" cy=\"66.4\" r=\"4\"/><circle cx=\"407.3\" cy=\"219.1\" r=\"4\"/><circle cx=\"412.1\" cy=\"350.4\" r=\"4\"/><circle cx=\"409.0\" cy=\"288.5\" r=\"4\"/><circle cx=\"432.5\" cy=\"211.5\" r=\"4\"/><circle cx=\"51.8\" cy=\"54.3\" r=\"4\"/><circle cx=\"148.4\" cy=\"297.2\" r=\"4\"/><circle cx=\"165.7\" cy=\"320.5\" r=\"4\"/><circle cx=\"407.6\" cy=\"69.9\" r=\"4\"/><circle cx=\"455.0\" cy=\"167.9\" r=\"4\"/><circle cx=\"134.2\" cy=\"340.9\" r=\"4\"/><circle cx=\"266.6\" cy=\"64.9\" r=\"4\"/><circle cx=\"267.1\" cy=\"295.4\" r=\"4\"/><circle cx=\"352.9\" cy=\"63.3\" r=\"4\"/><circle cx=\"417.0\" cy=\"91.0\" r=\"4\"/><circle cx=\"146.7\" cy=\"67.8\" r=\"4\"/><circle cx=\"412.1\" cy=\"250.8\" r=\"4\"/><circle cx=\"66.4\" cy=\"177.5\" r=\"4\"/><circle cx=\"89.1\" cy=\"157.9\" r=\"4\"/><circle cx=\"485.1\" cy=\"74.2\" r=\"4\"/><circle cx=\"146.3\" cy=\"166.3\" r=\"4\"/><circle cx=\"409.2\" cy=\"186.3\" r=\"4\"/><circle cx=\"374.6\" cy=\"307.6\" r=\"4\"/><circle cx=\"181.5\" cy=\"263.8\" r=\"4\"/><circle cx=\"76.4\" cy=\"292.7\" r=\"4\"/><circle cx=\"137.9\" cy=\"228.2\" r=\"4\"/><circle cx=\"440.7\" cy=\"273.7\" r=\"4\"/><circle cx=\"362.1\" cy=\"320.8\" r=\"4\"/><circle cx=\"484.1\" cy=\"354.4\" r=\"4\"/><circle cx=\"138.3\" cy=\"224.2\" r=\"4\"/><circle cx=\"406.1\" cy=\"146.5\" r=\"4\"/><circle cx=\"114.0\" cy=\"122.6\" r=\"4\"/><circle cx=\"137.4\" cy=\"250.8\" r=\"4\"/><circle cx=\"471.9\" cy=\"277.2\" r=\"4\"/><circle cx=\"307.5\" cy=\"45.4\" r=\"4\"/><circle cx=\"318.8\" cy=\"349.0\" r=\"4\"/><circle cx=\"51.5\" cy=\"49.2\" r=\"4\"/><circle cx=\"400.0\" cy=\"79.0\" r=\"4\"/><circle cx=\"175.2\" cy=\"264.1\" r=\"4\"/><circle cx=\"79.1\" cy=\"323.2\" r=\"4\"/><circle cx=\"156.4\" cy=\"181.1\" r=\"4\"/><circle cx=\"486.7\" cy=\"278.5\" r=\"4\"/><circle cx=\"336.9\" cy=\"86.4\" r=\"4\"/><circle cx=\"431.5\" cy=\"203.5\" r=\"4\"/><circle cx=\"431.3\" cy=\"171.5\" r=\"4\"/><circle cx=\"424.7\" cy=\"204.1\" r=\"4\"/><circle cx=\"452.3\" cy=\"236.4\" r=\"4\"/><circle cx=\"73.8\" cy=\"94.5\" r=\"4\"/><circle cx=\"194.3\" cy=\"294.0\" r=\"4\"/><circle cx=\"124.4\" cy=\"277.2\" r=\"4\"/><circle cx=\"270.9\" cy=\"92.6\" r=\"4\"/><circle cx=\"105.3\" cy=\"328.7\" r=\"4\"/><circle cx=\"84.6\" cy=\"332.5\" r=\"4\"/><circle cx=\"469.8\" cy=\"200.1\" r=\"4\"/><circle cx=\"330.2\" cy=\"344.4\" r=\"4\"/><circle cx=\"431.8\" cy=\"180.5\" r=\"4\"/><circle cx=\"258.7\" cy=\"319.8\" r=\"4\"/><circle cx=\"141.6\" cy=\"197.7\" r=\"4\"/><circle cx=\"85.5\" cy=\"97.9\" r=\"4\"/><circle cx=\"211.9\" cy=\"281.5\" r=\"4\"/><circle cx=\"457.6\" cy=\"361.9\" r=\"4\"/><circle cx=\"396.8\" cy=\"286.0\" r=\"4\"/><circle cx=\"434.3\" cy=\"287.3\" r=\"4\"/><circle cx=\"182.1\" cy=\"97.9\" r=\"4\"/><circle cx=\"120.0\" cy=\"365.0\" r=\"4\"/><circle cx=\"496.7\" cy=\"318.5\" r=\"4\"/><circle cx=\"286.1\" cy=\"352.5\" r=\"4\"/><circle cx=\"453.7\" cy=\"330.3\" r=\"4\"/><circle cx=\"322.5\" cy=\"348.5\" r=\"4\"/><circle cx=\"292.3\" cy=\"65.4\" r=\"4\"/><circle cx=\"87.5\" cy=\"240.0\" r=\"4\"/><circle cx=\"102.1\" cy=\"64.9\" r=\"4\"/><circle cx=\"339.3\" cy=\"292.6\" r=\"4\"/><circle cx=\"98.7\" cy=\"70.5\" r=\"4\"/><circle cx=\"449.5\" cy=\"77.0\" r=\"4\"/><circle cx=\"107.2\" cy=\"72.3\" r=\"4\"/><circle cx=\"475.6\" cy=\"89.2\" r=\"4\"/><circle cx=\"85.5\" cy=\"132.0\" r=\"4\"/><circle cx=\"422.8\" cy=\"187.0\" r=\"4\"/><circle cx=\"216.3\" cy=\"299.8\" r=\"4\"/><circle cx=\"121.8\" cy=\"238.3\" r=\"4\"/><circle cx=\"396.6\" cy=\"282.4\" r=\"4\"/><circle cx=\"298.6\" cy=\"85.5\" r=\"4\"/><circle cx=\"410.7\" cy=\"262.9\" r=\"4\"/><circle cx=\"278.1\" cy=\"98.3\" r=\"4\"/><circle cx=\"132.6\" cy=\"90.8\" r=\"4\"/><circle cx=\"455.2\" cy=\"163.1\" r=\"4\"/><circle cx=\"443.7\" cy=\"100.9\" r=\"4\"/><circle cx=\"136.4\" cy=\"254.9\" r=\"4\"/><circle cx=\"481.0\" cy=\"360.7\" r=\"4\"/><circle cx=\"388.3\" cy=\"140.7\" r=\"4\"/><circle cx=\"423.6\" cy=\"364.7\" r=\"4\"/><circle cx=\"191.2\" cy=\"102.1\" r=\"4\"/><circle cx=\"280.5\" cy=\"276.9\" r=\"4\"/><circle cx=\"477.5\" cy=\"233.8\" r=\"4\"/><circle cx=\"353.8\" cy=\"83.5\" r=\"4\"/><circle cx=\"410.0\" cy=\"168.2\" r=\"4\"/><circle cx=\"260.4\" cy=\"340.6\" r=\"4\"/><circle cx=\"85.2\" cy=\"76.3\" r=\"4\"/><circle cx=\"204.8\" cy=\"300.0\" r=\"4\"/><circle cx=\"289.6\" cy=\"328.7\" r=\"4\"/><circle cx=\"405.4\" cy=\"214.4\" r=\"4\"/><circle cx=\"419.2\" cy=\"356.0\" r=\"4\"/><circle cx=\"131.7\" cy=\"322.2\" r=\"4\"/><circle cx=\"413.6\" cy=\"144.5\" r=\"4\"/><circle cx=\"497.6\" cy=\"217.1\" r=\"4\"/><circle cx=\"463.3\" cy=\"265.7\" r=\"4\"/><circle cx=\"420.6\" cy=\"126.6\" r=\"4\"/><circle cx=\"464.6\" cy=\"240.0\" r=\"4\"/><circle cx=\"420.7\" cy=\"90.8\" r=\"4\"/><circle cx=\"187.4\" cy=\"45.1\" r=\"4\"/><circle cx=\"187.8\" cy=\"336.4\" r=\"4\"/><circle cx=\"118.6\" cy=\"189.9\" r=\"4\"/><circle cx=\"446.2\" cy=\"336.4\" r=\"4\"/></g><g style=\"filter:none;fill:#2563EB\"><circle cx=\"245.0\" cy=\"183.2\" r=\"4\"/><circle cx=\"340.4\" cy=\"248.3\" r=\"4\"/><circle cx=\"245.7\" cy=\"131.8\" r=\"4\"/><circle cx=\"281.0\" cy=\"194.2\" r=\"4\"/><circle cx=\"300.9\" cy=\"160.5\" r=\"4\"/><circle cx=\"192.7\" cy=\"133.6\" r=\"4\"/><circle cx=\"229.0\" cy=\"243.2\" r=\"4\"/><circle cx=\"274.5\" cy=\"139.2\" r=\"4\"/><circle cx=\"245.0\" cy=\"225.5\" r=\"4\"/><circle cx=\"281.9\" cy=\"126.0\" r=\"4\"/><circle cx=\"206.2\" cy=\"204.6\" r=\"4\"/><circle cx=\"340.8\" cy=\"168.1\" r=\"4\"/><circle cx=\"231.0\" cy=\"218.2\" r=\"4\"/><circle cx=\"278.2\" cy=\"177.2\" r=\"4\"/><circle cx=\"241.5\" cy=\"226.1\" r=\"4\"/><circle cx=\"253.7\" cy=\"283.1\" r=\"4\"/><circle cx=\"204.4\" cy=\"160.5\" r=\"4\"/><circle cx=\"185.6\" cy=\"188.1\" r=\"4\"/><circle cx=\"268.0\" cy=\"155.2\" r=\"4\"/><circle cx=\"395.2\" cy=\"184.3\" r=\"4\"/><circle cx=\"229.6\" cy=\"98.6\" r=\"4\"/><circle cx=\"306.6\" cy=\"251.5\" r=\"4\"/><circle cx=\"317.5\" cy=\"156.6\" r=\"4\"/><circle cx=\"165.5\" cy=\"174.3\" r=\"4\"/><circle cx=\"187.4\" cy=\"153.1\" r=\"4\"/><circle cx=\"182.6\" cy=\"155.6\" r=\"4\"/><circle cx=\"268.2\" cy=\"85.0\" r=\"4\"/><circle cx=\"368.6\" cy=\"209.0\" r=\"4\"/><circle cx=\"197.9\" cy=\"198.1\" r=\"4\"/><circle cx=\"319.4\" cy=\"209.5\" r=\"4\"/><circle cx=\"245.0\" cy=\"129.1\" r=\"4\"/><circle cx=\"288.4\" cy=\"212.0\" r=\"4\"/><circle cx=\"198.1\" cy=\"194.3\" r=\"4\"/><circle cx=\"338.7\" cy=\"105.7\" r=\"4\"/><circle cx=\"162.2\" cy=\"159.2\" r=\"4\"/><circle cx=\"330.7\" cy=\"136.1\" r=\"4\"/><circle cx=\"199.6\" cy=\"181.2\" r=\"4\"/><circle cx=\"351.1\" cy=\"195.9\" r=\"4\"/><circle cx=\"343.3\" cy=\"258.7\" r=\"4\"/><circle cx=\"230.2\" cy=\"141.7\" r=\"4\"/><circle cx=\"173.8\" cy=\"149.9\" r=\"4\"/><circle cx=\"242.4\" cy=\"182.5\" r=\"4\"/><circle cx=\"340.9\" cy=\"261.6\" r=\"4\"/><circle cx=\"273.5\" cy=\"137.1\" r=\"4\"/><circle cx=\"300.0\" cy=\"277.6\" r=\"4\"/><circle cx=\"210.2\" cy=\"162.9\" r=\"4\"/><circle cx=\"182.2\" cy=\"204.2\" r=\"4\"/><circle cx=\"224.9\" cy=\"91.3\" r=\"4\"/><circle cx=\"275.6\" cy=\"197.3\" r=\"4\"/><circle cx=\"258.6\" cy=\"162.3\" r=\"4\"/><circle cx=\"332.4\" cy=\"161.5\" r=\"4\"/><circle cx=\"163.4\" cy=\"203.4\" r=\"4\"/><circle cx=\"365.4\" cy=\"148.7\" r=\"4\"/><circle cx=\"257.3\" cy=\"262.6\" r=\"4\"/><circle cx=\"163.8\" cy=\"210.9\" r=\"4\"/><circle cx=\"259.5\" cy=\"97.4\" r=\"4\"/><circle cx=\"388.1\" cy=\"161.7\" r=\"4\"/><circle cx=\"194.6\" cy=\"152.5\" r=\"4\"/><circle cx=\"223.2\" cy=\"250.9\" r=\"4\"/><circle cx=\"246.4\" cy=\"130.1\" r=\"4\"/><circle cx=\"208.5\" cy=\"153.2\" r=\"4\"/><circle cx=\"232.5\" cy=\"236.6\" r=\"4\"/><circle cx=\"188.3\" cy=\"201.4\" r=\"4\"/><circle cx=\"379.1\" cy=\"215.7\" r=\"4\"/><circle cx=\"292.7\" cy=\"190.6\" r=\"4\"/><circle cx=\"371.4\" cy=\"162.8\" r=\"4\"/><circle cx=\"306.2\" cy=\"140.3\" r=\"4\"/><circle cx=\"230.5\" cy=\"101.5\" r=\"4\"/><circle cx=\"242.3\" cy=\"181.0\" r=\"4\"/><circle cx=\"330.4\" cy=\"162.6\" r=\"4\"/><circle cx=\"196.1\" cy=\"225.8\" r=\"4\"/><circle cx=\"294.9\" cy=\"194.8\" r=\"4\"/><circle cx=\"178.8\" cy=\"135.0\" r=\"4\"/><circle cx=\"223.7\" cy=\"209.4\" r=\"4\"/><circle cx=\"273.2\" cy=\"104.6\" r=\"4\"/><circle cx=\"202.9\" cy=\"218.4\" r=\"4\"/><circle cx=\"292.1\" cy=\"236.5\" r=\"4\"/><circle cx=\"165.8\" cy=\"227.5\" r=\"4\"/><circle cx=\"288.4\" cy=\"145.2\" r=\"4\"/><circle cx=\"273.6\" cy=\"95.6\" r=\"4\"/><circle cx=\"334.6\" cy=\"215.2\" r=\"4\"/><circle cx=\"222.2\" cy=\"211.6\" r=\"4\"/><circle cx=\"310.9\" cy=\"103.0\" r=\"4\"/><circle cx=\"338.6\" cy=\"161.5\" r=\"4\"/><circle cx=\"330.6\" cy=\"235.9\" r=\"4\"/><circle cx=\"272.3\" cy=\"113.0\" r=\"4\"/><circle cx=\"193.7\" cy=\"111.6\" r=\"4\"/><circle cx=\"236.0\" cy=\"125.2\" r=\"4\"/><circle cx=\"356.9\" cy=\"107.5\" r=\"4\"/></g><path d=\"M50 366.0 H500\" stroke=\"#3A3A3A\" stroke-width=\"1.6\"/><text x=\"285.0\" y=\"408\" class=\"hand sm\" text-anchor=\"middle\">kekerasan</text><text x=\"20\" y=\"26\" class=\"hand sm\">warna</text></svg>",
+     "ket": "Daerah biru muda adalah mangga yang akan diterima mesin."
+    },
+    {
+     "judul": "Atur seberapa jauh kemiripan berlaku",
+     "label": "Seberapa ketat pagarnya?",
+     "isi": "<div class=\"scroll\"><table class=\"libs\"><tr><th>Gamma</th><th>Benar di mangga lama</th><th>Benar di mangga baru</th></tr><tr><td>0,01</td><td>70%</td><td>72%</td></tr><tr><td>0,1</td><td>95%</td><td>94%</td></tr><tr><td>1</td><td>96%</td><td>95%</td></tr><tr class=\"pilih\"><td>10</td><td>99%</td><td><b>96%</b></td></tr><tr><td>100</td><td><b>100%</b></td><td>87%</td></tr></table></div>\n<p>Gamma kecil: semua mangga dianggap mirip, dan mesin kembali menolak semuanya. Gamma besar: setiap contoh hanya percaya pada dirinya sendiri. Mangga lama hafal 100%, mangga baru turun ke 87%.</p>",
+     "metode": {
+      "nama": "lebar kernel",
+      "rumus": "",
+      "baca": "<p>Gamma dipilih dengan data yang disisihkan, bukan dari nilai di data lama.</p>"
+     }
+    }
+   ],
+   "banding": {
+    "judul": "Kapan memakai yang mana?",
+    "kepala": [
+     "",
+     "SVM linear",
+     "SVM kernel"
+    ],
+    "baris": [
+     [
+      "Bentuk batas",
+      "Lurus",
+      "Melengkung, bisa melingkar"
+     ],
+     [
+      "Mangga pas yang dikenali",
+      "0%",
+      "87%"
+     ],
+     [
+      "Yang disimpan",
+      "Satu garis",
+      "68 mangga penentu batas"
+     ],
+     [
+      "Dipakai kalau",
+      "Kelompoknya memang di dua sisi, atau fiturnya sangat banyak",
+      "Kelompoknya dikepung atau berkelok"
+     ]
+    ]
+   },
+   "asumsi": [
+    [
+     "Satuannya disetarakan.",
+     "Kalau warna dihitung 0 sampai 1.000, kekerasan tidak lagi terasa."
+    ],
+    [
+     "Contohnya harus mewakili.",
+     "Mangga jenis lain punya kekerasan yang berbeda."
+    ],
+    [
+     "Lambat untuk data sangat besar.",
+     "Setiap mangga dibandingkan dengan semua contoh."
+    ],
+    [
+     "Tidak memberi alasan yang mudah.",
+     "Mesin berkata “mirip contoh ini”, bukan “karena terlalu keras”."
+    ]
+   ]
+  },
+  "eksperimen": {
+   "h2": "Geser kelenturan pagarnya",
+   "lead": "Pilih garis lurus atau kernel, lalu atur gamma dan dendanya.",
+   "coba": [
+    [
+     "Pilih garis lurus.",
+     "Berapa mangga pas yang ditemukan?",
+     "<p>0%, walau benar 71% secara keseluruhan.</p>\n<p><b>Artinya:</b> akurasi yang lumayan bisa berasal dari mesin yang tidak melakukan apa-apa.</p>"
+    ],
+    [
+     "Pilih kernel dengan gamma 1.",
+     "Seperti apa pagarnya?",
+     "<p>Melingkar di tengah. Benar 95%, dan 84% mangga pas ditemukan.</p>\n<p><b>Artinya:</b> satu perubahan cara mengukur membuka jalan yang tadinya buntu.</p>"
+    ],
+    [
+     "Turunkan gamma menjadi 0,02.",
+     "Apa yang terjadi pada lingkarannya?",
+     "<p>Hilang. Kembali 71% dan 0%.</p>\n<p><b>Artinya:</b> kalau semua hal dianggap mirip, tidak ada yang bisa dibedakan.</p>"
+    ],
+    [
+     "Naikkan gamma menjadi 100.",
+     "Apakah 100% di mangga lama itu kabar baik?",
+     "<p>Tidak. Di mangga baru tinggal 82%, dan hanya 40% yang pas ditemukan.</p>\n<p><b>Artinya:</b> pagarnya pecah menjadi pulau-pulau kecil di sekitar setiap contoh.</p>"
+    ]
+   ],
+   "refleksi": "<p>Bagaimana mengajari mesin tentang “di tengah-tengah”? Jangan suruh ia menilai keras atau lembek. Suruh ia menilai seberapa mirip dengan mangga yang dulu ternyata enak. Kamu pun memencet mangga dengan cara itu.</p>",
+   "demo": "<div class=\"g2\"><div class=\"card\"><canvas id=\"dC\" width=\"560\" height=\"400\" aria-label=\"Mangga menurut kekerasan dan warna, dengan daerah pas matang\"></canvas></div>\n<div class=\"card\"><div class=\"ctrl\"><div class=\"seg\" id=\"jk\"><button type=\"button\" class=\"on\" data-v=\"l\">Garis lurus</button><button type=\"button\" data-v=\"k\">Kernel</button></div></div><div class=\"ctrl col\"><label>Gamma (hanya untuk kernel) <output id=\"gO\"></output><input type=\"range\" id=\"g\" min=\"0\" max=\"8\" value=\"4\" step=\"1\"></label></div><div class=\"kv\" id=\"dK\"></div></div></div>"
+  },
+  "kesimpulan": {
+   "h2": "Yang perlu kamu ingat",
+   "ingat": [
+    [
+     "Garis lurus hanya mengenal dua sisi",
+     "Yang di tengah tidak bisa dipagari."
+    ],
+    [
+     "Ubah ukurannya, bukan garisnya",
+     "Jarak dari tengah sudah cukup memisahkan."
+    ],
+    [
+     "Kernel mengukur kemiripan",
+     "Setiap contoh menjadi titik acuan."
+    ],
+    [
+     "Gamma mengatur jangkauan",
+     "Terlalu kecil buta, terlalu besar menghafal."
+    ]
+   ],
+   "aplikasi": [
+    [
+     "🍞 Oven roti",
+     "Suhu dan waktu yang pas ada di tengah."
+    ],
+    [
+     "🩸 Gula darah",
+     "Terlalu rendah dan terlalu tinggi sama-sama bahaya."
+    ],
+    [
+     "✍️ Tulisan tangan",
+     "Mengenali angka pada formulir."
+    ],
+    [
+     "🏭 Kontrol mutu",
+     "Ukuran baut harus di dalam batas."
+    ],
+    [
+     "🛰️ Citra satelit",
+     "Membedakan jenis tanaman."
+    ],
+    [
+     "🎙️ Suara",
+     "Mengenali siapa yang bicara."
+    ]
+   ],
+   "lakukan_judul": "Kalau kamu memilih mangga",
+   "lakukan": [
+    "Ingat kekerasan mangga terakhir yang enak, lalu cari yang mirip.",
+    "Pakai dua tanda sekaligus: kekerasan dan aroma.",
+    "Beli dengan tingkat matang berbeda untuk beberapa hari.",
+    "Jangan memencet terlalu kuat, mangganya memar."
+   ]
+  }
+ },
+ "buat": {
+  "h1": "Sortir mangga <span class=\"hl\">yang pas matang</span> dengan Python",
+  "sub": "SVM-nya ditulis sendiri, dan hanya satu fungsi yang diganti untuk beralih ke kernel.",
+  "rencana": "Contoh tujuh mangga menunjukkan kenapa ukuran kedua diperlukan.",
+  "sederhana": "Mesin sortir sungguhan memakai kamera dan sensor, dengan jauh lebih banyak ukuran.",
+  "alat": [
+   [
+    "numpy",
+    "data simulasi dan semua hitungannya"
+   ],
+   [
+    "matplotlib",
+    "grafik hasilnya"
+   ]
+  ],
+  "data": "300 mangga simulasi dengan dua ukuran dan hasil belahannya.",
+  "data_singkat": "300 mangga simulasi, diuji pada 5.000 mangga lain",
+  "ringkas": "SVM linear, contoh tujuh mangga, kernel RBF, lalu coba lima gamma.",
+  "alur": [
+   "300 mangga",
+   "garis lurus",
+   "ukuran baru",
+   "kernel"
+  ],
+  "asumsi": [
+   [
+    "Yang pas ada di tengah kedua ukuran.",
+    "Kekerasan sekitar 5 dan warna sekitar 5,5."
+   ],
+   [
+    "Batasnya sedikit kabur.",
+    "Mangga di pinggir bisa enak bisa tidak."
+   ],
+   [
+    "Pengukurannya tepat.",
+    "Alat sungguhan selalu punya galat."
+   ],
+   [
+    "Satu jenis mangga.",
+    "Setiap jenis punya titik tengahnya sendiri."
+   ]
+  ],
+  "langkah": [
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Mangga dibuat dengan daerah pas berbentuk lonjong.</p>",
+    "baca": "<p><b>Cara membacanya.</b> 89 pas dan 211 tidak.</p>",
+    "keluaran": "pas matang 89, tidak pas 211\nkekerasan yang pas: 2.5 sampai 7.7"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Bobot tiap mangga dinaikkan satu per satu, dibatasi oleh C.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Benar 72%, tetapi tidak ada mangga pas yang dikenali.</p>",
+    "keluaran": "benar 72% | mangga pas yang dikenali 0%"
+   },
+   {
+    "tag": "s",
+    "judul": "",
+    "isi": "<p>Kekerasan dikurangi 5 lalu dikuadratkan.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Yang pas menjadi 0 dan 1, yang lain 9 dan 16.</p>",
+    "keluaran": "kekerasan      : 1 2 4 5 6 8 9\nlabel          : x x PAS PAS PAS x x\n(kekerasan-5)^2: 16 9 1 0 1 9 16"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Kernel menggantikan perkalian biasa. Bagian lain dari kodenya sama.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Benar 95%, dan 87% mangga pas dikenali.</p>",
+    "keluaran": "kemiripan dua mangga dengan kernel (gamma 1)\n[5, 5] dan [5, 6]: jarak kuadrat 0.11 | exp(-0.11) = 0.89\n[5, 5] dan [8, 5]: jarak kuadrat 1.00 | exp(-1.00) = 0.37\n[5, 5] dan [10, 10]: jarak kuadrat 5.56 | exp(-5.56) = 0.00\n\nbenar 95% | mangga pas yang dikenali 87% | mangga penentu batas: 68 dari 300"
+   },
+   {
+    "tag": "ml",
+    "judul": "",
+    "isi": "<p>Lima gamma dibandingkan di mangga lama dan mangga baru.</p>",
+    "baca": "<p><b>Cara membacanya.</b> Gamma 100 hafal mangga lama 100%, tetapi turun ke 87% di mangga baru.</p>",
+    "keluaran": "gamma | benar di 300 mangga lama | benar di 5.000 mangga baru\n 0.01 |                      70% | 72%\n  0.1 |                      95% | 94%\n    1 |                      96% | 95%\n   10 |                      99% | 96%\n  100 |                     100% | 87%"
+   }
+  ],
+  "hasil": "<p>Mendatar kekerasan, tegak warna.</p>\n<ul><li><b>Daerah biru</b> adalah mangga yang diterima mesin.</li><li><b>Garis biru</b> adalah batasnya. Ia melingkar, walau di ruang kernel sebenarnya lurus.</li><li><b>Titik yang salah warna</b> kebanyakan menempel di garis, tempat mangga memang sulit dibedakan.</li></ul>",
+  "file": "statville_114_mangga.py",
+  "keluaran_penuh": "pas matang 89, tidak pas 211\nkekerasan yang pas: 2.5 sampai 7.7\n\nbenar 72% | mangga pas yang dikenali 0%\n\nkekerasan      : 1 2 4 5 6 8 9\nlabel          : x x PAS PAS PAS x x\n(kekerasan-5)^2: 16 9 1 0 1 9 16\n\nkemiripan dua mangga dengan kernel (gamma 1)\n[5, 5] dan [5, 6]: jarak kuadrat 0.11 | exp(-0.11) = 0.89\n[5, 5] dan [8, 5]: jarak kuadrat 1.00 | exp(-1.00) = 0.37\n[5, 5] dan [10, 10]: jarak kuadrat 5.56 | exp(-5.56) = 0.00\n\nbenar 95% | mangga pas yang dikenali 87% | mangga penentu batas: 68 dari 300\n\ngamma | benar di 300 mangga lama | benar di 5.000 mangga baru\n 0.01 |                      70% | 72%\n  0.1 |                      95% | 94%\n    1 |                      96% | 95%\n   10 |                      99% | 96%\n  100 |                     100% | 87%",
+  "waktu": "1,8",
+  "grafik": "grafik/grafik_114.png"
+ }
+}

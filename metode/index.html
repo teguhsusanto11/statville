@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metode statistika dan machine learning · StatVille</title>
+<meta name="description" content="Dua puluh metode statistika dan machine learning, dijelaskan dari metode dasarnya, masalah yang ditemui, sampai pengembangannya, lewat kejadian sehari-hari.">
+<link rel="icon" type="image/svg+xml" href="../assets/statville-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav class="top" aria-label="Navigasi">
+  <a href="../" class="brand" aria-label="StatVille, beranda"><img src="../assets/statville-logo.svg" alt="StatVille" height="34"></a>
+  <a href="../#topik" data-nav>Topik</a>
+  <a href="./" class="menu-metode on" aria-current="page">Metode</a>
+  <a href="../#cara" data-nav>Cara belajar</a>
+  <a href="#tentang" data-nav>Tentang</a>
+</nav>
+
+<header class="home-hero" id="atas">
+  <div>
+    <p class="eyebrow">Menu Metode</p>
+    <h1>Metode baru lahir karena <span class="hl">metode lama buntu.</span></h1>
+    <p class="sub">Di sini kamu mulai dari metode yang paling sederhana, memakainya untuk satu masalah sehari-hari, lalu melihat di mana ia gagal. Dari kegagalan itulah metode berikutnya muncul.</p>
+    <a class="btn pri" href="#daftar">Pilih metode ↓</a>
+  </div>
+  <figure class="hero-fig" aria-label="Sketsa: metode dasar, masalah, lalu metode pengembangan">
+    <svg viewBox="0 0 520 400" class="sk draw">
+      <g class="ink"><path d="M40 300 H180 V360 H40 Z"/><path d="M190 200 H330 V260 H190 Z"/></g>
+      <g class="acc"><path d="M340 100 H490 V160 H340 Z"/></g>
+      <g class="ink thin"><path d="M110 292 V230 H180 m-10 -8 l10 8 l-10 8"/><path d="M260 192 V130 H330 m-10 -8 l10 8 l-10 8"/></g>
+      <text x="110" y="338" class="hand" text-anchor="middle">rata-rata</text>
+      <text x="260" y="238" class="hand" text-anchor="middle">satu gaji bos</text>
+      <text x="415" y="138" class="hand acc-t" text-anchor="middle">median</text>
+      <text x="110" y="386" class="hand sm" text-anchor="middle">metode dasar</text>
+      <text x="260" y="286" class="hand sm" text-anchor="middle">masalahnya</text>
+      <text x="415" y="86" class="hand sm acc-t" text-anchor="middle">pengembangannya</text>
+    </svg>
+  </figure>
+</header>
+
+<section class="pillars" aria-label="Alur setiap topik">
+  <div><b>1 · Metode dasar</b><span>Setiap tahap metodenya adalah satu langkah menyelesaikan masalahmu.</span></div>
+  <div><b>2 · Masalahnya</b><span>Tempat metode dasar mulai salah, ditunjukkan dengan angka.</span></div>
+  <div><b>3 · Pengembangannya</b><span>Apa yang diubah, dari mana rumusnya, dan apa harganya.</span></div>
+  <div><b>4 · Coba sendiri</b><span>Eksperimen di halaman, lalu versi Python yang sudah dijalankan.</span></div>
+</section>
+
+<section class="band" id="daftar"><div class="wrap">
+  <p class="eyebrow">Daftar metode</p>
+  <h2>Masalah mana yang pernah kamu alami?</h2>
+  <div class="filters" role="group" aria-label="Saring metode">
+    <button type="button" class="on" aria-pressed="true" data-f="all">Semua</button>
+    <button type="button" aria-pressed="false" data-f="s">Statistika</button>
+    <button type="button" aria-pressed="false" data-f="ml">Machine learning</button>
+  </div>
+  <p class="hasil-saring" id="hasilSaring" aria-live="polite"></p>
+  <div class="topics" id="topics"><p class="memuat">Memuat metode…</p></div>
+</div></section>
+
+<footer id="tentang">
+  <div class="wrap foot">
+    <img src="../assets/statville-logo-dark.svg" alt="StatVille" height="40">
+    <div>
+      <p><b>StatVille</b> · Statistika dan AI, dijelaskan dengan coretan pensil. <a href="../">← Ke beranda</a></p>
+      <p class="small">Sebagian besar data di menu ini simulasi, supaya jawaban yang benar diketahui dan metodenya bisa diperiksa. Sumber tiap metode ada di bawah halamannya.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var E=function(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+  var besar=function(s){return s.charAt(0).toUpperCase()+s.slice(1);};
+  var box=document.getElementById('topics'), btns=[].slice.call(document.querySelectorAll('.filters button'));
+  function saring(jenis){
+    var n=0,nama='';
+    btns.forEach(function(b){var p=b.dataset.f===jenis;b.classList.toggle('on',p);b.setAttribute('aria-pressed',p);if(p)nama=b.textContent;});
+    [].slice.call(box.querySelectorAll('.topic')).forEach(function(c){c.hidden=!(jenis==='all'||c.dataset.k.split(' ').indexOf(jenis)>-1);if(!c.hidden)n++;});
+    document.getElementById('hasilSaring').textContent=n+' metode'+(jenis==='all'?'':' · '+nama);
+  }
+  fetch('../data/topik.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(T){
+    box.innerHTML=T.filter(function(t){return t.menu==='metode';}).map(function(t){
+      var m=t.konsep.split(' → '),u='?t='+t.slug;
+      var alur='<ol class="alur-m"><li><small>Dasar</small>'+E(m[0])+'</li><li class="mas"><small>Masalahnya</small>'+E(t.masalah)+'</li>'+m.slice(1).map(function(x){return '<li class="kem"><small>Dikembangkan menjadi</small>'+E(besar(x))+'</li>';}).join('')+'</ol>';
+      var meta=(t.k.indexOf('s')>-1?'<span class="stat-t">Statistika</span>':'')+(t.k.indexOf('ml')>-1?'<span class="ml-t">Machine learning</span>':'')+'<span class="lvl">Tingkat '+t.tingkat+'</span>';
+      return '<article class="topic" data-k="'+t.k.join(' ')+'"><div class="art">'+t.art+'</div><div class="bd"><span class="no">'+t.no+'</span><h3>'+E(t.judul)+'</h3>'+alur+'<div class="meta">'+meta+'</div><div class="parts"><a href="../topik/'+u+'">1 · Cara kerjanya<small>metode &amp; eksperimen</small></a><a class="b2" href="../buat/'+u+'">2 · Cara membuatnya<small>kode Python</small></a></div></div></article>';
+    }).join('');
+    btns.forEach(function(b){b.addEventListener('click',function(){saring(b.dataset.f);});});
+    saring('all');
+  }).catch(function(){box.innerHTML='<p>Daftar metode gagal dimuat.</p>';});
+  document.querySelectorAll('.sk.draw').forEach(function(el){el.classList.add('on');});
+})();
+</script>
+</body>
+</html>
